@@ -1,0 +1,25 @@
+<ModOps>
+    <!-- The category is anchored in the Moderate menu (25000189) ... -->
+    <ModOp Type="addNextSibling" GUID='25000189'>
+        <Asset>
+            <Template>ConstructionCategory</Template>
+            <Values>
+                <Standard>
+                    <GUID>7770300</GUID>
+                    <Name>Synthetic Ornament Category</Name>
+                </Standard>
+                <ConstructionCategory>
+                    <BuildingList>
+                        <Item><Building>7770301</Building></Item>
+                    </BuildingList>
+                </ConstructionCategory>
+            </Values>
+        </Asset>
+    </ModOp>
+    <!-- ... and referenced by the Colony01 ornament menu, not its building tabs. -->
+    <ModOp Type="add" GUID='25000035' Path="/Values/ConstructionMenu/RegionMenu/Colony01/OrnamentsMode/OrnamentsSource/Categories">
+        <Item>
+            <Category>7770300</Category>
+        </Item>
+    </ModOp>
+</ModOps>

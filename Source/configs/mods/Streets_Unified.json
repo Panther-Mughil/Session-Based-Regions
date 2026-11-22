@@ -1,0 +1,24 @@
+{
+  "mod_id": "Streets_Unified",
+  "version": "1.0",
+  "regions": {
+    "Moderate": [
+      "2001229950"
+    ],
+    "Colony01": [
+      "2001229951"
+    ],
+    "Arctic": [
+      "2001229953"
+    ],
+    "Africa": [
+      "2001229952"
+    ]
+  },
+  "provenance": {
+    "2001229950": "/mnt/G/Games/Anno 1800/mods/[Shared] Streets Unified/data/config/export/main/asset/assets.xml",
+    "2001229951": "/mnt/G/Games/Anno 1800/mods/[Shared] Streets Unified/data/config/export/main/asset/assets.xml",
+    "2001229952": "/mnt/G/Games/Anno 1800/mods/[Shared] Streets Unified/data/config/export/main/asset/assets.xml",
+    "2001229953": "/mnt/G/Games/Anno 1800/mods/[Shared] Streets Unified/data/config/export/main/asset/assets.xml"
+  }
+}

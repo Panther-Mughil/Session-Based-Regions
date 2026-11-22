@@ -1,0 +1,14 @@
+{
+  "mod_id": "ancient_shores",
+  "version": "1.0.0",
+  "regions": {
+    "Moderate": [
+      "2001200302",
+      "2001200500"
+    ]
+  },
+  "provenance": {
+    "2001200302": "/mnt/G/Games/Anno 1800/mods/AncientShores/data/panther/construction-menu/construction-menu.include.xml",
+    "2001200500": "/mnt/G/Games/Anno 1800/mods/AncientShores/data/panther/construction-menu/construction-menu.include.xml"
+  }
+}

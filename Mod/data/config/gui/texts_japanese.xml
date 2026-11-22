@@ -1,0 +1,12 @@
+<ModOps>
+    <ModOp Type="add" Path="/TextExport/Texts">
+        <Text>
+            <GUID>2001229998</GUID>
+            <Text>Session Based Regions</Text>
+        </Text>
+        <Text>
+            <GUID>2001229999</GUID>
+            <Text>Shared session-based region menu gate. Locks each registered session's construction menu while the player is inside another session, and restores progression everywhere else.</Text>
+        </Text>
+    </ModOp>
+</ModOps>

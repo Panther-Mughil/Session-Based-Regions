@@ -1,0 +1,74 @@
+{
+  "mod_id": "jakob_compact_menus",
+  "version": "3.1.2",
+  "regions": {
+    "Moderate": [
+      "1404423000",
+      "1453239050",
+      "1500010930",
+      "1500010931",
+      "1500010932",
+      "1500011120",
+      "1500011330",
+      "1500011331",
+      "1500011332",
+      "1500011334",
+      "1500011335",
+      "1500011336",
+      "1500011542",
+      "1500011566",
+      "1500011575",
+      "1500011576",
+      "1500011581",
+      "1500011582",
+      "1500011610",
+      "1500011672",
+      "1500011686",
+      "2100116112"
+    ],
+    "Colony01": [
+      "1500010933",
+      "1500010934",
+      "1500011121",
+      "1500011567",
+      "1500011680"
+    ],
+    "Arctic": [
+      "1500011123"
+    ],
+    "Africa": [
+      "1500011122"
+    ]
+  },
+  "provenance": {
+    "1404423000": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3229818/[UI] Compact Build Menus (Jakob)/data/config/export/main/asset/compat.include.xml",
+    "1453239050": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3229818/[UI] Compact Build Menus (Jakob)/data/config/export/main/asset/compat.include.xml",
+    "1500010930": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3229818/[UI] Compact Build Menus (Jakob)/data/config/export/main/asset/ow-groups.include.xml",
+    "1500010931": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3229818/[UI] Compact Build Menus (Jakob)/data/config/export/main/asset/ow-groups.include.xml",
+    "1500010932": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3229818/[UI] Compact Build Menus (Jakob)/data/config/export/main/asset/ow-groups.include.xml",
+    "1500010933": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3229818/[UI] Compact Build Menus (Jakob)/data/config/export/main/asset/nw-groups.include.xml",
+    "1500010934": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3229818/[UI] Compact Build Menus (Jakob)/data/config/export/main/asset/nw-groups.include.xml",
+    "1500011120": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3229818/[UI] Compact Build Menus (Jakob)/data/config/export/main/asset/ow-groups.include.xml",
+    "1500011121": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3229818/[UI] Compact Build Menus (Jakob)/data/config/export/main/asset/nw-groups.include.xml",
+    "1500011122": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3229818/[UI] Compact Build Menus (Jakob)/data/config/export/main/asset/other-groups.include.xml",
+    "1500011123": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3229818/[UI] Compact Build Menus (Jakob)/data/config/export/main/asset/other-groups.include.xml",
+    "1500011330": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3229818/[UI] Compact Build Menus (Jakob)/data/config/export/main/asset/ow-groups.include.xml",
+    "1500011331": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3229818/[UI] Compact Build Menus (Jakob)/data/config/export/main/asset/ow-groups.include.xml",
+    "1500011332": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3229818/[UI] Compact Build Menus (Jakob)/data/config/export/main/asset/ow-groups.include.xml",
+    "1500011334": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3229818/[UI] Compact Build Menus (Jakob)/data/config/export/main/asset/ow-consumables.include.xml",
+    "1500011335": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3229818/[UI] Compact Build Menus (Jakob)/data/config/export/main/asset/ow-groups.include.xml",
+    "1500011336": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3229818/[UI] Compact Build Menus (Jakob)/data/config/export/main/asset/ow-dlc.include.xml",
+    "1500011542": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3229818/[UI] Compact Build Menus (Jakob)/data/config/export/main/asset/ow-dlc.include.xml",
+    "1500011566": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3229818/[UI] Compact Build Menus (Jakob)/data/config/export/main/asset/residences.include.xml",
+    "1500011567": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3229818/[UI] Compact Build Menus (Jakob)/data/config/export/main/asset/residences.include.xml",
+    "1500011575": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3229818/[UI] Compact Build Menus (Jakob)/data/config/export/main/asset/ow-groups.include.xml",
+    "1500011576": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3229818/[UI] Compact Build Menus (Jakob)/data/config/export/main/asset/ow-groups.include.xml",
+    "1500011581": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3229818/[UI] Compact Build Menus (Jakob)/data/config/export/main/asset/ow-groups.include.xml",
+    "1500011582": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3229818/[UI] Compact Build Menus (Jakob)/data/config/export/main/asset/ow-groups.include.xml",
+    "1500011610": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3229818/[UI] Compact Build Menus (Jakob)/data/config/export/main/asset/ow-groups.include.xml",
+    "1500011672": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3229818/[UI] Compact Build Menus (Jakob)/data/config/export/main/asset/ow-dlc.include.xml",
+    "1500011680": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3229818/[UI] Compact Build Menus (Jakob)/data/config/export/main/asset/nw-consumables.include.xml",
+    "1500011686": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3229818/[UI] Compact Build Menus (Jakob)/data/config/export/main/asset/ow-groups.include.xml",
+    "2100116112": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3229818/[UI] Compact Build Menus (Jakob)/data/config/export/main/asset/compat.include.xml"
+  }
+}

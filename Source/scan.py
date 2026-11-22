@@ -1,0 +1,1654 @@
+"""Session Based Regions - installed-mod construction-menu scanner.
+
+Reads mod folders offline and attributes every construction-menu addition to
+either a registered session or the region's menu:
+
+  * an addition inside a registered session's category, or a new tab anchored
+    on one, belongs to that session (`session_additions`);
+  * an addition inside a region's tier tab, or a new tab in the region menu,
+    belongs to the region (its `from_scan` contribution);
+  * an item explicitly inserted into a region tab's `BuildingList` belongs to
+    that region even when the same GUID is also in another region's menu.
+
+Provenance lives in `configs/mods/<mod_id>.json`: one file per source mod,
+holding that mod's per-region contribution and the GUID - source path map.
+The region's hand-maintained `base_items` and `curated` stay in
+`configs/regions/<key>.json`; the generator derives `menu_items` from all
+three. The scanner never writes the registry or the region files.
+
+Nested categories are expanded to their leaves, once per owning region: a GUID
+may belong to every region whose tab it is inserted into, so a chain that sits
+in both a modded region's menu and a vanilla tab is recorded in both. A GUID
+declared by a session (its `categories` or `items`) always wins, so a scanned
+base tab can never hide a session's own content.
+
+The library is standalone. It does not import the reference scanner in
+Projects/Public/Anno_Session_Regions; its discovery, ModOp reading and category
+expansion are copied and adapted here. It reads mod folders and vanilla
+assets.xml only. It writes no XML or Lua and allocates no GUIDs.
+
+Usage:
+  python3 -I scan.py --registry configs/registry.json \
+      --game-dir "/mnt/G/Games/Anno 1800" \
+      --assets "/mnt/F/Anno-Modding/Extracted/vanilla/data/config/export/main/asset/assets.xml"
+
+  python3 -I scan.py ... --json     # machine-readable report
+  python3 -I scan.py ... --write    # write configs/mods/*.json (offline)
+
+The scanner-output folder defaults to `configs/mods/` beside the registry.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import sys
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+# -I keeps the script directory off sys.path, so add our own sibling module
+# explicitly. This is project code, not untrusted input.
+HERE = Path(__file__).resolve().parent
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+
+import generate  # noqa: E402
+
+SCHEMA_VERSION = 1
+ADD_TYPES = {"add", "addnextsibling", "addprevsibling", "insert", "merge"}
+REMOVE_TYPES = {"remove"}
+SKIP_DIRS = {".git", "__pycache__", "node_modules", ".pytest_cache"}
+MODIO_APP_ID = "4169"
+STEAM_APP_ID = "916440"
+
+DEFAULT_REGISTRY = Path(__file__).resolve().parent / "configs" / "registry.json"
+DEFAULT_ASSETS = Path(
+    "/mnt/F/Anno-Modding/Extracted/vanilla/data/config/export/main/asset/assets.xml"
+)
+
+SELECTOR_RE = re.compile(r"(?:Category|Building)\s*=\s*['\"]?(\d+)", re.I)
+
+
+def region_path_re(keys: list[str] | tuple[str, ...]):
+    """A `RegionMenu/<key>` matcher built from the registry's declared keys.
+
+    Longest key first so a prefix key cannot swallow a longer one.
+    """
+    ordered = sorted(keys, key=len, reverse=True)
+    alternation = "|".join(re.escape(key) for key in ordered)
+    return re.compile(rf"RegionMenu/({alternation})(?:/|$)", re.I)
+
+
+class ScanError(Exception):
+    """A problem the owner can fix."""
+
+
+# ---------------------------------------------------------------------------
+# Mod roots - copied from the reference scanner and kept standalone.
+
+
+def wine_drive_c_roots() -> list[Path]:
+    home = Path.home()
+    roots: list[Path] = []
+    for prefix in (
+        home / ".steam/steam/steamapps/compatdata" / STEAM_APP_ID / "pfx",
+        home / ".local/share/Steam/steamapps/compatdata" / STEAM_APP_ID / "pfx",
+        home
+        / ".var/app/com.valvesoftware.Steam/.local/share/Steam/steamapps/compatdata"
+        / STEAM_APP_ID
+        / "pfx",
+    ):
+        drive_c = prefix / "drive_c"
+        if drive_c.is_dir():
+            roots.append(drive_c)
+    for drive_c in (home / ".wine/drive_c",):
+        if drive_c.is_dir():
+            roots.append(drive_c)
+    games = home / "Games"
+    if games.is_dir():
+        roots.extend(path for path in games.glob("*/drive_c") if path.is_dir())
+    return roots
+
+
+def documents_roots() -> list[Path]:
+    home = Path.home()
+    candidates: list[Path] = []
+    if os.name == "nt":
+        candidates.append(
+            Path(os.environ.get("USERPROFILE", home)) / "Documents/Anno 1800/mods"
+        )
+    else:
+        candidates.append(home / "Documents/Anno 1800/mods")
+        for drive_c in wine_drive_c_roots():
+            users = drive_c / "users"
+            if users.is_dir():
+                candidates.extend(
+                    path / "Documents/Anno 1800/mods"
+                    for path in users.iterdir()
+                    if path.is_dir()
+                )
+    return [path for path in candidates if path.is_dir()]
+
+
+def modio_roots() -> list[Path]:
+    candidates: list[Path] = []
+    if os.name == "nt":
+        candidates.append(Path(f"C:/users/Public/mod.io/{MODIO_APP_ID}/mods"))
+    for drive_c in wine_drive_c_roots():
+        candidates.append(drive_c / f"users/Public/mod.io/{MODIO_APP_ID}/mods")
+    return [path for path in candidates if path.is_dir()]
+
+
+def install_roots(game_dir: str | None) -> list[Path]:
+    candidates: list[Path] = []
+    if game_dir:
+        candidates.append(Path(game_dir) / "mods")
+    env = os.environ.get("ANNO_GAME_DIR")
+    if env:
+        candidates.append(Path(env) / "mods")
+    return [path for path in candidates if path.is_dir()]
+
+
+def resolve_roots(
+    game_dir: str | None,
+    mods_root: list[str] | None = None,
+    documents: str | None = None,
+    modio: str | None = None,
+    autodetect: bool = True,
+) -> tuple[list[Path], list[Path]]:
+    explicit: list[Path] = []
+    for raw in mods_root or []:
+        explicit.append(Path(raw))
+    if documents:
+        explicit.append(Path(documents))
+    if modio:
+        explicit.append(Path(modio))
+    if game_dir:
+        explicit.append(Path(game_dir) / "mods")
+
+    candidates = list(explicit)
+    if autodetect:
+        candidates.extend(documents_roots())
+        candidates.extend(modio_roots())
+        candidates.extend(install_roots(game_dir))
+
+    found: list[Path] = []
+    missing: list[Path] = []
+    seen: set[str] = set()
+    for path in candidates:
+        try:
+            key = str(path.resolve()) if path.exists() else str(path)
+        except OSError:
+            key = str(path)
+        if key in seen:
+            continue
+        seen.add(key)
+        (found if path.is_dir() else missing).append(path)
+    return found, missing
+
+
+def read_activations(root: Path) -> set[str]:
+    path = root / "activations.json"
+    if not path.exists():
+        return set()
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return set()
+    values = data.get("disabledIds", []) if isinstance(data, dict) else []
+    return {str(value) for value in values}
+
+
+def mod_name(value: object) -> str:
+    if isinstance(value, str):
+        return value
+    if isinstance(value, dict):
+        return str(value.get("English") or next(iter(value.values()), "") or "")
+    return ""
+
+
+def version_key(version: str) -> tuple:
+    parts = re.split(r"[^0-9]+", version)
+    return tuple(int(part) for part in parts if part.isdigit())
+
+
+def discover_mods(roots: list[Path]) -> tuple[list[dict], list[str]]:
+    mods: list[dict] = []
+    warnings: list[str] = []
+    queue = list(roots)
+    seen_roots: set[str] = set()
+    while queue:
+        root = queue.pop(0)
+        try:
+            resolved = str(root.resolve())
+        except OSError:
+            resolved = str(root)
+        if resolved in seen_roots:
+            continue
+        seen_roots.add(resolved)
+        disabled = read_activations(root)
+        seen_dirs: set[str] = set()
+        for dirpath, dirnames, filenames in os.walk(root, followlinks=True):
+            current = Path(dirpath)
+            try:
+                resolved_dir = str(current.resolve())
+            except OSError:
+                resolved_dir = str(current)
+            if resolved_dir in seen_dirs:
+                dirnames[:] = []
+                continue
+            seen_dirs.add(resolved_dir)
+            dirnames[:] = sorted(name for name in dirnames if name not in SKIP_DIRS)
+            if "modinfo.json" in filenames:
+                try:
+                    data = json.loads(
+                        (current / "modinfo.json").read_text(encoding="utf-8")
+                    )
+                except (OSError, json.JSONDecodeError) as error:
+                    warnings.append(f"could not read {current / 'modinfo.json'}: {error}")
+                    continue
+                if not isinstance(data, dict):
+                    warnings.append(f"{current / 'modinfo.json'} is not an object")
+                    continue
+                mod_id = str(data.get("ModID") or current.name)
+                if not data.get("ModID"):
+                    warnings.append(f"{current} has no ModID; using the folder name")
+                mods.append(
+                    {
+                        "path": current,
+                        "root": root,
+                        "mod_id": mod_id,
+                        "version": str(data.get("Version", "0")),
+                        "name": mod_name(data.get("ModName")) or mod_id,
+                        "disabled": current.name.startswith("-") or mod_id in disabled,
+                    }
+                )
+            for name in filenames:
+                if name.lower().endswith(".lnk"):
+                    try:
+                        target = (current / name).read_text(
+                            encoding="utf-8", errors="ignore"
+                        ).strip()
+                    except OSError:
+                        continue
+                    if target:
+                        link = Path(target)
+                        if not link.is_absolute():
+                            link = (current / link).resolve()
+                        if link.is_dir():
+                            queue.append(link)
+                elif name.lower().endswith(".zip") and current == root:
+                    warnings.append(
+                        f"{current / name}: zip mods are not scanned; extract the folder"
+                    )
+    return mods, warnings
+
+
+def dedupe_mods(mods: list[dict]) -> tuple[list[dict], list[str]]:
+    warnings: list[str] = []
+    chosen: dict[str, dict] = {}
+    order: list[str] = []
+    for mod in mods:
+        mod_id = mod["mod_id"]
+        if mod_id not in chosen:
+            chosen[mod_id] = mod
+            order.append(mod_id)
+            continue
+        old = chosen[mod_id]
+        old_key = version_key(old["version"])
+        new_key = version_key(mod["version"])
+        if new_key > old_key:
+            warnings.append(
+                f"{mod_id}: using version {mod['version']} from {mod['root']} "
+                f"instead of {old['version']} from {old['root']}"
+            )
+            chosen[mod_id] = mod
+        elif new_key == old_key:
+            warnings.append(
+                f"{mod_id}: version {mod['version']} appears in more than one "
+                f"folder; last scanned wins ({mod['root']})"
+            )
+            chosen[mod_id] = mod
+        else:
+            warnings.append(
+                f"{mod_id}: ignoring older version {mod['version']} from {mod['root']}"
+            )
+    return [chosen[mod_id] for mod_id in order], warnings
+
+
+# ---------------------------------------------------------------------------
+# XML reading
+
+
+def local_name(tag: str) -> str:
+    return tag.rsplit("}", 1)[-1]
+
+
+def text_of(element: ET.Element, path: str) -> str:
+    return (element.findtext(path) or "").strip()
+
+
+def as_digits(value: object) -> str | None:
+    """A real asset GUID. Zero is a sentinel some mods use for empty slots,
+    not an asset, so it is rejected here."""
+    text = str(value).strip()
+    if not text.isdigit():
+        return None
+    number = int(text)
+    return str(number) if number > 0 else None
+
+
+def xml_files(mod_path: Path) -> list[Path]:
+    files: list[Path] = []
+    seen_dirs: set[str] = set()
+    for dirpath, dirnames, filenames in os.walk(mod_path, followlinks=True):
+        current = Path(dirpath)
+        try:
+            resolved_dir = str(current.resolve())
+        except OSError:
+            resolved_dir = str(current)
+        if resolved_dir in seen_dirs:
+            dirnames[:] = []
+            continue
+        seen_dirs.add(resolved_dir)
+        if current != mod_path and "modinfo.json" in filenames:
+            dirnames[:] = []
+            continue
+        dirnames[:] = sorted(name for name in dirnames if name not in SKIP_DIRS)
+        files.extend(
+            current / name
+            for name in sorted(filenames)
+            if name.lower().endswith(".xml")
+        )
+    return files
+
+
+def category_children(asset: ET.Element) -> list[str]:
+    children: list[str] = []
+    for node in asset.iter():
+        if local_name(node.tag) not in ("Building", "Category"):
+            continue
+        value = as_digits(node.text)
+        if value:
+            children.append(value)
+    return list(dict.fromkeys(children))
+
+
+def parse_construction_asset(asset: ET.Element, source_mod: str) -> dict | None:
+    if text_of(asset, "Template") != "ConstructionCategory":
+        return None
+    standard = asset.find("Values/Standard")
+    if standard is None:
+        return None
+    guid = as_digits(standard.findtext("GUID"))
+    if not guid:
+        return None
+    return {
+        "guid": guid,
+        "name": (standard.findtext("Name") or "").strip(),
+        "children": category_children(asset),
+        "source_mod": source_mod,
+    }
+
+
+def parse_menu_regions(menu_asset: ET.Element) -> dict[str, dict]:
+    regions: dict[str, dict] = {}
+    region_menu = menu_asset.find("Values/ConstructionMenu/RegionMenu")
+    if region_menu is None:
+        return regions
+    for node in list(region_menu):
+        key = local_name(node.tag)
+        if not key:
+            continue
+        categories: set[str] = set()
+        for item in node.iter():
+            if local_name(item.tag) == "Category":
+                value = as_digits(item.text)
+                if value:
+                    categories.add(value)
+        tier_tabs: set[str] = set()
+        tier = node.find("CategoryMode/Tier/Categories")
+        if tier is not None:
+            for item in tier.findall("Item"):
+                value = as_digits(item.findtext("Category"))
+                if value:
+                    tier_tabs.add(value)
+        regions[key] = {
+            "tier_tabs": frozenset(tier_tabs),
+            "categories": frozenset(categories),
+        }
+    return regions
+
+
+def load_vanilla(assets_path: Path) -> tuple[dict[str, dict], dict[str, str], dict[str, dict]]:
+    """Return (ConstructionCategory definitions, GUID -> name, menu regions)."""
+    categories: dict[str, dict] = {}
+    names: dict[str, str] = {}
+    menu_regions: dict[str, dict] = {}
+    for _event, element in ET.iterparse(assets_path, events=("end",)):
+        if local_name(element.tag) != "Asset":
+            continue
+        template = text_of(element, "Template")
+        standard = element.find("Values/Standard")
+        guid = as_digits(standard.findtext("GUID")) if standard is not None else None
+        if guid:
+            name = (standard.findtext("Name") or "").strip()
+            if name:
+                names[guid] = name
+            if template == "ConstructionCategory":
+                categories[guid] = {
+                    "guid": guid,
+                    "name": name,
+                    "children": category_children(element),
+                    "source_mod": "vanilla",
+                }
+            elif template == "ConstructionMenu":
+                parsed = parse_menu_regions(element)
+                if parsed:
+                    menu_regions = parsed
+        element.clear()
+    return categories, names, menu_regions
+
+
+def op_menu_categories(element: ET.Element, path: str) -> dict[str, list[str]]:
+    """Region-menu subtrees carried by one ModOp, keyed by region key.
+
+    Two shapes are legal and both are read:
+      * the region key is an element under a `<RegionMenu>` element
+        (Return to the Orient's `merge` op);
+      * the path already points at `.../RegionMenu` and the region key is a
+        direct child of the ModOp (New Horizons' `add` op).
+    Only `<Category>` GUIDs are collected; pin buttons carry buildings and are
+    ignored.
+    """
+    found: dict[str, set[str]] = {}
+
+    def collect(node: ET.Element, key: str) -> None:
+        bucket = found.setdefault(key, set())
+        for item in node.iter():
+            if local_name(item.tag) != "Category":
+                continue
+            value = as_digits(item.text)
+            if value:
+                bucket.add(value)
+
+    for node in element.iter():
+        if local_name(node.tag) != "RegionMenu":
+            continue
+        for child in list(node):
+            collect(child, local_name(child.tag))
+    if path.rstrip("/").lower().endswith("regionmenu"):
+        for child in list(element):
+            key = local_name(child.tag)
+            if key in ("Item", "Config", "Values"):
+                continue
+            collect(child, key)
+    return {
+        key: sorted(values, key=int)
+        for key, values in found.items()
+        if values
+    }
+
+
+def parse_op(element: ET.Element, mod: dict, file_path: Path) -> dict:
+    op = {
+        "mod_id": mod["mod_id"],
+        "package_mod": mod.get("package_mod", mod["mod_id"]),
+        "file": str(file_path),
+        "type": (element.get("Type") or "").strip().lower(),
+        "guid": (element.get("GUID") or "").strip(),
+        "path": (element.get("Path") or "").replace("\\", "/"),
+        "items": [],
+        "assets": [],
+    }
+    op["menu_categories"] = op_menu_categories(element, op["path"])
+    for child in list(element):
+        if local_name(child.tag) != "Item":
+            continue
+        for node in child.iter():
+            tag = local_name(node.tag)
+            if tag not in ("Building", "Category"):
+                continue
+            value = as_digits(node.text)
+            if value:
+                op["items"].append({"kind": tag.lower(), "guid": value})
+    for node in element.iter():
+        if local_name(node.tag) != "Asset":
+            continue
+        asset = parse_construction_asset(node, mod["mod_id"])
+        if asset is not None:
+            op["assets"].append(asset)
+    return op
+
+
+def collect_ops(mods: list[dict]) -> tuple[list[dict], list[str]]:
+    ops: list[dict] = []
+    warnings: list[str] = []
+    for mod in mods:
+        for path in xml_files(mod["path"]):
+            try:
+                root = ET.parse(path).getroot()
+            except ET.ParseError as error:
+                warnings.append(f"{path}: not valid XML ({error})")
+                continue
+            for element in root.iter():
+                if local_name(element.tag) != "ModOp":
+                    continue
+                ops.append(parse_op(element, mod, path))
+    return ops, warnings
+
+
+def selector_guids(path: str) -> list[str]:
+    return [str(int(value)) for value in SELECTOR_RE.findall(path)]
+
+
+def path_region(path: str, region_keys: list[str] | tuple[str, ...]) -> str | None:
+    match = region_path_re(region_keys).search(path)
+    if not match:
+        return None
+    wanted = match.group(1).lower()
+    for key in region_keys:
+        if key.lower() == wanted:
+            return key
+    return None
+
+
+# ---------------------------------------------------------------------------
+# Ownership
+
+
+def build_context(
+    registry: dict,
+    menu_regions: dict[str, dict],
+    vanilla_categories: dict[str, dict] | None = None,
+    cache: dict | None = None,
+) -> dict:
+    sessions: list[dict] = []
+    for raw in registry.get("sessions", []):
+        if not isinstance(raw, dict):
+            continue
+        guid = as_digits(raw.get("session_guid"))
+        if not guid:
+            continue
+        sessions.append(
+            {
+                "session_guid": guid,
+                "session_name": str(raw.get("session_name", guid)),
+                "mod_id": str(raw.get("mod_id", "")),
+                "region": str(raw.get("region", "")),
+                "categories": frozenset(
+                    value
+                    for value in (as_digits(g) for g in raw.get("categories", []))
+                    if value
+                ),
+                "items": frozenset(
+                    value
+                    for value in (as_digits(g) for g in raw.get("items", []))
+                    if value
+                ),
+            }
+        )
+
+    session_by_guid = {session["session_guid"]: session for session in sessions}
+    session_categories: dict[str, dict] = {}
+    session_owned: dict[str, dict] = {}
+    for session in sessions:
+        for guid in session["categories"]:
+            session_categories[guid] = session
+        for guid in session["categories"] | session["items"]:
+            session_owned[guid] = session
+
+    raw_regions = registry.get("regions", {})
+    menu_asset = registry.get("menu_asset", {})
+    declared = menu_asset.get("region_keys") if isinstance(menu_asset, dict) else None
+    if isinstance(declared, list) and declared:
+        region_keys = [
+            str(key) for key in declared if str(key) in raw_regions
+        ]
+    else:
+        region_keys = [str(key) for key in raw_regions]
+
+    cache_regions = cache.get("regions") if isinstance(cache, dict) else None
+    if not isinstance(cache_regions, dict):
+        cache_regions = {}
+
+    regions: dict[str, dict] = {}
+    for key in region_keys:
+        raw = raw_regions.get(key)
+        if not isinstance(raw, dict):
+            continue
+        cached = cache_regions.get(key)
+        if not isinstance(cached, dict):
+            # No provenance for this region: treat the registry's merged menu
+            # as the preset, so subtraction still works for a bare registry.
+            cached = {
+                "from_preset": list(raw.get("menu_items", []) or []),
+                "from_scan": [],
+                "curated": [],
+            }
+        preset_items = frozenset(
+            value
+            for value in (as_digits(g) for g in cached.get("from_preset", []) or [])
+            if value
+        )
+        curated_items = frozenset(
+            value
+            for value in (as_digits(g) for g in cached.get("curated", []) or [])
+            if value
+        )
+        menu_items = frozenset(
+            value
+            for value in (as_digits(g) for g in raw.get("menu_items", []) or [])
+            if value
+        )
+        kind = str(raw.get("kind", "vanilla")).strip() or "vanilla"
+        source_mod = raw.get("source_mod")
+        regions[key] = {
+            "menu_key": str(raw.get("menu_key", key)),
+            "display_name": str(raw.get("display_name", key)),
+            "kind": kind,
+            "region_asset": str(raw.get("region_asset", "")),
+            "source_mod": str(source_mod) if source_mod else None,
+            "menu_items": menu_items,
+            "preset_items": preset_items,
+            "curated_items": curated_items,
+            "menu_items_complete": bool(raw.get("menu_items_complete", True)),
+        }
+
+    cat_region: dict[str, str] = {}
+    ambiguous: set[str] = set()
+    tier_tabs: dict[str, frozenset[str]] = {}
+    for region, info in menu_regions.items():
+        tier_tabs[region] = info["tier_tabs"]
+        for guid in info["categories"]:
+            if guid in cat_region and cat_region[guid] != region:
+                ambiguous.add(guid)
+            else:
+                cat_region[guid] = region
+    # A container category (for example PostServiceModerate (2015)) lives
+    # inside a tier tab's BuildingList, not directly under RegionMenu, so the
+    # menu tree alone cannot place it. The region's completed base list names
+    # it, and vanilla tells us which of those GUIDs are ConstructionCategory
+    # assets. Map only those; leaves are not categories and are ignored here.
+    known_categories = set(vanilla_categories or {})
+    for region, info in regions.items():
+        # Only a vanilla region's registry list is vanilla membership. A
+        # modded region's list is mod-authored, and feeding it back here would
+        # let one scan change the next scan's attribution.
+        if info.get("kind", "vanilla") != "vanilla":
+            continue
+        for guid in info["preset_items"] & known_categories:
+            if guid in cat_region and cat_region[guid] != region:
+                ambiguous.add(guid)
+            else:
+                cat_region[guid] = region
+    for region, tabs in tier_tabs.items():
+        for guid in tabs:
+            cat_region[guid] = region
+            ambiguous.discard(guid)
+
+    return {
+        "sessions": sessions,
+        "session_by_guid": session_by_guid,
+        "session_categories": session_categories,
+        "session_owned": session_owned,
+        "cat_region": cat_region,
+        "ambiguous": ambiguous,
+        "tier_tabs": tier_tabs,
+        "regions": regions,
+        "region_keys": region_keys,
+        # Filled by attach_modded_menus() from the defining mod's own ModOps.
+        "modded_menu_categories": {},
+        "menu_category_owner": {},
+    }
+
+
+def attach_modded_menus(ops: list[dict], ctx: dict) -> dict[str, frozenset[str]]:
+    """Find each modded region's own menu in its defining mod's ModOps.
+
+    The defining mod is matched by package: its root mod and every nested
+    component mod under that root count as the same author. A region's menu is
+    the `<RegionMenu>/<key>` subtree it adds to `ConstructionMenu (25000035)`,
+    plus any category it appends directly under `RegionMenu/<key>`.
+
+    The category GUIDs are registered as owned by the region, so the same
+    categories' definition ModOps (which are often anchored on a vanilla
+    building) cannot pull them into that vanilla region instead.
+    """
+    categories: dict[str, frozenset[str]] = {}
+    owner: dict[str, str] = {}
+    for key, info in ctx["regions"].items():
+        if info.get("kind") != "modded" or not info.get("source_mod"):
+            continue
+        found: set[str] = set()
+        for op in ops:
+            if op.get("package_mod") != info["source_mod"]:
+                continue
+            if op["type"] not in ADD_TYPES and op["type"] not in REMOVE_TYPES:
+                continue
+            menu_categories = op.get("menu_categories", {}).get(key, [])
+            if menu_categories:
+                ctx.setdefault("modded_menu_files", {}).setdefault(
+                    key, op["file"]
+                )
+            found.update(menu_categories)
+            if (
+                op["type"] in ADD_TYPES
+                and "constructionmenu" in op["path"].lower()
+                and path_region(op["path"], ctx["region_keys"]) == key
+            ):
+                ctx.setdefault("modded_menu_files", {}).setdefault(
+                    key, op["file"]
+                )
+                for item in op["items"]:
+                    if item["kind"] == "category":
+                        found.add(item["guid"])
+        categories[key] = frozenset(sorted(found, key=int))
+        for guid in categories[key]:
+            owner[guid] = key
+    ctx["modded_menu_categories"] = categories
+    ctx["menu_category_owner"] = owner
+    for guid, key in owner.items():
+        ctx["cat_region"][guid] = key
+        ctx["ambiguous"].discard(guid)
+    return categories
+
+
+def resolve_region(op: dict, ctx: dict) -> str | None:
+    region = path_region(op["path"], ctx["region_keys"])
+    if region:
+        return region
+    owner = anchor_owner(op, ctx)
+    if owner:
+        if owner[0] == "session":
+            return ctx["session_by_guid"][owner[1]]["region"]
+        return owner[1]
+    return None
+
+
+def anchor_owner(op: dict, ctx: dict) -> tuple[str, str] | None:
+    candidates = [op["guid"]] if op["guid"] else []
+    candidates.extend(selector_guids(op["path"]))
+    for guid in candidates:
+        if not guid:
+            continue
+        if guid in ctx["session_categories"]:
+            session = ctx["session_categories"][guid]
+            return ("session", session["session_guid"])
+        if guid in ctx["cat_region"] and guid not in ctx["ambiguous"]:
+            return ("region", ctx["cat_region"][guid])
+    return None
+
+
+def touches_menu(op: dict, ctx: dict) -> bool:
+    """True when the ModOp can affect a construction menu at all.
+
+    Without this guard, unrelated ModOps that happen to wrap a <Building> in
+    <Item> (upgrade lists, recipes, pools) would be reported as unplaceable
+    menu additions. Only a construction-category target, a RegionMenu path or a
+    ConstructionCategory definition counts.
+    """
+    if op["assets"]:
+        return True
+    path = op["path"].lower()
+    if "constructionmenu" in path or "constructioncategory" in path:
+        return True
+    if "categorymode/tier/categories" in path:
+        return True
+    if path_region(op["path"], ctx["region_keys"]):
+        return True
+    return anchor_owner(op, ctx) is not None
+
+
+def owner_for_new_tab(
+    guid: str, anchor: tuple[str, str] | None, region: str | None, ctx: dict
+) -> tuple[str, str] | None:
+    if guid in ctx["session_categories"]:
+        return ("session", ctx["session_categories"][guid]["session_guid"])
+    if anchor is not None:
+        return anchor
+    if region is not None:
+        return ("region", region)
+    return None
+
+
+def _owner_label(owner: tuple[str, str]) -> str:
+    """A readable owner for a report reason: its kind and GUID/key."""
+    return f"session {owner[1]}" if owner[0] == "session" else f"region {owner[1]}"
+
+
+def _menu_addition_reason(op: dict, owner: tuple[str, str]) -> str:
+    """A reason that names the target tab and the region it belongs to.
+
+    `op['guid']` is the ModOp's anchor, which for a menu insertion is the tab
+    being edited. When an op predicates its anchor in the path instead, the
+    first path selector names the same tab.
+    """
+    tab = op["guid"]
+    if not tab:
+        selectors = selector_guids(op["path"])
+        tab = selectors[0] if selectors else ""
+    target = f"tab {tab}" if tab else "a construction category"
+    return f"added inside {target} of {_owner_label(owner)}"
+
+
+def _inserts_into_building_list(op: dict) -> bool:
+    """True when an op inserts an item into a tab's `BuildingList`.
+
+    Only a real building tab can receive the same GUID in two regions. An
+    ornament menu (`OrnamentsMode/.../Categories`) also lives under a region
+    path, but it is not a construction tab: a category listed there must not
+    expand its building tree into that region's base menu.
+    """
+    return "constructioncategory/buildinglist" in op["path"].lower()
+
+
+def expand_and_attribute(seeds: list[dict], definitions: dict[str, dict],
+                         vanilla_categories: dict[str, dict], names: dict[str, str],
+                         ctx: dict) -> tuple[dict[str, dict], dict[str, dict], list[dict]]:
+    """Expand seeds to their leaves.
+
+    Two dedupe modes are carried on each seed:
+
+    * ``global`` (the default) expands a category once, wherever it is first
+      reached. A category definition is anchored in exactly one place, so its
+      leaves belong to that owner and re-expanding it under a second owner
+      would duplicate unrelated content into a menu it never enters.
+    * ``owner`` expands a category once per owner. An explicit ``<Item>``
+      insertion targets a real tab, so the same building or category inserted
+      into two regions' tabs belongs to both. The category's ``BuildingList``
+      is therefore expanded into every region whose tab received it.
+
+    A GUID declared by a session is forced to that session's owner before the
+    key is built, so it can never also land in a region's base list.
+    """
+    session_sets: dict[str, dict[str, dict]] = {
+        session["session_guid"]: {} for session in ctx["sessions"]
+    }
+    base_sets: dict[str, dict[str, dict]] = {region: {} for region in ctx["regions"]}
+    details: list[dict] = []
+    seen: set[tuple] = set()
+    stack = list(reversed(seeds))
+    while stack:
+        entry = stack.pop()
+        guid = entry["guid"]
+
+        owner = entry["owner"]
+        forced = guid in ctx["session_owned"]
+        if forced:
+            owner = ("session", ctx["session_owned"][guid]["session_guid"])
+
+        # An explicit menu insertion is attributed per owner; every other
+        # seed keeps the global first-wins rule that stops a shared category
+        # from leaking into a region it is not inserted into.
+        if forced or entry.get("dedupe") == "owner":
+            key = ("owner", owner[0], owner[1], guid)
+        else:
+            key = ("global", guid)
+        if key in seen:
+            continue
+        seen.add(key)
+
+        definition = definitions.get(guid) or vanilla_categories.get(guid)
+        name = (definition or {}).get("name") or names.get(guid, "")
+        record = {
+            "guid": guid,
+            "name": name,
+            "owner_kind": owner[0],
+            "owner": owner[1],
+            "source_mod": entry["source_mod"],
+            "source_file": entry.get("source_file", ""),
+            "reason": entry["reason"],
+        }
+        details.append(record)
+
+        if owner[0] == "session":
+            bucket = session_sets.setdefault(owner[1], {})
+        else:
+            bucket = base_sets.setdefault(owner[1], {})
+        # Keep the first attribution for a region. A modded region's own menu
+        # is expanded first, so its defining mod claims the leaf before a
+        # patch component's later insertion of the same GUID can overwrite the
+        # source and move the leaf out of the region's scan contribution.
+        bucket.setdefault(guid, record)
+
+        if definition is not None:
+            for child in definition.get("children", []):
+                stack.append(
+                    {
+                        "guid": child,
+                        "owner": owner,
+                        "source_mod": entry["source_mod"],
+                        "source_file": entry.get("source_file", ""),
+                        "dedupe": entry.get("dedupe", "global"),
+                        "reason": (
+                            f"inside {guid} of {_owner_label(owner)}"
+                        ),
+                    }
+                )
+    return session_sets, base_sets, details
+
+
+def attribute(ops: list[dict], definitions: dict[str, dict],
+              vanilla_categories: dict[str, dict], names: dict[str, str],
+              ctx: dict) -> tuple[dict, dict, list, list]:
+    seeds: list[dict] = []
+    removed: list[dict] = []
+    warnings: list[str] = []
+    # Definitions are often anchored on a vanilla building the scanner cannot
+    # map to a region, while a separate ModOp adds the same category to a
+    # region menu. Defer those warnings and keep only the ones that no other
+    # ModOp placed.
+    deferred: list[tuple[dict, str, str]] = []
+
+    # A modded region's own menu is the strongest ownership statement. Seed it
+    # first so a building listed in two menus resolves to the region that
+    # declares it, not whichever definition ModOp the file walk reached first.
+    for key, guids in ctx.get("modded_menu_categories", {}).items():
+        source = ctx["regions"][key]["source_mod"]
+        source_file = ctx.get("modded_menu_files", {}).get(key, "")
+        for guid in guids:
+            seeds.append(
+                {
+                    "guid": guid,
+                    "owner": ("region", key),
+                    "source_mod": source,
+                    "source_file": source_file,
+                    "reason": "defined the region's construction menu",
+                }
+            )
+
+    for op in ops:
+        if op["type"] not in ADD_TYPES and op["type"] not in REMOVE_TYPES:
+            continue
+        if not touches_menu(op, ctx):
+            continue
+        region = resolve_region(op, ctx)
+        anchor = anchor_owner(op, ctx)
+
+        if op["type"] in REMOVE_TYPES:
+            if anchor is not None or region is not None:
+                removed.append(
+                    {
+                        "guid": op["guid"] or (anchor[1] if anchor else ""),
+                        "source_mod": op["package_mod"],
+                        "file": op["file"],
+                        "reason": "removed a construction-menu entry",
+                    }
+                )
+            continue
+
+        for asset in op["assets"]:
+            menu_region = ctx["menu_category_owner"].get(asset["guid"])
+            if menu_region is not None:
+                owner = ("region", menu_region)
+            else:
+                owner = owner_for_new_tab(asset["guid"], anchor, region, ctx)
+            if owner is None:
+                deferred.append((op, asset["guid"], "category"))
+                continue
+            seeds.append(
+                {
+                    "guid": asset["guid"],
+                    "owner": owner,
+                    "source_mod": op["package_mod"],
+                    "source_file": op["file"],
+                    "reason": (
+                        f"defined a new construction category in {_owner_label(owner)}"
+                    ),
+                }
+            )
+
+        tier_level = "categorymode/tier/categories" in op["path"].lower()
+        categories = [item for item in op["items"] if item["kind"] == "category"]
+        buildings = [item for item in op["items"] if item["kind"] == "building"]
+
+        if tier_level:
+            for item in categories:
+                owner = owner_for_new_tab(item["guid"], anchor, region, ctx)
+                if owner is None:
+                    deferred.append((op, item["guid"], "tab"))
+                    continue
+                seeds.append(
+                    {
+                        "guid": item["guid"],
+                        "owner": owner,
+                        "source_mod": op["package_mod"],
+                        "source_file": op["file"],
+                        "reason": (
+                            f"added a new tab to the menu of {_owner_label(owner)}"
+                        ),
+                    }
+                )
+            if buildings:
+                warnings.append(
+                    f"{op['file']}: a Building was added at the tier list level; "
+                    "the scanner could not place it"
+                )
+            continue
+
+        owner = anchor
+        if owner is None and region is not None:
+            owner = ("region", region)
+        if owner is None:
+            for item in op["items"]:
+                deferred.append((op, item["guid"], "item"))
+            continue
+        for item in op["items"]:
+            seeds.append(
+                {
+                    "guid": item["guid"],
+                    "owner": owner,
+                    "source_mod": op["package_mod"],
+                    "source_file": op["file"],
+                    # An explicit <Item> insertion into a tab's BuildingList
+                    # names a real tab, so the same GUID may legitimately
+                    # belong to every region whose tab it is inserted into.
+                    # Any other item insertion keeps the global first-wins rule.
+                    "dedupe": (
+                        "owner" if _inserts_into_building_list(op) else "global"
+                    ),
+                    "reason": _menu_addition_reason(op, owner),
+                }
+            )
+
+    result = seed_result(seeds, definitions, vanilla_categories, names, ctx)
+    attributed = {record["guid"] for record in result[2]}
+    for op, guid, kind in deferred:
+        if guid in attributed:
+            continue
+        where = op["path"] or "(no path)"
+        if kind == "category":
+            warnings.append(
+                f"{op['file']}: could not place new category {guid} from "
+                f"{op['mod_id']} (anchor {op['guid'] or '-'}, path {where})"
+            )
+        elif kind == "tab":
+            warnings.append(
+                f"{op['file']}: could not place new tab {guid} from "
+                f"{op['mod_id']} (anchor {op['guid'] or '-'}, path {where})"
+            )
+        else:
+            warnings.append(
+                f"{op['file']}: item {guid} added by {op['mod_id']} could not be "
+                f"attributed to a registered session or region (path {where})"
+            )
+    return result, removed, warnings
+
+
+def seed_result(seeds, definitions, vanilla_categories, names, ctx):
+    return expand_and_attribute(seeds, definitions, vanilla_categories, names, ctx)
+
+
+# ---------------------------------------------------------------------------
+# Scan
+
+
+def assign_packages(mods: list[dict], registry: dict) -> None:
+    """Tag every discovered mod with the package that authors it.
+
+    A Panther package is a root mod plus nested component mods, each with its
+    own ModID. New Horizons' menu lives in a `new_horizons_buildmenu` component
+    inside the `NewHorizons` package, so matching the source mod by ModID alone
+    would miss it. Any mod folder under the source mod's folder inherits the
+    source ModID as `package_mod`.
+    """
+    sources = {
+        str(entry.get("source_mod"))
+        for entry in registry.get("regions", {}).values()
+        if isinstance(entry, dict)
+        and entry.get("kind") == "modded"
+        and entry.get("source_mod")
+    }
+    roots: dict[str, str] = {}
+    for mod in mods:
+        if mod["mod_id"] in sources:
+            roots[mod["mod_id"]] = str(mod["path"]).rstrip(os.sep)
+    ordered = sorted(roots.items(), key=lambda item: len(item[1]), reverse=True)
+
+    for mod in mods:
+        path = str(mod["path"])
+        package = mod["mod_id"]
+        for source, root in ordered:
+            if path == root or path.startswith(root + os.sep):
+                package = source
+                break
+        mod["package_mod"] = package
+
+
+def scan(
+    registry: dict,
+    assets_path: str | Path,
+    roots: list[str | Path],
+    include_disabled: bool = False,
+    cache: dict | None = None,
+) -> dict:
+    assets_path = Path(assets_path)
+    if not assets_path.is_file():
+        raise ScanError(f"vanilla assets.xml not found: {assets_path}")
+    root_paths = [Path(root) for root in roots]
+    if not root_paths:
+        raise ScanError("no mod folders to scan")
+
+    vanilla_categories, names, menu_regions = load_vanilla(assets_path)
+    if not menu_regions:
+        raise ScanError(
+            f"{assets_path} has no ConstructionMenu (25000035); is it the vanilla assets.xml?"
+        )
+
+    mods, discover_warnings = discover_mods(root_paths)
+    mods, dedupe_warnings = dedupe_mods(mods)
+    selected = mods if include_disabled else [mod for mod in mods if not mod["disabled"]]
+    assign_packages(selected, registry)
+    ops, parse_warnings = collect_ops(selected)
+
+    definitions: dict[str, dict] = {}
+    for op in ops:
+        for asset in op["assets"]:
+            definitions.setdefault(asset["guid"], asset)
+
+    ctx = build_context(registry, menu_regions, vanilla_categories, cache)
+    attach_modded_menus(ops, ctx)
+    (session_sets, base_sets, details), removed, attribute_warnings = attribute(
+        ops, definitions, vanilla_categories, names, ctx
+    )
+
+    warnings = (
+        discover_warnings
+        + dedupe_warnings
+        + parse_warnings
+        + attribute_warnings
+    )
+
+    regions_out: dict[str, dict] = {}
+    for key in ctx["region_keys"]:
+        info = ctx["regions"][key]
+        preset = info["preset_items"]
+        curated = info["curated_items"]
+        scanned = base_sets.get(key, {})
+        kind = info["kind"]
+        source = info["source_mod"]
+
+        # The scan contributes everything it attributes to this region that
+        # the preset membership does not already enumerate. A curated GUID the
+        # scan can now see is pruned from `curated` on write, so each GUID is
+        # enumerated once per region.
+        contribution = {
+            guid: rec for guid, rec in scanned.items() if guid not in preset
+        }
+        already_in_preset = {
+            guid: rec for guid, rec in scanned.items() if guid in preset
+        }
+        from_scan = sorted(contribution, key=int)
+        menu_items = sorted(set(preset) | set(from_scan) | set(curated), key=int)
+
+        if kind == "modded":
+            # The defining mod's own menu fills a modded region. When it is not
+            # in the scanned roots the prior completeness state stands.
+            defining_seen = any(
+                rec["source_mod"] == source for rec in scanned.values()
+            )
+            if defining_seen:
+                menu_items_complete = True
+            else:
+                menu_items_complete = info["menu_items_complete"] and bool(menu_items)
+        else:
+            menu_items_complete = info["menu_items_complete"]
+
+        regions_out[key] = {
+            "menu_key": info["menu_key"],
+            "display_name": info["display_name"],
+            "kind": kind,
+            "region_asset": info["region_asset"],
+            "source_mod": source,
+            "has_sessions": any(s["region"] == key for s in ctx["sessions"]),
+            "menu_items": menu_items,
+            "menu_items_count": len(menu_items),
+            "menu_items_complete": menu_items_complete,
+            "from_preset": sorted(preset, key=int),
+            "from_scan": from_scan,
+            "from_scan_count": len(from_scan),
+            "from_preset_count": len(preset),
+            "curated": sorted(curated, key=int),
+            "curated_count": len(curated),
+            "from_scan_detail": [contribution[g] for g in from_scan],
+            "already_in_preset": sorted(already_in_preset, key=int),
+            "by_mod": _by_mod(contribution),
+        }
+
+    sessions_out: dict[str, dict] = {}
+    for session in ctx["sessions"]:
+        guid = session["session_guid"]
+        declared = session["categories"] | session["items"]
+        scanned = session_sets.get(guid, {})
+        additions = {g: rec for g, rec in scanned.items() if g not in declared}
+        declared_seen = {g: rec for g, rec in scanned.items() if g in declared}
+        sessions_out[guid] = {
+            "session_name": session["session_name"],
+            "mod_id": session["mod_id"],
+            "region": session["region"],
+            "session_additions": sorted(additions, key=int),
+            "session_additions_detail": [additions[g] for g in sorted(additions, key=int)],
+            "already_declared": sorted(declared_seen, key=int),
+            "by_mod": _by_mod(additions),
+        }
+
+    return {
+        "schema_version": SCHEMA_VERSION,
+        "assets": str(assets_path),
+        "roots": [str(root) for root in root_paths],
+        "region_keys": list(ctx["region_keys"]),
+        "mods": [
+            {
+                "mod_id": mod["mod_id"],
+                "version": mod["version"],
+                "name": mod["name"],
+                "path": str(mod["path"]),
+                "root": str(mod["root"]),
+                "enabled": not mod["disabled"],
+            }
+            for mod in mods
+        ],
+        "regions": regions_out,
+        "sessions": sessions_out,
+        "removed": removed,
+        "warnings": warnings,
+        "details": details,
+    }
+
+
+def _by_mod(records: dict[str, dict]) -> dict[str, list[str]]:
+    grouped: dict[str, list[str]] = {}
+    for guid, record in records.items():
+        grouped.setdefault(record["source_mod"], []).append(guid)
+    return {
+        mod: sorted(guids, key=int) for mod, guids in sorted(grouped.items())
+    }
+
+
+# ---------------------------------------------------------------------------
+# Region presets and scanner output
+
+
+REGIONS_DIR_NAME = "regions"
+MODS_DIR_NAME = "mods"
+
+
+def default_regions_dir(registry_path: str | Path) -> Path:
+    """The hand-maintained per-region files beside a registry."""
+    return Path(registry_path).parent / REGIONS_DIR_NAME
+
+
+def default_mods_dir(registry_path: str | Path) -> Path:
+    """The scanner-output files beside a registry."""
+    return Path(registry_path).parent / MODS_DIR_NAME
+
+
+def _as_guid_list(raw: object) -> list[str]:
+    values: set[str] = set()
+    if isinstance(raw, list):
+        for item in raw:
+            text = as_digits(item)
+            if text:
+                values.add(text)
+    return sorted(values, key=int)
+
+
+def load_region_presets(regions_dir: object) -> dict:
+    """A cache-shaped view of the region files for `scan()`.
+
+    `scan()` only needs each region's `from_preset` (the hand-maintained
+    `base_items`) and `curated` so it can subtract them from the scanned
+    contribution. Region metadata and sessions come from the merged registry.
+    """
+    cache = {"schema_version": SCHEMA_VERSION, "regions": {}}
+    folders = (
+        regions_dir
+        if isinstance(regions_dir, (list, tuple))
+        else [regions_dir]
+    )
+    for folder in folders:
+        path_dir = Path(folder)
+        if not path_dir.is_dir():
+            continue
+        for path in sorted(path_dir.glob("*.json")):
+            try:
+                data = json.loads(path.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError):
+                continue
+            if not isinstance(data, dict):
+                continue
+            key = str(data.get("menu_key") or path.stem).strip()
+            cache["regions"][key] = {
+                "from_preset": _as_guid_list(data.get("base_items", [])),
+                "from_scan": [],
+                "curated": _as_guid_list(data.get("curated", [])),
+            }
+    return cache
+
+
+def build_mod_files(result: dict) -> dict[str, dict]:
+    """Group each region's scanned contribution by its source mod.
+
+    `from_scan_detail` already excludes the region's preset and carries the
+    per-item `source_mod` and `source_file`, so this is a straight regroup.
+    The session-owned items are not here at all: `scan()` attributed them to
+    a session, never to a region.
+    """
+    metadata = {mod["mod_id"]: mod for mod in result.get("mods", [])}
+    region_order = list(result.get("region_keys", []))
+    files: dict[str, dict] = {}
+    for key in region_order:
+        region = result["regions"].get(key, {})
+        for record in region.get("from_scan_detail", []):
+            guid = as_digits(record.get("guid"))
+            mod_id = str(record.get("source_mod") or "").strip()
+            if not guid or not mod_id:
+                continue
+            meta = metadata.get(mod_id, {})
+            entry = files.setdefault(
+                mod_id,
+                {
+                    "mod_id": mod_id,
+                    "version": str(meta.get("version", "0")),
+                    "regions": {},
+                    "provenance": {},
+                },
+            )
+            region_list = entry["regions"].setdefault(key, [])
+            if guid not in region_list:
+                region_list.append(guid)
+            entry["provenance"][guid] = str(
+                record.get("source_file")
+                or meta.get("path")
+                or mod_id
+            )
+    for entry in files.values():
+        ordered_regions: dict[str, list[str]] = {}
+        for key in region_order:
+            if key in entry["regions"]:
+                ordered_regions[key] = sorted(entry["regions"][key], key=int)
+        for key in sorted(entry["regions"]):
+            if key not in ordered_regions:
+                ordered_regions[key] = sorted(entry["regions"][key], key=int)
+        entry["regions"] = ordered_regions
+        entry["provenance"] = dict(
+            sorted(entry["provenance"].items(), key=lambda item: int(item[0]))
+        )
+    return dict(sorted(files.items()))
+
+
+def _mod_file_name(mod_id: str) -> str:
+    safe = re.sub(r"[^A-Za-z0-9_]", "_", mod_id)
+    return f"{safe}.json"
+
+
+def render_mod_files(result: dict) -> dict[str, str]:
+    """Serialise one scanner file per source mod, deterministically."""
+    rendered: dict[str, str] = {}
+    for entry in build_mod_files(result).values():
+        data = {
+            "mod_id": entry["mod_id"],
+            "version": entry["version"],
+            "regions": entry["regions"],
+            "provenance": entry["provenance"],
+        }
+        rendered[_mod_file_name(entry["mod_id"])] = (
+            json.dumps(data, indent=2, ensure_ascii=False) + "\n"
+        )
+    return rendered
+
+
+def write_mod_files(
+    mods_dir: str | Path, result: dict, prune: bool = True
+) -> list[str]:
+    """Write `configs/mods/*.json`, one file per source mod.
+
+    A file that no longer appears in the attribution is removed when it looks
+    scanner-generated (it carries a `mod_id`), so a removed provider drops its
+    items. Hand-authored files without a `mod_id` are never touched.
+    """
+    folder = Path(mods_dir)
+    folder.mkdir(parents=True, exist_ok=True)
+    rendered = render_mod_files(result)
+    messages: list[str] = []
+    for name in sorted(rendered):
+        path = folder / name
+        text = rendered[name]
+        try:
+            previous = path.read_text(encoding="utf-8")
+        except OSError:
+            previous = None
+        if previous != text:
+            path.write_text(text, encoding="utf-8")
+            messages.append(f"wrote mod file {path}")
+    if prune:
+        for path in sorted(folder.glob("*.json")):
+            if path.name in rendered:
+                continue
+            try:
+                data = json.loads(path.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError):
+                continue
+            if isinstance(data, dict) and "mod_id" in data:
+                path.unlink()
+                messages.append(f"removed stale mod file {path}")
+    if not messages:
+        messages.append(f"mod files under {folder} are already up to date")
+    return messages
+
+
+def default_fragment_dirs(registry_path: str | Path) -> list[Path]:
+    """The session-fragment folder beside a registry: `<dir>/sessions`."""
+    return [Path(registry_path).parent / "sessions"]
+
+
+def apply_to_fragments(sessions_dir: object, result: dict) -> dict[Path, str]:
+    """Render every fragment whose `session_additions` changed.
+
+    The base registry holds no session descriptors once fragments are in use,
+    so the modder's fragment is the source of truth for `session_additions`.
+    Only that field is replaced; the rest of the fragment is re-serialised with
+    the same pretty-print the registry uses, so an unchanged fragment is
+    byte-identical and is not returned here.
+    """
+    directories = (
+        sessions_dir
+        if isinstance(sessions_dir, (list, tuple))
+        else [sessions_dir]
+    )
+    scanned_sessions = result.get("sessions", {})
+    changed: dict[Path, str] = {}
+    for directory in directories:
+        folder = Path(directory)
+        if not folder.is_dir():
+            continue
+        for path in sorted(folder.glob("*.json")):
+            try:
+                data = json.loads(path.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError):
+                continue
+            if not isinstance(data, dict):
+                continue
+            guid = as_digits(data.get("session_guid"))
+            scanned = scanned_sessions.get(guid or "", {})
+            additions = list(scanned.get("session_additions", []))
+            if data.get("session_additions") == additions:
+                continue
+            data["session_additions"] = additions
+            changed[path] = json.dumps(data, indent=2, ensure_ascii=False) + "\n"
+    return changed
+
+
+def write_scan_outputs(
+    registry_path: str | Path,
+    result: dict,
+    mods_dir: str | Path | None = None,
+) -> str:
+    """Write the scanner output: one mods file per source mod.
+
+    The base registry, the region files and the session fragments are never
+    written here. Region `curated` is hand-maintained, so the scanner does not
+    prune it. A session fragment's `session_additions` is a separate write
+    (`apply_to_fragments`) and is not part of this attribution job.
+    """
+    path = Path(registry_path)
+    if mods_dir is None:
+        mods_dir = default_mods_dir(path)
+    return "\n".join(write_mod_files(mods_dir, result))
+
+
+# ---------------------------------------------------------------------------
+# Reporting
+
+
+def render_report(result: dict, registry_path: str | None) -> str:
+    out: list[str] = []
+    out.append("Session Based Regions - installed-mod scan (offline, read-only)")
+    if registry_path:
+        out.append(f"registry: {registry_path}")
+    out.append(f"assets: {result['assets']}")
+    out.append(f"roots: {len(result['roots'])}")
+    enabled = sum(1 for mod in result["mods"] if mod["enabled"])
+    out.append(f"mods discovered: {len(result['mods'])} ({enabled} enabled)")
+    out.append("")
+
+    for key, region in result["regions"].items():
+        tag = "" if region["has_sessions"] else "  [no session in this region]"
+        source = (
+            f", source mod {region['source_mod']}"
+            if region.get("source_mod")
+            else f", region asset {region['region_asset']}"
+        )
+        out.append(
+            f"{key} [{region['kind']}] ({region['display_name']}){source}{tag}: "
+            f"{region['from_preset_count']} preset + "
+            f"{region['from_scan_count']} scanned + "
+            f"{region['curated_count']} curated "
+            f"= {region['menu_items_count']} menu items"
+        )
+        for record in region["from_scan_detail"]:
+            out.append(
+                f"  + {record['name'] or '(unnamed)'} ({record['guid']}) "
+                f"from {record['source_mod']} - {record['reason']}"
+            )
+        if region["already_in_preset"]:
+            out.append(
+                f"  already in preset (skipped): "
+                f"{len(region['already_in_preset'])}"
+            )
+    out.append("")
+
+    for guid, session in result["sessions"].items():
+        out.append(
+            f"{session['session_name']} ({guid}) - region {session['region']}, "
+            f"mod {session['mod_id']}"
+        )
+        out.append(f"  scanned additions: {len(session['session_additions'])}")
+        for record in session["session_additions_detail"]:
+            out.append(
+                f"  + {record['name'] or '(unnamed)'} ({record['guid']}) "
+                f"from {record['source_mod']} - {record['reason']}"
+            )
+        if session["already_declared"]:
+            out.append(
+                f"  attributed but already declared by the session (skipped): "
+                f"{len(session['already_declared'])}"
+            )
+    out.append("")
+
+    if result["removed"]:
+        out.append(f"removals seen (not applied; locking an extra item is harmless): "
+                   f"{len(result['removed'])}")
+    out.append(f"warnings: {len(result['warnings'])}")
+    for warning in result["warnings"]:
+        out.append(f"  - {warning}")
+    return "\n".join(out).rstrip() + "\n"
+
+
+# ---------------------------------------------------------------------------
+# CLI
+
+
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
+    parser.add_argument("--registry", default=str(DEFAULT_REGISTRY))
+    parser.add_argument("--assets", default=str(DEFAULT_ASSETS))
+    parser.add_argument("--game-dir", help="Anno 1800 install; <game-dir>/mods is scanned")
+    parser.add_argument("--mods-root", action="append", help="Extra mod folder; repeatable")
+    parser.add_argument("--documents", help="Documents/Anno 1800/mods folder")
+    parser.add_argument("--modio", help="mod.io mods folder")
+    parser.add_argument("--no-autodetect", action="store_true",
+                        help="Only scan the folders you pass")
+    parser.add_argument("--include-disabled", action="store_true")
+    parser.add_argument("--json", action="store_true", help="Print the JSON report")
+    parser.add_argument(
+        "--write",
+        action="store_true",
+        help="Write configs/mods/*.json and session_additions to the fragments",
+    )
+    parser.add_argument("--strict", action="store_true",
+                        help="Exit 1 when there are warnings")
+    return parser.parse_args(argv)
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = parse_args(argv)
+    try:
+        registry_path = Path(args.registry)
+        try:
+            # The base registry carries no regions or sessions: merge the
+            # region files and the session fragments so attribution and the
+            # session-owned exclusion see the whole build.
+            registry = generate.load_registry_data(registry_path)
+        except generate.PolicyError as error:
+            raise ScanError(str(error))
+
+        cache = load_region_presets(default_regions_dir(registry_path))
+
+        roots, missing = resolve_roots(
+            args.game_dir,
+            mods_root=args.mods_root,
+            documents=args.documents,
+            modio=args.modio,
+            autodetect=not args.no_autodetect,
+        )
+        if not roots:
+            raise ScanError(
+                "no mod folders found. Pass --game-dir and/or --mods-root."
+            )
+        result = scan(
+            registry,
+            args.assets,
+            roots,
+            include_disabled=args.include_disabled,
+            cache=cache,
+        )
+        for path in missing:
+            result["warnings"].append(f"mod folder not found: {path}")
+
+        if args.write:
+            message = write_scan_outputs(registry_path, result)
+            if args.json:
+                print(json.dumps(result, indent=2))
+            else:
+                print(render_report(result, str(registry_path)), end="")
+            print(message)
+        elif args.json:
+            print(json.dumps(result, indent=2))
+        else:
+            print(render_report(result, str(registry_path)), end="")
+    except ScanError as error:
+        print(f"error: {error}", file=sys.stderr)
+        return 2
+    if args.strict and result["warnings"]:
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,360 @@
+"""Offline tests for per-session fragments, validation and allocation safety.
+
+Run directly:
+  python3 -B -I tests/test_fragments.py -v
+
+Nothing here reads the game install, writes the committed registry or launches
+the game. Every temporary registry and fragment lives in a temp directory.
+"""
+
+import argparse
+import contextlib
+import io
+import json
+import shutil
+import sys
+import tempfile
+import unittest
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+import emit  # noqa: E402
+import generate  # noqa: E402
+import scan  # noqa: E402
+
+REGISTRY = ROOT / "configs" / "registry.json"
+SESSIONS = ROOT / "configs" / "sessions"
+FIXTURE_SESSIONS = ROOT / "tests" / "fixtures" / "sessions"
+CANARY = ROOT / "tests" / "fixtures" / "canary"
+CANARY_BROKEN = ROOT / "tests" / "fixtures" / "canary_broken"
+REAL_FRAGMENT = SESSIONS / "land_of_harvests.json"
+
+
+def merged(dirs):
+    """Load the registry merged with the given fragment folders."""
+    return generate.load_registry_data(REGISTRY, sessions_dir=dirs)
+
+
+def plan(dirs, include_placeholders=False):
+    data = merged(dirs)
+    policy = generate.build_policy(data, source=str(REGISTRY))
+    return data, policy, emit.plan_emission(
+        data, policy,
+        include_placeholders=include_placeholders,
+        vanilla_guids=set(),
+    )
+
+
+class FragmentShapeTest(unittest.TestCase):
+    def test_the_real_fragment_is_one_descriptor_with_no_runtime_state(self):
+        entry = json.loads(REAL_FRAGMENT.read_text(encoding="utf-8"))
+        self.assertEqual(set(entry), set(generate.SESSION_FIELDS))
+        for banned in ("guid_library", "lua", "trigger", "items_to_hide"):
+            self.assertNotIn(banned, entry)
+        self.assertEqual(entry["session_guid"], "2001202000")
+        self.assertEqual(entry["script_prefix"], "loh")
+        self.assertEqual(entry["guid_range"],
+                         {"start": "2001202006", "end": "2001202019"})
+
+    def test_modder_folder_carries_the_real_fragment_only(self):
+        json_files = sorted(p.name for p in SESSIONS.glob("*.json"))
+        self.assertEqual(json_files, ["land_of_harvests.json"])
+        for path in SESSIONS.glob("*.json"):
+            text = path.read_text(encoding="utf-8")
+            self.assertNotIn("9990000", text)
+
+    def test_default_build_is_one_session_with_the_expected_tables(self):
+        _data, policy, emission = plan([SESSIONS])
+        self.assertEqual(len(policy.sessions), 1)
+        marudia = policy.sessions[0]
+        self.assertEqual(len(emission.outputs), 16)
+        xml = emission.outputs["data/config/export/main/asset/assets.xml"]
+        root = ET.fromstring(xml)
+        guids = {
+            (node.findtext("GUID") or "").strip()
+            for node in root.iter("Standard")
+        }
+        self.assertEqual(len(guids), 16)
+        self.assertIn("2001202006", guids)
+        self.assertEqual(len(policy.hide_set(marudia)), 184)
+        self.assertEqual(len(marudia.content_items), 87)
+        self.assertEqual(len(marudia.progression_items), 13)
+        self.assertEqual(len(marudia.always_on_entry), 11)
+        self.assertEqual(len(marudia.forced_content), 63)
+
+    def test_two_default_emissions_are_byte_identical(self):
+        first = plan([SESSIONS])[2].outputs
+        second = plan([SESSIONS])[2].outputs
+        self.assertEqual(sorted(first), sorted(second))
+        for rel in first:
+            self.assertEqual(first[rel], second[rel], rel)
+
+
+class MergeValidationTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.dir = Path(self.tmp.name)
+
+    def write(self, name, entry):
+        path = self.dir / name
+        path.write_text(json.dumps(entry, indent=2) + "\n", encoding="utf-8")
+        return path
+
+    def canary_entry(self):
+        return json.loads(
+            (CANARY / "canary_second_session.json").read_text(encoding="utf-8"))
+
+    def test_duplicate_session_guid_names_both_files(self):
+        first = self.canary_entry()
+        second = self.canary_entry()
+        second["script_prefix"] = "canary_other"
+        self.write("a_good.json", first)
+        self.write("b_duplicate.json", second)
+        with self.assertRaises(generate.PolicyError) as caught:
+            merged([SESSIONS, self.dir])
+        message = str(caught.exception)
+        self.assertIn("duplicate session_guid 2001229000", message)
+        self.assertIn("a_good.json", message)
+        self.assertIn("b_duplicate.json", message)
+
+    def test_duplicate_script_prefix_names_both_files(self):
+        first = self.canary_entry()
+        second = self.canary_entry()
+        second["session_guid"] = "2001229004"
+        second["guid_range"] = {"start": "2001229005", "end": "2001229009"}
+        second["categories"] = ["2001229040"]
+        second["items"] = []
+        second["content_items"] = ["2001229041"]
+        second["progression_items"] = []
+        self.write("a_good.json", first)
+        self.write("b_duplicate.json", second)
+        with self.assertRaises(generate.PolicyError) as caught:
+            merged([SESSIONS, self.dir])
+        message = str(caught.exception)
+        self.assertIn("duplicate script_prefix 'canary'", message)
+        self.assertIn("a_good.json", message)
+        self.assertIn("b_duplicate.json", message)
+
+    def test_unknown_field_is_rejected_with_file_and_field(self):
+        entry = self.canary_entry()
+        entry["itemz"] = ["2001229099"]
+        path = self.write("typo.json", entry)
+        with self.assertRaises(generate.PolicyError) as caught:
+            merged([SESSIONS, self.dir])
+        message = str(caught.exception)
+        self.assertIn(str(path), message)
+        self.assertIn("itemz", message)
+
+    def test_every_error_is_reported_not_only_the_first(self):
+        entry = self.canary_entry()
+        entry["itemz"] = ["2001229099"]
+        entry["content_items"] = ["2001229020"]
+        entry["progression_items"] = ["2001229098"]
+        path = self.write("many_errors.json", entry)
+        with self.assertRaises(generate.PolicyError) as caught:
+            merged([SESSIONS, self.dir])
+        message = str(caught.exception)
+        self.assertIn(str(path), message)
+        self.assertIn("itemz", message)
+        self.assertIn("progression_items", message)
+
+    def test_a_fragment_is_validated_against_the_registry_regions(self):
+        entry = self.canary_entry()
+        entry["region"] = "Nowhere"
+        path = self.write("bad_region.json", entry)
+        with self.assertRaises(generate.PolicyError) as caught:
+            merged([SESSIONS, self.dir])
+        message = str(caught.exception)
+        self.assertIn(str(path), message)
+        self.assertIn("bad_region.json", message)
+        self.assertIn("Nowhere", message)
+
+    def test_bad_json_names_the_file(self):
+        path = self.dir / "not_json.json"
+        path.write_text("{ this is not json", encoding="utf-8")
+        with self.assertRaises(generate.PolicyError) as caught:
+            merged([SESSIONS, self.dir])
+        self.assertIn(str(path), str(caught.exception))
+        self.assertIn("not valid JSON", str(caught.exception))
+
+
+class CanaryTest(unittest.TestCase):
+    def test_a_good_canary_emits_alongside_the_real_session(self):
+        _data, policy, emission = plan([SESSIONS, CANARY])
+        self.assertEqual(
+            sorted(s.session_guid for s in policy.sessions),
+            ["2001202000", "2001229000"],
+        )
+        xml = emission.outputs["data/config/export/main/asset/assets.xml"]
+        root = ET.fromstring(xml)
+        self.assertEqual(len(root.findall("ModOp")), 17)
+        guids = {
+            (node.findtext("GUID") or "").strip()
+            for node in root.iter("Standard")
+        }
+        self.assertEqual(len(guids), 17)
+        self.assertIn(emission.allocation["apply:2001229000"], guids)
+        self.assertTrue(
+            2001229001 <= int(emission.allocation["apply:2001229000"]) <= 2001229009
+        )
+
+    def test_a_bad_canary_fails_only_itself(self):
+        # The good build is unchanged. Adding the deliberately broken fixture
+        # fails the whole build with the broken file named, and never names the
+        # good fragment.
+        good = plan([SESSIONS, CANARY])[2].outputs
+        with self.assertRaises(generate.PolicyError) as caught:
+            merged([SESSIONS, CANARY, CANARY_BROKEN])
+        message = str(caught.exception)
+        self.assertIn("canary_broken_session.json", message)
+        self.assertNotIn("land_of_harvests.json", message)
+        self.assertNotIn("canary_second_session.json", message)
+        # Recomputing the good build after the failure is byte-identical.
+        again = plan([SESSIONS, CANARY])[2].outputs
+        self.assertEqual(good, again)
+
+
+class ScanFragmentWriteTest(unittest.TestCase):
+    def test_scan_writes_session_additions_into_the_fragment(self):
+        with tempfile.TemporaryDirectory() as raw:
+            folder = Path(raw)
+            fragment = folder / REAL_FRAGMENT.name
+            shutil.copyfile(REAL_FRAGMENT, fragment)
+            result = {
+                "sessions": {
+                    "2001202000": {"session_additions": ["2001229070"]}
+                }
+            }
+            changed = scan.apply_to_fragments(folder, result)
+            self.assertEqual(list(changed), [fragment])
+            self.assertIn("2001229070", changed[fragment])
+            self.assertNotIn("2001229070",
+                             fragment.read_text(encoding="utf-8"))
+            fragment.write_text(changed[fragment], encoding="utf-8")
+            written = json.loads(fragment.read_text(encoding="utf-8"))
+            self.assertEqual(written["session_additions"], ["2001229070"])
+            self.assertNotIn("guid_library", written)
+
+    def test_scan_leaves_an_unchanged_fragment_alone(self):
+        with tempfile.TemporaryDirectory() as raw:
+            folder = Path(raw)
+            fragment = folder / REAL_FRAGMENT.name
+            shutil.copyfile(REAL_FRAGMENT, fragment)
+            changed = scan.apply_to_fragments(
+                folder, {"sessions": {"2001202000": {"session_additions": []}}})
+            self.assertEqual(changed, {})
+
+
+class AllocationSafetyTest(unittest.TestCase):
+    def base(self, dirs=(SESSIONS,)):
+        data = merged(list(dirs))
+        return data, generate.build_policy(data, source=str(REGISTRY))
+
+    def test_two_sessions_cannot_claim_one_apply_guid(self):
+        data, policy = self.base()
+        # Marudia's apply trigger is pinned at 2001202006. A second session
+        # whose one-slot range is the same GUID cannot allocate it.
+        extra = {
+            "mod_id": "collision_mod",
+            "mod_name": "Collision",
+            "session_guid": "2001229060",
+            "session_name": "Collision",
+            "region": "Colony01",
+            "script_prefix": "collision",
+            "guid_range": {"start": "2001202006", "end": "2001202006"},
+            "categories": ["2001229061"],
+            "items": [],
+            "keep_unlocked": [],
+            "placeholder": False,
+            "session_additions": [],
+            "content_items": ["2001229062"],
+            "progression_items": [],
+            "always_on_entry": [],
+        }
+        data["sessions"].append(extra)
+        policy = generate.build_policy(data, source=str(REGISTRY))
+        with self.assertRaises(emit.EmitError):
+            emit.plan_emission(data, policy, vanilla_guids=set())
+
+    def test_a_retired_key_is_not_reallocated(self):
+        data, policy = self.base()
+        library = data["guid_library"]
+        # Free the live apply slot, then retire the GUID it used to hold.
+        del library["allocations"]["apply:2001202000"]
+        library["retired"] = {"apply:old_marudia": "2001202006"}
+        emission = emit.plan_emission(data, policy, vanilla_guids=set())
+        chosen = int(emission.allocation["apply:2001202000"])
+        self.assertNotEqual(chosen, 2001202006)
+        self.assertEqual(chosen, 2001202007)
+        self.assertEqual(
+            data["guid_library"]["retired"]["apply:old_marudia"], "2001202006")
+
+    def test_a_stale_live_allocation_is_automatically_retired(self):
+        data, policy = self.base()
+        data["guid_library"]["allocations"]["obsolete:hide"] = "2001229975"
+        emission = emit.plan_emission(data, policy, vanilla_guids=set())
+        retired = data["guid_library"]["retired"]
+        self.assertEqual(retired["obsolete:hide"], "2001229975")
+        self.assertNotIn("obsolete:hide", data["guid_library"]["allocations"])
+        emitted_guids = {
+            value for value in emission.allocation.values()
+        }
+        self.assertNotIn("2001229975", emitted_guids)
+
+    def test_the_generic_anchor_is_independent_of_merge_order(self):
+        data, policy = self.base([SESSIONS, CANARY])
+        first = emit.anchor_session(policy.sessions)
+        reversed_sessions = list(reversed(policy.sessions))
+        self.assertEqual(first, emit.anchor_session(reversed_sessions))
+        self.assertEqual(first, "2001202000")
+
+    def test_the_ledger_is_written_to_the_base_registry_not_the_fragment(self):
+        with tempfile.TemporaryDirectory() as raw:
+            temp = Path(raw)
+            registry_copy = temp / "registry.json"
+            shutil.copyfile(REGISTRY, registry_copy)
+            # The base registry carries no regions; the data files sit beside
+            # it, so copy them next to the temporary registry too.
+            shutil.copytree(ROOT / "configs" / "regions", temp / "regions")
+            shutil.copytree(ROOT / "configs" / "mods", temp / "mods")
+            sessions_copy = temp / "sessions"
+            sessions_copy.mkdir()
+            fragment_copy = sessions_copy / REAL_FRAGMENT.name
+            shutil.copyfile(REAL_FRAGMENT, fragment_copy)
+            fragment_before = fragment_copy.read_text(encoding="utf-8")
+            registry_before = registry_copy.read_text(encoding="utf-8")
+            out = temp / "out"
+
+            args = argparse.Namespace(
+                registry=str(registry_copy),
+                out=str(out),
+                include_placeholders=False,
+                dry_run=False,
+                no_write_registry=True,
+                vanilla_index=str(temp / "missing-vanilla-index.json"),
+            )
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(emit.run(args), 0)
+            self.assertEqual(registry_copy.read_text(encoding="utf-8"),
+                             registry_before)
+            self.assertEqual(fragment_copy.read_text(encoding="utf-8"),
+                             fragment_before)
+
+            args.no_write_registry = False
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(emit.run(args), 0)
+            written = json.loads(registry_copy.read_text(encoding="utf-8"))
+            self.assertIn(
+                "apply:2001202000", written["guid_library"]["allocations"])
+            self.assertEqual(fragment_copy.read_text(encoding="utf-8"),
+                             fragment_before)
+            fragment = json.loads(fragment_copy.read_text(encoding="utf-8"))
+            self.assertNotIn("guid_library", fragment)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
