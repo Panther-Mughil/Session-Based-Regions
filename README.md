@@ -583,8 +583,9 @@ reconciliation).
 
 Every emitted script writes one startup line to `logs/sbr.log`:
 `script=<name> | build=0.1.0 | sessions=<n> | registry=<hash>`. The hash is a
-digest of the merged registry the build was emitted from (base registry plus
-every `configs/sessions/*.json`). In the current emit it is `e7648123`; it is
+digest of the merged registry the build was emitted from (the base registry,
+the `configs/regions/*.json` files and every `configs/sessions/*.json`). In
+the current emit it is `efa9a5d0`; it is
 not a schema version, and it changes whenever the merged registry does.
 
 **Dependency direction.** SBR is the shared library: its `ModDependencies` and

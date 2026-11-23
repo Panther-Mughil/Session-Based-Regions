@@ -3,7 +3,7 @@
   "kind": "vanilla",
   "region_asset": "5000000",
   "source_mod": null,
-  "display_name": "Old World (Moderate)",
+  "display_name": "Moderate",
   "base_items": [
     "403",
     "538",
@@ -167,11 +167,11 @@
   "vanilla_sessions": [
     {
       "guid": "180023",
-      "name": "Europe_Session (Old World)"
+      "name": "Old World"
     },
     {
       "guid": "110934",
-      "name": "SunkenTreasures_Session (Cape Trelawney)"
+      "name": "Cape Trelawney"
     }
   ]
 }

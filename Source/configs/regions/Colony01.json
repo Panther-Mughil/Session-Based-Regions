@@ -3,7 +3,7 @@
   "kind": "vanilla",
   "region_asset": "5000001",
   "source_mod": null,
-  "display_name": "New World (Colony01)",
+  "display_name": "Colony01",
   "base_items": [
     "632",
     "692",
@@ -144,7 +144,7 @@
   "vanilla_sessions": [
     {
       "guid": "180025",
-      "name": "SouthAmerica_Session (New World)"
+      "name": "New World"
     }
   ]
 }

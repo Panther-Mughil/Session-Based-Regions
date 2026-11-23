@@ -96,18 +96,18 @@ local MARKER_AGE = 21600
 local NAMED_SESSIONS = { 180023, 180025, 112132, 180045, 110934 }
 local KNOWN_SESSIONS = {
     [2001202000] = { name = "Marudia" },
-    [180023] = { name = "Europe_Session (Old World)" },
-    [180025] = { name = "SouthAmerica_Session (New World)" },
-    [112132] = { name = "African_Session (Enbesa)" },
-    [180045] = { name = "Arctic Session" },
-    [110934] = { name = "SunkenTreasures_Session (Cape Trelawney)" },
+    [180023] = { name = "Old World" },
+    [180025] = { name = "New World" },
+    [112132] = { name = "Enbesa" },
+    [180045] = { name = "Arctic" },
+    [110934] = { name = "Cape Trelawney" },
 }
 
 -- Startup line identity. BUILD and REGISTRY_HASH come from the registry at
 -- emit time; SESSION_COUNT is the number of real sessions in the build.
 local BUILD = "0.1.0"
 local SESSION_COUNT = 1
-local REGISTRY_HASH = "e7648123"
+local REGISTRY_HASH = "efa9a5d0"
 
 local fails = {}
 

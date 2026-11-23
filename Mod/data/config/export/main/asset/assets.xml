@@ -6,7 +6,7 @@
             <Values>
                 <Standard>
                     <GUID>2001229960</GUID>
-                    <Name>Restore Session Based Regions in Europe_Session (Old World)</Name>
+                    <Name>Restore Session Based Regions in Old World</Name>
                 </Standard>
                 <Trigger>
                     <TriggerCondition>
@@ -81,7 +81,7 @@
             <Values>
                 <Standard>
                     <GUID>2001229961</GUID>
-                    <Name>Restore Session Based Regions in SouthAmerica_Session (New World)</Name>
+                    <Name>Restore Session Based Regions in New World</Name>
                 </Standard>
                 <Trigger>
                     <TriggerCondition>
@@ -156,7 +156,7 @@
             <Values>
                 <Standard>
                     <GUID>2001229962</GUID>
-                    <Name>Restore Session Based Regions in African_Session (Enbesa)</Name>
+                    <Name>Restore Session Based Regions in Enbesa</Name>
                 </Standard>
                 <Trigger>
                     <TriggerCondition>
@@ -231,7 +231,7 @@
             <Values>
                 <Standard>
                     <GUID>2001229963</GUID>
-                    <Name>Restore Session Based Regions in Arctic Session</Name>
+                    <Name>Restore Session Based Regions in Arctic</Name>
                 </Standard>
                 <Trigger>
                     <TriggerCondition>
@@ -306,7 +306,7 @@
             <Values>
                 <Standard>
                     <GUID>2001229964</GUID>
-                    <Name>Restore Session Based Regions in SunkenTreasures_Session (Cape Trelawney)</Name>
+                    <Name>Restore Session Based Regions in Cape Trelawney</Name>
                 </Standard>
                 <Trigger>
                     <TriggerCondition>
@@ -381,7 +381,7 @@
             <Values>
                 <Standard>
                     <GUID>2001229965</GUID>
-                    <Name>Restore Session Based Regions in creative (Europe_Session (Old World))</Name>
+                    <Name>Restore Session Based Regions in creative (Old World)</Name>
                 </Standard>
                 <Trigger>
                     <TriggerCondition>
@@ -454,7 +454,7 @@
             <Values>
                 <Standard>
                     <GUID>2001229966</GUID>
-                    <Name>Restore Session Based Regions in creative (SouthAmerica_Session (New World))</Name>
+                    <Name>Restore Session Based Regions in creative (New World)</Name>
                 </Standard>
                 <Trigger>
                     <TriggerCondition>
@@ -527,7 +527,7 @@
             <Values>
                 <Standard>
                     <GUID>2001229967</GUID>
-                    <Name>Restore Session Based Regions in creative (African_Session (Enbesa))</Name>
+                    <Name>Restore Session Based Regions in creative (Enbesa)</Name>
                 </Standard>
                 <Trigger>
                     <TriggerCondition>
@@ -600,7 +600,7 @@
             <Values>
                 <Standard>
                     <GUID>2001229968</GUID>
-                    <Name>Restore Session Based Regions in creative (Arctic Session)</Name>
+                    <Name>Restore Session Based Regions in creative (Arctic)</Name>
                 </Standard>
                 <Trigger>
                     <TriggerCondition>
@@ -673,7 +673,7 @@
             <Values>
                 <Standard>
                     <GUID>2001229969</GUID>
-                    <Name>Restore Session Based Regions in creative (SunkenTreasures_Session (Cape Trelawney))</Name>
+                    <Name>Restore Session Based Regions in creative (Cape Trelawney)</Name>
                 </Standard>
                 <Trigger>
                     <TriggerCondition>

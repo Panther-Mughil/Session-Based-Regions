@@ -3,7 +3,7 @@
   "kind": "vanilla",
   "region_asset": "114327",
   "source_mod": null,
-  "display_name": "Enbesa (Africa)",
+  "display_name": "Africa",
   "base_items": [
     "743",
     "823",
@@ -78,7 +78,7 @@
   "vanilla_sessions": [
     {
       "guid": "112132",
-      "name": "African_Session (Enbesa)"
+      "name": "Enbesa"
     }
   ]
 }

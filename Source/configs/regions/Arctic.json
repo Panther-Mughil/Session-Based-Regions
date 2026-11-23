@@ -3,7 +3,7 @@
   "kind": "vanilla",
   "region_asset": "160001",
   "source_mod": null,
-  "display_name": "Arctic (Arctic)",
+  "display_name": "Arctic",
   "base_items": [
     "822",
     "824",
@@ -49,7 +49,7 @@
   "vanilla_sessions": [
     {
       "guid": "180045",
-      "name": "Arctic Session"
+      "name": "Arctic"
     }
   ]
 }
