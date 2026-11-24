@@ -582,11 +582,13 @@ It reuses the **proven** session-gate shape byte for byte:
 - the runtime log block, the marker rules and the restore/creative logic from
   the former `Projects/Anno-Forge/LandofHarvests/[Component] MenuGate/`.
 
-**SBR emits one apply trigger per real session, and owns the whole runtime.**
-The 15 common triggers come first; each real session then gets an apply trigger
-running the generic `data/script/sbr_apply.lua`. That script reads the active
-session GUID and, when the session has `content_items`, unlocks them and
-relocks that session's hide set (`policy.hide_set`). The restore scripts read
+**SBR emits one apply trigger and one entry hide trigger per real session, and owns the whole
+runtime.** The 16 common triggers come first; each real session then gets an apply trigger
+running the generic `data/script/sbr_apply.lua` and a hide trigger running
+`data/script/sbr_restore.lua` with a plain `ConditionActiveSession` and a 2-second reset, so the
+host menu hides as the session becomes active instead of on the apply timer's next tick. The
+apply script reads the active session GUID and, when the session has `content_items`, unlocks
+them and relocks that session's hide set (`policy.hide_set`). The restore scripts read
 the active session too: inside any registered session they relock its hide
 set, everywhere else they replay the game's own unlock triggers and relock the
 content union. `ITEMS` carries the Marudia hide set (184 GUIDs in the
@@ -597,7 +599,7 @@ Every emitted script writes one startup line to `logs/sbr.log`:
 `script=<name> | build=0.1.0 | sessions=<n> | registry=<hash>`. The hash is a
 digest of the merged registry the build was emitted from (the base registry,
 the `configs/regions/*.json` files and every `configs/sessions/*.json`). In
-the current emit it is `beccfb13`; it is
+the current emit it is `fd7a4c86`; it is
 not a schema version, and it changes whenever the merged registry does.
 
 **Dependency direction.** SBR is the shared library: its `ModDependencies` and
