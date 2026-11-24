@@ -410,6 +410,51 @@ class EmitTest(unittest.TestCase):
         self.assertNotIn("2001202106", forced)
         self.assertNotIn("OWN_CONTENT", apply)
 
+    def test_apply_emits_the_progression_threshold_table(self):
+        apply = self.plan().outputs["data/script/sbr_apply.lua"]
+        self.assertIn("local PROGRESSION_THRESHOLDS = {", apply)
+        block = apply.split("local PROGRESSION_THRESHOLDS = {", 1)[1].split(
+            "\nlocal ", 1)[0]
+        rows = re.findall(
+            r"\{ item = (\d+), level = (\d+), count = (\d+) \}", block)
+        self.assertEqual(len(rows), 13)
+        got = {(int(item), int(level), int(count))
+               for item, level, count in rows}
+        session = self.real[0]
+        expected = {
+            (int(row.item), int(row.level), row.count)
+            for row in session.progression_thresholds
+        }
+        self.assertEqual(got, expected)
+        # The Vanigar Residence is not SBR progression; it must not be caught up.
+        self.assertNotIn("{ item = 2001202106,", block)
+        # Rows are sorted by item GUID, so two runs are byte-identical.
+        items = [int(item) for item, _level, _count in rows]
+        self.assertEqual(items, sorted(items))
+
+    def test_apply_contains_the_catchup_pass(self):
+        apply = self.plan().outputs["data/script/sbr_apply.lua"]
+        self.assertIn("Catch-up.", apply)
+        self.assertIn("local function population_count(level)", apply)
+        self.assertIn("catchup=", apply)
+        self.assertIn("catchup_src=", apply)
+        self.assertIn("ts.Unlock.SetUnlockNet, row.item", apply)
+        # Every candidate getter is pcall-wrapped and the order is explicit.
+        for candidate in ('"area"', '"areapop"', '"areamanager"',
+                          '"globalarea"', '"economy"', '"selection"'):
+            self.assertIn(candidate, apply)
+        # The trigger uses the global participant counter, so the session-total
+        # getter is tried before the per-island fallbacks.
+        self.assertLess(apply.index('"economy"'), apply.index('"area"'))
+        # The catch-up must sit inside the normal branch, never the creative one.
+        normal = apply.split('if mode == "normal" then', 1)[1].split(
+            "\nelse\n", 1)[0]
+        self.assertIn("catchup_src", normal)
+        self.assertIn("SetUnlockNet, row.item", normal)
+        creative = apply.split('if mode == "normal" then', 1)[1].split(
+            "\nelse\n", 1)[1]
+        self.assertNotIn("catchup_src = cached.source", creative)
+
     def test_apply_unlocks_always_on_entry_directly(self):
         apply = self.plan().outputs["data/script/sbr_apply.lua"]
         # Declared as its own table and self-checked.

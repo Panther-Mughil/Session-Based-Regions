@@ -91,6 +91,7 @@ SESSION_FIELDS = (
     "session_additions",
     "content_items",
     "progression_items",
+    "progression_thresholds",
     "always_on_entry",
     "keep_unlocked",
     "placeholder",
@@ -141,6 +142,17 @@ class Region:
 
 
 @dataclass(frozen=True)
+class ThresholdRow:
+    """One progression catch-up row: an item, the population level it reads and
+    the count at which the item is earned. The consumer mod owns these numbers;
+    SBR never hard-codes a threshold."""
+
+    item: str
+    level: str
+    count: int
+
+
+@dataclass(frozen=True)
 class Session:
     mod_id: str
     mod_name: str
@@ -161,6 +173,11 @@ class Session:
     # this session's runtime trigger from. None means the session declares no
     # band; the emitter refuses to emit an apply trigger for it.
     guid_range: tuple[int, int] | None = None
+    # Optional catch-up rows. Each row says: when population level `level` is at
+    # least `count`, the apply may unlock `item` directly. This restores an
+    # already-earned item that a one-shot trigger does not replay after a
+    # session round trip. Empty for a session that declares no thresholds.
+    progression_thresholds: tuple[ThresholdRow, ...] = ()
 
     @property
     def own_items(self) -> frozenset[str]:
@@ -245,6 +262,13 @@ class Policy:
                     "session_additions": guid_sort(session.session_additions),
                     "content_items": guid_sort(session.content_items),
                     "progression_items": guid_sort(session.progression_items),
+                    "progression_thresholds": [
+                        {"item": row.item, "level": row.level, "count": row.count}
+                        for row in sorted(
+                            session.progression_thresholds,
+                            key=lambda row: int(row.item),
+                        )
+                    ],
                     "always_on_entry": guid_sort(session.always_on_entry),
                     "forced_content": guid_sort(session.forced_content),
                     "own_items": guid_sort(session.own_items),
@@ -377,6 +401,60 @@ def _require_object(value: object, label: str) -> dict:
     if not isinstance(value, dict):
         raise PolicyError(f"{label} must be an object")
     return value
+
+
+_THRESHOLD_FIELDS = ("item", "level", "count")
+
+
+def _threshold_rows(value: object, label: str,
+                    progression_items: object = None
+                    ) -> tuple[ThresholdRow, ...]:
+    """Validate a `progression_thresholds` list.
+
+    Each row is an object with exactly `item`, `level` and `count`. `item` must
+    be one of the session's `progression_items`: a threshold on an item SBR does
+    not gate is a mistake. The consumer mod owns the population level GUID and
+    the count; SBR only carries them into the generated Lua.
+    """
+    if value is None:
+        return ()
+    if not isinstance(value, list):
+        raise PolicyError(f"{label} must be a list of threshold rows")
+    rows: list[ThresholdRow] = []
+    seen: set[str] = set()
+    for index, raw in enumerate(value):
+        row_label = f"{label}[{index}]"
+        if not isinstance(raw, dict):
+            raise PolicyError(
+                f"{row_label} must be an object with "
+                + ", ".join(_THRESHOLD_FIELDS)
+            )
+        unknown = sorted(set(raw) - set(_THRESHOLD_FIELDS))
+        if unknown:
+            raise PolicyError(
+                f"{row_label} has unknown field(s) {unknown}; allowed: "
+                + ", ".join(_THRESHOLD_FIELDS)
+            )
+        for field in _THRESHOLD_FIELDS:
+            if field not in raw:
+                raise PolicyError(f"{row_label}.{field} is required")
+        item = _as_guid(raw["item"], f"{row_label}.item")
+        level = _as_guid(raw["level"], f"{row_label}.level")
+        count = raw["count"]
+        if isinstance(count, bool) or not isinstance(count, int) or count <= 0:
+            raise PolicyError(
+                f"{row_label}.count must be a positive integer, got {count!r}"
+            )
+        if item in seen:
+            raise PolicyError(f"{label} lists item {item} twice")
+        seen.add(item)
+        if progression_items is not None and item not in progression_items:
+            raise PolicyError(
+                f"{row_label}.item {item} is not in progression_items; a "
+                "threshold row must gate a progression item"
+            )
+        rows.append(ThresholdRow(item=item, level=level, count=count))
+    return tuple(rows)
 
 
 def build_policy(data: object, source: str = "<memory>") -> Policy:
@@ -606,6 +684,13 @@ def build_policy(data: object, source: str = "<memory>") -> Policy:
                 f"{label}.always_on_entry",
             )
         )
+        # Optional catch-up rows. Validated after progression_items so an item
+        # outside the progression set is named as the mistake it is.
+        progression_thresholds = _threshold_rows(
+            entry.get("progression_thresholds"),
+            f"{label}.progression_thresholds",
+            progression_items,
+        )
         # A progression item is content by definition: the apply path replays
         # its unlock trigger, and the restore path relocks it through the
         # content union. A progression item outside content_items would never
@@ -698,6 +783,7 @@ def build_policy(data: object, source: str = "<memory>") -> Policy:
             placeholder=_as_bool(entry.get("placeholder", False), f"{label}.placeholder"),
             note=str(entry.get("note", "")),
             guid_range=guid_range,
+            progression_thresholds=progression_thresholds,
         )
         sessions.append(session)
 
@@ -912,6 +998,13 @@ def _fragment_errors(entry: object, source: str,
     if always_overlap:
         add("always_on_entry", "must be disjoint from progression_items; "
             f"listed in both: {guid_sort(always_overlap)}")
+    # Threshold rows are validated here too, before the merge, so a bad row is
+    # named by its own fragment and cannot affect another session's build.
+    try:
+        _threshold_rows(entry.get("progression_thresholds"),
+                        "progression_thresholds", progression)
+    except PolicyError as error:
+        errors.append(f"{source}: {error}")
     if not categories and not items and not additions and not content:
         add("content_items", "the session owns nothing; give it categories, "
             "items, session_additions or content_items")

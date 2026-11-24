@@ -127,6 +127,7 @@ allocations. A modder submits one file and adds one dependency line.
 | `session_additions` | Scanned additions a mod puts inside this session's tabs |
 | `content_items` | The session's own non-menu content (products, residences, modules, chains). SBR unlocks these inside the session and relocks them everywhere else |
 | `progression_items` | The `content_items` that the session's own unlock triggers gate. SBR replays those triggers on entry instead of forcing the item |
+| `progression_thresholds` | Optional catch-up rows `{item, level, count}`. On entry SBR reads the participant's population for `level`; if it is at least `count`, it unlocks `item` directly. This keeps an earned item across a session round trip even though the one-shot trigger cannot re-fire. Every `item` must be in `progression_items` |
 | `always_on_entry` | The `content_items` available the moment the player enters the session: no trigger, no timer. SBR unlocks them directly. Must be a subset of `content_items` and disjoint from `progression_items` |
 | `keep_unlocked` | GUIDs this session must never lock |
 | `placeholder` | `true` marks an example entry that must be replaced before use |
@@ -585,7 +586,7 @@ Every emitted script writes one startup line to `logs/sbr.log`:
 `script=<name> | build=0.1.0 | sessions=<n> | registry=<hash>`. The hash is a
 digest of the merged registry the build was emitted from (the base registry,
 the `configs/regions/*.json` files and every `configs/sessions/*.json`). In
-the current emit it is `efa9a5d0`; it is
+the current emit it is `beccfb13`; it is
 not a schema version, and it changes whenever the merged registry does.
 
 **Dependency direction.** SBR is the shared library: its `ModDependencies` and

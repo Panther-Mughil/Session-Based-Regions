@@ -92,6 +92,40 @@ class FragmentShapeTest(unittest.TestCase):
         for rel in first:
             self.assertEqual(first[rel], second[rel], rel)
 
+    def test_real_fragment_declares_a_threshold_for_every_progression_item(self):
+        entry = json.loads(REAL_FRAGMENT.read_text(encoding="utf-8"))
+        rows = entry["progression_thresholds"]
+        self.assertEqual(len(rows), 13)
+        self.assertEqual({row["item"] for row in rows},
+                         set(entry["progression_items"]))
+        expected = {
+            "2001202160": ("2001202021", 50),
+            "2001202161": ("2001202021", 100),
+            "2001202162": ("2001202021", 200),
+            "2001202163": ("2001202021", 200),
+            "2001202135": ("2001202021", 300),
+            "2001202151": ("2001202031", 1),
+            "2001202164": ("2001202031", 1),
+            "2001202165": ("2001202031", 300),
+            "2001202166": ("2001202031", 600),
+            "2001202167": ("2001202031", 600),
+            "2001202168": ("2001202031", 1000),
+            "2001202169": ("2001202031", 1000),
+            "2001202170": ("2001202031", 1000),
+        }
+        got = {row["item"]: (row["level"], row["count"]) for row in rows}
+        self.assertEqual(got, expected)
+
+    def test_the_policy_carries_the_threshold_rows(self):
+        _data, policy, _emission = plan([SESSIONS])
+        rows = policy.sessions[0].progression_thresholds
+        self.assertEqual(len(rows), 13)
+        got = {row.item: (row.level, row.count) for row in rows}
+        self.assertEqual(got["2001202160"], ("2001202021", 50))
+        self.assertEqual(got["2001202165"], ("2001202031", 300))
+        self.assertEqual(got["2001202170"], ("2001202031", 1000))
+        self.assertNotIn("2001202106", got)
+
 
 class MergeValidationTest(unittest.TestCase):
     def setUp(self):
@@ -181,6 +215,65 @@ class MergeValidationTest(unittest.TestCase):
         self.assertIn(str(path), str(caught.exception))
         self.assertIn("not valid JSON", str(caught.exception))
 
+    def test_a_threshold_row_outside_progression_items_fails_only_its_fragment(self):
+        good = plan([SESSIONS, CANARY])[2].outputs
+        entry = self.canary_entry()
+        # 2001229021 is in content_items but NOT in progression_items.
+        entry["progression_thresholds"] = [
+            {"item": "2001229021", "level": "2001229022", "count": 1}
+        ]
+        path = self.write("bad_threshold.json", entry)
+        with self.assertRaises(generate.PolicyError) as caught:
+            merged([SESSIONS, CANARY, self.dir])
+        message = str(caught.exception)
+        self.assertIn(str(path), message)
+        self.assertIn("progression_thresholds", message)
+        self.assertIn("not in progression_items", message)
+        self.assertNotIn("land_of_harvests.json", message)
+        self.assertNotIn("canary_second_session.json", message)
+        # The good build is unchanged after the failure.
+        again = plan([SESSIONS, CANARY])[2].outputs
+        self.assertEqual(good, again)
+
+    def test_a_threshold_row_with_a_bad_count_is_named(self):
+        entry = self.canary_entry()
+        entry["progression_thresholds"] = [
+            {"item": "2001229020", "level": "2001229022", "count": 0}
+        ]
+        path = self.write("bad_count.json", entry)
+        with self.assertRaises(generate.PolicyError) as caught:
+            merged([SESSIONS, self.dir])
+        message = str(caught.exception)
+        self.assertIn(str(path), message)
+        self.assertIn("count", message)
+        self.assertIn("positive integer", message)
+
+    def test_a_threshold_row_unknown_field_is_named(self):
+        entry = self.canary_entry()
+        entry["progression_thresholds"] = [
+            {"item": "2001229020", "level": "2001229022", "counter": 1}
+        ]
+        path = self.write("bad_threshold_field.json", entry)
+        with self.assertRaises(generate.PolicyError) as caught:
+            merged([SESSIONS, self.dir])
+        message = str(caught.exception)
+        self.assertIn(str(path), message)
+        self.assertIn("counter", message)
+        self.assertIn("unknown field", message)
+
+    def test_a_duplicate_threshold_item_is_named(self):
+        entry = self.canary_entry()
+        entry["progression_thresholds"] = [
+            {"item": "2001229020", "level": "2001229022", "count": 1},
+            {"item": "2001229020", "level": "2001229022", "count": 2},
+        ]
+        path = self.write("dup_threshold.json", entry)
+        with self.assertRaises(generate.PolicyError) as caught:
+            merged([SESSIONS, self.dir])
+        message = str(caught.exception)
+        self.assertIn(str(path), message)
+        self.assertIn("lists item 2001229020 twice", message)
+
 
 class CanaryTest(unittest.TestCase):
     def test_a_good_canary_emits_alongside_the_real_session(self):
@@ -237,6 +330,8 @@ class ScanFragmentWriteTest(unittest.TestCase):
             fragment.write_text(changed[fragment], encoding="utf-8")
             written = json.loads(fragment.read_text(encoding="utf-8"))
             self.assertEqual(written["session_additions"], ["2001229070"])
+            # Re-serialising the fragment keeps the consumer-owned thresholds.
+            self.assertEqual(len(written["progression_thresholds"]), 13)
             self.assertNotIn("guid_library", written)
 
     def test_scan_leaves_an_unchanged_fragment_alone(self):

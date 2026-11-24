@@ -746,6 +746,15 @@ local PROGRESSION = {
 __PROGRESSION__
 }
 
+-- Catch-up thresholds, owned by the consumer fragment: item, population level
+-- and the count at which the item is earned. Empty for a session that declares
+-- none. The apply unlocks an item directly when the counter is already at or
+-- above its count, because a completed one-shot trigger does not replay after
+-- a session round trip.
+local PROGRESSION_THRESHOLDS = {
+__PROGRESSION_THRESHOLDS__
+}
+
 local FORCED = {
 __FORCED__
 }
@@ -859,6 +868,12 @@ local okc = 0
 -- failure: it stays locked (never force-unlocked) and is logged, but it does
 -- not stop the apply marker. Only an exception or a failed registration does.
 local no_trigger = 0
+-- Catch-up counters, reported in the apply line. They stay zero in creative
+-- mode, where the apply force-unlocks everything.
+local threshold_rows = PROGRESSION_THRESHOLDS[sid_num]
+local threshold_count = threshold_rows and #threshold_rows or 0
+local caught_up = 0
+local catchup_src = "none"
 
 if mode == "normal" then
     -- Replay each progression item's own unlock trigger instead of unlocking
@@ -903,6 +918,101 @@ if mode == "normal" then
                 end
             end
         end
+    end
+
+    -- Catch-up. A one-shot counter trigger that has already completed does not
+    -- replay its unlock when it is merely re-registered: the counter has to
+    -- move again. After a session round trip the restore has relocked every
+    -- progression item, so an item the player already earned can stay locked.
+    -- Read the population counter for each row's level and unlock the item
+    -- directly when the counter is already at or above the row's count. Every
+    -- query and unlock is pcall-guarded; a failed query skips that level and is
+    -- reported in catchup_src, never a crash.
+    if threshold_rows then
+        local level_counts = {}
+        local function population_count(level)
+            local function numeric(fn)
+                local ok, value = pcall(fn)
+                if ok and type(value) == "number" then return value end
+                return nil
+            end
+            local value
+            -- Candidates, tried in order. The first number wins. The trigger
+            -- uses the global participant counter, so the session-total source
+            -- comes first; the per-island sources are fallbacks.
+            if ts.Economy and ts.Economy.GetPopulationCount then
+                value = numeric(function()
+                    return ts.Economy.GetPopulationCount(level)
+                end)
+                if value then return value, "economy" end
+            end
+            local area = ts.AreaManager and ts.AreaManager.AreaPopulation
+            if area and area.GetPopulationCount then
+                value = numeric(function()
+                    return area:GetPopulationCount(level)
+                end)
+                if value then return value, "area" end
+            end
+            area = ts.AreaPopulation
+            if area and area.GetPopulationCount then
+                value = numeric(function()
+                    return area:GetPopulationCount(level)
+                end)
+                if value then return value, "areapop" end
+            end
+            if ts.AreaManager and ts.AreaManager.GetAreaPopulation then
+                value = numeric(function()
+                    local a = ts.AreaManager.GetAreaPopulation()
+                    if a and a.GetPopulationCount then
+                        return a:GetPopulationCount(level)
+                    end
+                    return nil
+                end)
+                if value then return value, "areamanager" end
+            end
+            if ts.GetAreaPopulation then
+                value = numeric(function()
+                    local a = ts.GetAreaPopulation()
+                    if a and a.GetPopulationCount then
+                        return a:GetPopulationCount(level)
+                    end
+                    return nil
+                end)
+                if value then return value, "globalarea" end
+            end
+            local sel = ts.Selection and ts.Selection.Object
+            local econ = sel and sel.Area and sel.Area.Economy
+            if econ and econ.GetPopulationCount then
+                value = numeric(function()
+                    return econ:GetPopulationCount(level)
+                end)
+                if value then return value, "selection" end
+            end
+            return nil, "unavailable"
+        end
+        for i = 1, #threshold_rows do
+            local row = threshold_rows[i]
+            local cached = level_counts[row.level]
+            if not cached then
+                local value, source = population_count(row.level)
+                cached = { value = value, source = source }
+                level_counts[row.level] = cached
+            end
+            if type(cached.value) == "number" then
+                if catchup_src == "none" then catchup_src = cached.source end
+                if cached.value >= row.count then
+                    local ok, err = pcall(ts.Unlock.SetUnlockNet, row.item)
+                    if ok then
+                        caught_up = caught_up + 1
+                    else
+                        note_fail(row.item, "catchup_unlock:" .. tostring(err))
+                    end
+                end
+            elseif catchup_src == "none" then
+                catchup_src = cached.source
+            end
+        end
+        if catchup_src == "none" then catchup_src = "unavailable" end
     end
 
     -- Entry-baseline content is available immediately; unlock it directly.
@@ -968,6 +1078,8 @@ gate_log(sid, "apply", "apply", marker_before and "present" or "absent", total, 
     "forced=" .. tostring(forced_count),
     "always=" .. tostring(always_count),
     "left_locked=" .. tostring(no_trigger),
+    "catchup=" .. tostring(caught_up) .. "/" .. tostring(threshold_count),
+    "catchup_src=" .. catchup_src,
     "creative=" .. creative_log,
 })
 '''
@@ -1691,6 +1803,25 @@ def plan_emission(registry: dict, policy: "generate.Policy",
             )
         return "\n".join(lines)
 
+    def threshold_table() -> str:
+        """Deterministic Lua table of catch-up rows: session -> {item, level,
+        count}. Rows are sorted by item GUID so two runs are byte-identical."""
+        lines = []
+        for session in selected:
+            rows = sorted(
+                session.progression_thresholds, key=lambda row: int(row.item))
+            if rows:
+                body = "\n".join(
+                    "        { item = %s, level = %s, count = %d },"
+                    % (row.item, row.level, row.count)
+                    for row in rows
+                )
+            else:
+                body = "        -- (none)"
+            lines.append("    [%s] = {\n%s\n    }," % (
+                session.session_guid, body))
+        return "\n".join(lines) if lines else "    -- (none)"
+
     hide_sets_lua = table_of(hide_sets)
     progression_sets_lua = table_of(progression_sets)
     always_sets_lua = table_of(always_sets)
@@ -1731,6 +1862,7 @@ def plan_emission(registry: dict, policy: "generate.Policy",
 
     apply = APPLY_LUA
     apply = apply.replace("__PROGRESSION__", progression_sets_lua)
+    apply = apply.replace("__PROGRESSION_THRESHOLDS__", threshold_table())
     apply = apply.replace("__FORCED__", forced_sets_lua)
     apply = apply.replace("__ALWAYS_ON_ENTRY__", always_sets_lua)
     apply = apply.replace("__HIDE_SETS__", hide_sets_lua)
