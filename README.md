@@ -423,6 +423,12 @@ line every dedupe window (60 s). The arrival settle pass that catches the lag
 case still does its work: it finds no marker and falls through to the restore,
 which logs normally.
 
+The apply marker is cleared once per game process by a 30-second pulse file
+(`logs/sbr_apply.pulse`), so a save loaded directly into a session always runs
+the apply once even when a marker from the previous run is still fresh. The
+apply line logs `pulse=new` on that first run and `pulse=seen` on the 2-second
+re-fires.
+
 ---
 
 ## Maintenance — what adding a session costs
