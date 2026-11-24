@@ -789,8 +789,43 @@ __ALWAYS__
 local MARKER = "__MARKER__"
 local MARKER_CREATIVE = "__MARKER_CREATIVE__"
 local APPLY_MARKER = "__APPLY_MARKER__"
+-- Pulse file: the wall-clock time of the last sbr_apply execution. A gap
+-- larger than PULSE_GAP means the previous run belonged to a different game
+-- process, so a marker left behind by quitting while in-session must not
+-- suppress the first entry after a restart or a direct save load.
+local PULSE = "logs/sbr_apply.pulse"
+local PULSE_GAP = 30
 
 __LOG__
+
+-- Returns true when this looks like the first execution in a new game process.
+-- The pulse is written on every call, so the normal 2 s re-fires keep it fresh.
+-- A restart, a quit-while-in-session and a direct save load all leave a gap
+-- larger than PULSE_GAP. A missing, empty or unreadable pulse counts as a new
+-- process, and a clock that moved backwards counts too. With no clock the check
+-- is skipped and the old marker behaviour is preserved.
+local function pulse_new_process()
+    local now = marker_now()
+    if not now then return false end
+    local last = nil
+    local ok, f = pcall(function() return io.open(PULSE, "r") end)
+    if ok and f then
+        local rok, data = pcall(function() return f:read("*a") end)
+        pcall(function() f:close() end)
+        if rok and type(data) == "string" then
+            last = tonumber(data:match("^%s*(%-?%d+)%s*$"))
+        end
+    end
+    local fresh = (last == nil) or (now < last) or ((now - last) > PULSE_GAP)
+    pcall(function()
+        local out = io.open(PULSE, "w")
+        if out then
+            out:write(tostring(now) .. "\n")
+            out:close()
+        end
+    end)
+    return fresh
+end
 
 local sid, sid_num = session_guid()
 if not sid_num then return end
@@ -849,6 +884,12 @@ end
 -- modes always fall through: creative re-unlocks its items after SBR's relock,
 -- so the hide set must be re-applied on every 2 s re-fire.
 local sig = tostring(sid_num) .. "|" .. tostring(total) .. "|" .. mode
+-- A marker written in the previous game process survives a quit while in the
+-- session; the restore scripts only clear it on departure. On the first
+-- execution in a new process, drop it so this entry does its work; the normal
+-- 2 s re-fires then re-latch it as usual.
+pulse_new = pulse_new_process()
+if pulse_new then marker_remove(APPLY_MARKER) end
 if mode == "normal" and marker_valid(APPLY_MARKER, sig, MARKER_AGE) then return end
 
 for i = 1, #ALWAYS_UNLOCKED do
@@ -874,6 +915,7 @@ local threshold_rows = PROGRESSION_THRESHOLDS[sid_num]
 local threshold_count = threshold_rows and #threshold_rows or 0
 local caught_up = 0
 local catchup_src = "none"
+local pulse_new = false
 
 if mode == "normal" then
     -- Replay each progression item's own unlock trigger instead of unlocking
@@ -1080,6 +1122,7 @@ gate_log(sid, "apply", "apply", marker_before and "present" or "absent", total, 
     "left_locked=" .. tostring(no_trigger),
     "catchup=" .. tostring(caught_up) .. "/" .. tostring(threshold_count),
     "catchup_src=" .. catchup_src,
+    "pulse=" .. (pulse_new and "new" or "seen"),
     "creative=" .. creative_log,
 })
 '''

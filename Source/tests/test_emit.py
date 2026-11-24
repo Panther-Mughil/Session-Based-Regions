@@ -455,6 +455,20 @@ class EmitTest(unittest.TestCase):
             "\nelse\n", 1)[1]
         self.assertNotIn("catchup_src = cached.source", creative)
 
+    def test_apply_clears_a_stale_marker_on_a_new_process(self):
+        apply = self.plan().outputs["data/script/sbr_apply.lua"]
+        self.assertIn('local PULSE = "logs/sbr_apply.pulse"', apply)
+        self.assertIn("local PULSE_GAP = 30", apply)
+        self.assertIn("local function pulse_new_process()", apply)
+        self.assertIn("pulse_new = pulse_new_process()", apply)
+        self.assertIn("if pulse_new then marker_remove(APPLY_MARKER) end", apply)
+        # The clear must run before the marker_valid early return, otherwise the
+        # stale marker still suppresses the first entry.
+        self.assertLess(
+            apply.index("if pulse_new then marker_remove(APPLY_MARKER) end"),
+            apply.index("marker_valid(APPLY_MARKER, sig, MARKER_AGE)"))
+        self.assertIn('"pulse="', apply)
+
     def test_apply_unlocks_always_on_entry_directly(self):
         apply = self.plan().outputs["data/script/sbr_apply.lua"]
         # Declared as its own table and self-checked.
