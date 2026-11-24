@@ -37,6 +37,7 @@ STREETS_RESERVED_END = 2001229959
 # registry's session guid_range starts at 2001202006.
 MARUDIA_APPLY_GUID = 2001202006
 MARUDIA_HIDE_GUID = 2001202007
+MARUDIA_ENTRY_APPLY_GUID = 2001202008
 MARUDIA_RANGE_START = 2001202006
 MARUDIA_RANGE_END = 2001202019
 
@@ -124,9 +125,9 @@ class EmitTest(unittest.TestCase):
         emission = self.plan()
         root = ET.fromstring(emission.outputs["data/config/export/main/asset/assets.xml"])
         self.assertEqual(root.tag, "ModOps")
-        # 15 common triggers, plus one apply and one hide trigger for the one
-        # real session.
-        self.assertEqual(len(root.findall("ModOp")), 17)
+        # 15 common triggers, plus one apply, one hide and one entry apply
+        # trigger for the one real session.
+        self.assertEqual(len(root.findall("ModOp")), 18)
 
     def test_every_emitted_guid_is_allocated_once(self):
         emission = self.plan()
@@ -137,30 +138,38 @@ class EmitTest(unittest.TestCase):
             guid = (standard.findtext("GUID") or "").strip()
             if guid:
                 guids.append(guid)
-        self.assertEqual(len(guids), 17)
-        self.assertEqual(len(set(guids)), 17)
-        # 15 machinery triggers are contiguous in SBR's block; Marudia's apply
-        # and hide triggers come from Land of Harvests' own session band.
-        session_guids = {MARUDIA_APPLY_GUID, MARUDIA_HIDE_GUID}
+        self.assertEqual(len(guids), 18)
+        self.assertEqual(len(set(guids)), 18)
+        # 15 machinery triggers are contiguous in SBR's block; Marudia's apply,
+        # hide and entry apply triggers come from Land of Harvests' own session
+        # band.
+        session_guids = {
+            MARUDIA_APPLY_GUID, MARUDIA_HIDE_GUID, MARUDIA_ENTRY_APPLY_GUID}
         self.assertEqual(
             sorted(int(g) for g in guids if int(g) not in session_guids),
             list(range(BLOCK_START, BLOCK_START + 15)),
         )
         self.assertIn(MARUDIA_APPLY_GUID, {int(g) for g in guids})
         self.assertIn(MARUDIA_HIDE_GUID, {int(g) for g in guids})
+        self.assertIn(MARUDIA_ENTRY_APPLY_GUID, {int(g) for g in guids})
         # The obsolete consumer-owned Marudia hide trigger is not emitted.
         self.assertNotIn(str(MARUDIA_HIDE_TRIGGER), guids)
 
-    def test_library_allocations_are_machinery_plus_apply_and_hide(self):
+    def test_library_allocations_are_machinery_plus_session_triggers(self):
         registry, policy = fresh_policy()
         emit.plan_emission(registry, policy, vanilla_guids=set())
         allocations = registry["guid_library"]["allocations"]
-        # One apply and one hide trigger, both from Marudia's own band.
+        # One apply, one hide and one entry apply trigger, all from Marudia's
+        # own band.
         self.assertEqual(
             sorted(key for key in allocations if key.startswith("hide:")),
             ["hide:2001202000"])
-        self.assertEqual(len(allocations), 17)
-        session_keys = {"apply:2001202000", "hide:2001202000"}
+        self.assertEqual(
+            sorted(key for key in allocations if key.startswith("entry_apply:")),
+            ["entry_apply:2001202000"])
+        self.assertEqual(len(allocations), 18)
+        session_keys = {
+            "apply:2001202000", "hide:2001202000", "entry_apply:2001202000"}
         self.assertEqual(
             sorted(
                 int(value) for key, value in allocations.items()
@@ -172,6 +181,9 @@ class EmitTest(unittest.TestCase):
             allocations["apply:2001202000"], str(MARUDIA_APPLY_GUID))
         self.assertEqual(
             allocations["hide:2001202000"], str(MARUDIA_HIDE_GUID))
+        self.assertEqual(
+            allocations["entry_apply:2001202000"],
+            str(MARUDIA_ENTRY_APPLY_GUID))
 
     def test_modop_targets_are_vanilla_anchors(self):
         emission = self.plan()
@@ -392,7 +404,13 @@ class EmitTest(unittest.TestCase):
         self.assertEqual(
             sum(1 for key in emission.allocation if key.startswith("hide:")),
             len(self.real))
-        self.assertEqual(len(emission.allocation), 17)
+        self.assertEqual(
+            sum(
+                1 for key in emission.allocation
+                if key.startswith("entry_apply:")
+            ),
+            len(self.real))
+        self.assertEqual(len(emission.allocation), 18)
         self.assertIn(
             "Apply Session Based Regions content in Marudia", xml)
 
@@ -400,9 +418,12 @@ class EmitTest(unittest.TestCase):
         emission = self.plan()
         xml = emission.outputs["data/config/export/main/asset/assets.xml"]
         root = ET.fromstring(xml)
+        # The entry apply trigger also starts with "Apply "; exclude it so this
+        # test keeps describing only the 2 s timer trigger.
         apply_ops = [
             op for op in root.findall("ModOp")
             if op.findtext(".//Standard/Name", "").startswith("Apply ")
+            and " on entry " not in op.findtext(".//Standard/Name", "")
         ]
         self.assertEqual(len(apply_ops), len(self.real))
         for op in apply_ops:
@@ -421,6 +442,51 @@ class EmitTest(unittest.TestCase):
             # The primary timer and the reset timer both run every 2 s.
             limits = [node.text for node in op.iter("TimeLimit")]
             self.assertEqual(limits, ["2000", "2000"])
+
+    def test_entry_apply_trigger_fires_on_the_session_condition(self):
+        emission = self.plan()
+        xml = emission.outputs["data/config/export/main/asset/assets.xml"]
+        root = ET.fromstring(xml)
+        entry_ops = [
+            op for op in root.findall("ModOp")
+            if " on entry " in op.findtext(".//Standard/Name", "")
+        ]
+        self.assertEqual(len(entry_ops), len(self.real))
+        for session in self.real:
+            op = next(
+                op for op in entry_ops
+                if op.findtext(".//Standard/Name") == (
+                    "Apply Session Based Regions content on entry in "
+                    f"{session.session_name}"))
+            # Plain ConditionActiveSession on the session GUID, no blacklist,
+            # so it fires the moment the session becomes active.
+            self.assertEqual(
+                op.findtext(".//TriggerCondition/Template"),
+                "ConditionActiveSession")
+            self.assertEqual(
+                op.findtext(".//ConditionActiveSession/ActiveSession"),
+                str(session.session_guid))
+            self.assertIsNone(op.find(".//SessionBlacklist"))
+            self.assertEqual(
+                op.findtext(".//ActionExecuteScript/ScriptFileName"),
+                "data/script/sbr_apply.lua")
+            self.assertEqual(
+                op.findtext(".//ResetTrigger/Values/Trigger/TriggerCondition/"
+                            "Values/ConditionTimer/TimeLimit"),
+                "2000")
+            self.assertEqual(
+                op.findtext(".//TriggerSetup/AutoRegisterTrigger"), "1")
+            # Normal mode only: the not-creative SubTrigger keeps the entry
+            # trigger from doubling creative's own 2 s re-apply.
+            negate = op.findtext(
+                ".//SubTriggers/Item/SubTrigger/Values/Trigger/"
+                "TriggerCondition/Values/ConditionPropsNegatable/"
+                "NegateCondition")
+            self.assertEqual(negate, "1")
+            self.assertEqual(
+                op.findtext(".//SubTriggers/Item/SubTrigger/Values/Trigger/"
+                            "TriggerCondition/Template"),
+                "ConditionIsCreativeMode")
 
     def test_apply_lua_splits_content_into_progression_always_and_forced(self):
         emission = self.plan()
@@ -735,21 +801,26 @@ class EmitTest(unittest.TestCase):
         # No marker is written outside normal mode, so the next tick retries.
         self.assertIn('if mode == "normal" and catchup_missing == 0', apply)
 
-    def test_both_restore_scripts_invalidate_the_apply_marker(self):
+    def test_restore_scripts_clear_the_apply_marker_only_on_departure(self):
         emission = self.plan()
         for name in ("sbr_restore.lua", "sbr_restore_creative.lua"):
             text = emission.outputs[f"data/script/{name}"]
             self.assertIn(
                 'local APPLY_MARKER = "logs/sbr_apply.restore"', text, name)
-            self.assertIn("marker_remove(APPLY_MARKER)", text, name)
-            # Start of every run: before the marker signature is built and
-            # before any lock or unlock call.
-            self.assertLess(
-                text.index("marker_remove(APPLY_MARKER)"),
-                text.index("local SIG = marker_sig_of"), name)
-            self.assertLess(
-                text.index("marker_remove(APPLY_MARKER)"),
-                text.index("ts.Unlock.SetRelockNet"), name)
+            # Exactly one clear, below the hide branch: the 2 s hide re-fire
+            # inside the session must not invalidate the apply marker, or the
+            # apply script redoes its full pass every tick.
+            self.assertEqual(
+                text.count("marker_remove(APPLY_MARKER)"), 1, name)
+            remove_at = text.index("marker_remove(APPLY_MARKER)")
+            hide_at = text.index("if hide_items then")
+            marker_check_at = text.index(
+                "if marker_valid(MARKER, SIG, MARKER_AGE) then")
+            self.assertGreater(remove_at, hide_at, name)
+            self.assertLess(remove_at, marker_check_at, name)
+            # The hide branch itself takes no apply-marker action.
+            hide_branch = text[hide_at:remove_at]
+            self.assertNotIn("marker_remove(APPLY_MARKER)", hide_branch, name)
 
     # -- settled/no-work re-fire is silent ------------------------------------
 

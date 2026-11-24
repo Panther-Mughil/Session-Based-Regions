@@ -21,15 +21,18 @@ invents a trigger, a property block or a ts.* call.
 GUIDs come from two places. The shared machinery - the restore, creative,
 generic and settle triggers - is allocated from a reserved library block
 (default 2001229960-2001229999, SBR's 40-GUID share of the tail of Panther's
-2001200000-2001229999 band). One apply trigger and one hide trigger per real
-session are allocated from that session's own `guid_range`, the slice of the
-session mod's own GUID band it declares in its fragment; SBR's block is
-machinery only. Every allocation is recorded in the registry's
-`guid_library.allocations` map. The emitted apply trigger runs the generic
-`data/script/sbr_apply.lua`, which unlocks the session's content and relocks its
-hide set at runtime. The emitted hide trigger runs the generic
-`data/script/sbr_restore.lua`, whose hide branch relocks the session's hide set
-the instant the session becomes active. A second run is byte-identical.
+2001200000-2001229999 band). One apply trigger, one hide trigger and one entry
+apply trigger per real session are allocated from that session's own
+`guid_range`, the slice of the session mod's own GUID band it declares in its
+fragment; SBR's block is machinery only. Every allocation is recorded in the
+registry's `guid_library.allocations` map. The emitted apply trigger runs the
+generic `data/script/sbr_apply.lua` on a 2 s timer, which unlocks the session's
+content and relocks its hide set at runtime. The emitted entry apply trigger
+runs the same script from a plain ConditionActiveSession, so a live session
+transition unlocks immediately instead of up to 2 s later. The emitted hide
+trigger runs the generic `data/script/sbr_restore.lua`, whose hide branch
+relocks the session's hide set the instant the session becomes active. A second
+run is byte-identical.
 
 Dependency direction: SBR is a shared library and depends on no consumer mod.
 A consumer (for example Land of Harvests) declares `session_based_regions` in
@@ -535,10 +538,6 @@ local APPLY_MARKER = "__APPLY_MARKER__"
 
 __LOG__
 
--- Every restore run invalidates the apply marker: leaving the session means
--- the next entry must apply again.
-marker_remove(APPLY_MARKER)
-
 local SIG = marker_sig_of(#ITEMS)
 
 -- Lookup so an ITEMS entry in NEVER_UNLOCK is skipped without a second table.
@@ -568,6 +567,14 @@ if hide_items then
     gate_log(sid, "hide", "hide", marker_before and "present" or "absent", #hide_items, okc)
     return
 end
+
+-- Only a run that leaves the session invalidates the apply marker. The hide
+-- branch above returns first, so the 2 s hide re-fire inside the session can
+-- never clear it; otherwise the apply trigger redoes its full pass every tick
+-- instead of once per entry. This sits below the hide branch and above the
+-- restore-marker early return, so a departure always clears it even when the
+-- restore marker is still valid.
+marker_remove(APPLY_MARKER)
 
 if marker_valid(MARKER, SIG, MARKER_AGE) then
     -- A repeat after a successful restore: the settle/arrival re-run or a
@@ -692,10 +699,6 @@ local APPLY_MARKER = "__APPLY_MARKER__"
 
 __LOG__
 
--- Every restore run invalidates the apply marker: leaving the session means
--- the next entry must apply again.
-marker_remove(APPLY_MARKER)
-
 local SIG = marker_sig_of(#ITEMS)
 
 -- Lookup so an ITEMS entry in NEVER_UNLOCK is skipped without a second table.
@@ -719,6 +722,14 @@ if hide_items then
     gate_log(sid, "hide", "hide", "none", #hide_items, okc)
     return
 end
+
+-- Only a run that leaves the session invalidates the apply marker. The hide
+-- branch above returns first, so the 2 s hide re-fire inside the session can
+-- never clear it; otherwise the apply trigger redoes its full pass every tick
+-- instead of once per entry. This sits below the hide branch and above the
+-- restore-marker early return, so a departure always clears it even when the
+-- restore marker is still valid.
+marker_remove(APPLY_MARKER)
 
 -- Creative restore is one-shot per visit too. Without this guard the module's
 -- trigger re-arms every 2 s and re-issues every direct unlock forever. A
@@ -1209,7 +1220,12 @@ gate_log(sid, "apply", "apply", marker_before and "present" or "absent", total, 
 # ---------------------------------------------------------------------------
 # Trigger templates. Byte-identical to the proven MenuGate shapes.
 # ---------------------------------------------------------------------------
-HIDE_TRIGGER = '''    <ModOp Type="addNextSibling" GUID="130248">
+# Plain ConditionActiveSession with no SessionBlacklist, a 2 s auto-registered
+# reset and a {subs} gate. Used for two jobs: the per-session hide trigger
+# (runs sbr_restore.lua, no SubTriggers) and the per-session entry apply
+# trigger (runs sbr_apply.lua, gated to normal mode so creative's own 2 s
+# re-apply is not doubled).
+SESSION_ACTIVE_TRIGGER = '''    <ModOp Type="addNextSibling" GUID="130248">
         <Asset>
             <Template>Trigger</Template>
             <Values>
@@ -1752,11 +1768,12 @@ def _slot_order(vanilla_sessions: list[dict],
     """(allocation key, trigger name) in emission order.
 
     The shared machinery comes first and is allocated inside SBR's reserved
-    block. One apply trigger and one hide trigger per real session come last,
-    each allocated inside that session's own `guid_range`, never from the
-    block. The scripts are generic; the session name is only in the trigger's
-    display Name. Apply precedes hide so an already-recorded apply GUID keeps
-    its number and a new hide gets the next free one.
+    block. One apply trigger, one hide trigger and one entry apply trigger per
+    real session come last, each allocated inside that session's own
+    `guid_range`, never from the block. The scripts are generic; the session
+    name is only in the trigger's display Name. Apply precedes hide, and hide
+    precedes entry apply, so every already-recorded GUID keeps its number and a
+    new trigger gets the next free one.
     """
     slots: list[tuple[str, str]] = []
     for entry in vanilla_sessions:
@@ -1785,6 +1802,11 @@ def _slot_order(vanilla_sessions: list[dict],
         slots.append((
             f"hide:{session.session_guid}",
             f"Hide Session Based Regions menus in {session.session_name}",
+        ))
+    for session in sessions:
+        slots.append((
+            f"entry_apply:{session.session_guid}",
+            f"Apply Session Based Regions content on entry in {session.session_name}",
         ))
     return slots
 
@@ -1845,18 +1867,18 @@ def allocate(registry: dict, vanilla_sessions: list[dict],
                 f"SBR's reserved machinery block {block_start}-{block_end}; a "
                 "session's triggers come from its own band, not SBR's block"
             )
-        for prefix in ("apply", "hide"):
+        for prefix in ("apply", "hide", "entry_apply"):
             session_ranges[f"{prefix}:{session.session_guid}"] = (lo, hi)
 
     result: dict[str, str] = {}
 
-    # The shared machinery, then one apply trigger and one hide trigger per
-    # real session. Both session triggers come from that session's own
-    # guid_range (see session_ranges above).
+    # The shared machinery, then one apply trigger, one hide trigger and one
+    # entry apply trigger per real session. All session triggers come from that
+    # session's own guid_range (see session_ranges above).
     #
     # A GUID already pinned to a live key is off-limits to first-fit for any
     # other key, even before that key's turn. Without this, a freed apply slot
-    # could first-fit onto a still-pinned hide GUID and collide.
+    # could first-fit onto a still-pinned hide or entry apply GUID and collide.
     pinned: dict[int, str] = {}
     for key in live_keys:
         if key in allocations:
@@ -2092,7 +2114,7 @@ def plan_emission(registry: dict, policy: "generate.Policy",
     # the hide trigger runs data/script/sbr_restore.lua.
     trigger_chunks: list[str] = []
     for entry in vanilla_sessions:
-        trigger_chunks.append(HIDE_TRIGGER.format(
+        trigger_chunks.append(SESSION_ACTIVE_TRIGGER.format(
             guid=allocation[f"vanilla_restore:{entry['guid']}"],
             name=f"Restore Session Based Regions in {entry['name']}",
             session=entry["guid"],
@@ -2100,7 +2122,7 @@ def plan_emission(registry: dict, policy: "generate.Policy",
             subs=SUB_NOT_CREATIVE,
         ))
     for entry in vanilla_sessions:
-        trigger_chunks.append(HIDE_TRIGGER.format(
+        trigger_chunks.append(SESSION_ACTIVE_TRIGGER.format(
             guid=allocation[f"vanilla_restore_creative:{entry['guid']}"],
             name=f"Restore Session Based Regions in creative ({entry['name']})",
             session=entry["guid"],
@@ -2171,12 +2193,27 @@ def plan_emission(registry: dict, policy: "generate.Policy",
     # non-creative script serves normal and creative mode alike; no SubTriggers
     # gate is needed. The 2 s reset and AutoRegisterTrigger 1 keep it live.
     for session in real:
-        trigger_chunks.append(HIDE_TRIGGER.format(
+        trigger_chunks.append(SESSION_ACTIVE_TRIGGER.format(
             guid=allocation[f"hide:{session.session_guid}"],
             name=f"Hide Session Based Regions menus in {session.session_name}",
             session=session.session_guid,
             script=f"{SCRIPT_STEM}_restore.lua",
             subs="",
+        ))
+    # One entry apply trigger per real session: a plain ConditionActiveSession
+    # on the session GUID, the same condition the hide trigger proves fires on
+    # a session transition in game. It unlocks the session's content the moment
+    # the session becomes active instead of on the next 2 s timer tick. The 2 s
+    # reset re-arms it and AutoRegisterTrigger 1 registers it. Normal mode only:
+    # creative already re-applies on the shared 2 s timer, so the not-creative
+    # SubTrigger keeps this trigger from doubling that work.
+    for session in real:
+        trigger_chunks.append(SESSION_ACTIVE_TRIGGER.format(
+            guid=allocation[f"entry_apply:{session.session_guid}"],
+            name=f"Apply Session Based Regions content on entry in {session.session_name}",
+            session=session.session_guid,
+            script=f"{SCRIPT_STEM}_apply.lua",
+            subs=SUB_NOT_CREATIVE,
         ))
     outputs["data/config/export/main/asset/assets.xml"] = (
         "<ModOps>\n"

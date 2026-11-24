@@ -107,7 +107,7 @@ local KNOWN_SESSIONS = {
 -- emit time; SESSION_COUNT is the number of real sessions in the build.
 local BUILD = "0.1.0"
 local SESSION_COUNT = 1
-local REGISTRY_HASH = "fd7a4c86"
+local REGISTRY_HASH = "de041bb4"
 
 local fails = {}
 
@@ -446,10 +446,6 @@ end
 startup_log()
 
 
--- Every restore run invalidates the apply marker: leaving the session means
--- the next entry must apply again.
-marker_remove(APPLY_MARKER)
-
 local SIG = marker_sig_of(#ITEMS)
 
 -- Lookup so an ITEMS entry in NEVER_UNLOCK is skipped without a second table.
@@ -473,6 +469,14 @@ if hide_items then
     gate_log(sid, "hide", "hide", "none", #hide_items, okc)
     return
 end
+
+-- Only a run that leaves the session invalidates the apply marker. The hide
+-- branch above returns first, so the 2 s hide re-fire inside the session can
+-- never clear it; otherwise the apply trigger redoes its full pass every tick
+-- instead of once per entry. This sits below the hide branch and above the
+-- restore-marker early return, so a departure always clears it even when the
+-- restore marker is still valid.
+marker_remove(APPLY_MARKER)
 
 -- Creative restore is one-shot per visit too. Without this guard the module's
 -- trigger re-arms every 2 s and re-issues every direct unlock forever. A
