@@ -366,14 +366,18 @@ class EmitTest(unittest.TestCase):
             self.assertEqual(
                 op.findtext(".//ActionExecuteScript/ScriptFileName"),
                 "data/script/sbr_apply.lua")
-            # The primary condition is always true; the 2 s reset drives the
-            # loop, and the script gates the work on the active session.
+            # The primary condition is a 2 s timer, so a direct load gets an
+            # elapsed-time callback without a session transition. The script
+            # gates the work on the active session.
             self.assertEqual(
                 op.findtext(".//TriggerCondition/Template"),
-                "ConditionAlwaysTrue")
+                "ConditionTimer")
+            self.assertIsNone(op.find(".//ConditionAlwaysTrue"))
             self.assertIsNone(op.find(".//ConditionActiveSession"))
             self.assertEqual(op.findtext(".//TriggerSetup/AutoRegisterTrigger"), "1")
-            self.assertEqual(op.findtext(".//ConditionTimer/TimeLimit"), "2000")
+            # The primary timer and the reset timer both run every 2 s.
+            limits = [node.text for node in op.iter("TimeLimit")]
+            self.assertEqual(limits, ["2000", "2000"])
 
     def test_apply_lua_splits_content_into_progression_always_and_forced(self):
         emission = self.plan()
@@ -461,10 +465,16 @@ class EmitTest(unittest.TestCase):
     def test_apply_clears_a_stale_marker_on_a_new_process(self):
         apply = self.plan().outputs["data/script/sbr_apply.lua"]
         self.assertIn('local PULSE = "logs/sbr_apply.pulse"', apply)
-        self.assertIn("local PULSE_GAP = 30", apply)
+        # 5 s: a save load or new-save creation cannot finish sooner, while the
+        # normal 2 s re-fire stays inside the window.
+        self.assertIn("local PULSE_GAP = 5", apply)
         self.assertIn("local function pulse_new_process()", apply)
-        self.assertIn("pulse_new = pulse_new_process()", apply)
+        self.assertIn("local pulse_new = pulse_new_process()", apply)
         self.assertIn("if pulse_new then marker_remove(APPLY_MARKER) end", apply)
+        # The log must use the value computed at the check: a later
+        # `local pulse_new = false` shadowed it and printed `pulse=seen` every
+        # time (audit S5).
+        self.assertNotIn("local pulse_new = false", apply)
         # The clear must run before the marker_valid early return, otherwise the
         # stale marker still suppresses the first entry.
         self.assertLess(
@@ -598,8 +608,8 @@ class EmitTest(unittest.TestCase):
         # resolved (unlocked or deliberately left locked with no trigger).
         self.assertEqual(apply.count('gate_log(sid, "apply"'), 1)
         self.assertIn(
-            'if mode == "normal" and okc + no_trigger == total'
-            " and #fails == no_trigger then",
+            'if mode == "normal" and catchup_missing == 0\n'
+            "        and okc + no_trigger == total and #fails == no_trigger then",
             apply)
         self.assertIn("marker_write(APPLY_MARKER, sig, now)", apply)
 
@@ -610,10 +620,11 @@ class EmitTest(unittest.TestCase):
             'if mode == "normal" and marker_valid(APPLY_MARKER, sig, MARKER_AGE) then return end',
             apply)
         self.assertIn(
-            'if mode == "normal" and okc + no_trigger == total and #fails == no_trigger then',
+            'if mode == "normal" and catchup_missing == 0\n'
+            "        and okc + no_trigger == total and #fails == no_trigger then",
             apply)
-        # There is no unguarded early return: creative and unknown modes run
-        # the full apply on every 2 s re-fire.
+        # There is no unguarded early return: creative re-applies on every 2 s
+        # re-fire, and an unknown mode defers without latching.
         self.assertNotIn(
             "if marker_valid(APPLY_MARKER, sig, MARKER_AGE) then return end",
             apply)
@@ -627,6 +638,59 @@ class EmitTest(unittest.TestCase):
         self.assertIn(
             'local sig = tostring(sid_num) .. "|" .. tostring(total) .. "|" .. mode',
             apply)
+        # A marker left by another participant must not suppress this entry.
+        self.assertIn('.. "|" .. participant_key()', apply)
+        self.assertIn('"participant=" .. participant_label()', apply)
+
+    def test_participant_accessor_tries_both_bindings_and_logs_the_source(self):
+        apply = self.plan().outputs["data/script/sbr_apply.lua"]
+        # Both bindings are tried under pcall, the function alias first.
+        self.assertIn("ts.Participants.GetGetCurrentParticipantID", apply)
+        self.assertIn("ts.Participants.GetCurrentParticipantID", apply)
+        self.assertLess(
+            apply.index("ts.Participants.GetGetCurrentParticipantID"),
+            apply.index("ts.Participants.GetCurrentParticipantID"))
+        self.assertIn('return id, "get"', apply)
+        self.assertIn('return id, "property"', apply)
+        self.assertIn('return nil, "unavailable"', apply)
+        self.assertIn("local function participant_label()", apply)
+        # A missing accessor keeps the key at "?" (the old shared behaviour).
+        self.assertIn('return "?"', apply)
+
+    def test_restore_markers_are_keyed_to_the_participant(self):
+        emission = self.plan()
+        for name in ("sbr_restore.lua", "sbr_restore_creative.lua"):
+            text = emission.outputs[f"data/script/{name}"]
+            self.assertIn("local SIG = marker_sig_of(#ITEMS)", text, name)
+            self.assertIn(
+                'return IDENT .. "|" .. tostring(count) .. "|" .. participant_key()',
+                text, name)
+
+    def test_catchup_prefers_max_reached_and_retries_a_failed_read(self):
+        apply = self.plan().outputs["data/script/sbr_apply.lua"]
+        # Earned stays earned: the max-reached counter survives a decline and
+        # is tried before any current-count source (audit S3).
+        self.assertIn("ts.Economy.GetMaxReachedPopulationCount(level)", apply)
+        self.assertLess(
+            apply.index("ts.Economy.GetMaxReachedPopulationCount"),
+            apply.index("ts.Economy.GetPopulationCount"))
+        self.assertIn('if value then return value, "maxreached" end', apply)
+        # A level no source answered for blocks the marker and is logged (audit
+        # finding: a failed read must not count as success).
+        self.assertIn("missing_levels = missing_levels + 1", apply)
+        self.assertIn("catchup_missing = missing_levels", apply)
+        self.assertIn('"catchup_missing=" .. tostring(catchup_missing)', apply)
+
+    def test_unknown_mode_defers_grants_and_does_not_latch(self):
+        apply = self.plan().outputs["data/script/sbr_apply.lua"]
+        unknown = apply.split('elseif mode == "creative" then', 1)[1].split(
+            "\nelse\n", 1)[1].split("-- Relock the hide set last", 1)[0]
+        self.assertIn('deferred = "creative_unknown"', unknown)
+        self.assertNotIn("SetUnlockNet", unknown)
+        self.assertNotIn("ALWAYS_UNLOCKED", unknown)
+        self.assertIn('"deferred=" .. tostring(deferred or "none")', apply)
+        # No marker is written outside normal mode, so the next tick retries.
+        self.assertIn('if mode == "normal" and catchup_missing == 0', apply)
 
     def test_both_restore_scripts_invalidate_the_apply_marker(self):
         emission = self.plan()

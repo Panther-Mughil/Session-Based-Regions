@@ -127,7 +127,7 @@ allocations. A modder submits one file and adds one dependency line.
 | `session_additions` | Scanned additions a mod puts inside this session's tabs |
 | `content_items` | The session's own non-menu content (products, residences, modules, chains). SBR unlocks these inside the session and relocks them everywhere else |
 | `progression_items` | The `content_items` that the session's own unlock triggers gate. SBR replays those triggers on entry instead of forcing the item |
-| `progression_thresholds` | Optional catch-up rows `{item, level, count}`. On entry SBR reads the participant's population for `level`; if it is at least `count`, it unlocks `item` directly. This keeps an earned item across a session round trip even though the one-shot trigger cannot re-fire. Every `item` must be in `progression_items` |
+| `progression_thresholds` | Optional catch-up rows `{item, level, count}`. On entry SBR reads the highest population the participant reached for `level`, then the current count; if it is at least `count`, it unlocks `item` directly. This keeps an earned item across a session round trip even though the one-shot trigger cannot re-fire. Every `item` must be in `progression_items` |
 | `always_on_entry` | The `content_items` available the moment the player enters the session: no trigger, no timer. SBR unlocks them directly. Must be a subset of `content_items` and disjoint from `progression_items` |
 | `keep_unlocked` | GUIDs this session must never lock |
 | `placeholder` | `true` marks an example entry that must be replaced before use |
@@ -423,11 +423,12 @@ line every dedupe window (60 s). The arrival settle pass that catches the lag
 case still does its work: it finds no marker and falls through to the restore,
 which logs normally.
 
-The apply marker is cleared once per game process by a 30-second pulse file
-(`logs/sbr_apply.pulse`), so a save loaded directly into a session always runs
-the apply once even when a marker from the previous run is still fresh. The
-apply line logs `pulse=new` on that first run and `pulse=seen` on the 2-second
-re-fires.
+The apply marker is keyed to the current participant and cleared by a
+five-second pulse file (`logs/sbr_apply.pulse`), so a save loaded directly into
+a session, or a new save, always runs the apply once even when a marker from
+the previous run is still fresh. A pause longer than five seconds causes one
+harmless re-apply. The apply line logs `pulse=new` on that first run,
+`pulse=seen` on the 2-second re-fires, and `participant=<id>(<source>)`.
 
 ---
 
@@ -568,12 +569,12 @@ vanilla or unknown session it restores the game's own unlock progression.
 
 It reuses the **proven** session-gate shape byte for byte:
 
-- `ModOp Type="addNextSibling" GUID="130248"` wrapping a `Trigger` asset with
-  `ConditionAlwaysTrue`, `ActionExecuteScript`, a `ResetTrigger` of
-  `ConditionTimer` 2000 ms, and `TriggerSetup/AutoRegisterTrigger 1`. The
-  script gates the work on the active session, so the trigger can fire in any
-  session harmlessly. The earlier `ConditionActiveSession` apply trigger did
-  not fire on a direct save load;
+- `ModOp Type="addNextSibling" GUID="130248"` wrapping a `Trigger` asset whose
+  primary condition is a `ConditionTimer` of 2000 ms, with `ActionExecuteScript`,
+  a `ResetTrigger` of another 2000 ms `ConditionTimer`, and
+  `TriggerSetup/AutoRegisterTrigger 1`. The script gates the work on the active
+  session, so the trigger can fire in any session harmlessly. The earlier
+  `ConditionActiveSession` apply trigger did not fire on a direct save load;
 - the restore triggers still use `ConditionActiveSession`;
 - one restore trigger per vanilla session plus the generic
   `SessionBlacklist` trigger and the settle flag/settle triggers, anchored on

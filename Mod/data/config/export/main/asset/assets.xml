@@ -1217,10 +1217,12 @@
                 </Standard>
                 <Trigger>
                     <TriggerCondition>
-                        <Template>ConditionAlwaysTrue</Template>
+                        <Template>ConditionTimer</Template>
                         <Values>
                             <Condition />
-                            <ConditionAlwaysTrue />
+                            <ConditionTimer>
+                                <TimeLimit>2000</TimeLimit>
+                            </ConditionTimer>
                         </Values>
                     </TriggerCondition>
                     <TriggerActions>

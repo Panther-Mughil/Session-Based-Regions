@@ -147,8 +147,46 @@ local function marker_exists(path)
     return false
 end
 
+-- Participant identity: the game company this client belongs to. A marker
+-- keyed to it is never honoured by another participant sharing the same
+-- installation log folder. Two accessors exist and either may answer: the
+-- function alias is the double-Get name (A6 §2.10.1), and Participants also
+-- exposes a GetCurrentParticipantID int property. A missing API leaves the
+-- key at "?", the old shared behaviour.
+local function participant_id()
+    local ok, id = pcall(function()
+        if ts.Participants and ts.Participants.GetGetCurrentParticipantID then
+            return ts.Participants.GetGetCurrentParticipantID()
+        end
+        return nil
+    end)
+    if ok and type(id) == "number" then return id, "get" end
+    ok, id = pcall(function()
+        if ts.Participants and ts.Participants.GetCurrentParticipantID then
+            return ts.Participants.GetCurrentParticipantID
+        end
+        return nil
+    end)
+    if ok and type(id) == "number" then return id, "property" end
+    return nil, "unavailable"
+end
+
+local function participant_key()
+    local id = participant_id()
+    if id then return tostring(id) end
+    return "?"
+end
+
+-- The log form names the accessor that answered, so a broken binding is
+-- visible in sbr.log instead of silently sharing a marker.
+local function participant_label()
+    local id, source = participant_id()
+    if id then return tostring(id) .. "(" .. source .. ")" end
+    return "?(" .. source .. ")"
+end
+
 local function marker_sig_of(count)
-    return IDENT .. "|" .. tostring(count)
+    return IDENT .. "|" .. tostring(count) .. "|" .. participant_key()
 end
 
 local function marker_now()
