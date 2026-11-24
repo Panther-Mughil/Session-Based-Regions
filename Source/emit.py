@@ -1186,6 +1186,67 @@ HIDE_TRIGGER = '''    <ModOp Type="addNextSibling" GUID="130248">
     </ModOp>
 '''
 
+# The per-session apply trigger fires on a timer, not on ConditionActiveSession.
+# A direct save load into a custom session does not reliably re-arm the session
+# condition (Docs/SESSION-2026-11-22.md §3), so the primary condition is
+# ConditionAlwaysTrue with the proven 2 s ConditionTimer reset and
+# AutoRegisterTrigger 1 (the earlier attempt that did not fire used
+# AutoRegisterTrigger 0). The script reads the active session and returns at
+# once for any session it does not own, so running in every session is harmless.
+APPLY_TRIGGER = '''    <ModOp Type="addNextSibling" GUID="130248">
+        <Asset>
+            <Template>Trigger</Template>
+            <Values>
+                <Standard>
+                    <GUID>{guid}</GUID>
+                    <Name>{name}</Name>
+                </Standard>
+                <Trigger>
+                    <TriggerCondition>
+                        <Template>ConditionAlwaysTrue</Template>
+                        <Values>
+                            <Condition />
+                            <ConditionAlwaysTrue />
+                        </Values>
+                    </TriggerCondition>
+                    <TriggerActions>
+                        <Item>
+                            <TriggerAction>
+                                <Template>ActionExecuteScript</Template>
+                                <Values>
+                                    <Action />
+                                    <ActionExecuteScript>
+                                        <ScriptFileName>data/script/{script}</ScriptFileName>
+                                    </ActionExecuteScript>
+                                </Values>
+                            </TriggerAction>
+                        </Item>
+                    </TriggerActions>
+                    <ResetTrigger>
+                        <Template>AutoCreateTrigger</Template>
+                        <Values>
+                            <Trigger>
+                                <TriggerCondition>
+                                    <Template>ConditionTimer</Template>
+                                    <Values>
+                                        <Condition />
+                                        <ConditionTimer>
+                                            <TimeLimit>2000</TimeLimit>
+                                        </ConditionTimer>
+                                    </Values>
+                                </TriggerCondition>
+                            </Trigger>
+                        </Values>
+                    </ResetTrigger>
+                </Trigger>
+                <TriggerSetup>
+                    <AutoRegisterTrigger>1</AutoRegisterTrigger>
+                </TriggerSetup>
+            </Values>
+        </Asset>
+    </ModOp>
+'''
+
 GENERIC_TRIGGER = '''    <ModOp Type="addNextSibling" GUID="130248">
         <Asset>
             <Template>Trigger</Template>
@@ -1984,17 +2045,17 @@ def plan_emission(registry: dict, policy: "generate.Policy",
         script=f"{SCRIPT_STEM}_restore_creative.lua",
         subs=settle_subs(True, anchor),
     ))
-    # One apply trigger per real session. The script is generic and reads the
-    # active session at runtime, so the trigger only names the session in its
-    # display Name. ConditionActiveSession + a 2 s reset makes it level-
-    # triggered, matching the proven gate shape.
+    # One apply trigger per real session. The trigger fires on a timer, not on
+    # ConditionActiveSession: a direct save load into a custom session does not
+    # reliably re-arm the session condition (Docs/SESSION-2026-11-22.md §3), so
+    # the script itself reads the active session and returns at once for any
+    # session it does not own. ConditionAlwaysTrue + the proven 2 s reset +
+    # AutoRegisterTrigger 1 keeps the script running every 2 seconds.
     for session in real:
-        trigger_chunks.append(HIDE_TRIGGER.format(
+        trigger_chunks.append(APPLY_TRIGGER.format(
             guid=allocation[f"apply:{session.session_guid}"],
             name=f"Apply Session Based Regions content in {session.session_name}",
-            session=session.session_guid,
             script=f"{SCRIPT_STEM}_apply.lua",
-            subs="",
         ))
     outputs["data/config/export/main/asset/assets.xml"] = (
         "<ModOps>\n"

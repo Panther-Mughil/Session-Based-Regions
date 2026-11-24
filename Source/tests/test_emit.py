@@ -353,7 +353,7 @@ class EmitTest(unittest.TestCase):
         self.assertIn(
             f"Apply Session Based Regions content in Marudia", xml)
 
-    def test_apply_trigger_targets_the_generic_script(self):
+    def test_apply_trigger_fires_on_a_timer_not_a_session_condition(self):
         emission = self.plan()
         xml = emission.outputs["data/config/export/main/asset/assets.xml"]
         root = ET.fromstring(xml)
@@ -366,9 +366,12 @@ class EmitTest(unittest.TestCase):
             self.assertEqual(
                 op.findtext(".//ActionExecuteScript/ScriptFileName"),
                 "data/script/sbr_apply.lua")
+            # The primary condition is always true; the 2 s reset drives the
+            # loop, and the script gates the work on the active session.
             self.assertEqual(
-                op.findtext(".//ConditionActiveSession/ActiveSession"),
-                "2001202000")
+                op.findtext(".//TriggerCondition/Template"),
+                "ConditionAlwaysTrue")
+            self.assertIsNone(op.find(".//ConditionActiveSession"))
             self.assertEqual(op.findtext(".//TriggerSetup/AutoRegisterTrigger"), "1")
             self.assertEqual(op.findtext(".//ConditionTimer/TimeLimit"), "2000")
 

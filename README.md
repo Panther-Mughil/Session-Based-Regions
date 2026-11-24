@@ -569,8 +569,12 @@ vanilla or unknown session it restores the game's own unlock progression.
 It reuses the **proven** session-gate shape byte for byte:
 
 - `ModOp Type="addNextSibling" GUID="130248"` wrapping a `Trigger` asset with
-  `ConditionActiveSession`, `ActionExecuteScript`, a `ResetTrigger` of
-  `ConditionTimer` 2000 ms, and `TriggerSetup/AutoRegisterTrigger 1`;
+  `ConditionAlwaysTrue`, `ActionExecuteScript`, a `ResetTrigger` of
+  `ConditionTimer` 2000 ms, and `TriggerSetup/AutoRegisterTrigger 1`. The
+  script gates the work on the active session, so the trigger can fire in any
+  session harmlessly. The earlier `ConditionActiveSession` apply trigger did
+  not fire on a direct save load;
+- the restore triggers still use `ConditionActiveSession`;
 - one restore trigger per vanilla session plus the generic
   `SessionBlacklist` trigger and the settle flag/settle triggers, anchored on
   the same vanilla assets (`130248` and `133179`);

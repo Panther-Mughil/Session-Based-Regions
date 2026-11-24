@@ -1217,12 +1217,10 @@
                 </Standard>
                 <Trigger>
                     <TriggerCondition>
-                        <Template>ConditionActiveSession</Template>
+                        <Template>ConditionAlwaysTrue</Template>
                         <Values>
                             <Condition />
-                            <ConditionActiveSession>
-                                <ActiveSession>2001202000</ActiveSession>
-                            </ConditionActiveSession>
+                            <ConditionAlwaysTrue />
                         </Values>
                     </TriggerCondition>
                     <TriggerActions>
