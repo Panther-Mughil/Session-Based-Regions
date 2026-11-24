@@ -21,13 +21,15 @@ invents a trigger, a property block or a ts.* call.
 GUIDs come from two places. The shared machinery - the restore, creative,
 generic and settle triggers - is allocated from a reserved library block
 (default 2001229960-2001229999, SBR's 40-GUID share of the tail of Panther's
-2001200000-2001229999 band). One apply trigger per real session is allocated
-from that session's own `guid_range`, the slice of the session mod's own GUID
-band it declares in its fragment; SBR's block is machinery only. Every
-allocation is recorded in the registry's `guid_library.allocations` map. The
-emitted apply trigger runs the generic `data/script/sbr_apply.lua`, which
-unlocks the session's content and relocks its hide set at runtime. A second
-run is byte-identical.
+2001200000-2001229999 band). One apply trigger and one hide trigger per real
+session are allocated from that session's own `guid_range`, the slice of the
+session mod's own GUID band it declares in its fragment; SBR's block is
+machinery only. Every allocation is recorded in the registry's
+`guid_library.allocations` map. The emitted apply trigger runs the generic
+`data/script/sbr_apply.lua`, which unlocks the session's content and relocks its
+hide set at runtime. The emitted hide trigger runs the generic
+`data/script/sbr_restore.lua`, whose hide branch relocks the session's hide set
+the instant the session becomes active. A second run is byte-identical.
 
 Dependency direction: SBR is a shared library and depends on no consumer mod.
 A consumer (for example Land of Harvests) declares `session_based_regions` in
@@ -1750,9 +1752,11 @@ def _slot_order(vanilla_sessions: list[dict],
     """(allocation key, trigger name) in emission order.
 
     The shared machinery comes first and is allocated inside SBR's reserved
-    block. One apply trigger per real session comes last and is allocated
-    inside that session's own `guid_range`, never from the block. The apply
-    script is generic; the session name is only in the trigger's display Name.
+    block. One apply trigger and one hide trigger per real session come last,
+    each allocated inside that session's own `guid_range`, never from the
+    block. The scripts are generic; the session name is only in the trigger's
+    display Name. Apply precedes hide so an already-recorded apply GUID keeps
+    its number and a new hide gets the next free one.
     """
     slots: list[tuple[str, str]] = []
     for entry in vanilla_sessions:
@@ -1776,6 +1780,11 @@ def _slot_order(vanilla_sessions: list[dict],
         slots.append((
             f"apply:{session.session_guid}",
             f"Apply Session Based Regions content in {session.session_name}",
+        ))
+    for session in sessions:
+        slots.append((
+            f"hide:{session.session_guid}",
+            f"Hide Session Based Regions menus in {session.session_name}",
         ))
     return slots
 
@@ -1818,31 +1827,42 @@ def allocate(registry: dict, vanilla_sessions: list[dict],
     # so a session range must not overlap it.
     session_ranges: dict[str, tuple[int, int]] = {}
     for session in list(sessions or []):
-        key = f"apply:{session.session_guid}"
         guid_range = getattr(session, "guid_range", None)
         if guid_range is None:
             raise EmitError(
-                f"{key} has no guid_range: {session.session_name} "
-                f"({session.session_guid}) must declare the slice of its own "
-                "GUID band the apply trigger may use; SBR's block holds "
-                "machinery only"
+                f"apply:{session.session_guid} has no guid_range: "
+                f"{session.session_name} ({session.session_guid}) must declare "
+                "the slice of its own GUID band its apply and hide triggers "
+                "may use; SBR's block holds machinery only"
             )
         lo, hi = int(guid_range[0]), int(guid_range[1])
         if lo > hi:
-            raise EmitError(f"{key} guid_range {lo}-{hi} is inverted")
+            raise EmitError(
+                f"apply:{session.session_guid} guid_range {lo}-{hi} is inverted")
         if lo <= block_end and hi >= block_start:
             raise EmitError(
-                f"{key} guid_range {lo}-{hi} overlaps SBR's reserved "
-                f"machinery block {block_start}-{block_end}; a session's "
-                "trigger comes from its own band, not SBR's block"
+                f"apply:{session.session_guid} guid_range {lo}-{hi} overlaps "
+                f"SBR's reserved machinery block {block_start}-{block_end}; a "
+                "session's triggers come from its own band, not SBR's block"
             )
-        session_ranges[key] = (lo, hi)
+        for prefix in ("apply", "hide"):
+            session_ranges[f"{prefix}:{session.session_guid}"] = (lo, hi)
 
     result: dict[str, str] = {}
 
-    # The shared machinery plus one apply trigger per real session. No session
-    # hide trigger is emitted: the apply trigger owns the session's content and
-    # hide set at runtime.
+    # The shared machinery, then one apply trigger and one hide trigger per
+    # real session. Both session triggers come from that session's own
+    # guid_range (see session_ranges above).
+    #
+    # A GUID already pinned to a live key is off-limits to first-fit for any
+    # other key, even before that key's turn. Without this, a freed apply slot
+    # could first-fit onto a still-pinned hide GUID and collide.
+    pinned: dict[int, str] = {}
+    for key in live_keys:
+        if key in allocations:
+            text = str(allocations[key]).strip()
+            if text.isdigit():
+                pinned[int(text)] = key
     used: set[int] = set()
     for key, _name in ordered:
         if key in session_ranges:
@@ -1857,7 +1877,8 @@ def allocate(registry: dict, vanilla_sessions: list[dict],
         if chosen is None:
             for candidate in range(start, end + 1):
                 if (candidate not in used
-                        and str(candidate) not in reserved):
+                        and str(candidate) not in reserved
+                        and pinned.get(candidate, key) == key):
                     chosen = candidate
                     break
             if chosen is None:
@@ -1882,8 +1903,8 @@ def allocate(registry: dict, vanilla_sessions: list[dict],
         used.add(chosen)
         result[key] = str(chosen)
 
-    # The ledger records the machinery block and each session's own allocation.
-    # Session hide triggers are defined by their session mods, not written here.
+    # The ledger records the machinery block and each session's own apply and
+    # hide trigger allocations.
     library["allocations"] = {key: result[key] for key, _ in ordered}
     return result
 
@@ -2066,8 +2087,9 @@ def plan_emission(registry: dict, policy: "generate.Policy",
     outputs[f"data/script/{SCRIPT_STEM}_apply.lua"] = apply
 
     # ---------------------------------------------------------------- XML --
-    # Each real session's apply trigger is emitted here by SBR itself; that
-    # trigger runs this package's data/script/sbr_apply.lua.
+    # Each real session's apply and hide triggers are emitted here by SBR
+    # itself; the apply trigger runs this package's data/script/sbr_apply.lua,
+    # the hide trigger runs data/script/sbr_restore.lua.
     trigger_chunks: list[str] = []
     for entry in vanilla_sessions:
         trigger_chunks.append(HIDE_TRIGGER.format(
@@ -2139,6 +2161,22 @@ def plan_emission(registry: dict, policy: "generate.Policy",
             guid=allocation[f"apply:{session.session_guid}"],
             name=f"Apply Session Based Regions content in {session.session_name}",
             script=f"{SCRIPT_STEM}_apply.lua",
+        ))
+    # One hide trigger per real session, in the archived proven MenuGate shape:
+    # a plain ConditionActiveSession on the session GUID with no
+    # SessionBlacklist, so it fires the moment the session becomes active
+    # instead of waiting for the apply trigger's next 2 s tick. It runs the
+    # shared restore script, whose hide branch relocks this session's hide set.
+    # That branch is byte-identical in sbr_restore_creative.lua, so the single
+    # non-creative script serves normal and creative mode alike; no SubTriggers
+    # gate is needed. The 2 s reset and AutoRegisterTrigger 1 keep it live.
+    for session in real:
+        trigger_chunks.append(HIDE_TRIGGER.format(
+            guid=allocation[f"hide:{session.session_guid}"],
+            name=f"Hide Session Based Regions menus in {session.session_name}",
+            session=session.session_guid,
+            script=f"{SCRIPT_STEM}_restore.lua",
+            subs="",
         ))
     outputs["data/config/export/main/asset/assets.xml"] = (
         "<ModOps>\n"

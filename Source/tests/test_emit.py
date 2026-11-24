@@ -36,6 +36,7 @@ STREETS_RESERVED_END = 2001229959
 # (2001202000-2001202019). 2001202000-2001202005 are live assets, so the
 # registry's session guid_range starts at 2001202006.
 MARUDIA_APPLY_GUID = 2001202006
+MARUDIA_HIDE_GUID = 2001202007
 MARUDIA_RANGE_START = 2001202006
 MARUDIA_RANGE_END = 2001202019
 
@@ -103,7 +104,8 @@ class EmitTest(unittest.TestCase):
     def test_include_placeholders(self):
         emission = self.plan(include_placeholders=True)
         # Placeholder sessions affect the policy and the named report, but SBR
-        # emits no session trigger, so no placeholder GUID reaches assets.xml.
+        # emits a trigger only for a real session, so no placeholder GUID
+        # reaches assets.xml.
         xml = emission.outputs["data/config/export/main/asset/assets.xml"]
         self.assertNotIn("999000002", xml)
         self.assertNotIn("999000003", xml)
@@ -122,8 +124,9 @@ class EmitTest(unittest.TestCase):
         emission = self.plan()
         root = ET.fromstring(emission.outputs["data/config/export/main/asset/assets.xml"])
         self.assertEqual(root.tag, "ModOps")
-        # 15 common triggers plus one apply trigger for the one real session.
-        self.assertEqual(len(root.findall("ModOp")), 16)
+        # 15 common triggers, plus one apply and one hide trigger for the one
+        # real session.
+        self.assertEqual(len(root.findall("ModOp")), 17)
 
     def test_every_emitted_guid_is_allocated_once(self):
         emission = self.plan()
@@ -134,33 +137,41 @@ class EmitTest(unittest.TestCase):
             guid = (standard.findtext("GUID") or "").strip()
             if guid:
                 guids.append(guid)
-        self.assertEqual(len(guids), 16)
-        self.assertEqual(len(set(guids)), 16)
+        self.assertEqual(len(guids), 17)
+        self.assertEqual(len(set(guids)), 17)
         # 15 machinery triggers are contiguous in SBR's block; Marudia's apply
-        # trigger comes from Land of Harvests' own session band.
+        # and hide triggers come from Land of Harvests' own session band.
+        session_guids = {MARUDIA_APPLY_GUID, MARUDIA_HIDE_GUID}
         self.assertEqual(
-            sorted(int(g) for g in guids if int(g) != MARUDIA_APPLY_GUID),
+            sorted(int(g) for g in guids if int(g) not in session_guids),
             list(range(BLOCK_START, BLOCK_START + 15)),
         )
         self.assertIn(MARUDIA_APPLY_GUID, {int(g) for g in guids})
+        self.assertIn(MARUDIA_HIDE_GUID, {int(g) for g in guids})
         # The obsolete consumer-owned Marudia hide trigger is not emitted.
         self.assertNotIn(str(MARUDIA_HIDE_TRIGGER), guids)
 
-    def test_library_allocations_are_machinery_plus_apply(self):
+    def test_library_allocations_are_machinery_plus_apply_and_hide(self):
         registry, policy = fresh_policy()
         emit.plan_emission(registry, policy, vanilla_guids=set())
         allocations = registry["guid_library"]["allocations"]
-        self.assertFalse([key for key in allocations if key.endswith(":hide")])
-        self.assertEqual(len(allocations), 16)
+        # One apply and one hide trigger, both from Marudia's own band.
+        self.assertEqual(
+            sorted(key for key in allocations if key.startswith("hide:")),
+            ["hide:2001202000"])
+        self.assertEqual(len(allocations), 17)
+        session_keys = {"apply:2001202000", "hide:2001202000"}
         self.assertEqual(
             sorted(
                 int(value) for key, value in allocations.items()
-                if not key.startswith("apply:")
+                if key not in session_keys
             ),
             list(range(BLOCK_START, BLOCK_START + 15)),
         )
         self.assertEqual(
             allocations["apply:2001202000"], str(MARUDIA_APPLY_GUID))
+        self.assertEqual(
+            allocations["hide:2001202000"], str(MARUDIA_HIDE_GUID))
 
     def test_modop_targets_are_vanilla_anchors(self):
         emission = self.plan()
@@ -336,22 +347,54 @@ class EmitTest(unittest.TestCase):
                       "data/script/sbr_restore.lua",
                       "data/script/sbr_restore_creative.lua"})
 
-    def test_no_session_hide_trigger_and_one_apply_trigger(self):
+    def test_one_session_hide_trigger_and_one_apply_trigger(self):
         emission = self.plan()
         xml = emission.outputs["data/config/export/main/asset/assets.xml"]
-        # No hide trigger remains: the apply trigger owns the session at runtime.
+        root = ET.fromstring(xml)
+        by_name = {
+            op.findtext(".//Standard/Name"): op
+            for op in root.findall("ModOp")
+        }
+        # Exactly one hide trigger per real session, in the archived proven
+        # MenuGate shape: plain ConditionActiveSession, no SessionBlacklist,
+        # running the shared restore script, with a 2 s auto-registered reset.
+        hide_ops = [
+            op for name, op in by_name.items()
+            if (name or "").startswith("Hide Session Based Regions menus in ")
+        ]
+        self.assertEqual(len(hide_ops), len(self.real))
         for session in self.real:
-            self.assertNotIn(
-                f"Hide Session Based Regions in {session.session_name}", xml)
-        self.assertFalse(
-            [key for key in emission.allocation if key.endswith(":hide")])
-        self.assertEqual(len(emission.allocation), 16)
+            op = by_name[
+                f"Hide Session Based Regions menus in {session.session_name}"]
+            self.assertEqual(
+                op.findtext(".//TriggerCondition/Template"),
+                "ConditionActiveSession")
+            self.assertEqual(
+                op.findtext(".//ConditionActiveSession/ActiveSession"),
+                str(session.session_guid))
+            self.assertIsNone(op.find(".//SessionBlacklist"))
+            self.assertEqual(
+                op.findtext(".//ActionExecuteScript/ScriptFileName"),
+                "data/script/sbr_restore.lua")
+            self.assertEqual(
+                op.findtext(".//ResetTrigger/Values/Trigger/TriggerCondition/"
+                            "Values/ConditionTimer/TimeLimit"),
+                "2000")
+            self.assertEqual(
+                op.findtext(".//TriggerSetup/AutoRegisterTrigger"), "1")
+            # No creative SubTriggers gate: the restore hide branch is
+            # mode-independent, so one plain trigger serves both modes.
+            self.assertIsNone(op.find(".//SubTriggers"))
         # Exactly one apply trigger per real session.
         self.assertEqual(
             sum(1 for key in emission.allocation if key.startswith("apply:")),
             len(self.real))
+        self.assertEqual(
+            sum(1 for key in emission.allocation if key.startswith("hide:")),
+            len(self.real))
+        self.assertEqual(len(emission.allocation), 17)
         self.assertIn(
-            f"Apply Session Based Regions content in Marudia", xml)
+            "Apply Session Based Regions content in Marudia", xml)
 
     def test_apply_trigger_fires_on_a_timer_not_a_session_condition(self):
         emission = self.plan()
