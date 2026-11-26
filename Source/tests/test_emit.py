@@ -508,16 +508,16 @@ class EmitTest(unittest.TestCase):
         self.assertEqual(progression, {int(g) for g in session.progression_items})
         self.assertEqual(always, {int(g) for g in session.always_on_entry})
         self.assertEqual(forced, {int(g) for g in session.forced_content})
-        self.assertEqual(len(progression), 15)
-        self.assertEqual(len(always), 17)
+        self.assertEqual(len(progression), 21)
+        self.assertEqual(len(always), 20)
         self.assertEqual(len(forced), 63)
-        # The seventeen entry-baseline GUIDs are emitted verbatim.
+        # The twenty entry-baseline GUIDs are emitted verbatim.
         self.assertEqual(always, {
             2001202102, 2001202104, 2001202136, 2001202140,
             2001202141, 2001202142, 2001202143, 2001202144,
-            2001202145, 2001202146, 2001202150, 2001202152,
-            2001202153, 2001202154, 2001202155, 2001202171,
-            2001202172})
+            2001202145, 2001202146, 2001202149, 2001202150,
+            2001202152, 2001202153, 2001202154, 2001202155,
+            2001202156, 2001202171, 2001202172, 2001202174})
         # The split is exact: pairwise disjoint, union is content_items.
         self.assertFalse(progression & always)
         self.assertFalse(progression & forced)
@@ -535,7 +535,7 @@ class EmitTest(unittest.TestCase):
             "\nlocal ", 1)[0]
         rows = re.findall(
             r"\{ item = (\d+), level = (\d+), count = (\d+) \}", block)
-        self.assertEqual(len(rows), 15)
+        self.assertEqual(len(rows), 21)
         got = {(int(item), int(level), int(count))
                for item, level, count in rows}
         session = self.real[0]
@@ -901,8 +901,8 @@ class EmitTest(unittest.TestCase):
         self.assertIn("local EXPECTED_PROGRESSION = {", apply)
         self.assertIn("local EXPECTED_ALWAYS = {", apply)
         self.assertIn("[2001202000] = 184,", apply)
-        self.assertIn("[2001202000] = 15,", apply)
-        self.assertIn("[2001202000] = 17,", apply)
+        self.assertIn("[2001202000] = 21,", apply)
+        self.assertIn("[2001202000] = 20,", apply)
         self.assertIn('gate_log(sid, "BAD-FRAGMENT", "selfcheck"', apply)
         # The check runs before the marker check and before any unlock call.
         bad = apply.index('gate_log(sid, "BAD-FRAGMENT"')

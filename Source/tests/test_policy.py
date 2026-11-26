@@ -394,9 +394,9 @@ class ShippedRegistryTest(unittest.TestCase):
         self.assertEqual(marudia.session_guid, "2001202000")
         self.assertFalse(marudia.placeholder)
         self.assertEqual(len(policy.hide_set(marudia)), 184)
-        self.assertEqual(len(marudia.content_items), 95)
-        self.assertEqual(len(marudia.progression_items), 15)
-        self.assertEqual(len(marudia.always_on_entry), 17)
+        self.assertEqual(len(marudia.content_items), 104)
+        self.assertEqual(len(marudia.progression_items), 21)
+        self.assertEqual(len(marudia.always_on_entry), 20)
         self.assertEqual(len(marudia.forced_content), 63)
         self.assertEqual(marudia.guid_range, (2001202006, 2001202019))
 
@@ -409,15 +409,15 @@ class ShippedRegistryTest(unittest.TestCase):
         second = sessions["999000002"]
         old_world = sessions["999000003"]
 
-        self.assertEqual(len(marudia.own_items), 28)  # 6 tabs + 22 buildings
-        # 93 owned content items. The 13 progression items are threshold-gated,
-        # the 17 entry-baseline items are always unlocked on entry, and the
+        self.assertEqual(len(marudia.own_items), 37)  # 7 tabs + 30 buildings
+        # 104 owned content items. The 21 progression items are threshold-gated,
+        # the 20 entry-baseline items are always unlocked on entry, and the
         # remaining 63 are forced. The upgrade-only Vanigar Residence
         # (2001202106), whose 300-Uzhavar gate belongs to Land of Harvests
         # trigger 2001202285, is deliberately absent.
-        self.assertEqual(len(marudia.content_items), 95)
-        self.assertEqual(len(marudia.progression_items), 15)
-        self.assertEqual(len(marudia.always_on_entry), 17)
+        self.assertEqual(len(marudia.content_items), 104)
+        self.assertEqual(len(marudia.progression_items), 21)
+        self.assertEqual(len(marudia.always_on_entry), 20)
         self.assertEqual(len(marudia.forced_content), 63)
         self.assertFalse(marudia.progression_items & marudia.always_on_entry)
         self.assertFalse(marudia.progression_items & marudia.forced_content)
@@ -427,7 +427,7 @@ class ShippedRegistryTest(unittest.TestCase):
             | marudia.forced_content,
             marudia.content_items)
         self.assertNotIn("2001202106", marudia.content_items)
-        # 13 progression + 14 always + 63 forced is a subset of the 90 content.
+        # 21 progression + 20 always + 63 forced is a subset of the 104 content.
         self.assertEqual(marudia.owned, marudia.content_items)
         # Marudia's own content is never in its own hide set.
         self.assertFalse(marudia.content_items & policy.hide_set(marudia))
@@ -438,8 +438,8 @@ class ShippedRegistryTest(unittest.TestCase):
         # 123 vanilla + 58 scanned + 5 curated (four compat + the Oud chain) +
         # the second session's 3 fixture items - the two streets.
         self.assertEqual(len(policy.hide_set(marudia)), 187)
-        # 186 Colony01 menu items + Marudia's 93 owned GUIDs - the two streets.
-        self.assertEqual(len(policy.hide_set(second)), 279)
+        # 186 Colony01 menu items + Marudia's 104 owned GUIDs - the two streets.
+        self.assertEqual(len(policy.hide_set(second)), 288)
         # 150 Old World vanilla + 232 scanned + 1 curated (Canned Food Chain AI
         # 2100118243, which the scan missed) from the full installed-mod scan;
         # no other session shares the region.
@@ -513,7 +513,7 @@ class ShippedRegistryTest(unittest.TestCase):
         # ownership by tab makes it Marudia's menu item as well as entry-
         # baseline content.
         self.assertIn("2001202171", marudia.items)
-        self.assertEqual(len(marudia.items), 22)
+        self.assertEqual(len(marudia.items), 30)
         self.assertIn("2001202150", marudia.categories)
         self.assertTrue(
             LOH_ASSETS.is_file(), f"Land of Harvests assets missing: {LOH_ASSETS}"
@@ -776,9 +776,9 @@ class EmissionPlanTest(unittest.TestCase):
         marudia_entry = next(
             e for e in plan["sessions"] if e["session_guid"] == "2001202000")
         self.assertEqual(marudia_entry["hide_set_size"], 187)
-        self.assertEqual(len(marudia_entry["content_items"]), 95)
-        self.assertEqual(len(marudia_entry["progression_items"]), 15)
-        self.assertEqual(len(marudia_entry["always_on_entry"]), 17)
+        self.assertEqual(len(marudia_entry["content_items"]), 104)
+        self.assertEqual(len(marudia_entry["progression_items"]), 21)
+        self.assertEqual(len(marudia_entry["always_on_entry"]), 20)
         self.assertEqual(len(marudia_entry["forced_content"]), 63)
         self.assertEqual(
             set(marudia_entry["progression_items"])
