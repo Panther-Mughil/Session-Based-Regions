@@ -82,9 +82,9 @@ class FragmentShapeTest(unittest.TestCase):
         self.assertIn("2001202007", guids)
         self.assertIn("2001202008", guids)
         self.assertEqual(len(policy.hide_set(marudia)), 184)
-        self.assertEqual(len(marudia.content_items), 90)
+        self.assertEqual(len(marudia.content_items), 93)
         self.assertEqual(len(marudia.progression_items), 13)
-        self.assertEqual(len(marudia.always_on_entry), 14)
+        self.assertEqual(len(marudia.always_on_entry), 17)
         self.assertEqual(len(marudia.forced_content), 63)
 
     def test_two_default_emissions_are_byte_identical(self):
