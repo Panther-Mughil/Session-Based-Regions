@@ -509,14 +509,14 @@ class EmitTest(unittest.TestCase):
         self.assertEqual(always, {int(g) for g in session.always_on_entry})
         self.assertEqual(forced, {int(g) for g in session.forced_content})
         self.assertEqual(len(progression), 13)
-        self.assertEqual(len(always), 13)
+        self.assertEqual(len(always), 14)
         self.assertEqual(len(forced), 63)
-        # The thirteen entry-baseline GUIDs are emitted verbatim.
+        # The fourteen entry-baseline GUIDs are emitted verbatim.
         self.assertEqual(always, {
             2001202102, 2001202104, 2001202136, 2001202140,
-            2001202141, 2001202142, 2001202143, 2001202150,
-            2001202152, 2001202153, 2001202154, 2001202155,
-            2001202171})
+            2001202141, 2001202142, 2001202143, 2001202144,
+            2001202150, 2001202152, 2001202153, 2001202154,
+            2001202155, 2001202171})
         # The split is exact: pairwise disjoint, union is content_items.
         self.assertFalse(progression & always)
         self.assertFalse(progression & forced)
