@@ -508,7 +508,7 @@ class EmitTest(unittest.TestCase):
         self.assertEqual(progression, {int(g) for g in session.progression_items})
         self.assertEqual(always, {int(g) for g in session.always_on_entry})
         self.assertEqual(forced, {int(g) for g in session.forced_content})
-        self.assertEqual(len(progression), 13)
+        self.assertEqual(len(progression), 15)
         self.assertEqual(len(always), 17)
         self.assertEqual(len(forced), 63)
         # The seventeen entry-baseline GUIDs are emitted verbatim.
@@ -535,7 +535,7 @@ class EmitTest(unittest.TestCase):
             "\nlocal ", 1)[0]
         rows = re.findall(
             r"\{ item = (\d+), level = (\d+), count = (\d+) \}", block)
-        self.assertEqual(len(rows), 13)
+        self.assertEqual(len(rows), 15)
         got = {(int(item), int(level), int(count))
                for item, level, count in rows}
         session = self.real[0]
@@ -901,8 +901,8 @@ class EmitTest(unittest.TestCase):
         self.assertIn("local EXPECTED_PROGRESSION = {", apply)
         self.assertIn("local EXPECTED_ALWAYS = {", apply)
         self.assertIn("[2001202000] = 184,", apply)
-        self.assertIn("[2001202000] = 13,", apply)
-        self.assertIn("[2001202000] = 13,", apply)
+        self.assertIn("[2001202000] = 15,", apply)
+        self.assertIn("[2001202000] = 17,", apply)
         self.assertIn('gate_log(sid, "BAD-FRAGMENT", "selfcheck"', apply)
         # The check runs before the marker check and before any unlock call.
         bad = apply.index('gate_log(sid, "BAD-FRAGMENT"')
