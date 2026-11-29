@@ -385,27 +385,37 @@ class ModdedRegionTest(unittest.TestCase):
 
 
 class ShippedRegistryTest(unittest.TestCase):
-    def test_the_real_fragment_build_is_one_session_and_hides_184(self):
+    def test_the_real_fragment_build_is_two_sessions_and_hides_278(self):
         # The shipped build merges the base registry with configs/sessions/*.json
-        # only. It carries one real session and its emitted hide set is 184.
+        # only. It carries two real Colony01 sessions: Marudia (hide 278) and
+        # Iximil (hide 290).
         policy = generate.load_registry(ROOT / "configs" / "registry.json")
-        self.assertEqual(len(policy.sessions), 1)
-        marudia = policy.sessions[0]
-        self.assertEqual(marudia.session_guid, "2001202000")
+        self.assertEqual(len(policy.sessions), 2)
+        marudia = next(
+            s for s in policy.sessions if s.session_guid == "2001202000")
+        iximil = next(
+            s for s in policy.sessions if s.session_guid == "2001204000")
         self.assertFalse(marudia.placeholder)
-        self.assertEqual(len(policy.hide_set(marudia)), 184)
+        self.assertEqual(len(policy.hide_set(marudia)), 278)
         self.assertEqual(len(marudia.content_items), 106)
         self.assertEqual(len(marudia.progression_items), 18)
         self.assertEqual(len(marudia.always_on_entry), 23)
         self.assertEqual(len(marudia.forced_content), 65)
         self.assertEqual(marudia.guid_range, (2001202006, 2001202019))
+        self.assertEqual(len(policy.hide_set(iximil)), 290)
+        self.assertEqual(len(iximil.content_items), 94)
+        self.assertEqual(len(iximil.progression_items), 14)
+        self.assertEqual(len(iximil.always_on_entry), 35)
+        self.assertEqual(len(iximil.forced_content), 45)
+        self.assertEqual(iximil.guid_range, (2001204900, 2001204929))
 
     def test_registry_file_computes_expected_counts(self):
         policy, _data = shipped()
-        self.assertEqual(len(policy.sessions), 3)
+        self.assertEqual(len(policy.sessions), 4)
 
         sessions = by_guid(policy)
         marudia = sessions["2001202000"]
+        iximil = sessions["2001204000"]
         second = sessions["999000002"]
         old_world = sessions["999000003"]
 
@@ -435,11 +445,19 @@ class ShippedRegistryTest(unittest.TestCase):
         self.assertIn("2001202060", policy.hide_set(second))
         self.assertTrue(marudia.content_items <= policy.hide_set(second))
         self.assertNotIn("2001202106", policy.hide_set(second))
-        # 123 vanilla + 58 scanned + 5 curated (four compat + the Oud chain) +
-        # the second session's 3 fixture items - the two streets.
-        self.assertEqual(len(policy.hide_set(marudia)), 187)
-        # 186 Colony01 menu items + Marudia's 106 owned GUIDs - the two streets.
-        self.assertEqual(len(policy.hide_set(second)), 290)
+        # Iximil hides Marudia's content and vice versa in the same region.
+        self.assertTrue(marudia.content_items <= policy.hide_set(iximil))
+        self.assertTrue(iximil.content_items <= policy.hide_set(marudia))
+        self.assertFalse(iximil.content_items & policy.hide_set(iximil))
+        # 186 Colony01 menu items + Iximil's 94 owned GUIDs + the second
+        # session's 3 fixture items - the two streets.
+        self.assertEqual(len(policy.hide_set(marudia)), 281)
+        # 186 Colony01 menu items + Marudia's 106 + Iximil's 94 owned GUIDs -
+        # the two streets.
+        self.assertEqual(len(policy.hide_set(second)), 384)
+        # 186 Colony01 menu items + Marudia's 106 + the second session's 3
+        # fixture items - the two streets.
+        self.assertEqual(len(policy.hide_set(iximil)), 293)
         # 150 Old World vanilla + 232 scanned + 1 curated (Canned Food Chain AI
         # 2100118243, which the scan missed) from the full installed-mod scan;
         # no other session shares the region.
@@ -760,7 +778,7 @@ class EmissionPlanTest(unittest.TestCase):
 
         self.assertEqual(plan["schema_version"], 1)
         self.assertEqual(plan["menu_asset"]["guid"], "25000035")
-        self.assertEqual(len(plan["sessions"]), 3)
+        self.assertEqual(len(plan["sessions"]), 4)
         self.assertEqual(
             plan["menu_asset"]["region_keys"],
             ["Moderate", "Colony01", "Arctic", "Africa", "Mod2", "Mod3"],
@@ -775,7 +793,7 @@ class EmissionPlanTest(unittest.TestCase):
         )
         marudia_entry = next(
             e for e in plan["sessions"] if e["session_guid"] == "2001202000")
-        self.assertEqual(marudia_entry["hide_set_size"], 187)
+        self.assertEqual(marudia_entry["hide_set_size"], 281)
         self.assertEqual(len(marudia_entry["content_items"]), 106)
         self.assertEqual(len(marudia_entry["progression_items"]), 18)
         self.assertEqual(len(marudia_entry["always_on_entry"]), 23)
@@ -787,6 +805,30 @@ class EmissionPlanTest(unittest.TestCase):
             set(marudia_entry["content_items"]))
         self.assertEqual(
             marudia_entry["own_content"], marudia_entry["content_items"])
+        # The second real session in the same region: 94 content (14
+        # progression, 35 always, 45 forced), hide 293 with the fixtures merged.
+        iximil_entry = next(
+            e for e in plan["sessions"] if e["session_guid"] == "2001204000")
+        self.assertEqual(iximil_entry["hide_set_size"], 293)
+        self.assertEqual(len(iximil_entry["content_items"]), 94)
+        self.assertEqual(len(iximil_entry["progression_items"]), 14)
+        self.assertEqual(len(iximil_entry["always_on_entry"]), 35)
+        self.assertEqual(len(iximil_entry["forced_content"]), 45)
+        self.assertEqual(
+            set(iximil_entry["progression_items"])
+            | set(iximil_entry["always_on_entry"])
+            | set(iximil_entry["forced_content"]),
+            set(iximil_entry["content_items"]))
+        self.assertEqual(
+            iximil_entry["own_content"], iximil_entry["content_items"])
+        self.assertEqual(len(iximil_entry["progression_thresholds"]), 14)
+        self.assertEqual(
+            {row["item"] for row in iximil_entry["progression_thresholds"]},
+            set(iximil_entry["progression_items"]))
+        self.assertNotIn(
+            "2001204189", set(iximil_entry["always_on_entry"]))
+        self.assertIn(
+            "2001204189", set(iximil_entry["progression_items"]))
         self.assertEqual(plan["regions"]["Mod2"]["kind"], "modded")
         self.assertEqual(
             plan["regions"]["Mod3"]["source_mod"],

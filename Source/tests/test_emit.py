@@ -40,6 +40,14 @@ MARUDIA_HIDE_GUID = 2001202007
 MARUDIA_ENTRY_APPLY_GUID = 2001202008
 MARUDIA_RANGE_START = 2001202006
 MARUDIA_RANGE_END = 2001202019
+# Iximil is the second real Colony01 session; it declares its own SBR slice
+# (2001204900-2001204929) in its fragment.
+IXIMIL_SESSION_GUID = 2001204000
+IXIMIL_APPLY_GUID = 2001204900
+IXIMIL_HIDE_GUID = 2001204901
+IXIMIL_ENTRY_APPLY_GUID = 2001204902
+IXIMIL_RANGE_START = 2001204900
+IXIMIL_RANGE_END = 2001204929
 
 
 def fresh_policy():
@@ -73,7 +81,8 @@ class EmitTest(unittest.TestCase):
         emission = self.plan(include_placeholders=False)
         xml = emission.outputs["data/config/export/main/asset/assets.xml"]
         self.assertNotIn("9990000", xml)
-        self.assertEqual(len(self.real), 1)
+        # Two real sessions: Marudia and Iximil.
+        self.assertEqual(len(self.real), 2)
         # modinfo, assets.xml, the three shared scripts and the eleven texts.
         self.assertEqual(len(emission.outputs), 16)
 
@@ -126,8 +135,8 @@ class EmitTest(unittest.TestCase):
         root = ET.fromstring(emission.outputs["data/config/export/main/asset/assets.xml"])
         self.assertEqual(root.tag, "ModOps")
         # 15 common triggers, plus one apply, one hide and one entry apply
-        # trigger for the one real session.
-        self.assertEqual(len(root.findall("ModOp")), 18)
+        # trigger for each real session.
+        self.assertEqual(len(root.findall("ModOp")), 15 + 3 * len(self.real))
 
     def test_every_emitted_guid_is_allocated_once(self):
         emission = self.plan()
@@ -138,20 +147,22 @@ class EmitTest(unittest.TestCase):
             guid = (standard.findtext("GUID") or "").strip()
             if guid:
                 guids.append(guid)
-        self.assertEqual(len(guids), 18)
-        self.assertEqual(len(set(guids)), 18)
-        # 15 machinery triggers are contiguous in SBR's block; Marudia's apply,
-        # hide and entry apply triggers come from Land of Harvests' own session
-        # band.
+        self.assertEqual(len(guids), 15 + 3 * len(self.real))
+        self.assertEqual(len(set(guids)), 15 + 3 * len(self.real))
+        # 15 machinery triggers are contiguous in SBR's block; each real
+        # session's apply, hide and entry apply triggers come from that
+        # session's own band.
         session_guids = {
-            MARUDIA_APPLY_GUID, MARUDIA_HIDE_GUID, MARUDIA_ENTRY_APPLY_GUID}
+            MARUDIA_APPLY_GUID, MARUDIA_HIDE_GUID, MARUDIA_ENTRY_APPLY_GUID,
+            IXIMIL_APPLY_GUID, IXIMIL_HIDE_GUID, IXIMIL_ENTRY_APPLY_GUID}
         self.assertEqual(
             sorted(int(g) for g in guids if int(g) not in session_guids),
             list(range(BLOCK_START, BLOCK_START + 15)),
         )
-        self.assertIn(MARUDIA_APPLY_GUID, {int(g) for g in guids})
-        self.assertIn(MARUDIA_HIDE_GUID, {int(g) for g in guids})
-        self.assertIn(MARUDIA_ENTRY_APPLY_GUID, {int(g) for g in guids})
+        for guid in (MARUDIA_APPLY_GUID, MARUDIA_HIDE_GUID,
+                     MARUDIA_ENTRY_APPLY_GUID, IXIMIL_APPLY_GUID,
+                     IXIMIL_HIDE_GUID, IXIMIL_ENTRY_APPLY_GUID):
+            self.assertIn(guid, {int(g) for g in guids})
         # The obsolete consumer-owned Marudia hide trigger is not emitted.
         self.assertNotIn(str(MARUDIA_HIDE_TRIGGER), guids)
 
@@ -159,17 +170,18 @@ class EmitTest(unittest.TestCase):
         registry, policy = fresh_policy()
         emit.plan_emission(registry, policy, vanilla_guids=set())
         allocations = registry["guid_library"]["allocations"]
-        # One apply, one hide and one entry apply trigger, all from Marudia's
-        # own band.
+        # One apply, one hide and one entry apply trigger per real session, all
+        # from that session's own band.
         self.assertEqual(
             sorted(key for key in allocations if key.startswith("hide:")),
-            ["hide:2001202000"])
+            ["hide:2001202000", "hide:2001204000"])
         self.assertEqual(
             sorted(key for key in allocations if key.startswith("entry_apply:")),
-            ["entry_apply:2001202000"])
-        self.assertEqual(len(allocations), 18)
+            ["entry_apply:2001202000", "entry_apply:2001204000"])
+        self.assertEqual(len(allocations), 15 + 3 * len(self.real))
         session_keys = {
-            "apply:2001202000", "hide:2001202000", "entry_apply:2001202000"}
+            "apply:2001202000", "hide:2001202000", "entry_apply:2001202000",
+            "apply:2001204000", "hide:2001204000", "entry_apply:2001204000"}
         self.assertEqual(
             sorted(
                 int(value) for key, value in allocations.items()
@@ -184,6 +196,13 @@ class EmitTest(unittest.TestCase):
         self.assertEqual(
             allocations["entry_apply:2001202000"],
             str(MARUDIA_ENTRY_APPLY_GUID))
+        self.assertEqual(
+            allocations["apply:2001204000"], str(IXIMIL_APPLY_GUID))
+        self.assertEqual(
+            allocations["hide:2001204000"], str(IXIMIL_HIDE_GUID))
+        self.assertEqual(
+            allocations["entry_apply:2001204000"],
+            str(IXIMIL_ENTRY_APPLY_GUID))
 
     def test_modop_targets_are_vanilla_anchors(self):
         emission = self.plan()
@@ -238,7 +257,7 @@ class EmitTest(unittest.TestCase):
         marudia_block = block.split("[2001202000] = {", 1)[1].split("},", 1)[0]
         carried = {int(tok) for tok in re.findall(r"\b\d+\b", marudia_block)}
         self.assertEqual(carried, {int(g) for g in expected})
-        self.assertEqual(len(carried), 184)
+        self.assertEqual(len(carried), 278)
         # The four genuinely unenumerated compat GUIDs stay in the policy, the
         # Oud / P. parasiticum chain is carried, and a scanned Colony01
         # addition is carried once.
@@ -308,7 +327,7 @@ class EmitTest(unittest.TestCase):
         marudia_block = block.split("[2001202000] = {", 1)[1].split("},", 1)[0]
         carried = {int(tok) for tok in re.findall(r"\b\d+\b", marudia_block)}
         self.assertEqual(carried, {int(g) for g in expected})
-        self.assertEqual(len(carried), 184)
+        self.assertEqual(len(carried), 278)
 
     def test_restore_items_are_the_union_of_the_emitted_hide_sets(self):
         emission = self.plan()
@@ -410,9 +429,11 @@ class EmitTest(unittest.TestCase):
                 if key.startswith("entry_apply:")
             ),
             len(self.real))
-        self.assertEqual(len(emission.allocation), 18)
+        self.assertEqual(len(emission.allocation), 15 + 3 * len(self.real))
         self.assertIn(
             "Apply Session Based Regions content in Marudia", xml)
+        self.assertIn(
+            "Apply Session Based Regions content in Iximil", xml)
 
     def test_apply_trigger_fires_on_a_timer_not_a_session_condition(self):
         emission = self.plan()
@@ -492,22 +513,22 @@ class EmitTest(unittest.TestCase):
         emission = self.plan()
         apply = emission.outputs["data/script/sbr_apply.lua"]
 
-        def lua_block(name):
+        def lua_block(name, session_guid):
             block = apply.split(f"local {name} = {{", 1)[1].split(
                 "\nlocal ", 1)[0]
-            return block.split("[2001202000] = {", 1)[1].split("},", 1)[0]
+            return block.split(f"[{session_guid}] = {{", 1)[1].split("},", 1)[0]
 
-        def guids(name):
+        def guids(name, session_guid):
             return {int(tok) for tok in re.findall(
-                r"\b\d+\b", lua_block(name))}
+                r"\b\d+\b", lua_block(name, session_guid))}
 
-        progression = guids("PROGRESSION")
-        always = guids("ALWAYS_ON_ENTRY")
-        forced = guids("FORCED")
-        session = self.policy.sessions[0]
-        self.assertEqual(progression, {int(g) for g in session.progression_items})
-        self.assertEqual(always, {int(g) for g in session.always_on_entry})
-        self.assertEqual(forced, {int(g) for g in session.forced_content})
+        marudia = next(s for s in self.real if s.session_name == "Marudia")
+        progression = guids("PROGRESSION", marudia.session_guid)
+        always = guids("ALWAYS_ON_ENTRY", marudia.session_guid)
+        forced = guids("FORCED", marudia.session_guid)
+        self.assertEqual(progression, {int(g) for g in marudia.progression_items})
+        self.assertEqual(always, {int(g) for g in marudia.always_on_entry})
+        self.assertEqual(forced, {int(g) for g in marudia.forced_content})
         self.assertEqual(len(progression), 18)
         self.assertEqual(len(always), 23)
         self.assertEqual(len(forced), 65)
@@ -525,31 +546,71 @@ class EmitTest(unittest.TestCase):
         self.assertFalse(always & forced)
         self.assertEqual(
             progression | always | forced,
-            {int(g) for g in session.content_items})
+            {int(g) for g in marudia.content_items})
         self.assertNotIn("2001202106", forced)
         self.assertNotIn("OWN_CONTENT", apply)
+
+        # The same three-way split holds for Iximil: 14 progression, 35 always,
+        # 45 forced, and Big Harbour (2001204189) is progression, not baseline.
+        iximil = next(s for s in self.real if s.session_name == "Iximil")
+        iprog = guids("PROGRESSION", iximil.session_guid)
+        ialways = guids("ALWAYS_ON_ENTRY", iximil.session_guid)
+        iforced = guids("FORCED", iximil.session_guid)
+        self.assertEqual(iprog, {int(g) for g in iximil.progression_items})
+        self.assertEqual(ialways, {int(g) for g in iximil.always_on_entry})
+        self.assertEqual(iforced, {int(g) for g in iximil.forced_content})
+        self.assertEqual(len(iprog), 14)
+        self.assertEqual(len(ialways), 35)
+        self.assertEqual(len(iforced), 45)
+        self.assertFalse(iprog & ialways)
+        self.assertFalse(iprog & iforced)
+        self.assertFalse(ialways & iforced)
+        self.assertEqual(
+            iprog | ialways | iforced,
+            {int(g) for g in iximil.content_items})
+        self.assertIn(2001204189, iprog)
+        self.assertNotIn(2001204189, ialways)
 
     def test_apply_emits_the_progression_threshold_table(self):
         apply = self.plan().outputs["data/script/sbr_apply.lua"]
         self.assertIn("local PROGRESSION_THRESHOLDS = {", apply)
         block = apply.split("local PROGRESSION_THRESHOLDS = {", 1)[1].split(
             "\nlocal ", 1)[0]
-        rows = re.findall(
-            r"\{ item = (\d+), level = (\d+), count = (\d+) \}", block)
-        self.assertEqual(len(rows), 18)
-        got = {(int(item), int(level), int(count))
-               for item, level, count in rows}
-        session = self.real[0]
-        expected = {
-            (int(row.item), int(row.level), row.count)
-            for row in session.progression_thresholds
-        }
-        self.assertEqual(got, expected)
+        row_re = r"\{ item = (\d+), level = (\d+), count = (\d+) \}"
+        got = set()
+        total = 0
+        for session in self.real:
+            parts = block.split(f"[{session.session_guid}] = {{", 1)
+            self.assertEqual(
+                len(parts), 2,
+                f"no threshold block for {session.session_name}")
+            session_block = parts[1].split("\n    },", 1)[0]
+            rows = re.findall(row_re, session_block)
+            expected = {
+                (int(row.item), int(row.level), row.count)
+                for row in session.progression_thresholds
+            }
+            self.assertEqual(
+                {(int(i), int(level), int(count))
+                 for i, level, count in rows},
+                expected, session.session_name)
+            self.assertEqual(len(rows), len(expected), session.session_name)
+            # Each session's rows are sorted by item GUID, so two runs are
+            # byte-identical.
+            items = [int(item) for item, _level, _count in rows]
+            self.assertEqual(
+                items, sorted(items),
+                f"{session.session_name} threshold rows not sorted")
+            total += len(rows)
+            got |= {(int(i), int(level), int(count))
+                    for i, level, count in rows}
+        self.assertEqual(
+            total, sum(len(s.progression_thresholds) for s in self.real))
+        self.assertEqual(total, 32)
+        # Iximil's Big Harbour (2001204189) is a tier-2 row at 200 Milpero.
+        self.assertIn((2001204189, 2001204010, 200), got)
         # The Vanigar Residence is not SBR progression; it must not be caught up.
         self.assertNotIn("{ item = 2001202106,", block)
-        # Rows are sorted by item GUID, so two runs are byte-identical.
-        items = [int(item) for item, _level, _count in rows]
-        self.assertEqual(items, sorted(items))
 
     def test_apply_contains_the_catchup_pass(self):
         apply = self.plan().outputs["data/script/sbr_apply.lua"]
@@ -901,9 +962,12 @@ class EmitTest(unittest.TestCase):
         self.assertIn("local EXPECTED_HIDE_MIN = {", apply)
         self.assertIn("local EXPECTED_PROGRESSION = {", apply)
         self.assertIn("local EXPECTED_ALWAYS = {", apply)
-        self.assertIn("[2001202000] = 184,", apply)
+        self.assertIn("[2001202000] = 278,", apply)
         self.assertIn("[2001202000] = 18,", apply)
         self.assertIn("[2001202000] = 23,", apply)
+        self.assertIn("[2001204000] = 290,", apply)
+        self.assertIn("[2001204000] = 14,", apply)
+        self.assertIn("[2001204000] = 35,", apply)
         self.assertIn('gate_log(sid, "BAD-FRAGMENT", "selfcheck"', apply)
         # The check runs before the marker check and before any unlock call.
         bad = apply.index('gate_log(sid, "BAD-FRAGMENT"')
@@ -922,7 +986,8 @@ class EmitTest(unittest.TestCase):
                      "sbr_restore_creative.lua"):
             text = emission.outputs[f"data/script/{name}"]
             self.assertIn('local BUILD = "0.1.0"', text, name)
-            self.assertIn("local SESSION_COUNT = 1", text, name)
+            self.assertIn(
+                f"local SESSION_COUNT = {len(self.real)}", text, name)
             self.assertRegex(
                 text, r'local REGISTRY_HASH = "[0-9a-f]{8}"', name)
             self.assertIn("local function startup_log()", text, name)

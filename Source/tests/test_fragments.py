@@ -59,17 +59,20 @@ class FragmentShapeTest(unittest.TestCase):
         self.assertEqual(entry["guid_range"],
                          {"start": "2001202006", "end": "2001202019"})
 
-    def test_modder_folder_carries_the_real_fragment_only(self):
+    def test_modder_folder_carries_the_real_fragments_only(self):
         json_files = sorted(p.name for p in SESSIONS.glob("*.json"))
-        self.assertEqual(json_files, ["land_of_harvests.json"])
+        self.assertEqual(json_files, ["iximil.json", "land_of_harvests.json"])
         for path in SESSIONS.glob("*.json"):
             text = path.read_text(encoding="utf-8")
             self.assertNotIn("9990000", text)
 
-    def test_default_build_is_one_session_with_the_expected_tables(self):
+    def test_default_build_is_two_sessions_with_the_expected_tables(self):
         _data, policy, emission = plan([SESSIONS])
-        self.assertEqual(len(policy.sessions), 1)
-        marudia = policy.sessions[0]
+        self.assertEqual(len(policy.sessions), 2)
+        marudia = next(
+            s for s in policy.sessions if s.session_guid == "2001202000")
+        iximil = next(
+            s for s in policy.sessions if s.session_guid == "2001204000")
         self.assertEqual(len(emission.outputs), 16)
         xml = emission.outputs["data/config/export/main/asset/assets.xml"]
         root = ET.fromstring(xml)
@@ -77,15 +80,23 @@ class FragmentShapeTest(unittest.TestCase):
             (node.findtext("GUID") or "").strip()
             for node in root.iter("Standard")
         }
-        self.assertEqual(len(guids), 18)
-        self.assertIn("2001202006", guids)
-        self.assertIn("2001202007", guids)
-        self.assertIn("2001202008", guids)
-        self.assertEqual(len(policy.hide_set(marudia)), 184)
+        # 15 machinery + three triggers for each real session.
+        self.assertEqual(len(guids), 21)
+        for guid in ("2001202006", "2001202007", "2001202008",
+                     "2001204900", "2001204901", "2001204902"):
+            self.assertIn(guid, guids)
+        # Real build (no fixtures): each session hides the region menu plus the
+        # other session's content, minus the two streets.
+        self.assertEqual(len(policy.hide_set(marudia)), 278)
+        self.assertEqual(len(policy.hide_set(iximil)), 290)
         self.assertEqual(len(marudia.content_items), 106)
         self.assertEqual(len(marudia.progression_items), 18)
         self.assertEqual(len(marudia.always_on_entry), 23)
         self.assertEqual(len(marudia.forced_content), 65)
+        self.assertEqual(len(iximil.content_items), 94)
+        self.assertEqual(len(iximil.progression_items), 14)
+        self.assertEqual(len(iximil.always_on_entry), 35)
+        self.assertEqual(len(iximil.forced_content), 45)
 
     def test_two_default_emissions_are_byte_identical(self):
         first = plan([SESSIONS])[2].outputs
@@ -125,13 +136,26 @@ class FragmentShapeTest(unittest.TestCase):
 
     def test_the_policy_carries_the_threshold_rows(self):
         _data, policy, _emission = plan([SESSIONS])
-        rows = policy.sessions[0].progression_thresholds
+        marudia = next(
+            s for s in policy.sessions if s.session_guid == "2001202000")
+        iximil = next(
+            s for s in policy.sessions if s.session_guid == "2001204000")
+        rows = marudia.progression_thresholds
         self.assertEqual(len(rows), 18)
         got = {row.item: (row.level, row.count) for row in rows}
         self.assertEqual(got["2001202160"], ("2001202021", 50))
         self.assertEqual(got["2001202165"], ("2001202031", 300))
         self.assertEqual(got["2001202170"], ("2001202031", 1000))
         self.assertNotIn("2001202106", got)
+        # Iximil declares a row for every progression item; Big Harbour
+        # (2001204189) is the tier-2 row that used to be force-unlocked.
+        irows = iximil.progression_thresholds
+        self.assertEqual(len(irows), 14)
+        self.assertEqual(
+            {row.item for row in irows}, set(iximil.progression_items))
+        igot = {row.item: (row.level, row.count) for row in irows}
+        self.assertEqual(igot["2001204189"], ("2001204010", 200))
+        self.assertNotIn("2001204189", iximil.always_on_entry)
 
 
 class MergeValidationTest(unittest.TestCase):
@@ -287,18 +311,19 @@ class CanaryTest(unittest.TestCase):
         _data, policy, emission = plan([SESSIONS, CANARY])
         self.assertEqual(
             sorted(s.session_guid for s in policy.sessions),
-            ["2001202000", "2001229000"],
+            ["2001202000", "2001204000", "2001229000"],
         )
         xml = emission.outputs["data/config/export/main/asset/assets.xml"]
         root = ET.fromstring(xml)
         # 15 machinery triggers, plus one apply, one hide and one entry apply
         # per real session.
-        self.assertEqual(len(root.findall("ModOp")), 21)
+        self.assertEqual(
+            len(root.findall("ModOp")), 15 + 3 * len(policy.sessions))
         guids = {
             (node.findtext("GUID") or "").strip()
             for node in root.iter("Standard")
         }
-        self.assertEqual(len(guids), 21)
+        self.assertEqual(len(guids), 15 + 3 * len(policy.sessions))
         self.assertIn(emission.allocation["apply:2001229000"], guids)
         self.assertIn(emission.allocation["hide:2001229000"], guids)
         self.assertIn(emission.allocation["entry_apply:2001229000"], guids)
