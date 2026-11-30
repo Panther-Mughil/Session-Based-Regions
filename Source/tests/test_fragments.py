@@ -87,16 +87,31 @@ class FragmentShapeTest(unittest.TestCase):
             self.assertIn(guid, guids)
         # Real build (no fixtures): each session hides the region menu plus the
         # other session's content, minus the two streets.
-        self.assertEqual(len(policy.hide_set(marudia)), 278)
+        self.assertEqual(len(policy.hide_set(marudia)), 285)
         self.assertEqual(len(policy.hide_set(iximil)), 290)
         self.assertEqual(len(marudia.content_items), 106)
         self.assertEqual(len(marudia.progression_items), 18)
         self.assertEqual(len(marudia.always_on_entry), 23)
         self.assertEqual(len(marudia.forced_content), 65)
-        self.assertEqual(len(iximil.content_items), 94)
-        self.assertEqual(len(iximil.progression_items), 14)
-        self.assertEqual(len(iximil.always_on_entry), 35)
-        self.assertEqual(len(iximil.forced_content), 45)
+        self.assertEqual(len(iximil.content_items), 101)
+        self.assertEqual(len(iximil.progression_items), 15)
+        self.assertEqual(len(iximil.always_on_entry), 37)
+        self.assertEqual(len(iximil.forced_content), 49)
+        # The seven assets merged in the Iximil content batch: the Teatro is a
+        # menu item gated by the tier-3 trigger, the two chain assets are
+        # tier-1 entry content, the two products and two farms are forced.
+        self.assertEqual(len(iximil.items), 33)
+        for guid in ("2001204116", "2001204151", "2001204152"):
+            self.assertIn(guid, iximil.items)
+        for guid in ("2001204061", "2001204062", "2001204116",
+                     "2001204133", "2001204134", "2001204151",
+                     "2001204152"):
+            self.assertIn(guid, iximil.content_items)
+        self.assertIn("2001204116", iximil.progression_items)
+        for guid in ("2001204151", "2001204152"):
+            self.assertIn(guid, iximil.always_on_entry)
+        self.assertNotIn("2001204151", iximil.progression_items)
+        self.assertNotIn("2001204152", iximil.progression_items)
 
     def test_two_default_emissions_are_byte_identical(self):
         first = plan([SESSIONS])[2].outputs
@@ -150,11 +165,12 @@ class FragmentShapeTest(unittest.TestCase):
         # Iximil declares a row for every progression item; Big Harbour
         # (2001204189) is the tier-2 row that used to be force-unlocked.
         irows = iximil.progression_thresholds
-        self.assertEqual(len(irows), 14)
+        self.assertEqual(len(irows), 15)
         self.assertEqual(
             {row.item for row in irows}, set(iximil.progression_items))
         igot = {row.item: (row.level, row.count) for row in irows}
         self.assertEqual(igot["2001204189"], ("2001204010", 200))
+        self.assertEqual(igot["2001204116"], ("2001204011", 1000))
         self.assertNotIn("2001204189", iximil.always_on_entry)
 
 
