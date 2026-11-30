@@ -94,38 +94,47 @@ class FragmentShapeTest(unittest.TestCase):
         self.assertEqual(len(marudia.always_on_entry), 23)
         self.assertEqual(len(marudia.forced_content), 65)
         self.assertEqual(len(iximil.content_items), 115)
-        self.assertEqual(len(iximil.progression_items), 20)
-        self.assertEqual(len(iximil.always_on_entry), 39)
-        self.assertEqual(len(iximil.forced_content), 56)
-        # The seven assets merged in the Iximil content batch: the Teatro is a
-        # menu item gated by the tier-3 trigger, the two chain assets are
-        # tier-1 entry content, the two products and two farms are forced.
-        # The seven imported-raw production chains 2001204153-2001204159 were
-        # added later: 153/154 are tier-1 entry content, 155/156/157/159 are
-        # tier-2 progression and 158 is tier-3 progression.
+        self.assertEqual(len(iximil.progression_items), 21)
+        self.assertEqual(len(iximil.always_on_entry), 24)
+        self.assertEqual(len(iximil.forced_content), 70)
+        # The menus list buildings, never production chains. items are the 40
+        # menu buildings; content_items still carries the 20 chains, the field
+        # modules and every building as backend content.
         self.assertEqual(len(iximil.items), 40)
-        for guid in ("2001204116", "2001204151", "2001204152",
-                     "2001204153", "2001204154", "2001204155",
-                     "2001204156", "2001204157", "2001204158",
-                     "2001204159"):
+        for guid in ("2001204020", "2001204100", "2001204109",
+                     "2001204120", "2001204121", "2001204136",
+                     "2001204163", "2001204164"):
             self.assertIn(guid, iximil.items)
+        for guid in ("2001204140", "2001204150", "2001204151",
+                     "2001204159"):
+            self.assertNotIn(guid, iximil.items)
         for guid in ("2001204061", "2001204062", "2001204116",
                      "2001204133", "2001204134", "2001204135",
                      "2001204136", "2001204137", "2001204138",
-                     "2001204139", "2001204151", "2001204152",
-                     "2001204153", "2001204154", "2001204155",
-                     "2001204156", "2001204157", "2001204158",
-                     "2001204159", "2001204163", "2001204164"):
+                     "2001204139", "2001204140", "2001204150",
+                     "2001204151", "2001204152", "2001204153",
+                     "2001204154", "2001204155", "2001204156",
+                     "2001204157", "2001204158", "2001204159",
+                     "2001204163", "2001204164"):
             self.assertIn(guid, iximil.content_items)
-        for guid in ("2001204116", "2001204155", "2001204156",
-                     "2001204157", "2001204158", "2001204159"):
+        # progression_items are the tier-2/3 buildings and their tabs.
+        for guid in ("2001204181", "2001204189", "2001204182",
+                     "2001204110", "2001204112", "2001204122",
+                     "2001204137", "2001204164", "2001204116",
+                     "2001204130", "2001204163", "2001204021",
+                     "2001204022"):
             self.assertIn(guid, iximil.progression_items)
-        for guid in ("2001204151", "2001204152", "2001204153",
-                     "2001204154"):
-            self.assertIn(guid, iximil.always_on_entry)
-        for guid in ("2001204151", "2001204152", "2001204153",
-                     "2001204154"):
+        for guid in ("2001204140", "2001204158", "2001204159"):
             self.assertNotIn(guid, iximil.progression_items)
+        # always_on_entry is the 24 Milpero-tab buildings.
+        for guid in ("2001204020", "2001204100", "2001204109",
+                     "2001204120", "2001204136"):
+            self.assertIn(guid, iximil.always_on_entry)
+        for guid in ("2001204110", "2001204122", "2001204140"):
+            self.assertNotIn(guid, iximil.always_on_entry)
+        # No progression item leaks into the entry baseline.
+        self.assertFalse(
+            set(iximil.progression_items) & set(iximil.always_on_entry))
 
     def test_two_default_emissions_are_byte_identical(self):
         first = plan([SESSIONS])[2].outputs
@@ -179,15 +188,17 @@ class FragmentShapeTest(unittest.TestCase):
         # Iximil declares a row for every progression item; Big Harbour
         # (2001204189) is the tier-2 row that used to be force-unlocked.
         irows = iximil.progression_thresholds
-        self.assertEqual(len(irows), 20)
+        self.assertEqual(len(irows), 21)
         self.assertEqual(
             {row.item for row in irows}, set(iximil.progression_items))
         igot = {row.item: (row.level, row.count) for row in irows}
         self.assertEqual(igot["2001204189"], ("2001204010", 200))
         self.assertEqual(igot["2001204116"], ("2001204011", 1000))
-        for guid in ("2001204155", "2001204156", "2001204157", "2001204159"):
+        for guid in ("2001204122", "2001204137", "2001204138",
+                     "2001204139", "2001204164"):
             self.assertEqual(igot[guid], ("2001204010", 200))
-        self.assertEqual(igot["2001204158"], ("2001204011", 1000))
+        for guid in ("2001204163", "2001204022"):
+            self.assertEqual(igot[guid], ("2001204011", 1000))
         self.assertNotIn("2001204189", iximil.always_on_entry)
 
 

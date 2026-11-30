@@ -404,9 +404,9 @@ class ShippedRegistryTest(unittest.TestCase):
         self.assertEqual(marudia.guid_range, (2001202006, 2001202019))
         self.assertEqual(len(policy.hide_set(iximil)), 290)
         self.assertEqual(len(iximil.content_items), 115)
-        self.assertEqual(len(iximil.progression_items), 20)
-        self.assertEqual(len(iximil.always_on_entry), 39)
-        self.assertEqual(len(iximil.forced_content), 56)
+        self.assertEqual(len(iximil.progression_items), 21)
+        self.assertEqual(len(iximil.always_on_entry), 24)
+        self.assertEqual(len(iximil.forced_content), 70)
         self.assertEqual(iximil.guid_range, (2001204900, 2001204929))
 
     def test_registry_file_computes_expected_counts(self):
@@ -805,15 +805,15 @@ class EmissionPlanTest(unittest.TestCase):
             set(marudia_entry["content_items"]))
         self.assertEqual(
             marudia_entry["own_content"], marudia_entry["content_items"])
-        # The second real session in the same region: 115 content (20
-        # progression, 39 always, 56 forced), hide 293 with the fixtures merged.
+        # The second real session in the same region: 115 content (21
+        # progression, 24 always, 70 forced), hide 293 with the fixtures merged.
         iximil_entry = next(
             e for e in plan["sessions"] if e["session_guid"] == "2001204000")
         self.assertEqual(iximil_entry["hide_set_size"], 293)
         self.assertEqual(len(iximil_entry["content_items"]), 115)
-        self.assertEqual(len(iximil_entry["progression_items"]), 20)
-        self.assertEqual(len(iximil_entry["always_on_entry"]), 39)
-        self.assertEqual(len(iximil_entry["forced_content"]), 56)
+        self.assertEqual(len(iximil_entry["progression_items"]), 21)
+        self.assertEqual(len(iximil_entry["always_on_entry"]), 24)
+        self.assertEqual(len(iximil_entry["forced_content"]), 70)
         self.assertEqual(
             set(iximil_entry["progression_items"])
             | set(iximil_entry["always_on_entry"])
@@ -821,7 +821,7 @@ class EmissionPlanTest(unittest.TestCase):
             set(iximil_entry["content_items"]))
         self.assertEqual(
             iximil_entry["own_content"], iximil_entry["content_items"])
-        self.assertEqual(len(iximil_entry["progression_thresholds"]), 20)
+        self.assertEqual(len(iximil_entry["progression_thresholds"]), 21)
         self.assertEqual(
             {row["item"] for row in iximil_entry["progression_thresholds"]},
             set(iximil_entry["progression_items"]))

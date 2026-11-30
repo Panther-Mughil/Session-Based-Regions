@@ -550,8 +550,8 @@ class EmitTest(unittest.TestCase):
         self.assertNotIn("2001202106", forced)
         self.assertNotIn("OWN_CONTENT", apply)
 
-        # The same three-way split holds for Iximil: 20 progression, 39 always,
-        # 56 forced, and Big Harbour (2001204189) is progression, not baseline.
+        # The same three-way split holds for Iximil: 21 progression, 24 always,
+        # 70 forced, and Big Harbour (2001204189) is progression, not baseline.
         iximil = next(s for s in self.real if s.session_name == "Iximil")
         iprog = guids("PROGRESSION", iximil.session_guid)
         ialways = guids("ALWAYS_ON_ENTRY", iximil.session_guid)
@@ -559,9 +559,9 @@ class EmitTest(unittest.TestCase):
         self.assertEqual(iprog, {int(g) for g in iximil.progression_items})
         self.assertEqual(ialways, {int(g) for g in iximil.always_on_entry})
         self.assertEqual(iforced, {int(g) for g in iximil.forced_content})
-        self.assertEqual(len(iprog), 20)
-        self.assertEqual(len(ialways), 39)
-        self.assertEqual(len(iforced), 56)
+        self.assertEqual(len(iprog), 21)
+        self.assertEqual(len(ialways), 24)
+        self.assertEqual(len(iforced), 70)
         self.assertFalse(iprog & ialways)
         self.assertFalse(iprog & iforced)
         self.assertFalse(ialways & iforced)
@@ -606,7 +606,7 @@ class EmitTest(unittest.TestCase):
                     for i, level, count in rows}
         self.assertEqual(
             total, sum(len(s.progression_thresholds) for s in self.real))
-        self.assertEqual(total, 38)
+        self.assertEqual(total, 39)
         # Iximil's Big Harbour (2001204189) is a tier-2 row at 200 Milpero.
         self.assertIn((2001204189, 2001204010, 200), got)
         # The Vanigar Residence is not SBR progression; it must not be caught up.
@@ -966,8 +966,8 @@ class EmitTest(unittest.TestCase):
         self.assertIn("[2001202000] = 18,", apply)
         self.assertIn("[2001202000] = 23,", apply)
         self.assertIn("[2001204000] = 290,", apply)
-        self.assertIn("[2001204000] = 20,", apply)
-        self.assertIn("[2001204000] = 39,", apply)
+        self.assertIn("[2001204000] = 21,", apply)
+        self.assertIn("[2001204000] = 24,", apply)
         self.assertIn('gate_log(sid, "BAD-FRAGMENT", "selfcheck"', apply)
         # The check runs before the marker check and before any unlock call.
         bad = apply.index('gate_log(sid, "BAD-FRAGMENT"')
