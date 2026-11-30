@@ -257,7 +257,7 @@ class EmitTest(unittest.TestCase):
         marudia_block = block.split("[2001202000] = {", 1)[1].split("},", 1)[0]
         carried = {int(tok) for tok in re.findall(r"\b\d+\b", marudia_block)}
         self.assertEqual(carried, {int(g) for g in expected})
-        self.assertEqual(len(carried), 299)
+        self.assertEqual(len(carried), 302)
         # The four genuinely unenumerated compat GUIDs stay in the policy, the
         # Oud / P. parasiticum chain is carried, and a scanned Colony01
         # addition is carried once.
@@ -327,7 +327,7 @@ class EmitTest(unittest.TestCase):
         marudia_block = block.split("[2001202000] = {", 1)[1].split("},", 1)[0]
         carried = {int(tok) for tok in re.findall(r"\b\d+\b", marudia_block)}
         self.assertEqual(carried, {int(g) for g in expected})
-        self.assertEqual(len(carried), 299)
+        self.assertEqual(len(carried), 302)
 
     def test_restore_items_are_the_union_of_the_emitted_hide_sets(self):
         emission = self.plan()
@@ -559,9 +559,9 @@ class EmitTest(unittest.TestCase):
         self.assertEqual(iprog, {int(g) for g in iximil.progression_items})
         self.assertEqual(ialways, {int(g) for g in iximil.always_on_entry})
         self.assertEqual(iforced, {int(g) for g in iximil.forced_content})
-        self.assertEqual(len(iprog), 21)
-        self.assertEqual(len(ialways), 24)
-        self.assertEqual(len(iforced), 70)
+        self.assertEqual(len(iprog), 20)
+        self.assertEqual(len(ialways), 15)
+        self.assertEqual(len(iforced), 83)
         self.assertFalse(iprog & ialways)
         self.assertFalse(iprog & iforced)
         self.assertFalse(ialways & iforced)
@@ -606,7 +606,7 @@ class EmitTest(unittest.TestCase):
                     for i, level, count in rows}
         self.assertEqual(
             total, sum(len(s.progression_thresholds) for s in self.real))
-        self.assertEqual(total, 39)
+        self.assertEqual(total, 38)
         # Iximil's Big Harbour (2001204189) is a tier-2 row at 200 Milpero.
         self.assertIn((2001204189, 2001204010, 200), got)
         # The Vanigar Residence is not SBR progression; it must not be caught up.
@@ -962,12 +962,12 @@ class EmitTest(unittest.TestCase):
         self.assertIn("local EXPECTED_HIDE_MIN = {", apply)
         self.assertIn("local EXPECTED_PROGRESSION = {", apply)
         self.assertIn("local EXPECTED_ALWAYS = {", apply)
-        self.assertIn("[2001202000] = 299,", apply)
+        self.assertIn("[2001202000] = 302,", apply)
         self.assertIn("[2001202000] = 18,", apply)
         self.assertIn("[2001202000] = 23,", apply)
         self.assertIn("[2001204000] = 290,", apply)
-        self.assertIn("[2001204000] = 21,", apply)
-        self.assertIn("[2001204000] = 24,", apply)
+        self.assertIn("[2001204000] = 20,", apply)
+        self.assertIn("[2001204000] = 15,", apply)
         self.assertIn('gate_log(sid, "BAD-FRAGMENT", "selfcheck"', apply)
         # The check runs before the marker check and before any unlock call.
         bad = apply.index('gate_log(sid, "BAD-FRAGMENT"')

@@ -40,35 +40,36 @@
     "2001204114",
     "2001204115",
     "2001204116",
-    "2001204120",
-    "2001204121",
-    "2001204122",
-    "2001204123",
-    "2001204124",
-    "2001204125",
-    "2001204126",
-    "2001204127",
-    "2001204128",
-    "2001204129",
-    "2001204130",
     "2001204131",
     "2001204132",
-    "2001204133",
-    "2001204134",
-    "2001204135",
-    "2001204136",
-    "2001204137",
-    "2001204138",
-    "2001204139",
-    "2001204163",
-    "2001204164"
+    "2001204140",
+    "2001204141",
+    "2001204142",
+    "2001204143",
+    "2001204144",
+    "2001204145",
+    "2001204146",
+    "2001204147",
+    "2001204148",
+    "2001204149",
+    "2001204150",
+    "2001204151",
+    "2001204152",
+    "2001204153",
+    "2001204154",
+    "2001204155",
+    "2001204156",
+    "2001204157",
+    "2001204158",
+    "2001204159",
+    "2001204167"
   ],
   "keep_unlocked": [
     "101308",
     "101309"
   ],
   "placeholder": false,
-  "note": "The menus list buildings, never production chains. items are the 40 menu buildings; the ten categories are 2001204180-2001204189. always_on_entry is the 24 Milpero-tab buildings (the tier-1 residence 2001204020, the ten public/harbour buildings 2001204100-2001204109, and the thirteen tier-1 production buildings 2001204120-2001204136); the entry-tab and sorted-tab categories fall through to forced_content and are unlocked directly at entry. progression_items is the 21 tier-gated assets: the Henequenero tab 2001204181, the Big Harbour submenu 2001204189, the 13 tier-2 buildings, the upgrade-only Henequeno Residence 2001204021, the Comerciante tab 2001204182, the 3 tier-3 buildings and the upgrade-only Comerciante Manor 2001204022. content_items keeps all 40 menu buildings, the 20 production chains 2001204140-2001204159 and the field modules 2001204160-2001204162 as backend content. progression_thresholds: 16 rows at 200 Milpero (2001204010) and 5 rows at 1000 Henequenero (2001204011). It hides Marudia's content while Marudia hides its own.",
+  "note": "The menus list production as chain GUIDs (each ProductionChain expands to its buildings) and public buildings directly; the ten categories are 2001204180-2001204189. items are the 41 BuildingList entries: every chain 2001204140-2001204159 and 2001204167, every public building 2001204100-2001204116, the Milpero Hut 2001204020, and the two chainless farms 2001204131/2001204132; the Small/Big Harbour submenus stay in categories. always_on_entry is the 15 Milpero-tab entries: Marketplace 2001204100, Milpero Hut 2001204020, Warehouse 2001204105, the Timber chain 2001204167, the Tortillas/Manta/Hammock/Copal/Lime/Beans/Squash/Honey/Chocolate chains, Chapel 2001204104 and the Small Harbour submenu 2001204188. progression_items is the 20 tier-gated assets: the Henequenero tab 2001204181, the six tier-2 public buildings (Town Hall 2001204110, Hospital 2001204111, Trade Union 2001204101, Fire Station 2001204102, Police Station 2001204103, Ballcourt 2001204112), the Big Harbour submenu 2001204189, the six tier-2 chains (Sisal Cloth 2001204143, Chicle Gum 2001204149, Atole 2001204155, Coffee 2001204156, Rum 2001204157, Beer 2001204159), the Henequenero House 2001204021, the Comerciante tab 2001204182, the Teatro 2001204116, the Balché chain 2001204150, the Cigars chain 2001204158 and the Comerciante Manor 2001204022. content_items keeps every building and chain as backend content, including the Timber buildings 2001204165/2001204166 and chain 2001204167 and the field modules 2001204160-2001204162. progression_thresholds: 15 rows at 200 Milpero (2001204010) and 5 rows at 1000 Henequenero (2001204011). It hides Marudia's content while Marudia hides its own.",
   "session_additions": [],
   "content_items": [
     "2001204050",
@@ -159,6 +160,9 @@
     "2001204162",
     "2001204163",
     "2001204164",
+    "2001204165",
+    "2001204166",
+    "2001204167",
     "2001204480",
     "2001204481",
     "2001204482",
@@ -188,36 +192,45 @@
     "2001204189"
   ],
   "progression_items": [
-    "2001204181",
-    "2001204189",
+    "2001204021",
+    "2001204022",
+    "2001204101",
+    "2001204102",
+    "2001204103",
     "2001204110",
     "2001204111",
     "2001204112",
-    "2001204113",
-    "2001204114",
-    "2001204115",
-    "2001204122",
-    "2001204123",
-    "2001204129",
-    "2001204137",
-    "2001204138",
-    "2001204139",
-    "2001204164",
-    "2001204021",
-    "2001204182",
     "2001204116",
-    "2001204130",
-    "2001204163",
-    "2001204022"
+    "2001204143",
+    "2001204149",
+    "2001204150",
+    "2001204155",
+    "2001204156",
+    "2001204157",
+    "2001204158",
+    "2001204159",
+    "2001204181",
+    "2001204182",
+    "2001204189"
   ],
   "progression_thresholds": [
     {
-      "item": "2001204181",
+      "item": "2001204021",
       "level": "2001204010",
       "count": 200
     },
     {
-      "item": "2001204189",
+      "item": "2001204101",
+      "level": "2001204010",
+      "count": 200
+    },
+    {
+      "item": "2001204102",
+      "level": "2001204010",
+      "count": 200
+    },
+    {
+      "item": "2001204103",
       "level": "2001204010",
       "count": 200
     },
@@ -237,62 +250,47 @@
       "count": 200
     },
     {
-      "item": "2001204113",
+      "item": "2001204143",
       "level": "2001204010",
       "count": 200
     },
     {
-      "item": "2001204114",
+      "item": "2001204149",
       "level": "2001204010",
       "count": 200
     },
     {
-      "item": "2001204115",
+      "item": "2001204155",
       "level": "2001204010",
       "count": 200
     },
     {
-      "item": "2001204122",
+      "item": "2001204156",
       "level": "2001204010",
       "count": 200
     },
     {
-      "item": "2001204123",
+      "item": "2001204157",
       "level": "2001204010",
       "count": 200
     },
     {
-      "item": "2001204129",
+      "item": "2001204159",
       "level": "2001204010",
       "count": 200
     },
     {
-      "item": "2001204137",
+      "item": "2001204181",
       "level": "2001204010",
       "count": 200
     },
     {
-      "item": "2001204138",
+      "item": "2001204189",
       "level": "2001204010",
       "count": 200
     },
     {
-      "item": "2001204139",
-      "level": "2001204010",
-      "count": 200
-    },
-    {
-      "item": "2001204164",
-      "level": "2001204010",
-      "count": 200
-    },
-    {
-      "item": "2001204021",
-      "level": "2001204010",
-      "count": 200
-    },
-    {
-      "item": "2001204182",
+      "item": "2001204022",
       "level": "2001204011",
       "count": 1000
     },
@@ -302,17 +300,17 @@
       "count": 1000
     },
     {
-      "item": "2001204130",
+      "item": "2001204150",
       "level": "2001204011",
       "count": 1000
     },
     {
-      "item": "2001204163",
+      "item": "2001204158",
       "level": "2001204011",
       "count": 1000
     },
     {
-      "item": "2001204022",
+      "item": "2001204182",
       "level": "2001204011",
       "count": 1000
     }
@@ -320,27 +318,18 @@
   "always_on_entry": [
     "2001204020",
     "2001204100",
-    "2001204101",
-    "2001204102",
-    "2001204103",
     "2001204104",
     "2001204105",
-    "2001204106",
-    "2001204107",
-    "2001204108",
-    "2001204109",
-    "2001204120",
-    "2001204121",
-    "2001204124",
-    "2001204125",
-    "2001204126",
-    "2001204127",
-    "2001204128",
-    "2001204131",
-    "2001204132",
-    "2001204133",
-    "2001204134",
-    "2001204135",
-    "2001204136"
+    "2001204142",
+    "2001204144",
+    "2001204145",
+    "2001204147",
+    "2001204148",
+    "2001204151",
+    "2001204152",
+    "2001204153",
+    "2001204154",
+    "2001204167",
+    "2001204188"
   ]
 }
