@@ -186,8 +186,8 @@ The two placeholder fixtures that exercise two sessions in one region live
 outside the modder-facing folder and outside `configs/`, under
 `tests/fixtures/sessions/`. They are merged only by the tests, never by a real
 build. The offline canary (a second real-shaped session) lives in
-`tests/fixtures/canary/`; a real in-game canary needs a second consumer mod,
-because a fixture file is never shipped.
+`tests/fixtures/canary/`. The real in-game canary is now The Golden Fibre
+(`iximil`), which ships `configs/sessions/iximil.json` and depends on SBR.
 
 A session that owns its **own** region (its own construction-menu key) does not
 need SBR at all: it has no shared menu to hide. SBR is for a custom session that
@@ -310,30 +310,31 @@ own content.
 ### Worked example (the shipped registry)
 
 These are the counts of the committed snapshot, scanned from the game's own
-mod roots with auto-detection. The shipped build merges
-`configs/sessions/land_of_harvests.json` only; the two placeholder fixtures
-are merged by the tests, never by a real build.
+mod roots with auto-detection. The shipped build merges two real fragments:
+`configs/sessions/land_of_harvests.json` (Marudia) and
+`configs/sessions/iximil.json` (Iximil, the session inside The Golden Fibre).
+The two `999...` placeholder fixtures are merged by the tests only, never by a
+real build.
 
 `Colony01` `menu_items` is **186** = **123** base + **58** scanner files +
 **5** curated. The other regions are **383** (`Moderate` = 150 + 232 + 1),
 **125** (`Arctic` = 36 + 89 + 0) and **87** (`Africa` = 65 + 22 + 0).
-Marudia owns six categories (two Tier tabs plus four sorted-view tabs) and the 16
-items in them (22 menu GUIDs), plus 87 `content_items` (its products, residences, modules and chains;
-the 18 menu GUIDs are a subset). The placeholder second Colony01
-session owns one category and two buildings. The two streets are
-keep-unlocked.
+Two real sessions share `Colony01`. Marudia owns seven categories (the two
+Tier tabs plus five sorted-view tabs) and 30 items, 37 menu GUIDs in all, plus
+106 `content_items`. Iximil owns ten categories and 41 items, 51 menu GUIDs
+in all, plus 101 `content_items`. A registered session's owned menu GUIDs are
+subtracted from `menu_items`, so the `186` already excludes both. The two
+streets are keep-unlocked.
 
-- Marudia (Session), shipped build (no fixtures): `186` menu items − the two
-  kept streets = **184 locked**. Marudia's own 87 content GUIDs are unlocked
-  separately by the apply trigger and are not in this set.
-- Marudia (Session), tests with the two fixtures merged: `186` menu items + the
-  placeholder's 3 fixture GUIDs − the two streets = **187** policy; the emitted
-  `HIDE_SETS` and `ITEMS` subtract those fixture GUIDs, leaving **184 locked**.
-- Placeholder second Colony01 session: menu `186` + Marudia's owned `87` −
-  two streets = **271 locked**.
-- Placeholder Old World session: `150` base + `232` scanner files +
-  `1` curated (Canned Food Chain AI `2100118243`) = **383 locked**. Marudia's
-  87 GUIDs do not appear.
+- Marudia (Session): `186` menu items + Iximil's 101 content GUIDs − the two
+  kept streets = **285 locked**. Marudia's own content is unlocked separately
+  by the apply trigger and is never in its own hide set.
+- Iximil (Session): `186` menu items + Marudia's 106 content GUIDs − the two
+  kept streets = **290 locked**. Iximil's own content is never in its own hide
+  set.
+- Placeholder Old World session, tests only: `150` base + `232` scanner files +
+  `1` curated (Canned Food Chain AI `2100118243`) = **383 locked**. Neither
+  session's GUIDs appear.
 
 The two modded regions are filled from their defining mods, all into the
 scanner files:
@@ -433,6 +434,66 @@ harmless re-apply. The apply line logs `pulse=new` on that first run,
 
 ---
 
+## Live sessions and the trigger set (2026-12-01)
+
+Two real sessions share `Colony01`, and both are registered. The counts below
+are the committed registry; §"The emitter" lists the exact per-session keys.
+
+| Session | Consumer mod | Session GUID | Own menu GUIDs | Content | Progression | Always on entry | Forced | Hide set |
+|---|---|---|---|---|---|---|---|---|
+| Marudia | Land of Harvests (`land_of_harvests`) | `2001202000` | 37 | 106 | 18 | 23 | 65 | 285 |
+| Iximil | The Golden Fibre (`iximil`) | `2001204000` | 51 | 101 | 23 | 15 | 63 | 290 |
+
+The suite asserts the multi-session rule directly: each session's hide set
+contains every other session's content and none of its own. The arithmetic is
+visible above — Marudia `186 + 101 − 2 = 285`, Iximil `186 + 106 − 2 = 290`.
+
+**SBR's shared machinery — 15 GUIDs, `2001229960`–`2001229974`:**
+
+| GUID | Name | Condition | Action |
+|---|---|---|---|
+| `2001229960` | Restore in the Old World | session `180023`, not creative, 2 s timer | `sbr_restore.lua` |
+| `2001229961` | Restore in the New World | session `180025` | `sbr_restore.lua` |
+| `2001229962` | Restore in Enbesa | session `112132` | `sbr_restore.lua` |
+| `2001229963` | Restore in the Arctic | session `180045` | `sbr_restore.lua` |
+| `2001229964` | Restore in Cape Trelawney | session `110934` | `sbr_restore.lua` |
+| `2001229965`–`2001229969` | The five creative twins | the same five sessions, creative | `sbr_restore_creative.lua` |
+| `2001229970` | Generic restore, any unlisted session | active session, `SessionBlacklist 1`, not creative, 2 s timer | `sbr_restore.lua`, then a 500 ms delayed settle |
+| `2001229971` | Generic restore, creative | the same, creative | `sbr_restore_creative.lua`, then the same cue |
+| `2001229972` | Settle flag | an `Asset`, not a trigger | locked by the settle triggers after the cue |
+| `2001229973` | Settle after arrival | flag unlocked, not creative, 100 ms | `sbr_restore.lua`, then locks the flag |
+| `2001229974` | Settle after arrival, creative | flag unlocked, creative, 100 ms | `sbr_restore_creative.lua`, then locks the flag |
+
+**Per-session triggers SBR emits — three per session, from the session's own
+`guid_range`:**
+
+| Session | Apply (2 s timer) | Hide (`ConditionActiveSession`) | Entry apply (active session, normal mode) |
+|---|---|---|---|
+| Marudia | `2001202006` | `2001202007` | `2001202008` |
+| Iximil | `2001204900` | `2001204901` | `2001204902` |
+
+The apply and entry triggers run `data/script/sbr_apply.lua`; the hide trigger
+runs `data/script/sbr_restore.lua`. The session is read at runtime from the
+active-session GUID, so the scripts are shared and only the trigger GUIDs
+differ.
+
+**Consumer-owned progression triggers are not SBR's.** They live in each
+consumer mod's `[Component] Triggers`, which is the authority for their
+condition and actions:
+
+- **Land of Harvests** — 10 triggers, `2001202283`–`2001202292`: Uzhavar
+  `2001202021` at 1, 50, 100, 200 and 300; Vanigar `2001202031` at 1, 300, 600
+  and 1000; plus the creative unlock.
+- **The Golden Fibre / Iximil** — 7 triggers, `2001204280`–`2001204286`: 200
+  Milpero `2001204010` and 1000 Henequenero `2001204011`, the creative unlock,
+  and the four Green Gold Cycle triggers.
+
+SBR's apply script replays a consumer's progression state on entry and relocks
+it on departure. Changing a consumer trigger never changes an SBR GUID, and
+adding a session never changes another consumer's triggers.
+
+---
+
 ## Maintenance — what adding a session costs
 
 This is the reason the registry is central.
@@ -449,7 +510,9 @@ This is the reason the registry is central.
   `configs/sessions/` in a test. The good canary emits a second real session;
   the deliberately broken `tests/fixtures/canary_broken/` must fail with its
   own filename and leave the good build byte-identical. Neither fixture is ever
-  shipped. A real in-game canary needs a second consumer mod to depend on SBR.
+  shipped. The real second consumer now exists: The Golden Fibre (`iximil`)
+  depends on SBR and loads after it, so the in-game canary is a round trip
+  between Marudia and Iximil.
 - **Add a modded region.** Declare its key in `menu_asset.region_keys` and add
   `configs/regions/<key>.json` with `kind: modded`, its `region_asset` and
   `source_mod`, then run the scoped `scan.py --write`. The scanner writes the
@@ -600,15 +663,17 @@ apply script reads the active session GUID and, when the session has `content_it
 them and relocks that session's hide set (`policy.hide_set`). The restore scripts read
 the active session too: inside any registered session they relock its hide
 set, everywhere else they replay the game's own unlock triggers and relock the
-content union. `ITEMS` carries the Marudia hide set (184 GUIDs in the
-committed registry after the full installed-mod scan and compat
-reconciliation).
+content union. `HIDE_SETS` carries one set per session — Marudia 285 and Iximil
+290 GUIDs in the committed registry. The apply script also checks each set
+against `EXPECTED_HIDE_MIN` (285 and 290), `EXPECTED_PROGRESSION` (18 and 23)
+and `EXPECTED_ALWAYS` (23 and 15); a fragment that loaded short logs
+`BAD-FRAGMENT` and refuses to touch anything.
 
 Every emitted script writes one startup line to `logs/sbr.log`:
 `script=<name> | build=0.1.0 | sessions=<n> | registry=<hash>`. The hash is a
 digest of the merged registry the build was emitted from (the base registry,
 the `configs/regions/*.json` files and every `configs/sessions/*.json`). In
-the current emit it is `de041bb4`; it is
+the current emit it is `6f007e4a` with `sessions=2`; it is
 not a schema version, and it changes whenever the merged registry does.
 
 **Dependency direction.** SBR is the shared library: its `ModDependencies` and
@@ -638,11 +703,13 @@ ranges and the project tree before allocation; the emitter refuses any common
 allocation outside the block (including anything at or below `2001229959`), or
 one that the registry, a vanilla GUID or another allocation already uses.
 
-**A session mod owns its session band.** Each real session's apply trigger is
+**A session mod owns its session band.** Each real session's three triggers are
 allocated from that session mod's own `guid_range`, declared on its registry
 entry. Land of Harvests reserves `2001202000`-`2001202019` for Sessions;
 `2001202000`-`2001202005` are live assets, so Marudia declares
-`2001202006`-`2001202019` and its apply trigger takes `2001202006`. The
+`2001202006`-`2001202019` and takes `2001202006`-`2001202008`. The Golden
+Fibre reserves `2001204000`-`2001204999`; Iximil declares
+`2001204900`-`2001204929` and takes `2001204900`-`2001204902`. The
 emitter refuses a session range that overlaps SBR's machinery block, and a
 pinned allocation that falls outside the range it belongs to. A session mod
 still defines no trigger shape: it declares its session, its `content_items`,
@@ -651,6 +718,24 @@ and the emitted apply trigger runs the generic `data/script/sbr_apply.lua`,
 which unlocks that session's content and relocks its hide set at runtime. The
 restore scripts relock the union of every session's content in vanilla and
 unknown sessions.
+
+---
+
+## Status and release
+
+The working build is `0.1.0` and emits two live sessions, Marudia and Iximil.
+The SBR suite passes 156 tests, and a fresh emit is byte-identical to `Mod/`.
+Multi-session behaviour is verified offline: each hide set contains every other
+session's content and none of its own, the three trigger GUIDs per session stay
+inside that session's band, and the runtime self-checks cover both sessions.
+The in-game two-session round trip (Marudia ↔ Iximil) is the remaining gate.
+
+The public release home is `Projects/Public/Anno_Session_Regions`, currently at
+`0.1.0-alpha.7`. The next public release is the beta line: the current project
+becomes the public version, and the version moves from alpha to beta. The
+release steps, the mod.io compatibility goal and the automated release pipeline
+are tracked in `PROJECT.md` §7.2 (SBR-7) and §7.4 (W-3, W-4), which is the
+authority for them.
 
 ---
 
