@@ -69,7 +69,7 @@
     "101309"
   ],
   "placeholder": false,
-  "note": "The menus list production as chain GUIDs (each ProductionChain expands to its buildings) and public buildings directly; the ten categories are 2001204180-2001204189. items are the 41 BuildingList entries: every chain 2001204140-2001204159 and 2001204167, every public building 2001204100-2001204116, the Milpero Hut 2001204020, and the two chainless farms 2001204131/2001204132; the Small/Big Harbour submenus stay in categories. always_on_entry is the 15 Milpero-tab entries: Marketplace 2001204100, Milpero Hut 2001204020, Warehouse 2001204105, the Timber chain 2001204167, the Tortillas/Manta/Hammock/Copal/Lime/Beans/Squash/Honey/Chocolate chains, Chapel 2001204104 and the Small Harbour submenu 2001204188. progression_items is the 20 tier-gated assets: the Henequenero tab 2001204181, the six tier-2 public buildings (Town Hall 2001204110, Hospital 2001204111, Trade Union 2001204101, Fire Station 2001204102, Police Station 2001204103, Ballcourt 2001204112), the Big Harbour submenu 2001204189, the six tier-2 chains (Sisal Cloth 2001204143, Chicle Gum 2001204149, Atole 2001204155, Coffee 2001204156, Rum 2001204157, Beer 2001204159), the Henequenero House 2001204021, the Comerciante tab 2001204182, the Teatro 2001204116, the Balché chain 2001204150, the Cigars chain 2001204158 and the Comerciante Manor 2001204022. content_items keeps every building and chain as backend content, including the Timber buildings 2001204165/2001204166 and chain 2001204167 and the field modules 2001204160-2001204162. progression_thresholds: 15 rows at 200 Milpero (2001204010) and 5 rows at 1000 Henequenero (2001204011). It hides Marudia's content while Marudia hides its own.",
+  "note": "The menus list production as chain GUIDs (each ProductionChain expands to its buildings) and public buildings directly; the ten categories are 2001204180-2001204189. items are the 41 BuildingList entries: every chain 2001204140-2001204159 and 2001204167, every public building 2001204100-2001204116, the Milpero Hut 2001204020, and the two chainless farms 2001204131/2001204132; the Small/Big Harbour submenus stay in categories. always_on_entry is the 15 Milpero-tab entries: Marketplace 2001204100, Milpero Hut 2001204020, Warehouse 2001204105, the Timber chain 2001204167, the Tortillas/Manta/Hammock/Copal/Lime/Beans/Squash/Honey/Chocolate chains, Chapel 2001204104 and the Small Harbour submenu 2001204188. progression_items is the 23 tier-gated assets: the Henequenero tab 2001204181, the six tier-2 public buildings (Town Hall 2001204110, Hospital 2001204111, Trade Union 2001204101, Fire Station 2001204102, Police Station 2001204103, Ballcourt 2001204112), the Big Harbour submenu 2001204189 and its three leaves (Big Quay 2001204113, Big Depot 2001204114, Commuter Pier 2001204115), the six tier-2 chains (Sisal Cloth 2001204143, Chicle Gum 2001204149, Atole 2001204155, Coffee 2001204156, Rum 2001204157, Beer 2001204159), the Henequenero House 2001204021, the Comerciante tab 2001204182, the Teatro 2001204116, the Balché chain 2001204150, the Cigars chain 2001204158 and the Comerciante Manor 2001204022. content_items keeps every building and chain as backend content, including the Timber buildings 2001204165/2001204166 and chain 2001204167 and the field modules 2001204160-2001204162. progression_thresholds: 18 rows at 200 Milpero (2001204010) and 5 rows at 1000 Henequenero (2001204011). It hides Marudia's content while Marudia hides its own.",
   "session_additions": [],
   "content_items": [
     "2001204050",
@@ -200,6 +200,9 @@
     "2001204110",
     "2001204111",
     "2001204112",
+    "2001204113",
+    "2001204114",
+    "2001204115",
     "2001204116",
     "2001204143",
     "2001204149",
@@ -246,6 +249,21 @@
     },
     {
       "item": "2001204112",
+      "level": "2001204010",
+      "count": 200
+    },
+    {
+      "item": "2001204113",
+      "level": "2001204010",
+      "count": 200
+    },
+    {
+      "item": "2001204114",
+      "level": "2001204010",
+      "count": 200
+    },
+    {
+      "item": "2001204115",
       "level": "2001204010",
       "count": 200
     },

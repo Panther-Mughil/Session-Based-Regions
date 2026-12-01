@@ -94,9 +94,9 @@ class FragmentShapeTest(unittest.TestCase):
         self.assertEqual(len(marudia.always_on_entry), 23)
         self.assertEqual(len(marudia.forced_content), 65)
         self.assertEqual(len(iximil.content_items), 118)
-        self.assertEqual(len(iximil.progression_items), 20)
+        self.assertEqual(len(iximil.progression_items), 23)
         self.assertEqual(len(iximil.always_on_entry), 15)
-        self.assertEqual(len(iximil.forced_content), 83)
+        self.assertEqual(len(iximil.forced_content), 80)
         # The menus list production as chain GUIDs and public buildings
         # directly. items are the 41 BuildingList entries; content_items still
         # carries every building, chain and field module as backend content.
@@ -197,11 +197,14 @@ class FragmentShapeTest(unittest.TestCase):
         # Iximil declares a row for every progression item; Big Harbour
         # (2001204189) is the tier-2 row that used to be force-unlocked.
         irows = iximil.progression_thresholds
-        self.assertEqual(len(irows), 20)
+        self.assertEqual(len(irows), 23)
         self.assertEqual(
             {row.item for row in irows}, set(iximil.progression_items))
         igot = {row.item: (row.level, row.count) for row in irows}
         self.assertEqual(igot["2001204189"], ("2001204010", 200))
+        self.assertEqual(igot["2001204113"], ("2001204010", 200))
+        self.assertEqual(igot["2001204114"], ("2001204010", 200))
+        self.assertEqual(igot["2001204115"], ("2001204010", 200))
         self.assertEqual(igot["2001204116"], ("2001204011", 1000))
         for guid in ("2001204101", "2001204102", "2001204103",
                      "2001204143", "2001204149", "2001204155",
