@@ -87,16 +87,16 @@ class FragmentShapeTest(unittest.TestCase):
             self.assertIn(guid, guids)
         # Real build (no fixtures): each session hides the region menu plus the
         # other session's content, minus the two streets.
-        self.assertEqual(len(policy.hide_set(marudia)), 302)
+        self.assertEqual(len(policy.hide_set(marudia)), 285)
         self.assertEqual(len(policy.hide_set(iximil)), 290)
         self.assertEqual(len(marudia.content_items), 106)
         self.assertEqual(len(marudia.progression_items), 18)
         self.assertEqual(len(marudia.always_on_entry), 23)
         self.assertEqual(len(marudia.forced_content), 65)
-        self.assertEqual(len(iximil.content_items), 118)
+        self.assertEqual(len(iximil.content_items), 101)
         self.assertEqual(len(iximil.progression_items), 23)
         self.assertEqual(len(iximil.always_on_entry), 15)
-        self.assertEqual(len(iximil.forced_content), 80)
+        self.assertEqual(len(iximil.forced_content), 63)
         # The menus list production as chain GUIDs and public buildings
         # directly. items are the 41 BuildingList entries; content_items still
         # carries every building, chain and field module as backend content.

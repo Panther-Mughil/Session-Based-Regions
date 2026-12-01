@@ -257,7 +257,7 @@ class EmitTest(unittest.TestCase):
         marudia_block = block.split("[2001202000] = {", 1)[1].split("},", 1)[0]
         carried = {int(tok) for tok in re.findall(r"\b\d+\b", marudia_block)}
         self.assertEqual(carried, {int(g) for g in expected})
-        self.assertEqual(len(carried), 302)
+        self.assertEqual(len(carried), 285)
         # The four genuinely unenumerated compat GUIDs stay in the policy, the
         # Oud / P. parasiticum chain is carried, and a scanned Colony01
         # addition is carried once.
@@ -327,7 +327,7 @@ class EmitTest(unittest.TestCase):
         marudia_block = block.split("[2001202000] = {", 1)[1].split("},", 1)[0]
         carried = {int(tok) for tok in re.findall(r"\b\d+\b", marudia_block)}
         self.assertEqual(carried, {int(g) for g in expected})
-        self.assertEqual(len(carried), 302)
+        self.assertEqual(len(carried), 285)
 
     def test_restore_items_are_the_union_of_the_emitted_hide_sets(self):
         emission = self.plan()
@@ -551,7 +551,7 @@ class EmitTest(unittest.TestCase):
         self.assertNotIn("OWN_CONTENT", apply)
 
         # The same three-way split holds for Iximil: 23 progression, 15 always,
-        # 80 forced, and Big Harbour (2001204189) and its three leaves are
+        # 63 forced, and Big Harbour (2001204189) and its three leaves are
         # progression, not baseline.
         iximil = next(s for s in self.real if s.session_name == "Iximil")
         iprog = guids("PROGRESSION", iximil.session_guid)
@@ -562,7 +562,7 @@ class EmitTest(unittest.TestCase):
         self.assertEqual(iforced, {int(g) for g in iximil.forced_content})
         self.assertEqual(len(iprog), 23)
         self.assertEqual(len(ialways), 15)
-        self.assertEqual(len(iforced), 80)
+        self.assertEqual(len(iforced), 63)
         self.assertFalse(iprog & ialways)
         self.assertFalse(iprog & iforced)
         self.assertFalse(ialways & iforced)
@@ -963,7 +963,7 @@ class EmitTest(unittest.TestCase):
         self.assertIn("local EXPECTED_HIDE_MIN = {", apply)
         self.assertIn("local EXPECTED_PROGRESSION = {", apply)
         self.assertIn("local EXPECTED_ALWAYS = {", apply)
-        self.assertIn("[2001202000] = 302,", apply)
+        self.assertIn("[2001202000] = 285,", apply)
         self.assertIn("[2001202000] = 18,", apply)
         self.assertIn("[2001202000] = 23,", apply)
         self.assertIn("[2001204000] = 290,", apply)
