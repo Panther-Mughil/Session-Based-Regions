@@ -87,56 +87,63 @@ class FragmentShapeTest(unittest.TestCase):
             self.assertIn(guid, guids)
         # Real build (no fixtures): each session hides the region menu plus the
         # other session's content, minus the two streets.
-        self.assertEqual(len(policy.hide_set(marudia)), 285)
+        self.assertEqual(len(policy.hide_set(marudia)), 299)
         self.assertEqual(len(policy.hide_set(iximil)), 290)
         self.assertEqual(len(marudia.content_items), 106)
         self.assertEqual(len(marudia.progression_items), 18)
         self.assertEqual(len(marudia.always_on_entry), 23)
         self.assertEqual(len(marudia.forced_content), 65)
-        self.assertEqual(len(iximil.content_items), 101)
-        self.assertEqual(len(iximil.progression_items), 23)
-        self.assertEqual(len(iximil.always_on_entry), 15)
-        self.assertEqual(len(iximil.forced_content), 63)
+        self.assertEqual(len(iximil.content_items), 115)
+        self.assertEqual(len(iximil.progression_items), 24)
+        self.assertEqual(len(iximil.always_on_entry), 14)
+        self.assertEqual(len(iximil.forced_content), 77)
         # The menus list production as chain GUIDs and public buildings
-        # directly. items are the 41 BuildingList entries; content_items still
+        # directly. items are the 44 BuildingList entries; content_items still
         # carries every building, chain and field module as backend content.
-        self.assertEqual(len(iximil.items), 41)
+        self.assertEqual(len(iximil.items), 44)
         for guid in ("2001204020", "2001204100", "2001204109",
                      "2001204131", "2001204132", "2001204140",
-                     "2001204150", "2001204159", "2001204167"):
+                     "2001204150", "2001204174", "2001204176",
+                     "2001204178", "2001204117", "2001204605"):
             self.assertIn(guid, iximil.items)
-        for guid in ("2001204120", "2001204121", "2001204136",
-                     "2001204163", "2001204164"):
+        for guid in ("2001204120", "2001204121", "2001204165",
+                     "2001204166", "2001204600"):
             self.assertNotIn(guid, iximil.items)
-        for guid in ("2001204061", "2001204062", "2001204116",
+        for guid in ("2001204061", "2001204062", "2001204063",
+                     "2001204068", "2001204116", "2001204117",
                      "2001204133", "2001204134", "2001204135",
-                     "2001204136", "2001204137", "2001204138",
-                     "2001204139", "2001204140", "2001204150",
-                     "2001204151", "2001204152", "2001204153",
-                     "2001204154", "2001204155", "2001204156",
-                     "2001204157", "2001204158", "2001204159",
-                     "2001204163", "2001204164",
-                     "2001204165", "2001204166", "2001204167"):
+                     "2001204137", "2001204140", "2001204146",
+                     "2001204150", "2001204151", "2001204152",
+                     "2001204153", "2001204155", "2001204165",
+                     "2001204166", "2001204167", "2001204168",
+                     "2001204171", "2001204174", "2001204177",
+                     "2001204600", "2001204605", "2001204606"):
             self.assertIn(guid, iximil.content_items)
+        for guid in ("2001204136", "2001204138", "2001204139",
+                     "2001204163", "2001204164", "2001204154",
+                     "2001204156", "2001204157", "2001204158",
+                     "2001204159"):
+            self.assertNotIn(guid, iximil.content_items)
         # progression_items are the tier-2/3 chains, public buildings and tabs.
         for guid in ("2001204181", "2001204189", "2001204182",
                      "2001204110", "2001204111", "2001204101",
                      "2001204102", "2001204103", "2001204112",
                      "2001204143", "2001204149", "2001204155",
-                     "2001204156", "2001204157", "2001204159",
-                     "2001204116", "2001204150", "2001204158",
-                     "2001204021", "2001204022"):
+                     "2001204176", "2001204177", "2001204116",
+                     "2001204117", "2001204118", "2001204150",
+                     "2001204178", "2001204021", "2001204022"):
             self.assertIn(guid, iximil.progression_items)
         for guid in ("2001204140", "2001204142", "2001204144",
                      "2001204120", "2001204122", "2001204137",
-                     "2001204164", "2001204130", "2001204163"):
+                     "2001204130", "2001204151", "2001204152",
+                     "2001204153"):
             self.assertNotIn(guid, iximil.progression_items)
-        # always_on_entry is the 15 Milpero-tab entries.
+        # always_on_entry is the 14 Milpero-tab entries.
         for guid in ("2001204020", "2001204100", "2001204104",
-                     "2001204105", "2001204142", "2001204144",
+                     "2001204105", "2001204133", "2001204134",
+                     "2001204135", "2001204142", "2001204144",
                      "2001204145", "2001204147", "2001204148",
-                     "2001204151", "2001204152", "2001204153",
-                     "2001204154", "2001204167", "2001204188"):
+                     "2001204167", "2001204188"):
             self.assertIn(guid, iximil.always_on_entry)
         for guid in ("2001204110", "2001204120", "2001204140",
                      "2001204189"):
@@ -197,7 +204,7 @@ class FragmentShapeTest(unittest.TestCase):
         # Iximil declares a row for every progression item; Big Harbour
         # (2001204189) is the tier-2 row that used to be force-unlocked.
         irows = iximil.progression_thresholds
-        self.assertEqual(len(irows), 23)
+        self.assertEqual(len(irows), 24)
         self.assertEqual(
             {row.item for row in irows}, set(iximil.progression_items))
         igot = {row.item: (row.level, row.count) for row in irows}
@@ -208,9 +215,10 @@ class FragmentShapeTest(unittest.TestCase):
         self.assertEqual(igot["2001204116"], ("2001204011", 1000))
         for guid in ("2001204101", "2001204102", "2001204103",
                      "2001204143", "2001204149", "2001204155",
-                     "2001204156", "2001204157"):
+                     "2001204176", "2001204177"):
             self.assertEqual(igot[guid], ("2001204010", 200))
-        for guid in ("2001204150", "2001204158", "2001204022"):
+        for guid in ("2001204117", "2001204118", "2001204150",
+                     "2001204178", "2001204022"):
             self.assertEqual(igot[guid], ("2001204011", 1000))
         self.assertNotIn("2001204189", iximil.always_on_entry)
 
