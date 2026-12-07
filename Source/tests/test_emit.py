@@ -1032,6 +1032,8 @@ class EmitTest(unittest.TestCase):
             '[180039] = "World map"',
             '[133700000] = "Horai"',
             '[1404000000] = "Orient"',
+            '[2121100] = "Kingsgrove"',
+            '[1999003005] = "Mayabeque"',
             '[2001202000] = "Marudia"',
             '[2001204000] = "Iximil"',
         )
