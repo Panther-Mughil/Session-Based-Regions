@@ -219,6 +219,10 @@ class Policy:
     regions: dict[str, Region]
     sessions: tuple[Session, ...]
     vanilla_sessions: tuple[dict[str, str], ...]
+    # Build-time advisory findings, printed by the dry-run report. A GUID that
+    # two mods contribute to the SAME region is a fatal PolicyError instead;
+    # a GUID that legitimately appears in several regions is only a warning.
+    warnings: tuple[str, ...] = ()
 
     def hide_set(self, session: Session) -> frozenset[str]:
         """The GUIDs session locks while the player is inside it.
@@ -853,6 +857,7 @@ def build_policy(data: object, source: str = "<memory>") -> Policy:
         regions=regions,
         sessions=tuple(sessions),
         vanilla_sessions=tuple(vanilla_sessions),
+        warnings=tuple(registry.get("warnings", []) or []),
     )
 
 
@@ -1567,6 +1572,36 @@ def merge_region_sources(
                 contributors[(region_key, guid)] = mod["_source"]
                 contributions[region_key][guid] = mod["mod_id"]
 
+    # Advisory build-time check: one scanned GUID in more than one region. A
+    # GUID may legitimately belong to several regions (its tab is inserted into
+    # each), so this is a warning, not a failure. Two mods claiming the same
+    # GUID in the SAME region is the genuine collision, and the loop above
+    # already makes that fatal.
+    guid_regions: dict[str, dict[str, str]] = {}
+    for mod in mod_files:
+        for region_key, guids in mod["regions"].items():
+            for guid in guids:
+                guid_regions.setdefault(guid, {})[region_key] = mod["mod_id"]
+    shared_guids = [
+        guid for guid in guid_sort(guid_regions)
+        if len(guid_regions[guid]) > 1
+    ]
+    warnings: list[str] = []
+    if shared_guids:
+        examples = []
+        for guid in shared_guids[:12]:
+            where = ", ".join(
+                f"{key}:{guid_regions[guid][key]}" for key in declared_keys
+                if key in guid_regions[guid]
+            )
+            examples.append(f"{guid} ({where})")
+        more = "" if len(shared_guids) <= 12 else f"; and {len(shared_guids) - 12} more"
+        warnings.append(
+            f"{len(shared_guids)} scanned GUIDs appear in more than one region "
+            f"(advisory): " + "; ".join(examples) + more
+        )
+    merged["warnings"] = warnings
+
     built_regions: dict[str, dict] = {}
     vanilla_sessions: list[dict[str, str]] = []
     for key in declared_keys:
@@ -1741,6 +1776,8 @@ def render_report(policy: Policy) -> str:
                 "under-hidden until scan.py --write fills from_scan or the "
                 "vanilla preset is imported."
             )
+    for warning in policy.warnings:
+        out.append(f"  WARNING: {warning}")
     out.append("")
 
     for session in policy.sessions:

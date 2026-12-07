@@ -243,6 +243,35 @@ class ModsFilesTest(unittest.TestCase):
                 self.assertTrue(value)
 
 
+class ScannedCoverageTest(unittest.TestCase):
+    def test_every_scanned_guid_reaches_its_region_menu(self):
+        # SBR-3: a mods file that silently fails to reach the hide set would
+        # leave that mod's menu entries visible inside another session. For
+        # every committed mods file and every region it names, each listed
+        # GUID must be in that region's derived menu_items.
+        data = generate.load_registry_data(REGISTRY)
+        files = sorted(MODS.glob("*.json"))
+        self.assertTrue(files, "no mods files to check")
+        for path in files:
+            mod = json.loads(path.read_text(encoding="utf-8"))
+            for region_key, guids in mod.get("regions", {}).items():
+                menu = set(data["regions"][region_key]["menu_items"])
+                missing = [guid for guid in guids if guid not in menu]
+                self.assertFalse(
+                    missing,
+                    f"{path.name} -> {region_key} missing from menu_items: "
+                    f"{missing}")
+
+    def test_a_guid_in_more_than_one_region_is_a_warning(self):
+        # A GUID may legitimately be inserted into several regions, so the
+        # generator reports it at build time rather than failing.
+        data = generate.load_registry_data(REGISTRY)
+        policy = generate.build_policy(data, source=str(REGISTRY))
+        self.assertTrue(policy.warnings)
+        self.assertIn("appear in more than one region", policy.warnings[0])
+        self.assertIn("WARNING:", generate.render_report(policy))
+
+
 class MergeTest(unittest.TestCase):
     def test_a_duplicate_item_in_two_mods_is_fatal_with_both_files(self):
         with tempfile.TemporaryDirectory() as tmp:

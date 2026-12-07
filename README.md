@@ -676,6 +676,29 @@ the `configs/regions/*.json` files and every `configs/sessions/*.json`). In
 the current emit it is `6f007e4a` with `sessions=2`; it is
 not a schema version, and it changes whenever the merged registry does.
 
+Every state line names the active session, so a test log is readable without
+looking up a GUID. A known session prints `session=180023(Old World)`; a GUID
+the table does not hold prints `session=1720000000(unregistered)` and still
+carries its number. The table is the `KNOWN_SESSION_NAMES` dict in `emit.py`;
+the two registered consumer sessions are appended from their
+`configs/sessions/*.json` fragments at emit time, so a new session never goes
+stale.
+
+| Session GUID | Name |
+|---|---|
+| `180023` | Old World |
+| `180025` | New World |
+| `112132` | Enbesa |
+| `180045` | Arctic |
+| `110934` | Cape Trelawney |
+| `180039` | World map |
+| `133700000` | Horai |
+| `1404000000` | Orient |
+
+The restore line also carries `skipped=<n>`: the count of never-unlock AI
+items deliberately left alone, so `items=429 ok=428 failed=0` reads as one
+intentional skip rather than a missing item.
+
 **Dependency direction.** SBR is the shared library: its `ModDependencies` and
 `LoadAfterIds` are empty. Consumers such as Land of Harvests list
 `session_based_regions` in both fields. SBR never names a consumer, so there

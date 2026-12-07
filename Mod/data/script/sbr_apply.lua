@@ -444,20 +444,23 @@ local LOGWINDOW = 60
 local MARKER_AGE = 21600
 local NAMED_SESSIONS = { 180023, 180025, 112132, 180045, 110934 }
 local KNOWN_SESSIONS = {
-    [2001204000] = { name = "Iximil" },
-    [2001202000] = { name = "Marudia" },
-    [180023] = { name = "Old World" },
-    [180025] = { name = "New World" },
-    [112132] = { name = "Enbesa" },
-    [180045] = { name = "Arctic" },
-    [110934] = { name = "Cape Trelawney" },
+    [110934] = "Cape Trelawney",
+    [112132] = "Enbesa",
+    [180023] = "Old World",
+    [180025] = "New World",
+    [180039] = "World map",
+    [180045] = "Arctic",
+    [133700000] = "Horai",
+    [1404000000] = "Orient",
+    [2001202000] = "Marudia",
+    [2001204000] = "Iximil",
 }
 
 -- Startup line identity. BUILD and REGISTRY_HASH come from the registry at
 -- emit time; SESSION_COUNT is the number of real sessions in the build.
 local BUILD = "0.1.0"
 local SESSION_COUNT = 2
-local REGISTRY_HASH = "de104894"
+local REGISTRY_HASH = "090b208f"
 
 local fails = {}
 
@@ -668,26 +671,17 @@ local function log_clean(value)
     return s
 end
 
--- Display label for a session GUID. Named sessions come from the config's
--- known_sessions list; this affects LOG TEXT ONLY. It never changes branch,
--- via, marker, item actions, dedupe or rotation, and an unlisted GUID still
--- restores exactly as before.
-local function session_label(sid)
-    local n = tonumber(sid)
-    if not n then return tostring(sid) end
-    local known = KNOWN_SESSIONS[n]
-    if known then return tostring(sid) .. "(" .. known.name .. ")" end
-    return tostring(sid) .. "(unknown)"
-end
-
-local function region_label(sid)
-    local n = tonumber(sid)
-    if not n then return nil end
-    local known = KNOWN_SESSIONS[n]
-    if known and known.region then
-        return tostring(known.region) .. "(" .. known.region_name .. ")"
-    end
-    return nil
+-- Display label for a session GUID. KNOWN_SESSIONS is emitted from emit.py's
+-- single KNOWN_SESSION_NAMES dict plus the registered session fragments; this
+-- affects LOG TEXT ONLY. It never changes branch, via, marker, item actions,
+-- dedupe or rotation, and a GUID not in the table still restores exactly as
+-- before and logs as `unregistered`.
+local function session_name(num)
+    local n = tonumber(num)
+    if not n then return tostring(num) end
+    local name = KNOWN_SESSIONS[n]
+    if name then return tostring(num) .. "(" .. name .. ")" end
+    return tostring(num) .. "(unregistered)"
 end
 
 local function gate_log(sid, branch, via, marker, items, okc, extra)
@@ -706,7 +700,7 @@ local function gate_log(sid, branch, via, marker, items, okc, extra)
     local parts = {
         log_stamp(),
         IDENT,
-        "session=" .. session_label(sid),
+        "session=" .. session_name(sid),
         "branch=" .. tostring(branch),
         "via=" .. tostring(via),
         "marker=" .. tostring(marker),
@@ -714,10 +708,6 @@ local function gate_log(sid, branch, via, marker, items, okc, extra)
         "ok=" .. tostring(okc),
         "failed=" .. tostring(#fails),
     }
-    local region = region_label(sid)
-    if region then
-        table.insert(parts, 4, "region=" .. region)
-    end
     if extra then
         for i = 1, #extra do
             parts[#parts + 1] = extra[i]

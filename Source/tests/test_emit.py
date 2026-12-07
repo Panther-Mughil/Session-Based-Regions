@@ -1004,6 +1004,56 @@ class EmitTest(unittest.TestCase):
             self.assertIn('"sessions=" .. tostring(SESSION_COUNT)', text, name)
             self.assertIn('"registry=" .. REGISTRY_HASH', text, name)
 
+    # -- 1.7: the session-aware runtime log -----------------------------------
+
+    def test_session_log_names_known_and_unregistered_sessions(self):
+        known = emit._known_sessions(self.real, self.policy.vanilla_sessions)
+        # Named: a vanilla session, an added vanilla region GUID, and a
+        # registered consumer session read from its fragment.
+        self.assertEqual(
+            emit.session_label(known, "180023"), "180023(Old World)")
+        self.assertEqual(
+            emit.session_label(known, "180039"), "180039(World map)")
+        self.assertEqual(
+            emit.session_label(known, "2001202000"), "2001202000(Marudia)")
+        # Unregistered: an unknown GUID still carries its number.
+        self.assertEqual(
+            emit.session_label(known, "1720000000"),
+            "1720000000(unregistered)")
+
+    def test_all_three_scripts_emit_the_same_session_name_table(self):
+        emission = self.plan()
+        entries = (
+            '[180023] = "Old World"',
+            '[180025] = "New World"',
+            '[112132] = "Enbesa"',
+            '[180045] = "Arctic"',
+            '[110934] = "Cape Trelawney"',
+            '[180039] = "World map"',
+            '[133700000] = "Horai"',
+            '[1404000000] = "Orient"',
+            '[2001202000] = "Marudia"',
+            '[2001204000] = "Iximil"',
+        )
+        for name in ("sbr_apply.lua", "sbr_restore.lua",
+                     "sbr_restore_creative.lua"):
+            text = emission.outputs[f"data/script/{name}"]
+            self.assertIn("local KNOWN_SESSIONS = {", text, name)
+            for entry in entries:
+                self.assertIn(entry, text, name)
+            # One helper, one call site: no inline label table in gate_log.
+            self.assertIn("local function session_name(num)", text, name)
+            self.assertIn('"session=" .. session_name(sid)', text, name)
+            self.assertIn(
+                'return tostring(num) .. "(unregistered)"', text, name)
+            self.assertNotIn('"(unknown)"', text, name)
+
+    def test_restore_log_carries_the_skipped_count(self):
+        emission = self.plan()
+        for name in ("sbr_restore.lua", "sbr_restore_creative.lua"):
+            text = emission.outputs[f"data/script/{name}"]
+            self.assertIn('"skipped=" .. tostring(never_skipped)', text, name)
+
     # -- never_unlock: AI-only New Horizons chains ----------------------------
     # Canned Food Chain AI (2100118243, Old World Moderate) and Burrito Chain
     # AI (2100118246, New World Colony01) exist for the AI participants only.
