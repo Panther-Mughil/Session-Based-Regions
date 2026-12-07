@@ -536,17 +536,16 @@ class EmitTest(unittest.TestCase):
         self.assertEqual(progression, {int(g) for g in marudia.progression_items})
         self.assertEqual(always, {int(g) for g in marudia.always_on_entry})
         self.assertEqual(forced, {int(g) for g in marudia.forced_content})
-        self.assertEqual(len(progression), 18)
-        self.assertEqual(len(always), 23)
+        self.assertEqual(len(progression), 22)
+        self.assertEqual(len(always), 19)
         self.assertEqual(len(forced), 65)
-        # The twenty-three entry-baseline GUIDs are emitted verbatim.
+        # The nineteen entry-baseline GUIDs are emitted verbatim.
         self.assertEqual(always, {
             2001202102, 2001202104, 2001202136, 2001202140,
             2001202141, 2001202142, 2001202143, 2001202144,
             2001202145, 2001202146, 2001202149, 2001202150,
             2001202152, 2001202153, 2001202154, 2001202155,
-            2001202156, 2001202157, 2001202158, 2001202159,
-            2001202171, 2001202172, 2001202175})
+            2001202156, 2001202171, 2001202172})
         # The split is exact: pairwise disjoint, union is content_items.
         self.assertFalse(progression & always)
         self.assertFalse(progression & forced)
@@ -614,7 +613,7 @@ class EmitTest(unittest.TestCase):
                     for i, level, count in rows}
         self.assertEqual(
             total, sum(len(s.progression_thresholds) for s in self.real))
-        self.assertEqual(total, 54)
+        self.assertEqual(total, 58)
         # Iximil's Big Harbour (2001204189) is a tier-2 row at 200 Milpero.
         self.assertIn((2001204189, 2001204010, 200), got)
         # The Vanigar Residence is not SBR progression; it must not be caught up.
@@ -971,8 +970,8 @@ class EmitTest(unittest.TestCase):
         self.assertIn("local EXPECTED_PROGRESSION = {", apply)
         self.assertIn("local EXPECTED_ALWAYS = {", apply)
         self.assertIn("[2001202000] = 1536,", apply)
-        self.assertIn("[2001202000] = 18,", apply)
-        self.assertIn("[2001202000] = 23,", apply)
+        self.assertIn("[2001202000] = 22,", apply)
+        self.assertIn("[2001202000] = 19,", apply)
         self.assertIn("[2001204000] = 1503,", apply)
         self.assertIn("[2001204000] = 36,", apply)
         self.assertIn("[2001204000] = 14,", apply)

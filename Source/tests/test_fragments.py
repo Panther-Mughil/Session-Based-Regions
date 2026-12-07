@@ -90,8 +90,8 @@ class FragmentShapeTest(unittest.TestCase):
         self.assertEqual(len(policy.hide_set(marudia)), 1536)
         self.assertEqual(len(policy.hide_set(iximil)), 1503)
         self.assertEqual(len(marudia.content_items), 106)
-        self.assertEqual(len(marudia.progression_items), 18)
-        self.assertEqual(len(marudia.always_on_entry), 23)
+        self.assertEqual(len(marudia.progression_items), 22)
+        self.assertEqual(len(marudia.always_on_entry), 19)
         self.assertEqual(len(marudia.forced_content), 65)
         self.assertEqual(len(iximil.content_items), 139)
         self.assertEqual(len(iximil.progression_items), 36)
@@ -162,7 +162,7 @@ class FragmentShapeTest(unittest.TestCase):
     def test_real_fragment_declares_a_threshold_for_every_progression_item(self):
         entry = json.loads(REAL_FRAGMENT.read_text(encoding="utf-8"))
         rows = entry["progression_thresholds"]
-        self.assertEqual(len(rows), 18)
+        self.assertEqual(len(rows), 22)
         self.assertEqual({row["item"] for row in rows},
                          set(entry["progression_items"]))
         expected = {
@@ -184,6 +184,10 @@ class FragmentShapeTest(unittest.TestCase):
             "2001202168": ("2001202031", 1000),
             "2001202169": ("2001202031", 1000),
             "2001202170": ("2001202031", 1000),
+            "2001202157": ("2001202031", 1),
+            "2001202158": ("2001202031", 1),
+            "2001202159": ("2001202031", 1),
+            "2001202175": ("2001202031", 1),
         }
         got = {row["item"]: (row["level"], row["count"]) for row in rows}
         self.assertEqual(got, expected)
@@ -195,7 +199,7 @@ class FragmentShapeTest(unittest.TestCase):
         iximil = next(
             s for s in policy.sessions if s.session_guid == "2001204000")
         rows = marudia.progression_thresholds
-        self.assertEqual(len(rows), 18)
+        self.assertEqual(len(rows), 22)
         got = {row.item: (row.level, row.count) for row in rows}
         self.assertEqual(got["2001202160"], ("2001202021", 50))
         self.assertEqual(got["2001202165"], ("2001202031", 300))
@@ -440,7 +444,7 @@ class ScanFragmentWriteTest(unittest.TestCase):
             written = json.loads(fragment.read_text(encoding="utf-8"))
             self.assertEqual(written["session_additions"], ["2001229070"])
             # Re-serialising the fragment keeps the consumer-owned thresholds.
-            self.assertEqual(len(written["progression_thresholds"]), 18)
+            self.assertEqual(len(written["progression_thresholds"]), 22)
             self.assertNotIn("guid_library", written)
 
     def test_scan_leaves_an_unchanged_fragment_alone(self):
