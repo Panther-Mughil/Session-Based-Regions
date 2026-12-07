@@ -475,8 +475,10 @@ local KNOWN_SESSIONS = {
     [180025] = "New World",
     [180039] = "World map",
     [180045] = "Arctic",
+    [2121100] = "Kingsgrove",
     [133700000] = "Horai",
     [1404000000] = "Orient",
+    [1999003005] = "Mayabeque",
     [2001202000] = "Marudia",
     [2001204000] = "Iximil",
 }

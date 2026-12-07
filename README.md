@@ -694,6 +694,8 @@ stale.
 | `180039` | World map |
 | `133700000` | Horai |
 | `1404000000` | Orient |
+| `1999003005` | Mayabeque |
+| `2121100` | Kingsgrove |
 
 The restore line also carries `skipped=<n>`: the count of never-unlock AI
 items deliberately left alone, so `items=429 ok=428 failed=0` reads as one

@@ -111,6 +111,8 @@ KNOWN_SESSION_NAMES: dict[str, str] = {
     "180039": "World map",
     "133700000": "Horai",
     "1404000000": "Orient",
+    "1999003005": "Mayabeque",
+    "2121100": "Kingsgrove",
 }
 # Text LineIDs for the mod name and description, in SBR's 2001229960-2001229999
 # share. These are TextExport GUIDs, a namespace separate from the trigger
