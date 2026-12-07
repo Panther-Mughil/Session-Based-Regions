@@ -1,0 +1,17 @@
+{
+  "mod_id": "liqueur_recipes_kurila",
+  "source_name": "liqueur_recipes_kurila",
+  "version": "2.2.1",
+  "regions": {
+    "Moderate": [
+      "1500301201"
+    ],
+    "Colony01": [
+      "1500301202"
+    ]
+  },
+  "provenance": {
+    "1500301201": "/mnt/F/Anno-Modding/Mod-Library/revival-of-the-low-tier-goods-kurila/liqueur_recipes_kurila/data/config/export/main/asset/assets.xml",
+    "1500301202": "/mnt/F/Anno-Modding/Mod-Library/revival-of-the-low-tier-goods-kurila/liqueur_recipes_kurila/data/config/export/main/asset/assets.xml"
+  }
+}

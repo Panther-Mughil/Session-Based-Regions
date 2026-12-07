@@ -194,8 +194,8 @@ def read_activations(root: Path) -> set[str]:
     if not path.exists():
         return set()
     try:
-        data = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
+        data = json.loads(read_json_text(path))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
         return set()
     values = data.get("disabledIds", []) if isinstance(data, dict) else []
     return {str(value) for value in values}
@@ -214,6 +214,21 @@ def version_key(version: str) -> tuple:
     return tuple(int(part) for part in parts if part.isdigit())
 
 
+def read_json_text(path: Path) -> str:
+    """Decode a mod manifest that is not guaranteed to be UTF-8.
+
+    Mod authors on Windows routinely save `modinfo.json` as cp1252, so a strict
+    UTF-8 read raises `UnicodeDecodeError` before any menu op is seen. Try UTF-8
+    first, then fall back to cp1252 (a superset of latin-1) so the folder is
+    still discovered; an unparseable result is handled by the JSON catch.
+    """
+    raw = path.read_bytes()
+    try:
+        return raw.decode("utf-8")
+    except UnicodeDecodeError:
+        return raw.decode("cp1252", errors="replace")
+
+
 def discover_mods(roots: list[Path]) -> tuple[list[dict], list[str]]:
     mods: list[dict] = []
     warnings: list[str] = []
@@ -230,6 +245,8 @@ def discover_mods(roots: list[Path]) -> tuple[list[dict], list[str]]:
         seen_roots.add(resolved)
         disabled = read_activations(root)
         seen_dirs: set[str] = set()
+        manifest_dirs: list[str] = []
+        asset_roots: list[tuple[Path, str]] = []
         for dirpath, dirnames, filenames in os.walk(root, followlinks=True):
             current = Path(dirpath)
             try:
@@ -241,16 +258,21 @@ def discover_mods(roots: list[Path]) -> tuple[list[dict], list[str]]:
                 continue
             seen_dirs.add(resolved_dir)
             dirnames[:] = sorted(name for name in dirnames if name not in SKIP_DIRS)
-            if "modinfo.json" in filenames:
+            # Windows ignores filename case, so a mod shipped as `modinfo.Json`
+            # or `Modinfo.json` loads in game but would be skipped here on Linux.
+            manifest = next(
+                (name for name in filenames if name.lower() == "modinfo.json"),
+                None,
+            )
+            if manifest is not None:
+                manifest_dirs.append(resolved_dir)
                 try:
-                    data = json.loads(
-                        (current / "modinfo.json").read_text(encoding="utf-8")
-                    )
-                except (OSError, json.JSONDecodeError) as error:
-                    warnings.append(f"could not read {current / 'modinfo.json'}: {error}")
+                    data = json.loads(read_json_text(current / manifest))
+                except (OSError, UnicodeDecodeError, json.JSONDecodeError) as error:
+                    warnings.append(f"could not read {current / manifest}: {error}")
                     continue
                 if not isinstance(data, dict):
-                    warnings.append(f"{current / 'modinfo.json'} is not an object")
+                    warnings.append(f"{current / manifest} is not an object")
                     continue
                 mod_id = str(data.get("ModID") or current.name)
                 if not data.get("ModID"):
@@ -265,6 +287,9 @@ def discover_mods(roots: list[Path]) -> tuple[list[dict], list[str]]:
                         "disabled": current.name.startswith("-") or mod_id in disabled,
                     }
                 )
+            asset_dir = current / "data" / "config" / "export" / "main" / "asset"
+            if asset_dir.is_dir():
+                asset_roots.append((current, resolved_dir))
             for name in filenames:
                 if name.lower().endswith(".lnk"):
                     try:
@@ -283,6 +308,40 @@ def discover_mods(roots: list[Path]) -> tuple[list[dict], list[str]]:
                     warnings.append(
                         f"{current / name}: zip mods are not scanned; extract the folder"
                     )
+        # A manual-install bundle ships `data/...` trees with no manifest, so the
+        # loader would ignore it; the library still holds menu content there.
+        # Register the topmost manifest-less asset root per tree once, using its
+        # folder name as the mod id (the same fallback used for a ModID-less
+        # manifest). An inner candidate is skipped: the outer walk already reads
+        # it, because `xml_files` stops only at a nested manifest.
+        registered: list[str] = []
+        for candidate, cand_resolved in sorted(
+            asset_roots, key=lambda item: len(item[1])
+        ):
+            if cand_resolved in registered:
+                continue
+            if any(
+                cand_resolved == m or cand_resolved.startswith(m + os.sep)
+                for m in manifest_dirs
+            ):
+                continue
+            if any(
+                cand_resolved != r and cand_resolved.startswith(r + os.sep)
+                for r in registered
+            ):
+                continue
+            registered.append(cand_resolved)
+            mod_id = candidate.name
+            mods.append(
+                {
+                    "path": candidate,
+                    "root": root,
+                    "mod_id": mod_id,
+                    "version": "0",
+                    "name": mod_id,
+                    "disabled": candidate.name.startswith("-") or mod_id in disabled,
+                }
+            )
     return mods, warnings
 
 
@@ -353,7 +412,9 @@ def xml_files(mod_path: Path) -> list[Path]:
             dirnames[:] = []
             continue
         seen_dirs.add(resolved_dir)
-        if current != mod_path and "modinfo.json" in filenames:
+        if current != mod_path and any(
+            name.lower() == "modinfo.json" for name in filenames
+        ):
             dirnames[:] = []
             continue
         dirnames[:] = sorted(name for name in dirnames if name not in SKIP_DIRS)
@@ -503,6 +564,10 @@ def parse_op(element: ET.Element, mod: dict, file_path: Path) -> dict:
         "items": [],
         "assets": [],
     }
+    # The GUID attribute is a comma-separated anchor list; the loader applies
+    # the op once per anchor. Keep the raw string for reporting and the split
+    # list for ownership resolution.
+    op["guids"] = [part.strip() for part in op["guid"].split(",") if part.strip()]
     op["menu_categories"] = op_menu_categories(element, op["path"])
     for child in list(element):
         if local_name(child.tag) != "Item":
@@ -768,18 +833,34 @@ def resolve_region(op: dict, ctx: dict) -> str | None:
     return None
 
 
-def anchor_owner(op: dict, ctx: dict) -> tuple[str, str] | None:
-    candidates = [op["guid"]] if op["guid"] else []
+def anchor_owners(op: dict, ctx: dict) -> list[tuple[str, str]]:
+    """Every owner the op's anchors resolve to, in anchor order.
+
+    The GUID attribute may name several tabs (`GUID="25000194,500137"`); the
+    loader applies the op once per anchor, so an explicit item insertion lands
+    in every one of those tabs' menus. Resolving them all lets a single op feed
+    more than one region without losing the others.
+    """
+    candidates = list(op.get("guids") or ([op["guid"]] if op["guid"] else []))
     candidates.extend(selector_guids(op["path"]))
+    owners: list[tuple[str, str]] = []
     for guid in candidates:
         if not guid:
             continue
         if guid in ctx["session_categories"]:
-            session = ctx["session_categories"][guid]
-            return ("session", session["session_guid"])
-        if guid in ctx["cat_region"] and guid not in ctx["ambiguous"]:
-            return ("region", ctx["cat_region"][guid])
-    return None
+            owner = ("session", ctx["session_categories"][guid]["session_guid"])
+        elif guid in ctx["cat_region"] and guid not in ctx["ambiguous"]:
+            owner = ("region", ctx["cat_region"][guid])
+        else:
+            continue
+        if owner not in owners:
+            owners.append(owner)
+    return owners
+
+
+def anchor_owner(op: dict, ctx: dict) -> tuple[str, str] | None:
+    owners = anchor_owners(op, ctx)
+    return owners[0] if owners else None
 
 
 def touches_menu(op: dict, ctx: dict) -> bool:
@@ -1029,30 +1110,31 @@ def attribute(ops: list[dict], definitions: dict[str, dict],
                 )
             continue
 
-        owner = anchor
-        if owner is None and region is not None:
-            owner = ("region", region)
-        if owner is None:
+        owners = anchor_owners(op, ctx)
+        if not owners and region is not None:
+            owners = [("region", region)]
+        if not owners:
             for item in op["items"]:
                 deferred.append((op, item["guid"], "item"))
             continue
         for item in op["items"]:
-            seeds.append(
-                {
-                    "guid": item["guid"],
-                    "owner": owner,
-                    "source_mod": op["package_mod"],
-                    "source_file": op["file"],
-                    # An explicit <Item> insertion into a tab's BuildingList
-                    # names a real tab, so the same GUID may legitimately
-                    # belong to every region whose tab it is inserted into.
-                    # Any other item insertion keeps the global first-wins rule.
-                    "dedupe": (
-                        "owner" if _inserts_into_building_list(op) else "global"
-                    ),
-                    "reason": _menu_addition_reason(op, owner),
-                }
-            )
+            for owner in owners:
+                seeds.append(
+                    {
+                        "guid": item["guid"],
+                        "owner": owner,
+                        "source_mod": op["package_mod"],
+                        "source_file": op["file"],
+                        # An explicit <Item> insertion into a tab's BuildingList
+                        # names a real tab, so the same GUID may legitimately
+                        # belong to every region whose tab it is inserted into.
+                        # Any other item insertion keeps the global first-wins rule.
+                        "dedupe": (
+                            "owner" if _inserts_into_building_list(op) else "global"
+                        ),
+                        "reason": _menu_addition_reason(op, owner),
+                    }
+                )
 
     result = seed_result(seeds, definitions, vanilla_categories, names, ctx)
     attributed = {record["guid"] for record in result[2]}
@@ -1381,21 +1463,48 @@ def build_mod_files(result: dict) -> dict[str, dict]:
 
 
 def _mod_file_name(mod_id: str) -> str:
-    safe = re.sub(r"[^A-Za-z0-9_]", "_", mod_id)
+    safe = re.sub(r"[^A-Za-z0-9_]", "_", mod_id).strip("_") or "mod"
     return f"{safe}.json"
 
 
+def sanitize_mod_id(mod_id: str) -> str:
+    """Turn a third-party ModID into an identifier the generator accepts.
+
+    The generator rejects a `mod_id` containing whitespace (generate.py). A
+    library ModID may read "Cheat Menu" or "[Maug] Das Windkraftwerk"; collapse
+    every run of disallowed characters to one underscore. The original spelling
+    is kept beside it as `source_name`.
+    """
+    clean = re.sub(r"[^A-Za-z0-9_]+", "_", mod_id.strip())
+    return clean.strip("_") or "mod"
+
+
 def render_mod_files(result: dict) -> dict[str, str]:
-    """Serialise one scanner file per source mod, deterministically."""
+    """Serialise one scanner file per source mod, deterministically.
+
+    The output `mod_id` is a generator-valid identifier; the untouched ModID is
+    written as `source_name`. Two distinct ModIDs that sanitise to the same
+    identifier get a numeric suffix so neither file is lost.
+    """
     rendered: dict[str, str] = {}
+    used: dict[str, str] = {}
     for entry in build_mod_files(result).values():
+        source_name = entry["mod_id"]
+        mod_id = sanitize_mod_id(source_name)
+        if mod_id in used and used[mod_id] != source_name:
+            suffix = 2
+            while f"{mod_id}_{suffix}" in used:
+                suffix += 1
+            mod_id = f"{mod_id}_{suffix}"
+        used[mod_id] = source_name
         data = {
-            "mod_id": entry["mod_id"],
+            "mod_id": mod_id,
+            "source_name": source_name,
             "version": entry["version"],
             "regions": entry["regions"],
             "provenance": entry["provenance"],
         }
-        rendered[_mod_file_name(entry["mod_id"])] = (
+        rendered[_mod_file_name(mod_id)] = (
             json.dumps(data, indent=2, ensure_ascii=False) + "\n"
         )
     return rendered

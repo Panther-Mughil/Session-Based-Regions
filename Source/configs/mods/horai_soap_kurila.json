@@ -1,0 +1,13 @@
+{
+  "mod_id": "horai_soap_kurila",
+  "source_name": "horai_soap_kurila",
+  "version": "1.0.1",
+  "regions": {
+    "Mod2": [
+      "1500303246"
+    ]
+  },
+  "provenance": {
+    "1500303246": "/mnt/F/Anno-Modding/Mod-Library/public-service-overhaul-kurila/horai_soap_kurila/data/config/export/main/asset/assets.xml"
+  }
+}

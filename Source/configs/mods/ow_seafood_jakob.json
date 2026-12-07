@@ -1,0 +1,13 @@
+{
+  "mod_id": "ow_seafood_jakob",
+  "source_name": "ow-seafood-jakob",
+  "version": "1.0.2",
+  "regions": {
+    "Moderate": [
+      "1500011554"
+    ]
+  },
+  "provenance": {
+    "1500011554": "/mnt/F/Anno-Modding/Mod-Library/jakobs-industrial-cities/[Addon] Industrial Cities (Jakob)/ow-seafood-jakob/data/config/export/main/asset/assets.xml"
+  }
+}

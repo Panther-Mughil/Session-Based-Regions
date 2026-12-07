@@ -1,0 +1,37 @@
+{
+  "mod_id": "ow_tea_jakob",
+  "source_name": "ow-tea-jakob",
+  "version": "2.0.7",
+  "regions": {
+    "Moderate": [
+      "1500011687",
+      "1999005376",
+      "1999005377",
+      "1999005378",
+      "1999005379",
+      "1999005380",
+      "1999005381",
+      "1999005382",
+      "1999005384",
+      "1999005385",
+      "1999005388",
+      "1999005409",
+      "1999005648"
+    ]
+  },
+  "provenance": {
+    "1500011687": "/mnt/F/Anno-Modding/Mod-Library/jakobs-industrial-cities/[Addon] Industrial Cities (Jakob)/ow-tea-jakob/data/config/export/main/asset/assets.xml",
+    "1999005376": "/mnt/F/Anno-Modding/Mod-Library/jakobs-industrial-cities/[Addon] Industrial Cities (Jakob)/ow-tea-jakob/data/config/export/main/asset/trading.include.xml",
+    "1999005377": "/mnt/F/Anno-Modding/Mod-Library/jakobs-industrial-cities/[Addon] Industrial Cities (Jakob)/ow-tea-jakob/data/config/export/main/asset/trading.include.xml",
+    "1999005378": "/mnt/F/Anno-Modding/Mod-Library/jakobs-industrial-cities/[Addon] Industrial Cities (Jakob)/ow-tea-jakob/data/config/export/main/asset/trading.include.xml",
+    "1999005379": "/mnt/F/Anno-Modding/Mod-Library/jakobs-industrial-cities/[Addon] Industrial Cities (Jakob)/ow-tea-jakob/data/config/export/main/asset/trading.include.xml",
+    "1999005380": "/mnt/F/Anno-Modding/Mod-Library/jakobs-industrial-cities/[Addon] Industrial Cities (Jakob)/ow-tea-jakob/data/config/export/main/asset/trading.include.xml",
+    "1999005381": "/mnt/F/Anno-Modding/Mod-Library/jakobs-industrial-cities/[Addon] Industrial Cities (Jakob)/ow-tea-jakob/data/config/export/main/asset/trading.include.xml",
+    "1999005382": "/mnt/F/Anno-Modding/Mod-Library/jakobs-industrial-cities/[Addon] Industrial Cities (Jakob)/ow-tea-jakob/data/config/export/main/asset/trading.include.xml",
+    "1999005384": "/mnt/F/Anno-Modding/Mod-Library/jakobs-industrial-cities/[Addon] Industrial Cities (Jakob)/ow-tea-jakob/data/config/export/main/asset/trading.include.xml",
+    "1999005385": "/mnt/F/Anno-Modding/Mod-Library/jakobs-industrial-cities/[Addon] Industrial Cities (Jakob)/ow-tea-jakob/data/config/export/main/asset/trading.include.xml",
+    "1999005388": "/mnt/F/Anno-Modding/Mod-Library/jakobs-industrial-cities/[Addon] Industrial Cities (Jakob)/ow-tea-jakob/data/config/export/main/asset/trading.include.xml",
+    "1999005409": "/mnt/F/Anno-Modding/Mod-Library/jakobs-industrial-cities/[Addon] Industrial Cities (Jakob)/ow-tea-jakob/data/config/export/main/asset/trading.include.xml",
+    "1999005648": "/mnt/F/Anno-Modding/Mod-Library/jakobs-industrial-cities/[Addon] Industrial Cities (Jakob)/ow-tea-jakob/data/config/export/main/asset/trading.include.xml"
+  }
+}

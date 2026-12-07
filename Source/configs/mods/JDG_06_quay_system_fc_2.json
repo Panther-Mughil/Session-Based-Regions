@@ -1,0 +1,29 @@
+{
+  "mod_id": "JDG_06_quay_system_fc_2",
+  "source_name": "JDG_06_quay_system_fc_2",
+  "version": "2.2.1",
+  "regions": {
+    "Moderate": [
+      "1500303270"
+    ],
+    "Colony01": [
+      "1500303271"
+    ],
+    "Arctic": [
+      "1500303273"
+    ],
+    "Africa": [
+      "1500303272"
+    ],
+    "Mod2": [
+      "1500303282"
+    ]
+  },
+  "provenance": {
+    "1500303270": "/mnt/F/Anno-Modding/Mod-Library/extended-arctic-kurila/JDG_06_quay_system_fc_2/data/config/export/main/asset/assets.xml",
+    "1500303271": "/mnt/F/Anno-Modding/Mod-Library/extended-arctic-kurila/JDG_06_quay_system_fc_2/data/config/export/main/asset/assets.xml",
+    "1500303272": "/mnt/F/Anno-Modding/Mod-Library/extended-arctic-kurila/JDG_06_quay_system_fc_2/data/config/export/main/asset/assets.xml",
+    "1500303273": "/mnt/F/Anno-Modding/Mod-Library/extended-arctic-kurila/JDG_06_quay_system_fc_2/data/config/export/main/asset/assets.xml",
+    "1500303282": "/mnt/F/Anno-Modding/Mod-Library/extended-arctic-kurila/JDG_06_quay_system_fc_2/data/config/export/main/asset/assets.xml"
+  }
+}

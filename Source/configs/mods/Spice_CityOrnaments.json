@@ -1,0 +1,63 @@
+{
+  "mod_id": "Spice_CityOrnaments",
+  "source_name": "Spice_CityOrnaments",
+  "version": "1.2.3",
+  "regions": {
+    "Moderate": [
+      "977000",
+      "977001",
+      "977002",
+      "977003",
+      "977004",
+      "977010",
+      "977011",
+      "977012",
+      "977013",
+      "977020",
+      "977021",
+      "977030",
+      "977400",
+      "977401",
+      "977402",
+      "977403",
+      "977404",
+      "1440137033"
+    ],
+    "Colony01": [
+      "977031",
+      "977405",
+      "977406",
+      "977407",
+      "977408",
+      "977409",
+      "977460"
+    ]
+  },
+  "provenance": {
+    "977000": "/mnt/F/Anno-Modding/Mod-Library/cultural-ornament-variants-spice-it-up/data/config/export/main/asset/assets.xml",
+    "977001": "/mnt/F/Anno-Modding/Mod-Library/cultural-ornament-variants-spice-it-up/data/config/export/main/asset/assets.xml",
+    "977002": "/mnt/F/Anno-Modding/Mod-Library/cultural-ornament-variants-spice-it-up/data/config/export/main/asset/assets.xml",
+    "977003": "/mnt/F/Anno-Modding/Mod-Library/cultural-ornament-variants-spice-it-up/data/config/export/main/asset/assets.xml",
+    "977004": "/mnt/F/Anno-Modding/Mod-Library/cultural-ornament-variants-spice-it-up/data/config/export/main/asset/assets.xml",
+    "977010": "/mnt/F/Anno-Modding/Mod-Library/cultural-ornament-variants-spice-it-up/data/config/export/main/asset/assets.xml",
+    "977011": "/mnt/F/Anno-Modding/Mod-Library/cultural-ornament-variants-spice-it-up/data/config/export/main/asset/assets.xml",
+    "977012": "/mnt/F/Anno-Modding/Mod-Library/cultural-ornament-variants-spice-it-up/data/config/export/main/asset/assets.xml",
+    "977013": "/mnt/F/Anno-Modding/Mod-Library/cultural-ornament-variants-spice-it-up/data/config/export/main/asset/assets.xml",
+    "977020": "/mnt/F/Anno-Modding/Mod-Library/cultural-ornament-variants-spice-it-up/data/config/export/main/asset/assets.xml",
+    "977021": "/mnt/F/Anno-Modding/Mod-Library/cultural-ornament-variants-spice-it-up/data/config/export/main/asset/assets.xml",
+    "977030": "/mnt/F/Anno-Modding/Mod-Library/cultural-ornament-variants-spice-it-up/data/config/export/main/asset/assets.xml",
+    "977031": "/mnt/F/Anno-Modding/Mod-Library/cultural-ornament-variants-spice-it-up/data/config/export/main/asset/assets.xml",
+    "977400": "/mnt/F/Anno-Modding/Mod-Library/cultural-ornament-variants-spice-it-up/data/config/export/main/asset/assets.xml",
+    "977401": "/mnt/F/Anno-Modding/Mod-Library/cultural-ornament-variants-spice-it-up/data/config/export/main/asset/assets.xml",
+    "977402": "/mnt/F/Anno-Modding/Mod-Library/cultural-ornament-variants-spice-it-up/data/config/export/main/asset/assets.xml",
+    "977403": "/mnt/F/Anno-Modding/Mod-Library/cultural-ornament-variants-spice-it-up/data/config/export/main/asset/assets.xml",
+    "977404": "/mnt/F/Anno-Modding/Mod-Library/cultural-ornament-variants-spice-it-up/data/config/export/main/asset/assets.xml",
+    "977405": "/mnt/F/Anno-Modding/Mod-Library/cultural-ornament-variants-spice-it-up/data/config/export/main/asset/assets.xml",
+    "977406": "/mnt/F/Anno-Modding/Mod-Library/cultural-ornament-variants-spice-it-up/data/config/export/main/asset/assets.xml",
+    "977407": "/mnt/F/Anno-Modding/Mod-Library/cultural-ornament-variants-spice-it-up/data/config/export/main/asset/assets.xml",
+    "977408": "/mnt/F/Anno-Modding/Mod-Library/cultural-ornament-variants-spice-it-up/data/config/export/main/asset/assets.xml",
+    "977409": "/mnt/F/Anno-Modding/Mod-Library/cultural-ornament-variants-spice-it-up/data/config/export/main/asset/assets.xml",
+    "977460": "/mnt/F/Anno-Modding/Mod-Library/cultural-ornament-variants-spice-it-up/data/config/export/main/asset/assets.xml",
+    "1440137033": "/mnt/F/Anno-Modding/Mod-Library/cultural-ornament-variants-spice-it-up/data/config/export/main/asset/assets.xml"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "mod_id": "dynamite_storage_kurila",
+  "source_name": "dynamite_storage_kurila",
+  "version": "1.2.2",
+  "regions": {
+    "Moderate": [
+      "1500302372"
+    ],
+    "Colony01": [
+      "1500302373"
+    ],
+    "Arctic": [
+      "1500302374"
+    ],
+    "Mod2": [
+      "1500302439"
+    ]
+  },
+  "provenance": {
+    "1500302372": "/mnt/F/Anno-Modding/Mod-Library/dynamite-storage/data/config/export/main/asset/assets.xml",
+    "1500302373": "/mnt/F/Anno-Modding/Mod-Library/dynamite-storage/data/config/export/main/asset/assets.xml",
+    "1500302374": "/mnt/F/Anno-Modding/Mod-Library/dynamite-storage/data/config/export/main/asset/assets.xml",
+    "1500302439": "/mnt/F/Anno-Modding/Mod-Library/dynamite-storage/data/config/export/main/asset/assets.xml"
+  }
+}

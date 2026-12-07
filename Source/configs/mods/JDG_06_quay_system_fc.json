@@ -1,0 +1,25 @@
+{
+  "mod_id": "JDG_06_quay_system_fc",
+  "source_name": "JDG_06_quay_system_fc",
+  "version": "1.0",
+  "regions": {
+    "Moderate": [
+      "2077060001"
+    ],
+    "Colony01": [
+      "2077061001"
+    ],
+    "Arctic": [
+      "2077063001"
+    ],
+    "Africa": [
+      "2077062001"
+    ]
+  },
+  "provenance": {
+    "2077060001": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/5200281/[DLC] White and Cold/JDG_06_quay_system_fc/data/config/export/main/asset/assets.xml",
+    "2077061001": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/5200281/[DLC] White and Cold/JDG_06_quay_system_fc/data/config/export/main/asset/assets.xml",
+    "2077062001": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/5200281/[DLC] White and Cold/JDG_06_quay_system_fc/data/config/export/main/asset/assets.xml",
+    "2077063001": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/5200281/[DLC] White and Cold/JDG_06_quay_system_fc/data/config/export/main/asset/assets.xml"
+  }
+}

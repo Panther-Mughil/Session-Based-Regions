@@ -1,0 +1,13 @@
+{
+  "mod_id": "city_bakery_aw",
+  "source_name": "city_bakery_aw",
+  "version": "2.0",
+  "regions": {
+    "Moderate": [
+      "2122390024"
+    ]
+  },
+  "provenance": {
+    "2122390024": "/mnt/F/Anno-Modding/Mod-Library/building-city-bakery-aw/data/config/export/main/asset/assets.xml"
+  }
+}

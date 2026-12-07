@@ -1,0 +1,15 @@
+{
+  "mod_id": "military_attention_legendary_ai",
+  "source_name": "military_attention_legendary_ai",
+  "version": "1.10",
+  "regions": {
+    "Moderate": [
+      "1742102400",
+      "1742102401"
+    ]
+  },
+  "provenance": {
+    "1742102400": "/mnt/F/Anno-Modding/Mod-Library/military-attention-legendary-ai/data/hier0nimus/enemy/assets.include.enemy.xml",
+    "1742102401": "/mnt/F/Anno-Modding/Mod-Library/military-attention-legendary-ai/data/hier0nimus/enemy/assets.include.enemy.xml"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "mod_id": "jakob_diagonal_residences",
+  "source_name": "jakob_diagonal_residences",
+  "version": "1.10.1",
+  "regions": {
+    "Moderate": [
+      "1500010401",
+      "1500010402",
+      "1500010415",
+      "1500011494"
+    ]
+  },
+  "provenance": {
+    "1500010401": "/mnt/F/Anno-Modding/Mod-Library/diagonal-residences/[Building] Diagonal Residences (Jakob)/data/config/export/main/asset/assets.xml",
+    "1500010402": "/mnt/F/Anno-Modding/Mod-Library/diagonal-residences/[Building] Diagonal Residences (Jakob)/data/config/export/main/asset/assets.xml",
+    "1500010415": "/mnt/F/Anno-Modding/Mod-Library/diagonal-residences/[Building] Diagonal Residences (Jakob)/data/config/export/main/asset/assets.xml",
+    "1500011494": "/mnt/F/Anno-Modding/Mod-Library/diagonal-residences/[Building] Diagonal Residences (Jakob)/data/config/export/main/asset/assets.xml"
+  }
+}

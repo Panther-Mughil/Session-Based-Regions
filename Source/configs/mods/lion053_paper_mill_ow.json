@@ -1,0 +1,13 @@
+{
+  "mod_id": "lion053_paper_mill_ow",
+  "source_name": "lion053_paper_mill_ow",
+  "version": "1.4",
+  "regions": {
+    "Moderate": [
+      "2100115095"
+    ]
+  },
+  "provenance": {
+    "2100115095": "/mnt/F/Anno-Modding/Mod-Library/subway-network-2-0-lion053/[Building] Old World Paper Mill (Lion053)/data/config/export/main/asset/assets.xml"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "mod_id": "altmarkwilly_Ornamental_tunnel_with_waterfall",
+  "source_name": "altmarkwilly_Ornamental_tunnel with waterfall",
+  "version": "1.0",
+  "regions": {
+    "Moderate": [
+      "2122390016"
+    ]
+  },
+  "provenance": {
+    "2122390016": "/mnt/F/Anno-Modding/Mod-Library/ornamental-rock-tunnel-with-waterfall/data/config/export/main/asset/assets.xml"
+  }
+}

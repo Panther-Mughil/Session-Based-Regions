@@ -1,0 +1,19 @@
+{
+  "mod_id": "Newspaper_Printing_Company_AW",
+  "source_name": "Newspaper_Printing_Company_AW",
+  "version": "1.0.0",
+  "regions": {
+    "Moderate": [
+      "1011921806",
+      "1011921842"
+    ],
+    "Colony01": [
+      "1011921826"
+    ]
+  },
+  "provenance": {
+    "1011921806": "/mnt/F/Anno-Modding/Mod-Library/newspaper-production-zazuno/[Building] Newspaper Printing Company/data/config/export/main/asset/assets.xml",
+    "1011921826": "/mnt/F/Anno-Modding/Mod-Library/newspaper-production-zazuno/[Building] Newspaper Printing Company/data/config/export/main/asset/assets.xml",
+    "1011921842": "/mnt/F/Anno-Modding/Mod-Library/newspaper-production-zazuno/[Building] Newspaper Printing Company/data/config/export/main/asset/assets.xml"
+  }
+}

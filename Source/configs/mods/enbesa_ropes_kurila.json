@@ -1,0 +1,13 @@
+{
+  "mod_id": "enbesa_ropes_kurila",
+  "source_name": "enbesa_ropes_kurila",
+  "version": "1.1.1",
+  "regions": {
+    "Africa": [
+      "1500303117"
+    ]
+  },
+  "provenance": {
+    "1500303117": "/mnt/F/Anno-Modding/Mod-Library/extended-enbesa-kurila/enbesa_ropes_kurila/data/config/export/main/asset/assets.xml"
+  }
+}

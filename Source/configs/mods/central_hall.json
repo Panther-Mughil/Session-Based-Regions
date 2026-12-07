@@ -1,0 +1,13 @@
+{
+  "mod_id": "central_hall",
+  "source_name": "central_hall",
+  "version": "1.0",
+  "regions": {
+    "Moderate": [
+      "600135110"
+    ]
+  },
+  "provenance": {
+    "600135110": "/mnt/F/Anno-Modding/Mod-Library/central-hall-train-station/data/config/export/main/asset/assets.xml"
+  }
+}

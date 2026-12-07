@@ -1,5 +1,6 @@
 {
   "mod_id": "CheatMenu",
+  "source_name": "CheatMenu",
   "version": "0.9.9",
   "regions": {
     "Moderate": [

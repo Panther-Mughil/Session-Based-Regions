@@ -1,0 +1,13 @@
+{
+  "mod_id": "arctic_mine_menu_kurila",
+  "source_name": "arctic_mine_menu_kurila",
+  "version": "1.0",
+  "regions": {
+    "Arctic": [
+      "1500303188"
+    ]
+  },
+  "provenance": {
+    "1500303188": "/mnt/F/Anno-Modding/Mod-Library/production-works-kurila/arctic_mine_menu_kurila/data/config/export/main/asset/assets.xml"
+  }
+}

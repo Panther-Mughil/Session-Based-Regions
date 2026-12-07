@@ -1,0 +1,13 @@
+{
+  "mod_id": "ow_ropes_jakob",
+  "source_name": "ow-ropes-jakob",
+  "version": "1.0.7",
+  "regions": {
+    "Moderate": [
+      "1500010824"
+    ]
+  },
+  "provenance": {
+    "1500010824": "/mnt/F/Anno-Modding/Mod-Library/the-low-cost-mods-3-lux-et-industria/ow-ropes-jakob/data/config/export/main/asset/assets.xml"
+  }
+}

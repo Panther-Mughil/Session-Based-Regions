@@ -1,0 +1,16 @@
+{
+  "mod_id": "chocolate_works_kurila",
+  "source_name": "chocolate_works_kurila",
+  "version": "1.3.2",
+  "regions": {
+    "Moderate": [
+      "1500302511"
+    ],
+    "Africa": [
+      "1500302511"
+    ]
+  },
+  "provenance": {
+    "1500302511": "/mnt/F/Anno-Modding/Mod-Library/production-works-kurila/chocolate_works_kurila/data/config/export/main/asset/assets.xml"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "mod_id": "Taludas_ArtistasNeedTouristBuildings",
+  "source_name": "Taludas_ArtistasNeedTouristBuildings",
+  "version": "1.0.6",
+  "regions": {
+    "Colony01": [
+      "1999910328"
+    ]
+  },
+  "provenance": {
+    "1999910328": "/mnt/F/Anno-Modding/Mod-Library/jalea-and-amp-mezcal-integration-taludas/data/config/export/main/asset/assets.xml"
+  }
+}

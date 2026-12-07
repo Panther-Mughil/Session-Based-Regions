@@ -1,0 +1,15 @@
+{
+  "mod_id": "enbesa_food_works_kurila",
+  "source_name": "enbesa_food_works_kurila",
+  "version": "1.1.3",
+  "regions": {
+    "Africa": [
+      "1500303092",
+      "1500303101"
+    ]
+  },
+  "provenance": {
+    "1500303092": "/mnt/F/Anno-Modding/Mod-Library/extended-enbesa-kurila/enbesa_food_works_kurila/data/config/export/main/asset/assets.xml",
+    "1500303101": "/mnt/F/Anno-Modding/Mod-Library/extended-enbesa-kurila/enbesa_food_works_kurila/data/config/export/main/asset/assets.xml"
+  }
+}

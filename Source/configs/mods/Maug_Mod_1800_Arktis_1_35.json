@@ -1,0 +1,49 @@
+{
+  "mod_id": "Maug_Mod_1800_Arktis_1_35",
+  "source_name": "Maug_Mod_1800_Arktis_1.35",
+  "version": "0",
+  "regions": {
+    "Arctic": [
+      "1311008",
+      "1311012",
+      "1311014",
+      "1311018",
+      "1311019",
+      "1311020",
+      "1311021",
+      "1311022",
+      "1311023",
+      "1311024",
+      "1311026",
+      "1311027",
+      "1311029",
+      "1311031",
+      "1311032",
+      "1311035",
+      "2031005038",
+      "2031005042",
+      "2031005048"
+    ]
+  },
+  "provenance": {
+    "1311008": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/ALLE/Maug_Mod_1800_Arktis_1.35/mods/Maug_Mod_1800_Arktis_1.35/data/config/export/main/asset/assets.xml",
+    "1311012": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/ALLE/Maug_Mod_1800_Arktis_1.35/mods/Maug_Mod_1800_Arktis_1.35/data/config/export/main/asset/assets.xml",
+    "1311014": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/ALLE/Maug_Mod_1800_Arktis_1.35/mods/Maug_Mod_1800_Arktis_1.35/data/config/export/main/asset/assets.xml",
+    "1311018": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/ALLE/Maug_Mod_1800_Arktis_1.35/mods/Maug_Mod_1800_Arktis_1.35/data/config/export/main/asset/assets.xml",
+    "1311019": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/ALLE/Maug_Mod_1800_Arktis_1.35/mods/Maug_Mod_1800_Arktis_1.35/data/config/export/main/asset/assets.xml",
+    "1311020": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/ALLE/Maug_Mod_1800_Arktis_1.35/mods/Maug_Mod_1800_Arktis_1.35/data/config/export/main/asset/assets.xml",
+    "1311021": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/ALLE/Maug_Mod_1800_Arktis_1.35/mods/Maug_Mod_1800_Arktis_1.35/data/config/export/main/asset/assets.xml",
+    "1311022": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/ALLE/Maug_Mod_1800_Arktis_1.35/mods/Maug_Mod_1800_Arktis_1.35/data/config/export/main/asset/assets.xml",
+    "1311023": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/ALLE/Maug_Mod_1800_Arktis_1.35/mods/Maug_Mod_1800_Arktis_1.35/data/config/export/main/asset/assets.xml",
+    "1311024": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/ALLE/Maug_Mod_1800_Arktis_1.35/mods/Maug_Mod_1800_Arktis_1.35/data/config/export/main/asset/assets.xml",
+    "1311026": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/ALLE/Maug_Mod_1800_Arktis_1.35/mods/Maug_Mod_1800_Arktis_1.35/data/config/export/main/asset/assets.xml",
+    "1311027": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/ALLE/Maug_Mod_1800_Arktis_1.35/mods/Maug_Mod_1800_Arktis_1.35/data/config/export/main/asset/assets.xml",
+    "1311029": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/ALLE/Maug_Mod_1800_Arktis_1.35/mods/Maug_Mod_1800_Arktis_1.35/data/config/export/main/asset/assets.xml",
+    "1311031": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/ALLE/Maug_Mod_1800_Arktis_1.35/mods/Maug_Mod_1800_Arktis_1.35/data/config/export/main/asset/assets.xml",
+    "1311032": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/ALLE/Maug_Mod_1800_Arktis_1.35/mods/Maug_Mod_1800_Arktis_1.35/data/config/export/main/asset/assets.xml",
+    "1311035": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/ALLE/Maug_Mod_1800_Arktis_1.35/mods/Maug_Mod_1800_Arktis_1.35/data/config/export/main/asset/assets.xml",
+    "2031005038": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/ALLE/Maug_Mod_1800_Arktis_1.35/mods/Maug_Mod_1800_Arktis_1.35/data/config/export/main/asset/assets.xml",
+    "2031005042": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/ALLE/Maug_Mod_1800_Arktis_1.35/mods/Maug_Mod_1800_Arktis_1.35/data/config/export/main/asset/assets.xml",
+    "2031005048": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/ALLE/Maug_Mod_1800_Arktis_1.35/mods/Maug_Mod_1800_Arktis_1.35/data/config/export/main/asset/assets.xml"
+  }
+}

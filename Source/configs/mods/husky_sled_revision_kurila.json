@@ -1,0 +1,13 @@
+{
+  "mod_id": "husky_sled_revision_kurila",
+  "source_name": "husky_sled_revision_kurila",
+  "version": "2.4",
+  "regions": {
+    "Arctic": [
+      "1500300097"
+    ]
+  },
+  "provenance": {
+    "1500300097": "/mnt/F/Anno-Modding/Mod-Library/kurilas-modlist/[Addon] Extended Arctic (Kurila)/husky_sled_revision_kurila/data/config/export/main/asset/assets.xml"
+  }
+}

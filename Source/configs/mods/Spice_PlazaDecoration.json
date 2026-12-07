@@ -1,0 +1,25 @@
+{
+  "mod_id": "Spice_PlazaDecoration",
+  "source_name": "Spice_PlazaDecoration",
+  "version": "1.1.2",
+  "regions": {
+    "Moderate": [
+      "8853600",
+      "8853601",
+      "8853602",
+      "8853604",
+      "8853605",
+      "8853606",
+      "8853621"
+    ]
+  },
+  "provenance": {
+    "8853600": "/mnt/F/Anno-Modding/Mod-Library/plaza-decoration-spice-it-up/data/config/export/main/asset/assets.xml",
+    "8853601": "/mnt/F/Anno-Modding/Mod-Library/plaza-decoration-spice-it-up/data/config/export/main/asset/assets.xml",
+    "8853602": "/mnt/F/Anno-Modding/Mod-Library/plaza-decoration-spice-it-up/data/config/export/main/asset/assets.xml",
+    "8853604": "/mnt/F/Anno-Modding/Mod-Library/plaza-decoration-spice-it-up/data/config/export/main/asset/assets.xml",
+    "8853605": "/mnt/F/Anno-Modding/Mod-Library/plaza-decoration-spice-it-up/data/config/export/main/asset/assets.xml",
+    "8853606": "/mnt/F/Anno-Modding/Mod-Library/plaza-decoration-spice-it-up/data/config/export/main/asset/assets.xml",
+    "8853621": "/mnt/F/Anno-Modding/Mod-Library/plaza-decoration-spice-it-up/data/config/export/main/asset/assets.xml"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "mod_id": "drink_works_1_kurila",
+  "source_name": "drink_works_1_kurila",
+  "version": "2.2.7",
+  "regions": {
+    "Moderate": [
+      "1500301081"
+    ]
+  },
+  "provenance": {
+    "1500301081": "/mnt/F/Anno-Modding/Mod-Library/production-works-kurila/drink_works_1_kurila/data/config/export/main/asset/assets.xml"
+  }
+}

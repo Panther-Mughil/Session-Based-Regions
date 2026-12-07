@@ -1,0 +1,53 @@
+{
+  "mod_id": "Tourists_Alternativ_Buildings_MU",
+  "source_name": "Tourists_Alternativ_Buildings_MU",
+  "version": "1.5",
+  "regions": {
+    "Moderate": [
+      "1337504841",
+      "1337504842",
+      "1337504843",
+      "1337504844",
+      "1337504845",
+      "1337504846",
+      "1337504847",
+      "1337504848",
+      "1337504849",
+      "1337504850",
+      "1337504851",
+      "1337504852",
+      "1337504853",
+      "1337504854",
+      "1337504855",
+      "1337504859",
+      "1337504860",
+      "1337504861",
+      "1337504862",
+      "1337504865",
+      "1337504866"
+    ]
+  },
+  "provenance": {
+    "1337504841": "/mnt/F/Anno-Modding/Mod-Library/tourists-alternativ-buildings-mu/data/config/export/main/asset/build_menu.include.xml",
+    "1337504842": "/mnt/F/Anno-Modding/Mod-Library/tourists-alternativ-buildings-mu/data/config/export/main/asset/build_menu.include.xml",
+    "1337504843": "/mnt/F/Anno-Modding/Mod-Library/tourists-alternativ-buildings-mu/data/config/export/main/asset/build_menu.include.xml",
+    "1337504844": "/mnt/F/Anno-Modding/Mod-Library/tourists-alternativ-buildings-mu/data/config/export/main/asset/build_menu.include.xml",
+    "1337504845": "/mnt/F/Anno-Modding/Mod-Library/tourists-alternativ-buildings-mu/data/config/export/main/asset/build_menu.include.xml",
+    "1337504846": "/mnt/F/Anno-Modding/Mod-Library/tourists-alternativ-buildings-mu/data/config/export/main/asset/build_menu.include.xml",
+    "1337504847": "/mnt/F/Anno-Modding/Mod-Library/tourists-alternativ-buildings-mu/data/config/export/main/asset/build_menu.include.xml",
+    "1337504848": "/mnt/F/Anno-Modding/Mod-Library/tourists-alternativ-buildings-mu/data/config/export/main/asset/build_menu.include.xml",
+    "1337504849": "/mnt/F/Anno-Modding/Mod-Library/tourists-alternativ-buildings-mu/data/config/export/main/asset/build_menu.include.xml",
+    "1337504850": "/mnt/F/Anno-Modding/Mod-Library/tourists-alternativ-buildings-mu/data/config/export/main/asset/build_menu.include.xml",
+    "1337504851": "/mnt/F/Anno-Modding/Mod-Library/tourists-alternativ-buildings-mu/data/config/export/main/asset/build_menu.include.xml",
+    "1337504852": "/mnt/F/Anno-Modding/Mod-Library/tourists-alternativ-buildings-mu/data/config/export/main/asset/build_menu.include.xml",
+    "1337504853": "/mnt/F/Anno-Modding/Mod-Library/tourists-alternativ-buildings-mu/data/config/export/main/asset/build_menu.include.xml",
+    "1337504854": "/mnt/F/Anno-Modding/Mod-Library/tourists-alternativ-buildings-mu/data/config/export/main/asset/build_menu.include.xml",
+    "1337504855": "/mnt/F/Anno-Modding/Mod-Library/tourists-alternativ-buildings-mu/data/config/export/main/asset/build_menu.include.xml",
+    "1337504859": "/mnt/F/Anno-Modding/Mod-Library/tourists-alternativ-buildings-mu/data/config/export/main/asset/build_menu.include.xml",
+    "1337504860": "/mnt/F/Anno-Modding/Mod-Library/tourists-alternativ-buildings-mu/data/config/export/main/asset/build_menu.include.xml",
+    "1337504861": "/mnt/F/Anno-Modding/Mod-Library/tourists-alternativ-buildings-mu/data/config/export/main/asset/build_menu.include.xml",
+    "1337504862": "/mnt/F/Anno-Modding/Mod-Library/tourists-alternativ-buildings-mu/data/config/export/main/asset/build_menu.include.xml",
+    "1337504865": "/mnt/F/Anno-Modding/Mod-Library/tourists-alternativ-buildings-mu/data/config/export/main/asset/build_menu.include.xml",
+    "1337504866": "/mnt/F/Anno-Modding/Mod-Library/tourists-alternativ-buildings-mu/data/config/export/main/asset/build_menu.include.xml"
+  }
+}

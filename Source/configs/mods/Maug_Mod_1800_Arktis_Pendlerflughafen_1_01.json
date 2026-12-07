@@ -1,0 +1,13 @@
+{
+  "mod_id": "Maug_Mod_1800_Arktis_Pendlerflughafen_1_01",
+  "source_name": "Maug_Mod_1800_Arktis_Pendlerflughafen_1.01",
+  "version": "0",
+  "regions": {
+    "Arctic": [
+      "1311038"
+    ]
+  },
+  "provenance": {
+    "1311038": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/ALLE/Maug_Mod_1800_Arktis_Pendlerflughafen_1.2/mods/Maug_Mod_1800_Arktis_Pendlerflughafen_1.01/data/config/export/main/asset/assets.xml"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "mod_id": "nw_ropes_kurila",
+  "source_name": "nw_ropes_kurila",
+  "version": "2.0.1",
+  "regions": {
+    "Colony01": [
+      "1500303126"
+    ]
+  },
+  "provenance": {
+    "1500303126": "/mnt/F/Anno-Modding/Mod-Library/production-works-kurila/nw_ropes_kurila/data/config/export/main/asset/assets.xml"
+  }
+}

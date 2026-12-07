@@ -1,0 +1,13 @@
+{
+  "mod_id": "mod_adjustments_extended_enbesa_kurila",
+  "source_name": "mod_adjustments_extended_enbesa_kurila",
+  "version": "1.2.2",
+  "regions": {
+    "Africa": [
+      "1742110035"
+    ]
+  },
+  "provenance": {
+    "1742110035": "/mnt/F/Anno-Modding/Mod-Library/extended-enbesa-kurila/mod_adjustments_extended_enbesa_kurila/data/config/export/main/asset/assets.xml"
+  }
+}

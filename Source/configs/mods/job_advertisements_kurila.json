@@ -1,0 +1,39 @@
+{
+  "mod_id": "job_advertisements_kurila",
+  "source_name": "job_advertisements_kurila",
+  "version": "1.1",
+  "regions": {
+    "Moderate": [
+      "1500301430",
+      "1500301584",
+      "1500301809",
+      "1500301894"
+    ],
+    "Colony01": [
+      "1500301440",
+      "1500301744",
+      "1500301839",
+      "1500301899"
+    ],
+    "Africa": [
+      "1500301450",
+      "1500301779",
+      "1500301869",
+      "1500301914"
+    ]
+  },
+  "provenance": {
+    "1500301430": "/mnt/F/Anno-Modding/Mod-Library/job-advertisements/data/config/export/main/asset/assets.xml",
+    "1500301440": "/mnt/F/Anno-Modding/Mod-Library/job-advertisements/data/config/export/main/asset/assets.xml",
+    "1500301450": "/mnt/F/Anno-Modding/Mod-Library/job-advertisements/data/config/export/main/asset/assets.xml",
+    "1500301584": "/mnt/F/Anno-Modding/Mod-Library/job-advertisements/data/config/export/main/asset/assets.xml",
+    "1500301744": "/mnt/F/Anno-Modding/Mod-Library/job-advertisements/data/config/export/main/asset/assets.xml",
+    "1500301779": "/mnt/F/Anno-Modding/Mod-Library/job-advertisements/data/config/export/main/asset/assets.xml",
+    "1500301809": "/mnt/F/Anno-Modding/Mod-Library/job-advertisements/data/config/export/main/asset/assets.xml",
+    "1500301839": "/mnt/F/Anno-Modding/Mod-Library/job-advertisements/data/config/export/main/asset/assets.xml",
+    "1500301869": "/mnt/F/Anno-Modding/Mod-Library/job-advertisements/data/config/export/main/asset/assets.xml",
+    "1500301894": "/mnt/F/Anno-Modding/Mod-Library/job-advertisements/data/config/export/main/asset/assets.xml",
+    "1500301899": "/mnt/F/Anno-Modding/Mod-Library/job-advertisements/data/config/export/main/asset/assets.xml",
+    "1500301914": "/mnt/F/Anno-Modding/Mod-Library/job-advertisements/data/config/export/main/asset/assets.xml"
+  }
+}

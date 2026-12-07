@@ -1,0 +1,17 @@
+{
+  "mod_id": "sulphur_works_kurila",
+  "source_name": "sulphur_works_kurila",
+  "version": "2.2.3",
+  "regions": {
+    "Africa": [
+      "1500302478"
+    ],
+    "Mod2": [
+      "1500303233"
+    ]
+  },
+  "provenance": {
+    "1500302478": "/mnt/F/Anno-Modding/Mod-Library/production-works-kurila/sulphur_works_kurila/data/config/export/main/asset/assets.xml",
+    "1500303233": "/mnt/F/Anno-Modding/Mod-Library/production-works-kurila/sulphur_works_kurila/data/config/export/main/asset/assets.xml"
+  }
+}

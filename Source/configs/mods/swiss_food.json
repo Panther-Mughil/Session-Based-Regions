@@ -1,0 +1,17 @@
+{
+  "mod_id": "swiss_food",
+  "source_name": "swiss_food",
+  "version": "1.00",
+  "regions": {
+    "Moderate": [
+      "1507000009",
+      "1507000037",
+      "1507000058"
+    ]
+  },
+  "provenance": {
+    "1507000009": "/mnt/F/Anno-Modding/Mod-Library/gameplay-swiss-food-extended/data/config/export/main/asset/assets.xml",
+    "1507000037": "/mnt/F/Anno-Modding/Mod-Library/gameplay-swiss-food-extended/data/config/export/main/asset/assets.xml",
+    "1507000058": "/mnt/F/Anno-Modding/Mod-Library/gameplay-swiss-food-extended/data/config/export/main/asset/assets.xml"
+  }
+}

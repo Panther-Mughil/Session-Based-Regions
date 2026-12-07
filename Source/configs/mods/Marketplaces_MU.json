@@ -1,0 +1,35 @@
+{
+  "mod_id": "Marketplaces_MU",
+  "source_name": "Marketplaces_MU",
+  "version": "1.3",
+  "regions": {
+    "Moderate": [
+      "1337502934",
+      "1337502937"
+    ],
+    "Colony01": [
+      "1337502935",
+      "1337502938"
+    ],
+    "Arctic": [
+      "1337502980"
+    ],
+    "Africa": [
+      "1337502936"
+    ],
+    "Mod2": [
+      "1337507102",
+      "1337507126"
+    ]
+  },
+  "provenance": {
+    "1337502934": "/mnt/F/Anno-Modding/Mod-Library/marketplaces-mu/data/config/export/main/asset/markets_buildmenu.include.xml",
+    "1337502935": "/mnt/F/Anno-Modding/Mod-Library/marketplaces-mu/data/config/export/main/asset/markets_buildmenu.include.xml",
+    "1337502936": "/mnt/F/Anno-Modding/Mod-Library/marketplaces-mu/data/config/export/main/asset/markets_buildmenu.include.xml",
+    "1337502937": "/mnt/F/Anno-Modding/Mod-Library/marketplaces-mu/data/config/export/main/asset/markets_buildmenu.include.xml",
+    "1337502938": "/mnt/F/Anno-Modding/Mod-Library/marketplaces-mu/data/config/export/main/asset/markets_buildmenu.include.xml",
+    "1337502980": "/mnt/F/Anno-Modding/Mod-Library/marketplaces-mu/data/config/export/main/asset/markets_buildmenu.include.xml",
+    "1337507102": "/mnt/F/Anno-Modding/Mod-Library/marketplaces-mu/data/config/export/main/asset/markets_buildmenu.include.xml",
+    "1337507126": "/mnt/F/Anno-Modding/Mod-Library/marketplaces-mu/data/config/export/main/asset/markets_buildmenu.include.xml"
+  }
+}

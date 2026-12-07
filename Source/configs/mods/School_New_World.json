@@ -1,0 +1,13 @@
+{
+  "mod_id": "School_New_World",
+  "source_name": "School New World",
+  "version": "1.0",
+  "regions": {
+    "Colony01": [
+      "2000010017"
+    ]
+  },
+  "provenance": {
+    "2000010017": "/mnt/F/Anno-Modding/Mod-Library/school-new-world/data/config/export/main/asset/assets.xml"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "mod_id": "shared_small_elevator_factory_lion053",
+  "source_name": "shared-small-elevator-factory-lion053",
+  "version": "1.0",
+  "regions": {
+    "Moderate": [
+      "2100115906"
+    ]
+  },
+  "provenance": {
+    "2100115906": "/mnt/F/Anno-Modding/Mod-Library/subway-network-2-0-lion053/shared-small-elevator-factory-lion053/data/config/export/main/asset/assets.xml"
+  }
+}

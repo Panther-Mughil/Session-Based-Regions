@@ -1,0 +1,45 @@
+{
+  "mod_id": "Different_powerplants",
+  "source_name": "Different powerplants",
+  "version": "2.2.8",
+  "regions": {
+    "Moderate": [
+      "2141010110",
+      "2141010118",
+      "2141010119",
+      "2141010124"
+    ],
+    "Colony01": [
+      "2141010111",
+      "2141010114",
+      "2141010121",
+      "2141010125",
+      "2141010127"
+    ],
+    "Arctic": [
+      "2141010136",
+      "2141010140"
+    ],
+    "Africa": [
+      "2141010130",
+      "2141010132",
+      "2141010133"
+    ]
+  },
+  "provenance": {
+    "2141010110": "/mnt/F/Anno-Modding/Mod-Library/additional-powerplants/data/config/export/main/asset/construction.include.xml",
+    "2141010111": "/mnt/F/Anno-Modding/Mod-Library/additional-powerplants/data/config/export/main/asset/construction.include.xml",
+    "2141010114": "/mnt/F/Anno-Modding/Mod-Library/additional-powerplants/data/config/export/main/asset/construction.include.xml",
+    "2141010118": "/mnt/F/Anno-Modding/Mod-Library/additional-powerplants/data/config/export/main/asset/construction.include.xml",
+    "2141010119": "/mnt/F/Anno-Modding/Mod-Library/additional-powerplants/data/config/export/main/asset/Wasserkraftwerk_AW.include.xml",
+    "2141010121": "/mnt/F/Anno-Modding/Mod-Library/additional-powerplants/data/config/export/main/asset/construction.include.xml",
+    "2141010124": "/mnt/F/Anno-Modding/Mod-Library/additional-powerplants/data/config/export/main/asset/construction.include.xml",
+    "2141010125": "/mnt/F/Anno-Modding/Mod-Library/additional-powerplants/data/config/export/main/asset/construction.include.xml",
+    "2141010127": "/mnt/F/Anno-Modding/Mod-Library/additional-powerplants/data/config/export/main/asset/construction.include.xml",
+    "2141010130": "/mnt/F/Anno-Modding/Mod-Library/additional-powerplants/data/config/export/main/asset/construction.include.xml",
+    "2141010132": "/mnt/F/Anno-Modding/Mod-Library/additional-powerplants/data/config/export/main/asset/construction.include.xml",
+    "2141010133": "/mnt/F/Anno-Modding/Mod-Library/additional-powerplants/data/config/export/main/asset/construction.include.xml",
+    "2141010136": "/mnt/F/Anno-Modding/Mod-Library/additional-powerplants/data/config/export/main/asset/construction.include.xml",
+    "2141010140": "/mnt/F/Anno-Modding/Mod-Library/additional-powerplants/data/config/export/main/asset/construction.include.xml"
+  }
+}

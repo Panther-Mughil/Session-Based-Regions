@@ -1,0 +1,29 @@
+{
+  "mod_id": "music_to_my_ears",
+  "source_name": "music_to_my_ears",
+  "version": "1.25",
+  "regions": {
+    "Moderate": [
+      "1742110086",
+      "1742110088",
+      "1742110104"
+    ],
+    "Colony01": [
+      "1742110051",
+      "1742110092",
+      "1742110094"
+    ],
+    "Arctic": [
+      "1742110037"
+    ]
+  },
+  "provenance": {
+    "1742110037": "/mnt/F/Anno-Modding/Mod-Library/music-to-my-ears/data/hier0nimus/production-chains/assets.include.xml",
+    "1742110051": "/mnt/F/Anno-Modding/Mod-Library/music-to-my-ears/data/hier0nimus/production-chains/assets.include.xml",
+    "1742110086": "/mnt/F/Anno-Modding/Mod-Library/music-to-my-ears/data/hier0nimus/production-chains/assets.include.xml",
+    "1742110088": "/mnt/F/Anno-Modding/Mod-Library/music-to-my-ears/data/hier0nimus/production-chains/assets.include.xml",
+    "1742110092": "/mnt/F/Anno-Modding/Mod-Library/music-to-my-ears/data/hier0nimus/production-chains/assets.include.xml",
+    "1742110094": "/mnt/F/Anno-Modding/Mod-Library/music-to-my-ears/data/hier0nimus/production-chains/assets.include.xml",
+    "1742110104": "/mnt/F/Anno-Modding/Mod-Library/music-to-my-ears/data/hier0nimus/production-chains/assets.include.xml"
+  }
+}

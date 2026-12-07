@@ -1,0 +1,24 @@
+{
+  "mod_id": "Tisogno_WateringEnbesa",
+  "source_name": "Tisogno_WateringEnbesa",
+  "version": "1.10.1",
+  "regions": {
+    "Moderate": [
+      "1957005200",
+      "1957005204",
+      "1957005205"
+    ],
+    "Africa": [
+      "1957005200",
+      "1957005204",
+      "1957005205",
+      "1957005261"
+    ]
+  },
+  "provenance": {
+    "1957005200": "/mnt/F/Anno-Modding/Mod-Library/watering-enbesa/data/config/export/main/asset/wm_buildings.include.xml",
+    "1957005204": "/mnt/F/Anno-Modding/Mod-Library/watering-enbesa/data/config/export/main/asset/wm_buildings.include.xml",
+    "1957005205": "/mnt/F/Anno-Modding/Mod-Library/watering-enbesa/data/config/export/main/asset/wm_buildings.include.xml",
+    "1957005261": "/mnt/F/Anno-Modding/Mod-Library/watering-enbesa/data/config/export/main/asset/wm_buildings.include.xml"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "mod_id": "uraniummine",
+  "source_name": "uraniummine",
+  "version": "1.0.0",
+  "regions": {
+    "Moderate": [
+      "2141010104"
+    ],
+    "Colony01": [
+      "2141010105"
+    ]
+  },
+  "provenance": {
+    "2141010104": "/mnt/F/Anno-Modding/Mod-Library/additional-powerplants/shared_uraniummine_wolfman/data/config/export/main/asset/assets.xml",
+    "2141010105": "/mnt/F/Anno-Modding/Mod-Library/additional-powerplants/shared_uraniummine_wolfman/data/config/export/main/asset/assets.xml"
+  }
+}

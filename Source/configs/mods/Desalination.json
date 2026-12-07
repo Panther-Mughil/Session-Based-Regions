@@ -1,0 +1,13 @@
+{
+  "mod_id": "Desalination",
+  "source_name": "Desalination",
+  "version": "1.0.4",
+  "regions": {
+    "Africa": [
+      "2041010052"
+    ]
+  },
+  "provenance": {
+    "2041010052": "/mnt/F/Anno-Modding/Mod-Library/desalination-plant-for-enbesa/data/config/export/main/asset/assets.xml"
+  }
+}

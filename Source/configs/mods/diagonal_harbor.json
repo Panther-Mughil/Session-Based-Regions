@@ -1,0 +1,19 @@
+{
+  "mod_id": "diagonal_harbor",
+  "source_name": "diagonal_harbor",
+  "version": "1.3.1",
+  "regions": {
+    "Moderate": [
+      "1404424000"
+    ],
+    "Colony01": [
+      "1404424000"
+    ],
+    "Africa": [
+      "1404424000"
+    ]
+  },
+  "provenance": {
+    "1404424000": "/mnt/F/Anno-Modding/Mod-Library/diagonal-harbor-kurila/data/config/export/main/asset/assets.xml"
+  }
+}

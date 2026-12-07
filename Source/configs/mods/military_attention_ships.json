@@ -1,0 +1,13 @@
+{
+  "mod_id": "military_attention_ships",
+  "source_name": "military_attention_ships",
+  "version": "1.37",
+  "regions": {
+    "Moderate": [
+      "1742100663"
+    ]
+  },
+  "provenance": {
+    "1742100663": "/mnt/F/Anno-Modding/Mod-Library/military-attention-ships/data/hier0nimus/buildings/assets.include.xml"
+  }
+}

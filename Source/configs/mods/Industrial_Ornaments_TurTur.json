@@ -1,0 +1,58 @@
+{
+  "mod_id": "Industrial_Ornaments_TurTur",
+  "source_name": "Industrial_Ornaments_TurTur",
+  "version": "1.1",
+  "regions": {
+    "Moderate": [
+      "1500113074",
+      "1500113076",
+      "1500113077",
+      "1500113078",
+      "1500113079",
+      "1500113080",
+      "1500113081",
+      "1500113082",
+      "1500113083",
+      "1500113084",
+      "1500113085",
+      "1500113086",
+      "1500113087",
+      "1500113088",
+      "1500113089"
+    ],
+    "Colony01": [
+      "1500113074",
+      "1500113076",
+      "1500113077",
+      "1500113078",
+      "1500113079",
+      "1500113080",
+      "1500113081",
+      "1500113082",
+      "1500113083",
+      "1500113084",
+      "1500113085",
+      "1500113086",
+      "1500113087",
+      "1500113088",
+      "1500113089"
+    ]
+  },
+  "provenance": {
+    "1500113074": "/mnt/F/Anno-Modding/Mod-Library/industrial-ornaments/data/config/export/main/asset/assets.xml",
+    "1500113076": "/mnt/F/Anno-Modding/Mod-Library/industrial-ornaments/data/config/export/main/asset/assets.xml",
+    "1500113077": "/mnt/F/Anno-Modding/Mod-Library/industrial-ornaments/data/config/export/main/asset/assets.xml",
+    "1500113078": "/mnt/F/Anno-Modding/Mod-Library/industrial-ornaments/data/config/export/main/asset/assets.xml",
+    "1500113079": "/mnt/F/Anno-Modding/Mod-Library/industrial-ornaments/data/config/export/main/asset/assets.xml",
+    "1500113080": "/mnt/F/Anno-Modding/Mod-Library/industrial-ornaments/data/config/export/main/asset/assets.xml",
+    "1500113081": "/mnt/F/Anno-Modding/Mod-Library/industrial-ornaments/data/config/export/main/asset/assets.xml",
+    "1500113082": "/mnt/F/Anno-Modding/Mod-Library/industrial-ornaments/data/config/export/main/asset/assets.xml",
+    "1500113083": "/mnt/F/Anno-Modding/Mod-Library/industrial-ornaments/data/config/export/main/asset/assets.xml",
+    "1500113084": "/mnt/F/Anno-Modding/Mod-Library/industrial-ornaments/data/config/export/main/asset/assets.xml",
+    "1500113085": "/mnt/F/Anno-Modding/Mod-Library/industrial-ornaments/data/config/export/main/asset/assets.xml",
+    "1500113086": "/mnt/F/Anno-Modding/Mod-Library/industrial-ornaments/data/config/export/main/asset/assets.xml",
+    "1500113087": "/mnt/F/Anno-Modding/Mod-Library/industrial-ornaments/data/config/export/main/asset/assets.xml",
+    "1500113088": "/mnt/F/Anno-Modding/Mod-Library/industrial-ornaments/data/config/export/main/asset/assets.xml",
+    "1500113089": "/mnt/F/Anno-Modding/Mod-Library/industrial-ornaments/data/config/export/main/asset/assets.xml"
+  }
+}

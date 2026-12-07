@@ -1,0 +1,21 @@
+{
+  "mod_id": "jakob_biogas",
+  "source_name": "jakob_biogas",
+  "version": "1.7.4",
+  "regions": {
+    "Moderate": [
+      "1500010451",
+      "1500011591"
+    ],
+    "Colony01": [
+      "1500010452",
+      "1500010456"
+    ]
+  },
+  "provenance": {
+    "1500010451": "/mnt/F/Anno-Modding/Mod-Library/biogas-production-jakob/data/config/export/main/asset/menu.include.xml",
+    "1500010452": "/mnt/F/Anno-Modding/Mod-Library/biogas-production-jakob/data/config/export/main/asset/menu.include.xml",
+    "1500010456": "/mnt/F/Anno-Modding/Mod-Library/biogas-production-jakob/data/config/export/main/asset/gas-power-plant.include.xml",
+    "1500011591": "/mnt/F/Anno-Modding/Mod-Library/biogas-production-jakob/data/config/export/main/asset/menu.include.xml"
+  }
+}

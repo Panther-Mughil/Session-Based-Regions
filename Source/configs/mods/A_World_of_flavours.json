@@ -1,0 +1,48 @@
+{
+  "mod_id": "A_World_of_flavours",
+  "source_name": "A_World_of_flavours",
+  "version": "0.00362",
+  "regions": {
+    "Moderate": [
+      "1900100012",
+      "1900100046",
+      "1900100059",
+      "1900100064",
+      "1900100075",
+      "1900100082",
+      "1900100088",
+      "1900100096",
+      "1900100100",
+      "1900100101",
+      "1900100123"
+    ],
+    "Colony01": [
+      "1900100029",
+      "1900100046"
+    ],
+    "Africa": [
+      "1888999751",
+      "1888999756",
+      "1900100010",
+      "1900100126"
+    ]
+  },
+  "provenance": {
+    "1888999751": "/mnt/F/Anno-Modding/Mod-Library/the-low-cost-mods-2-a-world-of-flavours/data/config/export/main/asset/assets.xml",
+    "1888999756": "/mnt/F/Anno-Modding/Mod-Library/the-low-cost-mods-2-a-world-of-flavours/data/config/export/main/asset/assets.xml",
+    "1900100010": "/mnt/F/Anno-Modding/Mod-Library/the-low-cost-mods-2-a-world-of-flavours/data/config/export/main/asset/assets.xml",
+    "1900100012": "/mnt/F/Anno-Modding/Mod-Library/the-low-cost-mods-2-a-world-of-flavours/data/config/export/main/asset/assets.xml",
+    "1900100029": "/mnt/F/Anno-Modding/Mod-Library/the-low-cost-mods-2-a-world-of-flavours/data/config/export/main/asset/assets.xml",
+    "1900100046": "/mnt/F/Anno-Modding/Mod-Library/the-low-cost-mods-2-a-world-of-flavours/data/config/export/main/asset/assets.xml",
+    "1900100059": "/mnt/F/Anno-Modding/Mod-Library/the-low-cost-mods-2-a-world-of-flavours/data/config/export/main/asset/assets.xml",
+    "1900100064": "/mnt/F/Anno-Modding/Mod-Library/the-low-cost-mods-2-a-world-of-flavours/data/config/export/main/asset/assets.xml",
+    "1900100075": "/mnt/F/Anno-Modding/Mod-Library/the-low-cost-mods-2-a-world-of-flavours/data/config/export/main/asset/assets.xml",
+    "1900100082": "/mnt/F/Anno-Modding/Mod-Library/the-low-cost-mods-2-a-world-of-flavours/data/config/export/main/asset/assets.xml",
+    "1900100088": "/mnt/F/Anno-Modding/Mod-Library/the-low-cost-mods-2-a-world-of-flavours/data/config/export/main/asset/assets.xml",
+    "1900100096": "/mnt/F/Anno-Modding/Mod-Library/the-low-cost-mods-2-a-world-of-flavours/data/config/export/main/asset/assets.xml",
+    "1900100100": "/mnt/F/Anno-Modding/Mod-Library/the-low-cost-mods-2-a-world-of-flavours/data/config/export/main/asset/assets.xml",
+    "1900100101": "/mnt/F/Anno-Modding/Mod-Library/the-low-cost-mods-2-a-world-of-flavours/data/config/export/main/asset/assets.xml",
+    "1900100123": "/mnt/F/Anno-Modding/Mod-Library/the-low-cost-mods-2-a-world-of-flavours/data/config/export/main/asset/assets.xml",
+    "1900100126": "/mnt/F/Anno-Modding/Mod-Library/the-low-cost-mods-2-a-world-of-flavours/data/config/export/main/asset/assets.xml"
+  }
+}

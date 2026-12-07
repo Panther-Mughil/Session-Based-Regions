@@ -1,0 +1,13 @@
+{
+  "mod_id": "Spice_CommuterNewWorld",
+  "source_name": "Spice_CommuterNewWorld",
+  "version": "1.2.2",
+  "regions": {
+    "Colony01": [
+      "901008"
+    ]
+  },
+  "provenance": {
+    "901008": "/mnt/F/Anno-Modding/Mod-Library/nw-commuter-pier-spice-it-up/data/config/export/main/asset/assets.xml"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "mod_id": "districts_dev_spike",
+  "source_name": "districts_dev_spike",
+  "version": "0.0.36",
+  "regions": {
+    "Moderate": [
+      "2001000001"
+    ]
+  },
+  "provenance": {
+    "2001000001": "/mnt/F/Anno-Modding/Mod-Library/districts/data/config/export/main/asset/assets.xml"
+  }
+}

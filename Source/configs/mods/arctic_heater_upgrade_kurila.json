@@ -1,0 +1,13 @@
+{
+  "mod_id": "arctic_heater_upgrade_kurila",
+  "source_name": "arctic_heater_upgrade_kurila",
+  "version": "1.1.2",
+  "regions": {
+    "Arctic": [
+      "8857102"
+    ]
+  },
+  "provenance": {
+    "8857102": "/mnt/F/Anno-Modding/Mod-Library/extended-arctic-kurila/arctic_heater_upgrade_kurila/data/config/export/main/asset/assets.xml"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "mod_id": "Harry_s_Pottery",
+  "source_name": "Harry's Pottery",
+  "version": "1.01",
+  "regions": {
+    "Moderate": [
+      "2130020075"
+    ],
+    "Colony01": [
+      "2130020075"
+    ]
+  },
+  "provenance": {
+    "2130020075": "/mnt/F/Anno-Modding/Mod-Library/harry-s-pottery-finchen/data/config/export/main/asset/assets.xml"
+  }
+}

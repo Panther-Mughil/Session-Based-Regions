@@ -1,0 +1,25 @@
+{
+  "mod_id": "Maug_Das_Windkraftwerk",
+  "source_name": "[Maug] Das Windkraftwerk",
+  "version": "0",
+  "regions": {
+    "Moderate": [
+      "13100520"
+    ],
+    "Colony01": [
+      "13100521"
+    ],
+    "Arctic": [
+      "13100525"
+    ],
+    "Africa": [
+      "13100522"
+    ]
+  },
+  "provenance": {
+    "13100520": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/MAUG - Das Windkraftwerk/mods/[Maug] Das Windkraftwerk/data/config/export/main/asset/assets.xml",
+    "13100521": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/MAUG - Das Windkraftwerk/mods/[Maug] Das Windkraftwerk/data/config/export/main/asset/assets.xml",
+    "13100522": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/MAUG - Das Windkraftwerk/mods/[Maug] Das Windkraftwerk/data/config/export/main/asset/assets.xml",
+    "13100525": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/MAUG - Das Windkraftwerk/mods/[Maug] Das Windkraftwerk/data/config/export/main/asset/assets.xml"
+  }
+}

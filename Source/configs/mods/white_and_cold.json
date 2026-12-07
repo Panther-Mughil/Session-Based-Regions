@@ -1,5 +1,6 @@
 {
   "mod_id": "white_and_cold",
+  "source_name": "white_and_cold",
   "version": "1.17",
   "regions": {
     "Moderate": [
@@ -20,8 +21,7 @@
       "1742004378",
       "1742004388",
       "1742004391",
-      "1742004597",
-      "1742200041"
+      "1742004597"
     ],
     "Arctic": [
       "1742004102",
@@ -217,7 +217,6 @@
     "1742004646": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/5200281/[DLC] White and Cold/data/hier0nimus/compatibility/assets.include.xml",
     "1742004647": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/5200281/[DLC] White and Cold/data/hier0nimus/compatibility/assets.include.xml",
     "1742004648": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/5200281/[DLC] White and Cold/data/hier0nimus/compatibility/assets.include.xml",
-    "1742004662": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/5200281/[DLC] White and Cold/data/hier0nimus/compatibility/assets.include.xml",
-    "1742200041": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/5200281/[DLC] White and Cold/data/hier0nimus/construction-menu/assets.include.xml"
+    "1742004662": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/5200281/[DLC] White and Cold/data/hier0nimus/compatibility/assets.include.xml"
   }
 }

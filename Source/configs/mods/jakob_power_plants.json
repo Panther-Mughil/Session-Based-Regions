@@ -1,0 +1,25 @@
+{
+  "mod_id": "jakob_power_plants",
+  "source_name": "jakob-power-plants",
+  "version": "2.9.17",
+  "regions": {
+    "Moderate": [
+      "1500010001",
+      "1500010010",
+      "1500010015",
+      "1500010020",
+      "1500010030",
+      "1500010033",
+      "1500010035"
+    ]
+  },
+  "provenance": {
+    "1500010001": "/mnt/F/Anno-Modding/Mod-Library/jakobs-industrial-cities/[Addon] Industrial Cities (Jakob)/jakob-power-plants/data/config/export/main/asset/assets.xml",
+    "1500010010": "/mnt/F/Anno-Modding/Mod-Library/jakobs-industrial-cities/[Addon] Industrial Cities (Jakob)/jakob-power-plants/data/config/export/main/asset/assets.xml",
+    "1500010015": "/mnt/F/Anno-Modding/Mod-Library/jakobs-industrial-cities/[Addon] Industrial Cities (Jakob)/jakob-power-plants/data/config/export/main/asset/assets.xml",
+    "1500010020": "/mnt/F/Anno-Modding/Mod-Library/jakobs-industrial-cities/[Addon] Industrial Cities (Jakob)/jakob-power-plants/data/config/export/main/asset/assets.xml",
+    "1500010030": "/mnt/F/Anno-Modding/Mod-Library/jakobs-industrial-cities/[Addon] Industrial Cities (Jakob)/jakob-power-plants/data/config/export/main/asset/assets.xml",
+    "1500010033": "/mnt/F/Anno-Modding/Mod-Library/jakobs-industrial-cities/[Addon] Industrial Cities (Jakob)/jakob-power-plants/data/config/export/main/asset/assets.xml",
+    "1500010035": "/mnt/F/Anno-Modding/Mod-Library/jakobs-industrial-cities/[Addon] Industrial Cities (Jakob)/jakob-power-plants/data/config/export/main/asset/assets.xml"
+  }
+}

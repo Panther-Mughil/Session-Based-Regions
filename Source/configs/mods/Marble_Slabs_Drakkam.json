@@ -1,0 +1,13 @@
+{
+  "mod_id": "Marble_Slabs_Drakkam",
+  "source_name": "Marble-Slabs-Drakkam",
+  "version": "2.0.3",
+  "regions": {
+    "Moderate": [
+      "1555000099"
+    ]
+  },
+  "provenance": {
+    "1555000099": "/mnt/F/Anno-Modding/Mod-Library/merchants/Marble-Slabs-Drakkam/data/config/export/main/asset/assets.xml"
+  }
+}

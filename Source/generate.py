@@ -1258,7 +1258,7 @@ REGION_FILE_FIELDS = (
     "note",
     "vanilla_sessions",
 )
-MOD_FILE_FIELDS = ("mod_id", "version", "regions", "provenance")
+MOD_FILE_FIELDS = ("mod_id", "source_name", "version", "regions", "provenance")
 
 
 def _dir_list(value: object) -> list[Path]:

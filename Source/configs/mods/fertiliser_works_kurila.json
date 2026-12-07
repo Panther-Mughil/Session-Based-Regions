@@ -1,0 +1,21 @@
+{
+  "mod_id": "fertiliser_works_kurila",
+  "source_name": "fertiliser_works_kurila",
+  "version": "1.2",
+  "regions": {
+    "Moderate": [
+      "1500200630",
+      "1500302680",
+      "1500302708"
+    ],
+    "Colony01": [
+      "1500302682"
+    ]
+  },
+  "provenance": {
+    "1500200630": "/mnt/F/Anno-Modding/Mod-Library/production-works-kurila/fertiliser_works_kurila/data/config/export/main/asset/assets.xml",
+    "1500302680": "/mnt/F/Anno-Modding/Mod-Library/production-works-kurila/fertiliser_works_kurila/data/config/export/main/asset/assets.xml",
+    "1500302682": "/mnt/F/Anno-Modding/Mod-Library/production-works-kurila/fertiliser_works_kurila/data/config/export/main/asset/assets.xml",
+    "1500302708": "/mnt/F/Anno-Modding/Mod-Library/production-works-kurila/fertiliser_works_kurila/data/config/export/main/asset/assets.xml"
+  }
+}

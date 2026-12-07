@@ -1,0 +1,39 @@
+{
+  "mod_id": "A_Modified_Ornaments_Tab",
+  "source_name": "A_Modified_Ornaments_Tab",
+  "version": "1.22",
+  "regions": {
+    "Moderate": [
+      "1337505000",
+      "1337505018"
+    ],
+    "Colony01": [
+      "1337505001",
+      "1337505019"
+    ],
+    "Mod2": [
+      "1337505022",
+      "1337505023",
+      "1337505024",
+      "1337505025",
+      "1337505026",
+      "1337505027",
+      "1337505028",
+      "1337505029"
+    ]
+  },
+  "provenance": {
+    "1337505000": "/mnt/F/Anno-Modding/Mod-Library/a-modified-ornaments-tab-mu/data/config/export/main/asset/ornaments_buildmenu_modify.include.xml",
+    "1337505001": "/mnt/F/Anno-Modding/Mod-Library/a-modified-ornaments-tab-mu/data/config/export/main/asset/ornaments_buildmenu_modify.include.xml",
+    "1337505018": "/mnt/F/Anno-Modding/Mod-Library/a-modified-ornaments-tab-mu/data/config/export/main/asset/ornaments_buildmenu_modify.include.xml",
+    "1337505019": "/mnt/F/Anno-Modding/Mod-Library/a-modified-ornaments-tab-mu/data/config/export/main/asset/ornaments_buildmenu_modify.include.xml",
+    "1337505022": "/mnt/F/Anno-Modding/Mod-Library/a-modified-ornaments-tab-mu/data/config/export/main/asset/ornaments_buildmenu_modify.include.xml",
+    "1337505023": "/mnt/F/Anno-Modding/Mod-Library/a-modified-ornaments-tab-mu/data/config/export/main/asset/ornaments_buildmenu_modify.include.xml",
+    "1337505024": "/mnt/F/Anno-Modding/Mod-Library/a-modified-ornaments-tab-mu/data/config/export/main/asset/ornaments_buildmenu_modify.include.xml",
+    "1337505025": "/mnt/F/Anno-Modding/Mod-Library/a-modified-ornaments-tab-mu/data/config/export/main/asset/ornaments_buildmenu_modify.include.xml",
+    "1337505026": "/mnt/F/Anno-Modding/Mod-Library/a-modified-ornaments-tab-mu/data/config/export/main/asset/ornaments_buildmenu_modify.include.xml",
+    "1337505027": "/mnt/F/Anno-Modding/Mod-Library/a-modified-ornaments-tab-mu/data/config/export/main/asset/ornaments_buildmenu_modify.include.xml",
+    "1337505028": "/mnt/F/Anno-Modding/Mod-Library/a-modified-ornaments-tab-mu/data/config/export/main/asset/ornaments_buildmenu_modify.include.xml",
+    "1337505029": "/mnt/F/Anno-Modding/Mod-Library/a-modified-ornaments-tab-mu/data/config/export/main/asset/ornaments_buildmenu_modify.include.xml"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "mod_id": "TaludasKurilaLordys_TrueJamExperience",
+  "source_name": "TaludasKurilaLordys_TrueJamExperience",
+  "version": "1.0.9",
+  "regions": {
+    "Colony01": [
+      "1999000010"
+    ]
+  },
+  "provenance": {
+    "1999000010": "/mnt/F/Anno-Modding/Mod-Library/the-true-jam-experience-taludas/data/config/export/main/asset/assets.xml"
+  }
+}

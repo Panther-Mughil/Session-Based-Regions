@@ -1,0 +1,15 @@
+{
+  "mod_id": "arctic_harbour_kurila",
+  "source_name": "arctic_harbour_kurila",
+  "version": "1.1.4",
+  "regions": {
+    "Arctic": [
+      "1500300098",
+      "1500302816"
+    ]
+  },
+  "provenance": {
+    "1500300098": "/mnt/F/Anno-Modding/Mod-Library/extended-arctic-kurila/arctic_harbour_kurila/data/config/export/main/asset/assets.xml",
+    "1500302816": "/mnt/F/Anno-Modding/Mod-Library/extended-arctic-kurila/arctic_harbour_kurila/data/config/export/main/asset/assets.xml"
+  }
+}

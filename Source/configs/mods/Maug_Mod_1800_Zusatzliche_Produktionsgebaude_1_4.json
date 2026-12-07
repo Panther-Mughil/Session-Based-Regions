@@ -1,0 +1,49 @@
+{
+  "mod_id": "Maug_Mod_1800_Zusatzliche_Produktionsgebaude_1_4",
+  "source_name": "Maug_Mod_1800_Zusatzliche_Produktionsgebaude_1.4",
+  "version": "0",
+  "regions": {
+    "Moderate": [
+      "1310400",
+      "1310401",
+      "1310402",
+      "1310416",
+      "2031004028"
+    ],
+    "Colony01": [
+      "1310410",
+      "1310411",
+      "1310412",
+      "1310413",
+      "1310414",
+      "1310415",
+      "2031004018",
+      "2031004020",
+      "2031004022",
+      "2031004024",
+      "2031004026",
+      "2031004030",
+      "2031004031"
+    ]
+  },
+  "provenance": {
+    "1310400": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/ALLE/Maug_Mod_1800_Zusatzliche_Produktionsgebaude_1.4/mods/Maug_Mod_1800_Zusatzliche_Produktionsgebaude_1.4/data/config/export/main/asset/assets.xml",
+    "1310401": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/ALLE/Maug_Mod_1800_Zusatzliche_Produktionsgebaude_1.4/mods/Maug_Mod_1800_Zusatzliche_Produktionsgebaude_1.4/data/config/export/main/asset/assets.xml",
+    "1310402": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/ALLE/Maug_Mod_1800_Zusatzliche_Produktionsgebaude_1.4/mods/Maug_Mod_1800_Zusatzliche_Produktionsgebaude_1.4/data/config/export/main/asset/assets.xml",
+    "1310410": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/ALLE/Maug_Mod_1800_Zusatzliche_Produktionsgebaude_1.4/mods/Maug_Mod_1800_Zusatzliche_Produktionsgebaude_1.4/data/config/export/main/asset/assets.xml",
+    "1310411": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/ALLE/Maug_Mod_1800_Zusatzliche_Produktionsgebaude_1.4/mods/Maug_Mod_1800_Zusatzliche_Produktionsgebaude_1.4/data/config/export/main/asset/assets.xml",
+    "1310412": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/ALLE/Maug_Mod_1800_Zusatzliche_Produktionsgebaude_1.4/mods/Maug_Mod_1800_Zusatzliche_Produktionsgebaude_1.4/data/config/export/main/asset/assets.xml",
+    "1310413": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/ALLE/Maug_Mod_1800_Zusatzliche_Produktionsgebaude_1.4/mods/Maug_Mod_1800_Zusatzliche_Produktionsgebaude_1.4/data/config/export/main/asset/assets.xml",
+    "1310414": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/ALLE/Maug_Mod_1800_Zusatzliche_Produktionsgebaude_1.4/mods/Maug_Mod_1800_Zusatzliche_Produktionsgebaude_1.4/data/config/export/main/asset/assets.xml",
+    "1310415": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/ALLE/Maug_Mod_1800_Zusatzliche_Produktionsgebaude_1.4/mods/Maug_Mod_1800_Zusatzliche_Produktionsgebaude_1.4/data/config/export/main/asset/assets.xml",
+    "1310416": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/ALLE/Maug_Mod_1800_Zusatzliche_Produktionsgebaude_1.4/mods/Maug_Mod_1800_Zusatzliche_Produktionsgebaude_1.4/data/config/export/main/asset/assets.xml",
+    "2031004018": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/ALLE/Maug_Mod_1800_Zusatzliche_Produktionsgebaude_1.4/mods/Maug_Mod_1800_Zusatzliche_Produktionsgebaude_1.4/data/config/export/main/asset/assets.xml",
+    "2031004020": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/ALLE/Maug_Mod_1800_Zusatzliche_Produktionsgebaude_1.4/mods/Maug_Mod_1800_Zusatzliche_Produktionsgebaude_1.4/data/config/export/main/asset/assets.xml",
+    "2031004022": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/ALLE/Maug_Mod_1800_Zusatzliche_Produktionsgebaude_1.4/mods/Maug_Mod_1800_Zusatzliche_Produktionsgebaude_1.4/data/config/export/main/asset/assets.xml",
+    "2031004024": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/ALLE/Maug_Mod_1800_Zusatzliche_Produktionsgebaude_1.4/mods/Maug_Mod_1800_Zusatzliche_Produktionsgebaude_1.4/data/config/export/main/asset/assets.xml",
+    "2031004026": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/ALLE/Maug_Mod_1800_Zusatzliche_Produktionsgebaude_1.4/mods/Maug_Mod_1800_Zusatzliche_Produktionsgebaude_1.4/data/config/export/main/asset/assets.xml",
+    "2031004028": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/ALLE/Maug_Mod_1800_Zusatzliche_Produktionsgebaude_1.4/mods/Maug_Mod_1800_Zusatzliche_Produktionsgebaude_1.4/data/config/export/main/asset/assets.xml",
+    "2031004030": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/ALLE/Maug_Mod_1800_Zusatzliche_Produktionsgebaude_1.4/mods/Maug_Mod_1800_Zusatzliche_Produktionsgebaude_1.4/data/config/export/main/asset/assets.xml",
+    "2031004031": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/ALLE/Maug_Mod_1800_Zusatzliche_Produktionsgebaude_1.4/mods/Maug_Mod_1800_Zusatzliche_Produktionsgebaude_1.4/data/config/export/main/asset/assets.xml"
+  }
+}

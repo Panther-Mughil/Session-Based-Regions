@@ -1,0 +1,13 @@
+{
+  "mod_id": "cable_works_kurila",
+  "source_name": "cable_works_kurila",
+  "version": "2.3",
+  "regions": {
+    "Moderate": [
+      "1500300078"
+    ]
+  },
+  "provenance": {
+    "1500300078": "/mnt/F/Anno-Modding/Mod-Library/production-works-kurila/cable_works_kurila/data/config/export/main/asset/assets.xml"
+  }
+}

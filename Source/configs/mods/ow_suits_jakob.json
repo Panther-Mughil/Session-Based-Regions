@@ -1,0 +1,13 @@
+{
+  "mod_id": "ow_suits_jakob",
+  "source_name": "ow-suits-jakob",
+  "version": "1.0.4",
+  "regions": {
+    "Moderate": [
+      "1500010129"
+    ]
+  },
+  "provenance": {
+    "1500010129": "/mnt/F/Anno-Modding/Mod-Library/merchants/ow-suits-jakob/data/config/export/main/asset/assets.xml"
+  }
+}

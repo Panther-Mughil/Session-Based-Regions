@@ -1,0 +1,25 @@
+{
+  "mod_id": "Hadleys_Hafenkraftwerke",
+  "source_name": "[Hadleys] Hafenkraftwerke",
+  "version": "2.5.1",
+  "regions": {
+    "Moderate": [
+      "2000999146"
+    ],
+    "Colony01": [
+      "2000999163"
+    ],
+    "Arctic": [
+      "2000999124"
+    ],
+    "Africa": [
+      "2000999165"
+    ]
+  },
+  "provenance": {
+    "2000999124": "/mnt/F/Anno-Modding/Mod-Library/hadleys-hafenkraftwerk/data/config/export/main/asset/assets.xml",
+    "2000999146": "/mnt/F/Anno-Modding/Mod-Library/hadleys-hafenkraftwerk/data/config/export/main/asset/assets.xml",
+    "2000999163": "/mnt/F/Anno-Modding/Mod-Library/hadleys-hafenkraftwerk/data/config/export/main/asset/assets.xml",
+    "2000999165": "/mnt/F/Anno-Modding/Mod-Library/hadleys-hafenkraftwerk/data/config/export/main/asset/assets.xml"
+  }
+}

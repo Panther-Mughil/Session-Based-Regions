@@ -1,0 +1,16 @@
+{
+  "mod_id": "gymnasium_school",
+  "source_name": "gymnasium_school",
+  "version": "1.1",
+  "regions": {
+    "Moderate": [
+      "601126110"
+    ],
+    "Colony01": [
+      "601126110"
+    ]
+  },
+  "provenance": {
+    "601126110": "/mnt/F/Anno-Modding/Mod-Library/gymnasium-school/data/config/export/main/asset/assets.xml"
+  }
+}

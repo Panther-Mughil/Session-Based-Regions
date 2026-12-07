@@ -1,5 +1,6 @@
 {
   "mod_id": "NewHorizons",
+  "source_name": "NewHorizons",
   "version": "1.0.0",
   "regions": {
     "Moderate": [
@@ -22,7 +23,10 @@
       "1445600",
       "1445606",
       "1445611",
-      "1999005385"
+      "2100118243"
+    ],
+    "Colony01": [
+      "2100118246"
     ],
     "Mod2": [
       "25871",
@@ -713,6 +717,7 @@
     "1414187010": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/4762489/1.0.0/[Component] Construction Menu/data/config/export/main/asset/assets.xml",
     "1414187012": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/4762489/1.0.0/[Component] Construction Menu/data/config/export/main/asset/assets.xml",
     "1414187040": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/4762489/1.0.0/[Component] Construction Menu/data/config/export/main/asset/assets.xml",
-    "1999005385": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/4762489/1.0.0/[Component] Construction Menu/data/config/export/main/asset/assets.xml"
+    "2100118243": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/4762489/1.0.0/shared-milk-from-cattle-farm-lion053/data/config/export/main/asset/assets.xml",
+    "2100118246": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/4762489/1.0.0/shared-milk-from-cattle-farm-lion053/data/config/export/main/asset/assets.xml"
   }
 }

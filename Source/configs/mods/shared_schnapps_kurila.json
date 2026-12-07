@@ -1,0 +1,13 @@
+{
+  "mod_id": "shared_schnapps_kurila",
+  "source_name": "shared_schnapps_kurila",
+  "version": "1.2",
+  "regions": {
+    "Colony01": [
+      "25350"
+    ]
+  },
+  "provenance": {
+    "25350": "/mnt/F/Anno-Modding/Mod-Library/production-works-kurila/shared_schnapps_kurila/data/config/export/main/asset/assets.xml"
+  }
+}

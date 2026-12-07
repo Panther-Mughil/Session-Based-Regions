@@ -1,0 +1,13 @@
+{
+  "mod_id": "OrchardRework",
+  "source_name": "OrchardRework",
+  "version": "2.6",
+  "regions": {
+    "Moderate": [
+      "1404420044"
+    ]
+  },
+  "provenance": {
+    "1404420044": "/mnt/F/Anno-Modding/Mod-Library/orchard-rework-kurila/data/config/export/main/asset/assets.xml"
+  }
+}

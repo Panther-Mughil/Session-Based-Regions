@@ -1,0 +1,51 @@
+{
+  "mod_id": "lion053_downtown",
+  "source_name": "lion053_downtown",
+  "version": "1.1",
+  "regions": {
+    "Moderate": [
+      "2100116100",
+      "2100116106",
+      "2100116108",
+      "2100116109",
+      "2100116111",
+      "2100116112",
+      "2100116113",
+      "2100116115",
+      "2100116126",
+      "2100116127",
+      "2100116128",
+      "2100116130",
+      "2100116141",
+      "2100116149",
+      "2100116156",
+      "2100116159",
+      "2100116163",
+      "2100116166",
+      "2100116191",
+      "2100116257"
+    ]
+  },
+  "provenance": {
+    "2100116100": "/mnt/F/Anno-Modding/Mod-Library/downtown-lion053/data/config/export/main/asset/assets.xml",
+    "2100116106": "/mnt/F/Anno-Modding/Mod-Library/downtown-lion053/data/config/export/main/asset/assets.xml",
+    "2100116108": "/mnt/F/Anno-Modding/Mod-Library/downtown-lion053/data/config/export/main/asset/assets.xml",
+    "2100116109": "/mnt/F/Anno-Modding/Mod-Library/downtown-lion053/data/config/export/main/asset/assets.xml",
+    "2100116111": "/mnt/F/Anno-Modding/Mod-Library/downtown-lion053/data/config/export/main/asset/assets.xml",
+    "2100116112": "/mnt/F/Anno-Modding/Mod-Library/downtown-lion053/data/config/export/main/asset/assets.xml",
+    "2100116113": "/mnt/F/Anno-Modding/Mod-Library/downtown-lion053/data/config/export/main/asset/assets.xml",
+    "2100116115": "/mnt/F/Anno-Modding/Mod-Library/downtown-lion053/data/config/export/main/asset/assets.xml",
+    "2100116126": "/mnt/F/Anno-Modding/Mod-Library/downtown-lion053/data/config/export/main/asset/assets.xml",
+    "2100116127": "/mnt/F/Anno-Modding/Mod-Library/downtown-lion053/data/config/export/main/asset/assets.xml",
+    "2100116128": "/mnt/F/Anno-Modding/Mod-Library/downtown-lion053/data/config/export/main/asset/assets.xml",
+    "2100116130": "/mnt/F/Anno-Modding/Mod-Library/downtown-lion053/data/config/export/main/asset/assets.xml",
+    "2100116141": "/mnt/F/Anno-Modding/Mod-Library/downtown-lion053/data/config/export/main/asset/assets.xml",
+    "2100116149": "/mnt/F/Anno-Modding/Mod-Library/downtown-lion053/data/config/export/main/asset/assets.xml",
+    "2100116156": "/mnt/F/Anno-Modding/Mod-Library/downtown-lion053/data/config/export/main/asset/assets.xml",
+    "2100116159": "/mnt/F/Anno-Modding/Mod-Library/downtown-lion053/data/config/export/main/asset/assets.xml",
+    "2100116163": "/mnt/F/Anno-Modding/Mod-Library/downtown-lion053/data/config/export/main/asset/assets.xml",
+    "2100116166": "/mnt/F/Anno-Modding/Mod-Library/downtown-lion053/data/config/export/main/asset/assets.xml",
+    "2100116191": "/mnt/F/Anno-Modding/Mod-Library/downtown-lion053/data/config/export/main/asset/assets.xml",
+    "2100116257": "/mnt/F/Anno-Modding/Mod-Library/downtown-lion053/data/config/export/main/asset/assets.xml"
+  }
+}

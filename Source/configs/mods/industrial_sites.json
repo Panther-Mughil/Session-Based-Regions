@@ -1,0 +1,27 @@
+{
+  "mod_id": "industrial_sites",
+  "source_name": "industrial_sites",
+  "version": "2.0.6",
+  "regions": {
+    "Moderate": [
+      "2143505403",
+      "2143505404",
+      "2143505631",
+      "2143505634",
+      "2143505803",
+      "2143506019",
+      "2143506087",
+      "2143506089"
+    ]
+  },
+  "provenance": {
+    "2143505403": "/mnt/F/Anno-Modding/Mod-Library/industrial-sites-modular-industries/data/config/export/main/asset/menu.include.xml",
+    "2143505404": "/mnt/F/Anno-Modding/Mod-Library/industrial-sites-modular-industries/data/config/export/main/asset/assets.xml",
+    "2143505631": "/mnt/F/Anno-Modding/Mod-Library/industrial-sites-modular-industries/data/config/export/main/asset/menu.include.xml",
+    "2143505634": "/mnt/F/Anno-Modding/Mod-Library/industrial-sites-modular-industries/data/config/export/main/asset/menu.include.xml",
+    "2143505803": "/mnt/F/Anno-Modding/Mod-Library/industrial-sites-modular-industries/data/config/export/main/asset/menu.include.xml",
+    "2143506019": "/mnt/F/Anno-Modding/Mod-Library/industrial-sites-modular-industries/data/config/export/main/asset/menu.include.xml",
+    "2143506087": "/mnt/F/Anno-Modding/Mod-Library/industrial-sites-modular-industries/data/config/export/main/asset/menu.include.xml",
+    "2143506089": "/mnt/F/Anno-Modding/Mod-Library/industrial-sites-modular-industries/data/config/export/main/asset/menu.include.xml"
+  }
+}

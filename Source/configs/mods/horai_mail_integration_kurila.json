@@ -1,0 +1,15 @@
+{
+  "mod_id": "horai_mail_integration_kurila",
+  "source_name": "horai_mail_integration_kurila",
+  "version": "1.0.1",
+  "regions": {
+    "Mod2": [
+      "1500303304",
+      "1500303307"
+    ]
+  },
+  "provenance": {
+    "1500303304": "/mnt/F/Anno-Modding/Mod-Library/horai-mail-integration-kurila/data/config/export/main/asset/assets.xml",
+    "1500303307": "/mnt/F/Anno-Modding/Mod-Library/horai-mail-integration-kurila/data/config/export/main/asset/assets.xml"
+  }
+}

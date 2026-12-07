@@ -1,0 +1,27 @@
+{
+  "mod_id": "post_offices",
+  "source_name": "post_offices",
+  "version": "1.1",
+  "regions": {
+    "Moderate": [
+      "601128110",
+      "601128111",
+      "601128113",
+      "601128114"
+    ],
+    "Colony01": [
+      "601128115",
+      "601128120",
+      "601128121"
+    ]
+  },
+  "provenance": {
+    "601128110": "/mnt/F/Anno-Modding/Mod-Library/post-offices/data/config/export/main/asset/assets.xml",
+    "601128111": "/mnt/F/Anno-Modding/Mod-Library/post-offices/data/config/export/main/asset/assets.xml",
+    "601128113": "/mnt/F/Anno-Modding/Mod-Library/post-offices/data/config/export/main/asset/assets.xml",
+    "601128114": "/mnt/F/Anno-Modding/Mod-Library/post-offices/data/config/export/main/asset/assets.xml",
+    "601128115": "/mnt/F/Anno-Modding/Mod-Library/post-offices/data/config/export/main/asset/assets.xml",
+    "601128120": "/mnt/F/Anno-Modding/Mod-Library/post-offices/data/config/export/main/asset/assets.xml",
+    "601128121": "/mnt/F/Anno-Modding/Mod-Library/post-offices/data/config/export/main/asset/assets.xml"
+  }
+}

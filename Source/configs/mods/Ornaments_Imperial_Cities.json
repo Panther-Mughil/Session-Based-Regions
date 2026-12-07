@@ -1,0 +1,59 @@
+{
+  "mod_id": "Ornaments_Imperial_Cities",
+  "source_name": "Ornaments_Imperial_Cities",
+  "version": "1.0",
+  "regions": {
+    "Moderate": [
+      "1651001000",
+      "1651001005",
+      "1651001010",
+      "1651001015",
+      "1651001035",
+      "1651001038",
+      "1651001041",
+      "1651001044",
+      "1651001053",
+      "1651001065",
+      "1651001102"
+    ],
+    "Colony01": [
+      "1651001000",
+      "1651001005",
+      "1651001010",
+      "1651001015",
+      "1651001035",
+      "1651001038",
+      "1651001041",
+      "1651001044",
+      "1651001053",
+      "1651001065",
+      "1651001102"
+    ],
+    "Africa": [
+      "1651001000",
+      "1651001005",
+      "1651001010",
+      "1651001015",
+      "1651001035",
+      "1651001038",
+      "1651001041",
+      "1651001044",
+      "1651001053",
+      "1651001065",
+      "1651001102"
+    ]
+  },
+  "provenance": {
+    "1651001000": "/mnt/F/Anno-Modding/Mod-Library/ornaments-for-an-imperial-city/data/config/export/main/asset/assets.xml",
+    "1651001005": "/mnt/F/Anno-Modding/Mod-Library/ornaments-for-an-imperial-city/data/config/export/main/asset/assets.xml",
+    "1651001010": "/mnt/F/Anno-Modding/Mod-Library/ornaments-for-an-imperial-city/data/config/export/main/asset/assets.xml",
+    "1651001015": "/mnt/F/Anno-Modding/Mod-Library/ornaments-for-an-imperial-city/data/config/export/main/asset/assets.xml",
+    "1651001035": "/mnt/F/Anno-Modding/Mod-Library/ornaments-for-an-imperial-city/data/config/export/main/asset/assets.xml",
+    "1651001038": "/mnt/F/Anno-Modding/Mod-Library/ornaments-for-an-imperial-city/data/config/export/main/asset/assets.xml",
+    "1651001041": "/mnt/F/Anno-Modding/Mod-Library/ornaments-for-an-imperial-city/data/config/export/main/asset/assets.xml",
+    "1651001044": "/mnt/F/Anno-Modding/Mod-Library/ornaments-for-an-imperial-city/data/config/export/main/asset/assets.xml",
+    "1651001053": "/mnt/F/Anno-Modding/Mod-Library/ornaments-for-an-imperial-city/data/config/export/main/asset/assets.xml",
+    "1651001065": "/mnt/F/Anno-Modding/Mod-Library/ornaments-for-an-imperial-city/data/config/export/main/asset/assets.xml",
+    "1651001102": "/mnt/F/Anno-Modding/Mod-Library/ornaments-for-an-imperial-city/data/config/export/main/asset/assets.xml"
+  }
+}

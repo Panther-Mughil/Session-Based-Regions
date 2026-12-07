@@ -1,0 +1,13 @@
+{
+  "mod_id": "new_world_cathedral",
+  "source_name": "new_world_cathedral",
+  "version": "1.1",
+  "regions": {
+    "Colony01": [
+      "603336111"
+    ]
+  },
+  "provenance": {
+    "603336111": "/mnt/F/Anno-Modding/Mod-Library/new-world-cathedral/data/config/export/main/asset/assets.xml"
+  }
+}

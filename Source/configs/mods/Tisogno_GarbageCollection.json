@@ -1,0 +1,31 @@
+{
+  "mod_id": "Tisogno_GarbageCollection",
+  "source_name": "Tisogno_GarbageCollection",
+  "version": "2.11.0",
+  "regions": {
+    "Moderate": [
+      "1957008000",
+      "1957008011",
+      "1957008013",
+      "1957008014",
+      "1957008015",
+      "1957008017",
+      "1957008018",
+      "1957008019",
+      "1957008020",
+      "1957008021"
+    ]
+  },
+  "provenance": {
+    "1957008000": "/mnt/F/Anno-Modding/Mod-Library/garbage-collection/data/config/export/main/asset/gc_buildings.include.xml",
+    "1957008011": "/mnt/F/Anno-Modding/Mod-Library/garbage-collection/data/config/export/main/asset/gc_buildings.include.xml",
+    "1957008013": "/mnt/F/Anno-Modding/Mod-Library/garbage-collection/data/config/export/main/asset/gc_buildings.include.xml",
+    "1957008014": "/mnt/F/Anno-Modding/Mod-Library/garbage-collection/data/config/export/main/asset/gc_buildings.include.xml",
+    "1957008015": "/mnt/F/Anno-Modding/Mod-Library/garbage-collection/data/config/export/main/asset/gc_buildings.include.xml",
+    "1957008017": "/mnt/F/Anno-Modding/Mod-Library/garbage-collection/data/config/export/main/asset/gc_buildings.include.xml",
+    "1957008018": "/mnt/F/Anno-Modding/Mod-Library/garbage-collection/data/config/export/main/asset/gc_buildings.include.xml",
+    "1957008019": "/mnt/F/Anno-Modding/Mod-Library/garbage-collection/data/config/export/main/asset/gc_buildings.include.xml",
+    "1957008020": "/mnt/F/Anno-Modding/Mod-Library/garbage-collection/data/config/export/main/asset/gc_buildings.include.xml",
+    "1957008021": "/mnt/F/Anno-Modding/Mod-Library/garbage-collection/data/config/export/main/asset/gc_buildings.include.xml"
+  }
+}

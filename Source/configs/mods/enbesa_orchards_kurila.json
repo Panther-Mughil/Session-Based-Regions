@@ -1,0 +1,42 @@
+{
+  "mod_id": "enbesa_orchards_kurila",
+  "source_name": "enbesa_orchards_kurila",
+  "version": "1.4",
+  "regions": {
+    "Colony01": [
+      "1337472516",
+      "1337472607",
+      "1337472608",
+      "1337472609",
+      "1337472610"
+    ],
+    "Africa": [
+      "133003",
+      "133026",
+      "133027",
+      "133886",
+      "1337472516",
+      "1337472607",
+      "1337472608",
+      "1337472609",
+      "1337472610",
+      "1500302776",
+      "1500302779",
+      "1999002241"
+    ]
+  },
+  "provenance": {
+    "133003": "/mnt/F/Anno-Modding/Mod-Library/extended-enbesa-kurila/enbesa_orchards_kurila/data/config/export/main/asset/assets.xml",
+    "133026": "/mnt/F/Anno-Modding/Mod-Library/extended-enbesa-kurila/enbesa_orchards_kurila/data/config/export/main/asset/assets.xml",
+    "133027": "/mnt/F/Anno-Modding/Mod-Library/extended-enbesa-kurila/enbesa_orchards_kurila/data/config/export/main/asset/assets.xml",
+    "133886": "/mnt/F/Anno-Modding/Mod-Library/extended-enbesa-kurila/enbesa_orchards_kurila/data/config/export/main/asset/assets.xml",
+    "1337472516": "/mnt/F/Anno-Modding/Mod-Library/extended-enbesa-kurila/enbesa_orchards_kurila/data/config/export/main/asset/assets.xml",
+    "1337472607": "/mnt/F/Anno-Modding/Mod-Library/extended-enbesa-kurila/enbesa_orchards_kurila/data/config/export/main/asset/assets.xml",
+    "1337472608": "/mnt/F/Anno-Modding/Mod-Library/extended-enbesa-kurila/enbesa_orchards_kurila/data/config/export/main/asset/assets.xml",
+    "1337472609": "/mnt/F/Anno-Modding/Mod-Library/extended-enbesa-kurila/enbesa_orchards_kurila/data/config/export/main/asset/assets.xml",
+    "1337472610": "/mnt/F/Anno-Modding/Mod-Library/extended-enbesa-kurila/enbesa_orchards_kurila/data/config/export/main/asset/assets.xml",
+    "1500302776": "/mnt/F/Anno-Modding/Mod-Library/extended-enbesa-kurila/enbesa_orchards_kurila/data/config/export/main/asset/assets.xml",
+    "1500302779": "/mnt/F/Anno-Modding/Mod-Library/extended-enbesa-kurila/enbesa_orchards_kurila/data/config/export/main/asset/assets.xml",
+    "1999002241": "/mnt/F/Anno-Modding/Mod-Library/extended-enbesa-kurila/enbesa_orchards_kurila/data/config/export/main/asset/assets.xml"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "mod_id": "sternwarte",
+  "source_name": "sternwarte",
+  "version": "1.5.0",
+  "regions": {
+    "Moderate": [
+      "1903250201",
+      "1903250250",
+      "1903250262",
+      "1903250266",
+      "1903250330",
+      "1903250332",
+      "1903250334",
+      "1903250336",
+      "1903250600",
+      "1903250850"
+    ]
+  },
+  "provenance": {
+    "1903250201": "/mnt/F/Anno-Modding/Mod-Library/die-sternwarte-the-observatory/data/config/export/main/asset/assets.xml",
+    "1903250250": "/mnt/F/Anno-Modding/Mod-Library/die-sternwarte-the-observatory/data/config/export/main/asset/assets.xml",
+    "1903250262": "/mnt/F/Anno-Modding/Mod-Library/die-sternwarte-the-observatory/data/config/export/main/asset/assets.xml",
+    "1903250266": "/mnt/F/Anno-Modding/Mod-Library/die-sternwarte-the-observatory/data/config/export/main/asset/assets.xml",
+    "1903250330": "/mnt/F/Anno-Modding/Mod-Library/die-sternwarte-the-observatory/data/config/export/main/asset/assets.xml",
+    "1903250332": "/mnt/F/Anno-Modding/Mod-Library/die-sternwarte-the-observatory/data/config/export/main/asset/assets.xml",
+    "1903250334": "/mnt/F/Anno-Modding/Mod-Library/die-sternwarte-the-observatory/data/config/export/main/asset/assets.xml",
+    "1903250336": "/mnt/F/Anno-Modding/Mod-Library/die-sternwarte-the-observatory/data/config/export/main/asset/assets.xml",
+    "1903250600": "/mnt/F/Anno-Modding/Mod-Library/die-sternwarte-the-observatory/data/config/export/main/asset/assets.xml",
+    "1903250850": "/mnt/F/Anno-Modding/Mod-Library/die-sternwarte-the-observatory/data/config/export/main/asset/assets.xml"
+  }
+}

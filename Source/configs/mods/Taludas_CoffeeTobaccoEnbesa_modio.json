@@ -1,0 +1,21 @@
+{
+  "mod_id": "Taludas_CoffeeTobaccoEnbesa_modio",
+  "source_name": "Taludas_CoffeeTobaccoEnbesa_modio",
+  "version": "1.6.8",
+  "regions": {
+    "Moderate": [
+      "1999000103"
+    ],
+    "Arctic": [
+      "1999000103"
+    ],
+    "Africa": [
+      "1999000100",
+      "1999000103"
+    ]
+  },
+  "provenance": {
+    "1999000100": "/mnt/F/Anno-Modding/Mod-Library/coffee-and-tobacco-in-enbesa-taludas/data/config/export/main/asset/farmsonlyversion.include.xml",
+    "1999000103": "/mnt/F/Anno-Modding/Mod-Library/coffee-and-tobacco-in-enbesa-taludas/data/config/export/main/asset/fullversion.include.xml"
+  }
+}

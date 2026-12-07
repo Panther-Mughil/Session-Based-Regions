@@ -1,0 +1,13 @@
+{
+  "mod_id": "Gas_Fracking_OW_Mortimer",
+  "source_name": "Gas_Fracking_OW_Mortimer",
+  "version": "1.2.0",
+  "regions": {
+    "Moderate": [
+      "1400000133"
+    ]
+  },
+  "provenance": {
+    "1400000133": "/mnt/F/Anno-Modding/Mod-Library/gas-fracking-station-old-world/data/config/export/main/asset/assets.xml"
+  }
+}

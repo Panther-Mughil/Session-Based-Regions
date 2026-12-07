@@ -1,0 +1,13 @@
+{
+  "mod_id": "Spice_ArcticQuay",
+  "source_name": "Spice_ArcticQuay",
+  "version": "1.0.3",
+  "regions": {
+    "Arctic": [
+      "8857106"
+    ]
+  },
+  "provenance": {
+    "8857106": "/mnt/F/Anno-Modding/Mod-Library/arctic-quay-spice-it-up/data/config/export/main/asset/assets.xml"
+  }
+}

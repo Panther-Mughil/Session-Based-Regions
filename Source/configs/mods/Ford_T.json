@@ -1,0 +1,16 @@
+{
+  "mod_id": "Ford_T",
+  "source_name": "Ford_T",
+  "version": "1.0",
+  "regions": {
+    "Moderate": [
+      "2142000009"
+    ],
+    "Colony01": [
+      "2142000009"
+    ]
+  },
+  "provenance": {
+    "2142000009": "/mnt/F/Anno-Modding/Mod-Library/ford-model-t-replacer-new-vehicle/data/config/export/main/asset/assets.xml"
+  }
+}

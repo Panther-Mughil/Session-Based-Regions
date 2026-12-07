@@ -1,0 +1,13 @@
+{
+  "mod_id": "horai_schnapps_kurila",
+  "source_name": "horai_schnapps_kurila",
+  "version": "1.0.1",
+  "regions": {
+    "Mod2": [
+      "1500303221"
+    ]
+  },
+  "provenance": {
+    "1500303221": "/mnt/F/Anno-Modding/Mod-Library/production-works-kurila/horai_schnapps_kurila/data/config/export/main/asset/assets.xml"
+  }
+}

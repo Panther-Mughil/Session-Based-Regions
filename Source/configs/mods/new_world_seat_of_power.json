@@ -1,0 +1,17 @@
+{
+  "mod_id": "new_world_seat_of_power",
+  "source_name": "new_world_seat_of_power",
+  "version": "1.3",
+  "regions": {
+    "Colony01": [
+      "2143505018",
+      "2143505019",
+      "2143505145"
+    ]
+  },
+  "provenance": {
+    "2143505018": "/mnt/F/Anno-Modding/Mod-Library/new-world-seat-of-power/data/config/export/main/asset/nw-department/assets.include.xml",
+    "2143505019": "/mnt/F/Anno-Modding/Mod-Library/new-world-seat-of-power/data/config/export/main/asset/nw-department/assets.include.xml",
+    "2143505145": "/mnt/F/Anno-Modding/Mod-Library/new-world-seat-of-power/data/config/export/main/asset/nw-department/assets.include.xml"
+  }
+}

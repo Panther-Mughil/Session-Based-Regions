@@ -1,0 +1,25 @@
+{
+  "mod_id": "LandDepot_Serp",
+  "source_name": "LandDepot_Serp",
+  "version": "1.041",
+  "regions": {
+    "Moderate": [
+      "1500001001"
+    ],
+    "Colony01": [
+      "1500001002"
+    ],
+    "Arctic": [
+      "1500001004"
+    ],
+    "Africa": [
+      "1500001003"
+    ]
+  },
+  "provenance": {
+    "1500001001": "/mnt/F/Anno-Modding/Mod-Library/land-depots-100t-serp/data/config/export/main/asset/assets.xml",
+    "1500001002": "/mnt/F/Anno-Modding/Mod-Library/land-depots-100t-serp/data/config/export/main/asset/assets.xml",
+    "1500001003": "/mnt/F/Anno-Modding/Mod-Library/land-depots-100t-serp/data/config/export/main/asset/assets.xml",
+    "1500001004": "/mnt/F/Anno-Modding/Mod-Library/land-depots-100t-serp/data/config/export/main/asset/assets.xml"
+  }
+}

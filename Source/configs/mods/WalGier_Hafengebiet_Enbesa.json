@@ -1,0 +1,41 @@
+{
+  "mod_id": "WalGier_Hafengebiet_Enbesa",
+  "source_name": "WalGier_Hafengebiet_Enbesa",
+  "version": "2.0",
+  "regions": {
+    "Africa": [
+      "8877563",
+      "8877701",
+      "8877703",
+      "8877704",
+      "8877706",
+      "8877707",
+      "8877708",
+      "8877709",
+      "8877710",
+      "8877714",
+      "8877717",
+      "8877718",
+      "8877722",
+      "8877789",
+      "8877936"
+    ]
+  },
+  "provenance": {
+    "8877563": "/mnt/F/Anno-Modding/Mod-Library/harbor-area-enbesa/data/config/export/main/asset/assets.xml",
+    "8877701": "/mnt/F/Anno-Modding/Mod-Library/harbor-area-enbesa/data/config/export/main/asset/assets.xml",
+    "8877703": "/mnt/F/Anno-Modding/Mod-Library/harbor-area-enbesa/data/config/export/main/asset/assets.xml",
+    "8877704": "/mnt/F/Anno-Modding/Mod-Library/harbor-area-enbesa/data/config/export/main/asset/assets.xml",
+    "8877706": "/mnt/F/Anno-Modding/Mod-Library/harbor-area-enbesa/data/config/export/main/asset/assets.xml",
+    "8877707": "/mnt/F/Anno-Modding/Mod-Library/harbor-area-enbesa/data/config/export/main/asset/assets.xml",
+    "8877708": "/mnt/F/Anno-Modding/Mod-Library/harbor-area-enbesa/data/config/export/main/asset/assets.xml",
+    "8877709": "/mnt/F/Anno-Modding/Mod-Library/harbor-area-enbesa/data/config/export/main/asset/assets.xml",
+    "8877710": "/mnt/F/Anno-Modding/Mod-Library/harbor-area-enbesa/data/config/export/main/asset/assets.xml",
+    "8877714": "/mnt/F/Anno-Modding/Mod-Library/harbor-area-enbesa/data/config/export/main/asset/assets.xml",
+    "8877717": "/mnt/F/Anno-Modding/Mod-Library/harbor-area-enbesa/data/config/export/main/asset/assets.xml",
+    "8877718": "/mnt/F/Anno-Modding/Mod-Library/harbor-area-enbesa/data/config/export/main/asset/assets.xml",
+    "8877722": "/mnt/F/Anno-Modding/Mod-Library/harbor-area-enbesa/data/config/export/main/asset/assets.xml",
+    "8877789": "/mnt/F/Anno-Modding/Mod-Library/harbor-area-enbesa/data/config/export/main/asset/assets.xml",
+    "8877936": "/mnt/F/Anno-Modding/Mod-Library/harbor-area-enbesa/data/config/export/main/asset/assets.xml"
+  }
+}

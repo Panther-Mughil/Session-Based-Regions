@@ -1,0 +1,13 @@
+{
+  "mod_id": "horai_salt_kurila",
+  "source_name": "horai_salt_kurila",
+  "version": "1.0.1",
+  "regions": {
+    "Mod2": [
+      "1500303263"
+    ]
+  },
+  "provenance": {
+    "1500303263": "/mnt/F/Anno-Modding/Mod-Library/production-works-kurila/horai_salt_kurila/data/config/export/main/asset/assets.xml"
+  }
+}

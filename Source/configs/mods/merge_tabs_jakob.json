@@ -1,5 +1,6 @@
 {
-  "mod_id": "merge-tabs-jakob",
+  "mod_id": "merge_tabs_jakob",
+  "source_name": "merge-tabs-jakob",
   "version": "1.1.2",
   "regions": {
     "Moderate": [

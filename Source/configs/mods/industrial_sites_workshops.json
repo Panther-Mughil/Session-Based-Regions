@@ -1,0 +1,23 @@
+{
+  "mod_id": "industrial_sites_workshops",
+  "source_name": "industrial_sites_workshops",
+  "version": "2.1.2",
+  "regions": {
+    "Moderate": [
+      "135085",
+      "2143505864",
+      "2143505869",
+      "2143505870",
+      "2143505871",
+      "2143505872"
+    ]
+  },
+  "provenance": {
+    "135085": "/mnt/F/Anno-Modding/Mod-Library/industrial-sites-workshops/data/config/export/main/asset/menu.include.xml",
+    "2143505864": "/mnt/F/Anno-Modding/Mod-Library/industrial-sites-workshops/data/config/export/main/asset/menu.include.xml",
+    "2143505869": "/mnt/F/Anno-Modding/Mod-Library/industrial-sites-workshops/data/config/export/main/asset/menu.include.xml",
+    "2143505870": "/mnt/F/Anno-Modding/Mod-Library/industrial-sites-workshops/data/config/export/main/asset/menu.include.xml",
+    "2143505871": "/mnt/F/Anno-Modding/Mod-Library/industrial-sites-workshops/data/config/export/main/asset/menu.include.xml",
+    "2143505872": "/mnt/F/Anno-Modding/Mod-Library/industrial-sites-workshops/data/config/export/main/asset/menu.include.xml"
+  }
+}

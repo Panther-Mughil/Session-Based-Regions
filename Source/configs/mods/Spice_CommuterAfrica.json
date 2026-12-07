@@ -1,0 +1,13 @@
+{
+  "mod_id": "Spice_CommuterAfrica",
+  "source_name": "Spice_CommuterAfrica",
+  "version": "1.1.2",
+  "regions": {
+    "Africa": [
+      "1440133001"
+    ]
+  },
+  "provenance": {
+    "1440133001": "/mnt/F/Anno-Modding/Mod-Library/enbesan-commuter-pier-spice-it-up/data/config/export/main/asset/assets.xml"
+  }
+}

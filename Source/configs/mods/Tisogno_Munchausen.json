@@ -1,0 +1,67 @@
+{
+  "mod_id": "Tisogno_Munchausen",
+  "source_name": "Tisogno_Munchausen",
+  "version": "1.5.0",
+  "regions": {
+    "Moderate": [
+      "1957008401",
+      "1957008402",
+      "1957008403",
+      "1957008404",
+      "1957008405",
+      "1957008411",
+      "1957008412",
+      "1957008413",
+      "1957008414",
+      "1957008421",
+      "1957008431",
+      "1957008432",
+      "1957008433",
+      "1957008434",
+      "1957008443",
+      "1957008452",
+      "1957008461"
+    ],
+    "Colony01": [
+      "1957008402",
+      "1957008412",
+      "1957008421",
+      "1957008432",
+      "1957008452"
+    ],
+    "Arctic": [
+      "1957008404",
+      "1957008414",
+      "1957008434"
+    ],
+    "Africa": [
+      "1957008403",
+      "1957008413",
+      "1957008433",
+      "1957008443"
+    ],
+    "Mod2": [
+      "1957008405",
+      "1957008461"
+    ]
+  },
+  "provenance": {
+    "1957008401": "/mnt/F/Anno-Modding/Mod-Library/munchausen-city-of-cheats/data/config/export/main/asset/cc_buildings.include.xml",
+    "1957008402": "/mnt/F/Anno-Modding/Mod-Library/munchausen-city-of-cheats/data/config/export/main/asset/cc_buildings.include.xml",
+    "1957008403": "/mnt/F/Anno-Modding/Mod-Library/munchausen-city-of-cheats/data/config/export/main/asset/cc_buildings.include.xml",
+    "1957008404": "/mnt/F/Anno-Modding/Mod-Library/munchausen-city-of-cheats/data/config/export/main/asset/cc_buildings.include.xml",
+    "1957008405": "/mnt/F/Anno-Modding/Mod-Library/munchausen-city-of-cheats/data/config/export/main/asset/cc_horai.include.xml",
+    "1957008411": "/mnt/F/Anno-Modding/Mod-Library/munchausen-city-of-cheats/data/config/export/main/asset/cc_buildings.include.xml",
+    "1957008412": "/mnt/F/Anno-Modding/Mod-Library/munchausen-city-of-cheats/data/config/export/main/asset/cc_buildings.include.xml",
+    "1957008413": "/mnt/F/Anno-Modding/Mod-Library/munchausen-city-of-cheats/data/config/export/main/asset/cc_buildings.include.xml",
+    "1957008414": "/mnt/F/Anno-Modding/Mod-Library/munchausen-city-of-cheats/data/config/export/main/asset/cc_buildings.include.xml",
+    "1957008421": "/mnt/F/Anno-Modding/Mod-Library/munchausen-city-of-cheats/data/config/export/main/asset/cc_buildings.include.xml",
+    "1957008431": "/mnt/F/Anno-Modding/Mod-Library/munchausen-city-of-cheats/data/config/export/main/asset/cc_buildings.include.xml",
+    "1957008432": "/mnt/F/Anno-Modding/Mod-Library/munchausen-city-of-cheats/data/config/export/main/asset/cc_buildings.include.xml",
+    "1957008433": "/mnt/F/Anno-Modding/Mod-Library/munchausen-city-of-cheats/data/config/export/main/asset/cc_buildings.include.xml",
+    "1957008434": "/mnt/F/Anno-Modding/Mod-Library/munchausen-city-of-cheats/data/config/export/main/asset/cc_buildings.include.xml",
+    "1957008443": "/mnt/F/Anno-Modding/Mod-Library/munchausen-city-of-cheats/data/config/export/main/asset/cc_buildings.include.xml",
+    "1957008452": "/mnt/F/Anno-Modding/Mod-Library/munchausen-city-of-cheats/data/config/export/main/asset/cc_buildings.include.xml",
+    "1957008461": "/mnt/F/Anno-Modding/Mod-Library/munchausen-city-of-cheats/data/config/export/main/asset/cc_horai.include.xml"
+  }
+}

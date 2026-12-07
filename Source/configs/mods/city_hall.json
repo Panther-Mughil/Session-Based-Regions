@@ -1,0 +1,16 @@
+{
+  "mod_id": "city_hall",
+  "source_name": "city_hall",
+  "version": "1.1",
+  "regions": {
+    "Moderate": [
+      "1453239050"
+    ],
+    "Colony01": [
+      "1453239050"
+    ]
+  },
+  "provenance": {
+    "1453239050": "/mnt/F/Anno-Modding/Mod-Library/city-hall/data/config/export/main/asset/assets.xml"
+  }
+}

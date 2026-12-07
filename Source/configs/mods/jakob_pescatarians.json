@@ -1,0 +1,23 @@
+{
+  "mod_id": "jakob_pescatarians",
+  "source_name": "jakob_pescatarians",
+  "version": "3.0.14",
+  "regions": {
+    "Moderate": [
+      "1500010114",
+      "1500010143",
+      "1500010191",
+      "1500010829",
+      "1500010830",
+      "1500011465"
+    ]
+  },
+  "provenance": {
+    "1500010114": "/mnt/F/Anno-Modding/Mod-Library/jakobs-industrial-cities/[Addon] Industrial Cities (Jakob)/jakob_pescatarians/data/config/export/main/asset/menu.include.xml",
+    "1500010143": "/mnt/F/Anno-Modding/Mod-Library/jakobs-industrial-cities/[Addon] Industrial Cities (Jakob)/jakob_pescatarians/data/config/export/main/asset/menu.include.xml",
+    "1500010191": "/mnt/F/Anno-Modding/Mod-Library/jakobs-industrial-cities/[Addon] Industrial Cities (Jakob)/jakob_pescatarians/data/config/export/main/asset/menu.include.xml",
+    "1500010829": "/mnt/F/Anno-Modding/Mod-Library/jakobs-industrial-cities/[Addon] Industrial Cities (Jakob)/jakob_pescatarians/data/jakob/ropes/assets.include.xml",
+    "1500010830": "/mnt/F/Anno-Modding/Mod-Library/jakobs-industrial-cities/[Addon] Industrial Cities (Jakob)/jakob_pescatarians/data/config/export/main/asset/menu.include.xml",
+    "1500011465": "/mnt/F/Anno-Modding/Mod-Library/jakobs-industrial-cities/[Addon] Industrial Cities (Jakob)/jakob_pescatarians/data/config/export/main/asset/menu.include.xml"
+  }
+}

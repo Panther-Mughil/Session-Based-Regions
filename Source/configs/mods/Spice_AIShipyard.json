@@ -1,0 +1,15 @@
+{
+  "mod_id": "Spice_AIShipyard",
+  "source_name": "Spice_AIShipyard",
+  "version": "1.5.3",
+  "regions": {
+    "Moderate": [
+      "930075",
+      "930100"
+    ]
+  },
+  "provenance": {
+    "930075": "/mnt/F/Anno-Modding/Mod-Library/ai-shipyard-spice-it-up/data/config/export/main/asset/assets.xml",
+    "930100": "/mnt/F/Anno-Modding/Mod-Library/ai-shipyard-spice-it-up/data/config/export/main/asset/assets.xml"
+  }
+}

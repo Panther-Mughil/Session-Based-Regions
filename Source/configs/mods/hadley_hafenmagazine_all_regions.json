@@ -1,0 +1,23 @@
+{
+  "mod_id": "hadley_hafenmagazine_all_regions",
+  "source_name": "hadley-hafenmagazine-all-regions",
+  "version": "2.1.0",
+  "regions": {
+    "Moderate": [
+      "2000999101"
+    ],
+    "Colony01": [
+      "2000999101"
+    ],
+    "Arctic": [
+      "2000999102"
+    ],
+    "Africa": [
+      "2000999102"
+    ]
+  },
+  "provenance": {
+    "2000999101": "/mnt/F/Anno-Modding/Mod-Library/hadleys-kleines-warenhaus/[Hadleys] Hafenmagazin/data/config/export/main/asset/assets.xml",
+    "2000999102": "/mnt/F/Anno-Modding/Mod-Library/hadleys-kleines-warenhaus/[Hadleys] Hafenmagazin/data/config/export/main/asset/assets.xml"
+  }
+}

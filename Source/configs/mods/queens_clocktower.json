@@ -1,0 +1,13 @@
+{
+  "mod_id": "queens_clocktower",
+  "source_name": "queens_clocktower",
+  "version": "1.1",
+  "regions": {
+    "Moderate": [
+      "606175010"
+    ]
+  },
+  "provenance": {
+    "606175010": "/mnt/F/Anno-Modding/Mod-Library/the-queen-s-clocktower/data/config/export/main/asset/assets.xml"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "mod_id": "Spice_WorkerOrnaments",
+  "source_name": "Spice_WorkerOrnaments",
+  "version": "1.1.2",
+  "regions": {
+    "Moderate": [
+      "902200",
+      "902201",
+      "902202",
+      "902203",
+      "902204",
+      "902205",
+      "902206",
+      "902207",
+      "902230"
+    ],
+    "Colony01": [
+      "902214",
+      "902215",
+      "902216",
+      "902217",
+      "902218",
+      "902219",
+      "902220",
+      "902221",
+      "902222",
+      "902223",
+      "902224",
+      "902225",
+      "902231"
+    ]
+  },
+  "provenance": {
+    "902200": "/mnt/F/Anno-Modding/Mod-Library/worker-ornaments-spice-it-up/data/config/export/main/asset/assets.xml",
+    "902201": "/mnt/F/Anno-Modding/Mod-Library/worker-ornaments-spice-it-up/data/config/export/main/asset/assets.xml",
+    "902202": "/mnt/F/Anno-Modding/Mod-Library/worker-ornaments-spice-it-up/data/config/export/main/asset/assets.xml",
+    "902203": "/mnt/F/Anno-Modding/Mod-Library/worker-ornaments-spice-it-up/data/config/export/main/asset/assets.xml",
+    "902204": "/mnt/F/Anno-Modding/Mod-Library/worker-ornaments-spice-it-up/data/config/export/main/asset/assets.xml",
+    "902205": "/mnt/F/Anno-Modding/Mod-Library/worker-ornaments-spice-it-up/data/config/export/main/asset/assets.xml",
+    "902206": "/mnt/F/Anno-Modding/Mod-Library/worker-ornaments-spice-it-up/data/config/export/main/asset/assets.xml",
+    "902207": "/mnt/F/Anno-Modding/Mod-Library/worker-ornaments-spice-it-up/data/config/export/main/asset/assets.xml",
+    "902214": "/mnt/F/Anno-Modding/Mod-Library/worker-ornaments-spice-it-up/data/config/export/main/asset/assets.xml",
+    "902215": "/mnt/F/Anno-Modding/Mod-Library/worker-ornaments-spice-it-up/data/config/export/main/asset/assets.xml",
+    "902216": "/mnt/F/Anno-Modding/Mod-Library/worker-ornaments-spice-it-up/data/config/export/main/asset/assets.xml",
+    "902217": "/mnt/F/Anno-Modding/Mod-Library/worker-ornaments-spice-it-up/data/config/export/main/asset/assets.xml",
+    "902218": "/mnt/F/Anno-Modding/Mod-Library/worker-ornaments-spice-it-up/data/config/export/main/asset/assets.xml",
+    "902219": "/mnt/F/Anno-Modding/Mod-Library/worker-ornaments-spice-it-up/data/config/export/main/asset/assets.xml",
+    "902220": "/mnt/F/Anno-Modding/Mod-Library/worker-ornaments-spice-it-up/data/config/export/main/asset/assets.xml",
+    "902221": "/mnt/F/Anno-Modding/Mod-Library/worker-ornaments-spice-it-up/data/config/export/main/asset/assets.xml",
+    "902222": "/mnt/F/Anno-Modding/Mod-Library/worker-ornaments-spice-it-up/data/config/export/main/asset/assets.xml",
+    "902223": "/mnt/F/Anno-Modding/Mod-Library/worker-ornaments-spice-it-up/data/config/export/main/asset/assets.xml",
+    "902224": "/mnt/F/Anno-Modding/Mod-Library/worker-ornaments-spice-it-up/data/config/export/main/asset/assets.xml",
+    "902225": "/mnt/F/Anno-Modding/Mod-Library/worker-ornaments-spice-it-up/data/config/export/main/asset/assets.xml",
+    "902230": "/mnt/F/Anno-Modding/Mod-Library/worker-ornaments-spice-it-up/data/config/export/main/asset/assets.xml",
+    "902231": "/mnt/F/Anno-Modding/Mod-Library/worker-ornaments-spice-it-up/data/config/export/main/asset/assets.xml"
+  }
+}

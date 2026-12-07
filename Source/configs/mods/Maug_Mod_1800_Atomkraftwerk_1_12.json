@@ -1,0 +1,17 @@
+{
+  "mod_id": "Maug_Mod_1800_Atomkraftwerk_1_12",
+  "source_name": "Maug_Mod_1800_Atomkraftwerk_1.12",
+  "version": "0",
+  "regions": {
+    "Moderate": [
+      "1310506"
+    ],
+    "Colony01": [
+      "1310511"
+    ]
+  },
+  "provenance": {
+    "1310506": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/ALLE/Maug_Mod_1800_Atomkraftwerk_1.12/mods/Maug_Mod_1800_Atomkraftwerk_1.12/data/config/export/main/asset/assets.xml",
+    "1310511": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/ALLE/Maug_Mod_1800_Atomkraftwerk_1.12/mods/Maug_Mod_1800_Atomkraftwerk_1.12/data/config/export/main/asset/assets.xml"
+  }
+}

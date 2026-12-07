@@ -1,0 +1,27 @@
+{
+  "mod_id": "khobs_nw_downtown",
+  "source_name": "khobs_nw_downtown",
+  "version": "1.0.4",
+  "regions": {
+    "Colony01": [
+      "2143505311",
+      "2143505313",
+      "2143505316",
+      "2143505318",
+      "2143505323",
+      "2143505328",
+      "2143505333",
+      "2143505334"
+    ]
+  },
+  "provenance": {
+    "2143505311": "/mnt/F/Anno-Modding/Mod-Library/new-world-downtown/data/config/export/main/asset/assets.xml",
+    "2143505313": "/mnt/F/Anno-Modding/Mod-Library/new-world-downtown/data/config/export/main/asset/assets.xml",
+    "2143505316": "/mnt/F/Anno-Modding/Mod-Library/new-world-downtown/data/config/export/main/asset/assets.xml",
+    "2143505318": "/mnt/F/Anno-Modding/Mod-Library/new-world-downtown/data/config/export/main/asset/assets.xml",
+    "2143505323": "/mnt/F/Anno-Modding/Mod-Library/new-world-downtown/data/config/export/main/asset/assets.xml",
+    "2143505328": "/mnt/F/Anno-Modding/Mod-Library/new-world-downtown/data/config/export/main/asset/assets.xml",
+    "2143505333": "/mnt/F/Anno-Modding/Mod-Library/new-world-downtown/data/config/export/main/asset/assets.xml",
+    "2143505334": "/mnt/F/Anno-Modding/Mod-Library/new-world-downtown/data/config/export/main/asset/assets.xml"
+  }
+}

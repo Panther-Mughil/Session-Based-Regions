@@ -1,0 +1,13 @@
+{
+  "mod_id": "nw_steel_beams",
+  "source_name": "nw-steel-beams",
+  "version": "1.0.0",
+  "regions": {
+    "Colony01": [
+      "1400201009"
+    ]
+  },
+  "provenance": {
+    "1400201009": "/mnt/F/Anno-Modding/Mod-Library/new-world-steel-beam-production/nw-steel-beams/data/config/export/main/asset/assets.xml"
+  }
+}

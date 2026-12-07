@@ -1,0 +1,17 @@
+{
+  "mod_id": "jakob_modular_factories",
+  "source_name": "jakob-modular-factories",
+  "version": "1.4.1",
+  "regions": {
+    "Moderate": [
+      "1500010601",
+      "1500011681",
+      "1500011682"
+    ]
+  },
+  "provenance": {
+    "1500010601": "/mnt/F/Anno-Modding/Mod-Library/jakobs-industrial-cities/[Addon] Industrial Cities (Jakob)/jakob-modular-factories/data/config/export/main/asset/menu.include.xml",
+    "1500011681": "/mnt/F/Anno-Modding/Mod-Library/jakobs-industrial-cities/[Addon] Industrial Cities (Jakob)/jakob-modular-factories/data/config/export/main/asset/menu.include.xml",
+    "1500011682": "/mnt/F/Anno-Modding/Mod-Library/jakobs-industrial-cities/[Addon] Industrial Cities (Jakob)/jakob-modular-factories/data/config/export/main/asset/menu.include.xml"
+  }
+}

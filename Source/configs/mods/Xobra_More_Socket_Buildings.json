@@ -1,0 +1,31 @@
+{
+  "mod_id": "Xobra_More_Socket_Buildings",
+  "source_name": "Xobra_More_Socket_Buildings",
+  "version": "1.0.10",
+  "regions": {
+    "Moderate": [
+      "1400200014",
+      "1400200015",
+      "1400200178"
+    ],
+    "Colony01": [
+      "1400200016",
+      "1400200017",
+      "1400200179"
+    ],
+    "Africa": [
+      "1400200018",
+      "1400200019"
+    ]
+  },
+  "provenance": {
+    "1400200014": "/mnt/F/Anno-Modding/Mod-Library/more-socket-buildings/data/config/export/main/asset/buildmenu.include.xml",
+    "1400200015": "/mnt/F/Anno-Modding/Mod-Library/more-socket-buildings/data/config/export/main/asset/buildmenu.include.xml",
+    "1400200016": "/mnt/F/Anno-Modding/Mod-Library/more-socket-buildings/data/config/export/main/asset/buildmenu.include.xml",
+    "1400200017": "/mnt/F/Anno-Modding/Mod-Library/more-socket-buildings/data/config/export/main/asset/buildmenu.include.xml",
+    "1400200018": "/mnt/F/Anno-Modding/Mod-Library/more-socket-buildings/data/config/export/main/asset/buildmenu.include.xml",
+    "1400200019": "/mnt/F/Anno-Modding/Mod-Library/more-socket-buildings/data/config/export/main/asset/buildmenu.include.xml",
+    "1400200178": "/mnt/F/Anno-Modding/Mod-Library/more-socket-buildings/data/config/export/main/asset/buildmenu.include.xml",
+    "1400200179": "/mnt/F/Anno-Modding/Mod-Library/more-socket-buildings/data/config/export/main/asset/buildmenu.include.xml"
+  }
+}

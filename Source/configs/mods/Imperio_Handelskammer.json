@@ -1,0 +1,29 @@
+{
+  "mod_id": "Imperio_Handelskammer",
+  "source_name": "Imperio Handelskammer",
+  "version": "1.0.6",
+  "regions": {
+    "Moderate": [
+      "2130020170"
+    ],
+    "Colony01": [
+      "2130020171"
+    ],
+    "Arctic": [
+      "2130020173"
+    ],
+    "Africa": [
+      "2130020172"
+    ],
+    "Mod2": [
+      "2130020214"
+    ]
+  },
+  "provenance": {
+    "2130020170": "/mnt/F/Anno-Modding/Mod-Library/imperio-trade-union-finchen/data/config/export/main/asset/assets.xml",
+    "2130020171": "/mnt/F/Anno-Modding/Mod-Library/imperio-trade-union-finchen/data/config/export/main/asset/assets.xml",
+    "2130020172": "/mnt/F/Anno-Modding/Mod-Library/imperio-trade-union-finchen/data/config/export/main/asset/assets.xml",
+    "2130020173": "/mnt/F/Anno-Modding/Mod-Library/imperio-trade-union-finchen/data/config/export/main/asset/assets.xml",
+    "2130020214": "/mnt/F/Anno-Modding/Mod-Library/imperio-trade-union-finchen/data/config/export/main/asset/assets.xml"
+  }
+}

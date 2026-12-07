@@ -1,0 +1,13 @@
+{
+  "mod_id": "shared_steam_boiler_khobs",
+  "source_name": "shared-steam-boiler-khobs",
+  "version": "1.0.0",
+  "regions": {
+    "Moderate": [
+      "2143506018"
+    ]
+  },
+  "provenance": {
+    "2143506018": "/mnt/F/Anno-Modding/Mod-Library/industrial-sites-modular-industries/shared-steam-boiler/data/config/export/main/asset/assets.xml"
+  }
+}

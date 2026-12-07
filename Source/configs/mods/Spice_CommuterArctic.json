@@ -1,0 +1,13 @@
+{
+  "mod_id": "Spice_CommuterArctic",
+  "source_name": "Spice_CommuterArctic",
+  "version": "1.1.2",
+  "regions": {
+    "Arctic": [
+      "8857105"
+    ]
+  },
+  "provenance": {
+    "8857105": "/mnt/F/Anno-Modding/Mod-Library/arctic-commuter-pier-spice-it-up/data/config/export/main/asset/assets.xml"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "mod_id": "JDG_02_where_is_my_bus",
+  "source_name": "JDG_02_where_is_my_bus",
+  "version": "2.0",
+  "regions": {
+    "Moderate": [
+      "2077030001",
+      "2077030002",
+      "2077030003",
+      "2077030005",
+      "2077030006",
+      "2077030401",
+      "2077030402",
+      "2100115130"
+    ]
+  },
+  "provenance": {
+    "2077030001": "/mnt/F/Anno-Modding/Mod-Library/where-is-my-bus/data/config/export/main/asset/assets.xml",
+    "2077030002": "/mnt/F/Anno-Modding/Mod-Library/where-is-my-bus/data/config/export/main/asset/assets.xml",
+    "2077030003": "/mnt/F/Anno-Modding/Mod-Library/where-is-my-bus/data/config/export/main/asset/assets.xml",
+    "2077030005": "/mnt/F/Anno-Modding/Mod-Library/where-is-my-bus/data/config/export/main/asset/assets.xml",
+    "2077030006": "/mnt/F/Anno-Modding/Mod-Library/where-is-my-bus/data/config/export/main/asset/assets.xml",
+    "2077030401": "/mnt/F/Anno-Modding/Mod-Library/where-is-my-bus/data/config/export/main/asset/assets.xml",
+    "2077030402": "/mnt/F/Anno-Modding/Mod-Library/where-is-my-bus/data/config/export/main/asset/assets.xml",
+    "2100115130": "/mnt/F/Anno-Modding/Mod-Library/where-is-my-bus/data/config/export/main/asset/assets.xml"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "mod_id": "Skyline_New_Era_MU",
+  "source_name": "Skyline_New_Era_MU",
+  "version": "1.37",
+  "regions": {
+    "Moderate": [
+      "1337504411",
+      "1337504521",
+      "1337504628",
+      "1337504735",
+      "1337504771"
+    ]
+  },
+  "provenance": {
+    "1337504411": "/mnt/F/Anno-Modding/Mod-Library/skyline-new-era-mu/data/config/export/main/asset/scrapers_buildmenu.include.xml",
+    "1337504521": "/mnt/F/Anno-Modding/Mod-Library/skyline-new-era-mu/data/config/export/main/asset/scrapers_buildmenu.include.xml",
+    "1337504628": "/mnt/F/Anno-Modding/Mod-Library/skyline-new-era-mu/data/config/export/main/asset/scrapers_buildmenu.include.xml",
+    "1337504735": "/mnt/F/Anno-Modding/Mod-Library/skyline-new-era-mu/data/config/export/main/asset/scrapers_buildmenu.include.xml",
+    "1337504771": "/mnt/F/Anno-Modding/Mod-Library/skyline-new-era-mu/data/config/export/main/asset/scrapers_buildmenu.include.xml"
+  }
+}

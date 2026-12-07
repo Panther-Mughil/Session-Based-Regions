@@ -1,0 +1,16 @@
+{
+  "mod_id": "bourse",
+  "source_name": "bourse",
+  "version": "1.2",
+  "regions": {
+    "Moderate": [
+      "600038110"
+    ],
+    "Colony01": [
+      "600038110"
+    ]
+  },
+  "provenance": {
+    "600038110": "/mnt/F/Anno-Modding/Mod-Library/bourse-stock-exchange/data/config/export/main/asset/assets.xml"
+  }
+}

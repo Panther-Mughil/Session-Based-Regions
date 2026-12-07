@@ -1,0 +1,21 @@
+{
+  "mod_id": "Taludas_HighLifeSouvenirs",
+  "source_name": "Taludas_HighLifeSouvenirs",
+  "version": "1.0.4",
+  "regions": {
+    "Moderate": [
+      "1999000059",
+      "1999002257",
+      "1999002259",
+      "1999002260",
+      "1999002262"
+    ]
+  },
+  "provenance": {
+    "1999000059": "/mnt/F/Anno-Modding/Mod-Library/high-life-souvenirs-taludas/data/config/export/main/asset/lowlifesouvenirs.include.xml",
+    "1999002257": "/mnt/F/Anno-Modding/Mod-Library/high-life-souvenirs-taludas/data/config/export/main/asset/highlifesouvenirs.include.xml",
+    "1999002259": "/mnt/F/Anno-Modding/Mod-Library/high-life-souvenirs-taludas/data/config/export/main/asset/highlifesouvenirs.include.xml",
+    "1999002260": "/mnt/F/Anno-Modding/Mod-Library/high-life-souvenirs-taludas/data/config/export/main/asset/highlifesouvenirs.include.xml",
+    "1999002262": "/mnt/F/Anno-Modding/Mod-Library/high-life-souvenirs-taludas/data/config/export/main/asset/highlifesouvenirs.include.xml"
+  }
+}

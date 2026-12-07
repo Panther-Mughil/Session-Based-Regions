@@ -1,0 +1,59 @@
+{
+  "mod_id": "lion053_Ornamental_Trains",
+  "source_name": "lion053_Ornamental_Trains",
+  "version": "1.4",
+  "regions": {
+    "Moderate": [
+      "2100115500",
+      "2100115501",
+      "2100115502",
+      "2100115508",
+      "2100115509",
+      "2100115510",
+      "2100115511",
+      "2100115512",
+      "2100115513",
+      "2100115514",
+      "2100115515"
+    ],
+    "Colony01": [
+      "2100115500",
+      "2100115501",
+      "2100115502",
+      "2100115508",
+      "2100115509",
+      "2100115510",
+      "2100115511",
+      "2100115512",
+      "2100115513",
+      "2100115514",
+      "2100115515"
+    ],
+    "Africa": [
+      "2100115500",
+      "2100115501",
+      "2100115502",
+      "2100115508",
+      "2100115509",
+      "2100115510",
+      "2100115511",
+      "2100115512",
+      "2100115513",
+      "2100115514",
+      "2100115515"
+    ]
+  },
+  "provenance": {
+    "2100115500": "/mnt/F/Anno-Modding/Mod-Library/ornamental-trains-lion053/data/config/export/main/asset/assets.xml",
+    "2100115501": "/mnt/F/Anno-Modding/Mod-Library/ornamental-trains-lion053/data/config/export/main/asset/assets.xml",
+    "2100115502": "/mnt/F/Anno-Modding/Mod-Library/ornamental-trains-lion053/data/config/export/main/asset/assets.xml",
+    "2100115508": "/mnt/F/Anno-Modding/Mod-Library/ornamental-trains-lion053/data/config/export/main/asset/assets.xml",
+    "2100115509": "/mnt/F/Anno-Modding/Mod-Library/ornamental-trains-lion053/data/config/export/main/asset/assets.xml",
+    "2100115510": "/mnt/F/Anno-Modding/Mod-Library/ornamental-trains-lion053/data/config/export/main/asset/assets.xml",
+    "2100115511": "/mnt/F/Anno-Modding/Mod-Library/ornamental-trains-lion053/data/config/export/main/asset/assets.xml",
+    "2100115512": "/mnt/F/Anno-Modding/Mod-Library/ornamental-trains-lion053/data/config/export/main/asset/assets.xml",
+    "2100115513": "/mnt/F/Anno-Modding/Mod-Library/ornamental-trains-lion053/data/config/export/main/asset/assets.xml",
+    "2100115514": "/mnt/F/Anno-Modding/Mod-Library/ornamental-trains-lion053/data/config/export/main/asset/assets.xml",
+    "2100115515": "/mnt/F/Anno-Modding/Mod-Library/ornamental-trains-lion053/data/config/export/main/asset/assets.xml"
+  }
+}

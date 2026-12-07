@@ -1,0 +1,13 @@
+{
+  "mod_id": "goulash_works_kurila",
+  "source_name": "goulash_works_kurila",
+  "version": "2.3.1",
+  "regions": {
+    "Moderate": [
+      "1500302213"
+    ]
+  },
+  "provenance": {
+    "1500302213": "/mnt/F/Anno-Modding/Mod-Library/production-works-kurila/goulash_works_kurila/data/config/export/main/asset/assets.xml"
+  }
+}

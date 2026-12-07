@@ -1,0 +1,13 @@
+{
+  "mod_id": "shared_goods_gunpowder",
+  "source_name": "shared_goods_gunpowder",
+  "version": "1.13",
+  "regions": {
+    "Mod2": [
+      "1742100698"
+    ]
+  },
+  "provenance": {
+    "1742100698": "/mnt/F/Anno-Modding/Mod-Library/production-works-kurila/shared_goods_gunpowder/data/config/export/main/asset/assets.xml"
+  }
+}

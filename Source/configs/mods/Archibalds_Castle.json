@@ -1,0 +1,19 @@
+{
+  "mod_id": "Archibalds_Castle",
+  "source_name": "Archibalds_Castle",
+  "version": "1.4.2",
+  "regions": {
+    "Moderate": [
+      "850001",
+      "850002",
+      "850039",
+      "859985"
+    ]
+  },
+  "provenance": {
+    "850001": "/mnt/F/Anno-Modding/Mod-Library/archibalds-castle/data/config/export/main/asset/assets.xml",
+    "850002": "/mnt/F/Anno-Modding/Mod-Library/archibalds-castle/data/config/export/main/asset/assets.xml",
+    "850039": "/mnt/F/Anno-Modding/Mod-Library/archibalds-castle/data/config/export/main/asset/assets.xml",
+    "859985": "/mnt/F/Anno-Modding/Mod-Library/archibalds-castle/data/config/export/main/asset/assets.xml"
+  }
+}

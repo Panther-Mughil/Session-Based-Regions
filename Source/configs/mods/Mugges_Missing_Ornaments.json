@@ -1,0 +1,13 @@
+{
+  "mod_id": "Mugges_Missing_Ornaments",
+  "source_name": "Mugges_Missing_Ornaments",
+  "version": "1.1",
+  "regions": {
+    "Moderate": [
+      "1337509145"
+    ]
+  },
+  "provenance": {
+    "1337509145": "/mnt/F/Anno-Modding/Mod-Library/mugges-missing-ornaments/data/config/export/main/asset/workers_pond_residences_functional.include.xml"
+  }
+}

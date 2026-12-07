@@ -1,0 +1,29 @@
+{
+  "mod_id": "Buildable_Monument",
+  "source_name": "Buildable Monument",
+  "version": "1.0",
+  "regions": {
+    "Moderate": [
+      "406",
+      "636",
+      "132770",
+      "1010492"
+    ],
+    "Colony01": [
+      "635",
+      "6121"
+    ],
+    "Arctic": [
+      "112689"
+    ]
+  },
+  "provenance": {
+    "406": "/mnt/F/Anno-Modding/Mod-Library/misc-buildable-monuments/data/config/export/main/asset/assets.xml",
+    "635": "/mnt/F/Anno-Modding/Mod-Library/misc-buildable-monuments/data/config/export/main/asset/assets.xml",
+    "636": "/mnt/F/Anno-Modding/Mod-Library/misc-buildable-monuments/data/config/export/main/asset/assets.xml",
+    "6121": "/mnt/F/Anno-Modding/Mod-Library/misc-buildable-monuments/data/config/export/main/asset/assets.xml",
+    "112689": "/mnt/F/Anno-Modding/Mod-Library/misc-buildable-monuments/data/config/export/main/asset/assets.xml",
+    "132770": "/mnt/F/Anno-Modding/Mod-Library/misc-buildable-monuments/data/config/export/main/asset/assets.xml",
+    "1010492": "/mnt/F/Anno-Modding/Mod-Library/misc-buildable-monuments/data/config/export/main/asset/assets.xml"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "mod_id": "gas_works",
+  "source_name": "gas_works",
+  "version": "1.1",
+  "regions": {
+    "Moderate": [
+      "601136110",
+      "601136111",
+      "601136120"
+    ]
+  },
+  "provenance": {
+    "601136110": "/mnt/F/Anno-Modding/Mod-Library/gas-works/data/config/export/main/asset/assets.xml",
+    "601136111": "/mnt/F/Anno-Modding/Mod-Library/gas-works/data/config/export/main/asset/assets.xml",
+    "601136120": "/mnt/F/Anno-Modding/Mod-Library/gas-works/data/config/export/main/asset/assets.xml"
+  }
+}

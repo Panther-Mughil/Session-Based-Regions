@@ -1,0 +1,27 @@
+{
+  "mod_id": "open_pit_mines",
+  "source_name": "open_pit_mines",
+  "version": "1.2",
+  "regions": {
+    "Moderate": [
+      "1742100163",
+      "1742100165"
+    ],
+    "Colony01": [
+      "1742100602",
+      "1742100603"
+    ],
+    "Mod2": [
+      "1742101051",
+      "1742101052"
+    ]
+  },
+  "provenance": {
+    "1742100163": "/mnt/F/Anno-Modding/Mod-Library/military-attention-logistics-and-population/[Gameplay] Open Pit Mines/data/config/export/main/asset/assets.xml",
+    "1742100165": "/mnt/F/Anno-Modding/Mod-Library/military-attention-logistics-and-population/[Gameplay] Open Pit Mines/data/config/export/main/asset/assets.xml",
+    "1742100602": "/mnt/F/Anno-Modding/Mod-Library/military-attention-logistics-and-population/[Gameplay] Open Pit Mines/data/config/export/main/asset/assets.xml",
+    "1742100603": "/mnt/F/Anno-Modding/Mod-Library/military-attention-logistics-and-population/[Gameplay] Open Pit Mines/data/config/export/main/asset/assets.xml",
+    "1742101051": "/mnt/F/Anno-Modding/Mod-Library/military-attention-logistics-and-population/[Gameplay] Open Pit Mines/data/config/export/main/asset/assets.xml",
+    "1742101052": "/mnt/F/Anno-Modding/Mod-Library/military-attention-logistics-and-population/[Gameplay] Open Pit Mines/data/config/export/main/asset/assets.xml"
+  }
+}

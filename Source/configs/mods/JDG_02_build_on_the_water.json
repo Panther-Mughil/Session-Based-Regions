@@ -1,0 +1,35 @@
+{
+  "mod_id": "JDG_02_build_on_the_water",
+  "source_name": "JDG_02_build_on_the_water",
+  "version": "2.0",
+  "regions": {
+    "Moderate": [
+      "2077020001",
+      "2077020003",
+      "2077020011"
+    ],
+    "Colony01": [
+      "2077021001",
+      "2077021011"
+    ],
+    "Arctic": [
+      "2077023001",
+      "2077023011"
+    ],
+    "Africa": [
+      "2077022001",
+      "2077022011"
+    ]
+  },
+  "provenance": {
+    "2077020001": "/mnt/F/Anno-Modding/Mod-Library/build-on-the-water/data/config/export/main/asset/assets.xml",
+    "2077020003": "/mnt/F/Anno-Modding/Mod-Library/build-on-the-water/data/config/export/main/asset/assets.xml",
+    "2077020011": "/mnt/F/Anno-Modding/Mod-Library/build-on-the-water/data/config/export/main/asset/assets.xml",
+    "2077021001": "/mnt/F/Anno-Modding/Mod-Library/build-on-the-water/data/config/export/main/asset/assets.xml",
+    "2077021011": "/mnt/F/Anno-Modding/Mod-Library/build-on-the-water/data/config/export/main/asset/assets.xml",
+    "2077022001": "/mnt/F/Anno-Modding/Mod-Library/build-on-the-water/data/config/export/main/asset/assets.xml",
+    "2077022011": "/mnt/F/Anno-Modding/Mod-Library/build-on-the-water/data/config/export/main/asset/assets.xml",
+    "2077023001": "/mnt/F/Anno-Modding/Mod-Library/build-on-the-water/data/config/export/main/asset/assets.xml",
+    "2077023011": "/mnt/F/Anno-Modding/Mod-Library/build-on-the-water/data/config/export/main/asset/assets.xml"
+  }
+}

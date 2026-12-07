@@ -1,0 +1,21 @@
+{
+  "mod_id": "Spice_OilPier",
+  "source_name": "Spice_OilPier",
+  "version": "1.1.2",
+  "regions": {
+    "Moderate": [
+      "8855080"
+    ],
+    "Colony01": [
+      "8855081"
+    ],
+    "Africa": [
+      "1440133050"
+    ]
+  },
+  "provenance": {
+    "8855080": "/mnt/F/Anno-Modding/Mod-Library/oil-pier-spice-it-up/data/config/export/main/asset/assets.xml",
+    "8855081": "/mnt/F/Anno-Modding/Mod-Library/oil-pier-spice-it-up/data/config/export/main/asset/assets.xml",
+    "1440133050": "/mnt/F/Anno-Modding/Mod-Library/oil-pier-spice-it-up/data/config/export/main/asset/assets.xml"
+  }
+}

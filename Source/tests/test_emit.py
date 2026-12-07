@@ -126,9 +126,10 @@ class EmitTest(unittest.TestCase):
         for name in ("sbr_restore.lua", "sbr_restore_creative.lua",
                      "sbr_apply.lua"):
             text = emission.outputs[f"data/script/{name}"]
+            tokens = set(re.findall(r"\d+", text))
             for guid in ("999000010", "999000011", "999000012",
                          "999000020", "999000021"):
-                self.assertNotIn(guid, text, f"{name} carries {guid}")
+                self.assertNotIn(guid, tokens, f"{name} carries {guid}")
 
     def test_assets_xml_is_well_formed(self):
         emission = self.plan()
@@ -257,7 +258,7 @@ class EmitTest(unittest.TestCase):
         marudia_block = block.split("[2001202000] = {", 1)[1].split("},", 1)[0]
         carried = {int(tok) for tok in re.findall(r"\b\d+\b", marudia_block)}
         self.assertEqual(carried, {int(g) for g in expected})
-        self.assertEqual(len(carried), 323)
+        self.assertEqual(len(carried), 1536)
         # The four genuinely unenumerated compat GUIDs stay in the policy, the
         # Oud / P. parasiticum chain is carried, and a scanned Colony01
         # addition is carried once.
@@ -288,7 +289,13 @@ class EmitTest(unittest.TestCase):
     def test_no_placeholder_guid_reaches_the_emitted_outputs(self):
         emission = self.plan()
         for rel, text in emission.outputs.items():
-            self.assertNotIn("9990000", text, rel)
+            # Match whole GUID tokens, not substrings: the real GUID
+            # 1999000010 contains "9990000" but is not a placeholder.
+            leaked = [
+                tok for tok in re.findall(r"\d+", text)
+                if tok.startswith("9990000")
+            ]
+            self.assertFalse(leaked, f"{rel} carries {leaked}")
 
     def test_the_nine_colony01_tabs_and_five_new_leaves_are_covered(self):
         preset = json.loads(
@@ -327,7 +334,7 @@ class EmitTest(unittest.TestCase):
         marudia_block = block.split("[2001202000] = {", 1)[1].split("},", 1)[0]
         carried = {int(tok) for tok in re.findall(r"\b\d+\b", marudia_block)}
         self.assertEqual(carried, {int(g) for g in expected})
-        self.assertEqual(len(carried), 323)
+        self.assertEqual(len(carried), 1536)
 
     def test_restore_items_are_the_union_of_the_emitted_hide_sets(self):
         emission = self.plan()
@@ -963,10 +970,10 @@ class EmitTest(unittest.TestCase):
         self.assertIn("local EXPECTED_HIDE_MIN = {", apply)
         self.assertIn("local EXPECTED_PROGRESSION = {", apply)
         self.assertIn("local EXPECTED_ALWAYS = {", apply)
-        self.assertIn("[2001202000] = 323,", apply)
+        self.assertIn("[2001202000] = 1536,", apply)
         self.assertIn("[2001202000] = 18,", apply)
         self.assertIn("[2001202000] = 23,", apply)
-        self.assertIn("[2001204000] = 290,", apply)
+        self.assertIn("[2001204000] = 1503,", apply)
         self.assertIn("[2001204000] = 36,", apply)
         self.assertIn("[2001204000] = 14,", apply)
         self.assertIn('gate_log(sid, "BAD-FRAGMENT", "selfcheck"', apply)
