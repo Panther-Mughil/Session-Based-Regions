@@ -81,10 +81,10 @@ DEFAULT_VANILLA_INDEX = Path("/mnt/F/Anno-Modding/Scratch/vanilla-index.json")
 
 BLOCK_START = 2001229960
 BLOCK_END = 2001229999
-# The last 50 GUIDs (2001229950-2001229999) are a shared pool. Streets Unified
-# owns the first ten: 2001229950-2001229954 are in use and 2001229955-2001229959
-# are reserved for it. SBR gets 2001229960-2001229999. A session must never be
-# allocated a Streets GUID.
+# The last 50 GUIDs (2001229950-2001229999) are a shared pool. The Streets
+# Unified component owns the first ten: 2001229950-2001229954 are in use and
+# 2001229955-2001229959 are reserved for it. SBR gets 2001229960-2001229999. A
+# session must never be allocated a Streets GUID.
 STREETS_START = 2001229950
 STREETS_END = 2001229959
 MOD_ID = "session_based_regions"

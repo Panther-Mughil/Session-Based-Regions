@@ -24,13 +24,16 @@ Session Based Regions/
     emit.py            the offline emitter (writes Mod/)
     tests/             the test suite and its fixtures
   Mod/                 the emitted mod itself (modinfo.json + data/)
+    [Component] Streets Unified/
+                       hand-placed submod: its own modinfo.json + data/
 ```
 
 `Mod/` is the finished mod, not a nested build folder. The game symlinks it as
 `mods/Session Based Regions`; the ModID stays `session_based_regions`. The
 `[Shared]` prefix is gone from the project folder, the Mod folder, the
-symlink and this document. The other `[Shared]` mods (Streets Unified, Rice)
-keep their names.
+symlink and this document. The Rice `[Shared]` mod keeps its name. Streets
+Unified now ships inside this mod as the `[Component] Streets Unified` submod
+(ModID `Streets_Unified`), loading after `session_based_regions`.
 
 ---
 
@@ -705,7 +708,10 @@ intentional skip rather than a missing item.
 **Dependency direction.** SBR is the shared library: its `ModDependencies` and
 `LoadAfterIds` are empty. Consumers such as Land of Harvests list
 `session_based_regions` in both fields. SBR never names a consumer, so there
-is no load-order cycle.
+is no load-order cycle. Its own `[Component] Streets Unified` submod (ModID
+`Streets_Unified`) lists `session_based_regions` in `LoadAfterIds`, so a
+consumer's dependency on `Streets_Unified` is satisfied by that bundled
+component.
 
 **Placeholders.** Sessions with `"placeholder": true` are not emitted unless
 `--include-placeholders` is passed. The placeholder fixtures live under
@@ -715,7 +721,8 @@ emit the fixtures for an offline inspection; the build report and every
 placeholder session's trigger name mark it explicitly.
 
 **Reserved GUID block.** The last 50 GUIDs of Panther's
-`2001200000`-`2001229999` band are a shared pool split between two mods:
+`2001200000`-`2001229999` band are a shared pool split between the
+`[Component] Streets Unified` submod and SBR itself:
 Streets Unified owns `2001229950`-`2001229959` (five in use, five reserved) and
 Session Based Regions owns `2001229960`-`2001229999`. That 40-GUID pool is
 recorded as `guid_library` in the registry and holds the **common machinery**
