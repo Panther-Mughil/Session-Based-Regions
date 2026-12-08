@@ -29,13 +29,6 @@
       "1651000371",
       "1651000372",
       "1651000381",
-      "1651000460",
-      "1651000461",
-      "1651000463",
-      "1651000465",
-      "1651000467",
-      "1651000469",
-      "1651000471",
       "1651000505",
       "1651000506",
       "1651000507",
@@ -43,24 +36,7 @@
       "1651000509",
       "1651000510",
       "1651000511",
-      "1651000512",
-      "1651000513",
-      "1651000520",
-      "1651000521",
-      "1651000522"
-    ],
-    "Africa": [
-      "1651000460",
-      "1651000461",
-      "1651000463",
-      "1651000465",
-      "1651000467",
-      "1651000469",
-      "1651000471",
-      "1651000512",
-      "1651000520",
-      "1651000521",
-      "1651000522"
+      "1651000513"
     ]
   },
   "provenance": {
@@ -78,13 +54,6 @@
     "1651000380": "/mnt/F/Anno-Modding/Mod-Library/war-effort/data/config/export/main/asset/assets - Kopie.xml",
     "1651000381": "/mnt/F/Anno-Modding/Mod-Library/war-effort/data/config/export/main/asset/assets - Kopie.xml",
     "1651000382": "/mnt/F/Anno-Modding/Mod-Library/war-effort/data/config/export/main/asset/assets - Kopie.xml",
-    "1651000460": "/mnt/F/Anno-Modding/Mod-Library/war-effort/data/config/export/main/asset/assets - Kopie.xml",
-    "1651000461": "/mnt/F/Anno-Modding/Mod-Library/war-effort/data/config/export/main/asset/assets - Kopie.xml",
-    "1651000463": "/mnt/F/Anno-Modding/Mod-Library/war-effort/data/config/export/main/asset/assets - Kopie.xml",
-    "1651000465": "/mnt/F/Anno-Modding/Mod-Library/war-effort/data/config/export/main/asset/assets - Kopie.xml",
-    "1651000467": "/mnt/F/Anno-Modding/Mod-Library/war-effort/data/config/export/main/asset/assets - Kopie.xml",
-    "1651000469": "/mnt/F/Anno-Modding/Mod-Library/war-effort/data/config/export/main/asset/assets - Kopie.xml",
-    "1651000471": "/mnt/F/Anno-Modding/Mod-Library/war-effort/data/config/export/main/asset/assets - Kopie.xml",
     "1651000505": "/mnt/F/Anno-Modding/Mod-Library/war-effort/data/config/export/main/asset/harbor.include.xml",
     "1651000506": "/mnt/F/Anno-Modding/Mod-Library/war-effort/data/config/export/main/asset/harbor.include.xml",
     "1651000507": "/mnt/F/Anno-Modding/Mod-Library/war-effort/data/config/export/main/asset/harbor.include.xml",
@@ -92,10 +61,6 @@
     "1651000509": "/mnt/F/Anno-Modding/Mod-Library/war-effort/data/config/export/main/asset/harbor.include.xml",
     "1651000510": "/mnt/F/Anno-Modding/Mod-Library/war-effort/data/config/export/main/asset/harbor.include.xml",
     "1651000511": "/mnt/F/Anno-Modding/Mod-Library/war-effort/data/config/export/main/asset/harbor.include.xml",
-    "1651000512": "/mnt/F/Anno-Modding/Mod-Library/war-effort/data/config/export/main/asset/harbor.include.xml",
-    "1651000513": "/mnt/F/Anno-Modding/Mod-Library/war-effort/data/config/export/main/asset/harbor.include.xml",
-    "1651000520": "/mnt/F/Anno-Modding/Mod-Library/war-effort/data/config/export/main/asset/harbor.include.xml",
-    "1651000521": "/mnt/F/Anno-Modding/Mod-Library/war-effort/data/config/export/main/asset/harbor.include.xml",
-    "1651000522": "/mnt/F/Anno-Modding/Mod-Library/war-effort/data/config/export/main/asset/harbor.include.xml"
+    "1651000513": "/mnt/F/Anno-Modding/Mod-Library/war-effort/data/config/export/main/asset/harbor.include.xml"
   }
 }

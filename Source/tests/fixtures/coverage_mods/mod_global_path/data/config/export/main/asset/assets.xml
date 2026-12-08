@@ -1,0 +1,9 @@
+<ModOps>
+    <!-- No GUID anchor: the selector names the list member, and the parent
+         category (Jornaleros 25000193) is found through the category tree. -->
+    <ModOp Type="add" Path="//ConstructionCategory/BuildingList/Item[Building='101254']">
+        <Item>
+            <Building>25000401</Building>
+        </Item>
+    </ModOp>
+</ModOps>

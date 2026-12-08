@@ -8,12 +8,18 @@
       "1500301002"
     ],
     "Colony01": [
-      "1500302886"
+      "1500302886",
+      "1500303342",
+      "1742004368",
+      "1999005410"
     ]
   },
   "provenance": {
     "1500301001": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3223558/[Addon] Production Works (Kurila)/jewelry_works_kurila/data/config/export/main/asset/assets.xml",
     "1500301002": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3223558/[Addon] Production Works (Kurila)/jewelry_works_kurila/data/config/export/main/asset/assets.xml",
-    "1500302886": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3223558/[Addon] Production Works (Kurila)/jewelry_works_kurila/data/config/export/main/asset/assets.xml"
+    "1500302886": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3223558/[Addon] Production Works (Kurila)/jewelry_works_kurila/data/config/export/main/asset/assets.xml",
+    "1500303342": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3223558/[Addon] Production Works (Kurila)/jewelry_works_kurila/data/config/export/main/asset/assets.xml",
+    "1742004368": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3223558/[Addon] Production Works (Kurila)/jewelry_works_kurila/data/config/export/main/asset/assets.xml",
+    "1999005410": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3223558/[Addon] Production Works (Kurila)/jewelry_works_kurila/data/config/export/main/asset/assets.xml"
   }
 }

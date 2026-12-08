@@ -26,12 +26,12 @@ MODS = ROOT / "configs" / "mods"
 SESSIONS = ROOT / "configs" / "sessions"
 OUT = ROOT.parent / "Mod"
 MENU_TOTALS = {
-    "Moderate": 1696,
-    "Colony01": 893,
-    "Arctic": 419,
-    "Africa": 761,
-    "Mod2": 569,
-    "Mod3": 307,
+    "Moderate": 1850,
+    "Colony01": 833,
+    "Arctic": 415,
+    "Africa": 685,
+    "Mod2": 291,
+    "Mod3": 127,
 }
 
 
@@ -94,75 +94,75 @@ class ModsFilesTest(unittest.TestCase):
         self.assertEqual(
             ids,
             {
-                'A_World_of_flavours', 'Antique_Ornaments', 'Archibalds_Castle', 'Arktis_Ornamente',
-                'Automotive_Industry', 'Bank_Branch', 'BigBettyOnWater', 'Buildable_Monument',
-                'Cattle_Needs_to_be_butchered', 'CheatMenu', 'City_Cobbler_aw', 'Desalination',
-                'Different_powerplants', 'DiploActions_Serp', 'DiplomacyExpansionSabotage_Serp', 'Drakkam_new_population_Merchants',
-                'Early_Research_more_Serp', 'FamTaubeLexy_NewWorldHotels', 'Farmer_School', 'Fe_Be_Ce_MU',
-                'Fire_Station_MU', 'Fishboss_Metropolic', 'Fishboss_Oldtown', 'Flag_Country',
-                'Flavours_and_spices_Vol_1_A_southern_delight', 'Gameplay_02_Combat_Overhaul_AI', 'Gameplay_Nitraria_A_saltpeter_story', 'Gas_Fracking_NW_Mortimer',
-                'Gas_Fracking_OW_Mortimer', 'Gas_Fuel_ENB_Mortimer', 'Gas_Fuel_NW_Mortimer', 'Gas_Fuel_OW_Mortimer',
-                'GoldOreMine_OW', 'Green_Energy', 'Hackner_ArcticAirshipPlatformEnhanced', 'Hackner_EnbesaMailIntegration',
-                'Hadleys_AllWorld_CommuterPiers', 'Hadleys_Hafenkraftwerke', 'Harbor_Crates', 'Historic_Harbour',
-                'Hospital_MU', 'Imperio_Handelskammer', 'Imperio_Schiffswerft_2_0', 'IndustrializedLowTierProduction',
-                'Intetsch_BBNW', 'Intetsch_LubricantneuOW', 'JDG_02_build_on_the_water', 'JDG_02_where_is_my_bus',
-                'JDG_06_quay_system_fc', 'JDG_06_quay_system_fc_2', 'JungleExpeditionOrnaments', 'LandDepot_Serp',
-                'Landflak', 'Lux_et_Industria', 'MAUG_Tagebau', 'MP_Fertilizer_OW_Enbesa',
-                'Marble_Slabs_Drakkam', 'Marketplaces_MU', 'Maug_Das_Windkraftwerk', 'Maug_Lehmgruben_bebauen',
-                'Maug_Mod_1800_1_55', 'Maug_Mod_1800_Arktis_1_35', 'Maug_Mod_1800_Arktis_Pendlerflughafen_1_01', 'Maug_Mod_1800_Atomkraftwerk_1_12',
-                'Maug_Mod_1800_Baumaterial_NW_1_01', 'Maug_Mod_1800_Enbeas_1_02', 'Maug_Mod_1800_Plastik_glasses_1_0', 'Maug_Mod_1800_Zusatzliche_Produktionsgebaude_1_4',
-                'Maug_Mod_1800_kraftwerke_1_31', 'Maug_Mod_1800_more_Oilstationen_1_21', 'Maug_Mod_1800_zierbuildings_1_90', 'Mayan_Treasures',
-                'More_Oilstations', 'Mugges_Missing_Ornaments', 'NewHorizons', 'NewWorldDocklands',
-                'Newspaper_Printing_Company_AW', 'Old_World_Cathedral', 'OrchardRework', 'Ornaments_Imperial_Cities',
-                'PamboS_ConcreteStreet', 'Pet_Needs_For_Residents', 'Police_Station_MU', 'Rails_Related_MU',
-                'RickyTaludas_OWHacienda', 'Rockefellers_Dream_MU', 'Sabotage_Serp', 'School_New_World',
-                'Skyline_New_Era_MU', 'Small_Socket_Buildings_schwubbe', 'Spice_AIShipyard', 'Spice_ArcticQuay',
-                'Spice_ArcticVariableResources', 'Spice_Cargostorage', 'Spice_CityOrnaments', 'Spice_CommuterAfrica',
+                'A_World_of_flavours', 'Archibalds_Castle', 'Arktis_Ornamente', 'Automotive_Industry',
+                'Bank_Branch', 'BigBettyOnWater', 'Buildable_Monument', 'Cattle_Needs_to_be_butchered',
+                'City_Cobbler_aw', 'Clarks_Tailoring', 'Desalination', 'Different_powerplants',
+                'DiploActions_Serp', 'DiplomacyExpansionSabotage_Serp', 'Drakkam_new_population_Merchants', 'Early_Research_more_Serp',
+                'FamTaubeLexy_NewWorldHotels', 'Farmer_School', 'Fe_Be_Ce_MU', 'Fire_Station_MU',
+                'Fishboss_Metropolic', 'Fishboss_Oldtown', 'Flavours_and_spices_Vol_1_A_southern_delight', 'Gameplay_02_Combat_Overhaul_AI',
+                'Gameplay_Nitraria_A_saltpeter_story', 'Gas_Fracking_NW_Mortimer', 'Gas_Fracking_OW_Mortimer', 'Gas_Fuel_ENB_Mortimer',
+                'Gas_Fuel_NW_Mortimer', 'Gas_Fuel_OW_Mortimer', 'GoldOreMine_OW', 'Green_Energy',
+                'Hackner_ArcticAirshipPlatformEnhanced', 'Hackner_EnbesaMailIntegration', 'Hadleys_AllWorld_CommuterPiers', 'Hadleys_Hafenkraftwerke',
+                'Harbor_Crates', 'Historic_Harbour', 'Hospital_MU', 'Immigrants_And_Their_Fields_MU',
+                'Imperio_Handelskammer', 'Imperio_Schiffswerft_2_0', 'IndustrializedLowTierProduction', 'Intetsch_BBNW',
+                'Intetsch_LubricantneuOW', 'JDG_02_build_on_the_water', 'JDG_02_where_is_my_bus', 'JDG_06_quay_system_fc',
+                'JDG_06_quay_system_fc_2', 'LandDepot_Serp', 'Landflak', 'Lux_et_Industria',
+                'MAUG_Tagebau', 'MP_Fertilizer_OW_Enbesa', 'Marble_Slabs_Drakkam', 'Marketplaces_MU',
+                'Maug_Das_Windkraftwerk', 'Maug_Lehmgruben_bebauen', 'Maug_Mod_1800_1_55', 'Maug_Mod_1800_Arktis_1_35',
+                'Maug_Mod_1800_Arktis_Pendlerflughafen_1_01', 'Maug_Mod_1800_Atomkraftwerk_1_12', 'Maug_Mod_1800_Baumaterial_NW_1_01', 'Maug_Mod_1800_Enbeas_1_02',
+                'Maug_Mod_1800_Plastik_glasses_1_0', 'Maug_Mod_1800_Zusatzliche_Produktionsgebaude_1_4', 'Maug_Mod_1800_kraftwerke_1_31', 'Maug_Mod_1800_more_Oilstationen_1_21',
+                'Maug_Mod_1800_zierbuildings_1_90', 'Mayan_Treasures', 'More_Oilstations', 'Mugges_Missing_Ornaments',
+                'NewHorizons', 'NewWorldDocklands', 'Newspaper_Printing_Company_AW', 'Old_Jacks_Rum',
+                'Old_World_Cathedral', 'OrchardRework', 'PamboS_ConcreteStreet', 'Pet_Needs_For_Residents',
+                'Police_Station_MU', 'Rails_Related_MU', 'RickyTaludas_OWHacienda', 'Rockefellers_Dream_MU',
+                'Sabotage_Serp', 'School_New_World', 'Skyline_New_Era_MU', 'Small_Socket_Buildings_schwubbe',
+                'Spice_AIShipyard', 'Spice_ArcticVariableResources', 'Spice_Cargostorage', 'Spice_CommuterAfrica',
                 'Spice_CommuterArctic', 'Spice_CommuterNewWorld', 'Spice_Docklands', 'Spice_Harborlife',
-                'Spice_OilPier', 'Spice_Palace', 'Spice_PlazaDecoration', 'Streets_Unified',
+                'Spice_OilPier', 'Spice_Palace', 'Streets_Related_MU', 'Streets_Unified',
                 'TaludasKurilaLordys_TrueJamExperience', 'Taludas_ArcticZoo', 'Taludas_ArtistasNeedTouristBuildings', 'Taludas_CoffeeTobaccoEnbesa_modio',
-                'Taludas_HighLifeSouvenirs', 'Taludas_NewWorldExpanded_Mayabeque', 'Taludas_TheWholesomeHaciendaHaul', 'Taludas_VanillaRiverSlotBuildingsNW',
-                'Taludas_VanillaRiverSlotBuildingsOW', 'Taludas_ZooMuseumBotanicalGardenInEnbesa', 'Taludas_sharedproduction_avocados', 'Tisogno_AnnoArts',
-                'Tisogno_FunnyShips', 'Tisogno_GarbageCollection', 'Tisogno_Headquarter', 'Tisogno_HoraiTourism',
+                'Taludas_ForestGlass', 'Taludas_HighLifeSouvenirs', 'Taludas_NewWorldExpanded_Mayabeque', 'Taludas_TheWholesomeHaciendaHaul',
+                'Taludas_VanillaRiverSlotBuildingsNW', 'Taludas_VanillaRiverSlotBuildingsOW', 'Taludas_ZooMuseumBotanicalGardenInEnbesa', 'Taludas_sharedproduction_avocados',
+                'Tisogno_AnnoArts', 'Tisogno_FunnyShips', 'Tisogno_GarbageCollection', 'Tisogno_Headquarter',
                 'Tisogno_Munchausen', 'Tisogno_WateringEnbesa', 'Tourists_Alternativ_Buildings_MU', 'Townhall_Monument',
                 'Trainstations_Hotels', 'WalGier_Hafengebiet_Enbesa', 'Walnut_Workshop', 'Worlds_New_Depots_MU',
                 'Xobra_More_Socket_Buildings', 'ancient_shores', 'arctic_fish_smokery_kurila', 'arctic_fishery_kurila',
-                'arctic_harbour_kurila', 'arctic_harbourmaster_kurila', 'arctic_heater_upgrade_kurila', 'arctic_mine_menu_kurila',
-                'arctic_repair_crane_kurila', 'arctic_ropes_kurila', 'biscuit_works_kurila', 'black_tea',
-                'bourse', 'buildable_residences', 'cable_works_kurila', 'central_hall',
-                'chemical_works_kurila', 'chocolate_works_kurila', 'city_bakery_aw', 'city_butcher',
-                'city_hall', 'cloth_works_kurila', 'diagonal_harbor', 'districts_dev_spike',
+                'arctic_harbour_kurila', 'arctic_harbourmaster_kurila', 'arctic_heater_upgrade_kurila', 'arctic_husky_sled_revision_kurila',
+                'arctic_mine_menu_kurila', 'arctic_repair_crane_kurila', 'arctic_ropes_kurila', 'biscuit_works_kurila',
+                'black_tea', 'bourse', 'bread_works_kurila', 'buildable_residences',
+                'cable_works_kurila', 'central_hall', 'cheese_works_kurila', 'chemical_works_kurila',
+                'chocolate_works_kurila', 'city_bakery_aw', 'city_butcher', 'city_hall',
+                'cloth_works_kurila', 'coffee_works_kurila', 'diagonal_harbor', 'districts_dev_spike',
                 'dockland_speed_kurila', 'drink_works_1_kurila', 'drink_works_2_kurila', 'dynamite_storage_kurila',
                 'early_game_kurila', 'electricity_for_new_horizons', 'enbesa_bakery_kurila', 'enbesa_car_station_kurila',
                 'enbesa_cheese_dairy_kurila', 'enbesa_food_works_kurila', 'enbesa_incense_kurila', 'enbesa_orchards_kurila',
                 'enbesa_ropes_kurila', 'farm_modules_kurila', 'fertiliser_works_kurila', 'fish_oil_plus',
-                'gas_works', 'goulash_works_kurila', 'grand_monuments', 'gymnasium_school',
-                'hadley_hafenmagazine_all_regions', 'hadley_zentralmagazin_aw_nw_ar_en', 'harbour_service_overhaul_kurila', 'horai_barrels_kurila',
-                'horai_mail_integration_kurila', 'horai_ropes_kurila', 'horai_salt_kurila', 'horai_schnapps_kurila',
-                'horai_soap_kurila', 'horai_tools_kurila', 'husky_sled_revision_kurila', 'industrial_site_trains_and_rails',
-                'industrial_sites', 'industrial_sites_quarries', 'industrial_sites_workshops', 'jakob_Nates_Windmill',
-                'jakob_alternative_needs', 'jakob_biogas', 'jakob_city_variations', 'jakob_compact_menus',
-                'jakob_diagonal_residences', 'jakob_docklands_gate', 'jakob_industrial_cities', 'jakob_modular_factories',
-                'jakob_new_world_cities', 'jakob_pescatarians', 'jakob_power_plants', 'jakob_small_post',
-                'jakob_terraced_houses', 'jewelry_works_kurila', 'job_advertisements_kurila', 'khobs_new_world_shipyard',
-                'khobs_nw_downtown', 'land_quay_street_kurila', 'lion053_Culture_Modules_as_Ornaments', 'lion053_Enbesa_Tourism',
-                'lion053_Local_Department_Variation_Knights_Castle', 'lion053_Ornamental_Residences', 'lion053_Ornamental_Trains', 'lion053_Safari_to_Old_Enbesa',
-                'lion053_downtown', 'lion053_ow_chapels', 'lion053_ow_chocolate_production', 'lion053_paper_mill_ow',
-                'liqueur_recipes_kurila', 'merge_tabs_jakob', 'military_attention', 'military_attention_legendary_ai',
-                'military_attention_pirates', 'military_attention_ships', 'mod_adjustments_early_game_kurila', 'mod_adjustments_extended_enbesa_kurila',
-                'mod_adjustments_new_docklands_kurila', 'mod_adjustments_production_works_kurila', 'mrrobert_rantian_imperium_ornaments', 'municipal_theatre',
-                'music_to_my_ears', 'national_civic_hall', 'natoncy_return_to_the_orient', 'new_world_cathedral',
-                'new_world_seat_of_power', 'nw_ropes_kurila', 'nw_steel_beams', 'open_pit_mines',
-                'orchards_kurila', 'ow_cheese_jakob', 'ow_commercial_jakob', 'ow_music_school_jakob',
-                'ow_orchard_list_kurila', 'ow_ropes_jakob', 'ow_sardines_jakob', 'ow_seafood_jakob',
-                'ow_suits_jakob', 'ow_tea_jakob', 'pineapple_luxury_good', 'post_offices',
-                'public_service_overhaul_kurila', 'queens_clocktower', 'red_tile_roof_building_variations', 'sandwich_recipes_kurila',
-                'shared_DifficultySettings_Serp', 'shared_beer_brewery_kurila', 'shared_chrome_mine_kurila', 'shared_freight_import_caoutchouc',
-                'shared_goods_gunpowder', 'shared_lubricant_works_kurila', 'shared_schnapps_kurila', 'shared_small_elevator_factory_lion053',
-                'shared_steam_boiler_khobs', 'shared_strategic_harbour', 'smoked_fish_recipes_kurila', 'sternwarte',
+                'gas_works', 'glass_works_kurila', 'goulash_works_kurila', 'grand_monuments',
+                'gymnasium_school', 'hadley_hafenmagazine_all_regions', 'hadley_zentralmagazin_aw_nw_ar_en', 'harbour_service_overhaul_kurila',
+                'horai_barrels_kurila', 'horai_mail_integration_kurila', 'horai_ropes_kurila', 'horai_salt_kurila',
+                'horai_schnapps_kurila', 'horai_soap_kurila', 'horai_tools_kurila', 'husky_sled_revision_kurila',
+                'industrial_site_trains_and_rails', 'industrial_sites', 'industrial_sites_quarries', 'industrial_sites_workshops',
+                'jakob_Nates_Windmill', 'jakob_alternative_needs', 'jakob_biogas', 'jakob_city_variations',
+                'jakob_compact_menus', 'jakob_diagonal_residences', 'jakob_docklands_gate', 'jakob_industrial_cities',
+                'jakob_modular_factories', 'jakob_new_world_cities', 'jakob_pescatarians', 'jakob_power_plants',
+                'jakob_small_post', 'jakob_terraced_houses', 'jewelry_works_kurila', 'job_advertisements_kurila',
+                'khobs_new_world_shipyard', 'khobs_nw_downtown', 'land_quay_street_kurila', 'lion053_Enbesa_Tourism',
+                'lion053_Local_Department_Variation_Knights_Castle', 'lion053_Safari_to_Old_Enbesa', 'lion053_downtown', 'lion053_ow_chapels',
+                'lion053_ow_chocolate_production', 'lion053_paper_mill_ow', 'liqueur_recipes_kurila', 'merge_tabs_jakob',
+                'military_attention', 'military_attention_legendary_ai', 'military_attention_pirates', 'military_attention_ships',
+                'mod_adjustments_early_game_kurila', 'mod_adjustments_extended_enbesa_kurila', 'mod_adjustments_new_docklands_kurila', 'mod_adjustments_production_works_kurila',
+                'municipal_theatre', 'music_to_my_ears', 'national_civic_hall', 'natoncy_return_to_the_orient',
+                'new_world_cathedral', 'new_world_seat_of_power', 'nw_ropes_kurila', 'nw_steel_beams',
+                'open_pit_mines', 'orchards_kurila', 'ow_cheese_jakob', 'ow_commercial_jakob',
+                'ow_music_school_jakob', 'ow_orchard_list_kurila', 'ow_ropes_jakob', 'ow_sardines_jakob',
+                'ow_seafood_jakob', 'ow_suits_jakob', 'ow_tea_jakob', 'pineapple_luxury_good',
+                'post_offices', 'public_service_overhaul_kurila', 'queens_clocktower', 'red_tile_roof_building_variations',
+                'sandwich_recipes_kurila', 'sausage_works_kurila', 'shared_DifficultySettings_Serp', 'shared_beer_brewery_kurila',
+                'shared_chrome_mine_kurila', 'shared_freight_import_caoutchouc', 'shared_goods_gunpowder', 'shared_lubricant_works_kurila',
+                'shared_schnapps_kurila', 'shared_small_elevator_factory_lion053', 'shared_steam_boiler_khobs', 'shared_strategic_harbour',
+                'shared_wanza_sawmill_kurila', 'smoked_fish_recipes_kurila', 'soap_works_kurila', 'sternwarte',
                 'subway_network_lion053', 'sulphur_works_kurila', 'swiss_food', 'tanning_works_kurila',
                 'tool_integration_kurila', 'uraniummine', 'votive_church', 'war_effort',
-                'white_and_cold', 'work_horse_stables',
+                'white_and_cold', 'woodworking_kurila', 'work_horse_stables',
             },
         )
 
@@ -172,12 +172,12 @@ class ModsFilesTest(unittest.TestCase):
         # regions.
         new_horizons = json.loads(
             (MODS / "NewHorizons.json").read_text(encoding="utf-8"))
-        self.assertEqual(len(new_horizons["regions"]["Mod2"]), 333)
-        self.assertEqual(len(new_horizons["regions"]["Moderate"]), 20)
+        self.assertEqual(len(new_horizons["regions"]["Mod2"]), 188)
+        self.assertEqual(len(new_horizons["regions"]["Moderate"]), 103)
         orient = json.loads(
             (MODS / "natoncy_return_to_the_orient.json").read_text(
                 encoding="utf-8"))
-        self.assertEqual(len(orient["regions"]["Mod3"]), 306)
+        self.assertEqual(len(orient["regions"]["Mod3"]), 126)
         for key in ("Moderate", "Colony01", "Arctic", "Africa", "Mod2"):
             self.assertIn(key, orient["regions"])
 
@@ -264,7 +264,8 @@ class MergeTest(unittest.TestCase):
 
     def test_removing_a_mod_file_drops_its_items(self):
         # One NewHorizons GUID in Mod2 and one in Moderate.
-        item = "25871"
+        item = json.loads(
+            (MODS / "NewHorizons.json").read_text(encoding="utf-8"))["regions"]["Mod2"][0]
         base_item = None
         new_horizons = json.loads(
             (MODS / "NewHorizons.json").read_text(encoding="utf-8"))

@@ -3,11 +3,15 @@
   "source_name": "arctic_fish_smokery_kurila",
   "version": "1.0.6",
   "regions": {
+    "Moderate": [
+      "1500302812"
+    ],
     "Arctic": [
       "1500302891"
     ]
   },
   "provenance": {
+    "1500302812": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3216423/[Addon] Extended Arctic (Kurila)/arctic_fish_smokery_kurila/data/config/export/main/asset/assets.xml",
     "1500302891": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3216423/[Addon] Extended Arctic (Kurila)/arctic_fish_smokery_kurila/data/config/export/main/asset/assets.xml"
   }
 }

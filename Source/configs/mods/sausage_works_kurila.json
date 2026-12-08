@@ -1,0 +1,13 @@
+{
+  "mod_id": "sausage_works_kurila",
+  "source_name": "sausage_works_kurila",
+  "version": "2.1",
+  "regions": {
+    "Moderate": [
+      "1500302660"
+    ]
+  },
+  "provenance": {
+    "1500302660": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3223558/[Addon] Production Works (Kurila)/sausage_works_kurila/data/config/export/main/asset/assets.xml"
+  }
+}

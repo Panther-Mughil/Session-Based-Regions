@@ -54,19 +54,6 @@
       "1337504977",
       "1337505054",
       "1337505071"
-    ],
-    "Mod2": [
-      "1337500770",
-      "1337500778",
-      "1337500780",
-      "1337504897",
-      "1337504913",
-      "1337507003",
-      "1337507004",
-      "1337507005",
-      "1337507010",
-      "1337507014",
-      "1337507018"
     ]
   },
   "provenance": {
@@ -113,12 +100,6 @@
     "1337505063": "/mnt/F/Anno-Modding/Mod-Library/worlds-new-depots-mu/data/config/export/main/asset/build_menu.include.xml",
     "1337505067": "/mnt/F/Anno-Modding/Mod-Library/worlds-new-depots-mu/data/config/export/main/asset/build_menu.include.xml",
     "1337505071": "/mnt/F/Anno-Modding/Mod-Library/worlds-new-depots-mu/data/config/export/main/asset/build_menu.include.xml",
-    "1337505075": "/mnt/F/Anno-Modding/Mod-Library/worlds-new-depots-mu/data/config/export/main/asset/build_menu.include.xml",
-    "1337507003": "/mnt/F/Anno-Modding/Mod-Library/worlds-new-depots-mu/data/config/export/main/asset/build_menu.include.xml",
-    "1337507004": "/mnt/F/Anno-Modding/Mod-Library/worlds-new-depots-mu/data/config/export/main/asset/build_menu.include.xml",
-    "1337507005": "/mnt/F/Anno-Modding/Mod-Library/worlds-new-depots-mu/data/config/export/main/asset/build_menu.include.xml",
-    "1337507010": "/mnt/F/Anno-Modding/Mod-Library/worlds-new-depots-mu/data/config/export/main/asset/build_menu.include.xml",
-    "1337507014": "/mnt/F/Anno-Modding/Mod-Library/worlds-new-depots-mu/data/config/export/main/asset/build_menu.include.xml",
-    "1337507018": "/mnt/F/Anno-Modding/Mod-Library/worlds-new-depots-mu/data/config/export/main/asset/build_menu.include.xml"
+    "1337505075": "/mnt/F/Anno-Modding/Mod-Library/worlds-new-depots-mu/data/config/export/main/asset/build_menu.include.xml"
   }
 }

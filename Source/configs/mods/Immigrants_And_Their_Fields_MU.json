@@ -1,0 +1,43 @@
+{
+  "mod_id": "Immigrants_And_Their_Fields_MU",
+  "source_name": "Immigrants_And_Their_Fields_MU",
+  "version": "1.31",
+  "regions": {
+    "Moderate": [
+      "1337502793",
+      "1337502795",
+      "1337502797",
+      "1337502799",
+      "1337502810",
+      "1337502812",
+      "1337502813",
+      "1337502817",
+      "1337502818",
+      "1337502819",
+      "1337502820",
+      "1337502821",
+      "1337502822",
+      "1337506017",
+      "1337509663",
+      "1337509686"
+    ]
+  },
+  "provenance": {
+    "1337502793": "/mnt/F/Anno-Modding/Mod-Library/immigrants-and-their-fields/[Gameplay] Immigrants_And_Their_Fields_MU/data/config/export/main/asset/immigrants_functional.include.xml",
+    "1337502795": "/mnt/F/Anno-Modding/Mod-Library/immigrants-and-their-fields/[Gameplay] Immigrants_And_Their_Fields_MU/data/config/export/main/asset/immigrants_functional.include.xml",
+    "1337502797": "/mnt/F/Anno-Modding/Mod-Library/immigrants-and-their-fields/[Gameplay] Immigrants_And_Their_Fields_MU/data/config/export/main/asset/immigrants_functional.include.xml",
+    "1337502799": "/mnt/F/Anno-Modding/Mod-Library/immigrants-and-their-fields/[Gameplay] Immigrants_And_Their_Fields_MU/data/config/export/main/asset/immigrants_functional.include.xml",
+    "1337502810": "/mnt/F/Anno-Modding/Mod-Library/immigrants-and-their-fields/[Gameplay] Immigrants_And_Their_Fields_MU/data/config/export/main/asset/immigrants_functional.include.xml",
+    "1337502812": "/mnt/F/Anno-Modding/Mod-Library/immigrants-and-their-fields/[Gameplay] Immigrants_And_Their_Fields_MU/data/config/export/main/asset/immigrants_functional.include.xml",
+    "1337502813": "/mnt/F/Anno-Modding/Mod-Library/immigrants-and-their-fields/[Gameplay] Immigrants_And_Their_Fields_MU/data/config/export/main/asset/immigrants_functional.include.xml",
+    "1337502817": "/mnt/F/Anno-Modding/Mod-Library/immigrants-and-their-fields/[Gameplay] Immigrants_And_Their_Fields_MU/data/config/export/main/asset/immigrants_functional.include.xml",
+    "1337502818": "/mnt/F/Anno-Modding/Mod-Library/immigrants-and-their-fields/[Gameplay] Immigrants_And_Their_Fields_MU/data/config/export/main/asset/immigrants_functional.include.xml",
+    "1337502819": "/mnt/F/Anno-Modding/Mod-Library/immigrants-and-their-fields/[Gameplay] Immigrants_And_Their_Fields_MU/data/config/export/main/asset/immigrants_functional.include.xml",
+    "1337502820": "/mnt/F/Anno-Modding/Mod-Library/immigrants-and-their-fields/[Gameplay] Immigrants_And_Their_Fields_MU/data/config/export/main/asset/immigrants_functional.include.xml",
+    "1337502821": "/mnt/F/Anno-Modding/Mod-Library/immigrants-and-their-fields/[Gameplay] Immigrants_And_Their_Fields_MU/data/config/export/main/asset/immigrants_functional.include.xml",
+    "1337502822": "/mnt/F/Anno-Modding/Mod-Library/immigrants-and-their-fields/[Gameplay] Immigrants_And_Their_Fields_MU/data/config/export/main/asset/immigrants_functional.include.xml",
+    "1337506017": "/mnt/F/Anno-Modding/Mod-Library/immigrants-and-their-fields/[Gameplay] Immigrants_And_Their_Fields_MU/data/config/export/main/asset/fields_and_pastures_buildmenu.include.xml",
+    "1337509663": "/mnt/F/Anno-Modding/Mod-Library/immigrants-and-their-fields/[Gameplay] Immigrants_And_Their_Fields_MU/data/config/export/main/asset/immigrants_functional.include.xml",
+    "1337509686": "/mnt/F/Anno-Modding/Mod-Library/immigrants-and-their-fields/[Gameplay] Immigrants_And_Their_Fields_MU/data/config/export/main/asset/immigrants_functional.include.xml"
+  }
+}

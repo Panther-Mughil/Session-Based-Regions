@@ -1,0 +1,8 @@
+<ModOps>
+    <!-- 25000300 is only reachable by walking Jornaleros 25000193's children. -->
+    <ModOp Type="add" GUID="25000300" Path="/Values/ConstructionCategory/BuildingList">
+        <Item>
+            <Building>25000402</Building>
+        </Item>
+    </ModOp>
+</ModOps>

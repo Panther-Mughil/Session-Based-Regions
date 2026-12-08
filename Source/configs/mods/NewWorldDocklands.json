@@ -21,20 +21,10 @@
       "1404422096",
       "1404422098",
       "1404422099",
-      "1500010080",
       "1500300059",
       "1500300071",
       "1500300072",
-      "1500300838",
-      "1500303290",
-      "1500303291",
-      "1500303292",
-      "1500303293",
-      "1500303294",
-      "1500303295",
-      "1500303296",
-      "1500303298",
-      "1500303299"
+      "1500300838"
     ],
     "Colony01": [
       "1404422060",
@@ -71,17 +61,6 @@
       "1500300059",
       "1500300072",
       "1500300838"
-    ],
-    "Mod2": [
-      "1500303290",
-      "1500303291",
-      "1500303292",
-      "1500303293",
-      "1500303294",
-      "1500303295",
-      "1500303296",
-      "1500303298",
-      "1500303299"
     ]
   },
   "provenance": {
@@ -115,15 +94,6 @@
     "1500300071": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3293951/[Gameplay] New Docklands (Kurila)/data/config/export/main/asset/assets.xml",
     "1500300072": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3293951/[Gameplay] New Docklands (Kurila)/data/config/export/main/asset/assets.xml",
     "1500300073": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3293951/[Gameplay] New Docklands (Kurila)/data/config/export/main/asset/assets.xml",
-    "1500300838": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3293951/[Gameplay] New Docklands (Kurila)/data/config/export/main/asset/assets.xml",
-    "1500303290": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3293951/[Gameplay] New Docklands (Kurila)/data/config/export/main/asset/assets.xml",
-    "1500303291": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3293951/[Gameplay] New Docklands (Kurila)/data/config/export/main/asset/assets.xml",
-    "1500303292": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3293951/[Gameplay] New Docklands (Kurila)/data/config/export/main/asset/assets.xml",
-    "1500303293": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3293951/[Gameplay] New Docklands (Kurila)/data/config/export/main/asset/assets.xml",
-    "1500303294": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3293951/[Gameplay] New Docklands (Kurila)/data/config/export/main/asset/assets.xml",
-    "1500303295": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3293951/[Gameplay] New Docklands (Kurila)/data/config/export/main/asset/assets.xml",
-    "1500303296": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3293951/[Gameplay] New Docklands (Kurila)/data/config/export/main/asset/assets.xml",
-    "1500303298": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3293951/[Gameplay] New Docklands (Kurila)/data/config/export/main/asset/assets.xml",
-    "1500303299": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3293951/[Gameplay] New Docklands (Kurila)/data/config/export/main/asset/assets.xml"
+    "1500300838": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3293951/[Gameplay] New Docklands (Kurila)/data/config/export/main/asset/assets.xml"
   }
 }

@@ -10,8 +10,6 @@
       "1400200007",
       "1400200014",
       "1400200015",
-      "1400200158",
-      "1400200159",
       "1400200171",
       "1400200175",
       "1400200178"
@@ -42,17 +40,6 @@
       "1400200173",
       "1400200177",
       "1400200180"
-    ],
-    "Mod2": [
-      "1400200158",
-      "1400200159",
-      "1400200160",
-      "1400200161",
-      "1400200162",
-      "1400200163",
-      "1400200181",
-      "1400200182",
-      "1400200183"
     ]
   },
   "provenance": {
@@ -76,12 +63,6 @@
     "1400200017": "/mnt/F/Anno-Modding/Mod-Library/more-socket-buildings/data/config/export/main/asset/buildmenu.include.xml",
     "1400200018": "/mnt/F/Anno-Modding/Mod-Library/more-socket-buildings/data/config/export/main/asset/buildmenu.include.xml",
     "1400200019": "/mnt/F/Anno-Modding/Mod-Library/more-socket-buildings/data/config/export/main/asset/buildmenu.include.xml",
-    "1400200158": "/mnt/F/Anno-Modding/Mod-Library/more-socket-buildings/data/config/export/main/asset/buildmenu.include.xml",
-    "1400200159": "/mnt/F/Anno-Modding/Mod-Library/more-socket-buildings/data/config/export/main/asset/buildmenu.include.xml",
-    "1400200160": "/mnt/F/Anno-Modding/Mod-Library/more-socket-buildings/data/config/export/main/asset/buildmenu.include.xml",
-    "1400200161": "/mnt/F/Anno-Modding/Mod-Library/more-socket-buildings/data/config/export/main/asset/buildmenu.include.xml",
-    "1400200162": "/mnt/F/Anno-Modding/Mod-Library/more-socket-buildings/data/config/export/main/asset/buildmenu.include.xml",
-    "1400200163": "/mnt/F/Anno-Modding/Mod-Library/more-socket-buildings/data/config/export/main/asset/buildmenu.include.xml",
     "1400200171": "/mnt/F/Anno-Modding/Mod-Library/more-socket-buildings/data/config/export/main/asset/buildmenu.include.xml",
     "1400200172": "/mnt/F/Anno-Modding/Mod-Library/more-socket-buildings/data/config/export/main/asset/buildmenu.include.xml",
     "1400200173": "/mnt/F/Anno-Modding/Mod-Library/more-socket-buildings/data/config/export/main/asset/buildmenu.include.xml",
@@ -91,9 +72,6 @@
     "1400200177": "/mnt/F/Anno-Modding/Mod-Library/more-socket-buildings/data/config/export/main/asset/buildmenu.include.xml",
     "1400200178": "/mnt/F/Anno-Modding/Mod-Library/more-socket-buildings/data/config/export/main/asset/buildmenu.include.xml",
     "1400200179": "/mnt/F/Anno-Modding/Mod-Library/more-socket-buildings/data/config/export/main/asset/buildmenu.include.xml",
-    "1400200180": "/mnt/F/Anno-Modding/Mod-Library/more-socket-buildings/data/config/export/main/asset/buildmenu.include.xml",
-    "1400200181": "/mnt/F/Anno-Modding/Mod-Library/more-socket-buildings/data/config/export/main/asset/buildmenu.include.xml",
-    "1400200182": "/mnt/F/Anno-Modding/Mod-Library/more-socket-buildings/data/config/export/main/asset/buildmenu.include.xml",
-    "1400200183": "/mnt/F/Anno-Modding/Mod-Library/more-socket-buildings/data/config/export/main/asset/buildmenu.include.xml"
+    "1400200180": "/mnt/F/Anno-Modding/Mod-Library/more-socket-buildings/data/config/export/main/asset/buildmenu.include.xml"
   }
 }

@@ -4,10 +4,16 @@
   "version": "2.2.1",
   "regions": {
     "Moderate": [
-      "1500301271"
+      "1010317",
+      "1404420042",
+      "1500301271",
+      "1999000005"
     ]
   },
   "provenance": {
-    "1500301271": "/mnt/F/Anno-Modding/Mod-Library/revival-of-the-low-tier-goods-kurila/sandwich_recipes_kurila/data/config/export/main/asset/assets.xml"
+    "1010317": "/mnt/F/Anno-Modding/Mod-Library/revival-of-the-low-tier-goods-kurila/sandwich_recipes_kurila/data/config/export/main/asset/assets.xml",
+    "1404420042": "/mnt/F/Anno-Modding/Mod-Library/revival-of-the-low-tier-goods-kurila/sandwich_recipes_kurila/data/config/export/main/asset/assets.xml",
+    "1500301271": "/mnt/F/Anno-Modding/Mod-Library/revival-of-the-low-tier-goods-kurila/sandwich_recipes_kurila/data/config/export/main/asset/assets.xml",
+    "1999000005": "/mnt/F/Anno-Modding/Mod-Library/revival-of-the-low-tier-goods-kurila/sandwich_recipes_kurila/data/config/export/main/asset/assets.xml"
   }
 }

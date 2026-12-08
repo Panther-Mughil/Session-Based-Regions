@@ -4,6 +4,7 @@
   "version": "2.2.1",
   "regions": {
     "Moderate": [
+      "1500302201",
       "1500302272"
     ],
     "Colony01": [
@@ -11,6 +12,7 @@
     ]
   },
   "provenance": {
+    "1500302201": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3223558/[Addon] Production Works (Kurila)/mod_adjustments_production_works_kurila/data/config/export/main/asset/assets.xml",
     "1500302272": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3223558/[Addon] Production Works (Kurila)/mod_adjustments_production_works_kurila/data/config/export/main/asset/assets.xml",
     "1500302274": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3223558/[Addon] Production Works (Kurila)/mod_adjustments_production_works_kurila/data/config/export/main/asset/assets.xml"
   }

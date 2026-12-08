@@ -1,0 +1,17 @@
+{
+  "mod_id": "glass_works_kurila",
+  "source_name": "glass_works_kurila",
+  "version": "2.1.3",
+  "regions": {
+    "Moderate": [
+      "1010304"
+    ],
+    "Colony01": [
+      "1500303345"
+    ]
+  },
+  "provenance": {
+    "1010304": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3223558/[Addon] Production Works (Kurila)/glass_works_kurila/data/config/export/main/asset/assets.xml",
+    "1500303345": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3223558/[Addon] Production Works (Kurila)/glass_works_kurila/data/config/export/main/asset/assets.xml"
+  }
+}

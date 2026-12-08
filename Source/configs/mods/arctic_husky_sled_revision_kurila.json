@@ -1,0 +1,15 @@
+{
+  "mod_id": "arctic_husky_sled_revision_kurila",
+  "source_name": "arctic_husky_sled_revision_kurila",
+  "version": "2.5.6",
+  "regions": {
+    "Arctic": [
+      "112674",
+      "1500303160"
+    ]
+  },
+  "provenance": {
+    "112674": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3216423/[Addon] Extended Arctic (Kurila)/arctic_husky_sled_revision_kurila/data/config/export/main/asset/assets.xml",
+    "1500303160": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3216423/[Addon] Extended Arctic (Kurila)/arctic_husky_sled_revision_kurila/data/config/export/main/asset/assets.xml"
+  }
+}

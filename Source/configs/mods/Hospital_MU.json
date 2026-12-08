@@ -21,11 +21,6 @@
       "1337500018",
       "1337500019",
       "1337500020"
-    ],
-    "Mod2": [
-      "1337500018",
-      "1337500019",
-      "1337507001"
     ]
   },
   "provenance": {
@@ -37,7 +32,6 @@
     "1337504401": "/mnt/F/Anno-Modding/Mod-Library/hospital-mu/data/config/export/main/asset/assets.xml",
     "1337504402": "/mnt/F/Anno-Modding/Mod-Library/hospital-mu/data/config/export/main/asset/assets.xml",
     "1337504403": "/mnt/F/Anno-Modding/Mod-Library/hospital-mu/data/config/export/main/asset/assets.xml",
-    "1337504404": "/mnt/F/Anno-Modding/Mod-Library/hospital-mu/data/config/export/main/asset/assets.xml",
-    "1337507001": "/mnt/F/Anno-Modding/Mod-Library/hospital-mu/data/config/export/main/asset/assets.xml"
+    "1337504404": "/mnt/F/Anno-Modding/Mod-Library/hospital-mu/data/config/export/main/asset/assets.xml"
   }
 }

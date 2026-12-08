@@ -73,6 +73,13 @@ DEFAULT_ASSETS = Path(
 )
 
 SELECTOR_RE = re.compile(r"(?:Category|Building)\s*=\s*['\"]?(\d+)", re.I)
+# A selector element that names a parent list entry: `Item[Building='1234']`.
+# Used to find the owning category of a ModOp that carries no GUID anchor.
+ITEM_SELECTOR_RE = re.compile(
+    r"Item\s*\[\s*(Building|Category)\s*=\s*['\"]?(\d+)", re.I
+)
+MODOP_TAG_RE = re.compile(r"<ModOp\b")
+COMMENT_RE = re.compile(r"<!--.*?-->", re.S)
 
 
 def region_path_re(keys: list[str] | tuple[str, ...]):
@@ -530,7 +537,7 @@ def load_vanilla(assets_path: Path) -> tuple[dict[str, dict], dict[str, str], di
     return categories, names, menu_regions
 
 
-def op_menu_categories(element: ET.Element, path: str) -> dict[str, list[str]]:
+def op_menu_categories(element: ET.Element, path: str) -> dict[str, dict]:
     """Region-menu subtrees carried by one ModOp, keyed by region key.
 
     Two shapes are legal and both are read:
@@ -538,19 +545,31 @@ def op_menu_categories(element: ET.Element, path: str) -> dict[str, list[str]]:
         (Return to the Orient's `merge` op);
       * the path already points at `.../RegionMenu` and the region key is a
         direct child of the ModOp (New Horizons' `add` op).
-    Only `<Category>` GUIDs are collected; pin buttons carry buildings and are
+
+    Each region entry separates `categories` (a construction tab) from
+    `ornaments` (an entry under `OrnamentsMode`). The distinction matters: a
+    vanilla ornament category can still be a construction tab in a modded
+    region, and the reverse must never put decoration into a hide set. Only
+    `<Category>` GUIDs are collected; pin buttons carry buildings and are
     ignored.
     """
-    found: dict[str, set[str]] = {}
+    found: dict[str, dict[str, set[str]]] = {}
 
     def collect(node: ET.Element, key: str) -> None:
-        bucket = found.setdefault(key, set())
-        for item in node.iter():
-            if local_name(item.tag) != "Category":
-                continue
-            value = as_digits(item.text)
-            if value:
-                bucket.add(value)
+        bucket = found.setdefault(
+            key, {"categories": set(), "ornaments": set()})
+        for child in list(node):
+            target = (
+                "ornaments"
+                if local_name(child.tag) == "OrnamentsMode"
+                else "categories"
+            )
+            for item in child.iter():
+                if local_name(item.tag) != "Category":
+                    continue
+                value = as_digits(item.text)
+                if value:
+                    bucket[target].add(value)
 
     for node in element.iter():
         if local_name(node.tag) != "RegionMenu":
@@ -564,9 +583,12 @@ def op_menu_categories(element: ET.Element, path: str) -> dict[str, list[str]]:
                 continue
             collect(child, key)
     return {
-        key: sorted(values, key=int)
-        for key, values in found.items()
-        if values
+        key: {
+            "categories": sorted(bucket["categories"], key=int),
+            "ornaments": sorted(bucket["ornaments"], key=int),
+        }
+        for key, bucket in found.items()
+        if bucket["categories"] or bucket["ornaments"]
     }
 
 
@@ -578,6 +600,11 @@ def parse_op(element: ET.Element, mod: dict, file_path: Path) -> dict:
         "type": (element.get("Type") or "").strip().lower(),
         "guid": (element.get("GUID") or "").strip(),
         "path": (element.get("Path") or "").replace("\\", "/"),
+        # A load-time condition is not evaluated here: the scanner assumes
+        # every op applies, which can only hide an item that is not present,
+        # never leave a present one unhidden. The attribute is recorded so the
+        # inventory can say how many menu ops are conditional.
+        "condition": (element.get("Condition") or "").strip(),
         "items": [],
         "assets": [],
     }
@@ -586,14 +613,39 @@ def parse_op(element: ET.Element, mod: dict, file_path: Path) -> dict:
     # list for ownership resolution.
     op["guids"] = [part.strip() for part in op["guid"].split(",") if part.strip()]
     op["menu_categories"] = op_menu_categories(element, op["path"])
+    # A bulk menu addition carries whole subtrees: `add` into `RegionMenu/<key>`
+    # with `<OrnamentsMode>`/`<CategoryMode>` children. ElementTree sees them,
+    # but they are not <Item> children, so they need their own field.
+    op["menu_tree"] = {}
     for child in list(element):
-        if local_name(child.tag) != "Item":
+        tag = local_name(child.tag)
+        if tag not in ("OrnamentsMode", "CategoryMode"):
             continue
+        values = []
         for node in child.iter():
-            tag = local_name(node.tag)
-            if tag not in ("Building", "Category"):
+            if local_name(node.tag) != "Category":
                 continue
             value = as_digits(node.text)
+            if value and value not in values:
+                values.append(value)
+        if values:
+            op["menu_tree"][tag] = values
+    for child in list(element):
+        tag = local_name(child.tag)
+        if tag == "Item":
+            for node in child.iter():
+                name = local_name(node.tag)
+                if name not in ("Building", "Category"):
+                    continue
+                value = as_digits(node.text)
+                if value:
+                    op["items"].append({"kind": name.lower(), "guid": value})
+        elif tag in ("Building", "Category"):
+            # A `merge` may carry the list value directly, without an <Item>
+            # wrapper (for example appending a category to an ornament menu
+            # entry). The loader merges the child in place, so it is a menu
+            # membership statement and must be read like one.
+            value = as_digits(child.text)
             if value:
                 op["items"].append({"kind": tag.lower(), "guid": value})
     for node in element.iter():
@@ -603,6 +655,20 @@ def parse_op(element: ET.Element, mod: dict, file_path: Path) -> dict:
         if asset is not None:
             op["assets"].append(asset)
     return op
+
+
+def _modop_lines(text: str) -> list[int]:
+    """Line number of every live `<ModOp` start tag, in document order.
+
+    ElementTree drops comments, so a commented-out ModOp is never an element;
+    mask comments first (keeping their newlines) so the line list stays aligned
+    with the elements the tree actually produced.
+    """
+    masked = COMMENT_RE.sub(
+        lambda match: re.sub(r"[^\n]", " ", match.group(0)), text
+    )
+    return [masked.count("\n", 0, match.start()) + 1
+            for match in MODOP_TAG_RE.finditer(masked)]
 
 
 def collect_ops(mods: list[dict]) -> tuple[list[dict], list[str]]:
@@ -615,15 +681,66 @@ def collect_ops(mods: list[dict]) -> tuple[list[dict], list[str]]:
             except ET.ParseError as error:
                 warnings.append(f"{path}: not valid XML ({error})")
                 continue
+            try:
+                lines = _modop_lines(path.read_text(
+                    encoding="utf-8", errors="replace"))
+            except OSError:
+                lines = []
+            index = 0
             for element in root.iter():
                 if local_name(element.tag) != "ModOp":
                     continue
-                ops.append(parse_op(element, mod, path))
+                op = parse_op(element, mod, path)
+                op["line"] = lines[index] if index < len(lines) else 0
+                index += 1
+                ops.append(op)
     return ops, warnings
 
 
 def selector_guids(path: str) -> list[str]:
     return [str(int(value)) for value in SELECTOR_RE.findall(path)]
+
+
+def item_selector_guids(path: str) -> list[str]:
+    """GUIDs named inside an `Item[...]` predicate, in either role."""
+    return [str(int(guid)) for _kind, guid in ITEM_SELECTOR_RE.findall(path)]
+
+
+def build_child_index(category_defs: dict[str, dict]) -> dict[str, list[str]]:
+    """Reverse the category tree: child GUID -> every category that lists it.
+
+    Built once per scan and kept in the context. Without it the parent lookup
+    walks every category definition for every selector, which made a full
+    Mod-Library scan take tens of minutes.
+    """
+    index: dict[str, list[str]] = {}
+    for parent, definition in category_defs.items():
+        for child in definition.get("children", ()):
+            bucket = index.setdefault(child, [])
+            if parent not in bucket:
+                bucket.append(parent)
+    return index
+
+
+def parent_categories(op: dict, ctx: dict) -> list[str]:
+    """The categories an unanchored path's selector points into.
+
+    A ModOp may target a list entry with no GUID attribute at all, for example
+    `//ConstructionCategory/BuildingList/Item[Building='500004']`. The loader
+    finds the entry wherever it is; the scanner has to name the list that holds
+    it. The predicate GUID is a list member, so every category (vanilla or
+    defined by a scanned mod) whose children include it is a parent of this op.
+    """
+    index = ctx.get("child_index")
+    if index is None:
+        index = build_child_index(ctx.get("category_defs") or {})
+        ctx["child_index"] = index
+    parents: list[str] = []
+    for guid in item_selector_guids(op["path"]):
+        for parent in index.get(guid, ()):
+            if parent not in parents:
+                parents.append(parent)
+    return parents
 
 
 def path_region(path: str, region_keys: list[str] | tuple[str, ...]) -> str | None:
@@ -744,7 +861,11 @@ def build_context(
     tier_tabs: dict[str, frozenset[str]] = {}
     for region, info in menu_regions.items():
         tier_tabs[region] = info["tier_tabs"]
-        for guid in info["categories"]:
+        # Ornament entries live under OrnamentsMode, not the building tiers.
+        # Keep them out of `cat_region` so an anchor on an ornament category is
+        # never mistaken for a construction tab; they are mapped separately in
+        # `ornament_region` below.
+        for guid in set(info["categories"]) - set(info["ornament_categories"]):
             if guid in cat_region and cat_region[guid] != region:
                 ambiguous.add(guid)
             else:
@@ -755,13 +876,16 @@ def build_context(
     # it, and vanilla tells us which of those GUIDs are ConstructionCategory
     # assets. Map only those; leaves are not categories and are ignored here.
     known_categories = set(vanilla_categories or {})
+    vanilla_ornament_roots = set()
+    for info in menu_regions.values():
+        vanilla_ornament_roots.update(info.get("ornament_categories", ()))
     for region, info in regions.items():
         # Only a vanilla region's registry list is vanilla membership. A
         # modded region's list is mod-authored, and feeding it back here would
         # let one scan change the next scan's attribution.
         if info.get("kind", "vanilla") != "vanilla":
             continue
-        for guid in info["preset_items"] & known_categories:
+        for guid in (info["preset_items"] & known_categories) - vanilla_ornament_roots:
             if guid in cat_region and cat_region[guid] != region:
                 ambiguous.add(guid)
             else:
@@ -771,6 +895,49 @@ def build_context(
             cat_region[guid] = region
             ambiguous.discard(guid)
 
+    # A tab is a tree, not a flat list: vanilla nests sub-categories inside a
+    # tier tab's `BuildingList` (Moderate ornament menus, the Hacienda menu).
+    # Walking the definition children is the only way to know that a
+    # sub-category belongs to a region; without it a mod adding a building to
+    # that sub-category looks unattributable, which is how a leaked item reaches
+    # a tester's screenshot instead of the hide set. `ornament_region` is kept
+    # apart: decoration is deliberately usable in Marudia (owner ruling), so its
+    # leaves must never enter a hide set, but the item still needs an owner to
+    # be reported as "ornament" rather than "unknown".
+    categories = vanilla_categories or {}
+    ornament_region: dict[str, str] = {}
+    ornament_ambiguous: set[str] = set()
+
+    def walk(roots: set[str]) -> set[str]:
+        found: set[str] = set()
+        stack = [guid for guid in roots if guid in categories]
+        while stack:
+            guid = stack.pop()
+            if guid in found:
+                continue
+            found.add(guid)
+            for child in categories[guid]["children"]:
+                if child in categories and child not in found:
+                    stack.append(child)
+        return found
+
+    for region, info in menu_regions.items():
+        ornament_roots = set(info.get("ornament_categories", ()))
+        build_roots = set(info.get("categories", ())) - ornament_roots
+        build_roots |= set(info.get("tier_tabs", ()))
+        for guid in walk(ornament_roots):
+            if guid in ornament_region and ornament_region[guid] != region:
+                ornament_ambiguous.add(guid)
+            else:
+                ornament_region[guid] = region
+        for guid in walk(build_roots):
+            if guid in cat_region and cat_region[guid] != region:
+                ambiguous.add(guid)
+            else:
+                cat_region[guid] = region
+    for guid in ornament_ambiguous:
+        ornament_region.pop(guid, None)
+
     return {
         "sessions": sessions,
         "session_by_guid": session_by_guid,
@@ -779,6 +946,10 @@ def build_context(
         "cat_region": cat_region,
         "ambiguous": ambiguous,
         "tier_tabs": tier_tabs,
+        # Every category reachable from an OrnamentsMode root, and the region
+        # whose ornament menu names it. Recorded but never hidden.
+        "ornament_region": ornament_region,
+        "vanilla_categories": vanilla_categories or {},
         # Vanilla ornament categories per region; extended by
         # collect_ornament_categories() with the mods' own ornament tabs.
         "ornament_categories": {
@@ -811,17 +982,21 @@ def attach_modded_menus(ops: list[dict], ctx: dict) -> dict[str, frozenset[str]]
         if info.get("kind") != "modded" or not info.get("source_mod"):
             continue
         found: set[str] = set()
+        found_ornaments: set[str] = set()
         for op in ops:
             if op.get("package_mod") != info["source_mod"]:
                 continue
             if op["type"] not in ADD_TYPES and op["type"] not in REMOVE_TYPES:
                 continue
-            menu_categories = op.get("menu_categories", {}).get(key, [])
-            if menu_categories:
+            menu = op.get("menu_categories", {}).get(key) or {}
+            menu_categories = menu.get("categories", [])
+            menu_ornaments = menu.get("ornaments", [])
+            if menu_categories or menu_ornaments:
                 ctx.setdefault("modded_menu_files", {}).setdefault(
                     key, op["file"]
                 )
             found.update(menu_categories)
+            found_ornaments.update(menu_ornaments)
             if (
                 op["type"] in ADD_TYPES
                 and "constructionmenu" in op["path"].lower()
@@ -832,10 +1007,19 @@ def attach_modded_menus(ops: list[dict], ctx: dict) -> dict[str, frozenset[str]]
                 )
                 for item in op["items"]:
                     if item["kind"] == "category":
-                        found.add(item["guid"])
+                        if "ornamentsmode" in op["path"].lower():
+                            found_ornaments.add(item["guid"])
+                        else:
+                            found.add(item["guid"])
         categories[key] = frozenset(sorted(found, key=int))
         for guid in categories[key]:
             owner[guid] = key
+        # A modded region's own ornament tabs are decoration, exactly like a
+        # vanilla region's: recorded with an owner so a later op can be
+        # attributed, but never expanded into the construction menu.
+        for guid in found_ornaments:
+            if guid not in categories[key]:
+                ctx["ornament_region"][guid] = key
     ctx["modded_menu_categories"] = categories
     ctx["menu_category_owner"] = owner
     for guid, key in owner.items():
@@ -874,10 +1058,26 @@ def anchor_owners(op: dict, ctx: dict) -> list[tuple[str, str]]:
             owner = ("session", ctx["session_categories"][guid]["session_guid"])
         elif guid in ctx["cat_region"] and guid not in ctx["ambiguous"]:
             owner = ("region", ctx["cat_region"][guid])
+        elif guid in ctx.get("ornament_region", {}):
+            owner = ("region", ctx["ornament_region"][guid])
         else:
             continue
         if owner not in owners:
             owners.append(owner)
+    if not owners:
+        # No GUID anchor: the path's `Item[...]` predicate names a list member,
+        # so the categories that hold it are this op's real parents.
+        for guid in parent_categories(op, ctx):
+            if guid in ctx["session_categories"]:
+                owner = ("session", ctx["session_categories"][guid]["session_guid"])
+            elif guid in ctx["cat_region"] and guid not in ctx["ambiguous"]:
+                owner = ("region", ctx["cat_region"][guid])
+            elif guid in ctx.get("ornament_region", {}):
+                owner = ("region", ctx["ornament_region"][guid])
+            else:
+                continue
+            if owner not in owners:
+                owners.append(owner)
     return owners
 
 
@@ -936,6 +1136,10 @@ def collect_ornament_categories(ops: list[dict], ctx: dict) -> set[str]:
     ornament: set[str] = set()
     for guids in ctx.get("ornament_categories", {}).values():
         ornament.update(guids)
+    # The sub-categories of an ornament tab are decoration too. The closure in
+    # build_context already walked them; include the whole subtree so a mod
+    # adding a fence to a vanilla ornament sub-tab is recognised as ornament.
+    ornament.update(ctx.get("ornament_region", {}))
 
     changed = True
     while changed:
@@ -961,6 +1165,17 @@ def collect_ornament_categories(ops: list[dict], ctx: dict) -> set[str]:
                 if item["guid"] not in ornament:
                     ornament.add(item["guid"])
                     changed = True
+    changed = True
+    while changed:
+        changed = False
+        for guid in list(ornament):
+            for child in (ctx.get("vanilla_categories", {}).get(guid) or {}).get(
+                "children", ()
+            ):
+                if child in ctx.get("vanilla_categories", {}) and child not in ornament:
+                    ornament.add(child)
+                    changed = True
+    ctx["ornament_all"] = ornament
     return ornament
 
 
@@ -1063,6 +1278,84 @@ def _owner_label(owner: tuple[str, str]) -> str:
     return f"session {owner[1]}" if owner[0] == "session" else f"region {owner[1]}"
 
 
+# Every cause a menu addition can end up unattributed with, and why it is not
+# a miss. `unknown` and `non_category_anchor` are *not* here: they mean the
+# scanner could not explain the addition, so the coverage test fails on them.
+EXCLUDED_CAUSES = {
+    "ornament": (
+        "decoration; the owner's ruling keeps ornaments usable in every region, "
+        "so it is recorded but never hidden"
+    ),
+    "unreferenced_category": (
+        "a ConstructionCategory asset that no ModOp inserts into any menu, so it "
+        "renders nowhere (often a residence skin category)"
+    ),
+    "dead_anchor": (
+        "the ModOp's GUID anchor and path predicates name no asset in vanilla or "
+        "in any scanned mod, so the loader's op does nothing"
+    ),
+    "category_outside_menu": (
+        "the target category exists but is not reachable from any region's "
+        "ConstructionMenu (for example the Industrial Zone menu), so it is not a "
+        "region build tab"
+    ),
+    "orphaned_category": (
+        "the target category is defined by a scanned mod but its own insertion "
+        "names a parent that does not exist, so neither it nor its leaves render"
+    ),
+    "conditional": (
+        "the op carries a load-time Condition; the scanner assumes it applies, "
+        "and a condition can only add an over-hide, never a miss"
+    ),
+}
+
+
+def coverage_violations(result: dict, allowed: set[str] | None = None) -> list[dict]:
+    """Unattributable construction-menu additions the scanner cannot explain.
+
+    This is the coverage guarantee the test suite enforces: every entry in
+    `unattributed` must name a cause in `EXCLUDED_CAUSES` (a miss the scanner
+    deliberately does not model, with a written reason). Anything else is a
+    scanner gap and must fail the suite, not reach a tester as a screenshot.
+    """
+    allowed = set(EXCLUDED_CAUSES) if allowed is None else set(allowed)
+    return [
+        record
+        for record in result.get("unattributed", [])
+        if record["cause"] not in allowed
+    ]
+
+
+def _classify_miss(op: dict, guid: str, kind: str, ctx: dict) -> str:
+    """Name the cause of one unattributed construction-menu addition."""
+    candidates = list(op.get("guids") or ([op["guid"]] if op["guid"] else []))
+    if not candidates:
+        candidates = selector_guids(op["path"])
+    parents = parent_categories(op, ctx)
+    ornament = ctx.get("ornament_all", set())
+    if guid in ornament or any(c in ornament for c in candidates + parents):
+        return "ornament"
+    if op.get("condition"):
+        return "conditional"
+    # A category definition is a menu addition only when another op actually
+    # puts it into a menu. Nothing does for an unreferenced one.
+    if kind == "category" and guid not in ctx.get("mentioned_guids", ()):
+        return "unreferenced_category"
+    known = ctx.get("known_guids", set())
+    if not (set(candidates) & known):
+        return "dead_anchor"
+    definitions = ctx.get("category_defs") or {}
+    mod_defs = ctx.get("mod_categories", {})
+    if any(candidate in mod_defs for candidate in candidates):
+        return "orphaned_category"
+    if any(
+        candidate in definitions or candidate in ctx.get("vanilla_categories", {})
+        for candidate in candidates
+    ):
+        return "category_outside_menu"
+    return "non_category_anchor"
+
+
 def _menu_addition_reason(op: dict, owner: tuple[str, str]) -> str:
     """A reason that names the target tab and the region it belongs to.
 
@@ -1144,6 +1437,7 @@ def expand_and_attribute(seeds: list[dict], definitions: dict[str, dict],
             "owner": owner[1],
             "source_mod": entry["source_mod"],
             "source_file": entry.get("source_file", ""),
+            "ornament": bool(entry.get("ornament")),
             "reason": entry["reason"],
         }
         details.append(record)
@@ -1179,6 +1473,155 @@ def expand_and_attribute(seeds: list[dict], definitions: dict[str, dict],
                     }
                 )
     return session_sets, base_sets, details
+
+
+def resolve_category_graph(ops: list[dict], definitions: dict[str, dict],
+                           ctx: dict) -> None:
+    """Make category ownership and category children follow the mods' own ops.
+
+    A category definition asset lists only what the author wrote inline. Real
+    menus grow afterwards: an op adds a tab to `RegionMenu/<key>/OrnamentsMode`,
+    a later op adds a sub-category to that tab's `BuildingList`, and a third op
+    fills the sub-category with buildings. The scanner used to know only the
+    definition asset, so the sub-category and everything below it looked
+    unattributable - the leak that reaches a tester's screenshot.
+
+    This pass walks every menu-writing op to a fixpoint:
+
+      * an item that is a known `ConstructionCategory` is added as a child of
+        the list it is inserted into, so expansion reaches its leaves;
+      * that item inherits the list's owner (a region, or a session), and its
+        decoration status when the list is an ornament menu.
+
+    Only a list whose owner is already known propagates an owner, so a
+    third-party mod with a dead parent stays visibly unattributed instead of
+    being guessed into a region.
+    """
+    category_defs = ctx["category_defs"]
+    child_index = ctx.setdefault("child_index", build_child_index(category_defs))
+    child_sets: dict[str, set[str]] = {
+        parent: set(definition.get("children", ()))
+        for parent, definition in category_defs.items()
+    }
+    cat_region = ctx["cat_region"]
+    ornament_region = ctx["ornament_region"]
+    ambiguous = ctx["ambiguous"]
+
+    def owner_of(guid: str) -> tuple[str, str] | None:
+        if guid in ctx["session_categories"]:
+            return ("session", ctx["session_categories"][guid]["session_guid"])
+        if guid in cat_region and guid not in ambiguous:
+            return ("region", cat_region[guid])
+        if guid in ornament_region:
+            return ("region", ornament_region[guid])
+        return None
+
+    # A category two menus claim is never assigned again. Popping the first
+    # claim and letting the next op re-add it made the fixpoint oscillate for
+    # thousands of passes; a blocked set is monotone and terminates.
+    blocked: set[str] = set()
+
+    def assign(guid: str, owner: tuple[str, str], ornament: bool) -> bool:
+        if owner[0] != "region" or guid in blocked:
+            return False
+        region = owner[1]
+        if ornament:
+            if guid in cat_region and cat_region[guid] != region:
+                blocked.add(guid)
+                return False
+            if guid in ornament_region and ornament_region[guid] != region:
+                blocked.add(guid)
+                return False
+            if guid not in ornament_region:
+                ornament_region[guid] = region
+                return True
+            return False
+        if guid in cat_region and cat_region[guid] != region:
+            ambiguous.add(guid)
+            blocked.add(guid)
+            return False
+        if guid in ornament_region:
+            return False
+        if guid not in cat_region:
+            cat_region[guid] = region
+            return True
+        return False
+
+    changed = True
+    while changed:
+        changed = False
+        for op in ops:
+            if op["type"] not in MENU_WRITE_TYPES:
+                continue
+            path = op["path"].lower()
+            if not (
+                "constructioncategory" in path
+                or "categorymode" in path
+                or "ornamentsmode" in path
+                or "regionmenu" in path
+            ):
+                continue
+            # A bulk `RegionMenu/<key>` addition names the tab categories
+            # directly in its subtree; those tabs are region roots.
+            tree = op.get("menu_tree") or {}
+            if tree:
+                tree_region = path_region(op["path"], ctx["region_keys"])
+                if tree_region:
+                    for mode, guids in tree.items():
+                        for guid in guids:
+                            if guid not in category_defs:
+                                continue
+                            if assign(
+                                guid,
+                                ("region", tree_region),
+                                mode == "OrnamentsMode",
+                            ):
+                                changed = True
+            targets: list[str] = []
+            for guid in op.get("guids") or []:
+                if guid in category_defs and guid not in targets:
+                    targets.append(guid)
+            if not targets:
+                # Only an unanchored path is positioned by its selector; the
+                # selector's parent list is the real destination.
+                for guid in selector_guids(op["path"]):
+                    if guid in category_defs and guid not in targets:
+                        targets.append(guid)
+            if not targets:
+                for guid in parent_categories(op, ctx):
+                    if guid not in targets:
+                        targets.append(guid)
+            if not targets:
+                continue
+            ornament = "ornamentsmode" in path or any(
+                guid in ornament_region for guid in targets
+            )
+            owner = None
+            for guid in targets:
+                owner = owner_of(guid)
+                if owner is not None:
+                    break
+            if owner is None:
+                continue
+            for item in op["items"]:
+                guid = item["guid"]
+                if guid not in category_defs or guid in targets:
+                    continue
+                for parent in targets:
+                    definition = category_defs.get(parent)
+                    if definition is None:
+                        continue
+                    known = child_sets.setdefault(
+                        parent, set(definition.get("children", ())))
+                    if guid not in known:
+                        definition["children"].append(guid)
+                        known.add(guid)
+                        bucket = child_index.setdefault(guid, [])
+                        if parent not in bucket:
+                            bucket.append(parent)
+                        changed = True
+                if owner_of(guid) is None and assign(guid, owner, ornament):
+                    changed = True
 
 
 def attribute(ops: list[dict], definitions: dict[str, dict],
@@ -1221,12 +1664,30 @@ def attribute(ops: list[dict], definitions: dict[str, dict],
             continue
         region = resolve_region(op, ctx)
         anchor = anchor_owner(op, ctx)
-        op_ornament = "ornamentsmode" in op["path"].lower()
-        if not op_ornament:
-            candidates = list(
-                op.get("guids") or ([op["guid"]] if op["guid"] else []))
-            candidates.extend(selector_guids(op["path"]))
-            op_ornament = any(guid in ornament for guid in candidates)
+        path_ornament = "ornamentsmode" in op["path"].lower()
+        candidates = list(
+            op.get("guids") or ([op["guid"]] if op["guid"] else []))
+        candidates.extend(selector_guids(op["path"]))
+        # Decoration is decided by where the thing ends up, not by what it sits
+        # next to. A category inserted into a building tier is a construction
+        # tab even when its definition asset was anchored on an ornament entry;
+        # an item added inside an ornament-only category is decoration.
+        def ornament_flag(guid: str) -> bool:
+            return path_ornament or (
+                guid in ornament and guid not in ctx["cat_region"]
+            )
+
+        # A GUID anchor names the destination list, so it decides. Only an op
+        # with no anchor (a bare selector path) falls back to the selector: a
+        # post office inserted next to `sa obrero architecture` is still in the
+        # New World tier tab, and the selector must not taint it.
+        anchors = [g for g in (op.get("guids") or []) if g]
+        if anchors:
+            op_ornament = path_ornament or any(
+                ornament_flag(g) for g in anchors)
+        else:
+            op_ornament = path_ornament or any(
+                ornament_flag(g) for g in parent_categories(op, ctx))
 
         if op["type"] in REMOVE_TYPES:
             if anchor is not None or region is not None:
@@ -1239,6 +1700,29 @@ def attribute(ops: list[dict], definitions: dict[str, dict],
                     }
                 )
             continue
+
+        # A bulk menu addition lists its new tabs inside the subtree, not as
+        # <Item> children. Seed them so the tab's definition expands and, for
+        # OrnamentsMode, so its leaves stay recorded as decoration.
+        for mode, guids in (op.get("menu_tree") or {}).items():
+            tree_owner = region
+            if tree_owner is None:
+                continue
+            for guid in guids:
+                seeds.append(
+                    {
+                        "guid": guid,
+                        "owner": ("region", tree_owner),
+                        "source_mod": op["package_mod"],
+                        "source_file": op["file"],
+                        "dedupe": "owner",
+                        "ornament": mode == "OrnamentsMode",
+                        "reason": (
+                            f"added a new tab to the menu of "
+                            f"{_owner_label(('region', tree_owner))}"
+                        ),
+                    }
+                )
 
         for asset in op["assets"]:
             menu_region = ctx["menu_category_owner"].get(asset["guid"])
@@ -1255,7 +1739,7 @@ def attribute(ops: list[dict], definitions: dict[str, dict],
                     "owner": owner,
                     "source_mod": op["package_mod"],
                     "source_file": op["file"],
-                    "ornament": op_ornament or asset["guid"] in ornament,
+                    "ornament": ornament_flag(asset["guid"]),
                     "reason": (
                         f"defined a new construction category in {_owner_label(owner)}"
                     ),
@@ -1283,7 +1767,7 @@ def attribute(ops: list[dict], definitions: dict[str, dict],
                         # category is also defined in another region's menu
                         # (a category can be appended to two tier lists).
                         "dedupe": "owner",
-                        "ornament": op_ornament or item["guid"] in ornament,
+                        "ornament": op_ornament or ornament_flag(item["guid"]),
                         "reason": (
                             f"added a new tab to the menu of {_owner_label(owner)}"
                         ),
@@ -1328,33 +1812,59 @@ def attribute(ops: list[dict], definitions: dict[str, dict],
                         "dedupe": (
                             "owner" if _inserts_into_building_list(op) else "global"
                         ),
-                        "ornament": op_ornament or item["guid"] in ornament,
+                        "ornament": op_ornament or ornament_flag(item["guid"]),
                         "reason": _menu_addition_reason(op, owner),
                     }
                 )
 
     result = seed_result(seeds, definitions, vanilla_categories, names, ctx)
     attributed = {record["guid"] for record in result[2]}
+    unattributed: list[dict] = []
     for op, guid, kind in deferred:
         if guid in attributed:
             continue
+        if kind == "category" and guid in ctx.get("inserted_categories", ()):
+            # The op that inserts this category into a menu is the record that
+            # matters; reporting the definition too would double-count one
+            # asset under two causes.
+            continue
+        cause = _classify_miss(op, guid, kind, ctx)
+        definition = definitions.get(guid) or vanilla_categories.get(guid) or {}
+        unattributed.append(
+            {
+                "cause": cause,
+                "guid": guid,
+                "name": definition.get("name") or names.get(guid, ""),
+                "kind": kind,
+                "mod_id": op["package_mod"],
+                "file": op["file"],
+                "line": op.get("line", 0),
+                "op_type": op["type"],
+                "path": op["path"],
+                "condition": op.get("condition", ""),
+            }
+        )
+        if cause in EXCLUDED_CAUSES:
+            continue
         where = op["path"] or "(no path)"
+        a = f"{op['file']}:{op.get('line', 0)}"
         if kind == "category":
             warnings.append(
-                f"{op['file']}: could not place new category {guid} from "
+                f"{a}: could not place new category {guid} from "
                 f"{op['mod_id']} (anchor {op['guid'] or '-'}, path {where})"
             )
         elif kind == "tab":
             warnings.append(
-                f"{op['file']}: could not place new tab {guid} from "
+                f"{a}: could not place new tab {guid} from "
                 f"{op['mod_id']} (anchor {op['guid'] or '-'}, path {where})"
             )
         else:
             warnings.append(
-                f"{op['file']}: item {guid} added by {op['mod_id']} could not be "
-                f"attributed to a registered session or region (path {where})"
+                f"{a}: item {guid} added by {op['mod_id']} could not be "
+                f"attributed to a registered session or region "
+                f"(cause {cause}, path {where})"
             )
-    return result, removed, warnings
+    return result, removed, warnings, unattributed
 
 
 def seed_result(seeds, definitions, vanilla_categories, names, ctx):
@@ -1430,7 +1940,38 @@ def scan(
 
     ctx = build_context(registry, menu_regions, vanilla_categories, cache)
     attach_modded_menus(ops, ctx)
-    (session_sets, base_sets, details), removed, attribute_warnings = attribute(
+    # Everything a ModOp can legitimately name, for the miss classifier: the
+    # vanilla asset index, every category a scanned mod defines, and every
+    # category already placed in a menu. `mentioned_guids` is what op content
+    # (not an anchor) points at, so a category no op ever inserts is known to
+    # be unreferenced rather than misplaced.
+    ctx["category_defs"] = dict(vanilla_categories)
+    ctx["category_defs"].update(definitions)
+    ctx["mod_categories"] = set(definitions)
+    ctx["child_index"] = build_child_index(ctx["category_defs"])
+    mentioned: set[str] = set()
+    inserted_categories: set[str] = set()
+    for op in ops:
+        for item in op["items"]:
+            mentioned.add(item["guid"])
+            # A category is often referenced with a <Building> tag inside a
+            # `BuildingList` (vanilla does exactly this), so membership is
+            # decided by what the GUID is, not by the tag that names it.
+            if item["guid"] in definitions:
+                inserted_categories.add(item["guid"])
+    ctx["mentioned_guids"] = mentioned
+    ctx["inserted_categories"] = inserted_categories
+    # Grow ownership and the category tree through the mods' own menu ops
+    # before anything is anchored, so a nested tab reaches its leaves.
+    resolve_category_graph(ops, definitions, ctx)
+    ctx["known_guids"] = (
+        set(names)
+        | set(definitions)
+        | set(ctx["cat_region"])
+        | set(ctx.get("ornament_region", {}))
+        | set(ctx["session_categories"])
+    )
+    (session_sets, base_sets, details), removed, attribute_warnings, unattributed = attribute(
         ops, definitions, vanilla_categories, names, ctx
     )
 
@@ -1533,6 +2074,7 @@ def scan(
         "regions": regions_out,
         "sessions": sessions_out,
         "removed": removed,
+        "unattributed": unattributed,
         "warnings": warnings,
         "details": details,
     }
@@ -1868,6 +2410,20 @@ def render_report(result: dict, registry_path: str | None) -> str:
     if result["removed"]:
         out.append(f"removals seen (not applied; locking an extra item is harmless): "
                    f"{len(result['removed'])}")
+    unattributed = result.get("unattributed", [])
+    out.append(f"unattributed construction-menu items: {len(unattributed)}")
+    grouped: dict[str, list[dict]] = {}
+    for record in unattributed:
+        grouped.setdefault(record["cause"], []).append(record)
+    for cause in sorted(grouped):
+        records = grouped[cause]
+        example = records[0]
+        reason = EXCLUDED_CAUSES.get(cause, "NOT EXPLAINED - coverage test must fail")
+        out.append(f"  {cause}: {len(records)} - {reason}")
+        out.append(
+            f"    e.g. {example['name'] or '(unnamed)'} ({example['guid']}) "
+            f"from {example['mod_id']} at {example['file']}:{example['line']}"
+        )
     out.append(f"warnings: {len(result['warnings'])}")
     for warning in result["warnings"]:
         out.append(f"  - {warning}")

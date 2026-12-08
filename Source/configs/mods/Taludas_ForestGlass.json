@@ -1,0 +1,15 @@
+{
+  "mod_id": "Taludas_ForestGlass",
+  "source_name": "Taludas_ForestGlass",
+  "version": "2.0.2",
+  "regions": {
+    "Moderate": [
+      "1010266",
+      "1999002232"
+    ]
+  },
+  "provenance": {
+    "1010266": "/mnt/F/Anno-Modding/Mod-Library/forest-glass-taludas/data/config/export/main/asset/assets.xml",
+    "1999002232": "/mnt/F/Anno-Modding/Mod-Library/forest-glass-taludas/data/config/export/main/asset/assets.xml"
+  }
+}

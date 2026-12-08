@@ -21,11 +21,6 @@
       "1337500001",
       "1337500002",
       "1337500006"
-    ],
-    "Mod2": [
-      "1337500001",
-      "1337500002",
-      "1337507002"
     ]
   },
   "provenance": {
@@ -37,7 +32,6 @@
     "1337504406": "/mnt/F/Anno-Modding/Mod-Library/police-station-mu/data/config/export/main/asset/assets.xml",
     "1337504407": "/mnt/F/Anno-Modding/Mod-Library/police-station-mu/data/config/export/main/asset/assets.xml",
     "1337504408": "/mnt/F/Anno-Modding/Mod-Library/police-station-mu/data/config/export/main/asset/assets.xml",
-    "1337504409": "/mnt/F/Anno-Modding/Mod-Library/police-station-mu/data/config/export/main/asset/assets.xml",
-    "1337507002": "/mnt/F/Anno-Modding/Mod-Library/police-station-mu/data/config/export/main/asset/assets.xml"
+    "1337504409": "/mnt/F/Anno-Modding/Mod-Library/police-station-mu/data/config/export/main/asset/assets.xml"
   }
 }

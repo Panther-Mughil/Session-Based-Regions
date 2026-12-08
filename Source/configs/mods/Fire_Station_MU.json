@@ -25,11 +25,6 @@
       "1337500011",
       "1337500012",
       "1337500013"
-    ],
-    "Mod2": [
-      "1337500011",
-      "1337500012",
-      "1337506999"
     ]
   },
   "provenance": {
@@ -45,7 +40,6 @@
     "1337504396": "/mnt/F/Anno-Modding/Mod-Library/fire-station-mu/data/config/export/main/asset/assets.xml",
     "1337504397": "/mnt/F/Anno-Modding/Mod-Library/fire-station-mu/data/config/export/main/asset/assets.xml",
     "1337504399": "/mnt/F/Anno-Modding/Mod-Library/fire-station-mu/data/config/export/main/asset/assets.xml",
-    "1337504400": "/mnt/F/Anno-Modding/Mod-Library/fire-station-mu/data/config/export/main/asset/assets.xml",
-    "1337506999": "/mnt/F/Anno-Modding/Mod-Library/fire-station-mu/data/config/export/main/asset/assets.xml"
+    "1337504400": "/mnt/F/Anno-Modding/Mod-Library/fire-station-mu/data/config/export/main/asset/assets.xml"
   }
 }

@@ -4,10 +4,12 @@
   "version": "2.2",
   "regions": {
     "Moderate": [
-      "1404422310"
+      "1404422310",
+      "1404423065"
     ]
   },
   "provenance": {
-    "1404422310": "/mnt/F/Anno-Modding/Mod-Library/cattle-need-to-be-butchered-kurila/data/config/export/main/asset/assets.xml"
+    "1404422310": "/mnt/F/Anno-Modding/Mod-Library/cattle-need-to-be-butchered-kurila/data/config/export/main/asset/assets.xml",
+    "1404423065": "/mnt/F/Anno-Modding/Mod-Library/cattle-need-to-be-butchered-kurila/data/config/export/main/asset/assets.xml"
   }
 }

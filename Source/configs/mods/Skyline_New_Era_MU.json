@@ -4,6 +4,11 @@
   "version": "1.37",
   "regions": {
     "Moderate": [
+      "1337500375",
+      "1337500387",
+      "1337500594",
+      "1337500696",
+      "1337500733",
       "1337504411",
       "1337504521",
       "1337504628",
@@ -12,6 +17,11 @@
     ]
   },
   "provenance": {
+    "1337500375": "/mnt/F/Anno-Modding/Mod-Library/skyline-new-era-mu/data/config/export/main/asset/scrapers_buildmenu.include.xml",
+    "1337500387": "/mnt/F/Anno-Modding/Mod-Library/skyline-new-era-mu/data/config/export/main/asset/scrapers_buildmenu.include.xml",
+    "1337500594": "/mnt/F/Anno-Modding/Mod-Library/skyline-new-era-mu/data/config/export/main/asset/scrapers_buildmenu.include.xml",
+    "1337500696": "/mnt/F/Anno-Modding/Mod-Library/skyline-new-era-mu/data/config/export/main/asset/scrapers_buildmenu.include.xml",
+    "1337500733": "/mnt/F/Anno-Modding/Mod-Library/skyline-new-era-mu/data/config/export/main/asset/scrapers_buildmenu.include.xml",
     "1337504411": "/mnt/F/Anno-Modding/Mod-Library/skyline-new-era-mu/data/config/export/main/asset/scrapers_buildmenu.include.xml",
     "1337504521": "/mnt/F/Anno-Modding/Mod-Library/skyline-new-era-mu/data/config/export/main/asset/scrapers_buildmenu.include.xml",
     "1337504628": "/mnt/F/Anno-Modding/Mod-Library/skyline-new-era-mu/data/config/export/main/asset/scrapers_buildmenu.include.xml",

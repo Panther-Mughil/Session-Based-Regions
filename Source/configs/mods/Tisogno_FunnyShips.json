@@ -4,23 +4,14 @@
   "version": "1.6.0",
   "regions": {
     "Moderate": [
-      "1957001161",
-      "1957001165"
-    ],
-    "Colony01": [
-      "1957001165"
+      "1957001161"
     ],
     "Arctic": [
-      "1957001165",
       "1957006345"
-    ],
-    "Africa": [
-      "1957001165"
     ]
   },
   "provenance": {
     "1957001161": "/mnt/F/Anno-Modding/Mod-Library/funny-ships/data/config/export/main/asset/barge.include.xml",
-    "1957001165": "/mnt/F/Anno-Modding/Mod-Library/funny-ships/data/config/export/main/asset/wrecks.include.xml",
     "1957006345": "/mnt/F/Anno-Modding/Mod-Library/funny-ships/data/config/export/main/asset/iceberg.include.xml"
   }
 }

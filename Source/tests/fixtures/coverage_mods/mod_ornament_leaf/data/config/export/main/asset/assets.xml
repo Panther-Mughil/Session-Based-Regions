@@ -1,0 +1,8 @@
+<ModOps>
+    <!-- 25000321 is a sub-category of the Moderate ornament tab 25000320. -->
+    <ModOp Type="add" GUID="25000321" Path="/Values/ConstructionCategory/BuildingList">
+        <Item>
+            <Building>25000405</Building>
+        </Item>
+    </ModOp>
+</ModOps>
