@@ -73,8 +73,8 @@ local PROGRESSION_THRESHOLDS = {
     },
     [2001202000] = {
         { item = 2001202135, level = 2001202021, count = 300 },
-        { item = 2001202147, level = 2001202021, count = 300 },
-        { item = 2001202148, level = 2001202021, count = 300 },
+        { item = 2001202147, level = 2001202031, count = 600 },
+        { item = 2001202148, level = 2001202031, count = 300 },
         { item = 2001202151, level = 2001202031, count = 1 },
         { item = 2001202157, level = 2001202031, count = 1 },
         { item = 2001202158, level = 2001202031, count = 1 },
@@ -90,10 +90,10 @@ local PROGRESSION_THRESHOLDS = {
         { item = 2001202168, level = 2001202031, count = 1000 },
         { item = 2001202169, level = 2001202031, count = 1000 },
         { item = 2001202170, level = 2001202031, count = 1000 },
-        { item = 2001202173, level = 2001202021, count = 300 },
-        { item = 2001202174, level = 2001202021, count = 300 },
+        { item = 2001202173, level = 2001202031, count = 300 },
+        { item = 2001202174, level = 2001202031, count = 300 },
         { item = 2001202175, level = 2001202031, count = 1 },
-        { item = 2001202176, level = 2001202021, count = 300 },
+        { item = 2001202176, level = 2001202021, count = 100 },
     },
 }
 
@@ -373,7 +373,7 @@ local KNOWN_SESSIONS = {
 -- emit time; SESSION_COUNT is the number of real sessions in the build.
 local BUILD = "0.1.0"
 local SESSION_COUNT = 2
-local REGISTRY_HASH = "4c297555"
+local REGISTRY_HASH = "2364c2d1"
 
 local fails = {}
 
