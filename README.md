@@ -696,6 +696,7 @@ stale.
 | `1404000000` | Orient |
 | `1999003005` | Mayabeque |
 | `2121100` | Kingsgrove |
+| `2030000000` | Beaufort Bay |
 
 The restore line also carries `skipped=<n>`: the count of never-unlock AI
 items deliberately left alone, so `items=429 ok=428 failed=0` reads as one

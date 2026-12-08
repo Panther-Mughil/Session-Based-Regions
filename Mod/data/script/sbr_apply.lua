@@ -463,6 +463,7 @@ local KNOWN_SESSIONS = {
     [1999003005] = "Mayabeque",
     [2001202000] = "Marudia",
     [2001204000] = "Iximil",
+    [2030000000] = "Beaufort Bay",
 }
 
 -- Startup line identity. BUILD and REGISTRY_HASH come from the registry at
