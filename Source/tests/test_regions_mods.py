@@ -26,8 +26,8 @@ MODS = ROOT / "configs" / "mods"
 SESSIONS = ROOT / "configs" / "sessions"
 OUT = ROOT.parent / "Mod"
 MENU_TOTALS = {
-    "Moderate": 2445,
-    "Colony01": 1417,
+    "Moderate": 2446,
+    "Colony01": 1418,
     "Arctic": 470,
     "Africa": 790,
     "Mod2": 542,
@@ -182,7 +182,9 @@ class ModsFilesTest(unittest.TestCase):
                 'liqueur_recipes_kurila', 'merge_tabs_jakob', 'military_attention',
                 'military_attention_legendary_ai', 'military_attention_pirates',
                 'military_attention_ships', 'mod_adjustments_extended_enbesa_kurila',
-                'mod_adjustments_new_docklands_kurila', 'mrrobert_rantian_imperium_ornaments',
+                'mod_adjustments_new_docklands_kurila',
+                'mod_adjustments_production_works_kurila',
+                'mrrobert_rantian_imperium_ornaments',
                 'municipal_theatre', 'music_to_my_ears', 'national_civic_hall',
                 'natoncy_return_to_the_orient', 'new_world_cathedral',
                 'new_world_seat_of_power', 'nw_ropes_kurila', 'nw_steel_beams',
