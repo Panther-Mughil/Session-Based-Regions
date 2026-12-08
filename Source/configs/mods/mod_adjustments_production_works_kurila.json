@@ -1,0 +1,17 @@
+{
+  "mod_id": "mod_adjustments_production_works_kurila",
+  "source_name": "mod_adjustments_production_works_kurila",
+  "version": "2.2.1",
+  "regions": {
+    "Moderate": [
+      "1500302272"
+    ],
+    "Colony01": [
+      "1500302274"
+    ]
+  },
+  "provenance": {
+    "1500302272": "/mnt/F/Anno-Modding/Mod-Library/production-works-kurila/mod_adjustments_production_works_kurila/data/config/export/main/asset/assets.xml",
+    "1500302274": "/mnt/F/Anno-Modding/Mod-Library/production-works-kurila/mod_adjustments_production_works_kurila/data/config/export/main/asset/assets.xml"
+  }
+}
