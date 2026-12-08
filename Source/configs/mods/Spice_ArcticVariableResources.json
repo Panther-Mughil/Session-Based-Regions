@@ -1,0 +1,19 @@
+{
+  "mod_id": "Spice_ArcticVariableResources",
+  "source_name": "Spice_ArcticVariableResources",
+  "version": "1.0.2",
+  "regions": {
+    "Arctic": [
+      "8857200",
+      "8857201",
+      "8857203",
+      "8857204"
+    ]
+  },
+  "provenance": {
+    "8857200": "/mnt/F/Anno-Modding/Mod-Library/arctic-variable-resources-spice-it-up/data/config/export/main/asset/assets.xml",
+    "8857201": "/mnt/F/Anno-Modding/Mod-Library/arctic-variable-resources-spice-it-up/data/config/export/main/asset/assets.xml",
+    "8857203": "/mnt/F/Anno-Modding/Mod-Library/arctic-variable-resources-spice-it-up/data/config/export/main/asset/assets.xml",
+    "8857204": "/mnt/F/Anno-Modding/Mod-Library/arctic-variable-resources-spice-it-up/data/config/export/main/asset/assets.xml"
+  }
+}

@@ -5,11 +5,15 @@
   "regions": {
     "Arctic": [
       "1500300098",
-      "1500302816"
+      "1500302816",
+      "1500302817",
+      "1500302818"
     ]
   },
   "provenance": {
-    "1500300098": "/mnt/F/Anno-Modding/Mod-Library/extended-arctic-kurila/arctic_harbour_kurila/data/config/export/main/asset/assets.xml",
-    "1500302816": "/mnt/F/Anno-Modding/Mod-Library/extended-arctic-kurila/arctic_harbour_kurila/data/config/export/main/asset/assets.xml"
+    "1500300098": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3216423/[Addon] Extended Arctic (Kurila)/arctic_harbour_kurila/data/config/export/main/asset/assets.xml",
+    "1500302816": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3216423/[Addon] Extended Arctic (Kurila)/arctic_harbour_kurila/data/config/export/main/asset/assets.xml",
+    "1500302817": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3216423/[Addon] Extended Arctic (Kurila)/arctic_harbour_kurila/data/config/export/main/asset/assets.xml",
+    "1500302818": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3216423/[Addon] Extended Arctic (Kurila)/arctic_harbour_kurila/data/config/export/main/asset/assets.xml"
   }
 }

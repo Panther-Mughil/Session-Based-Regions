@@ -1,13 +1,13 @@
 {
   "mod_id": "Green_Energy",
   "source_name": "Green Energy",
-  "version": "1.1",
+  "version": "1.7",
   "regions": {
     "Moderate": [
       "1800000304"
     ]
   },
   "provenance": {
-    "1800000304": "/mnt/F/Anno-Modding/Mod-Library/old-pellets-powerplant-info-read-description/data/config/export/main/asset/assets.xml"
+    "1800000304": "/mnt/F/Anno-Modding/Mod-Library/old-pellets-powerplant-info-read-description/donny/04_addToMenu.xml"
   }
 }

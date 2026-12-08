@@ -430,14 +430,14 @@ class CrossRegionAttributionTest(unittest.TestCase):
 
     def test_an_ornament_category_does_not_expand_into_the_building_menu(self):
         # 7770300 is anchored in Moderate but only referenced by Colony01's
-        # ornament menu. An ornament list is not a building tab, so its
-        # BuildingList leaf (7770301) must not enter Colony01's contribution.
+        # ornament menu. An ornament list is not a building tab, so neither the
+        # category nor its BuildingList leaf (7770301) may enter any region's
+        # construction-menu contribution (the owner's ornament ruling).
         moderate = self.result["regions"]["Moderate"]
         colony = self.result["regions"]["Colony01"]
-        self.assertIn("7770300", moderate["from_scan"])
-        self.assertIn("7770301", moderate["from_scan"])
-        self.assertNotIn("7770300", colony["from_scan"])
-        self.assertNotIn("7770301", colony["from_scan"])
+        for region in (moderate, colony):
+            self.assertNotIn("7770300", region["from_scan"])
+            self.assertNotIn("7770301", region["from_scan"])
 
 
 class RemovedProviderTest(unittest.TestCase):

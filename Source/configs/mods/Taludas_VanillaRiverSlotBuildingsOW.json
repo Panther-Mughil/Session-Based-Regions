@@ -5,7 +5,6 @@
   "regions": {
     "Moderate": [
       "1999002372",
-      "1999002380",
       "1999002381",
       "1999003206",
       "1999003210",
@@ -17,15 +16,14 @@
     ]
   },
   "provenance": {
-    "1999002372": "/mnt/F/Anno-Modding/Mod-Library/riverslot-buildings-ow-nw-taludas/[Gameplay] Vanilla Riverslot Buildings OW (Taludas)/data/config/export/main/asset/assets.xml",
-    "1999002380": "/mnt/F/Anno-Modding/Mod-Library/riverslot-buildings-ow-nw-taludas/[Gameplay] Vanilla Riverslot Buildings OW (Taludas)/data/config/export/main/asset/assets.xml",
-    "1999002381": "/mnt/F/Anno-Modding/Mod-Library/riverslot-buildings-ow-nw-taludas/[Gameplay] Vanilla Riverslot Buildings OW (Taludas)/data/config/export/main/asset/assets.xml",
-    "1999003206": "/mnt/F/Anno-Modding/Mod-Library/riverslot-buildings-ow-nw-taludas/[Gameplay] Vanilla Riverslot Buildings OW (Taludas)/data/config/export/main/asset/assets.xml",
-    "1999003210": "/mnt/F/Anno-Modding/Mod-Library/riverslot-buildings-ow-nw-taludas/[Gameplay] Vanilla Riverslot Buildings OW (Taludas)/data/config/export/main/asset/assets.xml",
-    "1999003211": "/mnt/F/Anno-Modding/Mod-Library/riverslot-buildings-ow-nw-taludas/[Gameplay] Vanilla Riverslot Buildings OW (Taludas)/data/config/export/main/asset/assets.xml",
-    "1999003232": "/mnt/F/Anno-Modding/Mod-Library/riverslot-buildings-ow-nw-taludas/[Gameplay] Vanilla Riverslot Buildings OW (Taludas)/data/config/export/main/asset/assets.xml",
-    "1999005262": "/mnt/F/Anno-Modding/Mod-Library/riverslot-buildings-ow-nw-taludas/[Gameplay] Vanilla Riverslot Buildings OW (Taludas)/data/config/export/main/asset/assets.xml",
-    "1999010367": "/mnt/F/Anno-Modding/Mod-Library/riverslot-buildings-ow-nw-taludas/[Gameplay] Vanilla Riverslot Buildings OW (Taludas)/data/config/export/main/asset/assets.xml",
-    "1999010371": "/mnt/F/Anno-Modding/Mod-Library/riverslot-buildings-ow-nw-taludas/[Gameplay] Vanilla Riverslot Buildings OW (Taludas)/data/config/export/main/asset/assets.xml"
+    "1999002372": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3226434/[Gameplay] Vanilla Riverslot Buildings OW (Taludas)/data/config/export/main/asset/assets.xml",
+    "1999002381": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3226434/[Gameplay] Vanilla Riverslot Buildings OW (Taludas)/data/config/export/main/asset/assets.xml",
+    "1999003206": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3226434/[Gameplay] Vanilla Riverslot Buildings OW (Taludas)/data/config/export/main/asset/assets.xml",
+    "1999003210": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3226434/[Gameplay] Vanilla Riverslot Buildings OW (Taludas)/data/config/export/main/asset/assets.xml",
+    "1999003211": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3226434/[Gameplay] Vanilla Riverslot Buildings OW (Taludas)/data/config/export/main/asset/assets.xml",
+    "1999003232": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3226434/[Gameplay] Vanilla Riverslot Buildings OW (Taludas)/data/config/export/main/asset/assets.xml",
+    "1999005262": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3226434/[Gameplay] Vanilla Riverslot Buildings OW (Taludas)/data/config/export/main/asset/assets.xml",
+    "1999010367": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3226434/[Gameplay] Vanilla Riverslot Buildings OW (Taludas)/data/config/export/main/asset/assets.xml",
+    "1999010371": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3226434/[Gameplay] Vanilla Riverslot Buildings OW (Taludas)/data/config/export/main/asset/assets.xml"
   }
 }

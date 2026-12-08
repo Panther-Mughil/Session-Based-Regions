@@ -258,14 +258,14 @@ class EmitTest(unittest.TestCase):
         marudia_block = block.split("[2001202000] = {", 1)[1].split("},", 1)[0]
         carried = {int(tok) for tok in re.findall(r"\b\d+\b", marudia_block)}
         self.assertEqual(carried, {int(g) for g in expected})
-        self.assertEqual(len(carried), 1555)
+        self.assertEqual(len(carried), 1030)
         # The four genuinely unenumerated compat GUIDs stay in the policy, the
         # Oud / P. parasiticum chain is carried, and a scanned Colony01
         # addition is carried once.
         self.assertIn(2100118246, carried)
         self.assertIn(1404005050, carried)
         self.assertIn(1999003393, carried)
-        self.assertIn(1800000984, carried)
+        self.assertIn(1742006017, carried)
         # The five leaves only the building-category tabs reach are carried.
         for guid in (500005, 500145, 1010136, 7919, 101262):
             self.assertIn(guid, carried)
@@ -334,7 +334,7 @@ class EmitTest(unittest.TestCase):
         marudia_block = block.split("[2001202000] = {", 1)[1].split("},", 1)[0]
         carried = {int(tok) for tok in re.findall(r"\b\d+\b", marudia_block)}
         self.assertEqual(carried, {int(g) for g in expected})
-        self.assertEqual(len(carried), 1555)
+        self.assertEqual(len(carried), 1030)
 
     def test_restore_items_are_the_union_of_the_emitted_hide_sets(self):
         emission = self.plan()
@@ -969,10 +969,10 @@ class EmitTest(unittest.TestCase):
         self.assertIn("local EXPECTED_HIDE_MIN = {", apply)
         self.assertIn("local EXPECTED_PROGRESSION = {", apply)
         self.assertIn("local EXPECTED_ALWAYS = {", apply)
-        self.assertIn("[2001202000] = 1555,", apply)
+        self.assertIn("[2001202000] = 1030,", apply)
         self.assertIn("[2001202000] = 22,", apply)
         self.assertIn("[2001202000] = 19,", apply)
-        self.assertIn("[2001204000] = 1522,", apply)
+        self.assertIn("[2001204000] = 997,", apply)
         self.assertIn("[2001204000] = 36,", apply)
         self.assertIn("[2001204000] = 14,", apply)
         self.assertIn('gate_log(sid, "BAD-FRAGMENT", "selfcheck"', apply)

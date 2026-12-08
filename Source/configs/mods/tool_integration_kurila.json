@@ -1,0 +1,13 @@
+{
+  "mod_id": "tool_integration_kurila",
+  "source_name": "tool_integration_kurila",
+  "version": "1.2.6",
+  "regions": {
+    "Moderate": [
+      "1010284"
+    ]
+  },
+  "provenance": {
+    "1010284": "/mnt/F/Anno-Modding/Mod-Library/tool-integration-kurila/data/config/export/main/asset/assets.xml"
+  }
+}

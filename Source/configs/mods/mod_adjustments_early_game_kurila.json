@@ -1,0 +1,23 @@
+{
+  "mod_id": "mod_adjustments_early_game_kurila",
+  "source_name": "mod_adjustments_early_game_kurila",
+  "version": "1.4.7",
+  "regions": {
+    "Moderate": [
+      "100654",
+      "1010265",
+      "1500010104",
+      "1500301176",
+      "1999002380",
+      "2084100601"
+    ]
+  },
+  "provenance": {
+    "100654": "/mnt/F/Anno-Modding/Mod-Library/early-game-kurila/mod_adjustments/data/config/export/main/asset/assets.xml",
+    "1010265": "/mnt/F/Anno-Modding/Mod-Library/early-game-kurila/mod_adjustments/data/config/export/main/asset/assets.xml",
+    "1500010104": "/mnt/F/Anno-Modding/Mod-Library/early-game-kurila/mod_adjustments/data/config/export/main/asset/assets.xml",
+    "1500301176": "/mnt/F/Anno-Modding/Mod-Library/early-game-kurila/mod_adjustments/data/config/export/main/asset/assets.xml",
+    "1999002380": "/mnt/F/Anno-Modding/Mod-Library/early-game-kurila/mod_adjustments/data/config/export/main/asset/assets.xml",
+    "2084100601": "/mnt/F/Anno-Modding/Mod-Library/early-game-kurila/mod_adjustments/data/config/export/main/asset/assets.xml"
+  }
+}

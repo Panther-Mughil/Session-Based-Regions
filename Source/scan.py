@@ -480,9 +480,22 @@ def parse_menu_regions(menu_asset: ET.Element) -> dict[str, dict]:
                 value = as_digits(item.findtext("Category"))
                 if value:
                     tier_tabs.add(value)
+        # Decoration lives under OrnamentsMode, not the building tiers. Collect
+        # its categories separately so the scanner can keep ornament content
+        # out of a region's build menu (the owner's ornament ruling).
+        ornament_categories: set[str] = set()
+        ornament = node.find("OrnamentsMode")
+        if ornament is not None:
+            for item in ornament.iter():
+                if local_name(item.tag) != "Category":
+                    continue
+                value = as_digits(item.text)
+                if value:
+                    ornament_categories.add(value)
         regions[key] = {
             "tier_tabs": frozenset(tier_tabs),
             "categories": frozenset(categories),
+            "ornament_categories": frozenset(ornament_categories),
         }
     return regions
 
@@ -766,6 +779,12 @@ def build_context(
         "cat_region": cat_region,
         "ambiguous": ambiguous,
         "tier_tabs": tier_tabs,
+        # Vanilla ornament categories per region; extended by
+        # collect_ornament_categories() with the mods' own ornament tabs.
+        "ornament_categories": {
+            key: set(info.get("ornament_categories", ()))
+            for key, info in menu_regions.items()
+        },
         "regions": regions,
         "region_keys": region_keys,
         # Filled by attach_modded_menus() from the defining mod's own ModOps.
@@ -899,8 +918,91 @@ def owner_for_new_tab(
     return None
 
 
+def collect_ornament_categories(ops: list[dict], ctx: dict) -> set[str]:
+    """Every ConstructionCategory GUID that belongs to an ornament menu.
+
+    Starts from the vanilla ``OrnamentsMode`` categories and grows over the
+    mods' own ModOps: a category inserted under ``OrnamentsMode`` is decoration,
+    and so is a category inserted into an already-known ornament category
+    (for example a mod adding its own ornament tab under vanilla ``6621``).
+    That makes the test "what the asset is" rather than a hand-curated list,
+    and it keeps the owner's closed ruling: decoration stays usable in Marudia.
+
+    A category added to a *building* tier is not ornament even when the same
+    GUID also appears in an ornament menu, because the tier insertion is a
+    construction-menu statement; only paths and anchors under ``OrnamentsMode``
+    or reachable from an ornament root count.
+    """
+    ornament: set[str] = set()
+    for guids in ctx.get("ornament_categories", {}).values():
+        ornament.update(guids)
+
+    changed = True
+    while changed:
+        changed = False
+        for op in ops:
+            if op["type"] not in MENU_WRITE_TYPES:
+                continue
+            path = op["path"].lower()
+            candidates = list(op.get("guids") or ([op["guid"]] if op["guid"] else []))
+            candidates.extend(selector_guids(op["path"]))
+            under_ornament = "ornamentsmode" in path or any(
+                guid in ornament for guid in candidates
+            )
+            if not under_ornament:
+                continue
+            for asset in op["assets"]:
+                if asset["guid"] not in ornament:
+                    ornament.add(asset["guid"])
+                    changed = True
+            for item in op["items"]:
+                if item["kind"] != "category":
+                    continue
+                if item["guid"] not in ornament:
+                    ornament.add(item["guid"])
+                    changed = True
+    return ornament
+
+
+def inherit_nested_category_owners(
+    owners: dict[str, list[tuple[str, str]]],
+    definitions: dict[str, dict],
+    vanilla_categories: dict[str, dict],
+) -> None:
+    """Give a nested sub-category the owners of its parent category.
+
+    The Hacienda overhaul defines its building tab (1999002020) in one ModOp,
+    then lists its farm and brewery sub-categories (1999002021/23/25) in that
+    tab's ``BuildingList``, then appends buildings to those sub-categories in
+    later ModOps anchored on the sub-category GUID. Without this pass the later
+    ops have no region owner and their leaves render in Marudia: the parent is
+    hidden but its leaves are not. A child that is itself a ConstructionCategory
+    inherits the parent's owners; an ordinary building leaf does not.
+    """
+    categories = {}
+    categories.update(vanilla_categories or {})
+    categories.update(definitions or {})
+    changed = True
+    while changed:
+        changed = False
+        for guid in list(owners):
+            definition = categories.get(guid)
+            if definition is None:
+                continue
+            for child in definition.get("children", []):
+                if child not in categories:
+                    continue
+                bucket = owners.setdefault(child, [])
+                for owner in owners[guid]:
+                    if owner not in bucket:
+                        bucket.append(owner)
+                        changed = True
+
+
 def collect_category_owners(
-    ops: list[dict], ctx: dict
+    ops: list[dict], ctx: dict,
+    definitions: dict[str, dict] | None = None,
+    vanilla_categories: dict[str, dict] | None = None,
 ) -> dict[str, list[tuple[str, str]]]:
     """Map every construction category GUID to the owners its menu edges name.
 
@@ -952,6 +1054,7 @@ def collect_category_owners(
         for item in op["items"]:
             for owner in item_owners:
                 add(item["guid"], owner)
+    inherit_nested_category_owners(owners, definitions or {}, vanilla_categories or {})
     return owners
 
 
@@ -1049,11 +1152,16 @@ def expand_and_attribute(seeds: list[dict], definitions: dict[str, dict],
             bucket = session_sets.setdefault(owner[1], {})
         else:
             bucket = base_sets.setdefault(owner[1], {})
-        # Keep the first attribution for a region. A modded region's own menu
-        # is expanded first, so its defining mod claims the leaf before a
-        # patch component's later insertion of the same GUID can overwrite the
-        # source and move the leaf out of the region's scan contribution.
-        bucket.setdefault(guid, record)
+        # Decoration is out of the construction menu. Record it in details for
+        # diagnostics, but never in a region's scanned contribution, so it can
+        # never reach a hide set or the restore relock (owner ornament ruling).
+        if not entry.get("ornament"):
+            # Keep the first attribution for a region. A modded region's own
+            # menu is expanded first, so its defining mod claims the leaf
+            # before a patch component's later insertion of the same GUID can
+            # overwrite the source and move the leaf out of the region's scan
+            # contribution.
+            bucket.setdefault(guid, record)
 
         if definition is not None:
             for child in definition.get("children", []):
@@ -1064,6 +1172,7 @@ def expand_and_attribute(seeds: list[dict], definitions: dict[str, dict],
                         "source_mod": entry["source_mod"],
                         "source_file": entry.get("source_file", ""),
                         "dedupe": entry.get("dedupe", "global"),
+                        "ornament": entry.get("ornament", False),
                         "reason": (
                             f"inside {guid} of {_owner_label(owner)}"
                         ),
@@ -1078,7 +1187,10 @@ def attribute(ops: list[dict], definitions: dict[str, dict],
     seeds: list[dict] = []
     removed: list[dict] = []
     warnings: list[str] = []
-    category_owners = collect_category_owners(ops, ctx)
+    ornament = collect_ornament_categories(ops, ctx)
+    ctx["ornament_set"] = ornament
+    category_owners = collect_category_owners(
+        ops, ctx, definitions, vanilla_categories)
     # Definitions are often anchored on a vanilla building the scanner cannot
     # map to a region, while a separate ModOp adds the same category to a
     # region menu. Defer those warnings and keep only the ones that no other
@@ -1109,6 +1221,12 @@ def attribute(ops: list[dict], definitions: dict[str, dict],
             continue
         region = resolve_region(op, ctx)
         anchor = anchor_owner(op, ctx)
+        op_ornament = "ornamentsmode" in op["path"].lower()
+        if not op_ornament:
+            candidates = list(
+                op.get("guids") or ([op["guid"]] if op["guid"] else []))
+            candidates.extend(selector_guids(op["path"]))
+            op_ornament = any(guid in ornament for guid in candidates)
 
         if op["type"] in REMOVE_TYPES:
             if anchor is not None or region is not None:
@@ -1137,6 +1255,7 @@ def attribute(ops: list[dict], definitions: dict[str, dict],
                     "owner": owner,
                     "source_mod": op["package_mod"],
                     "source_file": op["file"],
+                    "ornament": op_ornament or asset["guid"] in ornament,
                     "reason": (
                         f"defined a new construction category in {_owner_label(owner)}"
                     ),
@@ -1164,6 +1283,7 @@ def attribute(ops: list[dict], definitions: dict[str, dict],
                         # category is also defined in another region's menu
                         # (a category can be appended to two tier lists).
                         "dedupe": "owner",
+                        "ornament": op_ornament or item["guid"] in ornament,
                         "reason": (
                             f"added a new tab to the menu of {_owner_label(owner)}"
                         ),
@@ -1208,6 +1328,7 @@ def attribute(ops: list[dict], definitions: dict[str, dict],
                         "dedupe": (
                             "owner" if _inserts_into_building_list(op) else "global"
                         ),
+                        "ornament": op_ornament or item["guid"] in ornament,
                         "reason": _menu_addition_reason(op, owner),
                     }
                 )

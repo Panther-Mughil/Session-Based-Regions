@@ -3,6 +3,10 @@
   "source_name": "ow_orchard_list_kurila",
   "version": "1.0.1",
   "regions": {
+    "Moderate": [
+      "135088",
+      "1404419500"
+    ],
     "Colony01": [
       "133496",
       "135085",

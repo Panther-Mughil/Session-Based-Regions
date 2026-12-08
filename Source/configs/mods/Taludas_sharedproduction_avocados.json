@@ -1,0 +1,13 @@
+{
+  "mod_id": "Taludas_sharedproduction_avocados",
+  "source_name": "Taludas_sharedproduction_avocados",
+  "version": "1.2",
+  "regions": {
+    "Colony01": [
+      "1999002219"
+    ]
+  },
+  "provenance": {
+    "1999002219": "/mnt/F/Anno-Modding/Mod-Library/burrito-boom-taludas/taludas/sharedproduction_avocados_taludas/data/config/export/main/asset/assets.xml"
+  }
+}

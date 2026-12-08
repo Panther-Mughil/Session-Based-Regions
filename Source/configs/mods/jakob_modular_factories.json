@@ -4,14 +4,34 @@
   "version": "1.4.1",
   "regions": {
     "Moderate": [
+      "1500010154",
+      "1500010600",
       "1500010601",
+      "1500011270",
+      "1500011271",
+      "1500011310",
+      "1500011311",
+      "1500011313",
+      "1500011315",
+      "1500011317",
+      "1500011318",
       "1500011681",
       "1500011682"
     ]
   },
   "provenance": {
-    "1500010601": "/mnt/F/Anno-Modding/Mod-Library/jakobs-industrial-cities/[Addon] Industrial Cities (Jakob)/jakob-modular-factories/data/config/export/main/asset/menu.include.xml",
-    "1500011681": "/mnt/F/Anno-Modding/Mod-Library/jakobs-industrial-cities/[Addon] Industrial Cities (Jakob)/jakob-modular-factories/data/config/export/main/asset/menu.include.xml",
-    "1500011682": "/mnt/F/Anno-Modding/Mod-Library/jakobs-industrial-cities/[Addon] Industrial Cities (Jakob)/jakob-modular-factories/data/config/export/main/asset/menu.include.xml"
+    "1500010154": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3227009/[Addon] Industrial Cities (Jakob)/jakob-modular-factories/data/config/export/main/asset/menu.include.xml",
+    "1500010600": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3227009/[Addon] Industrial Cities (Jakob)/jakob-modular-factories/data/config/export/main/asset/menu.include.xml",
+    "1500010601": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3227009/[Addon] Industrial Cities (Jakob)/jakob-modular-factories/data/config/export/main/asset/menu.include.xml",
+    "1500011270": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3227009/[Addon] Industrial Cities (Jakob)/jakob-modular-factories/data/config/export/main/asset/menu.include.xml",
+    "1500011271": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3227009/[Addon] Industrial Cities (Jakob)/jakob-modular-factories/data/config/export/main/asset/menu.include.xml",
+    "1500011310": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3227009/[Addon] Industrial Cities (Jakob)/jakob-modular-factories/data/config/export/main/asset/menu.include.xml",
+    "1500011311": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3227009/[Addon] Industrial Cities (Jakob)/jakob-modular-factories/data/config/export/main/asset/menu.include.xml",
+    "1500011313": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3227009/[Addon] Industrial Cities (Jakob)/jakob-modular-factories/data/config/export/main/asset/menu.include.xml",
+    "1500011315": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3227009/[Addon] Industrial Cities (Jakob)/jakob-modular-factories/data/config/export/main/asset/menu.include.xml",
+    "1500011317": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3227009/[Addon] Industrial Cities (Jakob)/jakob-modular-factories/data/config/export/main/asset/menu.include.xml",
+    "1500011318": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3227009/[Addon] Industrial Cities (Jakob)/jakob-modular-factories/data/config/export/main/asset/menu.include.xml",
+    "1500011681": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3227009/[Addon] Industrial Cities (Jakob)/jakob-modular-factories/data/config/export/main/asset/menu.include.xml",
+    "1500011682": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3227009/[Addon] Industrial Cities (Jakob)/jakob-modular-factories/data/config/export/main/asset/menu.include.xml"
   }
 }

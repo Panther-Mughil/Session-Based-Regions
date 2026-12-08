@@ -5,9 +5,15 @@
   "regions": {
     "Moderate": [
       "1500301081"
+    ],
+    "Colony01": [
+      "1500301089",
+      "1500301095"
     ]
   },
   "provenance": {
-    "1500301081": "/mnt/F/Anno-Modding/Mod-Library/production-works-kurila/drink_works_1_kurila/data/config/export/main/asset/assets.xml"
+    "1500301081": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3223558/[Addon] Production Works (Kurila)/drink_works_1_kurila/data/config/export/main/asset/assets.xml",
+    "1500301089": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3223558/[Addon] Production Works (Kurila)/drink_works_1_kurila/data/config/export/main/asset/assets.xml",
+    "1500301095": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3223558/[Addon] Production Works (Kurila)/drink_works_1_kurila/data/config/export/main/asset/assets.xml"
   }
 }
