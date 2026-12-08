@@ -11,7 +11,9 @@
       "2143505323",
       "2143505328",
       "2143505333",
-      "2143505334"
+      "2143505334",
+      "2143505335",
+      "2143505344"
     ]
   },
   "provenance": {
@@ -22,6 +24,8 @@
     "2143505323": "/mnt/F/Anno-Modding/Mod-Library/new-world-downtown/data/config/export/main/asset/assets.xml",
     "2143505328": "/mnt/F/Anno-Modding/Mod-Library/new-world-downtown/data/config/export/main/asset/assets.xml",
     "2143505333": "/mnt/F/Anno-Modding/Mod-Library/new-world-downtown/data/config/export/main/asset/assets.xml",
-    "2143505334": "/mnt/F/Anno-Modding/Mod-Library/new-world-downtown/data/config/export/main/asset/assets.xml"
+    "2143505334": "/mnt/F/Anno-Modding/Mod-Library/new-world-downtown/data/config/export/main/asset/assets.xml",
+    "2143505335": "/mnt/F/Anno-Modding/Mod-Library/new-world-downtown/data/config/export/main/asset/assets.xml",
+    "2143505344": "/mnt/F/Anno-Modding/Mod-Library/new-world-downtown/data/config/export/main/asset/assets.xml"
   }
 }

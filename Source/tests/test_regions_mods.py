@@ -26,10 +26,10 @@ MODS = ROOT / "configs" / "mods"
 SESSIONS = ROOT / "configs" / "sessions"
 OUT = ROOT.parent / "Mod"
 MENU_TOTALS = {
-    "Moderate": 2431,
-    "Colony01": 1399,
+    "Moderate": 2445,
+    "Colony01": 1417,
     "Arctic": 470,
-    "Africa": 781,
+    "Africa": 790,
     "Mod2": 542,
     "Mod3": 273,
 }
@@ -109,7 +109,7 @@ class ModsFilesTest(unittest.TestCase):
                 'GoldOreMine_OW', 'Green_Energy', 'Hackner_ArcticAirshipPlatformEnhanced',
                 'Hackner_EnbesaMailIntegration', 'Hadleys_AllWorld_CommuterPiers',
                 'Hadleys_Hafenkraftwerke', 'Harbor_Crates', 'Harry_s_Pottery',
-                'Historic_Harbour', 'Imperio_Handelskammer', 'Imperio_Schiffswerft_2_0',
+                'Historic_Harbour', 'Hospital_MU', 'Imperio_Handelskammer', 'Imperio_Schiffswerft_2_0',
                 'Industrial_Ornaments_TurTur', 'IndustrializedLowTierProduction',
                 'Intetsch_BBNW', 'Intetsch_LubricantneuOW', 'JDG_02_build_on_the_water',
                 'JDG_02_where_is_my_bus', 'JDG_06_quay_system_fc', 'JDG_06_quay_system_fc_2',
@@ -127,7 +127,7 @@ class ModsFilesTest(unittest.TestCase):
                 'NewHorizons', 'NewWorldDocklands', 'Newspaper_Printing_Company_AW',
                 'Old_World_Cathedral', 'OrchardRework', 'Ornament_Mania_MU',
                 'Ornamental_Restaurant_Bar_Cafe', 'Ornaments_Imperial_Cities',
-                'PamboS_ConcreteStreet', 'Pet_Needs_For_Residents', 'Rails_Related_MU',
+                'PamboS_ConcreteStreet', 'Pet_Needs_For_Residents', 'Police_Station_MU', 'Rails_Related_MU',
                 'RickyTaludas_OWHacienda', 'Rockefellers_Dream_MU', 'Sabotage_Serp',
                 'School_New_World', 'Skyline_New_Era_MU', 'Small_Socket_Buildings_schwubbe',
                 'Spice_AIShipyard', 'Spice_ArcticQuay', 'Spice_Cargostorage',

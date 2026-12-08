@@ -1,0 +1,37 @@
+{
+  "mod_id": "Police_Station_MU",
+  "source_name": "Police_Station_MU",
+  "version": "1.4",
+  "regions": {
+    "Moderate": [
+      "1337500000",
+      "1337500001",
+      "1337500002",
+      "1337504406",
+      "1337504408"
+    ],
+    "Colony01": [
+      "1337500001",
+      "1337500002",
+      "1337500003",
+      "1337504407",
+      "1337504409"
+    ],
+    "Africa": [
+      "1337500001",
+      "1337500002",
+      "1337500006"
+    ]
+  },
+  "provenance": {
+    "1337500000": "/mnt/F/Anno-Modding/Mod-Library/police-station-mu/data/config/export/main/asset/assets.xml",
+    "1337500001": "/mnt/F/Anno-Modding/Mod-Library/police-station-mu/data/config/export/main/asset/assets.xml",
+    "1337500002": "/mnt/F/Anno-Modding/Mod-Library/police-station-mu/data/config/export/main/asset/assets.xml",
+    "1337500003": "/mnt/F/Anno-Modding/Mod-Library/police-station-mu/data/config/export/main/asset/assets.xml",
+    "1337500006": "/mnt/F/Anno-Modding/Mod-Library/police-station-mu/data/config/export/main/asset/assets.xml",
+    "1337504406": "/mnt/F/Anno-Modding/Mod-Library/police-station-mu/data/config/export/main/asset/assets.xml",
+    "1337504407": "/mnt/F/Anno-Modding/Mod-Library/police-station-mu/data/config/export/main/asset/assets.xml",
+    "1337504408": "/mnt/F/Anno-Modding/Mod-Library/police-station-mu/data/config/export/main/asset/assets.xml",
+    "1337504409": "/mnt/F/Anno-Modding/Mod-Library/police-station-mu/data/config/export/main/asset/assets.xml"
+  }
+}

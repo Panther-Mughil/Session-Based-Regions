@@ -58,7 +58,11 @@ import generate  # noqa: E402
 
 SCHEMA_VERSION = 1
 ADD_TYPES = {"add", "addnextsibling", "addprevsibling", "insert", "merge"}
+REPLACE_TYPES = {"replace"}
 REMOVE_TYPES = {"remove"}
+# An op that can put a new item into a menu: the add family plus `replace`,
+# which swaps one BuildingList entry for another (a mod category, usually).
+MENU_WRITE_TYPES = ADD_TYPES | REPLACE_TYPES
 SKIP_DIRS = {".git", "__pycache__", "node_modules", ".pytest_cache"}
 MODIO_APP_ID = "4169"
 STEAM_APP_ID = "916440"
@@ -895,6 +899,62 @@ def owner_for_new_tab(
     return None
 
 
+def collect_category_owners(
+    ops: list[dict], ctx: dict
+) -> dict[str, list[tuple[str, str]]]:
+    """Map every construction category GUID to the owners its menu edges name.
+
+    A mod often defines a ``ConstructionCategory`` in one op anchored on a
+    vanilla tab, then appends buildings to that category in a later op whose
+    anchor is the category GUID itself. The category GUID is not a vanilla tab,
+    so ``anchor_owner`` cannot place the later op. This map records the owner
+    of every category as it is defined or inserted, so that later op inherits
+    it. Owners are a list because one category may be added to several menus.
+    """
+    owners: dict[str, list[tuple[str, str]]] = {}
+
+    def add(guid: str, owner: tuple[str, str]) -> None:
+        bucket = owners.setdefault(guid, [])
+        if owner not in bucket:
+            bucket.append(owner)
+
+    for key, guids in ctx.get("modded_menu_categories", {}).items():
+        for guid in guids:
+            add(guid, ("region", key))
+
+    for op in ops:
+        if op["type"] not in MENU_WRITE_TYPES:
+            continue
+        if not touches_menu(op, ctx):
+            continue
+        region = resolve_region(op, ctx)
+        anchor = anchor_owner(op, ctx)
+        for asset in op["assets"]:
+            menu_region = ctx["menu_category_owner"].get(asset["guid"])
+            if menu_region is not None:
+                add(asset["guid"], ("region", menu_region))
+                continue
+            owner = owner_for_new_tab(asset["guid"], anchor, region, ctx)
+            if owner is not None:
+                add(asset["guid"], owner)
+        tier_level = "categorymode/tier/categories" in op["path"].lower()
+        if tier_level:
+            for item in op["items"]:
+                if item["kind"] != "category":
+                    continue
+                owner = owner_for_new_tab(item["guid"], anchor, region, ctx)
+                if owner is not None:
+                    add(item["guid"], owner)
+            continue
+        item_owners = anchor_owners(op, ctx)
+        if not item_owners and region is not None:
+            item_owners = [("region", region)]
+        for item in op["items"]:
+            for owner in item_owners:
+                add(item["guid"], owner)
+    return owners
+
+
 def _owner_label(owner: tuple[str, str]) -> str:
     """A readable owner for a report reason: its kind and GUID/key."""
     return f"session {owner[1]}" if owner[0] == "session" else f"region {owner[1]}"
@@ -1018,6 +1078,7 @@ def attribute(ops: list[dict], definitions: dict[str, dict],
     seeds: list[dict] = []
     removed: list[dict] = []
     warnings: list[str] = []
+    category_owners = collect_category_owners(ops, ctx)
     # Definitions are often anchored on a vanilla building the scanner cannot
     # map to a region, while a separate ModOp adds the same category to a
     # region menu. Defer those warnings and keep only the ones that no other
@@ -1042,7 +1103,7 @@ def attribute(ops: list[dict], definitions: dict[str, dict],
             )
 
     for op in ops:
-        if op["type"] not in ADD_TYPES and op["type"] not in REMOVE_TYPES:
+        if op["type"] not in MENU_WRITE_TYPES and op["type"] not in REMOVE_TYPES:
             continue
         if not touches_menu(op, ctx):
             continue
@@ -1098,6 +1159,11 @@ def attribute(ops: list[dict], definitions: dict[str, dict],
                         "owner": owner,
                         "source_mod": op["package_mod"],
                         "source_file": op["file"],
+                        # A new tab explicitly added to a region's own tier
+                        # list belongs to that region even when the same
+                        # category is also defined in another region's menu
+                        # (a category can be appended to two tier lists).
+                        "dedupe": "owner",
                         "reason": (
                             f"added a new tab to the menu of {_owner_label(owner)}"
                         ),
@@ -1113,6 +1179,16 @@ def attribute(ops: list[dict], definitions: dict[str, dict],
         owners = anchor_owners(op, ctx)
         if not owners and region is not None:
             owners = [("region", region)]
+        if not owners:
+            # The anchor may be a category the mod itself defines (for example
+            # an `add` into its own BuildingList). Inherit that category's
+            # owners so its extra leaves reach the same region(s).
+            for anchor_guid in op.get("guids") or (
+                [op["guid"]] if op["guid"] else []
+            ):
+                for owner in category_owners.get(anchor_guid, []):
+                    if owner not in owners:
+                        owners.append(owner)
         if not owners:
             for item in op["items"]:
                 deferred.append((op, item["guid"], "item"))

@@ -5,20 +5,36 @@
   "regions": {
     "Moderate": [
       "8855050",
+      "1337500007",
+      "1337500011",
+      "1337500012",
       "1337504394",
       "1337504395",
       "1337504396"
     ],
     "Colony01": [
       "8855051",
+      "1337500008",
+      "1337500011",
+      "1337500012",
       "1337504397",
       "1337504399",
       "1337504400"
+    ],
+    "Africa": [
+      "1337500011",
+      "1337500012",
+      "1337500013"
     ]
   },
   "provenance": {
     "8855050": "/mnt/F/Anno-Modding/Mod-Library/fire-station-mu/data/config/export/main/asset/assets.xml",
     "8855051": "/mnt/F/Anno-Modding/Mod-Library/fire-station-mu/data/config/export/main/asset/assets.xml",
+    "1337500007": "/mnt/F/Anno-Modding/Mod-Library/fire-station-mu/data/config/export/main/asset/assets.xml",
+    "1337500008": "/mnt/F/Anno-Modding/Mod-Library/fire-station-mu/data/config/export/main/asset/assets.xml",
+    "1337500011": "/mnt/F/Anno-Modding/Mod-Library/fire-station-mu/data/config/export/main/asset/assets.xml",
+    "1337500012": "/mnt/F/Anno-Modding/Mod-Library/fire-station-mu/data/config/export/main/asset/assets.xml",
+    "1337500013": "/mnt/F/Anno-Modding/Mod-Library/fire-station-mu/data/config/export/main/asset/assets.xml",
     "1337504394": "/mnt/F/Anno-Modding/Mod-Library/fire-station-mu/data/config/export/main/asset/assets.xml",
     "1337504395": "/mnt/F/Anno-Modding/Mod-Library/fire-station-mu/data/config/export/main/asset/assets.xml",
     "1337504396": "/mnt/F/Anno-Modding/Mod-Library/fire-station-mu/data/config/export/main/asset/assets.xml",
