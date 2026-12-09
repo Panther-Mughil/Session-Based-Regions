@@ -88,11 +88,11 @@ class FragmentShapeTest(unittest.TestCase):
         # Real build (no fixtures): each session hides the region menu plus the
         # other session's content, minus the two streets.
         self.assertEqual(len(policy.hide_set(marudia)), 970)
-        self.assertEqual(len(policy.hide_set(iximil)), 947)
-        self.assertEqual(len(marudia.content_items), 116)
-        self.assertEqual(len(marudia.progression_items), 25)
+        self.assertEqual(len(policy.hide_set(iximil)), 942)
+        self.assertEqual(len(marudia.content_items), 111)
+        self.assertEqual(len(marudia.progression_items), 24)
         self.assertEqual(len(marudia.always_on_entry), 19)
-        self.assertEqual(len(marudia.forced_content), 72)
+        self.assertEqual(len(marudia.forced_content), 68)
         self.assertEqual(len(iximil.content_items), 139)
         self.assertEqual(len(iximil.progression_items), 36)
         self.assertEqual(len(iximil.always_on_entry), 14)
@@ -162,7 +162,7 @@ class FragmentShapeTest(unittest.TestCase):
     def test_real_fragment_declares_a_threshold_for_every_progression_item(self):
         entry = json.loads(REAL_FRAGMENT.read_text(encoding="utf-8"))
         rows = entry["progression_thresholds"]
-        self.assertEqual(len(rows), 25)
+        self.assertEqual(len(rows), 24)
         self.assertEqual({row["item"] for row in rows},
                          set(entry["progression_items"]))
         expected = {
@@ -178,7 +178,6 @@ class FragmentShapeTest(unittest.TestCase):
             "2001202176": ("2001202031", 300),
             "2001202151": ("2001202031", 1),
             "2001202164": ("2001202031", 1),
-            "2001202165": ("2001202031", 300),
             "2001202166": ("2001202031", 600),
             "2001202167": ("2001202031", 600),
             "2001202168": ("2001202031", 1000),
@@ -202,10 +201,9 @@ class FragmentShapeTest(unittest.TestCase):
         iximil = next(
             s for s in policy.sessions if s.session_guid == "2001204000")
         rows = marudia.progression_thresholds
-        self.assertEqual(len(rows), 25)
+        self.assertEqual(len(rows), 24)
         got = {row.item: (row.level, row.count) for row in rows}
         self.assertEqual(got["2001202160"], ("2001202021", 50))
-        self.assertEqual(got["2001202165"], ("2001202031", 300))
         self.assertEqual(got["2001202170"], ("2001202031", 1000))
         self.assertNotIn("2001202106", got)
         # Iximil declares a row for every progression item; Big Harbour
@@ -447,7 +445,7 @@ class ScanFragmentWriteTest(unittest.TestCase):
             written = json.loads(fragment.read_text(encoding="utf-8"))
             self.assertEqual(written["session_additions"], ["2001229070"])
             # Re-serialising the fragment keeps the consumer-owned thresholds.
-            self.assertEqual(len(written["progression_thresholds"]), 25)
+            self.assertEqual(len(written["progression_thresholds"]), 24)
             self.assertNotIn("guid_library", written)
 
     def test_scan_leaves_an_unchanged_fragment_alone(self):
