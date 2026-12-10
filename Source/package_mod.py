@@ -27,7 +27,7 @@ from pathlib import Path
 PROJECT = Path(__file__).resolve().parent.parent
 MOD = PROJECT / "Mod"
 DIST = PROJECT / "dist"
-BANNER = Path("/mnt/F/Anno-Modding/Assets/Source/SessionBasedRegionsBanner.png")
+BANNER = Path("/mnt/F/Anno-Modding/Assets/Source/Banners/SessionBasedRegionsBanner.png")
 PACKAGE_NAME = "Session Based Regions"
 MOD_ID = "session_based_regions"
 
