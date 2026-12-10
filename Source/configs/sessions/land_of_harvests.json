@@ -49,14 +49,20 @@
     "2001202175",
     "2001202176",
     "2001202182",
-    "2001202183"
+    "2001202183",
+    "2001202184",
+    "2001202185",
+    "2001202186",
+    "2001202187",
+    "2001202494",
+    "2001202495"
   ],
   "keep_unlocked": [
     "101308",
     "101309"
   ],
   "placeholder": false,
-  "note": "Seven categories: the Tier tabs Uzhavar (2001202150) and Vanigar (2001202151), plus five sorted BuildingCategory tabs Marudia Materials (2001202152), Marudia City (2001202153), Marudia Public Services (2001202154), Marudia Needs (2001202155) and Marudia Harbour (2001202156, which lists the eight harbour buildings). The Uzhavar and Vanigar tabs each nest a harbour subcategory ConstructionCategory - Small Harbour (2001202177) under Uzhavar and Big Harbour (2001202178) under Vanigar - the way vanilla nests 500952/500953 into its tier BuildingLists; both child categories are in content_items (force-unlocked at entry like every direct-unlock entry, and relocked with the rest on departure) and render through the parent tier. Items are the Uzhavar/Vanigar/Harbour ConstructionCategory BuildingList entries. guid_range is the slice of this session mod's own GUID band that SBR may allocate the apply trigger from: Land of Harvests reserves 2001202000-2001202019 for Sessions, 2001202000-2001202005 are already live assets (session, description, map template, trading background, icon, world-map card), so the range starts at 2001202006 and ends at the band end. It must never overlap SBR's machinery block. progression_items are the twenty-seven progression-gated construction-menu items (Vanigar category, Vanigar chains, the Kallu chain at 50 Uzhavar, the Marudia Brick Chain 2001202172, Clay Pit 2001202145 and Brick Factory 2001202146 at Vanigar 300, the Marudia Hospital 2001202147 at Vanigar 600, the Marudia Town Hall 2001202148 at Vanigar 300, the three Vanigar-300 harbour buildings Pier 2001202174, Cannon Tower 2001202173 and Commuter Pier 2001202176, the four harbour buildings Marudia Depot 2001202157, Marudia Harbourmaster's Office 2001202158, Marudia Mounted Guns 2001202159 and Marudia Repair Crane 2001202175 unlocked at Vanigar 1, and the Koozh/Veshti/Korai Paai chains 2001202160-2001202162 gated at 50/100/200 Uzhavar): the apply path replays their own unlock triggers instead of forcing them. always_on_entry is the sixteen entry-baseline menu GUIDs (Uzhavar category 2001202150, the five sorted categories 2001202152-2001202156, Sandhai 2001202102, Uzhavar Residence 2001202104, Small Godown 2001202136, Marudia Trade Union 2001202142, Marudia Fire Station 2001202143, Marudia Police Station 2001202144, the Marudia Quay 2001202149 and the Marudia Timber Chain 2001202171, Timber Yard 2001202140 and Lumberjack 2001202141): content available the moment the player enters, with no trigger and no timer, so SBR unlocks it directly. always_on_entry is a subset of content_items and disjoint from progression_items; the remaining 71 content GUIDs are forced_content. Vanigar Residence (2001202106) is upgrade-only and is gated by Land of Harvests trigger 2001202285, so it is deliberately absent from content_items: SBR must not touch it.",
+  "note": "Seven categories: the Tier tabs Uzhavar (2001202150) and Vanigar (2001202151), plus five sorted BuildingCategory tabs Marudia Materials (2001202152), Marudia City (2001202153), Marudia Public Services (2001202154), Marudia Needs (2001202155) and Marudia Harbour (2001202156). The Uzhavar and Vanigar tabs each nest a harbour subcategory ConstructionCategory - Small Harbour (2001202177) under Uzhavar and Big Harbour (2001202178) under Vanigar - the way vanilla nests 500952/500953 into its tier BuildingLists; both child categories are in content_items and render through the parent tier. Wave 3E (2026-12-11) set both tier tabs to the owner's final order and unlock counts (PROJECT.md 4.8, LoH-49), and moved the harbour buildings to match their phase: Quay 2001202149, Depot 2001202157, Harbourmaster's Office 2001202158, Repair Crane 2001202175 and Mounted Guns 2001202159 now unlock at Uzhavar 100 inside Small Harbour; Pier 2001202174, Commuter Pier 2001202176, Cannon Tower 2001202173, Flame Tower 2001202494 and Anti-Armour Gun 2001202495 unlock at Vanigar 300 inside Big Harbour. guid_range is the slice of this session mod's own GUID band that SBR may allocate the apply trigger from; it must never overlap SBR's machinery block. progression_items are the menu entries the session's own unlock triggers gate; the apply path replays those triggers instead of forcing them, and progression_thresholds carry a catch-up row for every one. always_on_entry is the entry baseline (Sandhai 2001202102, Uzhavar Residence 2001202104, Warehouse/Small Godown 2001202136, the Uzhavar category 2001202150, the five sorted categories 2001202152-2001202156, the Timber chain 2001202171 and its buildings Lumberjack 2001202141 and Timber Yard 2001202140): unlocked directly on entry, no trigger and no timer; it is a subset of content_items and disjoint from progression_items. The remaining content GUIDs are forced content: unlocked inside Marudia and relocked outside. Wave 2 additions (2026-12-11) are the Arrack, Wheat Halwa, Coffee and Brass Plates chains (2001202184-2001202187), their buildings and fields (Jaggery Mill 2001202090, Arrack Distillery 2001202091, Wheat Farm 2001202092, Flour Mill 2001202093, Halwa Kitchen 2001202094, Coffee Plantation 2001202095, Coffee Roaster 2001202096, Brass Smith 2001202097, Wheat Field 2001202098, Coffee Field 2001202099), their products (Jaggery 2001202087, Wheat Halwa 2001202088, Brass Plates 2001202089) and the Flame Tower 2001202494 and Anti-Armour Gun 2001202495. Vanigar Residence (2001202106) is upgrade-only and is gated by Land of Harvests trigger 2001202285, so it is deliberately absent from content_items: SBR must not touch it.",
   "session_additions": [],
   "content_items": [
     "2001202020",
@@ -172,36 +178,65 @@
     "2001202183",
     "1900100246",
     "1900100307",
-    "2001202086"
+    "2001202086",
+    "2001202087",
+    "2001202088",
+    "2001202089",
+    "2001202090",
+    "2001202091",
+    "2001202092",
+    "2001202093",
+    "2001202094",
+    "2001202095",
+    "2001202096",
+    "2001202097",
+    "2001202098",
+    "2001202099",
+    "2001202184",
+    "2001202185",
+    "2001202186",
+    "2001202187",
+    "2001202494",
+    "2001202495"
   ],
   "progression_items": [
-    "2001202135",
-    "2001202145",
-    "2001202146",
-    "2001202147",
-    "2001202148",
-    "2001202151",
-    "2001202157",
-    "2001202158",
-    "2001202159",
     "2001202160",
     "2001202161",
-    "2001202162",
     "2001202163",
-    "2001202164",
-    "2001202166",
-    "2001202167",
-    "2001202168",
-    "2001202169",
-    "2001202170",
-    "2001202172",
-    "2001202173",
-    "2001202174",
+    "2001202149",
+    "2001202157",
+    "2001202158",
     "2001202175",
-    "2001202176",
+    "2001202159",
+    "2001202162",
     "2001202182",
+    "2001202135",
+    "2001202142",
     "2001202183",
-    "2001202180"
+    "2001202180",
+    "2001202169",
+    "2001202143",
+    "2001202144",
+    "2001202151",
+    "2001202172",
+    "2001202145",
+    "2001202146",
+    "2001202164",
+    "2001202184",
+    "2001202148",
+    "2001202166",
+    "2001202174",
+    "2001202176",
+    "2001202173",
+    "2001202494",
+    "2001202495",
+    "2001202185",
+    "2001202147",
+    "2001202170",
+    "2001202168",
+    "2001202167",
+    "2001202186",
+    "2001202187"
   ],
   "progression_thresholds": [
     {
@@ -212,35 +247,100 @@
     {
       "item": "2001202161",
       "level": "2001202021",
+      "count": 50
+    },
+    {
+      "item": "2001202163",
+      "level": "2001202021",
+      "count": 100
+    },
+    {
+      "item": "2001202149",
+      "level": "2001202021",
+      "count": 100
+    },
+    {
+      "item": "2001202157",
+      "level": "2001202021",
+      "count": 100
+    },
+    {
+      "item": "2001202158",
+      "level": "2001202021",
+      "count": 100
+    },
+    {
+      "item": "2001202175",
+      "level": "2001202021",
+      "count": 100
+    },
+    {
+      "item": "2001202159",
+      "level": "2001202021",
       "count": 100
     },
     {
       "item": "2001202162",
       "level": "2001202021",
-      "count": 200
+      "count": 150
     },
     {
-      "item": "2001202163",
+      "item": "2001202182",
       "level": "2001202021",
-      "count": 200
+      "count": 150
     },
     {
       "item": "2001202135",
       "level": "2001202021",
-      "count": 300
+      "count": 200
     },
     {
-      "item": "2001202147",
-      "level": "2001202031",
-      "count": 600
+      "item": "2001202142",
+      "level": "2001202021",
+      "count": 200
     },
     {
-      "item": "2001202148",
-      "level": "2001202031",
+      "item": "2001202183",
+      "level": "2001202021",
+      "count": 200
+    },
+    {
+      "item": "2001202180",
+      "level": "2001202021",
+      "count": 200
+    },
+    {
+      "item": "2001202169",
+      "level": "2001202021",
+      "count": 250
+    },
+    {
+      "item": "2001202143",
+      "level": "2001202021",
+      "count": 250
+    },
+    {
+      "item": "2001202144",
+      "level": "2001202021",
       "count": 300
     },
     {
       "item": "2001202151",
+      "level": "2001202031",
+      "count": 1
+    },
+    {
+      "item": "2001202172",
+      "level": "2001202031",
+      "count": 1
+    },
+    {
+      "item": "2001202145",
+      "level": "2001202031",
+      "count": 1
+    },
+    {
+      "item": "2001202146",
       "level": "2001202031",
       "count": 1
     },
@@ -250,32 +350,17 @@
       "count": 1
     },
     {
+      "item": "2001202184",
+      "level": "2001202031",
+      "count": 1
+    },
+    {
+      "item": "2001202148",
+      "level": "2001202031",
+      "count": 1
+    },
+    {
       "item": "2001202166",
-      "level": "2001202031",
-      "count": 600
-    },
-    {
-      "item": "2001202167",
-      "level": "2001202031",
-      "count": 600
-    },
-    {
-      "item": "2001202168",
-      "level": "2001202031",
-      "count": 1000
-    },
-    {
-      "item": "2001202169",
-      "level": "2001202021",
-      "count": 250
-    },
-    {
-      "item": "2001202170",
-      "level": "2001202031",
-      "count": 1000
-    },
-    {
-      "item": "2001202173",
       "level": "2001202031",
       "count": 300
     },
@@ -290,54 +375,54 @@
       "count": 300
     },
     {
-      "item": "2001202157",
-      "level": "2001202031",
-      "count": 1
-    },
-    {
-      "item": "2001202158",
-      "level": "2001202031",
-      "count": 1
-    },
-    {
-      "item": "2001202159",
-      "level": "2001202031",
-      "count": 1
-    },
-    {
-      "item": "2001202175",
-      "level": "2001202031",
-      "count": 1
-    },
-    {
-      "item": "2001202182",
-      "level": "2001202021",
-      "count": 150
-    },
-    {
-      "item": "2001202183",
-      "level": "2001202021",
-      "count": 250
-    },
-    {
-      "item": "2001202180",
-      "level": "2001202021",
-      "count": 250
-    },
-    {
-      "item": "2001202145",
+      "item": "2001202173",
       "level": "2001202031",
       "count": 300
     },
     {
-      "item": "2001202146",
+      "item": "2001202494",
       "level": "2001202031",
       "count": 300
     },
     {
-      "item": "2001202172",
+      "item": "2001202495",
       "level": "2001202031",
       "count": 300
+    },
+    {
+      "item": "2001202185",
+      "level": "2001202031",
+      "count": 300
+    },
+    {
+      "item": "2001202147",
+      "level": "2001202031",
+      "count": 600
+    },
+    {
+      "item": "2001202170",
+      "level": "2001202031",
+      "count": 600
+    },
+    {
+      "item": "2001202168",
+      "level": "2001202031",
+      "count": 600
+    },
+    {
+      "item": "2001202167",
+      "level": "2001202031",
+      "count": 1000
+    },
+    {
+      "item": "2001202186",
+      "level": "2001202031",
+      "count": 1000
+    },
+    {
+      "item": "2001202187",
+      "level": "2001202031",
+      "count": 1500
     }
   ],
   "always_on_entry": [
@@ -346,16 +431,12 @@
     "2001202136",
     "2001202140",
     "2001202141",
-    "2001202142",
-    "2001202143",
-    "2001202144",
     "2001202150",
     "2001202152",
     "2001202153",
     "2001202154",
     "2001202155",
-    "2001202171",
     "2001202156",
-    "2001202149"
+    "2001202171"
   ]
 }
