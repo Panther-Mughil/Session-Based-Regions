@@ -350,7 +350,7 @@ local KNOWN_SESSIONS = {
 -- emit time; SESSION_COUNT is the number of real sessions in the build.
 local BUILD = "0.1.0"
 local SESSION_COUNT = 2
-local REGISTRY_HASH = "4818dfc5"
+local REGISTRY_HASH = "151c44b3"
 
 local fails = {}
 
