@@ -88,11 +88,11 @@ class FragmentShapeTest(unittest.TestCase):
         # Real build (no fixtures): each session hides the region menu plus the
         # other session's content, minus the two streets.
         self.assertEqual(len(policy.hide_set(marudia)), 970)
-        self.assertEqual(len(policy.hide_set(iximil)), 942)
-        self.assertEqual(len(marudia.content_items), 111)
+        self.assertEqual(len(policy.hide_set(iximil)), 945)
+        self.assertEqual(len(marudia.content_items), 114)
         self.assertEqual(len(marudia.progression_items), 24)
         self.assertEqual(len(marudia.always_on_entry), 19)
-        self.assertEqual(len(marudia.forced_content), 68)
+        self.assertEqual(len(marudia.forced_content), 71)
         self.assertEqual(len(iximil.content_items), 139)
         self.assertEqual(len(iximil.progression_items), 36)
         self.assertEqual(len(iximil.always_on_entry), 14)
