@@ -1454,27 +1454,6 @@
                             </TriggerAction>
                         </Item>
                     </TriggerActions>
-                    <SubTriggers>
-                        <Item>
-                            <SubTrigger>
-                                <Template>AutoCreateTrigger</Template>
-                                <Values>
-                                    <Trigger>
-                                        <TriggerCondition>
-                                            <Template>ConditionIsCreativeMode</Template>
-                                            <Values>
-                                                <ConditionPropsNegatable>
-                                                    <NegateCondition>1</NegateCondition>
-                                                </ConditionPropsNegatable>
-                                                <Condition />
-                                                <ConditionIsCreativeMode />
-                                            </Values>
-                                        </TriggerCondition>
-                                    </Trigger>
-                                </Values>
-                            </SubTrigger>
-                        </Item>
-                    </SubTriggers>
                     <ResetTrigger>
                         <Template>AutoCreateTrigger</Template>
                         <Values>
@@ -1529,27 +1508,6 @@
                             </TriggerAction>
                         </Item>
                     </TriggerActions>
-                    <SubTriggers>
-                        <Item>
-                            <SubTrigger>
-                                <Template>AutoCreateTrigger</Template>
-                                <Values>
-                                    <Trigger>
-                                        <TriggerCondition>
-                                            <Template>ConditionIsCreativeMode</Template>
-                                            <Values>
-                                                <ConditionPropsNegatable>
-                                                    <NegateCondition>1</NegateCondition>
-                                                </ConditionPropsNegatable>
-                                                <Condition />
-                                                <ConditionIsCreativeMode />
-                                            </Values>
-                                        </TriggerCondition>
-                                    </Trigger>
-                                </Values>
-                            </SubTrigger>
-                        </Item>
-                    </SubTriggers>
                     <ResetTrigger>
                         <Template>AutoCreateTrigger</Template>
                         <Values>

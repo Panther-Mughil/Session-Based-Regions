@@ -504,17 +504,11 @@ class EmitTest(unittest.TestCase):
                 "2000")
             self.assertEqual(
                 op.findtext(".//TriggerSetup/AutoRegisterTrigger"), "1")
-            # Normal mode only: the not-creative SubTrigger keeps the entry
-            # trigger from doubling creative's own 2 s re-apply.
-            negate = op.findtext(
-                ".//SubTriggers/Item/SubTrigger/Values/Trigger/"
-                "TriggerCondition/Values/ConditionPropsNegatable/"
-                "NegateCondition")
-            self.assertEqual(negate, "1")
-            self.assertEqual(
-                op.findtext(".//SubTriggers/Item/SubTrigger/Values/Trigger/"
-                            "TriggerCondition/Template"),
-                "ConditionIsCreativeMode")
+            # Both modes: no creative gate. The entry apply must fire in
+            # creative mode too, so the content that a departure relock left
+            # un-unlocked (the Timber ProductionChain) appears on the first
+            # frame instead of on the next 2 s timer tick.
+            self.assertIsNone(op.find(".//SubTriggers"))
 
     def test_apply_lua_splits_content_into_progression_always_and_forced(self):
         emission = self.plan()

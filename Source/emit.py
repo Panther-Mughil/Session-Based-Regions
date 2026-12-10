@@ -2236,16 +2236,20 @@ def plan_emission(registry: dict, policy: "generate.Policy",
     # on the session GUID, the same condition the hide trigger proves fires on
     # a session transition in game. It unlocks the session's content the moment
     # the session becomes active instead of on the next 2 s timer tick. The 2 s
-    # reset re-arms it and AutoRegisterTrigger 1 registers it. Normal mode only:
-    # creative already re-applies on the shared 2 s timer, so the not-creative
-    # SubTrigger keeps this trigger from doubling that work.
+    # reset re-arms it and AutoRegisterTrigger 1 registers it. No mode gate: the
+    # entry apply must fire in creative mode too. The old not-creative SubTrigger
+    # made creative rely on the 2 s timer, so the content that a relock on
+    # departure (the Timber ProductionChain among it) left un-unlocked popped in
+    # one to two ticks after arrival, while the creative grant covered the plain
+    # buildings. The script is idempotent and creative re-applies every 2 s
+    # anyway, so an extra immediate run on entry is harmless.
     for session in real:
         trigger_chunks.append(SESSION_ACTIVE_TRIGGER.format(
             guid=allocation[f"entry_apply:{session.session_guid}"],
             name=f"Apply Session Based Regions content on entry in {session.session_name}",
             session=session.session_guid,
             script=f"{SCRIPT_STEM}_apply.lua",
-            subs=SUB_NOT_CREATIVE,
+            subs="",
         ))
     outputs["data/config/export/main/asset/assets.xml"] = (
         "<ModOps>\n"
