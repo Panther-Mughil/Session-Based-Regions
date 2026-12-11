@@ -41,6 +41,10 @@ def test_loader_jsonc_comments_bom_and_trailing_comma(tmp_path):
     assert data == {"ModID": "a//b", "Version": "1.2.3"}
 
 
+def test_loader_version_skips_empty_dot_fields():
+    assert scan.version_tuple("1..2") == (1, 2, 0)
+
+
 def test_invalid_json_is_rejected(tmp_path):
     p = tmp_path / "modinfo.json"
     p.write_text('{"ModID":,}', encoding="utf-8")
@@ -384,3 +388,19 @@ def test_annomod_conditions_and_include_integration(tmp_path):
     children = result["after_categories"]["25000192"]["children"]
     assert "9999990001" in children
     assert "9999990002" not in children
+
+
+def test_metadata_free_later_dependency_is_active_for_modid_condition(tmp_path):
+    mod = tmp_path / "main"
+    patch = mod / scan.PATCH_REL
+    patch.parent.mkdir(parents=True)
+    (mod / "modinfo.json").write_text('{"ModID":"main"}')
+    patch.write_text('<ModOps><ModOp Type="add" GUID="25000192" Path="/Values/ConstructionCategory/BuildingList" Condition="#manual"><Item><Building>9999990003</Building></Item></ModOp></ModOps>')
+    dependency = tmp_path / "manual"
+    dependency.mkdir()
+    dep = {"dir": str(dependency), "relpath": "manual", "mod_id": "manual", "version": "0", "no_modinfo": True}
+    unit = {"key": "integration", "relpath": "main", "mod_id": "main", "version": "1", "chain": [],
+            "active_after": [dep], "modinfo_error": None, "missing": [], "patch": scan.PATCH_REL, "dir": str(mod)}
+    result = scan.run_unit(unit, str(scan.DEFAULT_ANNOMOD), str(scan.DEFAULT_VANILLA), 60, tmp_path / "cache")
+    assert result["status"] in ("applied", "applied_unmatched"), result.get("detail")
+    assert "9999990003" in result["after_categories"]["25000192"]["children"]

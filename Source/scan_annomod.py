@@ -89,7 +89,7 @@ def slug(text: str) -> str:
 
 
 def version_tuple(v: str) -> tuple:
-    parts = str(v).split(".")[:3]
+    parts = [part for part in str(v).split(".") if part][:3]
     values = [int(m.group()) if (m := re.match(r"\d+", part)) else 0 for part in parts]
     return tuple((values + [0, 0, 0])[:3])
 
