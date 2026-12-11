@@ -36,7 +36,7 @@ import time
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-SCHEMA = 1  # bump when the cached phase 1 payload changes shape
+SCHEMA = 4  # aggregate every standalone assets*.xml patch in loader file order
 
 SOURCE_DIR = Path(__file__).resolve().parent
 ANNO_ROOT = SOURCE_DIR.parents[2]
@@ -53,7 +53,6 @@ STATUS_ORDER = [
     "applied",
     "applied_unmatched",
     "skipped_missing_dependency",
-    "skipped_dependency_cycle",
     "skipped_no_assets_xml",
     "skipped_invalid_xml",
     "skipped_invalid_modinfo",
@@ -89,7 +88,9 @@ def slug(text: str) -> str:
 
 
 def version_tuple(v: str) -> tuple:
-    return tuple(int(x) for x in re.findall(r"\d+", str(v))) or (0,)
+    parts = str(v).split(".")[:3]
+    values = [int(m.group()) if (m := re.match(r"\d+", part)) else 0 for part in parts]
+    return tuple((values + [0, 0, 0])[:3])
 
 
 def write_json(path: Path, data) -> None:
@@ -100,29 +101,65 @@ def write_json(path: Path, data) -> None:
 
 
 def read_json_lenient(path: Path):
-    """(data, lenient_flag).  Raises ValueError when it cannot be read at all."""
+    """Match loader JSONC handling: UTF-8 BOM, comments and trailing commas."""
     raw = path.read_bytes().decode("utf-8-sig", "replace")
+    original = raw
+    chars = list(raw)
+    i = 0
+    quoted = escaped = False
+    while i < len(chars):
+        c = chars[i]
+        if quoted:
+            if escaped: escaped = False
+            elif c == "\\": escaped = True
+            elif c == '"': quoted = False
+        elif c == '"': quoted = True
+        elif c == "/" and i + 1 < len(chars) and chars[i + 1] in ("/", "*"):
+            block = chars[i + 1] == "*"
+            chars[i] = chars[i + 1] = " "
+            i += 2
+            closed = not block
+            while i < len(chars):
+                if block and chars[i] == "*" and i + 1 < len(chars) and chars[i + 1] == "/":
+                    chars[i] = chars[i + 1] = " "
+                    i += 1
+                    closed = True
+                    break
+                if not block and chars[i] in "\r\n": break
+                if chars[i] not in "\r\n": chars[i] = " "
+                i += 1
+            if not closed:
+                raise ValueError("unterminated block comment")
+        i += 1
+    raw = "".join(chars)
     try:
-        return json.loads(raw), False
+        return json.loads(raw), raw != original
     except ValueError:
         pass
-    fixed = re.sub(r",(\s*[}\]])", r"\1", raw)
+    fixed_chars = list(raw)
+    quoted = escaped = False
+    for i, c in enumerate(fixed_chars):
+        if quoted:
+            if escaped: escaped = False
+            elif c == "\\": escaped = True
+            elif c == '"': quoted = False
+        elif c == '"': quoted = True
+        elif c == ",":
+            nxt = next((x for x in fixed_chars[i + 1:] if not x.isspace()), "")
+            prev = next((x for x in reversed(fixed_chars[:i]) if not x.isspace()), "")
+            if nxt in "]}" and prev not in "[{,": fixed_chars[i] = " "
+    fixed = "".join(fixed_chars)
     try:
-        return json.loads(fixed, strict=False), True
+        return json.loads(fixed), True
     except ValueError as exc:
         raise ValueError(str(exc))
 
 
 # --------------------------------------------------------------------------- annomod identity
 
-def annomod_identity(binary: Path) -> dict:
+def annomod_identity(binary: Path, cache_dir: Path) -> dict:
     """Version text plus the sha256 of the real vendored binary behind the wrapper."""
     ident = {"wrapper": str(binary)}
-    try:
-        p = subprocess.run([str(binary), "--version"], capture_output=True, text=True, timeout=60)
-        ident["version"] = (p.stdout + p.stderr).strip()
-    except Exception as exc:  # noqa: BLE001
-        ident["version"] = f"unavailable: {exc}"
     real = Path(os.path.realpath(binary))
     ident["wrapper_sha256"] = file_sha256(real)[:16]
     # the wrapper execs "$HERE/../vendor/annomod/<ver>/annomod": follow it
@@ -138,6 +175,19 @@ def annomod_identity(binary: Path) -> dict:
         pass
     if "binary_sha256" not in ident:
         ident["binary_sha256"] = ident["wrapper_sha256"]
+    identity_file = cache_dir / "_annomod_identity.json"
+    try:
+        cached = json.loads(identity_file.read_text(encoding="utf-8"))
+        if cached.get("binary_sha256") == ident["binary_sha256"]:
+            return cached
+    except (OSError, ValueError):
+        pass
+    try:
+        p = subprocess.run(["nice", "-n", "19", str(binary), "--version"], capture_output=True, text=True, timeout=60)
+        ident["version"] = (p.stdout + p.stderr).strip()
+    except Exception as exc:  # noqa: BLE001
+        ident["version"] = f"unavailable: {exc}"
+    write_json(identity_file, ident)
     return ident
 
 
@@ -187,7 +237,108 @@ def find_patch(unit_dir: Path) -> str | None:
             return None
         parts.append(names[part.lower()])
         cur = cur / names[part.lower()]
-    return "/".join(parts) if cur.is_file() else None
+    if cur.is_file():
+        return "/".join(parts)
+    asset_dir = unit_dir / "data/config/export/main/asset"
+    try:
+        candidate = next(p for p in sorted(asset_dir.glob("assets*.xml"))
+                         if not p.name.lower().endswith(".include.xml"))
+        return str(candidate.relative_to(unit_dir))
+    except (OSError, StopIteration):
+        return None
+
+
+def menu_patch_roots(unit_dir: Path) -> list[Path]:
+    """Standalone assets XMLs; files reached through Include are not reapplied."""
+    asset_dir = unit_dir / "data/config/export/main/asset"
+    main = unit_dir / PATCH_REL
+    if not main.is_file():
+        first = find_patch(unit_dir)
+        return [unit_dir / first] if first else []
+    included: set[Path] = set()
+    for xml in asset_dir.rglob("*.xml"):
+        try:
+            root = ET.parse(xml).getroot()
+        except (OSError, ET.ParseError):
+            continue
+        for node in root.iter("Include"):
+            name = (node.get("File") or "").replace("\\", "/")
+            if name:
+                included.add((unit_dir / "data/config/export/main/asset" / name.lstrip("/")).resolve()
+                             if name.startswith("/") else (xml.parent / name).resolve())
+    candidates = []
+    for xml in asset_dir.rglob("*.xml"):
+        if xml.name.lower().endswith(".include.xml"):
+            continue
+        try:
+            root_tag = ET.parse(xml).getroot().tag
+        except (OSError, ET.ParseError):
+            continue
+        if xml != main and not xml.name.lower().startswith("assets") and root_tag not in ("Assets", "AssetList"):
+            continue
+        if xml == main or xml.resolve() not in included:
+            candidates.append(xml)
+    if main not in candidates:
+        candidates.append(main)
+    return sorted(set(candidates), key=lambda p: p.relative_to(unit_dir).as_posix())
+
+
+def aggregate_patch_context(unit: dict, cache_dir: Path) -> Path:
+    """Mirror one mod into cache and include standalone asset patches in loader path order."""
+    root = Path(unit["dir"])
+    context = cache_dir / "_contexts" / (sha1(unit["relpath"], "multi-patch")[:16])
+    asset_rel = Path(PATCH_REL).parent
+    candidates = menu_patch_roots(root)
+    candidate_set = {p.resolve() for p in candidates}
+
+    def mirror(src: Path, dst: Path, rel: Path = Path()) -> None:
+        if rel == asset_rel:
+            dst.mkdir(parents=True, exist_ok=True)
+            ordered = []
+            for child in sorted(src.iterdir(), key=lambda p: p.name):
+                if child.is_dir():
+                    (dst / child.name).symlink_to(child.resolve(), target_is_directory=True)
+                elif child.resolve() in candidate_set:
+                    alias = "_scan_original_assets.xml" if child.name == "assets.xml" else child.name
+                    (dst / alias).symlink_to(child.resolve())
+                    ordered.append((child.relative_to(root).as_posix(), alias))
+                else:
+                    (dst / child.name).symlink_to(child.resolve())
+            includes = "".join(f'<Include File="{alias}" />' for _, alias in sorted(ordered))
+            (dst / "assets.xml").write_text(f"<ModOps>{includes}</ModOps>", encoding="utf-8")
+            return
+        if rel == asset_rel.parent or asset_rel.is_relative_to(rel) if rel != Path() else True:
+            dst.mkdir(parents=True, exist_ok=True)
+            for child in sorted(src.iterdir(), key=lambda p: p.name):
+                child_rel = rel / child.name
+                if child.is_dir() and asset_rel.is_relative_to(child_rel):
+                    mirror(child, dst / child.name, child_rel)
+                else:
+                    target = dst / child.name
+                    if not target.exists() and not target.is_symlink():
+                        target.symlink_to(child.resolve(), target_is_directory=child.is_dir())
+            return
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        if src.is_dir():
+            dst.symlink_to(src.resolve(), target_is_directory=True)
+        else:
+            dst.symlink_to(src.resolve())
+
+    if not context.exists():
+        context.mkdir(parents=True)
+        for child in root.iterdir():
+            if child.name.lower() in ("modinfo.json", "modinfo.jsonc", "data"):
+                continue
+            (context / child.name).symlink_to(child.resolve(), target_is_directory=child.is_dir())
+        data = root / "data"
+        if data.is_dir():
+            mirror(data, context / "data", Path("data"))
+        metadata = next((p for p in (root / "modinfo.jsonc", root / "modinfo.json") if p.is_file()), None)
+        if metadata:
+            (context / metadata.name).symlink_to(metadata.resolve())
+        else:
+            (context / "modinfo.json").write_text(json.dumps({"ModID": unit["mod_id"], "Version": unit["version"]}))
+    return context
 
 
 def discover_units(library: Path) -> tuple[list[dict], list[str]]:
@@ -200,7 +351,7 @@ def discover_units(library: Path) -> tuple[list[dict], list[str]]:
         seen_top.add(top)
         for root, dirs, files in os.walk(library / top):
             dirs[:] = sorted(d for d in dirs if d not in SKIP_DIRS and not d.startswith("."))
-            info_name = next((f for f in files if f.lower() == "modinfo.json"), None)
+            info_name = next((f for f in files if f.lower() in ("modinfo.json", "modinfo.jsonc")), None)
             if not info_name:
                 continue
             unit_dir = Path(root)
@@ -219,6 +370,8 @@ def discover_units(library: Path) -> tuple[list[dict], list[str]]:
                 "id_fallback": False,
             }
             try:
+                # The loader prefers modinfo.jsonc, preserving the file's actual casing.
+                info_name = next((f for f in files if f.lower() == "modinfo.jsonc"), info_name)
                 info, lenient = read_json_lenient(unit_dir / info_name)
                 if not isinstance(info, dict):
                     raise ValueError("modinfo is not an object")
@@ -242,9 +395,15 @@ def discover_units(library: Path) -> tuple[list[dict], list[str]]:
             )
             unit["patch"] = find_patch(unit_dir)
             units.append(unit)
-    no_unit = sorted(
-        t for t in seen_top if not any(u["top_folder"] == t for u in units)
-    )
+    # Manual Anno 1800 mods may omit metadata; their containing folder is the ModID.
+    for top in sorted(seen_top):
+        root = library / top
+        if not any(u["relpath"] == top for u in units) and find_patch(root):
+            units.append({"relpath": top, "dir": str(root), "top_folder": top, "slug": slug(top),
+                          "mod_id": top, "version": "0", "name": top, "deps": [],
+                          "modinfo_error": None, "modinfo_lenient": False, "id_fallback": True,
+                          "manifest": None, "patch": find_patch(root), "no_modinfo": True})
+    no_unit = sorted(t for t in seen_top if not any(u["top_folder"] == t for u in units))
     return units, no_unit
 
 
@@ -265,7 +424,7 @@ def fingerprint_files(unit_dir: Path) -> str:
 
 
 def resolve_dependencies(units: list[dict]) -> None:
-    """Fill unit['chain'] (dependency-first order, deduplicated), ['missing'], ['cycle'], ['ambiguous']."""
+    """Resolve shared IDs by loader version rules; cycles follow its visited-set order."""
     by_id: dict[str, list[dict]] = {}
     for u in units:
         if u["modinfo_error"] is None:
@@ -280,44 +439,42 @@ def resolve_dependencies(units: list[dict]) -> None:
         key = dep_id if dep_id in by_id else lower.get(dep_id.lower())
         if key is None:
             return None
-        cands = [c for c in by_id[key] if c["relpath"] != dependent["relpath"]]
+        cands = list(by_id[key])
         if not cands:
             return None
-        cands.sort(key=lambda c: (c["top_folder"] != dependent["top_folder"],
-                                  tuple(-x for x in version_tuple(c["version"])), len(c["relpath"])))
-        return cands[0]
+        # AddMod keeps the highest version; equal versions are replaced by the later copy.
+        return max(cands, key=lambda c: (version_tuple(c["version"]), c["relpath"]))
 
     for u in units:
         chain: list[dict] = []
         missing: list[str] = []
         ambiguous: list[str] = []
-        state: dict[str, int] = {}
-        cycle = False
+        visited: set[str] = {u["mod_id"]}
 
-        def visit(unit: dict, stack: tuple) -> None:
-            nonlocal cycle
+        def visit(unit: dict) -> None:
             for dep_id in unit["deps"]:
+                if dep_id == "*":
+                    continue
                 dep = pick(dep_id, unit)
                 if dep is None:
                     if dep_id not in missing:
                         missing.append(dep_id)
                     continue
-                if len(by_id[dep["mod_id"]]) > 1 and dep["mod_id"] not in ambiguous:
-                    ambiguous.append(dep["mod_id"])
-                if dep["relpath"] in stack or dep["relpath"] == u["relpath"]:
-                    cycle = True
+                if len(by_id[dep["mod_id"]]) > 1:
+                    if dep["mod_id"] not in ambiguous:
+                        ambiguous.append(dep["mod_id"])
+                    dep["duplicate_candidates"] = [x["relpath"] for x in by_id[dep["mod_id"]]]
+                    dep["duplicate_selected_by_loader_rule"] = dep["relpath"]
+                if dep["mod_id"] in visited:
                     continue
-                if state.get(dep["relpath"]) == 2:
-                    continue
-                state[dep["relpath"]] = 1
-                visit(dep, stack + (dep["relpath"],))
-                state[dep["relpath"]] = 2
+                visited.add(dep["mod_id"])
+                visit(dep)
                 chain.append(dep)
 
-        visit(u, (u["relpath"],))
+        visit(u)
         u["chain"] = chain
         u["missing"] = missing
-        u["cycle"] = cycle
+        u["cycle"] = False
         u["ambiguous_dependencies"] = ambiguous
 
 
@@ -443,17 +600,12 @@ def classify_failure(text: str) -> str:
     return "annomod_error"
 
 
-def run_unit(unit: dict, binary: str, vanilla: str, timeout: int) -> dict:
+def run_unit(unit: dict, binary: str, vanilla: str, timeout: int, cache_dir: Path = DEFAULT_CACHE) -> dict:
     """Phase 1 for one unit: returns the cacheable payload."""
     base = {"schema": SCHEMA, "key": unit["key"], "relpath": unit["relpath"], "mod_id": unit["mod_id"],
             "version": unit["version"], "chain": [c["relpath"] for c in unit["chain"]]}
     if unit["modinfo_error"]:
         return {**base, "status": "skipped_invalid_modinfo", "detail": unit["modinfo_error"], "secs": 0.0}
-    if unit["cycle"]:
-        return {**base, "status": "skipped_dependency_cycle", "detail": "dependency cycle", "secs": 0.0}
-    if unit["missing"]:
-        return {**base, "status": "skipped_missing_dependency",
-                "detail": "missing: " + ", ".join(unit["missing"]), "secs": 0.0}
     if not unit["patch"]:
         extra = []
         asset_dir = Path(unit["dir"]) / "data/config/export/main/asset"
@@ -462,6 +614,20 @@ def run_unit(unit: dict, binary: str, vanilla: str, timeout: int) -> dict:
         return {**base, "status": "skipped_no_assets_xml",
                 "detail": "no " + PATCH_REL + (" (other xml: " + ", ".join(extra) + ")" if extra else ""),
                 "secs": 0.0}
+    run_dir = Path(unit["dir"])
+    roots = menu_patch_roots(run_dir)
+    if len(roots) > 1:
+        run_dir = aggregate_patch_context(unit, cache_dir)
+    elif unit.get("no_modinfo"):
+        run_dir = cache_dir / "_contexts" / sha1(unit["relpath"])[:16]
+        run_dir.mkdir(parents=True, exist_ok=True)
+        for entry in Path(unit["dir"]).iterdir():
+            if entry.name == "modinfo.json" or entry.name == "modinfo.jsonc":
+                continue
+            link = run_dir / entry.name
+            if not link.exists() and not link.is_symlink():
+                link.symlink_to(entry.resolve(), target_is_directory=entry.is_dir())
+        (run_dir / "modinfo.json").write_text(json.dumps({"ModID": unit["mod_id"], "Version": unit["version"]}))
     args = ["nice", "-n", "19", binary, "diff", "1800", PATCH_REL, unit["patch"], "--rda", vanilla]
     # annomod wants target first (vanilla path), then the mod's patch path
     for dep in unit["chain"]:
@@ -469,7 +635,7 @@ def run_unit(unit: dict, binary: str, vanilla: str, timeout: int) -> dict:
             args += ["-p", dep["dir"]]
     t0 = time.time()
     try:
-        p = subprocess.run(args, cwd=unit["dir"], capture_output=True, text=True, errors="replace",
+        p = subprocess.run(args, cwd=run_dir, capture_output=True, text=True, errors="replace",
                            timeout=timeout)
     except subprocess.TimeoutExpired:
         return {**base, "status": "annomod_error", "detail": f"timeout after {timeout}s",
@@ -479,9 +645,10 @@ def run_unit(unit: dict, binary: str, vanilla: str, timeout: int) -> dict:
     err = p.stderr
     pieces = out.split("##annodiff##")
     log_lines = [ln for ln in (pieces[0] + "\n" + err).splitlines() if LOG_LINE.match(ln)]
-    errors = [ln for ln in log_lines if LOG_LINE.match(ln).group(1) in ("error", "critical", "fatal")]
+    normalize_log = lambda ln: re.sub(r"^\[\d{4}-\d\d-\d\d [^\]]*\] ", "", ln)
+    errors = [normalize_log(ln) for ln in log_lines if LOG_LINE.match(ln).group(1) in ("error", "critical", "fatal")]
     unmatched = sum(1 for ln in log_lines if "No matching node" in ln)
-    other_warn = [ln for ln in log_lines
+    other_warn = [normalize_log(ln) for ln in log_lines
                   if LOG_LINE.match(ln).group(1) == "warning" and "No matching node" not in ln]
     chain_names = {Path(d["dir"]).name for d in unit["chain"]} | {d["mod_id"] for d in unit["chain"]}
     own_names = {Path(unit["dir"]).name, unit["mod_id"]}
@@ -533,7 +700,7 @@ def phase1(unit: dict, binary: str, vanilla: str, cache_dir: Path, timeout: int,
                     return data
             except (OSError, ValueError):
                 pass
-    data = run_unit(unit, binary, vanilla, timeout)
+    data = run_unit(unit, binary, vanilla, timeout, cache_dir)
     write_json(path, data)
     data["cached"] = False
     return data
@@ -584,7 +751,6 @@ def phase2(unit: dict, payload: dict, vanilla: dict, by_rel: dict[str, dict]) ->
         "unmatched": payload.get("unmatched", 0), "other_warnings": payload.get("other_warnings", 0),
         "dependencies": [c["mod_id"] for c in unit["chain"]], "missing_dependencies": unit["missing"],
         "ambiguous_dependencies": unit["ambiguous_dependencies"], "modinfo_lenient": unit["modinfo_lenient"],
-        "annomod_secs": payload.get("secs", 0.0), "cached": payload.get("cached", False),
         "unit_key": unit["key"],
     }
     if payload["status"] not in ("applied", "applied_unmatched"):
@@ -645,8 +811,7 @@ def coverage_report(results: list[dict], no_unit: list[str], wall: float, cached
     lines = [
         "scan_annomod coverage report",
         f"annomod: {ident.get('version')}  binary sha256 {ident.get('binary_sha256', '')[:16]}",
-        f"units: {len(results)}   workers: {workers}   ran annomod: {ran}   from cache: {cached}",
-        f"total wall time: {wall:.1f} s",
+        f"units: {len(results)}",
         "",
     ]
     for s in STATUS_ORDER:
@@ -657,8 +822,7 @@ def coverage_report(results: list[dict], no_unit: list[str], wall: float, cached
     lines.append(f"\nunmatched ModOp targets over all applied mods: {unm}")
     lines.append(f"library folders with no modinfo.json anywhere: {len(no_unit)}"
                  + (" (" + ", ".join(no_unit[:10]) + (" ..." if len(no_unit) > 10 else "") + ")" if no_unit else ""))
-    for s in ("annomod_error", "skipped_invalid_xml", "skipped_missing_dependency", "skipped_invalid_modinfo",
-              "skipped_dependency_cycle"):
+    for s in ("annomod_error", "skipped_invalid_xml", "skipped_missing_dependency", "skipped_invalid_modinfo"):
         rows = [r for r in results if r["status"] == s]
         if rows:
             lines.append(f"\n{s} ({len(rows)}):")
@@ -691,6 +855,139 @@ def region_totals(results: list[dict]) -> dict:
     return totals
 
 
+def menu_entry_sources(unit_dir: Path) -> dict[str, str]:
+    """Map category Building references to the loaded XML file that contains them."""
+    pending = menu_patch_roots(unit_dir)
+    seen: set[Path] = set()
+    sources: dict[str, str] = {}
+    while pending:
+        path = pending.pop(0).resolve()
+        if path in seen:
+            continue
+        seen.add(path)
+        try:
+            root = ET.parse(path).getroot()
+        except (OSError, ET.ParseError):
+            continue
+        for node in root.iter("Building"):
+            guid = (node.text or "").strip()
+            if guid.isdigit():
+                sources.setdefault(guid, str(path))
+        for node in root.iter("Include"):
+            name = (node.get("File") or "").replace("\\", "/")
+            if not name:
+                continue
+            include = (unit_dir / name.lstrip("/")) if name.startswith("/") else (path.parent / name)
+            pending.append(include)
+    return sources
+
+
+def export_configs_mods(results: list[dict], out_dir: Path) -> None:
+    """Write generator-compatible additive contributions with annomod provenance."""
+    rows = [r for r in results if r["status"] in ("applied", "applied_unmatched")]
+    used: set[str] = set()
+    target = out_dir / "configs_mods"
+    target.mkdir(parents=True, exist_ok=True)
+    for r in rows:
+        regions = {k: v["added"] for k, v in sorted(r.get("regions", {}).items()) if v["added"]}
+        if not regions:
+            continue
+        entry_sources = menu_entry_sources(Path(r["path"]))
+        source = r["mod_id"]
+        mod_id = re.sub(r"[^A-Za-z0-9_]+", "_", source.strip()).strip("_") or "mod"
+        base, n = mod_id, 2
+        while mod_id in used:
+            mod_id = f"{base}_{n}"; n += 1
+        used.add(mod_id)
+        provenance = {}
+        for values in regions.values():
+            for guid in values:
+                provenance[guid] = entry_sources.get(guid, str(Path(r["path"]) / PATCH_REL))
+        write_json(target / (mod_id + ".json"), {
+            "mod_id": mod_id, "source_name": source, "version": r["version"],
+            "regions": regions, "provenance": dict(sorted(provenance.items(), key=lambda x: int(x[0]))),
+        })
+
+
+def classify_old_only(old_file: Path, results: list[dict], library: Path, out_file: Path) -> dict:
+    """Attribute old non-vanilla menu candidates absent from the annomod contribution union."""
+    if not old_file.is_file():
+        return {"error": f"old scanner output missing: {old_file}"}
+    old = json.loads(old_file.read_text(encoding="utf-8"))
+    vanilla = json.loads((DEFAULT_CACHE / "_vanilla_menu_graph.json").read_text(encoding="utf-8"))
+    by_path = {r["relpath"]: r for r in results}
+    region_new: dict[str, set[str]] = {}
+    for r in results:
+        if r["status"] not in ("applied", "applied_unmatched"):
+            continue
+        for region, data in r.get("regions", {}).items():
+            region_new.setdefault(region, set()).update(data["added"])
+            region_new[region].update(m["guid"] for m in data["moved"])
+    details = [d for d in old.get("details", [])
+               if d.get("owner_kind") == "region" and not d.get("ornament") and str(d.get("guid", "")).isdigit()]
+    groups: dict[tuple[str, str], list[dict]] = {}
+    for d in details:
+        groups.setdefault((d["owner"], d["guid"]), []).append(d)
+    classifications = {k: [] for k in ("a_modop_not_applied", "b_skipped_or_error", "c_scanner_miss", "d_not_build_leaf", "unexplained")}
+    cache_payloads: dict[str, dict] = {}
+    def payload_for(relpath: str) -> dict:
+        if relpath not in cache_payloads:
+            cache_payloads[relpath] = json.loads(cache_path(DEFAULT_CACHE, {
+                "slug": slug(relpath), "relpath": relpath}).read_text(encoding="utf-8"))
+        return cache_payloads[relpath]
+    vanilla_leaves = leaves_by_region(
+        {g: c["children"] for g, c in vanilla["categories"].items()}, vanilla["menu"], "build")
+    candidates: set[tuple[str, str]] = set()
+    for region, data in old.get("regions", {}).items():
+        old_items = set(map(str, data.get("menu_items", [])))
+        old_items -= set(map(str, data.get("from_preset", [])))
+        old_items -= set(vanilla_leaves.get(region, {}).get("leaves", {}))
+        candidates.update((region, guid) for guid in old_items)
+    for region, guid in sorted(candidates):
+        if guid in region_new.get(region, set()):
+            continue
+        entries = groups.get((region, guid), [])
+        entry = entries[0] if entries else {}
+        source_path = Path(entry.get("source_file", ""))
+        try:
+            rel = source_path.resolve().relative_to(library.resolve())
+            candidates = [r for path, r in by_path.items() if str(rel).startswith(path + "/") or str(rel) == path]
+            source = max(candidates, key=lambda r: len(r["relpath"])) if candidates else None
+        except (OSError, ValueError):
+            source = None
+        if source is None:
+            label = "unexplained"; reason = "source file has no discovered mod unit"
+        elif source["status"] not in ("applied", "applied_unmatched"):
+            label = "b_skipped_or_error"; reason = source["status"] + ": " + source.get("detail", "")
+        else:
+            payload = payload_for(source["relpath"])
+            if guid in vanilla["categories"] or guid in (payload.get("after_categories") or {}):
+                label = "d_not_build_leaf"; reason = "GUID is a category, not a menu leaf"
+            else:
+                chain = [payload_for(rel) for rel in payload.get("chain", [])]
+                overlays = [p for p in chain if p.get("status") in ("applied", "applied_unmatched")]
+                base_cats, base_menu, _ = merged_graph(vanilla, overlays)
+                after_cats = dict(base_cats)
+                after_cats.update({g: c["children"] for g, c in (payload.get("after_categories") or {}).items()})
+                after_menu = payload.get("after_menu") or base_menu
+                before_leaves = leaves_by_region(base_cats, base_menu, "build").get(region, {}).get("leaves", {})
+                after_leaves = leaves_by_region(after_cats, after_menu, "build").get(region, {}).get("leaves", {})
+                if guid in after_leaves and guid not in before_leaves:
+                    label = "c_scanner_miss"; reason = "annomod after-state has a new region leaf omitted from scanner diff"
+                elif guid in {child for c in after_cats.values() for child in c}:
+                    label = "unexplained"; reason = "category child does not reach this region as a new leaf; cause not established"
+                else:
+                    label = "unexplained"; reason = "not present in annomod's resulting menu graph; cause not established"
+        classifications[label].append({"region": region, "guid": guid, "source_mod": entry.get("source_mod"),
+                                       "source_file": entry.get("source_file"), "reason": reason})
+    report = {"method": "old menu_items minus vanilla build leaves and curated presets; absent from annomod additions/moves",
+              "old_only_total": sum(len(v) for v in classifications.values()),
+              "counts": {k: len(v) for k, v in classifications.items()}, "items": classifications,
+              "unexplained": len(classifications["unexplained"])}
+    write_json(out_file, report)
+    return report
+
+
 # --------------------------------------------------------------------------- main
 
 def main(argv: list[str] | None = None) -> int:
@@ -700,14 +997,14 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--vanilla", default=str(DEFAULT_VANILLA))
     ap.add_argument("--cache-dir", default=str(DEFAULT_CACHE))
     ap.add_argument("--out", default=str(DEFAULT_OUT))
-    ap.add_argument("--workers", type=int, default=4, help="parallel annomod processes (maximum 6)")
+    ap.add_argument("--workers", type=int, default=4, help="parallel annomod processes (maximum 4)")
     ap.add_argument("--timeout", type=int, default=900, help="seconds per annomod run")
     ap.add_argument("--no-cache", action="store_true", help="ignore cached results (still writes them)")
     ap.add_argument("--only", help="only units whose relpath or ModID contains this text (dependencies still run)")
     ap.add_argument("--limit", type=int, help="only the first N units (testing)")
     args = ap.parse_args(argv)
-    if not 1 <= args.workers <= 6:
-        ap.error("--workers must be between 1 and 6")
+    if not 1 <= args.workers <= 4:
+        ap.error("--workers must be between 1 and 4")
 
     t_start = time.time()
     library = Path(args.library)
@@ -720,7 +1017,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"annomod not found: {binary}", file=sys.stderr)
         return 2
 
-    ident = annomod_identity(binary)
+    ident = annomod_identity(binary, cache_dir)
     annomod_id = ident["version"] + "|" + ident["binary_sha256"]
     version_txt = vanilla / "VERSION.txt"
     vanilla_id = sha1(version_txt.read_text(errors="replace") if version_txt.is_file() else "",
@@ -789,24 +1086,27 @@ def main(argv: list[str] | None = None) -> int:
     per_mod.mkdir(parents=True, exist_ok=True)
     keep = set()
     for r in results:
-        fname = slug(r["relpath"]) + ".json"
+        fname = slug(r["relpath"]) + "_" + sha1(r["relpath"])[:10] + ".json"
         keep.add(fname)
         write_json(per_mod / fname, r)
     totals = region_totals(results)
     summary = {
         "schema": SCHEMA, "annomod": ident, "vanilla_id": vanilla_id, "library": str(library),
-        "units": len(results), "workers": args.workers, "ran_annomod": ran, "from_cache": cached,
-        "wall_seconds": round(wall, 1),
+        "units": len(results),
         "status_counts": {s: sum(1 for r in results if r["status"] == s) for s in STATUS_ORDER},
         "unmatched_total": sum(r.get("unmatched", 0) for r in results),
         "folders_without_modinfo": no_unit,
         "region_totals": totals,
         "mods": [{k: r.get(k) for k in ("relpath", "mod_id", "version", "status", "detail", "unmatched",
-                                         "annomod_secs", "cached", "dependencies")} for r in results],
+                                         "dependencies")} for r in results],
     }
     write_json(out_dir / "summary.json", summary)
     report = coverage_report(results, no_unit, wall, cached, ran, ident, args.workers)
     (out_dir / "coverage.txt").write_text(report, encoding="utf-8")
+    export_configs_mods(results, out_dir)
+    classify_old_only(ANNO_ROOT / "Scratch" / "sbr_scanner_design_2026_12_11" / "scan_py_output.json",
+                      results, library, out_dir / "old_only_classification.json")
+    print(f"[scan_annomod] wall={wall:.1f}s ran={ran} cached={cached} workers={args.workers}", file=sys.stderr)
     print(report)
     print("region totals (build menu):")
     for k, v in totals["regions"].items():

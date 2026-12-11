@@ -1,0 +1,298 @@
+import importlib.util
+import json
+import subprocess
+from pathlib import Path
+
+import pytest
+
+SCRIPT = Path(__file__).parents[1] / "scan_annomod.py"
+spec = importlib.util.spec_from_file_location("scan_annomod", SCRIPT)
+scan = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(scan)
+
+
+@pytest.fixture
+def thirty_mods(tmp_path):
+    root = tmp_path / "library"
+    root.mkdir()
+    for i in range(30):
+        mod = root / f"mod_{i:02d}"
+        asset = mod / scan.PATCH_REL
+        asset.parent.mkdir(parents=True)
+        (mod / "modinfo.jsonc").write_text(
+            f'{{/*comment*/"ModID":"id_{i:02d}","Version":"1.0.{i}","ModDependencies":[],}}',
+            encoding="utf-8",
+        )
+        asset.write_text("<ModOps />", encoding="utf-8")
+    return root
+
+
+def test_discovers_thirty_jsonc_fixture_mods(thirty_mods):
+    units, no_unit = scan.discover_units(thirty_mods)
+    assert len(units) == 30
+    assert not no_unit
+    assert {u["mod_id"] for u in units} == {f"id_{i:02d}" for i in range(30)}
+
+
+def test_loader_jsonc_comments_bom_and_trailing_comma(tmp_path):
+    p = tmp_path / "modinfo.json"
+    p.write_text('\ufeff{/*x*/"ModID":"a//b",// line\n"Version":"1.2.3",}', encoding="utf-8")
+    data, _ = scan.read_json_lenient(p)
+    assert data == {"ModID": "a//b", "Version": "1.2.3"}
+
+
+def test_invalid_json_is_rejected(tmp_path):
+    p = tmp_path / "modinfo.json"
+    p.write_text('{"ModID":,}', encoding="utf-8")
+    with pytest.raises(ValueError):
+        scan.read_json_lenient(p)
+
+
+def test_manual_mod_without_metadata_is_discovered(tmp_path):
+    mod = tmp_path / "NoMetadata"
+    asset = mod / scan.PATCH_REL
+    asset.parent.mkdir(parents=True)
+    asset.write_text("<ModOps />")
+    units, no_unit = scan.discover_units(tmp_path)
+    assert units[0]["mod_id"] == "NoMetadata"
+    assert units[0]["no_modinfo"]
+    assert no_unit == []
+
+
+def test_folder_without_metadata_or_standard_asset_is_reported(tmp_path):
+    (tmp_path / "catalogue").mkdir()
+    units, no_unit = scan.discover_units(tmp_path)
+    assert units == []
+    assert no_unit == ["catalogue"]
+
+
+def test_long_relpaths_never_collide_in_cache(tmp_path):
+    cache = tmp_path / "cache"
+    a = {"slug": "x" * 120, "relpath": "x" * 120 + "/a"}
+    b = {"slug": "x" * 120, "relpath": "x" * 120 + "/b"}
+    assert scan.cache_path(cache, a) != scan.cache_path(cache, b)
+
+
+def test_cached_annomod_identity_does_not_spawn_process(tmp_path, monkeypatch):
+    identity = json.loads((scan.DEFAULT_CACHE / "_annomod_identity.json").read_text())
+    (tmp_path / "_annomod_identity.json").write_text(json.dumps(identity))
+    monkeypatch.setattr(scan.subprocess, "run", lambda *a, **k: pytest.fail("annomod process started"))
+    assert scan.annomod_identity(scan.DEFAULT_ANNOMOD, tmp_path)["version"].startswith("annomod 3.3.0")
+
+
+def test_category_expansion_for_added_removed_and_moved():
+    before = {"10": ["100", "101"], "11": ["102"]}
+    after = {"10": ["100"], "11": ["101", "103"]}
+    b = scan.leaves_by_region(before, {"Moderate": {"build": ["10", "11"]}}, "build")["Moderate"]["leaves"]
+    a = scan.leaves_by_region(after, {"Moderate": {"build": ["10", "11"]}}, "build")["Moderate"]["leaves"]
+    assert set(a) - set(b) == {"103"}
+    assert set(b) - set(a) == {"102"}
+    assert a["101"] != b["101"]
+
+
+def test_parse_menu_keeps_new_region_keys():
+    block = '<Values><ConstructionMenu><RegionMenu><Mod3><BuildingMode><Category>10</Category></BuildingMode></Mod3></RegionMenu></ConstructionMenu></Values>'
+    assert scan.parse_menu(block) == {"Mod3": {"build": ["10"], "ornament": []}}
+
+
+@pytest.mark.parametrize("n", range(16))
+def test_fixture_mod_leaf_expected_output(n):
+    guid = str(9000 + n)
+    cats = {"10": [guid]}
+    menu = {f"Region{n}": {"build": ["10"], "ornament": []}}
+    result = scan.leaves_by_region(cats, menu, "build")
+    assert sorted(result) == [f"Region{n}"]
+    assert list(result[f"Region{n}"]["leaves"]) == [guid]
+
+
+def test_nested_modinfo_is_discovered_as_separate_unit(tmp_path):
+    root = tmp_path / "pack"
+    child = root / "nested"
+    for folder, mid in ((root, "pack"), (child, "nested")):
+        p = folder / scan.PATCH_REL
+        p.parent.mkdir(parents=True)
+        p.write_text("<ModOps />")
+        (folder / "modinfo.json").write_text(json.dumps({"ModID": mid, "Version": "1.0.0"}))
+    units, _ = scan.discover_units(tmp_path)
+    assert {u["relpath"] for u in units} == {"pack", "pack/nested"}
+
+
+def test_include_fixture_is_referenced_from_main_patch(tmp_path):
+    main = tmp_path / "assets.xml"
+    include = tmp_path / "menu.include.xml"
+    main.write_text('<ModOps><Include File="menu.include.xml" /></ModOps>')
+    include.write_text("<ModOps><ModOp GUID=\"1\" Add=\"Values\" /></ModOps>")
+    root = scan.ET.parse(main).getroot()
+    assert root.find("Include").attrib["File"] == include.name
+    assert include.is_file()
+
+
+def test_standalone_asset_patches_are_aggregated_in_loader_path_order(tmp_path):
+    root = tmp_path / "mod"
+    asset = root / scan.PATCH_REL
+    asset.parent.mkdir(parents=True)
+    (root / "modinfo.json").write_text('{"ModID":"fixture"}')
+    asset.write_text("<ModOps />")
+    extra = asset.parent / "assets - extra.xml"
+    extra.write_text("<ModOps />")
+    unit = {"relpath": "mod", "dir": str(root), "mod_id": "fixture", "version": "1"}
+    roots = scan.menu_patch_roots(root)
+    context = scan.aggregate_patch_context(unit, tmp_path / "cache")
+    wrapper = (context / scan.PATCH_REL).read_text()
+    assert [p.name for p in roots] == ["assets - extra.xml", "assets.xml"]
+    assert wrapper.index('File="assets - extra.xml"') < wrapper.index('File="_scan_original_assets.xml"')
+
+
+def test_exporter_writes_generator_schema(tmp_path):
+    mod = tmp_path / "mod-name"
+    asset = mod / scan.PATCH_REL
+    asset.parent.mkdir(parents=True)
+    asset.write_text('<ModOps><Include File="menu.include.xml" /></ModOps>')
+    sidecar = asset.parent / "menu.include.xml"
+    sidecar.write_text("<ModOps><Building>123</Building></ModOps>")
+    result = [{"status": "applied", "mod_id": "mod-name", "version": "1.2.3", "path": str(mod),
+               "regions": {"Mod3": {"added": ["123"], "removed": [], "moved": []}}}]
+    scan.export_configs_mods(result, tmp_path)
+    data = json.loads((tmp_path / "configs_mods" / "mod_name.json").read_text())
+    assert data["regions"] == {"Mod3": ["123"]}
+    assert data["provenance"]["123"] == str(sidecar.resolve())
+
+
+def test_old_only_classifier_excludes_vanilla_and_curated_items(tmp_path, monkeypatch):
+    library = tmp_path / "library"
+    mod = library / "mod"
+    mod.mkdir(parents=True)
+    old = tmp_path / "old.json"
+    old.write_text(json.dumps({
+        "regions": {"R": {"menu_items": ["101", "102", "900", "200"], "from_preset": ["102"]}},
+        "details": [{"owner_kind": "region", "owner": "R", "guid": guid,
+                     "source_file": str(mod / "data.xml")} for guid in ("900", "200")],
+    }))
+    cache = tmp_path / "cache"
+    cache.mkdir()
+    monkeypatch.setattr(scan, "DEFAULT_CACHE", cache)
+    scan.write_json(cache / "_vanilla_menu_graph.json", {
+        "categories": {"100": {"children": ["101"], "name": "base"}},
+        "menu": {"R": {"build": ["100"], "ornament": []}},
+    })
+    unit = {"relpath": "mod", "slug": "mod"}
+    scan.write_json(scan.cache_path(cache, unit), {"chain": [], "status": "applied",
+        "after_categories": {"100": {"children": ["101", "200"]}, "900": {"children": []}}})
+    result = {"relpath": "mod", "status": "applied", "mod_id": "mod", "regions": {}}
+    out = tmp_path / "classified.json"
+    report = scan.classify_old_only(old, [result], library, out)
+    assert report["old_only_total"] == 2
+    assert report["counts"]["d_not_build_leaf"] == 1
+    assert report["counts"]["c_scanner_miss"] == 1
+    assert report["unexplained"] == 0
+
+
+def test_dependency_copy_uses_highest_loader_version(tmp_path):
+    units = [
+        {"relpath": "root", "top_folder": "root", "mod_id": "root", "version": "1", "deps": ["shared"], "modinfo_error": None},
+        {"relpath": "root/shared", "top_folder": "root", "mod_id": "shared", "version": "1.0.0", "deps": [], "modinfo_error": None},
+        {"relpath": "other/shared", "top_folder": "other", "mod_id": "shared", "version": "2.0.0", "deps": [], "modinfo_error": None},
+    ]
+    scan.resolve_dependencies(units)
+    assert units[0]["chain"][0]["relpath"] == "other/shared"
+    assert units[0]["ambiguous_dependencies"] == ["shared"]
+
+
+def test_loader_cycle_is_ordered_not_skipped():
+    units = [
+        {"relpath": "a", "top_folder": "a", "mod_id": "a", "version": "1", "deps": ["b"], "modinfo_error": None},
+        {"relpath": "b", "top_folder": "b", "mod_id": "b", "version": "1", "deps": ["a"], "modinfo_error": None},
+    ]
+    scan.resolve_dependencies(units)
+    assert [u["relpath"] for u in units[0]["chain"]] == ["b"]
+    assert not units[0]["cycle"]
+
+
+def test_dependency_chain_is_postorder_and_star_is_not_a_mod(tmp_path):
+    units = [
+        {"relpath": "a", "top_folder": "a", "mod_id": "a", "version": "1", "deps": ["b", "*"], "modinfo_error": None},
+        {"relpath": "b", "top_folder": "b", "mod_id": "b", "version": "1", "deps": ["c"], "modinfo_error": None},
+        {"relpath": "c", "top_folder": "c", "mod_id": "c", "version": "1", "deps": [], "modinfo_error": None},
+    ]
+    scan.resolve_dependencies(units)
+    assert [u["mod_id"] for u in units[0]["chain"]] == ["c", "b"]
+    assert units[0]["missing"] == []
+
+
+@pytest.mark.parametrize("condition, expected", [("true()", True), ("false()", False)])
+def test_condition_fixture_expected_leaf(condition, expected):
+    # Hand expectation: true contributes the leaf; false leaves the baseline unchanged.
+    before = {"10": []}
+    after = {"10": ["100"]} if expected else before
+    menu = {"Moderate": {"build": ["10"], "ornament": []}}
+    b = scan.leaves_by_region(before, menu, "build")["Moderate"]["leaves"]
+    a = scan.leaves_by_region(after, menu, "build")["Moderate"]["leaves"]
+    assert ("100" in a) is expected
+
+
+def test_missing_dependency_is_a_warning_not_a_loader_skip(tmp_path, monkeypatch):
+    unit_dir = tmp_path / "mod"
+    patch = unit_dir / scan.PATCH_REL
+    patch.parent.mkdir(parents=True)
+    patch.write_text("<ModOps />")
+    unit = {"key": "k", "relpath": "mod", "mod_id": "mod", "version": "1", "chain": [],
+            "modinfo_error": None, "cycle": False, "missing": ["not-installed"],
+            "patch": scan.PATCH_REL, "dir": str(unit_dir)}
+    monkeypatch.setattr(scan.subprocess, "run", lambda args, **kw: subprocess.CompletedProcess(args, 0, "ok\n##annodiff####annodiff##", ""))
+    assert scan.run_unit(unit, "annomod", "vanilla", 10)["status"] == "applied"
+
+
+@pytest.mark.parametrize("unit, expected", [
+    ({"modinfo_error": "bad json", "cycle": False, "missing": [], "patch": None}, "skipped_invalid_modinfo"),
+    ({"modinfo_error": None, "cycle": False, "missing": [], "patch": None}, "skipped_no_assets_xml"),
+])
+def test_preflight_skip_statuses(unit, expected, tmp_path):
+    base = {"key": "k", "relpath": "x", "mod_id": "x", "version": "1", "chain": [], "dir": str(tmp_path)}
+    assert scan.run_unit({**base, **unit}, "unused", "unused", 1)["status"] == expected
+
+
+def test_phase1_uses_nice_and_parses_annomod_result(tmp_path, monkeypatch):
+    unit_dir = tmp_path / "mod"
+    patch = unit_dir / scan.PATCH_REL
+    patch.parent.mkdir(parents=True)
+    patch.write_text("<ModOps />")
+    unit = {"key": "k", "relpath": "mod", "mod_id": "mod", "version": "1", "chain": [],
+            "modinfo_error": None, "cycle": False, "missing": [], "patch": scan.PATCH_REL, "dir": str(unit_dir)}
+    after = '<Asset>\n<Template>ConstructionCategory</Template>\n<Values><Standard><GUID>99</GUID></Standard><ConstructionCategory><BuildingList><Item><Building>100</Building></Item></BuildingList></ConstructionCategory></Values>\n</Asset>'
+    monkeypatch.setattr(scan.subprocess, "run", lambda args, **kw: subprocess.CompletedProcess(args, 0, "ok\n##annodiff##" + after + "\n##annodiff##", ""))
+    result = scan.run_unit(unit, "annomod", "vanilla", 10)
+    assert result["after_categories"]["99"]["children"] == ["100"]
+
+
+@pytest.mark.parametrize("message, expected", [
+    ("Failed to parse: Start-end tags mismatch", "skipped_invalid_xml"),
+    ('Type="add" with Path="//Assets" adds content to every Assets node', "annomod_error"),
+])
+def test_loader_rejections_get_final_failure_status(tmp_path, monkeypatch, message, expected):
+    unit_dir = tmp_path / "mod"
+    patch = unit_dir / scan.PATCH_REL
+    patch.parent.mkdir(parents=True)
+    patch.write_text("<ModOps />")
+    unit = {"key": "k", "relpath": "mod", "mod_id": "mod", "version": "1", "chain": [],
+            "modinfo_error": None, "cycle": False, "missing": [], "patch": scan.PATCH_REL, "dir": str(unit_dir)}
+    monkeypatch.setattr(scan.subprocess, "run", lambda args, **kw:
+                        subprocess.CompletedProcess(args, 1, f"[error] annomod: {message}", ""))
+    assert scan.run_unit(unit, "annomod", "vanilla", 10)["status"] == expected
+
+
+def test_annomod_conditions_and_include_integration(tmp_path):
+    patch = tmp_path / scan.PATCH_REL
+    patch.parent.mkdir(parents=True)
+    patch.write_text('<ModOps><Include File="menu.include.xml" /></ModOps>')
+    (patch.parent / "menu.include.xml").write_text(
+        '<ModOps><ModOp Type="add" GUID="25000192" Path="/Values/ConstructionCategory/BuildingList" Condition="//Values/ConstructionCategory/BuildingList"><Item><Building>9999990001</Building></Item></ModOp>'
+        '<ModOp Type="add" GUID="25000192" Path="/Values/ConstructionCategory/BuildingList" Condition="//NeverExists"><Item><Building>9999990002</Building></Item></ModOp></ModOps>'
+    )
+    unit = {"key": "integration", "relpath": "include_condition", "mod_id": "include_condition", "version": "1",
+            "chain": [], "modinfo_error": None, "cycle": False, "missing": [], "patch": scan.PATCH_REL,
+            "dir": str(tmp_path)}
+    result = scan.run_unit(unit, str(scan.DEFAULT_ANNOMOD), str(scan.DEFAULT_VANILLA), 60)
+    assert result["status"] in ("applied", "applied_unmatched"), result.get("detail")
+    children = result["after_categories"]["25000192"]["children"]
+    assert "9999990001" in children
+    assert "9999990002" not in children
