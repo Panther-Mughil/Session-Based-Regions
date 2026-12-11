@@ -206,6 +206,25 @@ def test_exporter_deduplicates_items_in_same_region(tmp_path):
     assert second["regions"]["Africa"] == ["125"]
 
 
+def test_exporter_keeps_attached_categories(tmp_path):
+    row = {"status": "applied", "mod_id": "m", "version": "1", "path": str(tmp_path / "m"),
+           "regions": {"Africa": {"added": ["123"], "categories_attached": ["456"]}}}
+    scan.export_configs_mods([row], tmp_path)
+    data = json.loads((tmp_path / "configs_mods/m.json").read_text())
+    assert data["regions"]["Africa"] == ["123", "456"]
+
+
+def test_combined_export_preserves_old_and_categories_with_provenance(tmp_path):
+    old = [{"mod_id": "old", "regions": {"Africa": ["1", "2"]}, "provenance": {"1": "old.xml", "2": "old.xml"}}]
+    new = [{"status": "applied", "path": "/mods/new", "regions": {"Africa": {"added": ["2", "3"], "categories_attached": ["4"]}}}]
+    counts = scan.export_combined(old, new, tmp_path)
+    data = json.loads((tmp_path / "configs_mods_combined/combined_scan.json").read_text())
+    assert data["regions"]["Africa"] == ["1", "2", "3", "4"]
+    assert counts == {"both": 1, "old_only": 1, "new_only": 2}
+    assert json.loads(data["provenance"]["2"])["Africa"]["classification"] == "both"
+    assert json.loads((tmp_path / "combined_drops.json").read_text())["drops"] == []
+
+
 def test_old_only_classifier_excludes_vanilla_and_curated_items(tmp_path, monkeypatch):
     library = tmp_path / "library"
     mod = library / "mod"

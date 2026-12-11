@@ -962,7 +962,7 @@ def export_configs_mods(results: list[dict], out_dir: Path) -> None:
     for r in rows:
         regions = {}
         for region, data in sorted(r.get("regions", {}).items()):
-            new = [g for g in data["added"] if g not in seen.setdefault(region, set())]
+            new = sorted((set(data["added"]) | set(data.get("categories_attached", []))) - seen.setdefault(region, set()), key=int)
             if new:
                 regions[region] = new
                 seen[region].update(new)
@@ -983,6 +983,38 @@ def export_configs_mods(results: list[dict], out_dir: Path) -> None:
             "mod_id": mod_id, "source_name": source, "version": r["version"],
             "regions": regions, "provenance": dict(sorted(provenance.items(), key=lambda x: int(x[0]))),
         })
+
+
+def export_combined(old_mods: list[dict], results: list[dict], out_dir: Path) -> dict:
+    """Union old and new entries, retaining all uncertain items and categories."""
+    items: dict[tuple[str, str], dict[str, set[str]]] = {}
+    for mod in old_mods:
+        for region, guids in mod.get("regions", {}).items():
+            for guid in guids:
+                guid = str(guid)
+                entry = items.setdefault((region, guid), {"old": set(), "new": set()})
+                entry["old"].add(str(mod.get("provenance", {}).get(guid) or mod.get("source_name") or mod["mod_id"]))
+    for result in results:
+        if result.get("status") not in ("applied", "applied_unmatched"):
+            continue
+        for region, data in result.get("regions", {}).items():
+            for guid in set(data.get("added", [])) | set(data.get("categories_attached", [])):
+                entry = items.setdefault((region, str(guid)), {"old": set(), "new": set()})
+                entry["new"].add(str(Path(result["path"]) / PATCH_REL))
+    regions: dict[str, list[str]] = {}
+    provenance: dict[str, dict] = {}
+    counts = {"both": 0, "old_only": 0, "new_only": 0}
+    for (region, guid), entry in sorted(items.items(), key=lambda row: (row[0][0], int(row[0][1]))):
+        kind = "both" if entry["old"] and entry["new"] else "old_only" if entry["old"] else "new_only"
+        counts[kind] += 1
+        regions.setdefault(region, []).append(guid)
+        provenance.setdefault(guid, {})[region] = {"classification": kind, "old_sources": sorted(entry["old"]), "new_sources": sorted(entry["new"])}
+    target = out_dir / "configs_mods_combined"
+    write_json(target / "combined_scan.json", {"mod_id": "combined_scan", "source_name": "old and annomod scanner union", "version": "1",
+        "regions": regions, "provenance": {g: json.dumps(p, sort_keys=True, ensure_ascii=False) for g, p in provenance.items()}})
+    write_json(out_dir / "combined_provenance.json", {"counts": counts, "items": provenance})
+    write_json(out_dir / "combined_drops.json", {"drops": [], "reason": "No items were removed; uncertain items and categories are retained."})
+    return counts
 
 
 def classify_old_only(old_file: Path, results: list[dict], library: Path, out_file: Path) -> dict:
