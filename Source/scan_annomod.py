@@ -37,7 +37,7 @@ import time
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-SCHEMA = 6  # ordered active context and metadata-free prerequisites
+SCHEMA = 7  # case-corrected staged mod paths
 
 SOURCE_DIR = Path(__file__).resolve().parent
 ANNO_ROOT = SOURCE_DIR.parents[2]
@@ -240,10 +240,13 @@ def find_patch(unit_dir: Path) -> str | None:
         cur = cur / names[part.lower()]
     if cur.is_file():
         return "/".join(parts)
-    asset_dir = unit_dir / "data/config/export/main/asset"
+    asset_dir = case_resolve(unit_dir, unit_dir, "data/config/export/main/asset")
+    if asset_dir is None:
+        return None
     try:
-        candidate = next(p for p in sorted(asset_dir.glob("assets*.xml"))
-                         if not p.name.lower().endswith(".include.xml"))
+        candidate = next(p for p in sorted(asset_dir.iterdir())
+                         if p.is_file() and p.name.lower().startswith("assets") and p.suffix.lower() == ".xml"
+                         and not p.name.lower().endswith(".include.xml"))
         return str(candidate.relative_to(unit_dir))
     except (OSError, StopIteration):
         return None
@@ -251,13 +254,13 @@ def find_patch(unit_dir: Path) -> str | None:
 
 def menu_patch_roots(unit_dir: Path) -> list[Path]:
     """Standalone assets XMLs; files reached through Include are not reapplied."""
-    asset_dir = unit_dir / "data/config/export/main/asset"
-    main = unit_dir / PATCH_REL
-    if not main.is_file():
+    asset_dir = case_resolve(unit_dir, unit_dir, "data/config/export/main/asset")
+    main = case_resolve(unit_dir, unit_dir, PATCH_REL)
+    if asset_dir is None or main is None:
         first = find_patch(unit_dir)
         return [unit_dir / first] if first else []
     included: set[Path] = set()
-    for xml in asset_dir.rglob("*.xml"):
+    for xml in (p for p in asset_dir.rglob("*") if p.is_file() and p.suffix.lower() == ".xml"):
         try:
             root = ET.parse(xml).getroot()
         except (OSError, ET.ParseError):
@@ -265,10 +268,11 @@ def menu_patch_roots(unit_dir: Path) -> list[Path]:
         for node in root.iter("Include"):
             name = (node.get("File") or "").replace("\\", "/")
             if name:
-                included.add((unit_dir / "data/config/export/main/asset" / name.lstrip("/")).resolve()
-                             if name.startswith("/") else (xml.parent / name).resolve())
+                target = case_resolve(unit_dir, xml.parent, name)
+                if target is not None:
+                    included.add(target.resolve())
     candidates = []
-    for xml in asset_dir.rglob("*.xml"):
+    for xml in (p for p in asset_dir.rglob("*") if p.is_file() and p.suffix.lower() == ".xml"):
         if xml.name.lower().endswith(".include.xml"):
             continue
         try:
@@ -284,9 +288,75 @@ def menu_patch_roots(unit_dir: Path) -> list[Path]:
     return sorted(set(candidates), key=lambda p: p.relative_to(unit_dir).as_posix())
 
 
+def case_resolve(root: Path, base: Path, name: str) -> Path | None:
+    """Resolve a loader-relative path with Windows-style component matching."""
+    rel = Path(name.replace("\\", "/").lstrip("/"))
+    cur = root if name.startswith(("/", "\\")) else base
+    try:
+        for part in rel.parts:
+            if part in ("", "."):
+                continue
+            if part == "..":
+                cur = cur.parent
+                continue
+            match = next((p for p in cur.iterdir() if p.name.casefold() == part.casefold()), None)
+            if match is None:
+                return None
+            cur = match
+        return cur if cur.exists() else None
+    except OSError:
+        return None
+
+
+def case_correct_context(unit: dict, cache_dir: Path) -> Path:
+    """Stage a mod view whose Include references use the real on-disk spelling."""
+    root = Path(unit["dir"])
+    context = cache_dir / "_contexts" / (sha1(unit["relpath"], "case-correct-v2")[:16])
+    if context.exists():
+        return context
+    context.parent.mkdir(parents=True, exist_ok=True)
+    for current, dirs, files in os.walk(root):
+        dirs[:] = sorted(dirs)
+        source_dir = Path(current)
+        staged_dir = context / source_dir.relative_to(root)
+        staged_dir.mkdir(parents=True, exist_ok=True)
+        for name in files:
+            source = source_dir / name
+            staged = staged_dir / name
+            if source.suffix.lower() == ".xml":
+                try:
+                    tree = ET.parse(source)
+                except (OSError, ET.ParseError):
+                    staged.symlink_to(source.resolve())
+                    continue
+                changed = False
+                for node in tree.iter("Include"):
+                    ref = node.get("File") or ""
+                    target = case_resolve(root, source.parent, ref)
+                    if target is not None:
+                        fixed = ("/" + target.relative_to(root).as_posix() if ref.startswith(("/", "\\"))
+                                 else os.path.relpath(target, source.parent).replace(os.sep, "/"))
+                        if fixed != ref:
+                            node.set("File", fixed)
+                            changed = True
+                if changed:
+                    tree.write(staged, encoding="utf-8", xml_declaration=False)
+                else:
+                    staged.symlink_to(source.resolve())
+            else:
+                staged.symlink_to(source.resolve())
+        for name in dirs:
+            (staged_dir / name).mkdir(exist_ok=True)
+    for name in ("modinfo.json", "modinfo.jsonc"):
+        actual = next((p for p in context.iterdir() if p.name.casefold() == name), None)
+        if actual is not None and actual.name != name and not (context / name).exists():
+            (context / name).symlink_to(actual.name)
+    return context
+
+
 def aggregate_patch_context(unit: dict, cache_dir: Path) -> Path:
     """Mirror one mod into cache and include standalone asset patches in loader path order."""
-    root = Path(unit["dir"])
+    root = case_correct_context(unit, cache_dir)
     context = cache_dir / "_contexts" / (sha1(unit["relpath"], "multi-patch")[:16])
     asset_rel = Path(PATCH_REL).parent
     candidates = menu_patch_roots(root)
@@ -666,15 +736,9 @@ def _unit_context(unit: dict, cache_dir: Path) -> Path:
     root = Path(unit["dir"])
     if len(menu_patch_roots(root)) > 1:
         return aggregate_patch_context(unit, cache_dir)
-    if not unit.get("no_modinfo"):
-        return root
-    context = cache_dir / "_contexts" / sha1(unit["relpath"])[:16]
-    context.mkdir(parents=True, exist_ok=True)
-    for entry in root.iterdir():
-        link = context / entry.name
-        if not link.exists() and not link.is_symlink():
-            link.symlink_to(entry.resolve(), target_is_directory=entry.is_dir())
-    (context / "modinfo.json").write_text(json.dumps({"ModID": unit["mod_id"], "Version": unit["version"]}))
+    context = case_correct_context(unit, cache_dir)
+    if unit.get("no_modinfo"):
+        (context / "modinfo.json").write_text(json.dumps({"ModID": unit["mod_id"], "Version": unit["version"]}))
     return context
 
 

@@ -83,6 +83,22 @@ def test_manual_mod_with_capitalized_data_is_discovered(tmp_path):
     assert no_unit == []
 
 
+def test_case_correct_context_repairs_nested_include_spelling(tmp_path):
+    mod = tmp_path / "case_mod"
+    asset = mod / scan.PATCH_REL
+    asset.parent.mkdir(parents=True)
+    (mod / "modinfo.json").write_text('{"ModID":"case_mod"}')
+    (asset.parent / "assets.xml").write_text('<ModOps><Include File="assets_includes/REWARDS/Pool.XML" /></ModOps>')
+    include = asset.parent / "assets_includes" / "Rewards" / "pool.xml"
+    include.parent.mkdir(parents=True)
+    include.write_text("<ModOps />")
+    unit = {"relpath": "case_mod", "dir": str(mod), "mod_id": "case_mod", "version": "1"}
+    context = scan.case_correct_context(unit, tmp_path / "cache")
+    staged = scan.ET.parse(context / scan.PATCH_REL).getroot().find("Include")
+    assert staged.get("File") == "assets_includes/Rewards/pool.xml"
+    assert scan.case_resolve(context, (context / scan.PATCH_REL).parent, staged.get("File")) == context / include.relative_to(mod)
+
+
 def test_manual_dependency_context_supplies_folder_modid(tmp_path):
     mod = tmp_path / "manual"
     asset = mod / scan.PATCH_REL
@@ -395,7 +411,7 @@ def test_annomod_conditions_and_include_integration(tmp_path):
     patch = tmp_path / scan.PATCH_REL
     patch.parent.mkdir(parents=True)
     patch.write_text('<ModOps><Include File="menu.include.xml" /></ModOps>')
-    (patch.parent / "menu.include.xml").write_text(
+    (patch.parent / "Menu.include.xml").write_text(
         '<ModOps><ModOp Type="add" GUID="25000192" Path="/Values/ConstructionCategory/BuildingList" Condition="//Values/ConstructionCategory/BuildingList"><Item><Building>9999990001</Building></Item></ModOp>'
         '<ModOp Type="add" GUID="25000192" Path="/Values/ConstructionCategory/BuildingList" Condition="//NeverExists"><Item><Building>9999990002</Building></Item></ModOp></ModOps>'
     )
