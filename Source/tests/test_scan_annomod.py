@@ -152,6 +152,19 @@ def test_case_correct_context_repairs_nested_include_spelling(tmp_path):
     assert scan.case_resolve(context, (context / scan.PATCH_REL).parent, staged.get("File")) == context / include.relative_to(mod)
 
 
+def test_staging_context_path_does_not_depend_on_interpretation_key(tmp_path):
+    mod = tmp_path / "mod"
+    asset = mod / scan.PATCH_REL
+    asset.parent.mkdir(parents=True)
+    asset.write_text("<ModOps />")
+    unit = {"relpath": "mod", "dir": str(mod), "mod_id": "mod", "version": "1",
+            "key": "schema17", "own_content_hash": "content-sha"}
+    first = scan.case_correct_context(unit, tmp_path / "cache")
+    unit["key"] = "schema18"
+    second = scan.case_correct_context(unit, tmp_path / "cache")
+    assert second == first
+
+
 def test_case_correct_context_removes_missing_include_and_records_it(tmp_path):
     mod = tmp_path / "mod"
     asset = mod / scan.PATCH_REL
@@ -473,7 +486,7 @@ def test_load_after_orders_active_dependencies():
     assert [u["mod_id"] for u in units[0]["chain"]] == ["c", "b"]
 
 
-def test_equal_version_uses_later_discovery_not_path_order():
+def test_equal_version_dependency_tie_is_stable_by_relpath():
     units = [
         {"relpath": "target", "mod_id": "target", "version": "1", "deps": ["shared"], "modinfo_error": None},
         {"relpath": "z", "mod_id": "shared", "version": "1", "deps": [], "modinfo_error": None},
@@ -481,7 +494,7 @@ def test_equal_version_uses_later_discovery_not_path_order():
     ]
     scan.resolve_dependencies(units)
     active = units[0]["chain"] + units[0]["active_after"]
-    assert [u["relpath"] for u in active] == ["a"]
+    assert [u["relpath"] for u in active] == ["z"]
 
 
 def test_load_after_cycle_and_late_phase():
@@ -666,8 +679,8 @@ def test_metadata_free_later_dependency_is_active_for_modid_condition(tmp_path):
 
 
 def test_condition_scenarios_isolate_each_compatible_modid():
-    a = {"mod_id": "A"}
-    b = {"mod_id": "B"}
+    a = {"mod_id": "A", "relpath": "a"}
+    b = {"mod_id": "B", "relpath": "b"}
     unit = {"condition_units": [a, b]}
     assert scan.condition_scenarios(unit) == [
         {"unit": unit, "compat": a}, {"unit": unit, "compat": b}
@@ -690,6 +703,89 @@ def test_condition_scenarios_have_stable_duplicate_and_modid_order():
     unit = {"condition_units": [z, b, a2, a1]}
     assert [s["compat"]["relpath"] for s in scan.condition_scenarios(unit)] == [
         "a_one", "a_two", "b_copy", "z_copy"]
+
+
+def test_raw_cache_key_survives_interpretation_schema_changes(tmp_path, monkeypatch):
+    root = tmp_path / "mod"
+    patch = root / scan.PATCH_REL
+    patch.parent.mkdir(parents=True)
+    patch.write_text("<ModOps />")
+    (root / "modinfo.json").write_text('{"ModID":"mod","Version":"1"}')
+    unit = {"dir": str(root), "relpath": "mod", "mod_id": "mod", "version": "1",
+            "patch": scan.PATCH_REL, "key": "test", "own_content_hash": "content",
+            "chain": [], "active_after": []}
+    args = (unit, "annomod", "vanilla", tmp_path / "cache", "vanilla-id", "annomod-id")
+    raw_before = scan.raw_cache_key(*args)
+    output_before = scan.interpretation_key(raw_before, 17)
+    monkeypatch.setattr(scan, "SCHEMA", 18)
+    raw_after = scan.raw_cache_key(*args)
+    assert raw_after == raw_before
+    assert scan.interpretation_key(raw_after, 18) != output_before
+
+
+def test_raw_cache_hit_skips_annomod_and_refreshes_interpretation_key(tmp_path, monkeypatch):
+    root = tmp_path / "mod"
+    patch = root / scan.PATCH_REL
+    patch.parent.mkdir(parents=True)
+    patch.write_text("<ModOps />")
+    unit = {"dir": str(root), "relpath": "mod", "mod_id": "mod", "version": "1",
+            "patch": scan.PATCH_REL, "key": "interpretation-key", "own_content_hash": "content-sha",
+            "chain": [], "active_after": []}
+    cache = tmp_path / "cache"
+    raw_key = scan.raw_cache_key(unit, "annomod", "vanilla", cache, "v", "a")
+    scan.write_json(scan.raw_cache_path(cache, raw_key), {
+        "raw_key": raw_key, "key": "old-interpretation-key", "relpath": "mod", "status": "applied",
+        "after_categories": {}, "after_menu": None,
+    })
+    monkeypatch.setattr(scan, "run_unit", lambda *a, **k: pytest.fail("annomod should be cached"))
+    result = scan.phase1(unit, "annomod", "vanilla", cache, 1, True, "v", "a")
+    assert result["cached"] and not result["annomod_invoked"]
+    assert result["key"] == "interpretation-key"
+
+
+def test_static_filter_scans_includes_groups_and_conditions(tmp_path):
+    mod = tmp_path / "mod"
+    asset_dir = mod / "data/config/export/main/asset"
+    asset_dir.mkdir(parents=True)
+    (asset_dir / "assets.xml").write_text('<ModOps><Include File="safe.include.xml"/></ModOps>')
+    (asset_dir / "safe.include.xml").write_text(
+        '<ModOps><Group><ModOp Condition="#optional" GUID="101" '
+        'Path="/Values/Standard/IconFilename">x</ModOp></Group></ModOps>')
+    unit = {"dir": str(mod), "patch": scan.PATCH_REL}
+    assert scan.static_menu_filter(unit, {"101": "Product"})
+
+
+@pytest.mark.parametrize("op", [
+    '<ModOp GUID="202" Path="/Values/ConstructionCategory/BuildingList"><Item/></ModOp>',
+    '<ModOp GUID="999" Path="/Values/Standard/IconFilename">x</ModOp>',
+    '<ModOp GUID="101" Path="//Assets"><Asset><Template>Product</Template></Asset></ModOp>',
+    '<ModOp GUID="202" Path="/Values/Standard/IconFilename"><Asset><Template>ConstructionCategory</Template></Asset></ModOp>',
+])
+def test_static_filter_never_skips_menu_or_uncertain_operations(tmp_path, op):
+    asset_dir = tmp_path / "data/config/export/main/asset"
+    asset_dir.mkdir(parents=True)
+    (asset_dir / "assets.xml").write_text(f"<ModOps>{op}</ModOps>")
+    assert scan.static_menu_filter({"dir": str(tmp_path), "patch": scan.PATCH_REL},
+                                   {"101": "Product", "202": "ConstructionCategory"}) is None
+
+
+def test_incremental_selection_includes_dependents_and_compat_units(tmp_path):
+    changed = {"relpath": "a", "top_folder": "a", "mod_id": "A", "chain": [],
+               "condition_units": [], "missing": []}
+    dependent = {"relpath": "b", "top_folder": "b", "mod_id": "B", "chain": [changed],
+                 "condition_units": [], "missing": []}
+    compatible = {"relpath": "c", "top_folder": "c", "mod_id": "C", "chain": [],
+                  "condition_units": [changed], "missing": []}
+    unrelated = {"relpath": "d", "top_folder": "d", "mod_id": "D", "chain": [],
+                 "condition_units": [], "missing": []}
+    snapshot = tmp_path / "manifest.json"
+    snapshot.write_text(json.dumps({"mods": {"1": {"folder": "a", "md5": "old"},
+                                    "2": {"folder": "b", "md5": "same"}}}))
+    current = {"a": {"folder": "a", "md5": "new"}, "b": {"folder": "b", "md5": "same"}}
+    selected, folders = scan.changed_since_selection(
+        [changed, dependent, compatible, unrelated], current, snapshot)
+    assert folders == {"a"}
+    assert [u["relpath"] for u in selected] == ["a", "b", "c"]
 
 
 def test_conditional_menu_deltas_merge_build_ornament_and_sparse_regions():

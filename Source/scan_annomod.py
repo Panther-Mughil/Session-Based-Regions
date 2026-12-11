@@ -55,6 +55,7 @@ STATUS_ORDER = [
     "applied_unmatched",
     "skipped_missing_dependency",
     "skipped_no_assets_xml",
+    "skipped_static_nonmenu",
     "skipped_invalid_xml",
     "skipped_invalid_modinfo",
     "annomod_error",
@@ -344,7 +345,85 @@ def condition_mod_ids(root: Path) -> set[str]:
 def condition_scenarios(unit: dict) -> list[dict]:
     """One compatible ModID at a time so positive and negative guards are both observed."""
     return [{"unit": unit, "compat": compat} for compat in sorted(
-        unit.get("condition_units", []), key=lambda item: (item["mod_id"], item["relpath"]))]
+        unit.get("condition_units", []), key=lambda item: (item["mod_id"], item.get("relpath", "")))]
+
+
+def build_template_index(vanilla_assets: Path, library: Path) -> dict[str, str]:
+    templates: dict[str, str] = {}
+    for match in ASSET_BLOCK.finditer(vanilla_assets.read_text(encoding="utf-8", errors="replace")):
+        block = match.group(1)
+        guid = re.search(r"<GUID>\s*(\d+)\s*</GUID>", block)
+        template = TEMPLATE_RE.search(block)
+        if guid and template:
+            templates[guid.group(1)] = template.group(1)
+    for asset_dir in library.rglob("asset"):
+        if not asset_dir.is_dir() or asset_dir.name.casefold() != "asset":
+            continue
+        rel = asset_dir.relative_to(library).as_posix().lower()
+        if "/data/config/export/main/asset" not in "/" + rel:
+            continue
+        for path in asset_dir.rglob("*.xml"):
+            try:
+                root = ET.parse(path).getroot()
+            except (OSError, ET.ParseError):
+                continue
+            for asset in root.iter("Asset"):
+                guid = (asset.findtext("Values/Standard/GUID") or "").strip()
+                template = (asset.findtext("Template") or "").strip()
+                if guid.isdigit() and template and guid not in templates:
+                    templates[guid] = template
+                elif guid.isdigit() and template and templates.get(guid) != template:
+                    templates[guid] = ""
+    return templates
+
+
+def static_menu_filter(unit: dict, templates: dict[str, str]) -> str | None:
+    """Return a proof string only when every parsed op has a known non-menu target."""
+    root = Path(unit["dir"])
+    asset_dir = case_resolve(root, root, "data/config/export/main/asset")
+    if asset_dir is None:
+        return None
+    pending = sorted(p for p in asset_dir.rglob("*.xml") if p.is_file())
+    seen: set[Path] = set()
+    while pending:
+        path = pending.pop().resolve()
+        if path in seen:
+            continue
+        seen.add(path)
+        try:
+            doc = ET.parse(path).getroot()
+        except (OSError, ET.ParseError):
+            return None
+        if doc.tag not in ("ModOps", "Group", "Assets", "AssetList"):
+            return None
+        for include in doc.iter("Include"):
+            name = (include.get("File") or "").replace("\\", "/")
+            target = case_resolve(root, path.parent, name) if name else None
+            if target is None or target.suffix.lower() != ".xml":
+                return None
+            pending.append(target)
+        for asset in doc.iter("Asset"):
+            template = (asset.findtext("Template") or "").strip()
+            if not template:
+                return None
+            if template in ("ConstructionCategory", "ConstructionMenu") or asset.find(".//BuildingList") is not None:
+                return None
+        for op in doc.iter("ModOp"):
+            selector = op.get("Path")
+            guid_attr = op.get("GUID")
+            if (not selector or not selector.startswith("/Values/") or
+                    any(token in selector for token in ("//", "*", "?", "[", "ConstructionMenu", "ConstructionCategory", "BuildingList")) or
+                    not guid_attr):
+                return None
+            guids = [part.strip() for part in guid_attr.split(",")]
+            if not guids or any(not guid.isdigit() or guid not in templates or not templates[guid] for guid in guids):
+                return None
+            if any(templates.get(guid) in ("ConstructionCategory", "ConstructionMenu") for guid in guids):
+                return None
+            if any(node.tag in ("ConstructionMenu", "ConstructionCategory", "BuildingList")
+                   for node in op.iter()):
+                return None
+    return "all ModOps target known non-menu templates through exact /Values paths"
 
 
 def latest_mod_copies(candidates: list[dict]) -> list[dict]:
@@ -447,7 +526,7 @@ def cross_mod_menu_union(results: list[dict], payloads: dict[str, dict], vanilla
 def case_correct_context(unit: dict, cache_dir: Path) -> Path:
     """Stage a mod view whose Include references use the real on-disk spelling."""
     root = Path(unit["dir"])
-    source_key = unit.get("key") or sha1(unit["relpath"], fingerprint_files(root))
+    source_key = unit.get("own_content_hash") or unit.get("own_key") or sha1(unit["relpath"], fingerprint_files(root))
     context = cache_dir / "_contexts" / (sha1(str(root), source_key, "case-correct-v4")[:16])
     if context.exists():
         return context
@@ -522,7 +601,8 @@ def case_correct_context(unit: dict, cache_dir: Path) -> Path:
 def aggregate_patch_context(unit: dict, cache_dir: Path) -> Path:
     """Mirror one mod into cache and include standalone asset patches in loader path order."""
     root = case_correct_context(unit, cache_dir)
-    context = cache_dir / "_contexts" / (sha1(str(root), unit.get("key", ""), "multi-patch-v2")[:16])
+    source_key = unit.get("own_content_hash") or unit.get("own_key") or unit.get("key", "")
+    context = cache_dir / "_contexts" / (sha1(str(root), source_key, "multi-patch-v2")[:16])
     asset_rel = Path(PATCH_REL).parent
     candidates = menu_patch_roots(root)
     candidate_set = {p.resolve() for p in candidates}
@@ -813,13 +893,15 @@ def unit_keys(units: list[dict], vanilla_id: str, annomod_id: str) -> None:
         else:
             own = f"files:{u['relpath']}:{fingerprint_files(Path(u['dir']))}"
         u["own_key"] = sha1(own, u["version"])
+        u["own_content_hash"] = annomod_input_fingerprint(Path(u["dir"]))
     for u in units:
         parts = [u["own_key"]]
         parts += ["before:" + c["own_key"] for c in u.get("chain", [])]
         parts += ["after:" + c["own_key"] for c in u.get("active_after", [])]
         parts += ["missing:" + m for m in u.get("missing", [])]
-        parts += [vanilla_id, annomod_id, f"schema{SCHEMA}"]
-        u["key"] = sha1(*parts)
+        parts += [vanilla_id, annomod_id]
+        u["legacy_keys"] = {schema: sha1(*parts, f"schema{schema}") for schema in range(14, SCHEMA + 1)}
+        u["key"] = interpretation_key(sha1(*parts), SCHEMA)
 
 
 def exact_units(units: list[dict], relpaths: list[str]) -> list[dict]:
@@ -828,6 +910,28 @@ def exact_units(units: list[dict], relpaths: list[str]) -> list[dict]:
     if missing:
         raise ValueError("unknown unit relpath(s): " + ", ".join(sorted(missing)))
     return [by_rel[path] for path in dict.fromkeys(relpaths)]
+
+
+def changed_since_selection(units: list[dict], current_manifest: dict[str, dict], snapshot_path: Path) -> tuple[list[dict], set[str]]:
+    old = json.loads(snapshot_path.read_text(encoding="utf-8"))
+    old_mods = {entry.get("folder"): entry for entry in (old.get("mods") or {}).values()
+                if isinstance(entry, dict) and entry.get("folder")}
+    old_units = old.get("units") or {}
+    changed_folders = {name for name in set(old_mods) | set(current_manifest)
+                       if old_mods.get(name) != current_manifest.get(name)}
+    changed_relpaths = {u["relpath"] for u in units if u["relpath"] in old_units
+                        and old_units[u["relpath"]] != u.get("own_content_hash")}
+    changed_relpaths.update(u["relpath"] for u in units if u["top_folder"] in changed_folders)
+    changed_ids = {u["mod_id"] for u in units if u["relpath"] in changed_relpaths}
+    selected_paths = set(changed_relpaths)
+    for u in units:
+        if any(dep["relpath"] in changed_relpaths for dep in u.get("chain", [])):
+            selected_paths.add(u["relpath"])
+        if any(compat["relpath"] in changed_relpaths for compat in u.get("condition_units", [])):
+            selected_paths.add(u["relpath"])
+        if set(u.get("missing", [])) & changed_ids:
+            selected_paths.add(u["relpath"])
+    return [u for u in units if u["relpath"] in selected_paths], changed_folders
 
 
 # --------------------------------------------------------------------------- menu parsing
@@ -1003,7 +1107,7 @@ def run_unit(unit: dict, binary: str, vanilla: str, timeout: int, cache_dir: Pat
             extra = sorted(f for f in os.listdir(asset_dir) if f.lower().endswith(".xml"))[:8]
         return {**base, "status": "skipped_no_assets_xml",
                 "detail": "no " + PATCH_REL + (" (other xml: " + ", ".join(extra) + ")" if extra else ""),
-                "secs": 0.0}
+                "annomod_invoked": False, "secs": 0.0}
     run_dir = unit_context(unit, cache_dir)
     try:
         case_report = json.loads((run_dir / "_scan_case_report.json").read_text())
@@ -1022,7 +1126,8 @@ def run_unit(unit: dict, binary: str, vanilla: str, timeout: int, cache_dir: Pat
                            timeout=timeout)
     except subprocess.TimeoutExpired:
         return {**base, "status": "annomod_error", "detail": f"timeout after {timeout}s",
-                "returncode": None, "raw_log_lines": [], "secs": round(time.time() - t0, 2)}
+                "annomod_invoked": True, "returncode": None, "raw_log_lines": [],
+                "secs": round(time.time() - t0, 2)}
     secs = round(time.time() - t0, 2)
     out = p.stdout
     err = p.stderr
@@ -1051,13 +1156,13 @@ def run_unit(unit: dict, binary: str, vanilla: str, timeout: int, cache_dir: Pat
     if len(pieces) < 2 or p.returncode != 0:
         msg = (own_errors[0] if own_errors else (err.strip() or pieces[0].strip())[-300:])[:300]
         return {**base, "status": classify_failure(msg), "detail": f"rc={p.returncode}: {msg}",
-                "returncode": p.returncode, "raw_log_lines": log_lines,
+                "annomod_invoked": True, "returncode": p.returncode, "raw_log_lines": log_lines,
                 "secs": secs}
     if own_errors:
         # annomod exits 0 and still prints a diff when a patch file is broken: do not trust it
         msg = own_errors[0][:300]
         return {**base, "status": classify_failure(msg), "detail": f"logged error: {msg}",
-                "returncode": p.returncode, "raw_log_lines": log_lines, "secs": secs}
+                "annomod_invoked": True, "returncode": p.returncode, "raw_log_lines": log_lines, "secs": secs}
     after_cats, after_menu, after_counts = extract_menu_assets(pieces[1])
     before_cats, before_menu, _ = extract_menu_assets(pieces[2]) if len(pieces) > 2 else ({}, None, {})
     status = "applied_unmatched" if unmatched else "applied"
@@ -1065,7 +1170,7 @@ def run_unit(unit: dict, binary: str, vanilla: str, timeout: int, cache_dir: Pat
             "detail": "; ".join(filter(None, [f"{unmatched} unmatched op(s)" if unmatched else "",
                                                f"{len(loader_diagnostics)} loader-rejected operation(s)" if loader_diagnostics else ""])),
             "loader_diagnostics": loader_diagnostics,
-            "returncode": p.returncode, "raw_log_lines": log_lines,
+            "annomod_invoked": True, "returncode": p.returncode, "raw_log_lines": log_lines,
             "unmatched": unmatched, "unmatched_ops": unmatched_ops, "other_warnings": len(other_warn),
             "other_warning_sample": [w[:200] for w in other_warn[:3]],
             "chain_errors": chain_errors[:3],
@@ -1075,26 +1180,53 @@ def run_unit(unit: dict, binary: str, vanilla: str, timeout: int, cache_dir: Pat
 
 
 def cache_path(cache_dir: Path, unit: dict) -> Path:
+    """Pre-layer cache path retained only to import earlier phase-one results."""
     return cache_dir / (unit["slug"] + "_" + sha1(unit["relpath"])[:10] + ".json")
 
 
-def phase1(unit: dict, binary: str, vanilla: str, cache_dir: Path, timeout: int, use_cache: bool) -> dict:
-    path = cache_path(cache_dir, unit)
-    if use_cache:
-        legacy = cache_dir / (unit["slug"] + ".json")
-        for candidate in (path, legacy):
+def raw_cache_path(cache_dir: Path, key: str) -> Path:
+    return cache_dir / "raw" / (key + ".json")
+
+
+def phase1(unit: dict, binary: str, vanilla: str, cache_dir: Path, timeout: int, use_cache: bool,
+           vanilla_id: str = "", annomod_id: str = "", condition_units: list[dict] | None = None) -> dict:
+    if not unit["patch"]:
+        return run_unit(unit, binary, vanilla, timeout, cache_dir, condition_units)
+    if unit.get("static_nonmenu"):
+        return {"schema": SCHEMA, "key": unit["key"], "relpath": unit["relpath"],
+                "mod_id": unit["mod_id"], "version": unit["version"],
+                "status": "skipped_static_nonmenu", "detail": unit["static_nonmenu"],
+                "static_filter": unit["static_nonmenu"], "unmatched": 0, "unmatched_ops": [],
+                "after_categories": {}, "after_menu": None, "cached": False, "secs": 0.0}
+    raw_key = raw_cache_key(unit, binary, vanilla, cache_dir, vanilla_id, annomod_id, condition_units)
+    path = raw_cache_path(cache_dir, raw_key)
+    if use_cache and path.is_file():
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+            if data.get("raw_key") == raw_key:
+                data["key"] = unit["key"]
+                data["cached"] = True
+                data["annomod_invoked"] = False
+                return data
+        except (OSError, ValueError):
+            pass
+    if use_cache and not condition_units:
+        for candidate in (cache_path(cache_dir, unit), cache_dir / (unit["slug"] + ".json")):
             if not candidate.is_file():
                 continue
             try:
                 data = json.loads(candidate.read_text(encoding="utf-8"))
-                if data.get("relpath") == unit["relpath"] and data.get("key") == unit["key"]:
-                    data["cached"] = True
-                    if candidate != path:
-                        write_json(path, data)
+                schema = data.get("schema")
+                if (data.get("relpath") == unit["relpath"] and
+                        data.get("key") == unit.get("legacy_keys", {}).get(schema)):
+                    data.update(raw_key=raw_key, key=unit["key"], cache_imported_from=schema,
+                                cached=True, annomod_invoked=False)
+                    write_json(path, data)
                     return data
             except (OSError, ValueError):
                 pass
-    data = run_unit(unit, binary, vanilla, timeout, cache_dir)
+    data = run_unit(unit, binary, vanilla, timeout, cache_dir, condition_units)
+    data.update(raw_key=raw_key, key=unit["key"])
     write_json(path, data)
     data["cached"] = False
     return data
@@ -1150,6 +1282,7 @@ def phase2(unit: dict, payload: dict, vanilla: dict, by_rel: dict[str, dict]) ->
         "loader_diagnostics": payload.get("loader_diagnostics", []),
         "metadata_normalized": payload.get("metadata_normalized", False),
         "metadata_fallback": payload.get("metadata_fallback"),
+        "static_filter": payload.get("static_filter"),
     }
     if payload["status"] not in ("applied", "applied_unmatched"):
         return res
@@ -1345,7 +1478,8 @@ def export_combined(old_mods: list[dict], results: list[dict], out_dir: Path) ->
     return counts
 
 
-def classify_old_only(old_file: Path, results: list[dict], library: Path, out_file: Path) -> dict:
+def classify_old_only(old_file: Path, results: list[dict], library: Path, out_file: Path,
+                      payloads: dict[str, dict] | None = None) -> dict:
     """Attribute old non-vanilla menu candidates absent from the annomod contribution union."""
     if not old_file.is_file():
         return {"error": f"old scanner output missing: {old_file}"}
@@ -1369,8 +1503,11 @@ def classify_old_only(old_file: Path, results: list[dict], library: Path, out_fi
     cache_payloads: dict[str, dict] = {}
     def payload_for(relpath: str) -> dict:
         if relpath not in cache_payloads:
-            cache_payloads[relpath] = json.loads(cache_path(DEFAULT_CACHE, {
-                "slug": slug(relpath), "relpath": relpath}).read_text(encoding="utf-8"))
+            if payloads and relpath in payloads:
+                cache_payloads[relpath] = payloads[relpath]
+            else:
+                cache_payloads[relpath] = json.loads(cache_path(DEFAULT_CACHE, {
+                    "slug": slug(relpath), "relpath": relpath}).read_text(encoding="utf-8"))
         return cache_payloads[relpath]
     vanilla_leaves = leaves_by_region(
         {g: c["children"] for g, c in vanilla["categories"].items()}, vanilla["menu"], "build")
@@ -1439,6 +1576,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--no-cache", action="store_true", help="ignore cached results (still writes them)")
     ap.add_argument("--only", help="only units whose relpath or ModID contains this text (dependencies still run)")
     ap.add_argument("--unit", action="append", default=[], help="exact unit relpath to scan; may be repeated (dependencies still run)")
+    ap.add_argument("--changed-since", type=Path, help="scan changed manifest units, their dependents, and compat scenarios")
     ap.add_argument("--limit", type=int, help="only the first N units (testing)")
     args = ap.parse_args(argv)
     if not 1 <= args.workers <= 4:
@@ -1463,6 +1601,13 @@ def main(argv: list[str] | None = None) -> int:
 
     units, no_unit = discover_units(library)
     resolve_dependencies(units)
+    template_index = build_template_index(vanilla_assets, library)
+    static_skips = []
+    for u in units:
+        reason = static_menu_filter(u, template_index) if u["patch"] else None
+        u["static_nonmenu"] = reason
+        if reason:
+            static_skips.append({"relpath": u["relpath"], "mod_id": u["mod_id"], "reason": reason})
     installed_by_id: dict[str, list[dict]] = {}
     for candidate in units:
         installed_by_id.setdefault(candidate["mod_id"], []).append(candidate)
@@ -1484,13 +1629,15 @@ def main(argv: list[str] | None = None) -> int:
                                                         "unit_count": len(condition_inventory),
                                                         "active_pair_count": sum(len(x["active_modids"]) for x in condition_inventory),
                                                         "unresolved_reference_count": sum(len(x["unresolved_modids"]) for x in condition_inventory)})
+    write_json(out_dir / "static_prefilter.json", {"candidate_count": len(static_skips), "units": static_skips})
     write_json(out_dir / "no_unit_inventory.json", no_unit_inventory(library, no_unit))
     unit_keys(units, vanilla_id, annomod_id)
     by_rel = {u["relpath"]: u for u in units}
 
-    if args.only and args.unit:
-        ap.error("--only and --unit cannot be combined")
+    if sum(bool(x) for x in (args.only, args.unit, args.changed_since)) > 1:
+        ap.error("--only, --unit and --changed-since cannot be combined")
     selected = units
+    changed_folders: set[str] = set()
     if args.unit:
         try:
             selected = exact_units(units, args.unit)
@@ -1500,6 +1647,11 @@ def main(argv: list[str] | None = None) -> int:
         needle = args.only.lower()
         wanted = {u["relpath"] for u in units if needle in u["relpath"].lower() or needle in u["mod_id"].lower()}
         selected = [u for u in units if u["relpath"] in wanted]
+    elif args.changed_since:
+        try:
+            selected, changed_folders = changed_since_selection(units, load_manifest(library), args.changed_since)
+        except (OSError, ValueError, TypeError) as exc:
+            ap.error(f"cannot compare changed-since snapshot: {exc}")
     if args.limit:
         selected = selected[: args.limit]
     # chain members must have a phase 1 result too, so phase 2 can overlay their menu changes
@@ -1508,6 +1660,11 @@ def main(argv: list[str] | None = None) -> int:
         for c in u["chain"]:
             need.setdefault(c["relpath"], c)
     work = list(need.values())
+    write_json(out_dir / "incremental_selection.json", {
+        "changed_folders": sorted(changed_folders), "selected_units": sorted(u["relpath"] for u in selected),
+        "phase1_units_including_dependencies": sorted(u["relpath"] for u in work),
+        "conditional_scenarios": sum(len(condition_scenarios(u)) for u in selected if not u.get("static_nonmenu")),
+    })
 
     print(f"[scan_annomod] {len(units)} units found, {len(work)} to process, {args.workers} workers, "
           f"annomod {ident['version'].splitlines()[0] if ident['version'] else '?'}", file=sys.stderr)
@@ -1524,7 +1681,7 @@ def main(argv: list[str] | None = None) -> int:
     done = 0
     with cf.ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
         futs = {pool.submit(phase1, u, str(binary), str(vanilla), cache_dir, args.timeout,
-                            not args.no_cache): u for u in work}
+                            not args.no_cache, vanilla_id, annomod_id): u for u in work}
         for fut in cf.as_completed(futs):
             u = futs[fut]
             try:
@@ -1543,17 +1700,22 @@ def main(argv: list[str] | None = None) -> int:
     results = []
     for u in sorted(selected, key=lambda x: x["relpath"]):
         results.append(phase2(u, payloads[u["relpath"]], graph, payloads))
-    conditional_work = sorted((scenario for u in selected for scenario in condition_scenarios(u)),
+    conditional_work = sorted((scenario for u in selected if not u.get("static_nonmenu")
+                               for scenario in condition_scenarios(u)),
                               key=lambda s: (s["unit"]["relpath"], s["compat"]["mod_id"], s["compat"]["relpath"]))
+    conditional_cached = conditional_ran = 0
     if conditional_work:
         print(f"[scan_annomod] {len(conditional_work)} isolated conditional configurations", file=sys.stderr)
         by_result = {r["relpath"]: r for r in results}
         with cf.ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
-            futs = {pool.submit(run_unit, u, str(binary), str(vanilla), args.timeout, cache_dir, [compat]): (u, compat)
+            futs = {pool.submit(phase1, u, str(binary), str(vanilla), cache_dir, args.timeout,
+                                not args.no_cache, vanilla_id, annomod_id, [compat]): (u, compat)
                     for u, compat in ((s["unit"], s["compat"]) for s in conditional_work)}
             for fut in cf.as_completed(futs):
                 u, compat = futs[fut]
                 payload = fut.result()
+                conditional_cached += bool(payload.get("cached"))
+                conditional_ran += bool(payload.get("annomod_invoked"))
                 scenario = phase2(u, payload, graph, payloads)
                 record = {"active_modids": [compat["mod_id"]],
                           "active_relpaths": [compat["relpath"]], "status": scenario["status"],
@@ -1572,8 +1734,8 @@ def main(argv: list[str] | None = None) -> int:
     # chain overlays need chain payloads only; re-run phase2 above already used them via `payloads`
 
     wall = time.time() - t_start
-    cached = sum(1 for u in work if payloads[u["relpath"]].get("cached"))
-    ran = len(work) - cached
+    cached = sum(bool(payloads[u["relpath"]].get("cached")) for u in work) + conditional_cached
+    ran = sum(bool(payloads[u["relpath"]].get("annomod_invoked")) for u in work) + conditional_ran
 
     per_mod = out_dir / "per_mod"
     per_mod.mkdir(parents=True, exist_ok=True)
@@ -1588,6 +1750,8 @@ def main(argv: list[str] | None = None) -> int:
         "units": len(results),
         "status_counts": {s: sum(1 for r in results if r["status"] == s) for s in STATUS_ORDER},
         "unmatched_total": sum(r.get("unmatched", 0) for r in results),
+        "annomod_processes": {"base": sum(bool(payloads[u["relpath"]].get("annomod_invoked")) for u in work),
+                              "conditional": conditional_ran, "cached_raw_results": cached},
         "cross_mod_union": ({"added": sum(len(d["added"]) for d in union_result["regions"].values()),
                              "categories_attached": sum(len(d["categories_attached"]) for d in union_result["regions"].values())}
                             if union_result else {"added": 0, "categories_attached": 0}),
@@ -1601,7 +1765,7 @@ def main(argv: list[str] | None = None) -> int:
     (out_dir / "coverage.txt").write_text(report, encoding="utf-8")
     export_configs_mods(report_results, out_dir)
     classify_old_only(ANNO_ROOT / "Scratch" / "sbr_scanner_design_2026_12_11" / "scan_py_output.json",
-                      report_results, library, out_dir / "old_only_classification.json")
+                      report_results, library, out_dir / "old_only_classification.json", payloads)
     if union_result:
         write_json(out_dir / "cross_mod_menu_union.json", union_result)
     print(f"[scan_annomod] wall={wall:.1f}s ran={ran} cached={cached} workers={args.workers}", file=sys.stderr)
