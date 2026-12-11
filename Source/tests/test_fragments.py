@@ -86,12 +86,9 @@ class FragmentShapeTest(unittest.TestCase):
                      "2001204900", "2001204901", "2001204902"):
             self.assertIn(guid, guids)
         # Real build (no fixtures): each session hides the region menu plus the
-        # other session's content, minus the two streets. Marudia additionally
-        # relocks its two extra_hide GUIDs; Iximil's set is unchanged.
-        self.assertEqual(len(policy.hide_set(marudia)), 972)
+        # other session's content, minus the two streets.
+        self.assertEqual(len(policy.hide_set(marudia)), 970)
         self.assertEqual(len(policy.hide_set(iximil)), 945)
-        self.assertEqual(marudia.extra_hide, frozenset({"1010329", "1010334"}))
-        self.assertEqual(iximil.extra_hide, frozenset())
         self.assertEqual(len(marudia.content_items), 114)
         self.assertEqual(len(marudia.progression_items), 24)
         self.assertEqual(len(marudia.always_on_entry), 19)
@@ -377,42 +374,6 @@ class MergeValidationTest(unittest.TestCase):
         message = str(caught.exception)
         self.assertIn(str(path), message)
         self.assertIn("lists item 2001229020 twice", message)
-
-
-class ExtraHideFragmentTest(unittest.TestCase):
-    def test_extra_hide_naming_own_content_fails_only_its_fragment(self):
-        good = plan([SESSIONS])[2].outputs
-        entry = json.loads(
-            (CANARY / "canary_second_session.json").read_text(encoding="utf-8"))
-        # 2001229020 is the canary's own content_item.
-        entry["extra_hide"] = [entry["content_items"][0]]
-        with tempfile.TemporaryDirectory() as raw:
-            path = Path(raw) / "bad_extra_hide.json"
-            path.write_text(json.dumps(entry, indent=2) + "\n", encoding="utf-8")
-            with self.assertRaises(generate.PolicyError) as caught:
-                merged([SESSIONS, CANARY, Path(raw)])
-            message = str(caught.exception)
-            self.assertIn(str(path), message)
-            self.assertIn("extra_hide", message)
-            self.assertIn("own content", message)
-            self.assertNotIn("land_of_harvests.json", message)
-        # The good build is unchanged after the failure.
-        again = plan([SESSIONS])[2].outputs
-        self.assertEqual(good, again)
-
-    def test_extra_hide_also_kept_unlocked_fails_only_its_fragment(self):
-        entry = json.loads(
-            (CANARY / "canary_second_session.json").read_text(encoding="utf-8"))
-        entry["keep_unlocked"] = ["1010329"]
-        entry["extra_hide"] = ["1010329"]
-        with tempfile.TemporaryDirectory() as raw:
-            path = Path(raw) / "bad_extra_hide_keep.json"
-            path.write_text(json.dumps(entry, indent=2) + "\n", encoding="utf-8")
-            with self.assertRaises(generate.PolicyError) as caught:
-                merged([SESSIONS, CANARY, Path(raw)])
-            message = str(caught.exception)
-            self.assertIn(str(path), message)
-            self.assertIn("keep_unlocked", message)
 
 
 class CanaryTest(unittest.TestCase):

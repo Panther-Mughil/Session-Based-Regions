@@ -292,72 +292,6 @@ class KeepUnlockedTest(unittest.TestCase):
         self.assertEqual(beta_hide, frozenset({"100", "110", "111"}))
 
 
-class ExtraHideTest(unittest.TestCase):
-    def test_extra_hide_joins_only_its_own_sessions_hide_set(self):
-        data = registry(
-            [
-                session("10", "Alpha", "Colony01", ["110"], ["111"]),
-                session("20", "Beta", "Colony01", ["120"], ["121"]),
-            ]
-        )
-        # 1010329/1010334 are Alpha's per-session relocks: vanilla buildings
-        # that no menu lists directly.
-        data["sessions"][0]["extra_hide"] = ["1010329", "1010334"]
-        policy = generate.build_policy(data)
-        sessions = by_guid(policy)
-
-        alpha_hide = policy.hide_set(sessions["10"])
-        beta_hide = policy.hide_set(sessions["20"])
-        self.assertEqual(
-            alpha_hide,
-            frozenset({"100", "101", "120", "121", "1010329", "1010334"}))
-        # Beta's set is unchanged: extra_hide never enters another session.
-        self.assertEqual(beta_hide, frozenset({"100", "101", "110", "111"}))
-        self.assertEqual(sessions["10"].extra_hide,
-                         frozenset({"1010329", "1010334"}))
-        self.assertEqual(sessions["20"].extra_hide, frozenset())
-        # extra_hide is not ownership: it never enters another session's set
-        # through `owned`, and never enters the region menu.
-        self.assertNotIn("1010329", sessions["10"].owned)
-        self.assertNotIn("1010329", policy.regions["Colony01"].menu_items)
-
-    def test_a_global_keep_wins_over_extra_hide(self):
-        # A session's own keep overlapping its extra_hide is rejected (next
-        # test); the global keep list is the other keep a hide set subtracts,
-        # and it must win over extra_hide too.
-        data = registry(
-            [
-                session("10", "Alpha", "Colony01", ["110"], ["111"]),
-                session("20", "Beta", "Colony01", ["120"], ["121"]),
-            ],
-            global_keep=["1010329"],
-        )
-        data["sessions"][0]["extra_hide"] = ["1010329", "1010334"]
-        policy = generate.build_policy(data)
-        sessions = by_guid(policy)
-        alpha_hide = policy.hide_set(sessions["10"])
-        self.assertNotIn("1010329", alpha_hide)
-        self.assertIn("1010334", alpha_hide)
-
-    def test_extra_hide_cannot_name_own_content(self):
-        data = registry(
-            [session("10", "Alpha", "Colony01", ["110"], ["111"])]
-        )
-        data["sessions"][0]["content_items"] = ["500"]
-        data["sessions"][0]["extra_hide"] = ["500"]
-        with self.assertRaises(generate.PolicyError):
-            generate.build_policy(data)
-
-    def test_extra_hide_in_both_lists_is_rejected(self):
-        data = registry(
-            [session("10", "Alpha", "Colony01", ["110"], ["111"],
-                     keep=["1010329"])]
-        )
-        data["sessions"][0]["extra_hide"] = ["1010329"]
-        with self.assertRaises(generate.PolicyError):
-            generate.build_policy(data)
-
-
 class MaintenanceTest(unittest.TestCase):
     def test_adding_a_third_session_changes_the_other_two_sets(self):
         first_two = registry(
@@ -462,7 +396,7 @@ class ShippedRegistryTest(unittest.TestCase):
         iximil = next(
             s for s in policy.sessions if s.session_guid == "2001204000")
         self.assertFalse(marudia.placeholder)
-        self.assertEqual(len(policy.hide_set(marudia)), 972)
+        self.assertEqual(len(policy.hide_set(marudia)), 970)
         self.assertEqual(len(marudia.content_items), 106)
         self.assertEqual(len(marudia.progression_items), 22)
         self.assertEqual(len(marudia.always_on_entry), 19)
@@ -516,9 +450,8 @@ class ShippedRegistryTest(unittest.TestCase):
         self.assertTrue(iximil.content_items <= policy.hide_set(marudia))
         self.assertFalse(iximil.content_items & policy.hide_set(iximil))
         # 186 Colony01 menu items + Iximil's owned content + the second
-        # session's 3 fixture items + Marudia's two extra_hide GUIDs - the
-        # two streets.
-        self.assertEqual(len(policy.hide_set(marudia)), 975)
+        # session's 3 fixture items - the two streets.
+        self.assertEqual(len(policy.hide_set(marudia)), 973)
         # 1571 Colony01 menu items + Marudia's 106 + Iximil's owned content -
         # the two streets.
         self.assertEqual(len(policy.hide_set(second)), 1076)
@@ -904,7 +837,7 @@ class EmissionPlanTest(unittest.TestCase):
         )
         marudia_entry = next(
             e for e in plan["sessions"] if e["session_guid"] == "2001202000")
-        self.assertEqual(marudia_entry["hide_set_size"], 975)
+        self.assertEqual(marudia_entry["hide_set_size"], 973)
         self.assertEqual(len(marudia_entry["content_items"]), 106)
         self.assertEqual(len(marudia_entry["progression_items"]), 22)
         self.assertEqual(len(marudia_entry["always_on_entry"]), 19)

@@ -7,7 +7,7 @@ them, and computes the hide set for every registered session:
     own_items(S)  = categories + items + scanned session_additions(S)
 
     hide_set(S) = menu_items(R) + every other session's own items in R
-                  + extra_hide(S) - keep_unlocked(S) - global_keep_unlocked
+                  - keep_unlocked(S) - global_keep_unlocked
 
 where R is the session's region menu key. The data files are the source:
 
@@ -94,7 +94,6 @@ SESSION_FIELDS = (
     "progression_thresholds",
     "always_on_entry",
     "keep_unlocked",
-    "extra_hide",
     "placeholder",
     "note",
 )
@@ -107,7 +106,6 @@ SESSION_GUID_LIST_FIELDS = (
     "progression_items",
     "always_on_entry",
     "keep_unlocked",
-    "extra_hide",
 )
 DEFAULT_PRESETS_DIR = Path(
     "/mnt/F/Anno-Modding/Projects/Public/Anno_Session_Regions/presets/items"
@@ -180,16 +178,6 @@ class Session:
     # already-earned item that a one-shot trigger does not replay after a
     # session round trip. Empty for a session that declares no thresholds.
     progression_thresholds: tuple[ThresholdRow, ...] = ()
-    # GUIDs this session alone relocks inside itself, on top of the region
-    # menu: vanilla buildings or field modules that no ConstructionCategory
-    # lists directly (so they never enter menu_items) but that must still be
-    # unbuildable here, e.g. Marudia relocks the vanilla Sugar Cane Plantation
-    # (1010329) and Sugar Cane Crop (1010334) so cane is import-only there.
-    # They join this session's hide set only; they enter no other session's
-    # set, no region menu and no owned set, and a keep_unlocked entry always
-    # wins over them. Because they carry no unlock trigger, the restore
-    # unlocks them directly (see emit.py EXTRA_HIDE_RESTORE).
-    extra_hide: frozenset[str] = frozenset()
 
     @property
     def own_items(self) -> frozenset[str]:
@@ -251,10 +239,6 @@ class Policy:
                 and other.region == session.region
             ):
                 members |= other.owned
-        # This session's own extra_hide joins its hide set only (never a
-        # region menu, never another session's set), and is subtracted by
-        # keep_unlocked below like every other member, so a keep always wins.
-        members |= session.extra_hide
         members -= session.keep_unlocked
         members -= self.global_keep_unlocked
         return frozenset(members)
@@ -296,7 +280,6 @@ class Policy:
                     "keep_unlocked": guid_sort(
                         session.keep_unlocked | self.global_keep_unlocked
                     ),
-                    "extra_hide": guid_sort(session.extra_hide),
                     "hide_set": guid_sort(hide_set),
                     "hide_set_size": len(hide_set),
                 }
@@ -753,32 +736,6 @@ def build_policy(data: object, source: str = "<memory>") -> Policy:
                 "and session_additions; scan.py writes only additions that are "
                 "not already declared"
             )
-        # extra_hide names assets this session relocks inside itself. It must
-        # not name the session's own content (the apply unlocks that), nor a
-        # GUID the session also keeps unlocked (a keep always wins, so listing
-        # both would silently do nothing). Mirrored in _fragment_errors.
-        extra_hide = frozenset(
-            _guid_list(entry.get("extra_hide", []), f"{label}.extra_hide")
-        )
-        extra_own = extra_hide & (
-            categories | items | session_additions | content_items
-            | progression_items | always_on_entry
-        )
-        if extra_own:
-            raise PolicyError(
-                f"{label}.extra_hide lists the session's own content; a "
-                f"session never hides its own content: {guid_sort(extra_own)}"
-            )
-        session_keep = frozenset(
-            _guid_list(entry.get("keep_unlocked", []), f"{label}.keep_unlocked")
-        )
-        extra_kept = extra_hide & session_keep
-        if extra_kept:
-            raise PolicyError(
-                f"{label}.extra_hide is also listed in keep_unlocked; a keep "
-                f"always wins, so this hide would do nothing: "
-                f"{guid_sort(extra_kept)}"
-            )
         if not categories and not items and not session_additions and not content_items:
             raise PolicyError(
                 f"{label} owns nothing: give it categories, items, scanned "
@@ -824,8 +781,9 @@ def build_policy(data: object, source: str = "<memory>") -> Policy:
             content_items=content_items,
             progression_items=progression_items,
             always_on_entry=always_on_entry,
-            keep_unlocked=session_keep,
-            extra_hide=extra_hide,
+            keep_unlocked=frozenset(
+                _guid_list(entry.get("keep_unlocked", []), f"{label}.keep_unlocked")
+            ),
             placeholder=_as_bool(entry.get("placeholder", False), f"{label}.placeholder"),
             note=str(entry.get("note", "")),
             guid_range=guid_range,
@@ -1045,20 +1003,6 @@ def _fragment_errors(entry: object, source: str,
     if always_overlap:
         add("always_on_entry", "must be disjoint from progression_items; "
             f"listed in both: {guid_sort(always_overlap)}")
-    # extra_hide names assets this session relocks inside itself. It must not
-    # name the session's own content (the apply unlocks that), nor a GUID the
-    # session also keeps unlocked (a keep always wins over an extra hide, so
-    # listing both would silently do nothing).
-    extra = values("extra_hide")
-    extra_own = extra & (categories | items | additions | content | progression | always)
-    if extra_own:
-        add("extra_hide", "lists the session's own content; a session never "
-            f"hides its own content: {guid_sort(extra_own)}")
-    keeps = values("keep_unlocked")
-    extra_kept = extra & keeps
-    if extra_kept:
-        add("extra_hide", "also listed in keep_unlocked; a keep always wins, "
-            f"so this hide would do nothing: {guid_sort(extra_kept)}")
     # Threshold rows are validated here too, before the merge, so a bad row is
     # named by its own fragment and cannot affect another session's build.
     try:

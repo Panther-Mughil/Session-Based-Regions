@@ -258,7 +258,7 @@ class EmitTest(unittest.TestCase):
         marudia_block = block.split("[2001202000] = {", 1)[1].split("},", 1)[0]
         carried = {int(tok) for tok in re.findall(r"\b\d+\b", marudia_block)}
         self.assertEqual(carried, {int(g) for g in expected})
-        self.assertEqual(len(carried), 972)
+        self.assertEqual(len(carried), 970)
         # The four genuinely unenumerated compat GUIDs stay in the policy, the
         # Oud / P. parasiticum chain is carried, and a scanned Colony01
         # addition is carried once.
@@ -326,9 +326,6 @@ class EmitTest(unittest.TestCase):
                 and not other.placeholder
             ):
                 expected |= set(other.owned)
-        # Marudia's own extra_hide joins its hide set (only its own), and a
-        # keep always wins over it.
-        expected |= set(marudia.extra_hide)
         expected -= set(marudia.keep_unlocked)
         expected -= set(self.policy.global_keep_unlocked)
         restore = emission.outputs["data/script/sbr_restore.lua"]
@@ -337,7 +334,7 @@ class EmitTest(unittest.TestCase):
         marudia_block = block.split("[2001202000] = {", 1)[1].split("},", 1)[0]
         carried = {int(tok) for tok in re.findall(r"\b\d+\b", marudia_block)}
         self.assertEqual(carried, {int(g) for g in expected})
-        self.assertEqual(len(carried), 972)
+        self.assertEqual(len(carried), 970)
 
     def test_restore_items_are_the_union_of_the_emitted_hide_sets(self):
         emission = self.plan()
@@ -352,123 +349,6 @@ class EmitTest(unittest.TestCase):
         for session in self.real:
             union |= set(self.policy.hide_set(session))
         self.assertEqual(items, {int(g) for g in union - placeholder_owned})
-
-    # -- extra_hide: per-session relocks with no unlock trigger ---------------
-    #
-    # Marudia relocks the vanilla Sugar Cane Plantation (1010329) and Sugar
-    # Cane Crop (1010334) inside Marudia only. Both carry a bare <Locked />
-    # and no unlock trigger (asset_unlocks), so the restore cannot replay a
-    # trigger for them: the apply records their pre-entry lock state and the
-    # restore scripts return them to it. The tests below pin that the GUIDs
-    # land in Marudia's hide set only, that Iximil and the vanilla New World
-    # (180025) are untouched, and that a previously unlocked 1010329 is
-    # re-unlocked on departure.
-
-    def _lua_table_guids(self, text, table_name, session_guid):
-        block = text.split(f"local {table_name} = {{", 1)[1].split(
-            "\nlocal ", 1)[0]
-        session_block = block.split(f"[{session_guid}] = {{", 1)[1].split(
-            "},", 1)[0]
-        return {int(tok) for tok in re.findall(r"\b\d+\b", session_block)}
-
-    def test_extra_hide_lands_only_in_marudias_hide_set(self):
-        emission = self.plan()
-        for name in ("sbr_apply.lua", "sbr_restore.lua",
-                     "sbr_restore_creative.lua"):
-            text = emission.outputs[f"data/script/{name}"]
-            marudia_hide = self._lua_table_guids(text, "HIDE_SETS", "2001202000")
-            iximil_hide = self._lua_table_guids(text, "HIDE_SETS", "2001204000")
-            for guid in (1010329, 1010334):
-                self.assertIn(guid, marudia_hide, f"{name} Marudia hide set")
-                self.assertNotIn(guid, iximil_hide, f"{name} Iximil hide set")
-            # The separate EXTRA_HIDE table carries them for Marudia only.
-            marudia_extra = self._lua_table_guids(text, "EXTRA_HIDE", "2001202000")
-            iximil_extra = self._lua_table_guids(text, "EXTRA_HIDE", "2001204000")
-            self.assertEqual(marudia_extra, {1010329, 1010334}, name)
-            self.assertEqual(iximil_extra, set(), name)
-
-    def test_extra_hide_never_enters_a_region_menu_or_another_session(self):
-        # Policy level: Iximil's hide set and the Colony01 menu are unchanged
-        # by Marudia's extra_hide, and the vanilla New World session (180025)
-        # is not a hide-set owner at all -- it appears only as a named vanilla
-        # session whose region menu still excludes both GUIDs.
-        marudia = next(s for s in self.policy.sessions
-                       if s.session_guid == "2001202000")
-        iximil = next(s for s in self.policy.sessions
-                      if s.session_guid == "2001204000")
-        colony = self.policy.regions["Colony01"]
-        self.assertNotIn("1010329", colony.menu_items)
-        self.assertNotIn("1010334", colony.menu_items)
-        self.assertNotIn("1010329", self.policy.hide_set(iximil))
-        self.assertNotIn("1010334", self.policy.hide_set(iximil))
-        self.assertIn("1010329", self.policy.hide_set(marudia))
-        self.assertIn("1010334", self.policy.hide_set(marudia))
-        self.assertIn("180025",
-                      {str(v["guid"]) for v in self.policy.vanilla_sessions})
-
-    def test_extra_hide_is_in_the_restore_union_but_not_in_content(self):
-        # The restore ITEMS union is every session's hide set, so the two
-        # GUIDs are restored; they are not Marudia content, so the content
-        # relock never touches them elsewhere.
-        emission = self.plan()
-        restore = emission.outputs["data/script/sbr_restore.lua"]
-        items = {int(tok) for tok in re.findall(
-            r"\b\d+\b", restore.split("local ITEMS = {", 1)[1].split("}", 1)[0])}
-        content = {int(tok) for tok in re.findall(
-            r"\b\d+\b",
-            restore.split("local CONTENT_ITEMS = {", 1)[1].split("}", 1)[0])}
-        for guid in (1010329, 1010334):
-            self.assertIn(guid, items)
-            self.assertNotIn(guid, content)
-
-    def test_restore_reunlocks_a_previously_unlocked_extra_hide_guid(self):
-        # The normal restore replays the recorded pre-entry state: a GUID
-        # recorded unlocked (state "1") is SetUnlockNet'd, one recorded
-        # locked ("0") is SetRelockNet'd, and an unknown state stays locked
-        # with a logged failure rather than guessing an unlock.
-        emission = self.plan()
-        restore = emission.outputs["data/script/sbr_restore.lua"]
-        self.assertIn('"extra_hide_unlock:"', restore)
-        self.assertIn('"extra_hide_relock:"', restore)
-        self.assertIn('"extra_hide_no_snapshot"', restore)
-        self.assertIn(
-            'if state == "1" then\n'
-            "            local ok, err = pcall(ts.Unlock.SetUnlockNet, g)",
-            restore)
-        self.assertIn(
-            'elseif state == "0" then\n'
-            "            local ok, err = pcall(ts.Unlock.SetRelockNet, g)",
-            restore)
-        self.assertIn("extra_hide_snapshot_clear(session_guid)", restore)
-        # The pass runs after the content relock and before the marker write,
-        # so a failed replay retries instead of latching.
-        self.assertLess(
-            restore.index('"content_relock:"'),
-            restore.index('"extra_hide_unlock:"'))
-        self.assertLess(
-            restore.index('"extra_hide_unlock:"'),
-            restore.index("marker_write(MARKER, SIG, now)"))
-
-    def test_creative_restore_reunlocks_extra_hide_guids(self):
-        # Creative has no progression: every GUID was unlocked before entry,
-        # so the creative restore unlocks each extra_hide GUID directly.
-        emission = self.plan()
-        creative = emission.outputs["data/script/sbr_restore_creative.lua"]
-        self.assertIn('"extra_hide_unlock:"', creative)
-        self.assertIn(
-            "local ok, err = pcall(ts.Unlock.SetUnlockNet, g)", creative)
-        self.assertIn("extra_hide_snapshot_clear(session_guid)", creative)
-
-    def test_apply_records_extra_hide_state_before_relocking(self):
-        emission = self.plan()
-        apply = emission.outputs["data/script/sbr_apply.lua"]
-        self.assertIn(
-            "extra_hide_snapshot_write(sid_num, extra_items)", apply)
-        self.assertIn(
-            "ts.Unlock.GetIsUnlocked, g", apply)
-        write_at = apply.index("extra_hide_snapshot_write(sid_num, extra_items)")
-        relock_at = apply.index("-- Relock the hide set last, as today.")
-        self.assertLess(write_at, relock_at)
 
     def test_only_the_three_generic_scripts_are_emitted(self):
         emission = self.plan()
@@ -1089,7 +969,7 @@ class EmitTest(unittest.TestCase):
         self.assertIn("local EXPECTED_HIDE_MIN = {", apply)
         self.assertIn("local EXPECTED_PROGRESSION = {", apply)
         self.assertIn("local EXPECTED_ALWAYS = {", apply)
-        self.assertIn("[2001202000] = 972,", apply)
+        self.assertIn("[2001202000] = 970,", apply)
         self.assertIn("[2001202000] = 22,", apply)
         self.assertIn("[2001202000] = 19,", apply)
         self.assertIn("[2001204000] = 937,", apply)
