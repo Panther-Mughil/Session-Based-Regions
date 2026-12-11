@@ -835,6 +835,16 @@ local ALWAYS_ON_ENTRY = {
 __ALWAYS_ON_ENTRY__
 }
 
+-- Tier goods: products gated by population-tier membership, the way vanilla
+-- goods work (a good appears with the tier whose UnlockGoods list names it,
+-- never from an entry grant). In normal mode this script leaves them alone:
+-- no SetUnlockNet, no trigger replay. Creative mode force-unlocks them like
+-- everything else. They stay in the session's content_items, so the restore
+-- relocks them outside the session and another session hides them.
+local TIER_GOODS = {
+__TIER_GOODS__
+}
+
 local HIDE_SETS = {
 __HIDE_SETS__
 }
@@ -905,13 +915,18 @@ if not sid_num then return end
 local progression_items = PROGRESSION[sid_num]
 local forced_items = FORCED[sid_num]
 local always_items = ALWAYS_ON_ENTRY[sid_num]
-if not progression_items and not forced_items and not always_items then return end
+local tier_items = TIER_GOODS[sid_num]
+if not progression_items and not forced_items and not always_items
+        and not tier_items then return end
 
 local progression_count = progression_items and #progression_items or 0
 local forced_count = forced_items and #forced_items or 0
 local always_count = always_items and #always_items or 0
--- Content count: every content item, whether gated, forced or entry-baseline.
-local total = progression_count + forced_count + always_count
+local tier_count = tier_items and #tier_items or 0
+-- Content count: every content item, whether gated, forced, entry-baseline
+-- or tier-gated. Tier goods count toward the total so the apply marker still
+-- latches after a normal-mode pass that deliberately does not unlock them.
+local total = progression_count + forced_count + always_count + tier_count
 
 -- Runtime self-check. A fragment that loaded short would lock a session with
 -- a partial menu, so refuse the whole session instead of half-applying. Log
@@ -1169,6 +1184,14 @@ if mode == "normal" then
             if ok then okc = okc + 1 else note_fail(forced_items[i], err) end
         end
     end
+
+    -- Tier goods are deliberately not unlocked here. Their availability
+    -- follows the population tier that names them in its goods list, so
+    -- granting them on entry would put every good in the dock before it is
+    -- earned. Count them as resolved so the marker still latches.
+    if tier_items then
+        okc = okc + tier_count
+    end
 elseif mode == "creative" then
     -- Creative has no progression: force-unlock every item in the session.
     local items = {}
@@ -1185,6 +1208,12 @@ elseif mode == "creative" then
     if forced_items then
         for i = 1, #forced_items do
             items[#items + 1] = forced_items[i]
+        end
+    end
+    -- Creative has no tiers: tier goods are granted with everything else.
+    if tier_items then
+        for i = 1, #tier_items do
+            items[#items + 1] = tier_items[i]
         end
     end
     for i = 1, #items do
@@ -1223,6 +1252,7 @@ gate_log(sid, "apply", "apply", marker_before and "present" or "absent", total, 
     "progression=" .. tostring(progression_count),
     "forced=" .. tostring(forced_count),
     "always=" .. tostring(always_count),
+    "tier=" .. tostring(tier_count),
     "left_locked=" .. tostring(no_trigger),
     "catchup=" .. tostring(caught_up) .. "/" .. tostring(threshold_count),
     "catchup_src=" .. catchup_src,
@@ -2037,6 +2067,7 @@ def plan_emission(registry: dict, policy: "generate.Policy",
     progression_sets = {s.session_guid: s.progression_items for s in selected}
     always_sets = {s.session_guid: s.always_on_entry for s in selected}
     forced_sets = {s.session_guid: s.forced_content for s in selected}
+    tier_sets = {s.session_guid: s.tier_goods for s in selected}
     content_union: set[str] = set()
     for values in content_sets.values():
         content_union |= set(values)
@@ -2094,6 +2125,7 @@ def plan_emission(registry: dict, policy: "generate.Policy",
     progression_sets_lua = table_of(progression_sets)
     always_sets_lua = table_of(always_sets)
     forced_sets_lua = table_of(forced_sets)
+    tier_sets_lua = table_of(tier_sets)
     expected_hide = {
         s.session_guid: len(hide_sets[s.session_guid]) for s in selected}
     expected_progression = {
@@ -2133,6 +2165,7 @@ def plan_emission(registry: dict, policy: "generate.Policy",
     apply = apply.replace("__PROGRESSION_THRESHOLDS__", threshold_table())
     apply = apply.replace("__FORCED__", forced_sets_lua)
     apply = apply.replace("__ALWAYS_ON_ENTRY__", always_sets_lua)
+    apply = apply.replace("__TIER_GOODS__", tier_sets_lua)
     apply = apply.replace("__HIDE_SETS__", hide_sets_lua)
     apply = apply.replace("__EXPECTED_HIDE_MIN__", lua_int_map(expected_hide))
     apply = apply.replace(
@@ -2333,6 +2366,7 @@ def plan_emission(registry: dict, policy: "generate.Policy",
             f"{len(content_sets[session.session_guid])} content "
             f"({len(progression_sets[session.session_guid])} progression, "
             f"{len(always_sets[session.session_guid])} always, "
+            f"{len(tier_sets[session.session_guid])} tier goods, "
             f"{len(forced_sets[session.session_guid])} forced), "
             f"{len(hide_sets[session.session_guid])} hidden via "
             f"{SCRIPT_STEM}_apply.lua")

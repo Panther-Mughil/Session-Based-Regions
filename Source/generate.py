@@ -93,6 +93,7 @@ SESSION_FIELDS = (
     "progression_items",
     "progression_thresholds",
     "always_on_entry",
+    "tier_goods",
     "keep_unlocked",
     "placeholder",
     "note",
@@ -105,6 +106,7 @@ SESSION_GUID_LIST_FIELDS = (
     "content_items",
     "progression_items",
     "always_on_entry",
+    "tier_goods",
     "keep_unlocked",
 )
 DEFAULT_PRESETS_DIR = Path(
@@ -166,8 +168,17 @@ class Session:
     content_items: frozenset[str]
     progression_items: frozenset[str]
     always_on_entry: frozenset[str]
-    keep_unlocked: frozenset[str]
-    placeholder: bool
+    # Goods whose availability follows the population tier that names them in
+    # its unlock-goods list, the way vanilla goods work. SBR never unlocks
+    # them on entry in normal mode: tier membership in a *UnlockGoods /
+    # *ConsumerGoods list, resolved through the keyword filter, is what makes
+    # a good selectable. A tier good stays in content_items, so the restore
+    # still relocks it outside the session and another session still hides it.
+    # Creative mode grants it like everything else. Empty when a session
+    # declares no tier goods (for example Iximil).
+    tier_goods: frozenset[str] = frozenset()
+    keep_unlocked: frozenset[str] = frozenset()
+    placeholder: bool = False
     note: str = ""
     # Slice of the session mod's own GUID band that the emitter may allocate
     # this session's runtime trigger from. None means the session declares no
@@ -197,10 +208,16 @@ class Session:
     def forced_content(self) -> frozenset[str]:
         """Content SBR unlocks directly because no unlock trigger owns it.
 
-        This is content_items minus progression_items minus always_on_entry.
-        The three sets are pairwise disjoint and their union is
-        content_items."""
-        return self.content_items - self.progression_items - self.always_on_entry
+        This is content_items minus progression_items minus always_on_entry
+        minus tier_goods. The sets are pairwise disjoint and their union is
+        content_items. Tier goods are never force-unlocked: the tier whose
+        goods list names a good gates it, exactly as in vanilla."""
+        return (
+            self.content_items
+            - self.progression_items
+            - self.always_on_entry
+            - self.tier_goods
+        )
 
     @property
     def owned(self) -> frozenset[str]:
@@ -274,6 +291,7 @@ class Policy:
                         )
                     ],
                     "always_on_entry": guid_sort(session.always_on_entry),
+                    "tier_goods": guid_sort(session.tier_goods),
                     "forced_content": guid_sort(session.forced_content),
                     "own_items": guid_sort(session.own_items),
                     "own_content": guid_sort(session.own_content),
@@ -688,6 +706,16 @@ def build_policy(data: object, source: str = "<memory>") -> Policy:
                 f"{label}.always_on_entry",
             )
         )
+        # Goods gated by population-tier membership rather than by an unlock
+        # trigger or an entry grant. They stay in content_items so the
+        # restore relocks them outside the session; SBR simply never unlocks
+        # them on entry in normal mode.
+        tier_goods = frozenset(
+            _guid_list(
+                entry.get("tier_goods", []),
+                f"{label}.tier_goods",
+            )
+        )
         # Optional catch-up rows. Validated after progression_items so an item
         # outside the progression set is named as the mistake it is.
         progression_thresholds = _threshold_rows(
@@ -721,6 +749,30 @@ def build_policy(data: object, source: str = "<memory>") -> Policy:
             raise PolicyError(
                 f"{label}.always_on_entry must be disjoint from "
                 f"progression_items; listed in both: {guid_sort(always_overlap)}"
+            )
+        # A tier good is content by definition: the restore relocks it outside
+        # the session through the content union, and another session hides it
+        # through the same union. It cannot also be entry-baseline or
+        # threshold-gated: those paths unlock it directly, which is exactly
+        # the entry grant a tier good must not get.
+        tier_outside = tier_goods - content_items
+        if tier_outside:
+            raise PolicyError(
+                f"{label}.tier_goods must be a subset of "
+                f"content_items; not in content_items: {guid_sort(tier_outside)}"
+            )
+        tier_overlap = tier_goods & progression_items
+        if tier_overlap:
+            raise PolicyError(
+                f"{label}.tier_goods must be disjoint from "
+                f"progression_items; listed in both: {guid_sort(tier_overlap)}"
+            )
+        tier_always_overlap = tier_goods & always_on_entry
+        if tier_always_overlap:
+            raise PolicyError(
+                f"{label}.tier_goods must be disjoint from "
+                f"always_on_entry; listed in both: "
+                f"{guid_sort(tier_always_overlap)}"
             )
         overlap = categories & items
         if overlap:
@@ -781,6 +833,7 @@ def build_policy(data: object, source: str = "<memory>") -> Policy:
             content_items=content_items,
             progression_items=progression_items,
             always_on_entry=always_on_entry,
+            tier_goods=tier_goods,
             keep_unlocked=frozenset(
                 _guid_list(entry.get("keep_unlocked", []), f"{label}.keep_unlocked")
             ),
@@ -982,6 +1035,7 @@ def _fragment_errors(entry: object, source: str,
     content = values("content_items")
     progression = values("progression_items")
     always = values("always_on_entry")
+    tier_goods = values("tier_goods")
 
     overlap = categories & items
     if overlap:
@@ -1003,6 +1057,18 @@ def _fragment_errors(entry: object, source: str,
     if always_overlap:
         add("always_on_entry", "must be disjoint from progression_items; "
             f"listed in both: {guid_sort(always_overlap)}")
+    tier_outside = tier_goods - content
+    if tier_outside:
+        add("tier_goods", "must be a subset of content_items; "
+            f"not in content_items: {guid_sort(tier_outside)}")
+    tier_overlap = tier_goods & progression
+    if tier_overlap:
+        add("tier_goods", "must be disjoint from progression_items; "
+            f"listed in both: {guid_sort(tier_overlap)}")
+    tier_always_overlap = tier_goods & always
+    if tier_always_overlap:
+        add("tier_goods", "must be disjoint from always_on_entry; "
+            f"listed in both: {guid_sort(tier_always_overlap)}")
     # Threshold rows are validated here too, before the merge, so a bad row is
     # named by its own fragment and cannot affect another session's build.
     try:
