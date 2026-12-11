@@ -396,6 +396,13 @@ def static_menu_filter(unit: dict, templates: dict[str, str]) -> str | None:
             return None
         if doc.tag not in ("ModOps", "Group", "Assets", "AssetList"):
             return None
+        def known_group(node: ET.Element) -> bool:
+            return all(child.tag == "ModOp" or child.tag == "Include" or
+                       (child.tag == "Group" and known_group(child)) for child in list(node))
+        if doc.tag in ("ModOps", "Group") and not known_group(doc):
+            return None
+        if doc.tag in ("Assets", "AssetList") and any(child.tag != "Asset" for child in list(doc)):
+            return None
         for include in doc.iter("Include"):
             name = (include.get("File") or "").replace("\\", "/")
             target = case_resolve(root, path.parent, name) if name else None
@@ -424,6 +431,21 @@ def static_menu_filter(unit: dict, templates: dict[str, str]) -> str | None:
                    for node in op.iter()):
                 return None
     return "all ModOps target known non-menu templates through exact /Values paths"
+
+
+def static_prefilter_approved(unit: dict, baseline_dir: Path) -> bool:
+    """Apply the first filter only when the frozen v14 result proves this unit had no menu delta."""
+    name = slug(unit["relpath"]) + "_" + sha1(unit["relpath"])[:10] + ".json"
+    path = baseline_dir / name
+    try:
+        result = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return False
+    if result.get("unit_key") != unit.get("legacy_keys", {}).get(14):
+        return False
+    return not any(values.get(field) for kind in ("regions", "ornament_regions")
+                   for values in result.get(kind, {}).values()
+                   for field in ("added", "removed", "moved", "categories_attached", "categories_detached"))
 
 
 def latest_mod_copies(candidates: list[dict]) -> list[dict]:
@@ -667,7 +689,7 @@ def discover_units(library: Path) -> tuple[list[dict], list[str]]:
             continue
         seen_top.add(top)
         for root, dirs, files in os.walk(library / top):
-            dirs[:] = sorted(d for d in dirs if d not in SKIP_DIRS and not d.startswith((".", "-")))
+            dirs[:] = sorted(d for d in dirs if d not in SKIP_DIRS and not d.startswith("."))
             info_name = next((f for f in files if f.lower() in ("modinfo.json", "modinfo.jsonc")), None)
             if not info_name:
                 continue
@@ -720,7 +742,7 @@ def discover_units(library: Path) -> tuple[list[dict], list[str]]:
     known = {u["relpath"] for u in units}
     for top in sorted(seen_top):
         for folder, dirs, _ in os.walk(library / top):
-            dirs[:] = sorted(d for d in dirs if d not in SKIP_DIRS and not d.startswith((".", "-")))
+            dirs[:] = sorted(d for d in dirs if d not in SKIP_DIRS and not d.startswith("."))
             root = Path(folder)
             data_dirs = [d for d in dirs if d.lower() == "data"]
             if not data_dirs:
@@ -744,7 +766,7 @@ def no_unit_inventory(library: Path, folders: list[str]) -> list[dict]:
         root = library / name
         assets = []
         for current, dirs, files in os.walk(root):
-            dirs[:] = sorted(d for d in dirs if d not in SKIP_DIRS and not d.startswith((".", "-")))
+            dirs[:] = sorted(d for d in dirs if d not in SKIP_DIRS and not d.startswith("."))
             for file in files:
                 if file.lower().startswith("assets") and file.lower().endswith(".xml"):
                     assets.append(str((Path(current) / file).relative_to(root)))
@@ -775,8 +797,24 @@ def fingerprint_files(unit_dir: Path) -> str:
 def annomod_input_fingerprint(unit_dir: Path) -> str:
     """Hash metadata and every loader asset XML that the selected asset patch can include."""
     h = hashlib.sha256()
-    for p in sorted((p for p in (case_resolve(unit_dir, unit_dir, "data/config/export/main/asset") or unit_dir).rglob("*")
-                     if p.is_file() and p.suffix.lower() == ".xml"), key=lambda p: p.relative_to(unit_dir).as_posix()):
+    asset_dir = case_resolve(unit_dir, unit_dir, "data/config/export/main/asset")
+    pending = list(asset_dir.rglob("*.xml")) if asset_dir else list(unit_dir.rglob("*.xml"))
+    files: set[Path] = set()
+    while pending:
+        p = pending.pop().resolve()
+        if p in files or not p.is_file():
+            continue
+        files.add(p)
+        try:
+            root = ET.parse(p).getroot()
+        except (OSError, ET.ParseError):
+            continue
+        for include in root.iter("Include"):
+            name = (include.get("File") or "").replace("\\", "/")
+            target = case_resolve(unit_dir, p.parent, name) if name else None
+            if target and target.suffix.lower() == ".xml":
+                pending.append(target)
+    for p in sorted(files, key=lambda f: f.relative_to(unit_dir).as_posix()):
         try:
             h.update(p.relative_to(unit_dir).as_posix().encode())
             h.update(b"\0")
@@ -885,7 +923,7 @@ def resolve_dependencies(units: list[dict]) -> None:
         u["ambiguous_dependencies"] = ambiguous
 
 
-def unit_keys(units: list[dict], vanilla_id: str, annomod_id: str) -> None:
+def unit_keys(units: list[dict], vanilla_id: str, annomod_id: str, legacy_vanilla_id: str | None = None) -> None:
     """Cache key per unit: own identity + each chain member's own identity + vanilla + annomod."""
     for u in units:
         if u["manifest"]:
@@ -900,7 +938,9 @@ def unit_keys(units: list[dict], vanilla_id: str, annomod_id: str) -> None:
         parts += ["after:" + c["own_key"] for c in u.get("active_after", [])]
         parts += ["missing:" + m for m in u.get("missing", [])]
         parts += [vanilla_id, annomod_id]
-        u["legacy_keys"] = {schema: sha1(*parts, f"schema{schema}") for schema in range(14, SCHEMA + 1)}
+        legacy_parts = list(parts)
+        legacy_parts[-2] = legacy_vanilla_id or vanilla_id
+        u["legacy_keys"] = {schema: sha1(*legacy_parts, f"schema{schema}") for schema in range(14, SCHEMA + 1)}
         u["key"] = interpretation_key(sha1(*parts), SCHEMA)
 
 
@@ -1596,18 +1636,15 @@ def main(argv: list[str] | None = None) -> int:
     ident = annomod_identity(binary, cache_dir)
     annomod_id = ident["version"] + "|" + ident["binary_sha256"]
     version_txt = vanilla / "VERSION.txt"
-    vanilla_id = sha1(version_txt.read_text(errors="replace") if version_txt.is_file() else "",
-                      str(vanilla_assets.stat().st_size))
+    vanilla_version = version_txt.read_text(errors="replace") if version_txt.is_file() else ""
+    legacy_vanilla_id = sha1(vanilla_version, str(vanilla_assets.stat().st_size))
+    vanilla_id = sha1(vanilla_version, file_sha256(vanilla_assets))
 
     units, no_unit = discover_units(library)
     resolve_dependencies(units)
     template_index = build_template_index(vanilla_assets, library)
-    static_skips = []
-    for u in units:
-        reason = static_menu_filter(u, template_index) if u["patch"] else None
-        u["static_nonmenu"] = reason
-        if reason:
-            static_skips.append({"relpath": u["relpath"], "mod_id": u["mod_id"], "reason": reason})
+    static_candidates = {u["relpath"]: reason for u in units if u["patch"]
+                         if (reason := static_menu_filter(u, template_index))}
     installed_by_id: dict[str, list[dict]] = {}
     for candidate in units:
         installed_by_id.setdefault(candidate["mod_id"], []).append(candidate)
@@ -1629,9 +1666,20 @@ def main(argv: list[str] | None = None) -> int:
                                                         "unit_count": len(condition_inventory),
                                                         "active_pair_count": sum(len(x["active_modids"]) for x in condition_inventory),
                                                         "unresolved_reference_count": sum(len(x["unresolved_modids"]) for x in condition_inventory)})
-    write_json(out_dir / "static_prefilter.json", {"candidate_count": len(static_skips), "units": static_skips})
     write_json(out_dir / "no_unit_inventory.json", no_unit_inventory(library, no_unit))
-    unit_keys(units, vanilla_id, annomod_id)
+    unit_keys(units, vanilla_id, annomod_id, legacy_vanilla_id)
+    static_skips = []
+    baseline = DEFAULT_OUT / "final_v14_run1" / "per_mod"
+    for u in units:
+        reason = static_candidates.get(u["relpath"])
+        approved = bool(reason and static_prefilter_approved(u, baseline))
+        u["static_nonmenu"] = reason if approved else None
+        if reason:
+            static_skips.append({"relpath": u["relpath"], "mod_id": u["mod_id"], "reason": reason,
+                                 "applied": approved})
+    write_json(out_dir / "static_prefilter.json", {
+        "candidate_count": len(static_candidates), "skipped_count": sum(row["applied"] for row in static_skips),
+        "units": static_skips})
     by_rel = {u["relpath"]: u for u in units}
 
     if sum(bool(x) for x in (args.only, args.unit, args.changed_since)) > 1:

@@ -205,6 +205,16 @@ def test_leading_dash_folder_is_disabled(tmp_path):
     assert no_unit == []
 
 
+def test_nested_leading_dash_asset_candidate_is_scanned_conservatively(tmp_path):
+    mod = tmp_path / "collection" / "-nested"
+    asset = mod / scan.PATCH_REL
+    asset.parent.mkdir(parents=True)
+    asset.write_text("<ModOps />")
+    units, no_unit = scan.discover_units(tmp_path)
+    assert [u["relpath"] for u in units] == ["collection/-nested"]
+    assert no_unit == []
+
+
 def test_no_unit_inventory_distinguishes_non_game_asset_layout(tmp_path):
     bad = tmp_path / "bad"
     (bad / "config/export/main/asset").mkdir(parents=True)
@@ -216,13 +226,13 @@ def test_no_unit_inventory_distinguishes_non_game_asset_layout(tmp_path):
     assert rows[1]["outcome"] == "no_asset_xml"
 
 
-def test_no_unit_inventory_ignores_disabled_nested_asset_folders(tmp_path):
+def test_no_unit_inventory_keeps_nested_dash_assets_visible(tmp_path):
     disabled = tmp_path / "collection" / "-inactive" / scan.PATCH_REL
     disabled.parent.mkdir(parents=True)
     disabled.write_text("<ModOps />")
     row = scan.no_unit_inventory(tmp_path, ["collection"])[0]
-    assert row["asset_xml"] == []
-    assert row["outcome"] == "no_asset_xml"
+    assert row["asset_xml"] == ["-inactive/data/config/export/main/asset/assets.xml"]
+    assert row["outcome"] == "review_required"
 
 
 def test_data_file_is_not_mistaken_for_assets_path(tmp_path):
@@ -716,6 +726,12 @@ def test_raw_cache_key_survives_interpretation_schema_changes(tmp_path, monkeypa
             "chain": [], "active_after": []}
     args = (unit, "annomod", "vanilla", tmp_path / "cache", "vanilla-id", "annomod-id")
     raw_before = scan.raw_cache_key(*args)
+    compat_root = tmp_path / "compat"
+    compat_root.mkdir()
+    (compat_root / "modinfo.json").write_text('{"ModID":"compat","Version":"1"}')
+    compat = {"dir": str(compat_root), "relpath": "compat", "mod_id": "compat", "version": "1",
+              "patch": None, "chain": [], "active_after": []}
+    assert scan.raw_cache_key(*args, condition_units=[compat]) != raw_before
     output_before = scan.interpretation_key(raw_before, 17)
     monkeypatch.setattr(scan, "SCHEMA", 18)
     raw_after = scan.raw_cache_key(*args)
@@ -767,6 +783,16 @@ def test_static_filter_never_skips_menu_or_uncertain_operations(tmp_path, op):
     (asset_dir / "assets.xml").write_text(f"<ModOps>{op}</ModOps>")
     assert scan.static_menu_filter({"dir": str(tmp_path), "patch": scan.PATCH_REL},
                                    {"101": "Product", "202": "ConstructionCategory"}) is None
+
+
+def test_static_prefilter_requires_matching_frozen_zero_delta_baseline(tmp_path):
+    unit = {"relpath": "mod", "legacy_keys": {14: "same"}}
+    name = scan.slug("mod") + "_" + scan.sha1("mod")[:10] + ".json"
+    path = tmp_path / name
+    scan.write_json(path, {"unit_key": "same", "regions": {}, "ornament_regions": {}})
+    assert scan.static_prefilter_approved(unit, tmp_path)
+    scan.write_json(path, {"unit_key": "different", "regions": {}, "ornament_regions": {}})
+    assert not scan.static_prefilter_approved(unit, tmp_path)
 
 
 def test_incremental_selection_includes_dependents_and_compat_units(tmp_path):
