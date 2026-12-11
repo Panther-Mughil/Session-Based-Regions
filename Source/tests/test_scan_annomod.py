@@ -79,6 +79,17 @@ def test_manual_mod_with_capitalized_data_is_discovered(tmp_path):
     assert no_unit == []
 
 
+def test_manual_dependency_context_supplies_folder_modid(tmp_path):
+    mod = tmp_path / "manual"
+    asset = mod / scan.PATCH_REL
+    asset.parent.mkdir(parents=True)
+    asset.write_text("<ModOps />")
+    unit = {"dir": str(mod), "relpath": "manual", "mod_id": "manual", "version": "0", "no_modinfo": True}
+    context = scan.unit_context(unit, tmp_path / "cache")
+    assert json.loads((context / "modinfo.json").read_text())["ModID"] == "manual"
+    assert (context / scan.PATCH_REL).read_text() == "<ModOps />"
+
+
 def test_folder_without_metadata_or_standard_asset_is_reported(tmp_path):
     (tmp_path / "catalogue").mkdir()
     units, no_unit = scan.discover_units(tmp_path)
@@ -178,6 +189,19 @@ def test_exporter_writes_generator_schema(tmp_path):
     assert data["provenance"]["123"] == str(sidecar.resolve())
 
 
+def test_exporter_deduplicates_items_in_same_region(tmp_path):
+    rows = [
+        {"status": "applied", "mod_id": name, "version": "1", "path": str(tmp_path / name),
+         "regions": {"Africa": {"added": ["123", unique]}}}
+        for name, unique in (("first", "124"), ("second", "125"))
+    ]
+    scan.export_configs_mods(rows, tmp_path)
+    first = json.loads((tmp_path / "configs_mods/first.json").read_text())
+    second = json.loads((tmp_path / "configs_mods/second.json").read_text())
+    assert first["regions"]["Africa"] == ["123", "124"]
+    assert second["regions"]["Africa"] == ["125"]
+
+
 def test_old_only_classifier_excludes_vanilla_and_curated_items(tmp_path, monkeypatch):
     library = tmp_path / "library"
     mod = library / "mod"
@@ -246,7 +270,41 @@ def test_load_after_orders_active_dependencies():
         {"relpath": "c", "mod_id": "c", "version": "1", "deps": [], "modinfo_error": None},
     ]
     scan.resolve_dependencies(units)
-    assert [u["mod_id"] for u in units[0]["active_after"]] == ["c", "b"]
+    assert [u["mod_id"] for u in units[0]["chain"]] == ["c", "b"]
+
+
+def test_equal_version_uses_later_discovery_not_path_order():
+    units = [
+        {"relpath": "target", "mod_id": "target", "version": "1", "deps": ["shared"], "modinfo_error": None},
+        {"relpath": "z", "mod_id": "shared", "version": "1", "deps": [], "modinfo_error": None},
+        {"relpath": "a", "mod_id": "shared", "version": "1", "deps": [], "modinfo_error": None},
+    ]
+    scan.resolve_dependencies(units)
+    active = units[0]["chain"] + units[0]["active_after"]
+    assert [u["relpath"] for u in active] == ["a"]
+
+
+def test_load_after_cycle_and_late_phase():
+    units = [
+        {"relpath": "target", "mod_id": "target", "version": "1", "deps": ["a", "b", "late"], "modinfo_error": None},
+        {"relpath": "a", "mod_id": "a", "version": "1", "deps": [], "load_after": ["b"], "modinfo_error": None},
+        {"relpath": "b", "mod_id": "b", "version": "1", "deps": [], "load_after": ["a"], "modinfo_error": None},
+        {"relpath": "late", "mod_id": "late", "version": "1", "deps": [], "load_after": ["*"], "modinfo_error": None},
+    ]
+    scan.resolve_dependencies(units)
+    assert units[0]["load_order_cycle"]
+    assert [x["mod_id"] for x in units[0]["chain"]] == ["b", "a"]
+    assert [x["mod_id"] for x in units[0]["active_after"]] == ["late"]
+
+
+def test_deprecated_dependency_is_not_in_active_set():
+    units = [
+        {"relpath": "target", "mod_id": "target", "version": "1", "deps": ["old", "new"], "modinfo_error": None},
+        {"relpath": "old", "mod_id": "old", "version": "1", "deps": [], "modinfo_error": None},
+        {"relpath": "new", "mod_id": "new", "version": "1", "deps": [], "deprecates": ["old"], "modinfo_error": None},
+    ]
+    scan.resolve_dependencies(units)
+    assert [x["mod_id"] for x in units[0]["chain"] + units[0]["active_after"]] == ["new"]
 
 
 @pytest.mark.parametrize("condition, expected", [("true()", True), ("false()", False)])

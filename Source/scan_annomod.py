@@ -32,11 +32,12 @@ import os
 import re
 import subprocess
 import sys
+import threading
 import time
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-SCHEMA = 5  # nested manual mod discovery and load-after metadata
+SCHEMA = 6  # ordered active context and metadata-free prerequisites
 
 SOURCE_DIR = Path(__file__).resolve().parent
 ANNO_ROOT = SOURCE_DIR.parents[2]
@@ -448,8 +449,7 @@ def resolve_dependencies(units: list[dict]) -> None:
         lower.setdefault(k.lower(), k)
 
     def pick(dep_id: str, dependent: dict) -> dict | None:
-        """Several folders ship a copy of the same ModID.  Prefer a copy inside the dependent's own
-        top folder (a pack's bundled copy), then the highest version, then the shortest path."""
+        """Keep the last discovered copy among those with the highest version."""
         key = dep_id if dep_id in by_id else lower.get(dep_id.lower())
         if key is None:
             return None
@@ -457,7 +457,7 @@ def resolve_dependencies(units: list[dict]) -> None:
         if not cands:
             return None
         # AddMod keeps the highest version; equal versions are replaced by the later copy.
-        return max(cands, key=lambda c: (version_tuple(c["version"]), c["relpath"]))
+        return max(enumerate(cands), key=lambda pair: (version_tuple(pair[1]["version"]), pair[0]))[1]
 
     for u in units:
         chain: list[dict] = []
@@ -516,8 +516,12 @@ def resolve_dependencies(units: list[dict]) -> None:
         normal = sorted((c for c in active.values() if "*" not in c.get("load_after", [])),
                         key=lambda c: (c.get("name") or c["mod_id"], c["mod_id"]))
         late = sorted((c for c in active.values() if "*" in c.get("load_after", [])), key=lambda c: c["mod_id"])
-        for c in normal + late:
-            order(c)
+        for phase in (normal, late):
+            for c in phase:
+                if c.get("load_after"):
+                    order(c)
+            for c in phase:
+                order(c)
         position = ordered.index(u)
         u["chain"] = ordered[:position]
         u["active_after"] = ordered[position + 1:]
@@ -537,7 +541,8 @@ def unit_keys(units: list[dict], vanilla_id: str, annomod_id: str) -> None:
         u["own_key"] = sha1(own, u["version"])
     for u in units:
         parts = [u["own_key"]]
-        parts += [c["own_key"] for c in u.get("chain", []) + u.get("active_after", [])]
+        parts += ["before:" + c["own_key"] for c in u.get("chain", [])]
+        parts += ["after:" + c["own_key"] for c in u.get("active_after", [])]
         parts += ["missing:" + m for m in u.get("missing", [])]
         parts += [vanilla_id, annomod_id, f"schema{SCHEMA}"]
         u["key"] = sha1(*parts)
@@ -649,6 +654,30 @@ def classify_failure(text: str) -> str:
     return "annomod_error"
 
 
+_context_lock = threading.Lock()
+
+
+def unit_context(unit: dict, cache_dir: Path) -> Path:
+    with _context_lock:
+        return _unit_context(unit, cache_dir)
+
+
+def _unit_context(unit: dict, cache_dir: Path) -> Path:
+    root = Path(unit["dir"])
+    if len(menu_patch_roots(root)) > 1:
+        return aggregate_patch_context(unit, cache_dir)
+    if not unit.get("no_modinfo"):
+        return root
+    context = cache_dir / "_contexts" / sha1(unit["relpath"])[:16]
+    context.mkdir(parents=True, exist_ok=True)
+    for entry in root.iterdir():
+        link = context / entry.name
+        if not link.exists() and not link.is_symlink():
+            link.symlink_to(entry.resolve(), target_is_directory=entry.is_dir())
+    (context / "modinfo.json").write_text(json.dumps({"ModID": unit["mod_id"], "Version": unit["version"]}))
+    return context
+
+
 def run_unit(unit: dict, binary: str, vanilla: str, timeout: int, cache_dir: Path = DEFAULT_CACHE) -> dict:
     """Phase 1 for one unit: returns the cacheable payload."""
     base = {"schema": SCHEMA, "key": unit["key"], "relpath": unit["relpath"], "mod_id": unit["mod_id"],
@@ -663,28 +692,17 @@ def run_unit(unit: dict, binary: str, vanilla: str, timeout: int, cache_dir: Pat
         return {**base, "status": "skipped_no_assets_xml",
                 "detail": "no " + PATCH_REL + (" (other xml: " + ", ".join(extra) + ")" if extra else ""),
                 "secs": 0.0}
-    run_dir = Path(unit["dir"])
-    roots = menu_patch_roots(run_dir)
-    if len(roots) > 1:
-        run_dir = aggregate_patch_context(unit, cache_dir)
-    elif unit.get("no_modinfo"):
-        run_dir = cache_dir / "_contexts" / sha1(unit["relpath"])[:16]
-        run_dir.mkdir(parents=True, exist_ok=True)
-        for entry in Path(unit["dir"]).iterdir():
-            if entry.name == "modinfo.json" or entry.name == "modinfo.jsonc":
-                continue
-            link = run_dir / entry.name
-            if not link.exists() and not link.is_symlink():
-                link.symlink_to(entry.resolve(), target_is_directory=entry.is_dir())
-        (run_dir / "modinfo.json").write_text(json.dumps({"ModID": unit["mod_id"], "Version": unit["version"]}))
+    run_dir = unit_context(unit, cache_dir)
     args = ["nice", "-n", "19", binary, "diff", "1800", PATCH_REL, unit["patch"], "--rda", vanilla]
     # annomod wants target first (vanilla path), then the mod's patch path
     args += ["-m", str(run_dir)]
     for dep in unit.get("active_after", []):
-        args += ["-m", dep["dir"]]
+        args += ["-m", str(unit_context(dep, cache_dir))]
     for dep in unit["chain"]:
         if dep["patch"]:  # a -p folder without assets.xml makes annomod log a parse error
-            args += ["-p", dep["dir"]]
+            args += ["-p", str(unit_context(dep, cache_dir))]
+        else:
+            args += ["-m", str(unit_context(dep, cache_dir))]
     t0 = time.time()
     try:
         p = subprocess.run(args, cwd=run_dir, capture_output=True, text=True, errors="replace",
@@ -938,10 +956,16 @@ def export_configs_mods(results: list[dict], out_dir: Path) -> None:
     """Write generator-compatible additive contributions with annomod provenance."""
     rows = [r for r in results if r["status"] in ("applied", "applied_unmatched")]
     used: set[str] = set()
+    seen: dict[str, set[str]] = {}
     target = out_dir / "configs_mods"
     target.mkdir(parents=True, exist_ok=True)
     for r in rows:
-        regions = {k: v["added"] for k, v in sorted(r.get("regions", {}).items()) if v["added"]}
+        regions = {}
+        for region, data in sorted(r.get("regions", {}).items()):
+            new = [g for g in data["added"] if g not in seen.setdefault(region, set())]
+            if new:
+                regions[region] = new
+                seen[region].update(new)
         if not regions:
             continue
         entry_sources = menu_entry_sources(Path(r["path"]))
@@ -1008,7 +1032,7 @@ def classify_old_only(old_file: Path, results: list[dict], library: Path, out_fi
         except (OSError, ValueError):
             source = None
         if source is None:
-            label = "unexplained"; reason = "source file has no discovered mod unit"
+            label = "unexplained"; reason = "source file has no discovered mod unit; establish installation root and rerun annomod"
         elif source["status"] not in ("applied", "applied_unmatched"):
             label = "b_skipped_or_error"; reason = source["status"] + ": " + source.get("detail", "")
         else:
@@ -1027,9 +1051,9 @@ def classify_old_only(old_file: Path, results: list[dict], library: Path, out_fi
                 if guid in after_leaves and guid not in before_leaves:
                     label = "c_scanner_miss"; reason = "annomod after-state has a new region leaf omitted from scanner diff"
                 elif guid in {child for c in after_cats.values() for child in c}:
-                    label = "unexplained"; reason = "category child does not reach this region as a new leaf; cause not established"
+                    label = "unexplained"; reason = "category child does not reach this region as a new leaf; inspect source operation and raw diff in the intended active-mod context"
                 else:
-                    label = "unexplained"; reason = "not present in annomod's resulting menu graph; cause not established"
+                    label = "unexplained"; reason = "not present in annomod's resulting menu graph; inspect source operation, conditions and raw diff in the intended active-mod context"
         classifications[label].append({"region": region, "guid": guid, "source_mod": entry.get("source_mod"),
                                        "source_file": entry.get("source_file"), "reason": reason})
     report = {"method": "old menu_items minus vanilla build leaves and curated presets; absent from annomod additions/moves",
