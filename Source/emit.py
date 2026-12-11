@@ -139,6 +139,14 @@ DEBUG_OFF = f"logs/{SCRIPT_STEM}_debug.off"
 RESTORE_MARKER = f"logs/{SCRIPT_STEM}_restore.restore"
 CREATIVE_MARKER = f"logs/{SCRIPT_STEM}_restore_creative.restore"
 APPLY_MARKER = f"logs/{SCRIPT_STEM}_apply.restore"
+# Snapshot of each session's extra_hide pre-entry lock state, shared by the
+# apply script (which reads and records it on entry) and both restore scripts
+# (which read and clear it on departure). One file holds every session's GUIDs:
+# the entry recorder writes the whole table for the active session and leaves
+# any other session's rows untouched, so a stale row from an earlier visit can
+# never be mistaken for a later one -- the writer records the active session's
+# state immediately before relocking it, on every entry that actually applies.
+EXTRA_HIDE_SNAPSHOT = f"logs/{SCRIPT_STEM}_extra_hide.snapshot"
 
 # ---------------------------------------------------------------------------
 # Runtime log and file helpers. Copied from the proven MenuGate output. Only the
@@ -181,6 +189,82 @@ local fails = {}
 
 local function note_fail(guid, err)
     fails[#fails + 1] = { guid, err }
+end
+
+-- ------------------------------------------------------------ extra_hide --
+-- A session's extra_hide GUIDs are relocked inside that session only. They
+-- carry no unlock trigger (see plan_emission), so the trigger replay cannot
+-- bring them back on departure. The apply script therefore records each
+-- GUID's pre-entry lock state here before relocking it, and the restore
+-- scripts replay that recorded state: unlocked if it was unlocked before
+-- entry, locked if it was locked. GetIsUnlocked reports only the asset
+-- default, not earned state (B7), so when no usable snapshot exists the
+-- restore cannot know the pre-entry state and leaves the GUID locked rather
+-- than guessing an unlock. Lines are "<session_guid> <guid> <0|1>" (1 =
+-- unlocked before entry), one per GUID, plus a header line. Every call is
+-- pcall-guarded, like the marker helpers above.
+local function extra_hide_snapshot_read()
+    local result = {}
+    local ok, f = pcall(function() return io.open("__EXTRA_HIDE_SNAPSHOT__", "r") end)
+    if ok and f then
+        local rok, data = pcall(function() return f:read("*a") end)
+        pcall(function() f:close() end)
+        if rok and type(data) == "string" then
+            for session, guid, state in data:gmatch("(%d+)%s+(%d+)%s+([01])") do
+                result[tostring(session) .. " " .. tostring(guid) .. " " .. tostring(state)] = true
+                result[tostring(session) .. " " .. tostring(guid)] = state
+            end
+        end
+    end
+    return result
+end
+
+-- Record one session's pre-entry extra_hide state (session, GUID, 1 =
+-- unlocked / 0 = locked). Other sessions' rows are preserved. A failed
+-- write is logged like a marker failure and never crashes the gate.
+local function extra_hide_snapshot_write(session_guid, items)
+    local kept = {}
+    local sn = extra_hide_snapshot_read()
+    for key in pairs(sn) do
+        if not key:match("^%d+%s+%d+$") then kept[#kept + 1] = key end
+    end
+    table.sort(kept)
+    local lines = { "sbr_extra_hide_snapshot v1" }
+    for i = 1, #kept do lines[#lines + 1] = kept[i] end
+    for i = 1, #items do
+        local g = items[i]
+        local unlocked = 0
+        local qok, value = pcall(ts.Unlock.GetIsUnlocked, g)
+        if qok and value then unlocked = 1 end
+        lines[#lines + 1] = tostring(session_guid) .. " " .. tostring(g) .. " " .. tostring(unlocked)
+    end
+    local ok, err = pcall(function()
+        local out = io.open("__EXTRA_HIDE_SNAPSHOT__", "w")
+        if not out then error("cannot open for write") end
+        out:write(table.concat(lines, "\n") .. "\n")
+        out:close()
+    end)
+    if not ok then note_fail(session_guid, "extra_hide_snapshot:" .. tostring(err)) end
+end
+
+-- Remove one session's rows after the restore has replayed them, so a later
+-- departure without a fresh entry cannot replay a stale state.
+local function extra_hide_snapshot_clear(session_guid)
+    local sn = extra_hide_snapshot_read()
+    local kept = {}
+    for key in pairs(sn) do
+        if not key:match("^" .. tostring(session_guid) .. "%s") then kept[#kept + 1] = key end
+    end
+    table.sort(kept)
+    local ok, err = pcall(function()
+        local out = io.open("__EXTRA_HIDE_SNAPSHOT__", "w")
+        if not out then error("cannot open for write") end
+        local lines = { "sbr_extra_hide_snapshot v1" }
+        for i = 1, #kept do lines[#lines + 1] = kept[i] end
+        out:write(table.concat(lines, "\n") .. "\n")
+        out:close()
+    end)
+    if not ok then note_fail(session_guid, "extra_hide_snapshot_clear:" .. tostring(err)) end
 end
 
 local function log_stamp()
@@ -539,6 +623,13 @@ local ALWAYS_UNLOCKED = {
 __ALWAYS__
 }
 
+-- Per-session extra_hide GUIDs: relocked inside that session only, with no
+-- unlock trigger to replay on departure. The apply script records their
+-- pre-entry lock state; this script returns them to it (see below).
+local EXTRA_HIDE = {
+__EXTRA_HIDE__
+}
+
 local MARKER = "__MARKER__"
 local MARKER_CREATIVE = "__MARKER_CREATIVE__"
 
@@ -658,6 +749,28 @@ for i = 1, #CONTENT_ITEMS do
     if not ok then note_fail(CONTENT_ITEMS[i], "content_relock:" .. tostring(err)) end
 end
 
+-- extra_hide GUIDs (per-session relocks with no unlock trigger) return to
+-- the state recorded on entry: unlocked if they were unlocked before entry,
+-- locked if they were locked. No usable snapshot means the pre-entry state
+-- is unknown, so the GUID stays locked rather than guessing an unlock.
+for session_guid, items in pairs(EXTRA_HIDE) do
+    local snap = extra_hide_snapshot_read()
+    for i = 1, #items do
+        local g = items[i]
+        local state = snap[tostring(session_guid) .. " " .. tostring(g)]
+        if state == "1" then
+            local ok, err = pcall(ts.Unlock.SetUnlockNet, g)
+            if not ok then note_fail(g, "extra_hide_unlock:" .. tostring(err)) end
+        elseif state == "0" then
+            local ok, err = pcall(ts.Unlock.SetRelockNet, g)
+            if not ok then note_fail(g, "extra_hide_relock:" .. tostring(err)) end
+        else
+            note_fail(g, "extra_hide_no_snapshot")
+        end
+    end
+    extra_hide_snapshot_clear(session_guid)
+end
+
 -- The marker is written only when every item succeeded: a failure is retried
 -- on the next visit instead of being latched. It carries the signature and
 -- os.time so a survivor of a failed removal expires (MARKER_AGE) and a change
@@ -706,6 +819,13 @@ __CONTENT__
 
 local ALWAYS_UNLOCKED = {
 __ALWAYS__
+}
+
+-- Per-session extra_hide GUIDs (see sbr_restore.lua). Creative restore
+-- unlocks them all: creative has no progression, so they were unlocked
+-- before entry.
+local EXTRA_HIDE = {
+__EXTRA_HIDE__
 }
 
 local MARKER = "__MARKER__"
@@ -783,6 +903,18 @@ for i = 1, #CONTENT_ITEMS do
     if not ok then note_fail(CONTENT_ITEMS[i], "content_relock:" .. tostring(err)) end
 end
 
+-- extra_hide GUIDs: creative has no progression, so every GUID was unlocked
+-- before entry and goes back to unlocked here (the ITEMS pass above already
+-- unlocked them; this pass is belt-and-braces and clears the snapshot).
+for session_guid, items in pairs(EXTRA_HIDE) do
+    for i = 1, #items do
+        local g = items[i]
+        local ok, err = pcall(ts.Unlock.SetUnlockNet, g)
+        if not ok then note_fail(g, "extra_hide_unlock:" .. tostring(err)) end
+    end
+    extra_hide_snapshot_clear(session_guid)
+end
+
 -- Written only when every item succeeded, so a partial restore is retried.
 if okc + never_skipped == #ITEMS and #fails == 0 then
     local now = marker_now()
@@ -837,6 +969,13 @@ __ALWAYS_ON_ENTRY__
 
 local HIDE_SETS = {
 __HIDE_SETS__
+}
+
+-- Per-session extra_hide GUIDs: already inside HIDE_SETS above; listed here
+-- separately so the apply can record their pre-entry lock state before
+-- relocking, for the restore scripts to replay on departure.
+local EXTRA_HIDE = {
+__EXTRA_HIDE__
 }
 
 local EXPECTED_HIDE_MIN = {
@@ -1196,6 +1335,14 @@ else
     -- normal game, so defer every grant and retry on the next 2 s tick. Only
     -- the hide-set relock below, inside a registered session, is safe.
     deferred = "creative_unknown"
+end
+
+-- Record this session's extra_hide pre-entry lock state before relocking,
+-- so a later departure can return each GUID to the state it had here.
+local extra_items = EXTRA_HIDE[sid_num]
+local extra_count = extra_items and #extra_items or 0
+if extra_items and extra_count > 0 then
+    extra_hide_snapshot_write(sid_num, extra_items)
 end
 
 -- Relock the hide set last, as today.
@@ -1702,6 +1849,7 @@ def render_log(ident: str, named: list, known: list[dict],
         .replace("__WINDOW__", str(LOG_WINDOW))
         .replace("__MARKERAGE__", str(MARKER_AGE))
         .replace("__DEBUGOFF__", DEBUG_OFF)
+        .replace("__EXTRA_HIDE_SNAPSHOT__", EXTRA_HIDE_SNAPSHOT)
         .replace("__BUILD__", lua_string(build))
         .replace("__SESSIONS__", str(session_count))
         .replace("__REGISTRY__", lua_string(registry_hash))
@@ -2034,6 +2182,12 @@ def plan_emission(registry: dict, policy: "generate.Policy",
         restore_items |= set(values)
     restore_items = guid_sort(restore_items)
     content_sets = {s.session_guid: s.content_items for s in selected}
+    # extra_hide joins each session's hide set (via Policy.hide_set) and is
+    # emitted as its own table so the apply can snapshot pre-entry state and
+    # the restores can replay it. Placeholder sessions never contribute: a
+    # placeholder has no extra_hide in the shipped build, and its owned GUIDs
+    # are already subtracted from every hide set above.
+    extra_hide_sets = {s.session_guid: s.extra_hide for s in selected}
     progression_sets = {s.session_guid: s.progression_items for s in selected}
     always_sets = {s.session_guid: s.always_on_entry for s in selected}
     forced_sets = {s.session_guid: s.forced_content for s in selected}
@@ -2091,6 +2245,7 @@ def plan_emission(registry: dict, policy: "generate.Policy",
         return "\n".join(lines) if lines else "    -- (none)"
 
     hide_sets_lua = table_of(hide_sets)
+    extra_hide_lua = table_of(extra_hide_sets)
     progression_sets_lua = table_of(progression_sets)
     always_sets_lua = table_of(always_sets)
     forced_sets_lua = table_of(forced_sets)
@@ -2107,6 +2262,7 @@ def plan_emission(registry: dict, policy: "generate.Policy",
     restore = restore.replace("__NEVER__", lua_item_lines(never_unlock))
     restore = restore.replace("__CONTENT__", lua_item_lines(content_union))
     restore = restore.replace("__ALWAYS__", lua_item_lines(always))
+    restore = restore.replace("__EXTRA_HIDE__", extra_hide_lua)
     restore = restore.replace("__MARKER__", RESTORE_MARKER)
     restore = restore.replace("__MARKER_CREATIVE__", CREATIVE_MARKER)
     restore = restore.replace("__APPLY_MARKER__", APPLY_MARKER)
@@ -2121,6 +2277,7 @@ def plan_emission(registry: dict, policy: "generate.Policy",
     creative = creative.replace("__NEVER__", lua_item_lines(never_unlock))
     creative = creative.replace("__CONTENT__", lua_item_lines(content_union))
     creative = creative.replace("__ALWAYS__", lua_item_lines(always))
+    creative = creative.replace("__EXTRA_HIDE__", extra_hide_lua)
     creative = creative.replace("__MARKER__", CREATIVE_MARKER)
     creative = creative.replace("__APPLY_MARKER__", APPLY_MARKER)
     creative = creative.replace("__LOG__", render_log(
@@ -2134,6 +2291,7 @@ def plan_emission(registry: dict, policy: "generate.Policy",
     apply = apply.replace("__FORCED__", forced_sets_lua)
     apply = apply.replace("__ALWAYS_ON_ENTRY__", always_sets_lua)
     apply = apply.replace("__HIDE_SETS__", hide_sets_lua)
+    apply = apply.replace("__EXTRA_HIDE__", extra_hide_lua)
     apply = apply.replace("__EXPECTED_HIDE_MIN__", lua_int_map(expected_hide))
     apply = apply.replace(
         "__EXPECTED_PROGRESSION__", lua_int_map(expected_progression))
