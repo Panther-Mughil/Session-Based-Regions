@@ -411,17 +411,24 @@ class EmitTest(unittest.TestCase):
                 op.findtext(".//ConditionActiveSession/ActiveSession"),
                 str(session.session_guid))
             self.assertIsNone(op.find(".//SessionBlacklist"))
+            # The creative-restore script, deliberately (LoH-54/SBR-11): its
+            # hide branch now also applies the session's own content, because
+            # it is the one ConditionActiveSession path proven to fire on a
+            # creative session switch (branch=hide within seconds of every
+            # Marudia arrival in sbr.log). The entry apply ungate (85a32fa0)
+            # never reached sbr_apply in creative, so Timber lagged 1-2 s.
             self.assertEqual(
                 op.findtext(".//ActionExecuteScript/ScriptFileName"),
-                "data/script/sbr_restore.lua")
+                "data/script/sbr_restore_creative.lua")
             self.assertEqual(
                 op.findtext(".//ResetTrigger/Values/Trigger/TriggerCondition/"
                             "Values/ConditionTimer/TimeLimit"),
                 "2000")
             self.assertEqual(
                 op.findtext(".//TriggerSetup/AutoRegisterTrigger"), "1")
-            # No creative SubTriggers gate: the restore hide branch is
-            # mode-independent, so one plain trigger serves both modes.
+            # No creative SubTriggers gate: the creative script's hide branch
+            # serves both modes, so one plain trigger covers normal and
+            # creative alike.
             self.assertIsNone(op.find(".//SubTriggers"))
         # Exactly one apply trigger per real session.
         self.assertEqual(
@@ -882,10 +889,27 @@ class EmitTest(unittest.TestCase):
             marker_check_at = text.index(
                 "if marker_valid(MARKER, SIG, MARKER_AGE) then")
             self.assertGreater(remove_at, hide_at, name)
-            self.assertLess(remove_at, marker_check_at, name)
+            # The clear must still run before the settled-path unlock pass.
+            self.assertLess(
+                remove_at, text.index("local okc = 0", remove_at), name)
             # The hide branch itself takes no apply-marker action.
             hide_branch = text[hide_at:remove_at]
             self.assertNotIn("marker_remove(APPLY_MARKER)", hide_branch, name)
+        # In the creative script the one-shot marker check sits INSIDE the
+        # hide branch, after the relock (LoH-54/SBR-11): the per-session hide
+        # trigger runs it in normal saves too, so a repeat must still relock
+        # but must not re-issue the unlocks. The apply sits behind a
+        # creative-mode probe, so a normal-mode run unlocks nothing here.
+        creative = emission.outputs["data/script/sbr_restore_creative.lua"]
+        self.assertLess(
+            creative.index("if hide_items then"),
+            creative.index("if marker_valid(MARKER, SIG, MARKER_AGE) then"))
+        self.assertIn("ts.GameSetup.GetIsCreativeMode()", creative)
+        self.assertIn("session_unlock=", creative)
+        restore = emission.outputs["data/script/sbr_restore.lua"]
+        self.assertLess(
+            restore.index("if hide_items then"),
+            restore.index("if marker_valid(MARKER, SIG, MARKER_AGE) then"))
 
     # -- settled/no-work re-fire is silent ------------------------------------
 
