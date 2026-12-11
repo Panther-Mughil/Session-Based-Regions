@@ -1340,7 +1340,7 @@
                                 <Values>
                                     <Action />
                                     <ActionExecuteScript>
-                                        <ScriptFileName>data/script/sbr_restore_creative.lua</ScriptFileName>
+                                        <ScriptFileName>data/script/sbr_apply.lua</ScriptFileName>
                                     </ActionExecuteScript>
                                 </Values>
                             </TriggerAction>
@@ -1394,7 +1394,7 @@
                                 <Values>
                                     <Action />
                                     <ActionExecuteScript>
-                                        <ScriptFileName>data/script/sbr_restore_creative.lua</ScriptFileName>
+                                        <ScriptFileName>data/script/sbr_apply.lua</ScriptFileName>
                                     </ActionExecuteScript>
                                 </Values>
                             </TriggerAction>
