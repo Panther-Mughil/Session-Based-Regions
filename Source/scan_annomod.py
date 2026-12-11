@@ -36,7 +36,7 @@ import time
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-SCHEMA = 4  # aggregate every standalone assets*.xml patch in loader file order
+SCHEMA = 5  # nested manual mod discovery and load-after metadata
 
 SOURCE_DIR = Path(__file__).resolve().parent
 ANNO_ROOT = SOURCE_DIR.parents[2]
@@ -385,6 +385,10 @@ def discover_units(library: Path) -> tuple[list[dict], list[str]]:
                 name = info.get("ModName") or info.get("Mod_Name")
                 unit["name"] = name if isinstance(name, str) else (name or {}).get("English") if isinstance(name, dict) else None
                 unit["deps"] = deps_of(info)
+                after = info.get("LoadAfterIds") or []
+                unit["load_after"] = [after] if isinstance(after, str) else list(after) if isinstance(after, list) else []
+                deprecated = info.get("DeprecateIds") or []
+                unit["deprecates"] = [deprecated] if isinstance(deprecated, str) else list(deprecated) if isinstance(deprecated, list) else []
             except ValueError as exc:
                 unit["modinfo_error"] = str(exc)[:200]
                 unit["mod_id"] = unit_dir.name
@@ -395,12 +399,22 @@ def discover_units(library: Path) -> tuple[list[dict], list[str]]:
             )
             unit["patch"] = find_patch(unit_dir)
             units.append(unit)
-    # Manual Anno 1800 mods may omit metadata; their containing folder is the ModID.
+    # Manual Anno 1800 mods may omit metadata, including inside collection folders.
+    known = {u["relpath"] for u in units}
     for top in sorted(seen_top):
-        root = library / top
-        if not any(u["relpath"] == top for u in units) and find_patch(root):
-            units.append({"relpath": top, "dir": str(root), "top_folder": top, "slug": slug(top),
-                          "mod_id": top, "version": "0", "name": top, "deps": [],
+        for folder, dirs, _ in os.walk(library / top):
+            dirs[:] = sorted(d for d in dirs if d not in SKIP_DIRS and not d.startswith("."))
+            root = Path(folder)
+            data_dirs = [d for d in dirs if d.lower() == "data"]
+            if not data_dirs:
+                continue
+            for data_dir in data_dirs:
+                dirs.remove(data_dir)
+            rel = str(root.relative_to(library))
+            if rel in known or not find_patch(root):
+                continue
+            units.append({"relpath": rel, "dir": str(root), "top_folder": top, "slug": slug(rel),
+                          "mod_id": root.name, "version": "0", "name": root.name, "deps": [],
                           "modinfo_error": None, "modinfo_lenient": False, "id_fallback": True,
                           "manifest": None, "patch": find_patch(root), "no_modinfo": True})
     no_unit = sorted(t for t in seen_top if not any(u["top_folder"] == t for u in units))
@@ -472,7 +486,42 @@ def resolve_dependencies(units: list[dict]) -> None:
                 chain.append(dep)
 
         visit(u)
-        u["chain"] = chain
+        # Required dependencies choose the active set; LoadAfterIds orders that set.
+        active = {c["mod_id"]: c for c in chain}
+        active[u["mod_id"]] = u
+        deprecated = {alias for c in active.values() for alias in c.get("deprecates", [])}
+        active = {mid: c for mid, c in active.items() if mid not in deprecated or c is u}
+        ordered: list[dict] = []
+        pending: set[str] = set()
+        finished: set[str] = set()
+        order_cycle = False
+
+        def order(c: dict) -> None:
+            nonlocal order_cycle
+            mid = c["mod_id"]
+            if mid in pending:
+                order_cycle = True
+                return
+            if mid in finished:
+                return
+            pending.add(mid)
+            for dep_id in c.get("load_after", []):
+                dep = active.get(dep_id)
+                if dep is not None and (("*" in dep.get("load_after", [])) == ("*" in c.get("load_after", []))):
+                    order(dep)
+            pending.remove(mid)
+            finished.add(mid)
+            ordered.append(c)
+
+        normal = sorted((c for c in active.values() if "*" not in c.get("load_after", [])),
+                        key=lambda c: (c.get("name") or c["mod_id"], c["mod_id"]))
+        late = sorted((c for c in active.values() if "*" in c.get("load_after", [])), key=lambda c: c["mod_id"])
+        for c in normal + late:
+            order(c)
+        position = ordered.index(u)
+        u["chain"] = ordered[:position]
+        u["active_after"] = ordered[position + 1:]
+        u["load_order_cycle"] = order_cycle
         u["missing"] = missing
         u["cycle"] = False
         u["ambiguous_dependencies"] = ambiguous
@@ -488,7 +537,7 @@ def unit_keys(units: list[dict], vanilla_id: str, annomod_id: str) -> None:
         u["own_key"] = sha1(own, u["version"])
     for u in units:
         parts = [u["own_key"]]
-        parts += [c["own_key"] for c in u.get("chain", [])]
+        parts += [c["own_key"] for c in u.get("chain", []) + u.get("active_after", [])]
         parts += ["missing:" + m for m in u.get("missing", [])]
         parts += [vanilla_id, annomod_id, f"schema{SCHEMA}"]
         u["key"] = sha1(*parts)
@@ -630,6 +679,9 @@ def run_unit(unit: dict, binary: str, vanilla: str, timeout: int, cache_dir: Pat
         (run_dir / "modinfo.json").write_text(json.dumps({"ModID": unit["mod_id"], "Version": unit["version"]}))
     args = ["nice", "-n", "19", binary, "diff", "1800", PATCH_REL, unit["patch"], "--rda", vanilla]
     # annomod wants target first (vanilla path), then the mod's patch path
+    args += ["-m", str(run_dir)]
+    for dep in unit.get("active_after", []):
+        args += ["-m", dep["dir"]]
     for dep in unit["chain"]:
         if dep["patch"]:  # a -p folder without assets.xml makes annomod log a parse error
             args += ["-p", dep["dir"]]
@@ -1091,7 +1143,7 @@ def main(argv: list[str] | None = None) -> int:
         write_json(per_mod / fname, r)
     totals = region_totals(results)
     summary = {
-        "schema": SCHEMA, "annomod": ident, "vanilla_id": vanilla_id, "library": str(library),
+        "schema": SCHEMA, "scanner_sha256": file_sha256(Path(__file__)), "annomod": ident, "vanilla_id": vanilla_id, "library": str(library),
         "units": len(results),
         "status_counts": {s: sum(1 for r in results if r["status"] == s) for s in STATUS_ORDER},
         "unmatched_total": sum(r.get("unmatched", 0) for r in results),

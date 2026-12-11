@@ -59,6 +59,26 @@ def test_manual_mod_without_metadata_is_discovered(tmp_path):
     assert no_unit == []
 
 
+def test_nested_manual_mod_without_metadata_is_discovered(tmp_path):
+    mod = tmp_path / "collection" / "manual_mod"
+    asset = mod / scan.PATCH_REL
+    asset.parent.mkdir(parents=True)
+    asset.write_text("<ModOps />")
+    units, no_unit = scan.discover_units(tmp_path)
+    assert [(u["relpath"], u["mod_id"]) for u in units] == [("collection/manual_mod", "manual_mod")]
+    assert no_unit == []
+
+
+def test_manual_mod_with_capitalized_data_is_discovered(tmp_path):
+    mod = tmp_path / "manual_mod"
+    asset = mod / "Data" / Path(scan.PATCH_REL).relative_to("data")
+    asset.parent.mkdir(parents=True)
+    asset.write_text("<ModOps />")
+    units, no_unit = scan.discover_units(tmp_path)
+    assert units[0]["patch"].startswith("Data/")
+    assert no_unit == []
+
+
 def test_folder_without_metadata_or_standard_asset_is_reported(tmp_path):
     (tmp_path / "catalogue").mkdir()
     units, no_unit = scan.discover_units(tmp_path)
@@ -194,7 +214,7 @@ def test_dependency_copy_uses_highest_loader_version(tmp_path):
         {"relpath": "other/shared", "top_folder": "other", "mod_id": "shared", "version": "2.0.0", "deps": [], "modinfo_error": None},
     ]
     scan.resolve_dependencies(units)
-    assert units[0]["chain"][0]["relpath"] == "other/shared"
+    assert units[0]["active_after"][0]["relpath"] == "other/shared"
     assert units[0]["ambiguous_dependencies"] == ["shared"]
 
 
@@ -204,19 +224,29 @@ def test_loader_cycle_is_ordered_not_skipped():
         {"relpath": "b", "top_folder": "b", "mod_id": "b", "version": "1", "deps": ["a"], "modinfo_error": None},
     ]
     scan.resolve_dependencies(units)
-    assert [u["relpath"] for u in units[0]["chain"]] == ["b"]
+    assert [u["relpath"] for u in units[0]["active_after"]] == ["b"]
     assert not units[0]["cycle"]
 
 
-def test_dependency_chain_is_postorder_and_star_is_not_a_mod(tmp_path):
+def test_required_chain_does_not_imply_order_and_star_is_not_a_mod(tmp_path):
     units = [
         {"relpath": "a", "top_folder": "a", "mod_id": "a", "version": "1", "deps": ["b", "*"], "modinfo_error": None},
         {"relpath": "b", "top_folder": "b", "mod_id": "b", "version": "1", "deps": ["c"], "modinfo_error": None},
         {"relpath": "c", "top_folder": "c", "mod_id": "c", "version": "1", "deps": [], "modinfo_error": None},
     ]
     scan.resolve_dependencies(units)
-    assert [u["mod_id"] for u in units[0]["chain"]] == ["c", "b"]
+    assert [u["mod_id"] for u in units[0]["active_after"]] == ["b", "c"]
     assert units[0]["missing"] == []
+
+
+def test_load_after_orders_active_dependencies():
+    units = [
+        {"relpath": "a", "mod_id": "a", "version": "1", "deps": ["b", "c"], "modinfo_error": None},
+        {"relpath": "b", "mod_id": "b", "version": "1", "deps": [], "load_after": ["c"], "modinfo_error": None},
+        {"relpath": "c", "mod_id": "c", "version": "1", "deps": [], "modinfo_error": None},
+    ]
+    scan.resolve_dependencies(units)
+    assert [u["mod_id"] for u in units[0]["active_after"]] == ["c", "b"]
 
 
 @pytest.mark.parametrize("condition, expected", [("true()", True), ("false()", False)])
