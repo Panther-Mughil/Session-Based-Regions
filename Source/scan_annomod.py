@@ -37,7 +37,7 @@ import time
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-SCHEMA = 7  # case-corrected staged mod paths
+SCHEMA = 14  # isolate optional ModID conditions per compatible mod and retain full menu deltas
 
 SOURCE_DIR = Path(__file__).resolve().parent
 ANNO_ROOT = SOURCE_DIR.parents[2]
@@ -103,7 +103,7 @@ def write_json(path: Path, data) -> None:
 
 def read_json_lenient(path: Path):
     """Match loader JSONC handling: UTF-8 BOM, comments and trailing commas."""
-    raw = path.read_bytes().decode("utf-8-sig", "replace")
+    raw = path.read_bytes().decode("utf-8-sig")
     original = raw
     chars = list(raw)
     i = 0
@@ -133,8 +133,12 @@ def read_json_lenient(path: Path):
                 raise ValueError("unterminated block comment")
         i += 1
     raw = "".join(chars)
+    def parse(text: str):
+        def reject(value: str):
+            raise ValueError(f"invalid constant {value}")
+        return json.loads(text, parse_constant=reject)
     try:
-        return json.loads(raw), raw != original
+        return parse(raw), raw != original
     except ValueError:
         pass
     fixed_chars = list(raw)
@@ -151,7 +155,7 @@ def read_json_lenient(path: Path):
             if nxt in "]}" and prev not in "[{,": fixed_chars[i] = " "
     fixed = "".join(fixed_chars)
     try:
-        return json.loads(fixed), True
+        return parse(fixed), True
     except ValueError as exc:
         raise ValueError(str(exc))
 
@@ -233,30 +237,34 @@ def find_patch(unit_dir: Path) -> str | None:
         try:
             names = {n.lower(): n for n in os.listdir(cur)}
         except OSError:
-            return None
+            break
         if part.lower() not in names:
-            return None
+            break
         parts.append(names[part.lower()])
         cur = cur / names[part.lower()]
-    if cur.is_file():
+    if len(parts) == len(PATCH_REL.split("/")) and cur.is_file():
         return "/".join(parts)
     asset_dir = case_resolve(unit_dir, unit_dir, "data/config/export/main/asset")
     if asset_dir is None:
         return None
-    try:
-        candidate = next(p for p in sorted(asset_dir.iterdir())
-                         if p.is_file() and p.name.lower().startswith("assets") and p.suffix.lower() == ".xml"
-                         and not p.name.lower().endswith(".include.xml"))
-        return str(candidate.relative_to(unit_dir))
-    except (OSError, StopIteration):
-        return None
+    for candidate in sorted(asset_dir.iterdir()):
+        if not candidate.is_file() or candidate.suffix.lower() != ".xml":
+            continue
+        if candidate.name.lower().startswith("assets") or candidate.stem.lower().endswith(".include"):
+            return str(candidate.relative_to(unit_dir))
+        try:
+            if ET.parse(candidate).getroot().tag in ("Assets", "AssetList"):
+                return str(candidate.relative_to(unit_dir))
+        except (OSError, ET.ParseError):
+            continue
+    return None
 
 
 def menu_patch_roots(unit_dir: Path) -> list[Path]:
     """Standalone assets XMLs; files reached through Include are not reapplied."""
     asset_dir = case_resolve(unit_dir, unit_dir, "data/config/export/main/asset")
     main = case_resolve(unit_dir, unit_dir, PATCH_REL)
-    if asset_dir is None or main is None:
+    if asset_dir is None:
         first = find_patch(unit_dir)
         return [unit_dir / first] if first else []
     included: set[Path] = set()
@@ -283,8 +291,11 @@ def menu_patch_roots(unit_dir: Path) -> list[Path]:
             continue
         if xml == main or xml.resolve() not in included:
             candidates.append(xml)
-    if main not in candidates:
+    if main is not None and main not in candidates:
         candidates.append(main)
+    if not candidates:
+        first = find_patch(unit_dir)
+        return [unit_dir / first] if first else []
     return sorted(set(candidates), key=lambda p: p.relative_to(unit_dir).as_posix())
 
 
@@ -308,16 +319,59 @@ def case_resolve(root: Path, base: Path, name: str) -> Path | None:
         return None
 
 
+def condition_mod_ids(root: Path) -> set[str]:
+    """Collect ModIDs tested by ModOp Condition attributes, including !# absence checks."""
+    found = set()
+    for current, dirs, files in os.walk(root):
+        if Path(current) != root and any(f.casefold() in ("modinfo.json", "modinfo.jsonc") for f in files):
+            dirs[:] = []
+            continue
+        for name in files:
+            if not name.lower().endswith(".xml"):
+                continue
+            try:
+                tree = ET.parse(Path(current) / name)
+            except (OSError, ET.ParseError):
+                continue
+            for op in tree.iter("ModOp"):
+                condition = (op.get("Condition") or "").strip()
+                value = condition[1:] if condition.startswith("!") else condition
+                if value.startswith("#") and value[1:]:
+                    found.add(value[1:])
+    return found
+
+
+def condition_scenarios(unit: dict) -> list[dict]:
+    """One compatible ModID at a time so positive and negative guards are both observed."""
+    return [{"unit": unit, "compat": compat} for compat in unit.get("condition_units", [])]
+
+
+def merge_conditional_deltas(target: dict, scenario: dict) -> None:
+    for field in ("regions", "ornament_regions"):
+        merged = target.setdefault(field, {})
+        for region, values in scenario.get(field, {}).items():
+            delta = merged.setdefault(region, {"added": [], "removed": [], "moved": [],
+                                               "categories_attached": [], "categories_detached": []})
+            for key in ("added", "removed", "categories_attached", "categories_detached"):
+                delta[key] = sorted(set(delta[key]) | set(values.get(key, [])), key=int)
+            moved = {m["guid"]: m for m in delta["moved"]}
+            moved.update({m["guid"]: m for m in values.get("moved", [])})
+            delta["moved"] = [moved[g] for g in sorted(moved, key=int)]
+
+
 def case_correct_context(unit: dict, cache_dir: Path) -> Path:
     """Stage a mod view whose Include references use the real on-disk spelling."""
     root = Path(unit["dir"])
-    context = cache_dir / "_contexts" / (sha1(unit["relpath"], "case-correct-v2")[:16])
+    source_key = unit.get("key") or sha1(unit["relpath"], fingerprint_files(root))
+    context = cache_dir / "_contexts" / (sha1(str(root), source_key, "case-correct-v4")[:16])
     if context.exists():
         return context
     context.parent.mkdir(parents=True, exist_ok=True)
+    excluded = cache_dir.resolve()
+    missing_includes = []
     for current, dirs, files in os.walk(root):
-        dirs[:] = sorted(dirs)
         source_dir = Path(current)
+        dirs[:] = sorted(d for d in dirs if (source_dir / d).resolve() != excluded)
         staged_dir = context / source_dir.relative_to(root)
         staged_dir.mkdir(parents=True, exist_ok=True)
         for name in files:
@@ -330,15 +384,22 @@ def case_correct_context(unit: dict, cache_dir: Path) -> Path:
                     staged.symlink_to(source.resolve())
                     continue
                 changed = False
-                for node in tree.iter("Include"):
+                parents = {child: parent for parent in tree.iter() for child in parent}
+                for node in list(tree.iter("Include")):
                     ref = node.get("File") or ""
                     target = case_resolve(root, source.parent, ref)
-                    if target is not None:
-                        fixed = ("/" + target.relative_to(root).as_posix() if ref.startswith(("/", "\\"))
-                                 else os.path.relpath(target, source.parent).replace(os.sep, "/"))
-                        if fixed != ref:
-                            node.set("File", fixed)
+                    if target is None:
+                        missing_includes.append({"file": str(source.relative_to(root)), "include": ref})
+                        parent = parents.get(node)
+                        if parent is not None:
+                            parent.remove(node)
                             changed = True
+                        continue
+                    fixed = ("/" + target.relative_to(root).as_posix() if ref.startswith(("/", "\\"))
+                             else os.path.relpath(target, source.parent).replace(os.sep, "/"))
+                    if fixed != ref:
+                        node.set("File", fixed)
+                        changed = True
                 if changed:
                     tree.write(staged, encoding="utf-8", xml_declaration=False)
                 else:
@@ -347,17 +408,36 @@ def case_correct_context(unit: dict, cache_dir: Path) -> Path:
                 staged.symlink_to(source.resolve())
         for name in dirs:
             (staged_dir / name).mkdir(exist_ok=True)
-    for name in ("modinfo.json", "modinfo.jsonc"):
-        actual = next((p for p in context.iterdir() if p.name.casefold() == name), None)
-        if actual is not None and actual.name != name and not (context / name).exists():
-            (context / name).symlink_to(actual.name)
+    metadata = next((p for p in root.iterdir() if p.name.casefold() == "modinfo.jsonc"), None)
+    metadata = metadata or next((p for p in root.iterdir() if p.name.casefold() == "modinfo.json"), None)
+    metadata_fallback = False
+    metadata_normalized = False
+    if metadata:
+        try:
+            info, metadata_normalized = read_json_lenient(metadata)
+            if not isinstance(info, dict):
+                raise ValueError("modinfo is not an object")
+        except (OSError, ValueError):
+            info = {"ModID": unit["mod_id"], "Version": unit["version"]}
+            metadata_fallback = True
+    else:
+        info = {"ModID": unit["mod_id"], "Version": unit["version"]}
+        metadata_fallback = True
+    for child in context.iterdir():
+        if child.name.casefold() in ("modinfo.json", "modinfo.jsonc"):
+            child.unlink()
+    output_name = "modinfo.jsonc" if metadata and metadata.suffix.lower() == ".jsonc" else "modinfo.json"
+    (context / output_name).write_text(json.dumps(info), encoding="utf-8")
+    write_json(context / "_scan_case_report.json", {"missing_includes": missing_includes,
+                                                      "metadata_fallback": metadata_fallback,
+                                                      "metadata_normalized": metadata_normalized})
     return context
 
 
 def aggregate_patch_context(unit: dict, cache_dir: Path) -> Path:
     """Mirror one mod into cache and include standalone asset patches in loader path order."""
     root = case_correct_context(unit, cache_dir)
-    context = cache_dir / "_contexts" / (sha1(unit["relpath"], "multi-patch")[:16])
+    context = cache_dir / "_contexts" / (sha1(str(root), unit.get("key", ""), "multi-patch-v2")[:16])
     asset_rel = Path(PATCH_REL).parent
     candidates = menu_patch_roots(root)
     candidate_set = {p.resolve() for p in candidates}
@@ -404,7 +484,8 @@ def aggregate_patch_context(unit: dict, cache_dir: Path) -> Path:
         data = root / "data"
         if data.is_dir():
             mirror(data, context / "data", Path("data"))
-        metadata = next((p for p in (root / "modinfo.jsonc", root / "modinfo.json") if p.is_file()), None)
+        metadata = None if unit.get("no_modinfo") or unit.get("modinfo_error") else next(
+            (p for p in (root / "modinfo.jsonc", root / "modinfo.json") if p.is_file()), None)
         if metadata:
             (context / metadata.name).symlink_to(metadata.resolve())
         else:
@@ -417,11 +498,11 @@ def discover_units(library: Path) -> tuple[list[dict], list[str]]:
     units: list[dict] = []
     seen_top: set[str] = set()
     for top in sorted(os.listdir(library)):
-        if top in SKIP_DIRS or top.startswith(".") or not (library / top).is_dir():
+        if top in SKIP_DIRS or top.startswith((".", "-")) or not (library / top).is_dir():
             continue
         seen_top.add(top)
         for root, dirs, files in os.walk(library / top):
-            dirs[:] = sorted(d for d in dirs if d not in SKIP_DIRS and not d.startswith("."))
+            dirs[:] = sorted(d for d in dirs if d not in SKIP_DIRS and not d.startswith((".", "-")))
             info_name = next((f for f in files if f.lower() in ("modinfo.json", "modinfo.jsonc")), None)
             if not info_name:
                 continue
@@ -474,7 +555,7 @@ def discover_units(library: Path) -> tuple[list[dict], list[str]]:
     known = {u["relpath"] for u in units}
     for top in sorted(seen_top):
         for folder, dirs, _ in os.walk(library / top):
-            dirs[:] = sorted(d for d in dirs if d not in SKIP_DIRS and not d.startswith("."))
+            dirs[:] = sorted(d for d in dirs if d not in SKIP_DIRS and not d.startswith((".", "-")))
             root = Path(folder)
             data_dirs = [d for d in dirs if d.lower() == "data"]
             if not data_dirs:
@@ -490,6 +571,24 @@ def discover_units(library: Path) -> tuple[list[dict], list[str]]:
                           "manifest": None, "patch": find_patch(root), "no_modinfo": True})
     no_unit = sorted(t for t in seen_top if not any(u["top_folder"] == t for u in units))
     return units, no_unit
+
+
+def no_unit_inventory(library: Path, folders: list[str]) -> list[dict]:
+    report = []
+    for name in folders:
+        root = library / name
+        assets = []
+        for current, dirs, files in os.walk(root):
+            dirs[:] = sorted(d for d in dirs if d not in SKIP_DIRS and not d.startswith("."))
+            for file in files:
+                if file.lower().startswith("assets") and file.lower().endswith(".xml"):
+                    assets.append(str((Path(current) / file).relative_to(root)))
+        has_game_root_assets = any("data/config/export/main/asset/" in p.lower().replace("\\", "/")
+                                   for p in assets)
+        report.append({"folder": name, "asset_xml": sorted(assets),
+                       "outcome": "missing_modinfo_and_game_data_path" if assets and not has_game_root_assets
+                       else "no_asset_xml" if not assets else "review_required"})
+    return report
 
 
 def fingerprint_files(unit_dir: Path) -> str:
@@ -512,8 +611,7 @@ def resolve_dependencies(units: list[dict]) -> None:
     """Resolve shared IDs by loader version rules; cycles follow its visited-set order."""
     by_id: dict[str, list[dict]] = {}
     for u in units:
-        if u["modinfo_error"] is None:
-            by_id.setdefault(u["mod_id"], []).append(u)
+        by_id.setdefault(u["mod_id"], []).append(u)
     lower: dict[str, str] = {}
     for k in by_id:
         lower.setdefault(k.lower(), k)
@@ -616,6 +714,14 @@ def unit_keys(units: list[dict], vanilla_id: str, annomod_id: str) -> None:
         parts += ["missing:" + m for m in u.get("missing", [])]
         parts += [vanilla_id, annomod_id, f"schema{SCHEMA}"]
         u["key"] = sha1(*parts)
+
+
+def exact_units(units: list[dict], relpaths: list[str]) -> list[dict]:
+    by_rel = {u["relpath"]: u for u in units}
+    missing = set(relpaths) - by_rel.keys()
+    if missing:
+        raise ValueError("unknown unit relpath(s): " + ", ".join(sorted(missing)))
+    return [by_rel[path] for path in dict.fromkeys(relpaths)]
 
 
 # --------------------------------------------------------------------------- menu parsing
@@ -736,18 +842,14 @@ def _unit_context(unit: dict, cache_dir: Path) -> Path:
     root = Path(unit["dir"])
     if len(menu_patch_roots(root)) > 1:
         return aggregate_patch_context(unit, cache_dir)
-    context = case_correct_context(unit, cache_dir)
-    if unit.get("no_modinfo"):
-        (context / "modinfo.json").write_text(json.dumps({"ModID": unit["mod_id"], "Version": unit["version"]}))
-    return context
+    return case_correct_context(unit, cache_dir)
 
 
-def run_unit(unit: dict, binary: str, vanilla: str, timeout: int, cache_dir: Path = DEFAULT_CACHE) -> dict:
+def run_unit(unit: dict, binary: str, vanilla: str, timeout: int, cache_dir: Path = DEFAULT_CACHE,
+             condition_units: list[dict] | None = None) -> dict:
     """Phase 1 for one unit: returns the cacheable payload."""
     base = {"schema": SCHEMA, "key": unit["key"], "relpath": unit["relpath"], "mod_id": unit["mod_id"],
             "version": unit["version"], "chain": [c["relpath"] for c in unit["chain"]]}
-    if unit["modinfo_error"]:
-        return {**base, "status": "skipped_invalid_modinfo", "detail": unit["modinfo_error"], "secs": 0.0}
     if not unit["patch"]:
         extra = []
         asset_dir = Path(unit["dir"]) / "data/config/export/main/asset"
@@ -757,7 +859,18 @@ def run_unit(unit: dict, binary: str, vanilla: str, timeout: int, cache_dir: Pat
                 "detail": "no " + PATCH_REL + (" (other xml: " + ", ".join(extra) + ")" if extra else ""),
                 "secs": 0.0}
     run_dir = unit_context(unit, cache_dir)
-    args = ["nice", "-n", "19", binary, "diff", "1800", PATCH_REL, unit["patch"], "--rda", vanilla]
+    try:
+        case_report = json.loads((run_dir / "_scan_case_report.json").read_text())
+        base["missing_includes"] = case_report.get("missing_includes", [])
+        base["metadata_normalized"] = case_report.get("metadata_normalized", False)
+        if case_report.get("metadata_fallback"):
+            base["metadata_fallback"] = {"used": True, "reason": unit.get("modinfo_error") or "metadata missing or unreadable",
+                                      "mod_id": unit["mod_id"],
+                                      "assumption": "scan assets under folder-name identity in case the loader treats malformed metadata as absent"}
+    except (OSError, ValueError):
+        base["missing_includes"] = []
+    patch_path = PATCH_REL if (run_dir / PATCH_REL).is_file() and unit["patch"] != PATCH_REL else unit["patch"]
+    args = ["nice", "-n", "19", binary, "diff", "1800", PATCH_REL, patch_path, "--rda", vanilla]
     # annomod wants target first (vanilla path), then the mod's patch path
     args += ["-m", str(run_dir)]
     for dep in unit.get("active_after", []):
@@ -767,6 +880,15 @@ def run_unit(unit: dict, binary: str, vanilla: str, timeout: int, cache_dir: Pat
             args += ["-p", str(unit_context(dep, cache_dir))]
         else:
             args += ["-m", str(unit_context(dep, cache_dir))]
+    active_ids = {u["mod_id"] for u in unit["chain"] + unit.get("active_after", [])} | {unit["mod_id"]}
+    for compat in condition_units or []:
+        for dep in compat["chain"]:
+            if dep["mod_id"] not in active_ids:
+                args += ["-p" if dep["patch"] else "-m", str(unit_context(dep, cache_dir))]
+                active_ids.add(dep["mod_id"])
+        if compat["mod_id"] not in active_ids:
+            args += ["-p" if compat["patch"] else "-m", str(unit_context(compat, cache_dir))]
+            active_ids.add(compat["mod_id"])
     t0 = time.time()
     try:
         p = subprocess.run(args, cwd=run_dir, capture_output=True, text=True, errors="replace",
@@ -781,7 +903,12 @@ def run_unit(unit: dict, binary: str, vanilla: str, timeout: int, cache_dir: Pat
     log_lines = [ln for ln in (pieces[0] + "\n" + err).splitlines() if LOG_LINE.match(ln)]
     normalize_log = lambda ln: re.sub(r"^\[\d{4}-\d\d-\d\d [^\]]*\] ", "", ln)
     errors = [normalize_log(ln) for ln in log_lines if LOG_LINE.match(ln).group(1) in ("error", "critical", "fatal")]
-    unmatched = sum(1 for ln in log_lines if "No matching node" in ln)
+    loader_diagnostics = [e for e in errors if
+                          'Type="add" with Path="//Assets"' in e or
+                          "refusing to modify more than 5000 targets" in e]
+    errors = [e for e in errors if e not in loader_diagnostics]
+    unmatched_ops = [normalize_log(ln) for ln in log_lines if "No matching node" in ln]
+    unmatched = len(unmatched_ops)
     other_warn = [normalize_log(ln) for ln in log_lines
                   if LOG_LINE.match(ln).group(1) == "warning" and "No matching node" not in ln]
     chain_names = {Path(d["dir"]).name for d in unit["chain"]} | {d["mod_id"] for d in unit["chain"]}
@@ -805,8 +932,11 @@ def run_unit(unit: dict, binary: str, vanilla: str, timeout: int, cache_dir: Pat
     after_cats, after_menu, after_counts = extract_menu_assets(pieces[1])
     before_cats, before_menu, _ = extract_menu_assets(pieces[2]) if len(pieces) > 2 else ({}, None, {})
     status = "applied_unmatched" if unmatched else "applied"
-    return {**base, "status": status, "detail": f"{unmatched} unmatched op(s)" if unmatched else "",
-            "unmatched": unmatched, "other_warnings": len(other_warn),
+    return {**base, "status": status,
+            "detail": "; ".join(filter(None, [f"{unmatched} unmatched op(s)" if unmatched else "",
+                                               f"{len(loader_diagnostics)} loader-rejected operation(s)" if loader_diagnostics else ""])),
+            "loader_diagnostics": loader_diagnostics,
+            "unmatched": unmatched, "unmatched_ops": unmatched_ops, "other_warnings": len(other_warn),
             "other_warning_sample": [w[:200] for w in other_warn[:3]],
             "chain_errors": chain_errors[:3],
             "changed_assets": sum(after_counts.values()), "changed_by_template": after_counts,
@@ -883,9 +1013,13 @@ def phase2(unit: dict, payload: dict, vanilla: dict, by_rel: dict[str, dict]) ->
         "mod_id": unit["mod_id"], "version": unit["version"], "name": unit["name"], "relpath": unit["relpath"],
         "path": unit["dir"], "status": payload["status"], "detail": payload.get("detail", ""),
         "unmatched": payload.get("unmatched", 0), "other_warnings": payload.get("other_warnings", 0),
+        "unmatched_ops": payload.get("unmatched_ops", []),
         "dependencies": [c["mod_id"] for c in unit["chain"]], "missing_dependencies": unit["missing"],
         "ambiguous_dependencies": unit["ambiguous_dependencies"], "modinfo_lenient": unit["modinfo_lenient"],
-        "unit_key": unit["key"],
+        "unit_key": unit["key"], "missing_includes": payload.get("missing_includes", []),
+        "loader_diagnostics": payload.get("loader_diagnostics", []),
+        "metadata_normalized": payload.get("metadata_normalized", False),
+        "metadata_fallback": payload.get("metadata_fallback"),
     }
     if payload["status"] not in ("applied", "applied_unmatched"):
         return res
@@ -1173,6 +1307,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--timeout", type=int, default=900, help="seconds per annomod run")
     ap.add_argument("--no-cache", action="store_true", help="ignore cached results (still writes them)")
     ap.add_argument("--only", help="only units whose relpath or ModID contains this text (dependencies still run)")
+    ap.add_argument("--unit", action="append", default=[], help="exact unit relpath to scan; may be repeated (dependencies still run)")
     ap.add_argument("--limit", type=int, help="only the first N units (testing)")
     args = ap.parse_args(argv)
     if not 1 <= args.workers <= 4:
@@ -1197,11 +1332,42 @@ def main(argv: list[str] | None = None) -> int:
 
     units, no_unit = discover_units(library)
     resolve_dependencies(units)
+    installed_by_id: dict[str, list[dict]] = {}
+    for candidate in units:
+        installed_by_id.setdefault(candidate["mod_id"], []).append(candidate)
+    condition_inventory = []
+    for u in units:
+        referenced = condition_mod_ids(Path(u["dir"]))
+        already_active = {u["mod_id"]} | {c["mod_id"] for c in u["chain"] + u["active_after"]}
+        compat_units = []
+        for mid in sorted(referenced - already_active):
+            candidates = installed_by_id.get(mid, [])
+            if candidates:
+                compat_units.append(max(enumerate(candidates), key=lambda x: (version_tuple(x[1]["version"]), x[0]))[1])
+        u["condition_units"] = compat_units
+        u["unresolved_condition_modids"] = sorted(mid for mid in referenced if mid not in installed_by_id)
+        if referenced:
+            condition_inventory.append({"relpath": u["relpath"], "mod_id": u["mod_id"],
+                                        "active_modids": [c["mod_id"] for c in compat_units],
+                                        "active_relpaths": [c["relpath"] for c in compat_units],
+                                        "unresolved_modids": u["unresolved_condition_modids"]})
+    write_json(out_dir / "condition_inventory.json", {"units": condition_inventory,
+                                                        "unit_count": len(condition_inventory),
+                                                        "active_pair_count": sum(len(x["active_modids"]) for x in condition_inventory),
+                                                        "unresolved_reference_count": sum(len(x["unresolved_modids"]) for x in condition_inventory)})
+    write_json(out_dir / "no_unit_inventory.json", no_unit_inventory(library, no_unit))
     unit_keys(units, vanilla_id, annomod_id)
     by_rel = {u["relpath"]: u for u in units}
 
+    if args.only and args.unit:
+        ap.error("--only and --unit cannot be combined")
     selected = units
-    if args.only:
+    if args.unit:
+        try:
+            selected = exact_units(units, args.unit)
+        except ValueError as exc:
+            ap.error(str(exc))
+    elif args.only:
         needle = args.only.lower()
         wanted = {u["relpath"] for u in units if needle in u["relpath"].lower() or needle in u["mod_id"].lower()}
         selected = [u for u in units if u["relpath"] in wanted]
@@ -1248,6 +1414,28 @@ def main(argv: list[str] | None = None) -> int:
     results = []
     for u in sorted(selected, key=lambda x: x["relpath"]):
         results.append(phase2(u, payloads[u["relpath"]], graph, payloads))
+    conditional_work = [scenario for u in selected for scenario in condition_scenarios(u)]
+    if conditional_work:
+        print(f"[scan_annomod] {len(conditional_work)} isolated conditional configurations", file=sys.stderr)
+        by_result = {r["relpath"]: r for r in results}
+        with cf.ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
+            futs = {pool.submit(run_unit, u, str(binary), str(vanilla), args.timeout, cache_dir, [compat]): (u, compat)
+                    for u, compat in ((s["unit"], s["compat"]) for s in conditional_work)}
+            for fut in cf.as_completed(futs):
+                u, compat = futs[fut]
+                payload = fut.result()
+                scenario = phase2(u, payload, graph, payloads)
+                record = {"active_modids": [compat["mod_id"]],
+                          "active_relpaths": [compat["relpath"]], "status": scenario["status"],
+                          "unmatched": scenario.get("unmatched", 0),
+                          "unmatched_ops": scenario.get("unmatched_ops", []),
+                          "regions": scenario.get("regions", {}),
+                          "ornament_regions": scenario.get("ornament_regions", {})}
+                result = by_result[u["relpath"]]
+                result.setdefault("conditional_scenarios", []).append(record)
+                if scenario["status"] not in ("applied", "applied_unmatched"):
+                    continue
+                merge_conditional_deltas(result, scenario)
     # chain overlays need chain payloads only; re-run phase2 above already used them via `payloads`
 
     wall = time.time() - t_start
