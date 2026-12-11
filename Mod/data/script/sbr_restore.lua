@@ -394,7 +394,7 @@ local function extra_hide_snapshot_read()
         local rok, data = pcall(function() return f:read("*a") end)
         pcall(function() f:close() end)
         if rok and type(data) == "string" then
-            for session, guid, state in data:gmatch("(%d+)%s+(%d+)%s+([01])") do
+            for session, guid, state in data:gmatch("\n(%d+)%s+(%d+)%s+([01])") do
                 result[tostring(session) .. " " .. tostring(guid) .. " " .. tostring(state)] = true
                 result[tostring(session) .. " " .. tostring(guid)] = state
             end
@@ -404,11 +404,19 @@ local function extra_hide_snapshot_read()
 end
 
 -- Record one session's pre-entry extra_hide state (session, GUID, 1 =
--- unlocked / 0 = locked). Other sessions' rows are preserved. A failed
+-- unlocked / 0 = locked). First entry wins: when this session already has
+-- rows, the snapshot is left untouched and the call returns at once, so a
+-- repeat apply pass in the same visit cannot overwrite the first pass's
+-- state -- the first pass already relocked these GUIDs, and a fresh read
+-- would record "locked" and then relock them again on departure. Other
+-- sessions' rows are preserved; only the restore clears rows. A failed
 -- write is logged like a marker failure and never crashes the gate.
 local function extra_hide_snapshot_write(session_guid, items)
-    local kept = {}
     local sn = extra_hide_snapshot_read()
+    for key in pairs(sn) do
+        if key:match("^" .. tostring(session_guid) .. "%s+%d+$") then return end
+    end
+    local kept = {}
     for key in pairs(sn) do
         if not key:match("^%d+%s+%d+$") then kept[#kept + 1] = key end
     end
@@ -885,8 +893,8 @@ end
 -- the state recorded on entry: unlocked if they were unlocked before entry,
 -- locked if they were locked. No usable snapshot means the pre-entry state
 -- is unknown, so the GUID stays locked rather than guessing an unlock.
+local snap = extra_hide_snapshot_read()
 for session_guid, items in pairs(EXTRA_HIDE) do
-    local snap = extra_hide_snapshot_read()
     for i = 1, #items do
         local g = items[i]
         local state = snap[tostring(session_guid) .. " " .. tostring(g)]
