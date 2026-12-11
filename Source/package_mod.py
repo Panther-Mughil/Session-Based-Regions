@@ -10,7 +10,9 @@ Mod/ tree is not modified, so a later `emit.py` run cannot lose anything.
 Layout in the zip (the convention every published Anno mod uses):
 
     Session Based Regions/modinfo.json
+    Session Based Regions/banner.png            (root, beside modinfo.json)
     Session Based Regions/data/...
+    Session Based Regions/[Component] Streets Unified/...
 
 The banner ships inside the mod as data/panther/banner.png.
 """
@@ -29,10 +31,30 @@ MOD = PROJECT / "Mod"
 DIST = PROJECT / "dist"
 BANNER = Path("/mnt/F/Anno-Modding/Assets/Source/Banners/SessionBasedRegionsBanner.png")
 PACKAGE_NAME = "Session Based Regions"
+COMPONENT = "[Component] Streets Unified"
+SKIP = {".git", "__pycache__", ".modcache"}
 MOD_ID = "session_based_regions"
 
 
-def build(version: str, banner: Path, keep_mod_version: bool) -> Path:
+def _ignore(_dir, names):
+    return [n for n in names if n in SKIP or n.endswith(".tmp")]
+
+
+def check_zip(out: Path) -> None:
+    """Fail loudly if the finished zip lacks the root banner or the component."""
+    with zipfile.ZipFile(out) as zf:
+        names = set(zf.namelist())
+    need = [
+        f"{PACKAGE_NAME}/modinfo.json",
+        f"{PACKAGE_NAME}/banner.png",
+        f"{PACKAGE_NAME}/{COMPONENT}/modinfo.json",
+    ]
+    missing = [n for n in need if n not in names]
+    if missing:
+        sys.exit(f"RELEASE ZIP INVALID, missing from {out}: {', '.join(missing)}")
+
+
+def build(version: str, banner: Path, keep_mod_version: bool, out: Path | None = None) -> Path:
     if not (MOD / "modinfo.json").is_file():
         sys.exit(f"no emitted mod at {MOD}; run emit.py first")
 
@@ -41,7 +63,8 @@ def build(version: str, banner: Path, keep_mod_version: bool) -> Path:
         shutil.rmtree(staging.parent)
     staging.mkdir(parents=True)
 
-    shutil.copytree(MOD / "data", staging / "data")
+    shutil.copytree(MOD / "data", staging / "data", ignore=_ignore)
+    shutil.copytree(MOD / COMPONENT, staging / COMPONENT, ignore=_ignore)
     manifest = json.loads((MOD / "modinfo.json").read_text(encoding="utf-8"))
     if not keep_mod_version:
         manifest["Version"] = version
@@ -63,14 +86,23 @@ def build(version: str, banner: Path, keep_mod_version: bool) -> Path:
     else:
         print(f"warning: no banner at {banner}; packaged without one", file=sys.stderr)
 
-    DIST.mkdir(parents=True, exist_ok=True)
-    out = DIST / f"{MOD_ID}-{version}.zip"
+    staged_banner = staging / "data" / "panther" / "banner.png"
+    if staged_banner.is_file():
+        # banner.png must sit in the zip root beside modinfo.json
+        shutil.copyfile(staged_banner, staging / "banner.png")
+
+    if out is None:
+        DIST.mkdir(parents=True, exist_ok=True)
+        out = DIST / f"{MOD_ID}-{version}.zip"
+    else:
+        out.parent.mkdir(parents=True, exist_ok=True)
     out.unlink(missing_ok=True)
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as zf:
         for path in sorted(staging.rglob("*")):
             if path.is_file():
                 zf.write(path, path.relative_to(staging.parent).as_posix())
     shutil.rmtree(DIST / "_staging")
+    check_zip(out)
     return out
 
 
@@ -83,8 +115,12 @@ def main(argv: list[str]) -> int:
         action="store_true",
         help="leave modinfo.json's Version at the emitted value",
     )
+    p.add_argument("--out", default=None, help="output zip path (default dist/<mod_id>-<version>.zip)")
     args = p.parse_args(argv)
-    out = build(args.version, Path(args.banner), args.keep_mod_version)
+    out = build(
+        args.version, Path(args.banner), args.keep_mod_version,
+        Path(args.out) if args.out else None,
+    )
     print(out)
     print(f"{out.stat().st_size} bytes")
     return 0
