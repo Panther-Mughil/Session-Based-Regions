@@ -41,6 +41,27 @@ def test_exact_unit_selector_preserves_requested_order_and_rejects_unknown():
         scan.exact_units(units, ["missing"])
 
 
+def test_cross_mod_menu_union_composes_independent_category_and_root_edits(tmp_path):
+    vanilla = {"categories": {"10": {"children": [], "name": "root"}}, "menu": {}}
+    payloads = {
+        "category_mod": {"status": "applied", "after_categories": {
+            "10": {"children": ["11"]}, "11": {"children": ["100"]}}},
+        "menu_mod": {"status": "applied", "after_menu": {
+            "Moderate": {"build": ["10"], "ornament": []}}},
+    }
+    result = scan.cross_mod_menu_union([], payloads, vanilla, tmp_path)
+    assert result["regions"]["Moderate"]["added"] == ["100"]
+    assert result["regions"]["Moderate"]["categories_attached"] == ["10", "11"]
+
+
+def test_conditional_scenarios_are_sorted_for_repeatable_output():
+    results = [{"conditional_scenarios": [
+        {"active_modids": ["z"], "active_relpaths": ["z"]},
+        {"active_modids": ["a"], "active_relpaths": ["a"]}]}]
+    scan.sort_conditional_scenarios(results)
+    assert [x["active_modids"] for x in results[0]["conditional_scenarios"]] == [["a"], ["z"]]
+
+
 def test_condition_mod_ids_finds_positive_and_negative_mod_id_conditions(tmp_path):
     (tmp_path / "assets.xml").write_text(
         '<ModOps><ModOp Condition="#CompatA"/><ModOp Condition="!#CompatB"/>'
@@ -180,6 +201,15 @@ def test_no_unit_inventory_distinguishes_non_game_asset_layout(tmp_path):
     rows = scan.no_unit_inventory(tmp_path, ["bad", "empty"])
     assert rows[0]["outcome"] == "missing_modinfo_and_game_data_path"
     assert rows[1]["outcome"] == "no_asset_xml"
+
+
+def test_no_unit_inventory_ignores_disabled_nested_asset_folders(tmp_path):
+    disabled = tmp_path / "collection" / "-inactive" / scan.PATCH_REL
+    disabled.parent.mkdir(parents=True)
+    disabled.write_text("<ModOps />")
+    row = scan.no_unit_inventory(tmp_path, ["collection"])[0]
+    assert row["asset_xml"] == []
+    assert row["outcome"] == "no_asset_xml"
 
 
 def test_data_file_is_not_mistaken_for_assets_path(tmp_path):
@@ -642,6 +672,24 @@ def test_condition_scenarios_isolate_each_compatible_modid():
     assert scan.condition_scenarios(unit) == [
         {"unit": unit, "compat": a}, {"unit": unit, "compat": b}
     ]
+
+
+def test_latest_mod_copies_keeps_every_equal_version_candidate():
+    old = {"relpath": "old", "version": "1.9"}
+    first = {"relpath": "copy_a", "version": "2.0"}
+    second = {"relpath": "copy_b", "version": "2.0"}
+    assert scan.latest_mod_copies([old, first, second]) == [first, second]
+    assert scan.latest_mod_copies([second, first, old]) == [first, second]
+
+
+def test_condition_scenarios_have_stable_duplicate_and_modid_order():
+    z = {"mod_id": "z", "relpath": "z_copy"}
+    b = {"mod_id": "b", "relpath": "b_copy"}
+    a2 = {"mod_id": "a", "relpath": "a_two"}
+    a1 = {"mod_id": "a", "relpath": "a_one"}
+    unit = {"condition_units": [z, b, a2, a1]}
+    assert [s["compat"]["relpath"] for s in scan.condition_scenarios(unit)] == [
+        "a_one", "a_two", "b_copy", "z_copy"]
 
 
 def test_conditional_menu_deltas_merge_build_ornament_and_sparse_regions():

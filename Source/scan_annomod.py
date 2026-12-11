@@ -37,7 +37,7 @@ import time
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-SCHEMA = 14  # isolate optional ModID conditions per compatible mod and retain full menu deltas
+SCHEMA = 17  # include duplicate compatible copies, disabled-folder evidence, and menu composition
 
 SOURCE_DIR = Path(__file__).resolve().parent
 ANNO_ROOT = SOURCE_DIR.parents[2]
@@ -343,7 +343,16 @@ def condition_mod_ids(root: Path) -> set[str]:
 
 def condition_scenarios(unit: dict) -> list[dict]:
     """One compatible ModID at a time so positive and negative guards are both observed."""
-    return [{"unit": unit, "compat": compat} for compat in unit.get("condition_units", [])]
+    return [{"unit": unit, "compat": compat} for compat in sorted(
+        unit.get("condition_units", []), key=lambda item: (item["mod_id"], item["relpath"]))]
+
+
+def latest_mod_copies(candidates: list[dict]) -> list[dict]:
+    if not candidates:
+        return []
+    ordered = sorted(candidates, key=lambda candidate: candidate["relpath"])
+    version = max(version_tuple(candidate["version"]) for candidate in ordered)
+    return [candidate for candidate in ordered if version_tuple(candidate["version"]) == version]
 
 
 def merge_conditional_deltas(target: dict, scenario: dict) -> None:
@@ -357,6 +366,82 @@ def merge_conditional_deltas(target: dict, scenario: dict) -> None:
             moved = {m["guid"]: m for m in delta["moved"]}
             moved.update({m["guid"]: m for m in values.get("moved", [])})
             delta["moved"] = [moved[g] for g in sorted(moved, key=int)]
+
+
+def sort_conditional_scenarios(results: list[dict]) -> None:
+    for result in results:
+        result["conditional_scenarios"] = sorted(
+            result.get("conditional_scenarios", []),
+            key=lambda row: (tuple(row.get("active_modids", [])), tuple(row.get("active_relpaths", []))))
+
+
+def cross_mod_menu_union(results: list[dict], payloads: dict[str, dict], vanilla: dict,
+                         library: Path) -> dict | None:
+    """Catch leaves that appear only when independent mods' categories and menu roots meet."""
+    cats = {g: list(c["children"]) for g, c in vanilla["categories"].items()}
+    menu = {r: {k: list(v[k]) for k in ("build", "ornament")} for r, v in vanilla["menu"].items()}
+    category_sources: dict[str, set[str]] = {}
+    root_sources: dict[tuple[str, str, str], set[str]] = {}
+    for relpath, payload in payloads.items():
+        if payload.get("status") not in ("applied", "applied_unmatched"):
+            continue
+        for guid, category in (payload.get("after_categories") or {}).items():
+            children = cats.setdefault(guid, [])
+            children.extend(child for child in category["children"] if child not in children)
+            category_sources.setdefault(guid, set()).add(relpath)
+        for region, roots in (payload.get("after_menu") or {}).items():
+            target = menu.setdefault(region, {"build": [], "ornament": []})
+            for kind in ("build", "ornament"):
+                for guid in roots.get(kind, []):
+                    if guid not in target[kind]:
+                        target[kind].append(guid)
+                    root_sources.setdefault((region, kind, guid), set()).add(relpath)
+
+    base = {kind: leaves_by_region(
+        {g: c["children"] for g, c in vanilla["categories"].items()}, vanilla["menu"], kind)
+            for kind in ("build", "ornament")}
+    after = {kind: leaves_by_region(cats, menu, kind) for kind in ("build", "ornament")}
+    existing_leaves: dict[tuple[str, str], set[str]] = {}
+    existing_categories: dict[tuple[str, str], set[str]] = {}
+    for result in results:
+        for kind, field in (("build", "regions"), ("ornament", "ornament_regions")):
+            for region, delta in result.get(field, {}).items():
+                leaf_set = existing_leaves.setdefault((region, kind), set())
+                leaf_set.update(delta.get("added", []))
+                leaf_set.update(m["guid"] for m in delta.get("moved", []))
+                existing_categories.setdefault((region, kind), set()).update(delta.get("categories_attached", []))
+
+    extra: dict[str, dict] = {"regions": {}, "ornament_regions": {}}
+    sources: dict[str, str] = {}
+    for kind, field in (("build", "regions"), ("ornament", "ornament_regions")):
+        for region in sorted(set(base[kind]) | set(after[kind])):
+            before = base[kind].get(region, {"leaves": {}, "categories": set()})
+            current = after[kind].get(region, {"leaves": {}, "categories": set()})
+            new_leaves = set(current["leaves"]) - set(before["leaves"])
+            new_leaves -= existing_leaves.get((region, kind), set())
+            new_categories = current["categories"] - before["categories"]
+            new_categories -= existing_categories.get((region, kind), set())
+            if not new_leaves and not new_categories:
+                continue
+            extra[field][region] = {"added": sorted(new_leaves, key=int), "removed": [], "moved": [],
+                                    "categories_attached": sorted(new_categories, key=int),
+                                    "categories_detached": []}
+            for guid in new_leaves:
+                owners = {rel for parent in current["leaves"].get(guid, set())
+                          for rel in category_sources.get(parent, set())}
+                sources[guid] = "; ".join(str(Path(library / rel) / PATCH_REL) for rel in sorted(owners))
+            for guid in new_categories:
+                owners = set(category_sources.get(guid, set()))
+                owners.update(rel for (r, k, root), rels in root_sources.items()
+                              if r == region and k == kind and root == guid for rel in rels)
+                sources[guid] = "; ".join(str(Path(library / rel) / PATCH_REL) for rel in sorted(owners))
+    if not any(extra.values()):
+        return None
+    return {"mod_id": "cross_mod_menu_union", "source_name": "cross-mod menu union (conservative)",
+            "version": "1", "name": "cross-mod menu union", "relpath": "_cross_mod_menu_union",
+            "path": str(library), "status": "applied", "regions": extra["regions"],
+            "ornament_regions": extra["ornament_regions"], "entry_sources": sources,
+            "unmatched": 0, "unmatched_ops": [], "dependencies": []}
 
 
 def case_correct_context(unit: dict, cache_dir: Path) -> Path:
@@ -579,7 +664,7 @@ def no_unit_inventory(library: Path, folders: list[str]) -> list[dict]:
         root = library / name
         assets = []
         for current, dirs, files in os.walk(root):
-            dirs[:] = sorted(d for d in dirs if d not in SKIP_DIRS and not d.startswith("."))
+            dirs[:] = sorted(d for d in dirs if d not in SKIP_DIRS and not d.startswith((".", "-")))
             for file in files:
                 if file.lower().startswith("assets") and file.lower().endswith(".xml"):
                     assets.append(str((Path(current) / file).relative_to(root)))
@@ -607,6 +692,27 @@ def fingerprint_files(unit_dir: Path) -> str:
     return h.hexdigest()
 
 
+def annomod_input_fingerprint(unit_dir: Path) -> str:
+    """Hash metadata and every loader asset XML that the selected asset patch can include."""
+    h = hashlib.sha256()
+    for p in sorted((p for p in (case_resolve(unit_dir, unit_dir, "data/config/export/main/asset") or unit_dir).rglob("*")
+                     if p.is_file() and p.suffix.lower() == ".xml"), key=lambda p: p.relative_to(unit_dir).as_posix()):
+        try:
+            h.update(p.relative_to(unit_dir).as_posix().encode())
+            h.update(b"\0")
+            with p.open("rb") as stream:
+                for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+                    h.update(chunk)
+        except OSError:
+            h.update(b"<unreadable>")
+    for name in ("modinfo.json", "modinfo.jsonc"):
+        p = case_resolve(unit_dir, unit_dir, name)
+        if p and p.is_file():
+            h.update(name.encode() + b"\0")
+            h.update(p.read_bytes())
+    return h.hexdigest()
+
+
 def resolve_dependencies(units: list[dict]) -> None:
     """Resolve shared IDs by loader version rules; cycles follow its visited-set order."""
     by_id: dict[str, list[dict]] = {}
@@ -621,7 +727,7 @@ def resolve_dependencies(units: list[dict]) -> None:
         key = dep_id if dep_id in by_id else lower.get(dep_id.lower())
         if key is None:
             return None
-        cands = list(by_id[key])
+        cands = sorted(by_id[key], key=lambda candidate: candidate["relpath"])
         if not cands:
             return None
         # AddMod keeps the highest version; equal versions are replaced by the later copy.
@@ -845,6 +951,46 @@ def _unit_context(unit: dict, cache_dir: Path) -> Path:
     return case_correct_context(unit, cache_dir)
 
 
+def annomod_command(unit: dict, binary: str, vanilla: str, cache_dir: Path,
+                    condition_units: list[dict] | None = None) -> tuple[Path, list[str]]:
+    run_dir = unit_context(unit, cache_dir)
+    patch_path = PATCH_REL if (run_dir / PATCH_REL).is_file() and unit["patch"] != PATCH_REL else unit["patch"]
+    args = ["nice", "-n", "19", binary, "diff", "1800", PATCH_REL, patch_path, "--rda", vanilla, "-m", str(run_dir)]
+    for dep in unit.get("active_after", []):
+        args += ["-m", str(unit_context(dep, cache_dir))]
+    for dep in unit["chain"]:
+        args += ["-p" if dep["patch"] else "-m", str(unit_context(dep, cache_dir))]
+    active_ids = {u["mod_id"] for u in unit["chain"] + unit.get("active_after", [])} | {unit["mod_id"]}
+    for compat in condition_units or []:
+        for dep in compat["chain"]:
+            if dep["mod_id"] not in active_ids:
+                args += ["-p" if dep["patch"] else "-m", str(unit_context(dep, cache_dir))]
+                active_ids.add(dep["mod_id"])
+        if compat["mod_id"] not in active_ids:
+            args += ["-p" if compat["patch"] else "-m", str(unit_context(compat, cache_dir))]
+            active_ids.add(compat["mod_id"])
+    return run_dir, args
+
+
+def interpretation_key(raw_key: str, schema: int = SCHEMA) -> str:
+    return sha1(raw_key, f"schema{schema}")
+
+
+def raw_cache_key(unit: dict, binary: str, vanilla: str, cache_dir: Path,
+                  vanilla_id: str, annomod_id: str, condition_units: list[dict] | None = None) -> str:
+    _, args = annomod_command(unit, binary, vanilla, cache_dir, condition_units)
+    active = [u["relpath"] for u in unit.get("chain", []) + unit.get("active_after", [])]
+    compat = [u["relpath"] for u in (condition_units or [])]
+    inputs = [unit.get("own_content_hash") or annomod_input_fingerprint(Path(unit["dir"]))]
+    inputs += [u.get("own_content_hash") or annomod_input_fingerprint(Path(u["dir"]))
+               for u in unit.get("chain", []) + unit.get("active_after", [])]
+    inputs += [u.get("own_content_hash") or annomod_input_fingerprint(Path(u["dir"]))
+               for compat_unit in (condition_units or [])
+               for u in compat_unit.get("chain", []) + [compat_unit]]
+    return sha1(vanilla_id, annomod_id, json.dumps(args, ensure_ascii=False),
+                json.dumps(active), json.dumps(compat), *inputs)
+
+
 def run_unit(unit: dict, binary: str, vanilla: str, timeout: int, cache_dir: Path = DEFAULT_CACHE,
              condition_units: list[dict] | None = None) -> dict:
     """Phase 1 for one unit: returns the cacheable payload."""
@@ -869,33 +1015,14 @@ def run_unit(unit: dict, binary: str, vanilla: str, timeout: int, cache_dir: Pat
                                       "assumption": "scan assets under folder-name identity in case the loader treats malformed metadata as absent"}
     except (OSError, ValueError):
         base["missing_includes"] = []
-    patch_path = PATCH_REL if (run_dir / PATCH_REL).is_file() and unit["patch"] != PATCH_REL else unit["patch"]
-    args = ["nice", "-n", "19", binary, "diff", "1800", PATCH_REL, patch_path, "--rda", vanilla]
-    # annomod wants target first (vanilla path), then the mod's patch path
-    args += ["-m", str(run_dir)]
-    for dep in unit.get("active_after", []):
-        args += ["-m", str(unit_context(dep, cache_dir))]
-    for dep in unit["chain"]:
-        if dep["patch"]:  # a -p folder without assets.xml makes annomod log a parse error
-            args += ["-p", str(unit_context(dep, cache_dir))]
-        else:
-            args += ["-m", str(unit_context(dep, cache_dir))]
-    active_ids = {u["mod_id"] for u in unit["chain"] + unit.get("active_after", [])} | {unit["mod_id"]}
-    for compat in condition_units or []:
-        for dep in compat["chain"]:
-            if dep["mod_id"] not in active_ids:
-                args += ["-p" if dep["patch"] else "-m", str(unit_context(dep, cache_dir))]
-                active_ids.add(dep["mod_id"])
-        if compat["mod_id"] not in active_ids:
-            args += ["-p" if compat["patch"] else "-m", str(unit_context(compat, cache_dir))]
-            active_ids.add(compat["mod_id"])
+    run_dir, args = annomod_command(unit, binary, vanilla, cache_dir, condition_units)
     t0 = time.time()
     try:
         p = subprocess.run(args, cwd=run_dir, capture_output=True, text=True, errors="replace",
                            timeout=timeout)
     except subprocess.TimeoutExpired:
         return {**base, "status": "annomod_error", "detail": f"timeout after {timeout}s",
-                "secs": round(time.time() - t0, 2)}
+                "returncode": None, "raw_log_lines": [], "secs": round(time.time() - t0, 2)}
     secs = round(time.time() - t0, 2)
     out = p.stdout
     err = p.stderr
@@ -924,11 +1051,13 @@ def run_unit(unit: dict, binary: str, vanilla: str, timeout: int, cache_dir: Pat
     if len(pieces) < 2 or p.returncode != 0:
         msg = (own_errors[0] if own_errors else (err.strip() or pieces[0].strip())[-300:])[:300]
         return {**base, "status": classify_failure(msg), "detail": f"rc={p.returncode}: {msg}",
+                "returncode": p.returncode, "raw_log_lines": log_lines,
                 "secs": secs}
     if own_errors:
         # annomod exits 0 and still prints a diff when a patch file is broken: do not trust it
         msg = own_errors[0][:300]
-        return {**base, "status": classify_failure(msg), "detail": f"logged error: {msg}", "secs": secs}
+        return {**base, "status": classify_failure(msg), "detail": f"logged error: {msg}",
+                "returncode": p.returncode, "raw_log_lines": log_lines, "secs": secs}
     after_cats, after_menu, after_counts = extract_menu_assets(pieces[1])
     before_cats, before_menu, _ = extract_menu_assets(pieces[2]) if len(pieces) > 2 else ({}, None, {})
     status = "applied_unmatched" if unmatched else "applied"
@@ -936,6 +1065,7 @@ def run_unit(unit: dict, binary: str, vanilla: str, timeout: int, cache_dir: Pat
             "detail": "; ".join(filter(None, [f"{unmatched} unmatched op(s)" if unmatched else "",
                                                f"{len(loader_diagnostics)} loader-rejected operation(s)" if loader_diagnostics else ""])),
             "loader_diagnostics": loader_diagnostics,
+            "returncode": p.returncode, "raw_log_lines": log_lines,
             "unmatched": unmatched, "unmatched_ops": unmatched_ops, "other_warnings": len(other_warn),
             "other_warning_sample": [w[:200] for w in other_warn[:3]],
             "chain_errors": chain_errors[:3],
@@ -1166,7 +1296,7 @@ def export_configs_mods(results: list[dict], out_dir: Path) -> None:
                 seen[region].update(new)
         if not regions:
             continue
-        entry_sources = menu_entry_sources(Path(r["path"]))
+        entry_sources = r.get("entry_sources") or menu_entry_sources(Path(r["path"]))
         source = r["mod_id"]
         mod_id = re.sub(r"[^A-Za-z0-9_]+", "_", source.strip()).strip("_") or "mod"
         base, n = mod_id, 2
@@ -1228,6 +1358,7 @@ def classify_old_only(old_file: Path, results: list[dict], library: Path, out_fi
             continue
         for region, data in r.get("regions", {}).items():
             region_new.setdefault(region, set()).update(data["added"])
+            region_new[region].update(data.get("categories_attached", []))
             region_new[region].update(m["guid"] for m in data["moved"])
     details = [d for d in old.get("details", [])
                if d.get("owner_kind") == "region" and not d.get("ornament") and str(d.get("guid", "")).isdigit()]
@@ -1341,9 +1472,7 @@ def main(argv: list[str] | None = None) -> int:
         already_active = {u["mod_id"]} | {c["mod_id"] for c in u["chain"] + u["active_after"]}
         compat_units = []
         for mid in sorted(referenced - already_active):
-            candidates = installed_by_id.get(mid, [])
-            if candidates:
-                compat_units.append(max(enumerate(candidates), key=lambda x: (version_tuple(x[1]["version"]), x[0]))[1])
+            compat_units.extend(latest_mod_copies(installed_by_id.get(mid, [])))
         u["condition_units"] = compat_units
         u["unresolved_condition_modids"] = sorted(mid for mid in referenced if mid not in installed_by_id)
         if referenced:
@@ -1414,7 +1543,8 @@ def main(argv: list[str] | None = None) -> int:
     results = []
     for u in sorted(selected, key=lambda x: x["relpath"]):
         results.append(phase2(u, payloads[u["relpath"]], graph, payloads))
-    conditional_work = [scenario for u in selected for scenario in condition_scenarios(u)]
+    conditional_work = sorted((scenario for u in selected for scenario in condition_scenarios(u)),
+                              key=lambda s: (s["unit"]["relpath"], s["compat"]["mod_id"], s["compat"]["relpath"]))
     if conditional_work:
         print(f"[scan_annomod] {len(conditional_work)} isolated conditional configurations", file=sys.stderr)
         by_result = {r["relpath"]: r for r in results}
@@ -1436,6 +1566,9 @@ def main(argv: list[str] | None = None) -> int:
                 if scenario["status"] not in ("applied", "applied_unmatched"):
                     continue
                 merge_conditional_deltas(result, scenario)
+    sort_conditional_scenarios(results)
+    union_result = cross_mod_menu_union(results, payloads, graph, library)
+    report_results = results + ([union_result] if union_result else [])
     # chain overlays need chain payloads only; re-run phase2 above already used them via `payloads`
 
     wall = time.time() - t_start
@@ -1449,12 +1582,15 @@ def main(argv: list[str] | None = None) -> int:
         fname = slug(r["relpath"]) + "_" + sha1(r["relpath"])[:10] + ".json"
         keep.add(fname)
         write_json(per_mod / fname, r)
-    totals = region_totals(results)
+    totals = region_totals(report_results)
     summary = {
         "schema": SCHEMA, "scanner_sha256": file_sha256(Path(__file__)), "annomod": ident, "vanilla_id": vanilla_id, "library": str(library),
         "units": len(results),
         "status_counts": {s: sum(1 for r in results if r["status"] == s) for s in STATUS_ORDER},
         "unmatched_total": sum(r.get("unmatched", 0) for r in results),
+        "cross_mod_union": ({"added": sum(len(d["added"]) for d in union_result["regions"].values()),
+                             "categories_attached": sum(len(d["categories_attached"]) for d in union_result["regions"].values())}
+                            if union_result else {"added": 0, "categories_attached": 0}),
         "folders_without_modinfo": no_unit,
         "region_totals": totals,
         "mods": [{k: r.get(k) for k in ("relpath", "mod_id", "version", "status", "detail", "unmatched",
@@ -1463,9 +1599,11 @@ def main(argv: list[str] | None = None) -> int:
     write_json(out_dir / "summary.json", summary)
     report = coverage_report(results, no_unit, wall, cached, ran, ident, args.workers)
     (out_dir / "coverage.txt").write_text(report, encoding="utf-8")
-    export_configs_mods(results, out_dir)
+    export_configs_mods(report_results, out_dir)
     classify_old_only(ANNO_ROOT / "Scratch" / "sbr_scanner_design_2026_12_11" / "scan_py_output.json",
-                      results, library, out_dir / "old_only_classification.json")
+                      report_results, library, out_dir / "old_only_classification.json")
+    if union_result:
+        write_json(out_dir / "cross_mod_menu_union.json", union_result)
     print(f"[scan_annomod] wall={wall:.1f}s ran={ran} cached={cached} workers={args.workers}", file=sys.stderr)
     print(report)
     print("region totals (build menu):")
