@@ -65,9 +65,10 @@ def test_conditional_scenarios_are_sorted_for_repeatable_output():
 def test_condition_mod_ids_finds_positive_and_negative_mod_id_conditions(tmp_path):
     (tmp_path / "assets.xml").write_text(
         '<ModOps><ModOp Condition="#CompatA"/><ModOp Condition="!#CompatB"/>'
+        '<Group Condition="#CompatC"><ModOp Condition="!#CompatD"/></Group>'
         '<ModOp Condition="//Values/Standard"/><Other Condition="#not_a_modop"/></ModOps>'
     )
-    assert scan.condition_mod_ids(tmp_path) == {"CompatA", "CompatB"}
+    assert scan.condition_mod_ids(tmp_path) == {"CompatA", "CompatB", "CompatC", "CompatD"}
 
 
 def test_condition_mod_ids_stops_at_nested_mod(tmp_path):
@@ -693,8 +694,48 @@ def test_condition_scenarios_isolate_each_compatible_modid():
     b = {"mod_id": "B", "relpath": "b"}
     unit = {"condition_units": [a, b]}
     assert scan.condition_scenarios(unit) == [
-        {"unit": unit, "compat": a}, {"unit": unit, "compat": b}
+        {"unit": unit, "compat": a, "active_units": [a]},
+        {"unit": unit, "compat": b, "active_units": [b]},
     ]
+
+
+def test_menu_target_provider_index_finds_external_category_and_leaf(tmp_path):
+    source = tmp_path / "source"
+    patch = source / scan.PATCH_REL
+    patch.parent.mkdir(parents=True)
+    patch.write_text(
+        "<ModOps><ModOp Type='add' Path=\"//Asset[Values/Standard/GUID='500']/Values/ConstructionCategory/BuildingList/Item[Building='900']\"><Building>901</Building></ModOp><ModOp Type='add' GUID='501' Path='/Values/ConstructionCategory/BuildingList/'><Building>902</Building></ModOp></ModOps>",
+        encoding="utf-8",
+    )
+    provider = tmp_path / "provider"
+    provider_patch = provider / scan.PATCH_REL
+    provider_patch.parent.mkdir(parents=True)
+    provider_patch.write_text(
+        "<Assets><Asset><Values><Standard><GUID>500</GUID></Standard><ConstructionCategory><BuildingList><Item><Building>900</Building></Item></BuildingList></ConstructionCategory></Values></Asset></Assets>",
+        encoding="utf-8",
+    )
+    units = [{"relpath": "source", "dir": str(source)}, {"relpath": "provider", "dir": str(provider)}]
+    providers, refs = scan.menu_target_provider_index(units)
+    assert providers["500"] == {"provider"}
+    assert providers["900"] == {"provider"}
+    assert refs["source"] == {"categories": {"500", "501"}, "buildings": {"900"}}
+
+
+def test_conditional_phase1_dispatches_scenario_source_unit(monkeypatch, tmp_path):
+    source = {"relpath": "source-unit"}
+    active = [{"relpath": "compat-unit"}]
+    scenario = {"unit": source, "active_units": active}
+    seen = {}
+
+    def fake_phase1(unit, binary, vanilla, cache_dir, timeout, use_cache, vanilla_id, annomod_id,
+                    condition_units):
+        seen.update(unit=unit, condition_units=condition_units)
+        return {"status": "applied"}
+
+    monkeypatch.setattr(scan, "phase1", fake_phase1)
+    assert scan.conditional_phase1(scenario, "annomod", "vanilla", tmp_path, 10, True, "v", "a") == {
+        "status": "applied"}
+    assert seen == {"unit": source, "condition_units": active}
 
 
 def test_latest_mod_copies_keeps_every_equal_version_candidate():
@@ -713,6 +754,81 @@ def test_condition_scenarios_have_stable_duplicate_and_modid_order():
     unit = {"condition_units": [z, b, a2, a1]}
     assert [s["compat"]["relpath"] for s in scan.condition_scenarios(unit)] == [
         "a_one", "a_two", "b_copy", "z_copy"]
+
+
+def test_target_compatibility_scenarios_include_stable_all_provider_bundle():
+    unit = {"condition_units": [], "target_units": [
+        {"mod_id": "z", "relpath": "z_provider"},
+        {"mod_id": "a", "relpath": "a_provider"},
+    ]}
+    scenarios = scan.condition_scenarios(unit)
+    bundle = next(s for s in scenarios if s["compat"]["mod_id"] == "compat_bundle")
+    assert bundle["compat"]["relpath"] == "a_provider+z_provider"
+    assert [u["relpath"] for u in bundle["active_units"]] == ["a_provider", "z_provider"]
+
+
+def test_group_condition_military_attention_new_horizons_exposes_32_mod2_leaves(tmp_path):
+    library = scan.DEFAULT_LIBRARY
+    if not (library / "military-attention-logistics-and-population").is_dir():
+        pytest.skip("local Mod-Library fixture is unavailable")
+    units, _ = scan.discover_units(library)
+    scan.resolve_dependencies(units)
+    by_id = {}
+    for unit in units:
+        by_id.setdefault(unit["mod_id"], []).append(unit)
+    target = next(u for u in units if u["relpath"] == "military-attention-logistics-and-population")
+    target["key"] = "group-condition-regression"
+    referenced = scan.condition_mod_ids(Path(target["dir"]))
+    assert "new_horizons_session" in referenced
+    main = scan.latest_mod_copies(by_id["new_horizons_session"])[0]
+    peers = [u for u in units if u["top_folder"] == main["top_folder"]
+             and "[component]" in u["relpath"].casefold() and scan.has_menu_edits(u)]
+    main["menu_context_units"] = [u for u in peers if u["relpath"] != main["relpath"]]
+    scenario_spec = next(s for s in scan.condition_scenarios(
+        {"condition_units": [main]}) if s["compat"]["mod_id"] == "new_horizons_session")
+    assert "new_horizons_buildmenu" in {u["mod_id"] for u in scenario_spec["active_units"]}
+    raw = scan.run_unit(target, str(scan.DEFAULT_ANNOMOD), str(scan.DEFAULT_VANILLA), 120,
+                        tmp_path / "raw-cache", scenario_spec["active_units"])
+    assert raw["status"] in ("applied", "applied_unmatched"), raw.get("detail")
+    graph = scan.build_vanilla_graph(scan.DEFAULT_VANILLA / scan.PATCH_REL,
+                                     tmp_path / "vanilla-graph.json", "group-condition-test")
+    result = scan.phase2(target, raw, graph, {})
+    leaves = {guid for region in result.get("regions", {}).values()
+              for guid in region.get("added", [])}
+    expected = {"1742100634", "1742100636", "1742100640", "1742100648", "1742100651",
+                "1742100652", "1742101000", "1742101002", "1742101004", "1742101013",
+                "1742101014", "1742101015", "1742101016", "1742101026", "1742101027",
+                "1742101028", "1742101029", "1742101030", "1742101031", "1742101032",
+                "1742101033", "1742101034", "1742101042", "1742101043", "1742101044",
+                "1742101045", "1742101046", "1742101047", "1742101048", "1742101049",
+                "1742101055", "1742101060"}
+    assert expected <= leaves
+
+
+def test_golden_set_has_forty_evidence_backed_cases_and_full_coverage():
+    fixtures = Path(__file__).parent / "fixtures" / "scan_annomod" / "golden_set.json"
+    data = json.loads(fixtures.read_text(encoding="utf-8"))
+    cases = data["cases"]
+    assert len(cases) >= 40
+    assert len({case["case_id"] for case in cases}) == len(cases)
+    assert {case["region"] for case in cases} >= {
+        "Moderate", "Colony01", "Arctic", "Africa", "Mod2", "Mod3"
+    }
+    assert sum("Group Condition" in case["mechanism"] for case in cases) >= 32
+    assert all(case["guid"].isdigit() and case["expected_delta"] == "added"
+               and case["evidence"].startswith("final20_guid_refs_fixed/")
+               for case in cases)
+    assert set(data["gap_coverage"]) == {f"G{i}_" + key for i, key in [
+        (1, "case_insensitive_paths"), (2, "modid_and_group_conditions"),
+        (3, "loader_diagnostics"), (4, "discovery_and_order"),
+        (5, "jsonc_metadata"), (6, "assets_path_discovery"),
+        (7, "unmatched_targets"), (8, "menu_reach"),
+        (9, "old_review_items"), (10, "old_only_residue")
+    ]}
+    assert set(data["outcome_coverage"]) >= {
+        "applied", "applied_unmatched", "skipped_no_assets_xml",
+        "skipped_invalid_xml", "skipped_static_nonmenu"
+    }
 
 
 def test_raw_cache_key_survives_interpretation_schema_changes(tmp_path, monkeypatch):
@@ -802,6 +918,8 @@ def test_incremental_selection_includes_dependents_and_compat_units(tmp_path):
                  "condition_units": [], "missing": []}
     compatible = {"relpath": "c", "top_folder": "c", "mod_id": "C", "chain": [],
                   "condition_units": [changed], "missing": []}
+    menu_provider = {"relpath": "e", "top_folder": "e", "mod_id": "E", "chain": [],
+                     "condition_units": [], "target_units": [changed], "missing": []}
     unrelated = {"relpath": "d", "top_folder": "d", "mod_id": "D", "chain": [],
                  "condition_units": [], "missing": []}
     snapshot = tmp_path / "manifest.json"
@@ -809,9 +927,9 @@ def test_incremental_selection_includes_dependents_and_compat_units(tmp_path):
                                     "2": {"folder": "b", "md5": "same"}}}))
     current = {"a": {"folder": "a", "md5": "new"}, "b": {"folder": "b", "md5": "same"}}
     selected, folders = scan.changed_since_selection(
-        [changed, dependent, compatible, unrelated], current, snapshot)
+        [changed, dependent, compatible, menu_provider, unrelated], current, snapshot)
     assert folders == {"a"}
-    assert [u["relpath"] for u in selected] == ["a", "b", "c"]
+    assert [u["relpath"] for u in selected] == ["a", "b", "c", "e"]
 
 
 def test_conditional_menu_deltas_merge_build_ornament_and_sparse_regions():

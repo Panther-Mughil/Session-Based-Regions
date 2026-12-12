@@ -37,7 +37,7 @@ import time
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-SCHEMA = 17  # include duplicate compatible copies, disabled-folder evidence, and menu composition
+SCHEMA = 19  # include menu-target compatibility contexts
 
 SOURCE_DIR = Path(__file__).resolve().parent
 ANNO_ROOT = SOURCE_DIR.parents[2]
@@ -321,7 +321,7 @@ def case_resolve(root: Path, base: Path, name: str) -> Path | None:
 
 
 def condition_mod_ids(root: Path) -> set[str]:
-    """Collect ModIDs tested by ModOp Condition attributes, including !# absence checks."""
+    """Collect ModIDs tested by ModOp or Group Condition attributes."""
     found = set()
     for current, dirs, files in os.walk(root):
         if Path(current) != root and any(f.casefold() in ("modinfo.json", "modinfo.jsonc") for f in files):
@@ -339,13 +339,108 @@ def condition_mod_ids(root: Path) -> set[str]:
                 value = condition[1:] if condition.startswith("!") else condition
                 if value.startswith("#") and value[1:]:
                     found.add(value[1:])
+            for group in tree.iter("Group"):
+                condition = (group.get("Condition") or "").strip()
+                value = condition[1:] if condition.startswith("!") else condition
+                if value.startswith("#") and value[1:]:
+                    found.add(value[1:])
     return found
 
 
+def has_menu_edits(unit: dict) -> bool:
+    """Whether a component directly edits menu assets needed by a compatibility context."""
+    if not unit.get("patch"):
+        return False
+    for path in Path(unit["dir"]).rglob("*.xml"):
+        try:
+            root = ET.parse(path).getroot()
+        except (OSError, ET.ParseError):
+            continue
+        for op in root.iter("ModOp"):
+            target = op.get("Path", "").casefold()
+            if "/values/constructionmenu" in target or "/values/constructioncategory" in target:
+                return True
+    return False
+
+
+def menu_target_provider_index(units: list[dict]) -> tuple[dict[str, set[str]], dict[str, dict[str, set[str]]]]:
+    """Index units that define menu categories or insert leaves referenced by other menu ops."""
+    providers: dict[str, set[str]] = {}
+    refs_by_unit: dict[str, dict[str, set[str]]] = {}
+    path_guid = re.compile(r"Asset\s*\[\s*Values/Standard/GUID\s*=\s*['\"]?(\d+)", re.I)
+    building_guid = re.compile(r"Building\s*=\s*['\"](\d+)['\"]", re.I)
+    for unit in units:
+        relpath = unit["relpath"]
+        refs_by_unit[relpath] = {"categories": set(), "buildings": set()}
+        root = Path(unit["dir"])
+        for current, dirs, files in os.walk(root):
+            if Path(current) != root and any(f.casefold() in ("modinfo.json", "modinfo.jsonc") for f in files):
+                dirs[:] = []
+                continue
+            for name in files:
+                if not name.casefold().endswith(".xml"):
+                    continue
+                try:
+                    doc = ET.parse(Path(current) / name).getroot()
+                except (OSError, ET.ParseError):
+                    continue
+                for asset in doc.iter("Asset"):
+                    guid = (asset.findtext("Values/Standard/GUID") or "").strip()
+                    category = asset.find("Values/ConstructionCategory")
+                    if guid.isdigit() and category is not None:
+                        providers.setdefault(guid, set()).add(relpath)
+                        for node in category.iter("Building"):
+                            building = (node.text or "").strip()
+                            if building.isdigit():
+                                providers.setdefault(building, set()).add(relpath)
+                for op in doc.iter("ModOp"):
+                    target = " ".join((op.get("Path", ""), op.get("Content", "")))
+                    if not any(token in target.casefold() for token in
+                               ("constructioncategory", "constructionmenu", "buildinglist", "regionmenu")):
+                        continue
+                    refs_by_unit[relpath]["categories"].update(path_guid.findall(target))
+                    # Some loader-compatible menu ops identify the category with
+                    # a ModOp GUID attribute instead of an Asset[...] path.
+                    refs_by_unit[relpath]["categories"].update(
+                        guid.strip() for guid in (op.get("GUID") or "").split(",")
+                        if guid.strip().isdigit()
+                    )
+                    refs_by_unit[relpath]["buildings"].update(building_guid.findall(target))
+                    for node in op.iter("Building"):
+                        guid = (node.text or "").strip()
+                        if guid.isdigit():
+                            providers.setdefault(guid, set()).add(relpath)
+    return providers, refs_by_unit
+
+
 def condition_scenarios(unit: dict) -> list[dict]:
-    """One compatible ModID at a time so positive and negative guards are both observed."""
-    return [{"unit": unit, "compat": compat} for compat in sorted(
-        unit.get("condition_units", []), key=lambda item: (item["mod_id"], item.get("relpath", "")))]
+    """Run each condition/target context with sibling components that directly edit menus."""
+    scenarios = {}
+    contexts = [*unit.get("condition_units", []), *unit.get("target_units", [])]
+    for compat in contexts:
+        active = {item["relpath"]: item for item in [compat, *compat.get("menu_context_units", [])]}
+        active_units = [active[key] for key in sorted(active)]
+        key = tuple(item["relpath"] for item in active_units)
+        scenarios[key] = {"unit": unit, "compat": compat, "active_units": active_units}
+    by_id = {}
+    for compat in sorted(contexts, key=lambda item: (item["mod_id"], item["relpath"])):
+        by_id.setdefault(compat["mod_id"], compat)
+    if unit.get("target_units") and len(by_id) > 1:
+        active = {}
+        for compat in by_id.values():
+            for item in [compat, *compat.get("menu_context_units", [])]:
+                active[item["relpath"]] = item
+        active_units = [active[key] for key in sorted(active)]
+        key = tuple(item["relpath"] for item in active_units)
+        scenarios[key] = {"unit": unit, "compat": {"mod_id": "compat_bundle",
+            "relpath": "+".join(item["relpath"] for item in active_units)}, "active_units": active_units}
+    return [scenarios[key] for key in sorted(scenarios)]
+
+
+def conditional_phase1(scenario: dict, binary: str, vanilla: str, cache_dir: Path, timeout: int,
+                      use_cache: bool, vanilla_id: str, annomod_id: str) -> dict:
+    return phase1(scenario["unit"], binary, vanilla, cache_dir, timeout, use_cache,
+                  vanilla_id, annomod_id, scenario["active_units"])
 
 
 def build_template_index(vanilla_assets: Path, library: Path) -> dict[str, str]:
@@ -967,7 +1062,8 @@ def changed_since_selection(units: list[dict], current_manifest: dict[str, dict]
     for u in units:
         if any(dep["relpath"] in changed_relpaths for dep in u.get("chain", [])):
             selected_paths.add(u["relpath"])
-        if any(compat["relpath"] in changed_relpaths for compat in u.get("condition_units", [])):
+        if any(compat["relpath"] in changed_relpaths
+               for compat in [*u.get("condition_units", []), *u.get("target_units", [])]):
             selected_paths.add(u["relpath"])
         if set(u.get("missing", [])) & changed_ids:
             selected_paths.add(u["relpath"])
@@ -1646,21 +1742,46 @@ def main(argv: list[str] | None = None) -> int:
     static_candidates = {u["relpath"]: reason for u in units if u["patch"]
                          if (reason := static_menu_filter(u, template_index))}
     installed_by_id: dict[str, list[dict]] = {}
+    menu_context_by_top: dict[str, list[dict]] = {}
     for candidate in units:
         installed_by_id.setdefault(candidate["mod_id"], []).append(candidate)
+        if "[component]" in candidate["relpath"].casefold() and has_menu_edits(candidate):
+            menu_context_by_top.setdefault(candidate["top_folder"], []).append(candidate)
+    unit_by_rel = {unit["relpath"]: unit for unit in units}
+    menu_target_providers, menu_target_refs = menu_target_provider_index(units)
     condition_inventory = []
     for u in units:
         referenced = condition_mod_ids(Path(u["dir"]))
         already_active = {u["mod_id"]} | {c["mod_id"] for c in u["chain"] + u["active_after"]}
         compat_units = []
         for mid in sorted(referenced - already_active):
-            compat_units.extend(latest_mod_copies(installed_by_id.get(mid, [])))
+            for compat in latest_mod_copies(installed_by_id.get(mid, [])):
+                compat["menu_context_units"] = [peer for peer in menu_context_by_top.get(compat["top_folder"], [])
+                                                if peer["relpath"] != compat["relpath"]]
+                compat_units.append(compat)
         u["condition_units"] = compat_units
+        target_relpaths = set()
+        refs = menu_target_refs.get(u["relpath"], {"categories": set(), "buildings": set()})
+        for guid in refs["categories"] | refs["buildings"]:
+            target_relpaths.update(menu_target_providers.get(guid, set()))
+        target_by_id: dict[str, list[dict]] = {}
+        for relpath in sorted(target_relpaths):
+            provider = unit_by_rel.get(relpath)
+            if provider and provider["mod_id"] not in already_active and provider["relpath"] != u["relpath"]:
+                target_by_id.setdefault(provider["mod_id"], []).append(provider)
+        target_units = []
+        for mid in sorted(target_by_id):
+            for provider in latest_mod_copies(target_by_id[mid]):
+                provider["menu_context_units"] = [peer for peer in menu_context_by_top.get(provider["top_folder"], [])
+                                                   if peer["relpath"] != provider["relpath"]]
+                target_units.append(provider)
+        u["target_units"] = target_units
         u["unresolved_condition_modids"] = sorted(mid for mid in referenced if mid not in installed_by_id)
-        if referenced:
+        if referenced or target_units:
+            active_contexts = compat_units + target_units
             condition_inventory.append({"relpath": u["relpath"], "mod_id": u["mod_id"],
-                                        "active_modids": [c["mod_id"] for c in compat_units],
-                                        "active_relpaths": [c["relpath"] for c in compat_units],
+                                        "active_modids": [c["mod_id"] for c in active_contexts],
+                                        "active_relpaths": [c["relpath"] for c in active_contexts],
                                         "unresolved_modids": u["unresolved_condition_modids"]})
     write_json(out_dir / "condition_inventory.json", {"units": condition_inventory,
                                                         "unit_count": len(condition_inventory),
@@ -1750,23 +1871,26 @@ def main(argv: list[str] | None = None) -> int:
         results.append(phase2(u, payloads[u["relpath"]], graph, payloads))
     conditional_work = sorted((scenario for u in selected if not u.get("static_nonmenu")
                                for scenario in condition_scenarios(u)),
-                              key=lambda s: (s["unit"]["relpath"], s["compat"]["mod_id"], s["compat"]["relpath"]))
+            key=lambda s: (s["unit"]["relpath"], s["compat"]["mod_id"], s["compat"]["relpath"],
+                           tuple(x["relpath"] for x in s["active_units"])))
     conditional_cached = conditional_ran = 0
     if conditional_work:
         print(f"[scan_annomod] {len(conditional_work)} isolated conditional configurations", file=sys.stderr)
         by_result = {r["relpath"]: r for r in results}
         with cf.ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
-            futs = {pool.submit(phase1, u, str(binary), str(vanilla), cache_dir, args.timeout,
-                                not args.no_cache, vanilla_id, annomod_id, [compat]): (u, compat)
-                    for u, compat in ((s["unit"], s["compat"]) for s in conditional_work)}
+            futs = {pool.submit(conditional_phase1, s, str(binary), str(vanilla), cache_dir,
+                                args.timeout, not args.no_cache, vanilla_id, annomod_id): s
+                    for s in conditional_work}
             for fut in cf.as_completed(futs):
-                u, compat = futs[fut]
+                scenario_spec = futs[fut]
+                u, compat = scenario_spec["unit"], scenario_spec["compat"]
                 payload = fut.result()
                 conditional_cached += bool(payload.get("cached"))
                 conditional_ran += bool(payload.get("annomod_invoked"))
                 scenario = phase2(u, payload, graph, payloads)
-                record = {"active_modids": [compat["mod_id"]],
-                          "active_relpaths": [compat["relpath"]], "status": scenario["status"],
+                record = {"active_modids": [x["mod_id"] for x in scenario_spec["active_units"]],
+                          "active_relpaths": [x["relpath"] for x in scenario_spec["active_units"]],
+                          "status": scenario["status"],
                           "unmatched": scenario.get("unmatched", 0),
                           "unmatched_ops": scenario.get("unmatched_ops", []),
                           "regions": scenario.get("regions", {}),
