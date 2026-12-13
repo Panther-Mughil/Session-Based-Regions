@@ -1,6 +1,6 @@
 {
   "mod_id": "sternwarte",
-  "source_name": "sternwarte",
+  "source_name": "Stars and Madness",
   "version": "1.5.0",
   "regions": {
     "Moderate": [
@@ -13,11 +13,11 @@
     ]
   },
   "provenance": {
-    "1903250201": "/mnt/F/Anno-Modding/Mod-Library/die-sternwarte-the-observatory/data/config/export/main/asset/assets.xml",
-    "1903250250": "/mnt/F/Anno-Modding/Mod-Library/die-sternwarte-the-observatory/data/config/export/main/asset/assets.xml",
-    "1903250262": "/mnt/F/Anno-Modding/Mod-Library/die-sternwarte-the-observatory/data/config/export/main/asset/assets.xml",
-    "1903250266": "/mnt/F/Anno-Modding/Mod-Library/die-sternwarte-the-observatory/data/config/export/main/asset/assets.xml",
-    "1903250600": "/mnt/F/Anno-Modding/Mod-Library/die-sternwarte-the-observatory/data/config/export/main/asset/assets.xml",
-    "1903250850": "/mnt/F/Anno-Modding/Mod-Library/die-sternwarte-the-observatory/data/config/export/main/asset/assets.xml"
+    "1903250201": "data/config/export/main/asset/assets.xml",
+    "1903250250": "data/config/export/main/asset/assets.xml",
+    "1903250262": "data/config/export/main/asset/assets.xml",
+    "1903250266": "data/config/export/main/asset/assets.xml",
+    "1903250600": "data/config/export/main/asset/assets.xml",
+    "1903250850": "data/config/export/main/asset/assets.xml"
   }
 }

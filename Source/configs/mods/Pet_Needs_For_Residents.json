@@ -1,6 +1,6 @@
 {
   "mod_id": "Pet_Needs_For_Residents",
-  "source_name": "Pet_Needs_For_Residents",
+  "source_name": "Pet Needs For Residents",
   "version": "1.5",
   "regions": {
     "Africa": [
@@ -8,6 +8,6 @@
     ]
   },
   "provenance": {
-    "2023052510": "/mnt/F/Anno-Modding/Mod-Library/pet-needs-for-residents/data/config/export/main/asset/assets.xml"
+    "2023052510": "data/config/export/main/asset/assets.xml"
   }
 }

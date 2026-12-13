@@ -1,6 +1,6 @@
 {
   "mod_id": "lion053_downtown",
-  "source_name": "lion053_downtown",
+  "source_name": "Downtown (Lion053)",
   "version": "1.1",
   "regions": {
     "Moderate": [
@@ -27,25 +27,25 @@
     ]
   },
   "provenance": {
-    "2100116100": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/4285559/[Building] Downtown (Lion053)/data/config/export/main/asset/assets.xml",
-    "2100116106": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/4285559/[Building] Downtown (Lion053)/data/config/export/main/asset/assets.xml",
-    "2100116108": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/4285559/[Building] Downtown (Lion053)/data/config/export/main/asset/assets.xml",
-    "2100116109": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/4285559/[Building] Downtown (Lion053)/data/config/export/main/asset/assets.xml",
-    "2100116111": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/4285559/[Building] Downtown (Lion053)/data/config/export/main/asset/assets.xml",
-    "2100116112": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/4285559/[Building] Downtown (Lion053)/data/config/export/main/asset/assets.xml",
-    "2100116113": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/4285559/[Building] Downtown (Lion053)/data/config/export/main/asset/assets.xml",
-    "2100116115": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/4285559/[Building] Downtown (Lion053)/data/config/export/main/asset/assets.xml",
-    "2100116126": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/4285559/[Building] Downtown (Lion053)/data/config/export/main/asset/assets.xml",
-    "2100116127": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/4285559/[Building] Downtown (Lion053)/data/config/export/main/asset/assets.xml",
-    "2100116128": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/4285559/[Building] Downtown (Lion053)/data/config/export/main/asset/assets.xml",
-    "2100116130": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/4285559/[Building] Downtown (Lion053)/data/config/export/main/asset/assets.xml",
-    "2100116141": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/4285559/[Building] Downtown (Lion053)/data/config/export/main/asset/assets.xml",
-    "2100116149": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/4285559/[Building] Downtown (Lion053)/data/config/export/main/asset/assets.xml",
-    "2100116156": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/4285559/[Building] Downtown (Lion053)/data/config/export/main/asset/assets.xml",
-    "2100116159": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/4285559/[Building] Downtown (Lion053)/data/config/export/main/asset/assets.xml",
-    "2100116163": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/4285559/[Building] Downtown (Lion053)/data/config/export/main/asset/assets.xml",
-    "2100116166": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/4285559/[Building] Downtown (Lion053)/data/config/export/main/asset/assets.xml",
-    "2100116191": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/4285559/[Building] Downtown (Lion053)/data/config/export/main/asset/assets.xml",
-    "2100116257": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/4285559/[Building] Downtown (Lion053)/data/config/export/main/asset/assets.xml"
+    "2100116100": "data/config/export/main/asset/assets.xml",
+    "2100116106": "data/config/export/main/asset/assets.xml",
+    "2100116108": "data/config/export/main/asset/assets.xml",
+    "2100116109": "data/config/export/main/asset/assets.xml",
+    "2100116111": "data/config/export/main/asset/assets.xml",
+    "2100116112": "data/config/export/main/asset/assets.xml",
+    "2100116113": "data/config/export/main/asset/assets.xml",
+    "2100116115": "data/config/export/main/asset/assets.xml",
+    "2100116126": "data/config/export/main/asset/assets.xml",
+    "2100116127": "data/config/export/main/asset/assets.xml",
+    "2100116128": "data/config/export/main/asset/assets.xml",
+    "2100116130": "data/config/export/main/asset/assets.xml",
+    "2100116141": "data/config/export/main/asset/assets.xml",
+    "2100116149": "data/config/export/main/asset/assets.xml",
+    "2100116156": "data/config/export/main/asset/assets.xml",
+    "2100116159": "data/config/export/main/asset/assets.xml",
+    "2100116163": "data/config/export/main/asset/assets.xml",
+    "2100116166": "data/config/export/main/asset/assets.xml",
+    "2100116191": "data/config/export/main/asset/assets.xml",
+    "2100116257": "data/config/export/main/asset/assets.xml"
   }
 }

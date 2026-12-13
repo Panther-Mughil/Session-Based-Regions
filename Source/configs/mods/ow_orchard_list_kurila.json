@@ -1,20 +1,13 @@
 {
   "mod_id": "ow_orchard_list_kurila",
-  "source_name": "ow_orchard_list_kurila",
+  "source_name": "Old World Orchard List (Kurila)",
   "version": "1.0.1",
   "regions": {
     "Moderate": [
       "1404419500"
-    ],
-    "Colony01": [
-      "133496",
-      "135085",
-      "1404419500"
     ]
   },
   "provenance": {
-    "133496": "/mnt/F/Anno-Modding/Mod-Library/orchard-rework-kurila/ow_orchard_list_kurila/data/config/export/main/asset/assets.xml",
-    "135085": "/mnt/F/Anno-Modding/Mod-Library/orchard-rework-kurila/ow_orchard_list_kurila/data/config/export/main/asset/assets.xml",
-    "1404419500": "/mnt/F/Anno-Modding/Mod-Library/orchard-rework-kurila/ow_orchard_list_kurila/data/config/export/main/asset/assets.xml"
+    "1404419500": "data/config/export/main/asset/assets.xml"
   }
 }

@@ -1,6 +1,6 @@
 {
   "mod_id": "Intetsch_LubricantneuOW",
-  "source_name": "Intetsch_LubricantneuOW",
+  "source_name": "Lubricant Production Old World",
   "version": "1.0",
   "regions": {
     "Moderate": [
@@ -8,6 +8,6 @@
     ]
   },
   "provenance": {
-    "1400201005": "/mnt/F/Anno-Modding/Mod-Library/lubricant-production-old-world/data/config/export/main/asset/assets.xml"
+    "1400201005": "data/config/export/main/asset/assets.xml"
   }
 }

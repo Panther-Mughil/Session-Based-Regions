@@ -1,6 +1,6 @@
 {
   "mod_id": "industrial_sites",
-  "source_name": "industrial_sites",
+  "source_name": "Industrial Sites - Modular Industries",
   "version": "2.0.6",
   "regions": {
     "Moderate": [
@@ -15,13 +15,13 @@
     ]
   },
   "provenance": {
-    "2143505403": "/mnt/F/Anno-Modding/Mod-Library/industrial-sites-modular-industries/data/config/export/main/asset/menu.include.xml",
-    "2143505404": "/mnt/F/Anno-Modding/Mod-Library/industrial-sites-modular-industries/data/config/export/main/asset/assets.xml",
-    "2143505631": "/mnt/F/Anno-Modding/Mod-Library/industrial-sites-modular-industries/data/config/export/main/asset/menu.include.xml",
-    "2143505634": "/mnt/F/Anno-Modding/Mod-Library/industrial-sites-modular-industries/data/config/export/main/asset/menu.include.xml",
-    "2143505803": "/mnt/F/Anno-Modding/Mod-Library/industrial-sites-modular-industries/data/config/export/main/asset/menu.include.xml",
-    "2143506019": "/mnt/F/Anno-Modding/Mod-Library/industrial-sites-modular-industries/data/config/export/main/asset/menu.include.xml",
-    "2143506087": "/mnt/F/Anno-Modding/Mod-Library/industrial-sites-modular-industries/data/config/export/main/asset/menu.include.xml",
-    "2143506089": "/mnt/F/Anno-Modding/Mod-Library/industrial-sites-modular-industries/data/config/export/main/asset/menu.include.xml"
+    "2143505403": "data/config/export/main/asset/menu.include.xml",
+    "2143505404": "data/config/export/main/asset/assets.xml",
+    "2143505631": "data/config/export/main/asset/textiles.include.xml",
+    "2143505634": "data/config/export/main/asset/textiles.include.xml",
+    "2143505803": "data/config/export/main/asset/bricks.include.xml",
+    "2143506019": "data/config/export/main/asset/menu.include.xml",
+    "2143506087": "data/config/export/main/asset/fish.include.xml",
+    "2143506089": "data/config/export/main/asset/fish.include.xml"
   }
 }

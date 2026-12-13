@@ -1,27 +1,13 @@
 {
   "mod_id": "early_game_kurila",
-  "source_name": "early_game_kurila",
+  "source_name": "Early Game (Kurila)",
   "version": "1.5.2",
   "regions": {
-    "Moderate": [
-      "1500010155",
-      "1742100240",
-      "1742100558",
-      "1742100560"
-    ],
     "Colony01": [
-      "101270",
-      "1500302491",
-      "1742100244"
+      "101270"
     ]
   },
   "provenance": {
-    "101270": "/mnt/F/Anno-Modding/Mod-Library/early-game-kurila/data/config/export/main/asset/assets.xml",
-    "1500010155": "/mnt/F/Anno-Modding/Mod-Library/early-game-kurila/data/config/export/main/asset/assets.xml",
-    "1500302491": "/mnt/F/Anno-Modding/Mod-Library/early-game-kurila/data/config/export/main/asset/assets.xml",
-    "1742100240": "/mnt/F/Anno-Modding/Mod-Library/early-game-kurila/data/config/export/main/asset/assets.xml",
-    "1742100244": "/mnt/F/Anno-Modding/Mod-Library/early-game-kurila/data/config/export/main/asset/assets.xml",
-    "1742100558": "/mnt/F/Anno-Modding/Mod-Library/early-game-kurila/data/config/export/main/asset/assets.xml",
-    "1742100560": "/mnt/F/Anno-Modding/Mod-Library/early-game-kurila/data/config/export/main/asset/assets.xml"
+    "101270": "data/config/export/main/asset/assets.xml"
   }
 }

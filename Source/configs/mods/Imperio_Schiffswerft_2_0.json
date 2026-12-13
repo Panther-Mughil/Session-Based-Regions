@@ -1,33 +1,33 @@
 {
   "mod_id": "Imperio_Schiffswerft_2_0",
-  "source_name": "Imperio Schiffswerft 2.0",
+  "source_name": "Imperio Shipyard 2.0",
   "version": "1.2.4",
   "regions": {
-    "Moderate": [
-      "2130020015",
-      "2130020174",
-      "2130020175"
+    "Africa": [
+      "2130020031",
+      "2130020044",
+      "2130020219"
     ],
     "Colony01": [
       "2130020030",
       "2130020043",
       "2130020218"
     ],
-    "Africa": [
-      "2130020031",
-      "2130020044",
-      "2130020219"
+    "Moderate": [
+      "2130020015",
+      "2130020174",
+      "2130020175"
     ]
   },
   "provenance": {
-    "2130020015": "/mnt/F/Anno-Modding/Mod-Library/imperio-shipyard-finchen/data/config/export/main/asset/assets.xml",
-    "2130020030": "/mnt/F/Anno-Modding/Mod-Library/imperio-shipyard-finchen/data/config/export/main/asset/assets.xml",
-    "2130020031": "/mnt/F/Anno-Modding/Mod-Library/imperio-shipyard-finchen/data/config/export/main/asset/assets.xml",
-    "2130020043": "/mnt/F/Anno-Modding/Mod-Library/imperio-shipyard-finchen/data/config/export/main/asset/assets.xml",
-    "2130020044": "/mnt/F/Anno-Modding/Mod-Library/imperio-shipyard-finchen/data/config/export/main/asset/assets.xml",
-    "2130020174": "/mnt/F/Anno-Modding/Mod-Library/imperio-shipyard-finchen/data/config/export/main/asset/assets.xml",
-    "2130020175": "/mnt/F/Anno-Modding/Mod-Library/imperio-shipyard-finchen/data/config/export/main/asset/assets.xml",
-    "2130020218": "/mnt/F/Anno-Modding/Mod-Library/imperio-shipyard-finchen/data/config/export/main/asset/assets.xml",
-    "2130020219": "/mnt/F/Anno-Modding/Mod-Library/imperio-shipyard-finchen/data/config/export/main/asset/assets.xml"
+    "2130020015": "data/config/export/main/asset/assets.xml",
+    "2130020030": "data/config/export/main/asset/assets.xml",
+    "2130020031": "data/config/export/main/asset/assets.xml",
+    "2130020043": "data/config/export/main/asset/assets.xml",
+    "2130020044": "data/config/export/main/asset/assets.xml",
+    "2130020174": "data/config/export/main/asset/assets.xml",
+    "2130020175": "data/config/export/main/asset/assets.xml",
+    "2130020218": "data/config/export/main/asset/assets.xml",
+    "2130020219": "data/config/export/main/asset/assets.xml"
   }
 }

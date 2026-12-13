@@ -1,6 +1,6 @@
 {
   "mod_id": "dockland_speed_kurila",
-  "source_name": "dockland_speed_kurila",
+  "source_name": "Dockland Speed (Kurila)",
   "version": "1.5.1",
   "regions": {
     "Arctic": [
@@ -8,6 +8,6 @@
     ]
   },
   "provenance": {
-    "1500300066": "/mnt/F/Anno-Modding/Mod-Library/dockland-speed-kurila/data/config/export/main/asset/assets.xml"
+    "1500300066": "data/config/export/main/asset/assets.xml"
   }
 }

@@ -1,29 +1,33 @@
 {
   "mod_id": "music_to_my_ears",
-  "source_name": "music_to_my_ears",
+  "source_name": "Music to my ears",
   "version": "1.25",
   "regions": {
-    "Moderate": [
-      "1742110086",
-      "1742110088",
-      "1742110104"
+    "Africa": [
+      "1742110035"
+    ],
+    "Arctic": [
+      "1742110037"
     ],
     "Colony01": [
       "1742110051",
       "1742110092",
       "1742110094"
     ],
-    "Arctic": [
-      "1742110037"
+    "Moderate": [
+      "1742110086",
+      "1742110088",
+      "1742110104"
     ]
   },
   "provenance": {
-    "1742110037": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3566787/[Gameplay] Music to my ears/data/hier0nimus/production-chains/assets.include.xml",
-    "1742110051": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3566787/[Gameplay] Music to my ears/data/hier0nimus/production-chains/assets.include.xml",
-    "1742110086": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3566787/[Gameplay] Music to my ears/data/hier0nimus/production-chains/assets.include.xml",
-    "1742110088": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3566787/[Gameplay] Music to my ears/data/hier0nimus/production-chains/assets.include.xml",
-    "1742110092": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3566787/[Gameplay] Music to my ears/data/hier0nimus/production-chains/assets.include.xml",
-    "1742110094": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3566787/[Gameplay] Music to my ears/data/hier0nimus/production-chains/assets.include.xml",
-    "1742110104": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3566787/[Gameplay] Music to my ears/data/hier0nimus/production-chains/assets.include.xml"
+    "1742110035": "data/hier0nimus/production-chains/assets.include.xml",
+    "1742110037": "data/hier0nimus/production-chains/assets.include.xml",
+    "1742110051": "data/hier0nimus/production-chains/assets.include.xml",
+    "1742110086": "data/hier0nimus/production-chains/assets.include.xml",
+    "1742110088": "data/hier0nimus/production-chains/assets.include.xml",
+    "1742110092": "data/hier0nimus/production-chains/assets.include.xml",
+    "1742110094": "data/hier0nimus/production-chains/assets.include.xml",
+    "1742110104": "data/hier0nimus/production-chains/assets.include.xml"
   }
 }

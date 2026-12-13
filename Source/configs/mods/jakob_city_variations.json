@@ -1,6 +1,6 @@
 {
   "mod_id": "jakob_city_variations",
-  "source_name": "jakob-city-variations",
+  "source_name": "Jakob's City Variations",
   "version": "1.2.6",
   "regions": {
     "Moderate": [
@@ -8,6 +8,6 @@
     ]
   },
   "provenance": {
-    "1500010500": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3229836/[Addon] Jakob's City Variations/data/config/export/main/asset/assets.xml"
+    "1500010500": "data/config/export/main/asset/assets.xml"
   }
 }

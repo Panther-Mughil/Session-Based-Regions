@@ -1,6 +1,6 @@
 {
   "mod_id": "Taludas_VanillaRiverSlotBuildingsNW",
-  "source_name": "Taludas_VanillaRiverSlotBuildingsNW",
+  "source_name": "Taludas' Collection - Vanilla Riverslot Buildings NW",
   "version": "1.2.2",
   "regions": {
     "Colony01": [
@@ -18,16 +18,16 @@
     ]
   },
   "provenance": {
-    "1999002376": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3226434/[Gameplay] Vanilla Riverslot Buildings NW (Taludas)/data/config/export/main/asset/assets.xml",
-    "1999002385": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3226434/[Gameplay] Vanilla Riverslot Buildings NW (Taludas)/data/config/export/main/asset/assets.xml",
-    "1999002386": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3226434/[Gameplay] Vanilla Riverslot Buildings NW (Taludas)/data/config/export/main/asset/assets.xml",
-    "1999002393": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3226434/[Gameplay] Vanilla Riverslot Buildings NW (Taludas)/data/config/export/main/asset/assets.xml",
-    "1999002394": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3226434/[Gameplay] Vanilla Riverslot Buildings NW (Taludas)/data/config/export/main/asset/assets.xml",
-    "1999003201": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3226434/[Gameplay] Vanilla Riverslot Buildings NW (Taludas)/data/config/export/main/asset/assets.xml",
-    "1999003202": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3226434/[Gameplay] Vanilla Riverslot Buildings NW (Taludas)/data/config/export/main/asset/assets.xml",
-    "1999003214": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3226434/[Gameplay] Vanilla Riverslot Buildings NW (Taludas)/data/config/export/main/asset/assets.xml",
-    "1999003215": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3226434/[Gameplay] Vanilla Riverslot Buildings NW (Taludas)/data/config/export/main/asset/assets.xml",
-    "1999003224": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3226434/[Gameplay] Vanilla Riverslot Buildings NW (Taludas)/data/config/export/main/asset/assets.xml",
-    "1999003233": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3226434/[Gameplay] Vanilla Riverslot Buildings NW (Taludas)/data/config/export/main/asset/assets.xml"
+    "1999002376": "data/config/export/main/asset/assets.xml",
+    "1999002385": "data/config/export/main/asset/assets.xml",
+    "1999002386": "data/config/export/main/asset/assets.xml",
+    "1999002393": "data/config/export/main/asset/assets.xml",
+    "1999002394": "data/config/export/main/asset/assets.xml",
+    "1999003201": "data/config/export/main/asset/assets.xml",
+    "1999003202": "data/config/export/main/asset/assets.xml",
+    "1999003214": "data/config/export/main/asset/assets.xml",
+    "1999003215": "data/config/export/main/asset/assets.xml",
+    "1999003224": "data/config/export/main/asset/assets.xml",
+    "1999003233": "data/config/export/main/asset/assets.xml"
   }
 }

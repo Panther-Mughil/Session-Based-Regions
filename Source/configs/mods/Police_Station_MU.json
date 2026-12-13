@@ -3,12 +3,10 @@
   "source_name": "Police_Station_MU",
   "version": "1.4",
   "regions": {
-    "Moderate": [
-      "1337500000",
+    "Africa": [
       "1337500001",
       "1337500002",
-      "1337504406",
-      "1337504408"
+      "1337500006"
     ],
     "Colony01": [
       "1337500001",
@@ -17,21 +15,29 @@
       "1337504407",
       "1337504409"
     ],
-    "Africa": [
+    "Mod2": [
       "1337500001",
       "1337500002",
-      "1337500006"
+      "1337507002"
+    ],
+    "Moderate": [
+      "1337500000",
+      "1337500001",
+      "1337500002",
+      "1337504406",
+      "1337504408"
     ]
   },
   "provenance": {
-    "1337500000": "/mnt/F/Anno-Modding/Mod-Library/police-station-mu/data/config/export/main/asset/assets.xml",
-    "1337500001": "/mnt/F/Anno-Modding/Mod-Library/police-station-mu/data/config/export/main/asset/assets.xml",
-    "1337500002": "/mnt/F/Anno-Modding/Mod-Library/police-station-mu/data/config/export/main/asset/assets.xml",
-    "1337500003": "/mnt/F/Anno-Modding/Mod-Library/police-station-mu/data/config/export/main/asset/assets.xml",
-    "1337500006": "/mnt/F/Anno-Modding/Mod-Library/police-station-mu/data/config/export/main/asset/assets.xml",
-    "1337504406": "/mnt/F/Anno-Modding/Mod-Library/police-station-mu/data/config/export/main/asset/assets.xml",
-    "1337504407": "/mnt/F/Anno-Modding/Mod-Library/police-station-mu/data/config/export/main/asset/assets.xml",
-    "1337504408": "/mnt/F/Anno-Modding/Mod-Library/police-station-mu/data/config/export/main/asset/assets.xml",
-    "1337504409": "/mnt/F/Anno-Modding/Mod-Library/police-station-mu/data/config/export/main/asset/assets.xml"
+    "1337500000": "data/config/export/main/asset/assets.xml",
+    "1337500001": "data/config/export/main/asset/assets.xml",
+    "1337500002": "data/config/export/main/asset/assets.xml",
+    "1337500003": "data/config/export/main/asset/assets.xml",
+    "1337500006": "data/config/export/main/asset/assets.xml",
+    "1337504406": "data/config/export/main/asset/assets.xml",
+    "1337504407": "data/config/export/main/asset/assets.xml",
+    "1337504408": "data/config/export/main/asset/assets.xml",
+    "1337504409": "data/config/export/main/asset/assets.xml",
+    "1337507002": "data/config/export/main/asset/assets.xml"
   }
 }

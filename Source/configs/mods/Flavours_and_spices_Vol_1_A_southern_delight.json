@@ -6,14 +6,10 @@
     "Moderate": [
       "1900100017",
       "1900100024"
-    ],
-    "Colony01": [
-      "1900100020"
     ]
   },
   "provenance": {
-    "1900100017": "/mnt/F/Anno-Modding/Mod-Library/flavours-and-spices-vol-1-a-southern-delight/data/config/export/main/asset/assets.xml",
-    "1900100020": "/mnt/F/Anno-Modding/Mod-Library/flavours-and-spices-vol-1-a-southern-delight/data/config/export/main/asset/assets.xml",
-    "1900100024": "/mnt/F/Anno-Modding/Mod-Library/flavours-and-spices-vol-1-a-southern-delight/data/config/export/main/asset/assets.xml"
+    "1900100017": "data/config/export/main/asset/assets.xml",
+    "1900100024": "data/config/export/main/asset/assets.xml"
   }
 }

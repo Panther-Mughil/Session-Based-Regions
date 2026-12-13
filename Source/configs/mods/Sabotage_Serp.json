@@ -1,22 +1,22 @@
 {
   "mod_id": "Sabotage_Serp",
-  "source_name": "Sabotage_Serp",
+  "source_name": "Sabotage (Serp)",
   "version": "1.004",
   "regions": {
-    "Moderate": [
-      "1500001192"
-    ],
-    "Colony01": [
+    "Africa": [
       "1500001192"
     ],
     "Arctic": [
       "1500001192"
     ],
-    "Africa": [
+    "Colony01": [
+      "1500001192"
+    ],
+    "Moderate": [
       "1500001192"
     ]
   },
   "provenance": {
-    "1500001192": "/mnt/F/Anno-Modding/Mod-Library/beta-diplomacy-and-sabotage-serp/Sabotage (Serp)/data/config/export/main/asset/Buildings.include.xml"
+    "1500001192": "data/config/export/main/asset/Buildings.include.xml"
   }
 }

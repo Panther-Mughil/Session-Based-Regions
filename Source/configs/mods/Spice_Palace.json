@@ -1,6 +1,6 @@
 {
   "mod_id": "Spice_Palace",
-  "source_name": "Spice_Palace",
+  "source_name": "Ornamental Palace",
   "version": "1.1.2",
   "regions": {
     "Moderate": [
@@ -16,14 +16,14 @@
     ]
   },
   "provenance": {
-    "99334134": "/mnt/F/Anno-Modding/Mod-Library/ornamental-palace-spice-it-up/data/config/export/main/asset/assets.xml",
-    "99334135": "/mnt/F/Anno-Modding/Mod-Library/ornamental-palace-spice-it-up/data/config/export/main/asset/assets.xml",
-    "99334136": "/mnt/F/Anno-Modding/Mod-Library/ornamental-palace-spice-it-up/data/config/export/main/asset/assets.xml",
-    "99334137": "/mnt/F/Anno-Modding/Mod-Library/ornamental-palace-spice-it-up/data/config/export/main/asset/assets.xml",
-    "99334138": "/mnt/F/Anno-Modding/Mod-Library/ornamental-palace-spice-it-up/data/config/export/main/asset/assets.xml",
-    "99334139": "/mnt/F/Anno-Modding/Mod-Library/ornamental-palace-spice-it-up/data/config/export/main/asset/assets.xml",
-    "99334140": "/mnt/F/Anno-Modding/Mod-Library/ornamental-palace-spice-it-up/data/config/export/main/asset/assets.xml",
-    "99334142": "/mnt/F/Anno-Modding/Mod-Library/ornamental-palace-spice-it-up/data/config/export/main/asset/assets.xml",
-    "1440137020": "/mnt/F/Anno-Modding/Mod-Library/ornamental-palace-spice-it-up/data/config/export/main/asset/assets.xml"
+    "99334134": "data/config/export/main/asset/assets.xml",
+    "99334135": "data/config/export/main/asset/assets.xml",
+    "99334136": "data/config/export/main/asset/assets.xml",
+    "99334137": "data/config/export/main/asset/assets.xml",
+    "99334138": "data/config/export/main/asset/assets.xml",
+    "99334139": "data/config/export/main/asset/assets.xml",
+    "99334140": "data/config/export/main/asset/assets.xml",
+    "99334142": "data/config/export/main/asset/assets.xml",
+    "1440137020": "data/config/export/main/asset/assets.xml"
   }
 }

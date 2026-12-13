@@ -1,6 +1,6 @@
 {
   "mod_id": "shared_strategic_harbour",
-  "source_name": "shared_strategic_harbour",
+  "source_name": "Strategic Harbour",
   "version": "0.5",
   "regions": {
     "Africa": [
@@ -8,6 +8,6 @@
     ]
   },
   "provenance": {
-    "1742004454": "/mnt/F/Anno-Modding/Mod-Library/industrial-sites-modular-industries/shared_strategic_harbour/data/config/export/main/asset/assets.xml"
+    "1742004454": "data/config/export/main/asset/assets.xml"
   }
 }

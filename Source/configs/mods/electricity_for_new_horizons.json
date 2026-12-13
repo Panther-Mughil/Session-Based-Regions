@@ -1,6 +1,6 @@
 {
   "mod_id": "electricity_for_new_horizons",
-  "source_name": "electricity_for_new_horizons",
+  "source_name": "Electricity for New Horizons",
   "version": "0.0.4",
   "regions": {
     "Mod2": [
@@ -9,7 +9,7 @@
     ]
   },
   "provenance": {
-    "1445048": "/mnt/F/Anno-Modding/Mod-Library/electricity-for-new-horizons/data/config/export/main/asset/assets.xml",
-    "1818000990": "/mnt/F/Anno-Modding/Mod-Library/electricity-for-new-horizons/data/config/export/main/asset/assets.xml"
+    "1445048": "data/config/export/main/asset/assets.xml",
+    "1818000990": "data/config/export/main/asset/assets.xml"
   }
 }

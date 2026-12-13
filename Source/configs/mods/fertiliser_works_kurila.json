@@ -1,21 +1,29 @@
 {
   "mod_id": "fertiliser_works_kurila",
-  "source_name": "fertiliser_works_kurila",
+  "source_name": "Fertiliser Works (Kurila)",
   "version": "1.2",
   "regions": {
+    "Africa": [
+      "1500302681"
+    ],
+    "Colony01": [
+      "1500302682"
+    ],
+    "Mod2": [
+      "1500302688"
+    ],
     "Moderate": [
       "1500200630",
       "1500302680",
       "1500302708"
-    ],
-    "Colony01": [
-      "1500302682"
     ]
   },
   "provenance": {
-    "1500200630": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3223558/[Addon] Production Works (Kurila)/fertiliser_works_kurila/data/config/export/main/asset/assets.xml",
-    "1500302680": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3223558/[Addon] Production Works (Kurila)/fertiliser_works_kurila/data/config/export/main/asset/assets.xml",
-    "1500302682": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3223558/[Addon] Production Works (Kurila)/fertiliser_works_kurila/data/config/export/main/asset/assets.xml",
-    "1500302708": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3223558/[Addon] Production Works (Kurila)/fertiliser_works_kurila/data/config/export/main/asset/assets.xml"
+    "1500200630": "data/config/export/main/asset/assets.xml",
+    "1500302680": "data/config/export/main/asset/assets.xml",
+    "1500302681": "data/config/export/main/asset/assets.xml",
+    "1500302682": "data/config/export/main/asset/assets.xml",
+    "1500302688": "data/config/export/main/asset/assets.xml",
+    "1500302708": "data/config/export/main/asset/assets.xml"
   }
 }

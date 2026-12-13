@@ -1,6 +1,6 @@
 {
   "mod_id": "ow_commercial_jakob",
-  "source_name": "ow-commercial-jakob",
+  "source_name": "Commercial Street (Jakob)",
   "version": "1.8.6",
   "regions": {
     "Moderate": [
@@ -18,16 +18,16 @@
     ]
   },
   "provenance": {
-    "1500010850": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3229836/[Addon] Jakob's City Variations/ow-commercial-jakob/data/config/export/main/asset/menu.include.xml",
-    "1500010856": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3229836/[Addon] Jakob's City Variations/ow-commercial-jakob/data/config/export/main/asset/menu.include.xml",
-    "1500010862": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3229836/[Addon] Jakob's City Variations/ow-commercial-jakob/data/config/export/main/asset/menu.include.xml",
-    "1500010888": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3229836/[Addon] Jakob's City Variations/ow-commercial-jakob/data/config/export/main/asset/menu.include.xml",
-    "1500010909": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3229836/[Addon] Jakob's City Variations/ow-commercial-jakob/data/config/export/main/asset/menu.include.xml",
-    "1500011336": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3229836/[Addon] Jakob's City Variations/ow-commercial-jakob/data/config/export/main/asset/ow-dlc.include.xml",
-    "1500011542": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3229836/[Addon] Jakob's City Variations/ow-commercial-jakob/data/config/export/main/asset/ow-dlc.include.xml",
-    "1500011613": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3229836/[Addon] Jakob's City Variations/ow-commercial-jakob/data/config/export/main/asset/menu.include.xml",
-    "1500011632": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3229836/[Addon] Jakob's City Variations/ow-commercial-jakob/data/config/export/main/asset/menu.include.xml",
-    "1500011652": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3229836/[Addon] Jakob's City Variations/ow-commercial-jakob/data/config/export/main/asset/menu.include.xml",
-    "1500011672": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3229836/[Addon] Jakob's City Variations/ow-commercial-jakob/data/config/export/main/asset/ow-dlc.include.xml"
+    "1500010850": "data/config/export/main/asset/ow-dlc.include.xml",
+    "1500010856": "data/config/export/main/asset/ow-dlc.include.xml",
+    "1500010862": "data/config/export/main/asset/ow-dlc.include.xml",
+    "1500010888": "data/config/export/main/asset/ow-dlc.include.xml",
+    "1500010909": "data/config/export/main/asset/ow-dlc.include.xml",
+    "1500011336": "data/config/export/main/asset/ow-dlc.include.xml",
+    "1500011542": "data/config/export/main/asset/ow-dlc.include.xml",
+    "1500011613": "data/config/export/main/asset/ow-dlc.include.xml",
+    "1500011632": "data/config/export/main/asset/ow-dlc.include.xml",
+    "1500011652": "data/config/export/main/asset/ow-dlc.include.xml",
+    "1500011672": "data/config/export/main/asset/ow-dlc.include.xml"
   }
 }

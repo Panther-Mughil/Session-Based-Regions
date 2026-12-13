@@ -1,6 +1,6 @@
 {
   "mod_id": "cable_works_kurila",
-  "source_name": "cable_works_kurila",
+  "source_name": "Cable Works (Kurila)",
   "version": "2.3",
   "regions": {
     "Moderate": [
@@ -8,6 +8,6 @@
     ]
   },
   "provenance": {
-    "1500300078": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3223558/[Addon] Production Works (Kurila)/cable_works_kurila/data/config/export/main/asset/assets.xml"
+    "1500300078": "data/config/export/main/asset/assets.xml"
   }
 }

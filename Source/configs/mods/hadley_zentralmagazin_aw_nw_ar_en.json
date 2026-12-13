@@ -1,23 +1,23 @@
 {
   "mod_id": "hadley_zentralmagazin_aw_nw_ar_en",
-  "source_name": "hadley-zentralmagazin-aw-nw-ar-en",
+  "source_name": "[Hadley] Grand Warehouse",
   "version": "2.1.1",
   "regions": {
-    "Moderate": [
+    "Africa": [
+      "2000999976"
+    ],
+    "Arctic": [
       "2000999013"
     ],
     "Colony01": [
       "2000999013"
     ],
-    "Arctic": [
+    "Moderate": [
       "2000999013"
-    ],
-    "Africa": [
-      "2000999976"
     ]
   },
   "provenance": {
-    "2000999013": "/mnt/F/Anno-Modding/Mod-Library/hadleys-kleines-warenhaus/[Hadleys] Zentralmagain/data/config/export/main/asset/assets.xml",
-    "2000999976": "/mnt/F/Anno-Modding/Mod-Library/hadleys-kleines-warenhaus/[Hadleys] Zentralmagain/data/config/export/main/asset/assets.xml"
+    "2000999013": "data/config/export/main/asset/assets.xml",
+    "2000999976": "data/config/export/main/asset/assets.xml"
   }
 }

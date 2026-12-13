@@ -1,29 +1,29 @@
 {
   "mod_id": "land_quay_street_kurila",
-  "source_name": "land_quay_street_kurila",
+  "source_name": "Land Quay Street (Kurila)",
   "version": "1.2",
   "regions": {
-    "Moderate": [
-      "1500301410"
-    ],
-    "Colony01": [
-      "1500301411"
+    "Africa": [
+      "1500301413"
     ],
     "Arctic": [
       "1500301412"
     ],
-    "Africa": [
-      "1500301413"
+    "Colony01": [
+      "1500301411"
     ],
     "Mod2": [
       "1500301415"
+    ],
+    "Moderate": [
+      "1500301410"
     ]
   },
   "provenance": {
-    "1500301410": "/mnt/F/Anno-Modding/Mod-Library/land-quay-street-kurila/data/config/export/main/asset/assets.xml",
-    "1500301411": "/mnt/F/Anno-Modding/Mod-Library/land-quay-street-kurila/data/config/export/main/asset/assets.xml",
-    "1500301412": "/mnt/F/Anno-Modding/Mod-Library/land-quay-street-kurila/data/config/export/main/asset/assets.xml",
-    "1500301413": "/mnt/F/Anno-Modding/Mod-Library/land-quay-street-kurila/data/config/export/main/asset/assets.xml",
-    "1500301415": "/mnt/F/Anno-Modding/Mod-Library/land-quay-street-kurila/data/config/export/main/asset/assets.xml"
+    "1500301410": "data/config/export/main/asset/assets.xml",
+    "1500301411": "data/config/export/main/asset/assets.xml",
+    "1500301412": "data/config/export/main/asset/assets.xml",
+    "1500301413": "data/config/export/main/asset/assets.xml",
+    "1500301415": "data/config/export/main/asset/assets.xml"
   }
 }

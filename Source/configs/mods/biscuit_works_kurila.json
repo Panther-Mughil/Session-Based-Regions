@@ -1,6 +1,6 @@
 {
   "mod_id": "biscuit_works_kurila",
-  "source_name": "biscuit_works_kurila",
+  "source_name": "Biscuit Works (Kurila)",
   "version": "2.1",
   "regions": {
     "Moderate": [
@@ -8,6 +8,6 @@
     ]
   },
   "provenance": {
-    "1500302658": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3223558/[Addon] Production Works (Kurila)/biscuit_works_kurila/data/config/export/main/asset/assets.xml"
+    "1500302658": "data/config/export/main/asset/assets.xml"
   }
 }

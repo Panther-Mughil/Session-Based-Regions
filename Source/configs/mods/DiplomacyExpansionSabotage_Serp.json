@@ -1,22 +1,22 @@
 {
   "mod_id": "DiplomacyExpansionSabotage_Serp",
-  "source_name": "DiplomacyExpansionSabotage_Serp",
+  "source_name": "Diplomacy Expansion & Sabotage",
   "version": "1.014",
   "regions": {
-    "Moderate": [
-      "1500006071"
-    ],
-    "Colony01": [
+    "Africa": [
       "1500006071"
     ],
     "Arctic": [
       "1500006071"
     ],
-    "Africa": [
+    "Colony01": [
+      "1500006071"
+    ],
+    "Moderate": [
       "1500006071"
     ]
   },
   "provenance": {
-    "1500006071": "/mnt/F/Anno-Modding/Mod-Library/beta-diplomacy-and-sabotage-serp/data/config/export/main/asset/assets.xml"
+    "1500006071": "data/config/export/main/asset/assets.xml"
   }
 }

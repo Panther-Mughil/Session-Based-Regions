@@ -1,6 +1,6 @@
 {
   "mod_id": "merge_tabs_jakob",
-  "source_name": "merge-tabs-jakob",
+  "source_name": "Merge Tabs (Jakob)",
   "version": "1.1.2",
   "regions": {
     "Moderate": [
@@ -10,8 +10,8 @@
     ]
   },
   "provenance": {
-    "1500011611": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3229818/[UI] Compact Build Menus (Jakob)/merge-tabs-jakob/data/config/export/main/asset/assets.xml",
-    "1500011612": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3229818/[UI] Compact Build Menus (Jakob)/merge-tabs-jakob/data/config/export/main/asset/assets.xml",
-    "1500011679": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3229818/[UI] Compact Build Menus (Jakob)/merge-tabs-jakob/data/config/export/main/asset/assets.xml"
+    "1500011611": "data/config/export/main/asset/assets.xml",
+    "1500011612": "data/config/export/main/asset/assets.xml",
+    "1500011679": "data/config/export/main/asset/assets.xml"
   }
 }

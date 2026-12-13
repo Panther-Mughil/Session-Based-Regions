@@ -1,6 +1,6 @@
 {
   "mod_id": "Hackner_ArcticAirshipPlatformEnhanced",
-  "source_name": "Hackner_ArcticAirshipPlatformEnhanced",
+  "source_name": "Arctic Airship Platform Enhanced (Hackner)",
   "version": "1.01",
   "regions": {
     "Arctic": [
@@ -9,7 +9,7 @@
     ]
   },
   "provenance": {
-    "103692001": "/mnt/F/Anno-Modding/Mod-Library/hackner-s-arctic-airship-platform-enhanced/data/config/export/main/asset/assets.xml",
-    "103692002": "/mnt/F/Anno-Modding/Mod-Library/hackner-s-arctic-airship-platform-enhanced/data/config/export/main/asset/assets.xml"
+    "103692001": "data/config/export/main/asset/assets.xml",
+    "103692002": "data/config/export/main/asset/assets.xml"
   }
 }

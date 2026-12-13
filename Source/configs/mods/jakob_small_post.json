@@ -1,6 +1,6 @@
 {
   "mod_id": "jakob_small_post",
-  "source_name": "jakob-small-post",
+  "source_name": "Small Post Office (Jakob)",
   "version": "1.0.4",
   "regions": {
     "Moderate": [
@@ -8,6 +8,6 @@
     ]
   },
   "provenance": {
-    "1500010817": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3227009/[Addon] Industrial Cities (Jakob)/jakob-small-post/data/config/export/main/asset/assets.xml"
+    "1500010817": "data/config/export/main/asset/assets.xml"
   }
 }

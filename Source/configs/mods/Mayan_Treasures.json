@@ -1,33 +1,29 @@
 {
   "mod_id": "Mayan_Treasures",
-  "source_name": "Mayan Treasures",
+  "source_name": "Mayan Treasures (Tisogno)",
   "version": "4.7.0",
   "regions": {
-    "Moderate": [
-      "1957006011",
-      "1957006177",
-      "1957006300"
-    ],
-    "Colony01": [
-      "1742200041",
-      "1888999441",
-      "1957006500"
+    "Africa": [
+      "1957006320"
     ],
     "Arctic": [
       "1957006340"
     ],
-    "Africa": [
-      "1957006320"
+    "Colony01": [
+      "1957006500"
+    ],
+    "Moderate": [
+      "1957006011",
+      "1957006177",
+      "1957006300"
     ]
   },
   "provenance": {
-    "1742200041": "/mnt/F/Anno-Modding/Mod-Library/mayan-treasures/data/config/export/main/asset/mayatreasures_silver.include.xml",
-    "1888999441": "/mnt/F/Anno-Modding/Mod-Library/mayan-treasures/data/config/export/main/asset/mayatreasures_compatibility.include.xml",
-    "1957006011": "/mnt/F/Anno-Modding/Mod-Library/mayan-treasures/data/config/export/main/asset/mayatreasures_silver.include.xml",
-    "1957006177": "/mnt/F/Anno-Modding/Mod-Library/mayan-treasures/data/config/export/main/asset/mayatreasures_metallurgy.include.xml",
-    "1957006300": "/mnt/F/Anno-Modding/Mod-Library/mayan-treasures/data/config/export/main/asset/mayatreasures_xtended.include.xml",
-    "1957006320": "/mnt/F/Anno-Modding/Mod-Library/mayan-treasures/data/config/export/main/asset/mayatreasures_xtended.include.xml",
-    "1957006340": "/mnt/F/Anno-Modding/Mod-Library/mayan-treasures/data/config/export/main/asset/mayatreasures_xtended.include.xml",
-    "1957006500": "/mnt/F/Anno-Modding/Mod-Library/mayan-treasures/data/config/export/main/asset/mayatreasures_maya.include.xml"
+    "1957006011": "data/config/export/main/asset/mayatreasures_silver.include.xml",
+    "1957006177": "data/config/export/main/asset/mayatreasures_metallurgy.include.xml",
+    "1957006300": "data/config/export/main/asset/mayatreasures_xtended.include.xml",
+    "1957006320": "data/config/export/main/asset/mayatreasures_xtended.include.xml",
+    "1957006340": "data/config/export/main/asset/mayatreasures_xtended.include.xml",
+    "1957006500": "data/config/export/main/asset/mayatreasures_maya.include.xml"
   }
 }

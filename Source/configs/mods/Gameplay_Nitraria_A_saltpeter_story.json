@@ -1,6 +1,6 @@
 {
   "mod_id": "Gameplay_Nitraria_A_saltpeter_story",
-  "source_name": "[Gameplay] Nitraria - A saltpeter story",
+  "source_name": "Nitraria - A saltpeter story",
   "version": "1.0.1",
   "regions": {
     "Colony01": [
@@ -8,6 +8,6 @@
     ]
   },
   "provenance": {
-    "2005001002": "/mnt/F/Anno-Modding/Mod-Library/nitraria-a-salpeter-story/[Gameplay] Nitraria - A saltpeter story/data/config/export/main/asset/assets.xml"
+    "2005001002": "data/config/export/main/asset/assets.xml"
   }
 }

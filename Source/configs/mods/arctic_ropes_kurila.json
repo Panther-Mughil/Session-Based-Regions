@@ -1,6 +1,6 @@
 {
   "mod_id": "arctic_ropes_kurila",
-  "source_name": "arctic_ropes_kurila",
+  "source_name": "Arctic Ropes (Kurila)",
   "version": "1.0.1",
   "regions": {
     "Arctic": [
@@ -8,6 +8,6 @@
     ]
   },
   "provenance": {
-    "1500303161": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/5200281/[DLC] White and Cold/arctic_ropes_kurila/data/config/export/main/asset/assets.xml"
+    "1500303161": "data/config/export/main/asset/assets.xml"
   }
 }

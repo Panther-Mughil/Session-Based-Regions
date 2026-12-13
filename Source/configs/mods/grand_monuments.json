@@ -1,6 +1,6 @@
 {
   "mod_id": "grand_monuments",
-  "source_name": "grand_monuments",
+  "source_name": "Grand Monuments",
   "version": "1.2",
   "regions": {
     "Africa": [
@@ -16,14 +16,14 @@
     ]
   },
   "provenance": {
-    "601127010": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3323448/[Ornamental] Grand Monuments GU16/data/config/export/main/asset/assets.xml",
-    "601127011": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3323448/[Ornamental] Grand Monuments GU16/data/config/export/main/asset/assets.xml",
-    "601127012": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3323448/[Ornamental] Grand Monuments GU16/data/config/export/main/asset/assets.xml",
-    "601127013": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3323448/[Ornamental] Grand Monuments GU16/data/config/export/main/asset/assets.xml",
-    "601127014": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3323448/[Ornamental] Grand Monuments GU16/data/config/export/main/asset/assets.xml",
-    "601127015": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3323448/[Ornamental] Grand Monuments GU16/data/config/export/main/asset/assets.xml",
-    "601127016": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3323448/[Ornamental] Grand Monuments GU16/data/config/export/main/asset/assets.xml",
-    "601127017": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3323448/[Ornamental] Grand Monuments GU16/data/config/export/main/asset/assets.xml",
-    "601127018": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3323448/[Ornamental] Grand Monuments GU16/data/config/export/main/asset/assets.xml"
+    "601127010": "data/config/export/main/asset/assets.xml",
+    "601127011": "data/config/export/main/asset/assets.xml",
+    "601127012": "data/config/export/main/asset/assets.xml",
+    "601127013": "data/config/export/main/asset/assets.xml",
+    "601127014": "data/config/export/main/asset/assets.xml",
+    "601127015": "data/config/export/main/asset/assets.xml",
+    "601127016": "data/config/export/main/asset/assets.xml",
+    "601127017": "data/config/export/main/asset/assets.xml",
+    "601127018": "data/config/export/main/asset/assets.xml"
   }
 }

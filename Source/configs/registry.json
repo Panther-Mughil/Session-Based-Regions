@@ -20,12 +20,18 @@
   },
   "global_keep_unlocked": [
     "101308",
-    "101309"
+    "101309",
+    "112113",
+    "114523",
+    "119029",
+    "1000178",
+    "1010035",
+    "1500005200"
   ],
   "notes": {
     "ownership": "Ownership is by tab: a session owns its categories and the buildings in their BuildingList. Two sessions in one region may not own the same GUID.",
     "hide_set": "hide_set(S) = menu_items(R) + every other session's own items in R - keep_unlocked(S) - global_keep_unlocked.",
-    "global_keep_unlocked": "Simple Street Colony01 (101308) and Fast Street Colony01 (101309) must stay unlocked in every session.",
+    "global_keep_unlocked": "Every leaf in the Streets Unified tabs must stay unlocked: Dirt Street (1000178), Stone Street (1010035), Simple Street Colony01 (101308), Fast Street Colony01 (101309), Snow Street (112113), AF | Dirt Street (114523), and AF | Fast Street (119029). Settings-Building (1500005200) is also kept visible in every session.",
     "restore": "emit.py's shared restore script replays the game's own unlock rules in every session that is not a registered session. Each region file's vanilla_sessions is its display and restore data.",
     "regions": "Region data lives in configs/regions/<key>.json: menu_key, kind, region_asset, source_mod, display_name, base_items, curated, never_unlock, menu_items_complete, note and vanilla_sessions. menu_items is derived, never stored: base_items + curated + every configs/mods/*.json contribution for that region, minus the GUIDs a registered session in that region owns.",
     "mods": "configs/mods/<mod_id>.json is scanner output: one file per source mod, its per-region contribution and the GUID to source-path provenance. Session-owned items never appear there; they live in configs/sessions/*.json.",

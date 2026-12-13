@@ -3,19 +3,12 @@
   "source_name": "More_Oilstations",
   "version": "1.0.1",
   "regions": {
-    "Moderate": [
-      "2141010150",
-      "2141010151",
-      "2141010152",
-      "2141010153",
-      "2141010154"
-    ],
-    "Colony01": [
-      "2141010155",
-      "2141010156",
-      "2141010157",
-      "2141010158",
-      "2141010159"
+    "Africa": [
+      "2141010170",
+      "2141010171",
+      "2141010172",
+      "2141010173",
+      "2141010174"
     ],
     "Arctic": [
       "2141010165",
@@ -24,34 +17,41 @@
       "2141010168",
       "2141010169"
     ],
-    "Africa": [
-      "2141010170",
-      "2141010171",
-      "2141010172",
-      "2141010173",
-      "2141010174"
+    "Colony01": [
+      "2141010155",
+      "2141010156",
+      "2141010157",
+      "2141010158",
+      "2141010159"
+    ],
+    "Moderate": [
+      "2141010150",
+      "2141010151",
+      "2141010152",
+      "2141010153",
+      "2141010154"
     ]
   },
   "provenance": {
-    "2141010150": "/mnt/F/Anno-Modding/Mod-Library/oil-terminal/data/config/export/main/asset/assets.xml",
-    "2141010151": "/mnt/F/Anno-Modding/Mod-Library/oil-terminal/data/config/export/main/asset/assets.xml",
-    "2141010152": "/mnt/F/Anno-Modding/Mod-Library/oil-terminal/data/config/export/main/asset/assets.xml",
-    "2141010153": "/mnt/F/Anno-Modding/Mod-Library/oil-terminal/data/config/export/main/asset/assets.xml",
-    "2141010154": "/mnt/F/Anno-Modding/Mod-Library/oil-terminal/data/config/export/main/asset/assets.xml",
-    "2141010155": "/mnt/F/Anno-Modding/Mod-Library/oil-terminal/data/config/export/main/asset/assets.xml",
-    "2141010156": "/mnt/F/Anno-Modding/Mod-Library/oil-terminal/data/config/export/main/asset/assets.xml",
-    "2141010157": "/mnt/F/Anno-Modding/Mod-Library/oil-terminal/data/config/export/main/asset/assets.xml",
-    "2141010158": "/mnt/F/Anno-Modding/Mod-Library/oil-terminal/data/config/export/main/asset/assets.xml",
-    "2141010159": "/mnt/F/Anno-Modding/Mod-Library/oil-terminal/data/config/export/main/asset/assets.xml",
-    "2141010165": "/mnt/F/Anno-Modding/Mod-Library/oil-terminal/data/config/export/main/asset/assets.xml",
-    "2141010166": "/mnt/F/Anno-Modding/Mod-Library/oil-terminal/data/config/export/main/asset/assets.xml",
-    "2141010167": "/mnt/F/Anno-Modding/Mod-Library/oil-terminal/data/config/export/main/asset/assets.xml",
-    "2141010168": "/mnt/F/Anno-Modding/Mod-Library/oil-terminal/data/config/export/main/asset/assets.xml",
-    "2141010169": "/mnt/F/Anno-Modding/Mod-Library/oil-terminal/data/config/export/main/asset/assets.xml",
-    "2141010170": "/mnt/F/Anno-Modding/Mod-Library/oil-terminal/data/config/export/main/asset/assets.xml",
-    "2141010171": "/mnt/F/Anno-Modding/Mod-Library/oil-terminal/data/config/export/main/asset/assets.xml",
-    "2141010172": "/mnt/F/Anno-Modding/Mod-Library/oil-terminal/data/config/export/main/asset/assets.xml",
-    "2141010173": "/mnt/F/Anno-Modding/Mod-Library/oil-terminal/data/config/export/main/asset/assets.xml",
-    "2141010174": "/mnt/F/Anno-Modding/Mod-Library/oil-terminal/data/config/export/main/asset/assets.xml"
+    "2141010150": "data/config/export/main/asset/assets.xml",
+    "2141010151": "data/config/export/main/asset/assets.xml",
+    "2141010152": "data/config/export/main/asset/assets.xml",
+    "2141010153": "data/config/export/main/asset/assets.xml",
+    "2141010154": "data/config/export/main/asset/assets.xml",
+    "2141010155": "data/config/export/main/asset/assets.xml",
+    "2141010156": "data/config/export/main/asset/assets.xml",
+    "2141010157": "data/config/export/main/asset/assets.xml",
+    "2141010158": "data/config/export/main/asset/assets.xml",
+    "2141010159": "data/config/export/main/asset/assets.xml",
+    "2141010165": "data/config/export/main/asset/assets.xml",
+    "2141010166": "data/config/export/main/asset/assets.xml",
+    "2141010167": "data/config/export/main/asset/assets.xml",
+    "2141010168": "data/config/export/main/asset/assets.xml",
+    "2141010169": "data/config/export/main/asset/assets.xml",
+    "2141010170": "data/config/export/main/asset/assets.xml",
+    "2141010171": "data/config/export/main/asset/assets.xml",
+    "2141010172": "data/config/export/main/asset/assets.xml",
+    "2141010173": "data/config/export/main/asset/assets.xml",
+    "2141010174": "data/config/export/main/asset/assets.xml"
   }
 }

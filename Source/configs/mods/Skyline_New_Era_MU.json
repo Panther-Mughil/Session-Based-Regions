@@ -17,15 +17,15 @@
     ]
   },
   "provenance": {
-    "1337500375": "/mnt/F/Anno-Modding/Mod-Library/skyline-new-era-mu/data/config/export/main/asset/scrapers_buildmenu.include.xml",
-    "1337500387": "/mnt/F/Anno-Modding/Mod-Library/skyline-new-era-mu/data/config/export/main/asset/scrapers_buildmenu.include.xml",
-    "1337500594": "/mnt/F/Anno-Modding/Mod-Library/skyline-new-era-mu/data/config/export/main/asset/scrapers_buildmenu.include.xml",
-    "1337500696": "/mnt/F/Anno-Modding/Mod-Library/skyline-new-era-mu/data/config/export/main/asset/scrapers_buildmenu.include.xml",
-    "1337500733": "/mnt/F/Anno-Modding/Mod-Library/skyline-new-era-mu/data/config/export/main/asset/scrapers_buildmenu.include.xml",
-    "1337504411": "/mnt/F/Anno-Modding/Mod-Library/skyline-new-era-mu/data/config/export/main/asset/scrapers_buildmenu.include.xml",
-    "1337504521": "/mnt/F/Anno-Modding/Mod-Library/skyline-new-era-mu/data/config/export/main/asset/scrapers_buildmenu.include.xml",
-    "1337504628": "/mnt/F/Anno-Modding/Mod-Library/skyline-new-era-mu/data/config/export/main/asset/scrapers_buildmenu.include.xml",
-    "1337504735": "/mnt/F/Anno-Modding/Mod-Library/skyline-new-era-mu/data/config/export/main/asset/scrapers_buildmenu.include.xml",
-    "1337504771": "/mnt/F/Anno-Modding/Mod-Library/skyline-new-era-mu/data/config/export/main/asset/scrapers_buildmenu.include.xml"
+    "1337500375": "data/config/export/main/asset/scrapers_department_store_buildings_all.include.xml",
+    "1337500387": "data/config/export/main/asset/scrapers_buildmenu.include.xml",
+    "1337500594": "data/config/export/main/asset/scrapers_furniture_store_buildings_all.include.xml",
+    "1337500696": "data/config/export/main/asset/ornamental_scrapers_department_store_buildings_all.include.xml",
+    "1337500733": "data/config/export/main/asset/scrapers_warehouse_buildings_all.include.xml",
+    "1337504411": "data/config/export/main/asset/scrapers_department_store_buildings_all.include.xml",
+    "1337504521": "data/config/export/main/asset/ornamental_scrapers_department_store_buildings_all.include.xml",
+    "1337504628": "data/config/export/main/asset/scrapers_furniture_store_buildings_all.include.xml",
+    "1337504735": "data/config/export/main/asset/scrapers_warehouse_buildings_all.include.xml",
+    "1337504771": "data/config/export/main/asset/scrapers_buildmenu.include.xml"
   }
 }

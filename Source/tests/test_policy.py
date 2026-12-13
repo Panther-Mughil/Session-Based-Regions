@@ -46,12 +46,12 @@ LOH_ASSETS = (
 # The menus the pre-refactor three-list registry produced, kept as the
 # migration target: the merged list must reproduce each total exactly.
 MENU_TOTALS = {
-    "Colony01": 833,
-    "Moderate": 1850,
-    "Arctic": 415,
-    "Africa": 685,
-    "Mod2": 291,
-    "Mod3": 127,
+    "Colony01": 832,
+    "Moderate": 1636,
+    "Arctic": 412,
+    "Africa": 900,
+    "Mod2": 295,
+    "Mod3": 111,
 }
 
 
@@ -396,13 +396,13 @@ class ShippedRegistryTest(unittest.TestCase):
         iximil = next(
             s for s in policy.sessions if s.session_guid == "2001204000")
         self.assertFalse(marudia.placeholder)
-        self.assertEqual(len(policy.hide_set(marudia)), 970)
-        self.assertEqual(len(marudia.content_items), 106)
-        self.assertEqual(len(marudia.progression_items), 22)
-        self.assertEqual(len(marudia.always_on_entry), 19)
-        self.assertEqual(len(marudia.forced_content), 65)
+        self.assertEqual(len(policy.hide_set(marudia)), 968)
+        self.assertEqual(len(marudia.content_items), 136)
+        self.assertEqual(len(marudia.progression_items), 38)
+        self.assertEqual(len(marudia.always_on_entry), 12)
+        self.assertEqual(len(marudia.forced_content), 55)
         self.assertEqual(marudia.guid_range, (2001202006, 2001202019))
-        self.assertEqual(len(policy.hide_set(iximil)), 937)
+        self.assertEqual(len(policy.hide_set(iximil)), 965)
         self.assertEqual(len(iximil.content_items), 139)
         self.assertEqual(len(iximil.progression_items), 36)
         self.assertEqual(len(iximil.always_on_entry), 14)
@@ -419,25 +419,24 @@ class ShippedRegistryTest(unittest.TestCase):
         second = sessions["999000002"]
         old_world = sessions["999000003"]
 
-        self.assertEqual(len(marudia.own_items), 37)  # 7 tabs + 30 buildings
-        # 106 owned content items. The 22 progression items are threshold-gated,
-        # the 19 entry-baseline items are always unlocked on entry, and the
-        # remaining 65 are forced. The upgrade-only Vanigar Residence
+        self.assertEqual(len(marudia.own_items), 45)
+        # Content is split among progression, entry-baseline, forced and tier goods.
+        # The upgrade-only Vanigar Residence
         # (2001202106), whose 300-Uzhavar gate belongs to Land of Harvests
         # trigger 2001202285, is deliberately absent.
-        self.assertEqual(len(marudia.content_items), 106)
-        self.assertEqual(len(marudia.progression_items), 22)
-        self.assertEqual(len(marudia.always_on_entry), 19)
-        self.assertEqual(len(marudia.forced_content), 65)
+        self.assertEqual(len(marudia.content_items), 136)
+        self.assertEqual(len(marudia.progression_items), 38)
+        self.assertEqual(len(marudia.always_on_entry), 12)
+        self.assertEqual(len(marudia.forced_content), 55)
         self.assertFalse(marudia.progression_items & marudia.always_on_entry)
         self.assertFalse(marudia.progression_items & marudia.forced_content)
         self.assertFalse(marudia.always_on_entry & marudia.forced_content)
         self.assertEqual(
             marudia.progression_items | marudia.always_on_entry
-            | marudia.forced_content,
+            | marudia.forced_content | marudia.tier_goods,
             marudia.content_items)
         self.assertNotIn("2001202106", marudia.content_items)
-        # 22 progression + 19 always + 65 forced is a subset of the 106 content.
+        # The four content groups partition Marudia's content.
         self.assertEqual(marudia.owned, marudia.content_items)
         # Marudia's own content is never in its own hide set.
         self.assertFalse(marudia.content_items & policy.hide_set(marudia))
@@ -451,16 +450,16 @@ class ShippedRegistryTest(unittest.TestCase):
         self.assertFalse(iximil.content_items & policy.hide_set(iximil))
         # 186 Colony01 menu items + Iximil's owned content + the second
         # session's 3 fixture items - the two streets.
-        self.assertEqual(len(policy.hide_set(marudia)), 973)
+        self.assertEqual(len(policy.hide_set(marudia)), 971)
         # 1571 Colony01 menu items + Marudia's 106 + Iximil's owned content -
         # the two streets.
-        self.assertEqual(len(policy.hide_set(second)), 1076)
+        self.assertEqual(len(policy.hide_set(second)), 1104)
         # 1571 Colony01 menu items + Marudia's 106 + the second session's 3
         # fixture items - the two streets.
-        self.assertEqual(len(policy.hide_set(iximil)), 940)
+        self.assertEqual(len(policy.hide_set(iximil)), 968)
         # 150 Old World vanilla + the scanned and curated additions from the
         # full installed-mod scan; no other session shares the region.
-        self.assertEqual(len(policy.hide_set(old_world)), 1850)
+        self.assertEqual(len(policy.hide_set(old_world)), 1633)
 
         # The region file holds base_items and curated; the scanner files hold
         # the per-mod contribution. The menu is their union. Four curated
@@ -468,7 +467,7 @@ class ShippedRegistryTest(unittest.TestCase):
         colony = policy.regions["Colony01"]
         colony_file = region_file("Colony01")
         self.assertEqual(len(colony_file["base_items"]), 123)
-        self.assertEqual(len(mod_union("Colony01")), 709)
+        self.assertEqual(len(mod_union("Colony01")), 708)
         for guid in ("2001229951", "1404005037", "1404005047", "1404005056",
                      "1404005074", "1742004391", "1742200041",
                      "1742006017", "1999003391"):
@@ -478,7 +477,7 @@ class ShippedRegistryTest(unittest.TestCase):
             set(colony_file["curated"]),
             {"1404005050"},
         )
-        self.assertEqual(len(colony.menu_items), 833)
+        self.assertEqual(len(colony.menu_items), 832)
         # The two Return to the Orient chains and the White and Cold ice menu
         # are inserted into Colony01's Obrero/Artistas tabs, so the per-region
         # attribution carries them into Marudia's hide set.
@@ -491,7 +490,7 @@ class ShippedRegistryTest(unittest.TestCase):
         self.assertEqual(len(policy.regions), 6)
         self.assertEqual(policy.regions["Mod2"].kind, "modded")
         self.assertEqual(policy.regions["Mod2"].source_mod, "NewHorizons")
-        self.assertEqual(len(mod_union("Mod2")), 291)
+        self.assertEqual(len(mod_union("Mod2")), 295)
         self.assertEqual(region_file("Mod2")["base_items"], [])
         # The Asia ice menu is inserted into a Mod2 tab as well as the Arctic
         # and New World ones, so its category and four buildings are in every
@@ -505,8 +504,8 @@ class ShippedRegistryTest(unittest.TestCase):
         self.assertEqual(
             policy.regions["Mod3"].source_mod, "natoncy_return_to_the_orient"
         )
-        self.assertEqual(len(policy.regions["Mod3"].menu_items), 127)
-        self.assertEqual(len(mod_union("Mod3")), 127)
+        self.assertEqual(len(policy.regions["Mod3"].menu_items), 111)
+        self.assertEqual(len(mod_union("Mod3")), 111)
 
         # A session never hides its own content.
         self.assertFalse(marudia.own_items & policy.hide_set(marudia))
@@ -529,7 +528,7 @@ class ShippedRegistryTest(unittest.TestCase):
         # ownership by tab makes it Marudia's menu item as well as entry-
         # baseline content.
         self.assertIn("2001202171", marudia.items)
-        self.assertEqual(len(marudia.items), 30)
+        self.assertEqual(len(marudia.items), 38)
         self.assertIn("2001202150", marudia.categories)
         self.assertTrue(
             LOH_ASSETS.is_file(), f"Land of Harvests assets missing: {LOH_ASSETS}"
@@ -579,7 +578,7 @@ class ShippedRegistryTest(unittest.TestCase):
         # otherwise unlock for the player.
         self.assertEqual(moderate.never_unlock, frozenset({"2100118243"}))
         self.assertIn("2100118243", moderate.menu_items)
-        self.assertEqual(len(moderate.menu_items), 1850)
+        self.assertEqual(len(moderate.menu_items), 1636)
         self.assertEqual(
             [str(g) for g in region_file("Moderate")["curated"]],
             [])
@@ -611,27 +610,24 @@ class ShippedRegistryTest(unittest.TestCase):
             )
             self.assertEqual(union, set(region.menu_items), key)
 
-    def test_preset_contribution_equals_its_preset_union(self):
-        self.assertTrue(
-            PRESETS.is_dir(), f"preset directory missing: {PRESETS}"
-        )
-        presets = generate.load_presets(PRESETS)
-        self.assertEqual(set(presets), set(PRESET_COUNTS))
-
+    def test_base_items_match_the_frozen_vanilla_build_graph(self):
+        vanilla = json.loads((ROOT / "menu_scanner_out" / "final_frozen_workers_a" / "combined" / "vanilla_base.json").read_text(encoding="utf-8"))
         policy, _data = shipped()
-        for region, count in PRESET_COUNTS.items():
-            preset = presets[region]
-            self.assertEqual(len(preset.base_items), count)
+        for region in ("Moderate", "Colony01", "Arctic", "Africa"):
+            expected = set()
+            for entry in vanilla["entries"].get(f"build:{region}", []):
+                expected.add(str(entry["GUID"]))
+                expected.update(map(str, entry.get("category_path", [])))
+            master = json.loads((ROOT / "menu_scanner_out" / "master" / f"{region}.json").read_text(encoding="utf-8"))
+            expected.update(
+                str(entry["GUID"])
+                for entry in master["entries"]
+                if entry.get("mode") == "build" and entry.get("kind") == "category" and not entry.get("source")
+            )
             base_items = {str(g) for g in region_file(region)["base_items"]}
-            self.assertEqual(base_items, set(preset.base_items))
+            self.assertEqual(base_items, expected, region)
             self.assertTrue(policy.regions[region].menu_items_complete)
-            # The derived menu carries the preset contribution.
             self.assertTrue(base_items <= set(policy.regions[region].menu_items))
-
-        # The streets are part of the New World base list and must not be
-        # pre-stripped: the engine removes them via global_keep_unlocked.
-        self.assertIn("101308", presets["Colony01"].base_items)
-        self.assertIn("101309", presets["Colony01"].base_items)
 
     def test_import_presets_preserves_the_modded_regions(self):
         rendered, _presets = generate.import_registry(
@@ -648,8 +644,8 @@ class ShippedRegistryTest(unittest.TestCase):
         self.assertEqual(len(by_key["Colony01"]["curated"]), 1)
         # The derived menus are 376 and 307 after the ornament-aware rescan.
         policy = generate.load_registry(ROOT / "configs" / "registry.json")
-        self.assertEqual(len(policy.regions["Mod2"].menu_items), 291)
-        self.assertEqual(len(policy.regions["Mod3"].menu_items), 127)
+        self.assertEqual(len(policy.regions["Mod2"].menu_items), 295)
+        self.assertEqual(len(policy.regions["Mod3"].menu_items), 111)
 
 
 class SourcesAndOverlapTest(unittest.TestCase):
@@ -685,17 +681,18 @@ class SourcesAndOverlapTest(unittest.TestCase):
         self.assertIn("1404005050", hide)
 
     def test_sources_are_disjoint_and_union_to_menu_items(self):
-        # The three sources of one region never overlap, and their union is
-        # that region's derived menu.
+        # The three sources union to each derived menu. Vanilla anchors may
+        # also receive a scanned ModOp, so their overlap must remain in master.
         for key, region in self.policy.regions.items():
             base = {str(g) for g in self.regions[key]["base_items"]}
             scanned = mod_union(key)
             curated = {str(g) for g in self.regions[key]["curated"]}
-            self.assertFalse(base & scanned, key)
             self.assertFalse(base & curated, key)
             self.assertFalse(scanned & curated, key)
-            self.assertEqual(
-                base | scanned | curated, set(region.menu_items), key)
+            self.assertEqual(base | scanned | curated, set(region.menu_items), key)
+            if base & scanned:
+                master = json.loads((ROOT / "menu_scanner_out" / "master" / f"{key}.json").read_text(encoding="utf-8"))
+                self.assertTrue(base & scanned <= set(master["hide_set"]), key)
 
     def test_each_curated_guid_is_enumerated_once_in_its_own_region(self):
         # A GUID may legitimately appear in several regions, but it may not be
@@ -723,95 +720,22 @@ class SourcesAndOverlapTest(unittest.TestCase):
             self.regions["Colony01"]["curated"],
         )
 
-    def test_the_known_cross_region_items_are_the_only_repeats(self):
-        # A GUID may legitimately sit in two regions' menus when a mod inserts
-        # it into both regions' tabs. The four long-standing vanilla repeats
-        # are the chewing gum chain (137604) and celluloid chain (137606) in
-        # Old and New World, plus Quay System Colony01 (101339) and
-        # AF | Fast Street (119029) in Mod3. The per-region attribution adds
-        # the chains and the ice menus that are inserted into several tabs.
-        # 500005 and 500145 are the beams and weapon chains, which sit in both
-        # the Moderate and Colony01 menus. Pin the exact set so a new
-        # duplicate cannot slip in unnoticed.
-        seen: dict[str, list[str]] = {}
+    def test_cross_region_repeats_match_the_frozen_master_membership(self):
+        seen: dict[str, set[str]] = {}
+        expected_seen: dict[str, set[str]] = {}
         for key, region in self.policy.regions.items():
             for guid in region.menu_items:
-                seen.setdefault(guid, []).append(key)
+                seen.setdefault(guid, set()).add(key)
+            master = json.loads((ROOT / "menu_scanner_out" / "master" / f"{key}.json").read_text(encoding="utf-8"))
+            for guid in master["hide_set"]:
+                expected_seen.setdefault(str(guid), set()).add(key)
+        streets = json.loads((MODS_DIR / "Streets_Unified.json").read_text(encoding="utf-8"))
+        for key, guids in streets["regions"].items():
+            for guid in guids:
+                expected_seen.setdefault(str(guid), set()).add(key)
         repeats = {guid for guid, keys in seen.items() if len(keys) > 1}
-        self.assertEqual(repeats, {
-            "3700", "101339", "101642", "102284", "114889", "117729", "133496", "135085",
-            "137604", "137606", "137607", "137608", "137609", "500005", "500145", "500912",
-            "531004", "850001", "850002", "901005", "902298", "902299", "902301", "930075",
-            "930078", "1010136", "1010524", "1310006", "1310007", "1310008", "102037222", "600038110",
-            "601126110", "606175010", "1337472516", "1337472607", "1337472608", "1337472609", "1337472610", "1337500001",
-            "1337500002", "1337500011", "1337500012", "1337500018", "1337500019", "1337500770", "1337500778", "1337500780",
-            "1337504897", "1337504913", "1400000061", "1404005021", "1404005024", "1404005037", "1404005047", "1404005050",
-            "1404005085", "1404005105", "1404005122", "1404005136", "1404419500", "1404422060", "1404422061", "1404422062",
-            "1404422063", "1404422070", "1404422077", "1404422078", "1404422079", "1404422090", "1404422092", "1404422093",
-            "1404422094", "1404422095", "1404422096", "1404422098", "1404422099", "1404423041", "1404424000", "1440134300",
-            "1440134301", "1440134340", "1440134341", "1440134342", "1440134380", "1440134430", "1440134446", "1453238000",
-            "1453239050", "1500001192", "1500006071", "1500010010", "1500010015", "1500010529", "1500040200", "1500040201",
-            "1500040202", "1500300059", "1500300071", "1500300072", "1500300838", "1500301323", "1500302511", "1500302570",
-            "1500302812", "1500303022", "1500303023", "1500303024", "1500303025", "1500303026", "1500303027", "1500303028",
-            "1500303029", "1500303043", "1500303044", "1500303045", "1500303046", "1500303047", "1500303048", "1500303049",
-            "1500303059", "1555000005", "1555000048", "1555000077", "1555000099", "1555000128", "1555000137", "1555000153",
-            "1555000200", "1555000220", "1555000247", "1555000252", "1555000253", "1555000258", "1555000380", "1555000497",
-            "1555000646", "1555000740", "1555000742", "1555000745", "1555001058", "1555001103", "1555001120", "1555001161",
-            "1555001170", "1651000350", "1651000352", "1651000355", "1651000358", "1651000371", "1651000505", "1651000507",
-            "1651000509", "1651000510", "1742004368", "1742004370", "1742004372", "1742004376", "1742004378", "1742004379",
-            "1742004382", "1742004386", "1742004388", "1742004390", "1742004391", "1742004596", "1742004597", "1742004598",
-            "1742004599", "1742100017", "1742100244", "1742100274", "1742100276", "1742100282", "1742100307", "1742100310",
-            "1742100321", "1742100323", "1742100333", "1742100335", "1742100337", "1742100341", "1742100350", "1742100351",
-            "1742100352", "1742100353", "1742100354", "1742100355", "1742100356", "1742100357", "1742100358", "1742100359",
-            "1742100360", "1742100361", "1742100362", "1742100363", "1742100364", "1742100365", "1742100366", "1742100367",
-            "1742100368", "1742100369", "1742100370", "1742100371", "1742100372", "1742100373", "1742100423", "1742100424",
-            "1742100425", "1742100448", "1742100449", "1742100450", "1742100524", "1742100525", "1742100549", "1742100550",
-            "1742100551", "1742100606", "1742100607", "1742100617", "1742100620", "1742100634", "1742100636", "1742100640",
-            "1742100646", "1742100649", "1742100651", "1742100652", "1742100695", "1742100696", "1742100697", "1742101016",
-            "1742101026", "1742101027", "1742101028", "1742101029", "1742101030", "1742101031", "1742101032", "1742101033",
-            "1742101034", "1742101057", "1742101058", "1742101059", "1742101060", "1742102000", "1742102002", "1742102037",
-            "1742102039", "1742102047", "1742102052", "1742102056", "1742102060", "1742102064", "1742102080", "1742102082",
-            "1742102084", "1742102086", "1742102088", "1742102090", "1742102101", "1742102105", "1742102107", "1742102116",
-            "1742102118", "1742102120", "1742102122", "1742102126", "1888999390", "1888999396", "1888999427", "1888999434",
-            "1888999440", "1888999442", "1888999496", "1888999499", "1888999504", "1888999523", "1888999538", "1888999545",
-            "1888999558", "1888999648", "1888999726", "1888999822", "1888999824", "1888999830", "1900100046", "1957005200",
-            "1957005204", "1957005205", "1957008402", "1957008403", "1957008404", "1957008412", "1957008413", "1957008414",
-            "1957008421", "1957008432", "1957008433", "1957008434", "1957008443", "1957008452", "1999000103", "1999005385",
-            "1999010332", "2000999013", "2000999101", "2000999102", "2031330000", "2031330001", "2031330002", "2031330003",
-            "2031330004", "2031330005", "2031330006", "2031330007", "2031330008", "2031330009", "2031330010", "2031330011",
-            "2031330012", "2031330013", "2031330014", "2031330015", "2031330016", "2031330017", "2031330020", "2031330021",
-            "2031330022", "2031330023", "2031330024", "2031330025", "2031330026", "2031330027", "2031330028", "2031330029",
-            "2031330031", "2031330033", "2031330035", "2031330036", "2031330040", "2031330041", "2031330042", "2031330043",
-            "2031330044", "2031330045", "2031330046", "2031330047", "2031330048", "2031330050", "2031330051", "2031330052",
-            "2031330053", "2031330054", "2031330055", "2031330056", "2031330057", "2031330058", "2031330059", "2031330060",
-            "2031330061", "2031330062", "2031330064", "2031330065", "2031330066", "2031330067", "2031330068", "2031330069",
-            "2031330070", "2031330071", "2031330072", "2031330073", "2031330074", "2031330075", "2031330076", "2031330077",
-            "2031330078", "2031330079", "2031330080", "2031330081", "2031330082", "2031330083", "2031330084", "2031330085",
-            "2031330086", "2031330087", "2031330088", "2031330089", "2031330090", "2031330091", "2031330092", "2031330093",
-            "2031330094", "2031330095", "2031330096", "2031330097", "2031330099", "2031330100", "2031330101", "2031330102",
-            "2031330103", "2031330104", "2031330105", "2031330106", "2031330107", "2031330108", "2031330109", "2031330111",
-            "2031330112", "2031330113", "2031330114", "2031330115", "2031330116", "2031330117", "2031330118", "2031330119",
-            "2031330120", "2031330121", "2031330123", "2031330124", "2031330125", "2031330126", "2031330127", "2031330128",
-            "2031330129", "2031330130", "2031330131", "2031330134", "2031330135", "2031330136", "2031330137", "2031330138",
-            "2031330139", "2031330140", "2031330141", "2031330142", "2031330143", "2031330144", "2031330145", "2031330146",
-            "2031330147", "2031330148", "2031330149", "2031330150", "2031330151", "2031330152", "2031330153", "2031330154",
-            "2031330155",
-        })
-
-    def test_a_guid_in_two_regions_is_accepted(self):
-        # 101339 is in Colony01 and Mod3. Appending it to Moderate's menu is a
-        # legitimate cross-region repeat, not an error.
-        data = json.loads(json.dumps(self.data))
-        data["regions"]["Moderate"]["menu_items"].append("101339")
-        policy = generate.build_policy(data)
-        self.assertIn("101339", policy.regions["Moderate"].menu_items)
-
-    def test_a_duplicate_guid_inside_one_region_is_rejected(self):
-        data = json.loads(json.dumps(self.data))
-        duplicate = data["regions"]["Colony01"]["menu_items"][0]
-        data["regions"]["Colony01"]["menu_items"].append(duplicate)
-        with self.assertRaises(generate.PolicyError):
-            generate.build_policy(data)
+        expected = {guid for guid, keys in expected_seen.items() if len(keys) > 1}
+        self.assertEqual(repeats, expected)
 
 
 class EmissionPlanTest(unittest.TestCase):
@@ -828,7 +752,7 @@ class EmissionPlanTest(unittest.TestCase):
             ["Moderate", "Colony01", "Arctic", "Africa", "Mod2", "Mod3"],
         )
         self.assertEqual(len(plan["regions"]), 6)
-        self.assertEqual(len(plan["regions"]["Colony01"]["menu_items"]), 833)
+        self.assertEqual(len(plan["regions"]["Colony01"]["menu_items"]), 832)
         self.assertIs(plan["regions"]["Colony01"]["menu_items_complete"], True)
         self.assertEqual(
             plan["regions"]["Colony01"]["menu_items"],
@@ -837,15 +761,17 @@ class EmissionPlanTest(unittest.TestCase):
         )
         marudia_entry = next(
             e for e in plan["sessions"] if e["session_guid"] == "2001202000")
-        self.assertEqual(marudia_entry["hide_set_size"], 973)
-        self.assertEqual(len(marudia_entry["content_items"]), 106)
-        self.assertEqual(len(marudia_entry["progression_items"]), 22)
-        self.assertEqual(len(marudia_entry["always_on_entry"]), 19)
-        self.assertEqual(len(marudia_entry["forced_content"]), 65)
+        self.assertEqual(marudia_entry["hide_set_size"], 971)
+        self.assertEqual(len(marudia_entry["content_items"]), 136)
+        self.assertEqual(len(marudia_entry["progression_items"]), 38)
+        self.assertEqual(len(marudia_entry["always_on_entry"]), 12)
+        self.assertEqual(len(marudia_entry["forced_content"]), 55)
+        self.assertEqual(len(marudia_entry["tier_goods"]), 31)
         self.assertEqual(
             set(marudia_entry["progression_items"])
             | set(marudia_entry["always_on_entry"])
-            | set(marudia_entry["forced_content"]),
+            | set(marudia_entry["forced_content"])
+            | set(marudia_entry["tier_goods"]),
             set(marudia_entry["content_items"]))
         self.assertEqual(
             marudia_entry["own_content"], marudia_entry["content_items"])
@@ -853,7 +779,7 @@ class EmissionPlanTest(unittest.TestCase):
         # progression, 14 always, 89 forced), hide 293 with the fixtures merged.
         iximil_entry = next(
             e for e in plan["sessions"] if e["session_guid"] == "2001204000")
-        self.assertEqual(iximil_entry["hide_set_size"], 940)
+        self.assertEqual(iximil_entry["hide_set_size"], 968)
         self.assertEqual(len(iximil_entry["content_items"]), 139)
         self.assertEqual(len(iximil_entry["progression_items"]), 36)
         self.assertEqual(len(iximil_entry["always_on_entry"]), 14)

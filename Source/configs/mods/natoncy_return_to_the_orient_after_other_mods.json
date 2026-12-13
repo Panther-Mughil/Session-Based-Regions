@@ -1,0 +1,43 @@
+{
+  "mod_id": "natoncy_return_to_the_orient_after_other_mods",
+  "source_name": "Return to the Orient After Other Mods",
+  "version": "0.2.1",
+  "regions": {
+    "Mod2": [
+      "1404005052"
+    ],
+    "Moderate": [
+      "1404005050",
+      "1742004536",
+      "1999005376",
+      "1999005377",
+      "1999005378",
+      "1999005379",
+      "1999005380",
+      "1999005381",
+      "1999005382",
+      "1999005384",
+      "1999005385",
+      "1999005388",
+      "1999005407",
+      "1999005648"
+    ]
+  },
+  "provenance": {
+    "1404005050": "data/config/export/main/asset/assets.xml",
+    "1404005052": "data/config/export/main/asset/assets.xml",
+    "1742004536": "data/hier0nimus/construction-menu/assets.include.xml",
+    "1999005376": "data/config/export/main/asset/assets.xml",
+    "1999005377": "data/config/export/main/asset/assets.xml",
+    "1999005378": "data/config/export/main/asset/assets.xml",
+    "1999005379": "data/config/export/main/asset/assets.xml",
+    "1999005380": "data/config/export/main/asset/assets.xml",
+    "1999005381": "data/config/export/main/asset/assets.xml",
+    "1999005382": "data/config/export/main/asset/assets.xml",
+    "1999005384": "data/config/export/main/asset/assets.xml",
+    "1999005385": "data/config/export/main/asset/assets.xml",
+    "1999005388": "data/config/export/main/asset/assets.xml",
+    "1999005407": "data/hier0nimus/construction-menu/assets.include.xml",
+    "1999005648": "data/config/export/main/asset/assets.xml"
+  }
+}

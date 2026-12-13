@@ -1,13 +1,13 @@
 {
   "mod_id": "Gameplay_02_Combat_Overhaul_AI",
-  "source_name": "[Gameplay] 02 Combat Overhaul AI",
-  "version": "0",
+  "source_name": "02 Combat Overhaul AI",
+  "version": "17.2.1.7",
   "regions": {
     "Moderate": [
       "6800100"
     ]
   },
   "provenance": {
-    "6800100": "/mnt/F/Anno-Modding/Mod-Library/combat-overhaul-02-ai-hard/data/config/export/main/asset/assets.xml"
+    "6800100": "data/config/export/main/asset/assets.xml"
   }
 }

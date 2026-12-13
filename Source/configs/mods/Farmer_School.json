@@ -1,6 +1,6 @@
 {
   "mod_id": "Farmer_School",
-  "source_name": "Farmer School",
+  "source_name": "Farmer's school",
   "version": "1.2.5",
   "regions": {
     "Moderate": [
@@ -10,8 +10,8 @@
     ]
   },
   "provenance": {
-    "2130020101": "/mnt/F/Anno-Modding/Mod-Library/farmer-school-finchen/data/config/export/main/asset/assets.xml",
-    "2130020130": "/mnt/F/Anno-Modding/Mod-Library/farmer-school-finchen/data/config/export/main/asset/assets.xml",
-    "2130020157": "/mnt/F/Anno-Modding/Mod-Library/farmer-school-finchen/data/config/export/main/asset/assets.xml"
+    "2130020101": "data/config/export/main/asset/assets.xml",
+    "2130020130": "data/config/export/main/asset/assets.xml",
+    "2130020157": "data/config/export/main/asset/assets.xml"
   }
 }

@@ -1,6 +1,6 @@
 {
   "mod_id": "PamboS_ConcreteStreet",
-  "source_name": "PamboS_ConcreteStreet",
+  "source_name": "Concrete Street - Tier 3 Road",
   "version": "1.0.0",
   "regions": {
     "Moderate": [
@@ -8,6 +8,6 @@
     ]
   },
   "provenance": {
-    "2001010100": "/mnt/F/Anno-Modding/Mod-Library/concrete-street-tier-3-road/data/config/export/main/asset/assets.xml"
+    "2001010100": "data/config/export/main/asset/assets.xml"
   }
 }

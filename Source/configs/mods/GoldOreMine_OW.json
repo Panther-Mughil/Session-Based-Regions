@@ -1,6 +1,6 @@
 {
   "mod_id": "GoldOreMine_OW",
-  "source_name": "GoldOreMine_OW",
+  "source_name": "Gold  Ore Mine",
   "version": "1.0.4",
   "regions": {
     "Moderate": [
@@ -8,6 +8,6 @@
     ]
   },
   "provenance": {
-    "1010311": "/mnt/F/Anno-Modding/Mod-Library/gold-ore-mine-old-world-and-kings-grove/data/config/export/main/asset/Goldmine_OW.include.xml"
+    "1010311": "data/config/export/main/asset/Goldmine_OW.include.xml"
   }
 }

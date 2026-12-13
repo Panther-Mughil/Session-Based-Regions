@@ -1,6 +1,6 @@
 {
   "mod_id": "enbesa_car_station_kurila",
-  "source_name": "enbesa_car_station_kurila",
+  "source_name": "Enbesa Car Station (Kurila)",
   "version": "1.5.4",
   "regions": {
     "Africa": [
@@ -8,6 +8,6 @@
     ]
   },
   "provenance": {
-    "1500300084": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3216484/[Addon] Extended Enbesa (Kurila)/enbesa_car_station_kurila/data/config/export/main/asset/assets.xml"
+    "1500300084": "data/config/export/main/asset/assets.xml"
   }
 }

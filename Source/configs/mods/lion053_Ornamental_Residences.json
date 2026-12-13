@@ -1,0 +1,37 @@
+{
+  "mod_id": "lion053_Ornamental_Residences",
+  "source_name": "Ornamental Residences (Lion053)",
+  "version": "2.2",
+  "regions": {
+    "Africa": [
+      "2100119700",
+      "2100119701",
+      "2100119702",
+      "2100119703",
+      "2100119704",
+      "2100119705",
+      "2100119706",
+      "2100119707",
+      "2100119708",
+      "2100119709",
+      "2100119710",
+      "2100119713",
+      "2100119714"
+    ]
+  },
+  "provenance": {
+    "2100119700": "data/config/export/main/asset/assets.xml",
+    "2100119701": "data/config/export/main/asset/assets.xml",
+    "2100119702": "data/config/export/main/asset/assets.xml",
+    "2100119703": "data/config/export/main/asset/assets.xml",
+    "2100119704": "data/config/export/main/asset/assets.xml",
+    "2100119705": "data/config/export/main/asset/assets.xml",
+    "2100119706": "data/config/export/main/asset/assets.xml",
+    "2100119707": "data/config/export/main/asset/assets.xml",
+    "2100119708": "data/config/export/main/asset/assets.xml",
+    "2100119709": "data/config/export/main/asset/assets.xml",
+    "2100119710": "data/config/export/main/asset/assets.xml",
+    "2100119713": "data/config/export/main/asset/assets.xml",
+    "2100119714": "data/config/export/main/asset/assets.xml"
+  }
+}

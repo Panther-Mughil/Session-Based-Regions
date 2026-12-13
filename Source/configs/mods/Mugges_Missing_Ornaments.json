@@ -11,9 +11,9 @@
     ]
   },
   "provenance": {
-    "1337509045": "/mnt/F/Anno-Modding/Mod-Library/mugges-missing-ornaments/data/config/export/main/asset/workers_pond_residences_functional.include.xml",
-    "1337509145": "/mnt/F/Anno-Modding/Mod-Library/mugges-missing-ornaments/data/config/export/main/asset/workers_pond_residences_functional.include.xml",
-    "1337509146": "/mnt/F/Anno-Modding/Mod-Library/mugges-missing-ornaments/data/config/export/main/asset/workers_pond_residences_functional.include.xml",
-    "1337509147": "/mnt/F/Anno-Modding/Mod-Library/mugges-missing-ornaments/data/config/export/main/asset/workers_pond_residences_functional.include.xml"
+    "1337509045": "data/config/export/main/asset/workers_pond_residences_functional.include.xml",
+    "1337509145": "data/config/export/main/asset/workers_pond_residences_functional.include.xml",
+    "1337509146": "data/config/export/main/asset/workers_pond_residences_functional.include.xml",
+    "1337509147": "data/config/export/main/asset/workers_pond_residences_functional.include.xml"
   }
 }

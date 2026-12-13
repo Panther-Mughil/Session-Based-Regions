@@ -1,0 +1,17 @@
+{
+  "mod_id": "KB_Warfare_and_Defense",
+  "source_name": "[KB]Warfare and Defense",
+  "version": "1.10",
+  "regions": {
+    "Moderate": [
+      "2023123101",
+      "2023123104",
+      "2023123107"
+    ]
+  },
+  "provenance": {
+    "2023123101": "data/config/export/main/asset/assets.xml",
+    "2023123104": "data/config/export/main/asset/assets.xml",
+    "2023123107": "data/config/export/main/asset/assets.xml"
+  }
+}

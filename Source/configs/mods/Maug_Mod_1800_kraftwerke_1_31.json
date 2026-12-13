@@ -3,21 +3,21 @@
   "source_name": "Maug_Mod_1800_kraftwerke_1.31",
   "version": "0",
   "regions": {
-    "Moderate": [
-      "531008",
-      "1310114"
-    ],
     "Colony01": [
       "531006",
       "531007",
       "1310116"
+    ],
+    "Moderate": [
+      "531008",
+      "1310114"
     ]
   },
   "provenance": {
-    "531006": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/ALLE/Maug_Mod_1800_kraftwerke_1.31/mods/Maug_Mod_1800_kraftwerke_1.31/data/config/export/main/asset/assets.xml",
-    "531007": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/ALLE/Maug_Mod_1800_kraftwerke_1.31/mods/Maug_Mod_1800_kraftwerke_1.31/data/config/export/main/asset/assets.xml",
-    "531008": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/ALLE/Maug_Mod_1800_kraftwerke_1.31/mods/Maug_Mod_1800_kraftwerke_1.31/data/config/export/main/asset/assets.xml",
-    "1310114": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/ALLE/Maug_Mod_1800_kraftwerke_1.31/mods/Maug_Mod_1800_kraftwerke_1.31/data/config/export/main/asset/assets.xml",
-    "1310116": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/ALLE/Maug_Mod_1800_kraftwerke_1.31/mods/Maug_Mod_1800_kraftwerke_1.31/data/config/export/main/asset/assets.xml"
+    "531006": "data/config/export/main/asset/assets.xml",
+    "531007": "data/config/export/main/asset/assets.xml",
+    "531008": "data/config/export/main/asset/assets.xml",
+    "1310114": "data/config/export/main/asset/assets.xml",
+    "1310116": "data/config/export/main/asset/assets.xml"
   }
 }

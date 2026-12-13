@@ -3,12 +3,10 @@
   "source_name": "Hospital_MU",
   "version": "1.4",
   "regions": {
-    "Moderate": [
-      "1337500014",
+    "Africa": [
       "1337500018",
       "1337500019",
-      "1337504401",
-      "1337504403"
+      "1337500020"
     ],
     "Colony01": [
       "1337500015",
@@ -17,21 +15,29 @@
       "1337504402",
       "1337504404"
     ],
-    "Africa": [
+    "Mod2": [
       "1337500018",
       "1337500019",
-      "1337500020"
+      "1337507001"
+    ],
+    "Moderate": [
+      "1337500014",
+      "1337500018",
+      "1337500019",
+      "1337504401",
+      "1337504403"
     ]
   },
   "provenance": {
-    "1337500014": "/mnt/F/Anno-Modding/Mod-Library/hospital-mu/data/config/export/main/asset/assets.xml",
-    "1337500015": "/mnt/F/Anno-Modding/Mod-Library/hospital-mu/data/config/export/main/asset/assets.xml",
-    "1337500018": "/mnt/F/Anno-Modding/Mod-Library/hospital-mu/data/config/export/main/asset/assets.xml",
-    "1337500019": "/mnt/F/Anno-Modding/Mod-Library/hospital-mu/data/config/export/main/asset/assets.xml",
-    "1337500020": "/mnt/F/Anno-Modding/Mod-Library/hospital-mu/data/config/export/main/asset/assets.xml",
-    "1337504401": "/mnt/F/Anno-Modding/Mod-Library/hospital-mu/data/config/export/main/asset/assets.xml",
-    "1337504402": "/mnt/F/Anno-Modding/Mod-Library/hospital-mu/data/config/export/main/asset/assets.xml",
-    "1337504403": "/mnt/F/Anno-Modding/Mod-Library/hospital-mu/data/config/export/main/asset/assets.xml",
-    "1337504404": "/mnt/F/Anno-Modding/Mod-Library/hospital-mu/data/config/export/main/asset/assets.xml"
+    "1337500014": "data/config/export/main/asset/assets.xml",
+    "1337500015": "data/config/export/main/asset/assets.xml",
+    "1337500018": "data/config/export/main/asset/assets.xml",
+    "1337500019": "data/config/export/main/asset/assets.xml",
+    "1337500020": "data/config/export/main/asset/assets.xml",
+    "1337504401": "data/config/export/main/asset/assets.xml",
+    "1337504402": "data/config/export/main/asset/assets.xml",
+    "1337504403": "data/config/export/main/asset/assets.xml",
+    "1337504404": "data/config/export/main/asset/assets.xml",
+    "1337507001": "data/config/export/main/asset/assets.xml"
   }
 }

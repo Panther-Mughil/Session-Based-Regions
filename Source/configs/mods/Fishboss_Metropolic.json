@@ -1,6 +1,6 @@
 {
   "mod_id": "Fishboss_Metropolic",
-  "source_name": "Fishboss_Metropolic",
+  "source_name": "Metropolic Skyline",
   "version": "2.3.1",
   "regions": {
     "Moderate": [
@@ -23,21 +23,21 @@
     ]
   },
   "provenance": {
-    "850057": "/mnt/F/Anno-Modding/Mod-Library/metropolic-skyline/data/config/export/main/asset/assets.xml",
-    "850069": "/mnt/F/Anno-Modding/Mod-Library/metropolic-skyline/data/config/export/main/asset/assets.xml",
-    "850072": "/mnt/F/Anno-Modding/Mod-Library/metropolic-skyline/data/config/export/main/asset/assets.xml",
-    "850078": "/mnt/F/Anno-Modding/Mod-Library/metropolic-skyline/data/config/export/main/asset/assets.xml",
-    "850082": "/mnt/F/Anno-Modding/Mod-Library/metropolic-skyline/data/config/export/main/asset/assets.xml",
-    "850087": "/mnt/F/Anno-Modding/Mod-Library/metropolic-skyline/data/config/export/main/asset/assets.xml",
-    "850093": "/mnt/F/Anno-Modding/Mod-Library/metropolic-skyline/data/config/export/main/asset/assets.xml",
-    "850099": "/mnt/F/Anno-Modding/Mod-Library/metropolic-skyline/data/config/export/main/asset/assets.xml",
-    "850106": "/mnt/F/Anno-Modding/Mod-Library/metropolic-skyline/data/config/export/main/asset/assets.xml",
-    "850122": "/mnt/F/Anno-Modding/Mod-Library/metropolic-skyline/data/config/export/main/asset/assets.xml",
-    "850127": "/mnt/F/Anno-Modding/Mod-Library/metropolic-skyline/data/config/export/main/asset/assets.xml",
-    "850128": "/mnt/F/Anno-Modding/Mod-Library/metropolic-skyline/data/config/export/main/asset/assets.xml",
-    "850132": "/mnt/F/Anno-Modding/Mod-Library/metropolic-skyline/data/config/export/main/asset/assets.xml",
-    "850163": "/mnt/F/Anno-Modding/Mod-Library/metropolic-skyline/data/config/export/main/asset/assets.xml",
-    "850202": "/mnt/F/Anno-Modding/Mod-Library/metropolic-skyline/data/config/export/main/asset/assets.xml",
-    "859898": "/mnt/F/Anno-Modding/Mod-Library/metropolic-skyline/data/config/export/main/asset/assets.xml"
+    "850057": "data/config/export/main/asset/assets.xml",
+    "850069": "data/config/export/main/asset/assets.xml",
+    "850072": "data/config/export/main/asset/assets.xml",
+    "850078": "data/config/export/main/asset/assets.xml",
+    "850082": "data/config/export/main/asset/assets.xml",
+    "850087": "data/config/export/main/asset/assets.xml",
+    "850093": "data/config/export/main/asset/assets.xml",
+    "850099": "data/config/export/main/asset/assets.xml",
+    "850106": "data/config/export/main/asset/assets.xml",
+    "850122": "data/config/export/main/asset/assets.xml",
+    "850127": "data/config/export/main/asset/assets.xml",
+    "850128": "data/config/export/main/asset/assets.xml",
+    "850132": "data/config/export/main/asset/assets.xml",
+    "850163": "data/config/export/main/asset/assets.xml",
+    "850202": "data/config/export/main/asset/assets.xml",
+    "859898": "data/config/export/main/asset/assets.xml"
   }
 }

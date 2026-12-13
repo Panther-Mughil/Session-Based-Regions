@@ -3,14 +3,14 @@
   "source_name": "pineapple-luxury-good",
   "version": "0",
   "regions": {
-    "Moderate": [
+    "Colony01": [
       "1400000061"
     ],
-    "Colony01": [
+    "Moderate": [
       "1400000061"
     ]
   },
   "provenance": {
-    "1400000061": "/mnt/F/Anno-Modding/Mod-Library/pineapple-luxury-good/data/config/export/main/asset/assets.xml"
+    "1400000061": "data/config/export/main/asset/assets.xml"
   }
 }

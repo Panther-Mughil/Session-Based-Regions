@@ -1,6 +1,6 @@
 {
   "mod_id": "horai_tools_kurila",
-  "source_name": "horai_tools_kurila",
+  "source_name": "Horai Tools (Kurila)",
   "version": "1.2.1",
   "regions": {
     "Mod2": [
@@ -8,6 +8,6 @@
     ]
   },
   "provenance": {
-    "1500303215": "/mnt/F/Anno-Modding/Mod-Library/harbour-service-overhaul-kurila/horai_tools_kurila/data/config/export/main/asset/assets.xml"
+    "1500303215": "data/config/export/main/asset/assets.xml"
   }
 }

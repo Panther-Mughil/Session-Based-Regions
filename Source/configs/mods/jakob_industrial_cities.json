@@ -1,15 +1,13 @@
 {
   "mod_id": "jakob_industrial_cities",
-  "source_name": "jakob_industrial_cities",
+  "source_name": "Jakob's Industrial Cities",
   "version": "4.4.4",
   "regions": {
     "Moderate": [
-      "1500010100",
       "1500010816"
     ]
   },
   "provenance": {
-    "1500010100": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3227009/[Addon] Industrial Cities (Jakob)/data/config/export/main/asset/menu.include.xml",
-    "1500010816": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3227009/[Addon] Industrial Cities (Jakob)/data/config/export/main/asset/menu.include.xml"
+    "1500010816": "data/config/export/main/asset/menu.include.xml"
   }
 }

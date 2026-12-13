@@ -1,6 +1,6 @@
 {
   "mod_id": "orchards_kurila",
-  "source_name": "orchards_kurila",
+  "source_name": "Enbesa Orchards (Kurila)",
   "version": "1.0",
   "regions": {
     "Africa": [
@@ -8,6 +8,6 @@
     ]
   },
   "provenance": {
-    "122967": "/mnt/F/Anno-Modding/Mod-Library/kurilas-modlist/[Addon] Extended Enbesa (Kurila)/orchards_kurila/data/config/export/main/asset/assets.xml"
+    "122967": "data/config/export/main/asset/assets.xml"
   }
 }

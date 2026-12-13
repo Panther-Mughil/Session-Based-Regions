@@ -1,6 +1,6 @@
 {
   "mod_id": "Gas_Fracking_NW_Mortimer",
-  "source_name": "Gas_Fracking_NW_Mortimer",
+  "source_name": "Gas Fracking NW",
   "version": "1.2.0",
   "regions": {
     "Colony01": [
@@ -8,6 +8,6 @@
     ]
   },
   "provenance": {
-    "1400000137": "/mnt/F/Anno-Modding/Mod-Library/gas-fracking-station-new-world/data/config/export/main/asset/assets.xml"
+    "1400000137": "data/config/export/main/asset/assets.xml"
   }
 }

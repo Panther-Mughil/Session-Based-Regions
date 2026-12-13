@@ -1,6 +1,6 @@
 {
   "mod_id": "khobs_nw_downtown",
-  "source_name": "khobs_nw_downtown",
+  "source_name": "New World Downtown (Khobs)",
   "version": "1.0.4",
   "regions": {
     "Colony01": [
@@ -17,15 +17,15 @@
     ]
   },
   "provenance": {
-    "2143505311": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/5184680/[Building] New World Downtown (Khobs)/data/config/export/main/asset/assets.xml",
-    "2143505313": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/5184680/[Building] New World Downtown (Khobs)/data/config/export/main/asset/assets.xml",
-    "2143505316": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/5184680/[Building] New World Downtown (Khobs)/data/config/export/main/asset/assets.xml",
-    "2143505318": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/5184680/[Building] New World Downtown (Khobs)/data/config/export/main/asset/assets.xml",
-    "2143505323": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/5184680/[Building] New World Downtown (Khobs)/data/config/export/main/asset/assets.xml",
-    "2143505328": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/5184680/[Building] New World Downtown (Khobs)/data/config/export/main/asset/assets.xml",
-    "2143505333": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/5184680/[Building] New World Downtown (Khobs)/data/config/export/main/asset/assets.xml",
-    "2143505334": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/5184680/[Building] New World Downtown (Khobs)/data/config/export/main/asset/assets.xml",
-    "2143505335": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/5184680/[Building] New World Downtown (Khobs)/data/config/export/main/asset/assets.xml",
-    "2143505344": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/5184680/[Building] New World Downtown (Khobs)/data/config/export/main/asset/assets.xml"
+    "2143505311": "data/config/export/main/asset/assets.xml",
+    "2143505313": "data/config/export/main/asset/assets.xml",
+    "2143505316": "data/config/export/main/asset/assets.xml",
+    "2143505318": "data/config/export/main/asset/assets.xml",
+    "2143505323": "data/config/export/main/asset/assets.xml",
+    "2143505328": "data/config/export/main/asset/assets.xml",
+    "2143505333": "data/config/export/main/asset/assets.xml",
+    "2143505334": "data/config/export/main/asset/assets.xml",
+    "2143505335": "data/config/export/main/asset/assets.xml",
+    "2143505344": "data/config/export/main/asset/assets.xml"
   }
 }

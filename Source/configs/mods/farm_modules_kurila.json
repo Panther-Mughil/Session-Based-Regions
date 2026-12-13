@@ -1,15 +1,13 @@
 {
   "mod_id": "farm_modules_kurila",
-  "source_name": "farm_modules_kurila",
+  "source_name": "Farm Modules (Kurila)",
   "version": "1.12",
   "regions": {
     "Moderate": [
-      "1010263",
-      "1742100209"
+      "1010263"
     ]
   },
   "provenance": {
-    "1010263": "/mnt/F/Anno-Modding/Mod-Library/extended-agriculture-modules-kurila/farm_modules_kurila/data/config/export/main/asset/assets.xml",
-    "1742100209": "/mnt/F/Anno-Modding/Mod-Library/extended-agriculture-modules-kurila/farm_modules_kurila/data/config/export/main/asset/assets.xml"
+    "1010263": "data/config/export/main/asset/assets.xml"
   }
 }

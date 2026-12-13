@@ -1,6 +1,6 @@
 {
   "mod_id": "arctic_harbour_kurila",
-  "source_name": "arctic_harbour_kurila",
+  "source_name": "Arctic Harbour (Kurila)",
   "version": "1.1.4",
   "regions": {
     "Arctic": [
@@ -11,9 +11,9 @@
     ]
   },
   "provenance": {
-    "1500300098": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3216423/[Addon] Extended Arctic (Kurila)/arctic_harbour_kurila/data/config/export/main/asset/assets.xml",
-    "1500302816": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3216423/[Addon] Extended Arctic (Kurila)/arctic_harbour_kurila/data/config/export/main/asset/assets.xml",
-    "1500302817": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3216423/[Addon] Extended Arctic (Kurila)/arctic_harbour_kurila/data/config/export/main/asset/assets.xml",
-    "1500302818": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3216423/[Addon] Extended Arctic (Kurila)/arctic_harbour_kurila/data/config/export/main/asset/assets.xml"
+    "1500300098": "data/config/export/main/asset/assets.xml",
+    "1500302816": "data/config/export/main/asset/assets.xml",
+    "1500302817": "data/config/export/main/asset/assets.xml",
+    "1500302818": "data/config/export/main/asset/assets.xml"
   }
 }

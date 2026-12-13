@@ -1,6 +1,6 @@
 {
   "mod_id": "khobs_new_world_shipyard",
-  "source_name": "khobs_new_world_shipyard",
+  "source_name": "New World Steam Shipyard",
   "version": "1.0",
   "regions": {
     "Colony01": [
@@ -8,6 +8,6 @@
     ]
   },
   "provenance": {
-    "2143505003": "/mnt/F/Anno-Modding/Mod-Library/new-world-steam-shipyard/data/config/export/main/asset/assets.xml"
+    "2143505003": "data/config/export/main/asset/assets.xml"
   }
 }

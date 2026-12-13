@@ -1,16 +1,8 @@
 {
   "mod_id": "MAUG_Tagebau",
-  "source_name": "[MAUG]Tagebau",
+  "source_name": "[Maug] Der Tagebau_1.31",
   "version": "1.0.0.0",
   "regions": {
-    "Moderate": [
-      "531014",
-      "1310076",
-      "1310077",
-      "1310078",
-      "1310079",
-      "1310080"
-    ],
     "Colony01": [
       "2031000113",
       "2031000114",
@@ -19,21 +11,29 @@
       "2031000117",
       "2031000118",
       "2031000119"
+    ],
+    "Moderate": [
+      "531014",
+      "1310076",
+      "1310077",
+      "1310078",
+      "1310079",
+      "1310080"
     ]
   },
   "provenance": {
-    "531014": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/MAUG - Der Tagebau 1.31/mods/[Maug] Der Tagebau_1.31/data/config/export/main/asset/assets.xml",
-    "1310076": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/MAUG - Der Tagebau 1.31/mods/[Maug] Der Tagebau_1.31/data/config/export/main/asset/assets.xml",
-    "1310077": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/MAUG - Der Tagebau 1.31/mods/[Maug] Der Tagebau_1.31/data/config/export/main/asset/assets.xml",
-    "1310078": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/MAUG - Der Tagebau 1.31/mods/[Maug] Der Tagebau_1.31/data/config/export/main/asset/assets.xml",
-    "1310079": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/MAUG - Der Tagebau 1.31/mods/[Maug] Der Tagebau_1.31/data/config/export/main/asset/assets.xml",
-    "1310080": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/MAUG - Der Tagebau 1.31/mods/[Maug] Der Tagebau_1.31/data/config/export/main/asset/assets.xml",
-    "2031000113": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/MAUG - Der Tagebau 1.31/mods/[Maug] Der Tagebau_1.31/data/config/export/main/asset/assets.xml",
-    "2031000114": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/MAUG - Der Tagebau 1.31/mods/[Maug] Der Tagebau_1.31/data/config/export/main/asset/assets.xml",
-    "2031000115": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/MAUG - Der Tagebau 1.31/mods/[Maug] Der Tagebau_1.31/data/config/export/main/asset/assets.xml",
-    "2031000116": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/MAUG - Der Tagebau 1.31/mods/[Maug] Der Tagebau_1.31/data/config/export/main/asset/assets.xml",
-    "2031000117": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/MAUG - Der Tagebau 1.31/mods/[Maug] Der Tagebau_1.31/data/config/export/main/asset/assets.xml",
-    "2031000118": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/MAUG - Der Tagebau 1.31/mods/[Maug] Der Tagebau_1.31/data/config/export/main/asset/assets.xml",
-    "2031000119": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/MAUG - Der Tagebau 1.31/mods/[Maug] Der Tagebau_1.31/data/config/export/main/asset/assets.xml"
+    "531014": "data/config/export/main/asset/assets.xml",
+    "1310076": "data/config/export/main/asset/assets.xml",
+    "1310077": "data/config/export/main/asset/assets.xml",
+    "1310078": "data/config/export/main/asset/assets.xml",
+    "1310079": "data/config/export/main/asset/assets.xml",
+    "1310080": "data/config/export/main/asset/assets.xml",
+    "2031000113": "data/config/export/main/asset/assets.xml",
+    "2031000114": "data/config/export/main/asset/assets.xml",
+    "2031000115": "data/config/export/main/asset/assets.xml",
+    "2031000116": "data/config/export/main/asset/assets.xml",
+    "2031000117": "data/config/export/main/asset/assets.xml",
+    "2031000118": "data/config/export/main/asset/assets.xml",
+    "2031000119": "data/config/export/main/asset/assets.xml"
   }
 }

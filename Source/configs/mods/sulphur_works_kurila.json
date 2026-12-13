@@ -1,16 +1,8 @@
 {
   "mod_id": "sulphur_works_kurila",
-  "source_name": "sulphur_works_kurila",
+  "source_name": "Sulphur Works (Kurila)",
   "version": "2.2.3",
   "regions": {
-    "Moderate": [
-      "1500302570"
-    ],
-    "Colony01": [
-      "1500302351",
-      "1500302357",
-      "1500302358"
-    ],
     "Africa": [
       "1500302478"
     ],
@@ -19,11 +11,7 @@
     ]
   },
   "provenance": {
-    "1500302351": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3223558/[Addon] Production Works (Kurila)/sulphur_works_kurila/data/config/export/main/asset/assets.xml",
-    "1500302357": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3223558/[Addon] Production Works (Kurila)/sulphur_works_kurila/data/config/export/main/asset/assets.xml",
-    "1500302358": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3223558/[Addon] Production Works (Kurila)/sulphur_works_kurila/data/config/export/main/asset/assets.xml",
-    "1500302478": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3223558/[Addon] Production Works (Kurila)/sulphur_works_kurila/data/config/export/main/asset/assets.xml",
-    "1500302570": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3223558/[Addon] Production Works (Kurila)/sulphur_works_kurila/data/config/export/main/asset/assets.xml",
-    "1500303233": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3223558/[Addon] Production Works (Kurila)/sulphur_works_kurila/data/config/export/main/asset/assets.xml"
+    "1500302478": "data/config/export/main/asset/assets.xml",
+    "1500303233": "data/config/export/main/asset/assets.xml"
   }
 }

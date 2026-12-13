@@ -1,10 +1,9 @@
 {
   "mod_id": "jakob_power_plants",
-  "source_name": "jakob-power-plants",
+  "source_name": "Small Power Plants (Jakob)",
   "version": "2.9.17",
   "regions": {
     "Moderate": [
-      "1500010001",
       "1500010010",
       "1500010015",
       "1500010020",
@@ -14,12 +13,11 @@
     ]
   },
   "provenance": {
-    "1500010001": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3227009/[Addon] Industrial Cities (Jakob)/jakob-power-plants/data/config/export/main/asset/assets.xml",
-    "1500010010": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3227009/[Addon] Industrial Cities (Jakob)/jakob-power-plants/data/config/export/main/asset/assets.xml",
-    "1500010015": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3227009/[Addon] Industrial Cities (Jakob)/jakob-power-plants/data/config/export/main/asset/assets.xml",
-    "1500010020": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3227009/[Addon] Industrial Cities (Jakob)/jakob-power-plants/data/config/export/main/asset/assets.xml",
-    "1500010030": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3227009/[Addon] Industrial Cities (Jakob)/jakob-power-plants/data/config/export/main/asset/assets.xml",
-    "1500010033": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3227009/[Addon] Industrial Cities (Jakob)/jakob-power-plants/data/config/export/main/asset/assets.xml",
-    "1500010035": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3227009/[Addon] Industrial Cities (Jakob)/jakob-power-plants/data/config/export/main/asset/assets.xml"
+    "1500010010": "data/config/export/main/asset/assets.xml",
+    "1500010015": "data/config/export/main/asset/assets.xml",
+    "1500010020": "data/config/export/main/asset/assets.xml",
+    "1500010030": "data/config/export/main/asset/assets.xml",
+    "1500010033": "data/config/export/main/asset/assets.xml",
+    "1500010035": "data/config/export/main/asset/assets.xml"
   }
 }

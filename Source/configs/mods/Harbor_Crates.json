@@ -3,17 +3,17 @@
   "source_name": "Harbor Crates",
   "version": "1.0",
   "regions": {
-    "Moderate": [
+    "Africa": [
       "2031330040"
     ],
     "Colony01": [
       "2031330040"
     ],
-    "Africa": [
+    "Moderate": [
       "2031330040"
     ]
   },
   "provenance": {
-    "2031330040": "/mnt/F/Anno-Modding/Mod-Library/harbor-crates/data/config/export/main/asset/assets.xml"
+    "2031330040": "data/config/export/main/asset/assets.xml"
   }
 }

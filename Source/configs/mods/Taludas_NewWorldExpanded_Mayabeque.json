@@ -1,6 +1,6 @@
 {
   "mod_id": "Taludas_NewWorldExpanded_Mayabeque",
-  "source_name": "Taludas_NewWorldExpanded_Mayabeque",
+  "source_name": "Colossus of the New World: Finding Mayabeque (Taludas)",
   "version": "1.0.16",
   "regions": {
     "Colony01": [
@@ -10,8 +10,8 @@
     ]
   },
   "provenance": {
-    "1999003391": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3529960/[Map] Colossus of the New World (Taludas)/data/config/export/main/asset/assets.xml",
-    "1999003393": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3529960/[Map] Colossus of the New World (Taludas)/data/config/export/main/asset/assets.xml",
-    "1999003396": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3529960/[Map] Colossus of the New World (Taludas)/data/config/export/main/asset/assets.xml"
+    "1999003391": "data/config/export/main/asset/assets.xml",
+    "1999003393": "data/config/export/main/asset/assets.xml",
+    "1999003396": "data/config/export/main/asset/assets.xml"
   }
 }

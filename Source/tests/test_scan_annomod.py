@@ -251,7 +251,10 @@ def test_long_relpaths_never_collide_in_cache(tmp_path):
 
 
 def test_cached_annomod_identity_does_not_spawn_process(tmp_path, monkeypatch):
-    identity = json.loads((scan.DEFAULT_CACHE / "_annomod_identity.json").read_text())
+    identity_path = scan.DEFAULT_CACHE / "_annomod_identity.json"
+    if not identity_path.is_file():
+        pytest.skip("annomod identity cache is absent; this test does not create it")
+    identity = json.loads(identity_path.read_text())
     (tmp_path / "_annomod_identity.json").write_text(json.dumps(identity))
     monkeypatch.setattr(scan.subprocess, "run", lambda *a, **k: pytest.fail("annomod process started"))
     assert scan.annomod_identity(scan.DEFAULT_ANNOMOD, tmp_path)["version"].startswith("annomod 3.3.0")

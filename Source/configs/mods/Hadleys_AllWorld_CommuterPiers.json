@@ -1,21 +1,21 @@
 {
   "mod_id": "Hadleys_AllWorld_CommuterPiers",
-  "source_name": "Hadleys_AllWorld_CommuterPiers",
+  "source_name": "[Hadleys] Commuter Piers - All Worlds (Vanilla models)",
   "version": "2.0.3",
   "regions": {
-    "Colony01": [
-      "2000999602"
+    "Africa": [
+      "2000999603"
     ],
     "Arctic": [
       "2000999601"
     ],
-    "Africa": [
-      "2000999603"
+    "Colony01": [
+      "2000999602"
     ]
   },
   "provenance": {
-    "2000999601": "/mnt/F/Anno-Modding/Mod-Library/hadleys-das-pendlernetzwerk/data/config/export/main/asset/assets.xml",
-    "2000999602": "/mnt/F/Anno-Modding/Mod-Library/hadleys-das-pendlernetzwerk/data/config/export/main/asset/assets.xml",
-    "2000999603": "/mnt/F/Anno-Modding/Mod-Library/hadleys-das-pendlernetzwerk/data/config/export/main/asset/assets.xml"
+    "2000999601": "data/config/export/main/asset/assets.xml",
+    "2000999602": "data/config/export/main/asset/assets.xml",
+    "2000999603": "data/config/export/main/asset/assets.xml"
   }
 }

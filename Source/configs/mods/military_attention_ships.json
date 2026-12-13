@@ -1,6 +1,6 @@
 {
   "mod_id": "military_attention_ships",
-  "source_name": "military_attention_ships",
+  "source_name": "Military Attention - Ships",
   "version": "1.37",
   "regions": {
     "Moderate": [
@@ -8,6 +8,6 @@
     ]
   },
   "provenance": {
-    "1742100663": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/4120037/[Ships] Military Attention - Ships/data/hier0nimus/buildings/assets.include.xml"
+    "1742100663": "data/hier0nimus/buildings/assets.include.xml"
   }
 }

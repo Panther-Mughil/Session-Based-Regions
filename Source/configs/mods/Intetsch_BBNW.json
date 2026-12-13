@@ -1,6 +1,6 @@
 {
   "mod_id": "Intetsch_BBNW",
-  "source_name": "Intetsch_BBNW",
+  "source_name": "Big Betty New World",
   "version": "1.0",
   "regions": {
     "Colony01": [
@@ -8,6 +8,6 @@
     ]
   },
   "provenance": {
-    "1400201001": "/mnt/F/Anno-Modding/Mod-Library/big-betty-in-new-world/data/config/export/main/asset/assets.xml"
+    "1400201001": "data/config/export/main/asset/assets.xml"
   }
 }

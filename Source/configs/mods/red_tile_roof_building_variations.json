@@ -1,6 +1,6 @@
 {
   "mod_id": "red_tile_roof_building_variations",
-  "source_name": "red_tile_roof_building_variations",
+  "source_name": "Red Tile Roof Building Variations",
   "version": "1.11",
   "regions": {
     "Moderate": [
@@ -9,7 +9,7 @@
     ]
   },
   "provenance": {
-    "101037221": "/mnt/F/Anno-Modding/Mod-Library/red-tile-roof-building-variations/data/config/export/main/asset/assets.xml",
-    "101037222": "/mnt/F/Anno-Modding/Mod-Library/red-tile-roof-building-variations/data/config/export/main/asset/assets.xml"
+    "101037221": "data/config/export/main/asset/assets.xml",
+    "101037222": "data/config/export/main/asset/assets.xml"
   }
 }

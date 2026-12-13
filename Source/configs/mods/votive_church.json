@@ -1,16 +1,16 @@
 {
   "mod_id": "votive_church",
-  "source_name": "votive_church",
+  "source_name": "Votive Church",
   "version": "1.2",
   "regions": {
-    "Moderate": [
+    "Africa": [
       "1453238000"
     ],
-    "Africa": [
+    "Moderate": [
       "1453238000"
     ]
   },
   "provenance": {
-    "1453238000": "/mnt/F/Anno-Modding/Mod-Library/votive-church/data/config/export/main/asset/assets.xml"
+    "1453238000": "data/config/export/main/asset/assets.xml"
   }
 }

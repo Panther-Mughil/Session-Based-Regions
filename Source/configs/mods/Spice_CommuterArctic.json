@@ -1,6 +1,6 @@
 {
   "mod_id": "Spice_CommuterArctic",
-  "source_name": "Spice_CommuterArctic",
+  "source_name": "Commuter pier for the Arctic",
   "version": "1.1.2",
   "regions": {
     "Arctic": [
@@ -8,6 +8,6 @@
     ]
   },
   "provenance": {
-    "8857105": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3210571/[Gameplay] Commuter pier for Arctic/data/config/export/main/asset/assets.xml"
+    "8857105": "data/config/export/main/asset/assets.xml"
   }
 }

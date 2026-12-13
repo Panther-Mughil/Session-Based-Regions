@@ -1,16 +1,16 @@
 {
   "mod_id": "city_hall",
-  "source_name": "city_hall",
+  "source_name": "City Hall",
   "version": "1.1",
   "regions": {
-    "Moderate": [
+    "Colony01": [
       "1453239050"
     ],
-    "Colony01": [
+    "Moderate": [
       "1453239050"
     ]
   },
   "provenance": {
-    "1453239050": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3551833/[Gameplay] City Hall GU16/data/config/export/main/asset/assets.xml"
+    "1453239050": "data/config/export/main/asset/assets.xml"
   }
 }

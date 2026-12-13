@@ -1,6 +1,6 @@
 {
   "mod_id": "WalGier_Hafengebiet_Enbesa",
-  "source_name": "WalGier_Hafengebiet_Enbesa",
+  "source_name": "Harbour area Enbesa",
   "version": "2.0",
   "regions": {
     "Africa": [
@@ -22,20 +22,20 @@
     ]
   },
   "provenance": {
-    "8877563": "/mnt/F/Anno-Modding/Mod-Library/harbor-area-enbesa/data/config/export/main/asset/assets.xml",
-    "8877701": "/mnt/F/Anno-Modding/Mod-Library/harbor-area-enbesa/data/config/export/main/asset/assets.xml",
-    "8877703": "/mnt/F/Anno-Modding/Mod-Library/harbor-area-enbesa/data/config/export/main/asset/assets.xml",
-    "8877704": "/mnt/F/Anno-Modding/Mod-Library/harbor-area-enbesa/data/config/export/main/asset/assets.xml",
-    "8877706": "/mnt/F/Anno-Modding/Mod-Library/harbor-area-enbesa/data/config/export/main/asset/assets.xml",
-    "8877707": "/mnt/F/Anno-Modding/Mod-Library/harbor-area-enbesa/data/config/export/main/asset/assets.xml",
-    "8877708": "/mnt/F/Anno-Modding/Mod-Library/harbor-area-enbesa/data/config/export/main/asset/assets.xml",
-    "8877709": "/mnt/F/Anno-Modding/Mod-Library/harbor-area-enbesa/data/config/export/main/asset/assets.xml",
-    "8877710": "/mnt/F/Anno-Modding/Mod-Library/harbor-area-enbesa/data/config/export/main/asset/assets.xml",
-    "8877714": "/mnt/F/Anno-Modding/Mod-Library/harbor-area-enbesa/data/config/export/main/asset/assets.xml",
-    "8877717": "/mnt/F/Anno-Modding/Mod-Library/harbor-area-enbesa/data/config/export/main/asset/assets.xml",
-    "8877718": "/mnt/F/Anno-Modding/Mod-Library/harbor-area-enbesa/data/config/export/main/asset/assets.xml",
-    "8877722": "/mnt/F/Anno-Modding/Mod-Library/harbor-area-enbesa/data/config/export/main/asset/assets.xml",
-    "8877789": "/mnt/F/Anno-Modding/Mod-Library/harbor-area-enbesa/data/config/export/main/asset/assets.xml",
-    "8877936": "/mnt/F/Anno-Modding/Mod-Library/harbor-area-enbesa/data/config/export/main/asset/assets.xml"
+    "8877563": "data/config/export/main/asset/assets.xml",
+    "8877701": "data/config/export/main/asset/assets.xml",
+    "8877703": "data/config/export/main/asset/assets.xml",
+    "8877704": "data/config/export/main/asset/assets.xml",
+    "8877706": "data/config/export/main/asset/assets.xml",
+    "8877707": "data/config/export/main/asset/assets.xml",
+    "8877708": "data/config/export/main/asset/assets.xml",
+    "8877709": "data/config/export/main/asset/assets.xml",
+    "8877710": "data/config/export/main/asset/assets.xml",
+    "8877714": "data/config/export/main/asset/assets.xml",
+    "8877717": "data/config/export/main/asset/assets.xml",
+    "8877718": "data/config/export/main/asset/assets.xml",
+    "8877722": "data/config/export/main/asset/assets.xml",
+    "8877789": "data/config/export/main/asset/assets.xml",
+    "8877936": "data/config/export/main/asset/assets.xml"
   }
 }

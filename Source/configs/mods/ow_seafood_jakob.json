@@ -1,13 +1,15 @@
 {
   "mod_id": "ow_seafood_jakob",
-  "source_name": "ow-seafood-jakob",
+  "source_name": "OW Seafood (Jakob)",
   "version": "1.0.2",
   "regions": {
     "Moderate": [
+      "1500010114",
       "1500011554"
     ]
   },
   "provenance": {
-    "1500011554": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3227009/[Addon] Industrial Cities (Jakob)/ow-seafood-jakob/data/config/export/main/asset/assets.xml"
+    "1500010114": "data/config/export/main/asset/assets.xml",
+    "1500011554": "data/config/export/main/asset/assets.xml"
   }
 }

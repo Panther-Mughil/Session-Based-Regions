@@ -1,15 +1,8 @@
 {
   "mod_id": "enbesa_orchards_kurila",
-  "source_name": "enbesa_orchards_kurila",
+  "source_name": "Enbesa Orchards (Kurila)",
   "version": "1.4",
   "regions": {
-    "Colony01": [
-      "1337472516",
-      "1337472607",
-      "1337472608",
-      "1337472609",
-      "1337472610"
-    ],
     "Africa": [
       "133003",
       "133026",
@@ -29,20 +22,20 @@
     ]
   },
   "provenance": {
-    "133003": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3216484/[Addon] Extended Enbesa (Kurila)/enbesa_orchards_kurila/data/config/export/main/asset/assets.xml",
-    "133026": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3216484/[Addon] Extended Enbesa (Kurila)/enbesa_orchards_kurila/data/config/export/main/asset/assets.xml",
-    "133027": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3216484/[Addon] Extended Enbesa (Kurila)/enbesa_orchards_kurila/data/config/export/main/asset/assets.xml",
-    "133886": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3216484/[Addon] Extended Enbesa (Kurila)/enbesa_orchards_kurila/data/config/export/main/asset/assets.xml",
-    "1337472516": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3216484/[Addon] Extended Enbesa (Kurila)/enbesa_orchards_kurila/data/config/export/main/asset/assets.xml",
-    "1337472607": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3216484/[Addon] Extended Enbesa (Kurila)/enbesa_orchards_kurila/data/config/export/main/asset/assets.xml",
-    "1337472608": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3216484/[Addon] Extended Enbesa (Kurila)/enbesa_orchards_kurila/data/config/export/main/asset/assets.xml",
-    "1337472609": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3216484/[Addon] Extended Enbesa (Kurila)/enbesa_orchards_kurila/data/config/export/main/asset/assets.xml",
-    "1337472610": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3216484/[Addon] Extended Enbesa (Kurila)/enbesa_orchards_kurila/data/config/export/main/asset/assets.xml",
-    "1500302770": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3216484/[Addon] Extended Enbesa (Kurila)/enbesa_orchards_kurila/data/config/export/main/asset/assets.xml",
-    "1500302774": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3216484/[Addon] Extended Enbesa (Kurila)/enbesa_orchards_kurila/data/config/export/main/asset/assets.xml",
-    "1500302776": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3216484/[Addon] Extended Enbesa (Kurila)/enbesa_orchards_kurila/data/config/export/main/asset/assets.xml",
-    "1500302777": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3216484/[Addon] Extended Enbesa (Kurila)/enbesa_orchards_kurila/data/config/export/main/asset/assets.xml",
-    "1500302779": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3216484/[Addon] Extended Enbesa (Kurila)/enbesa_orchards_kurila/data/config/export/main/asset/assets.xml",
-    "1999002241": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3216484/[Addon] Extended Enbesa (Kurila)/enbesa_orchards_kurila/data/config/export/main/asset/assets.xml"
+    "133003": "data/config/export/main/asset/assets.xml",
+    "133026": "data/config/export/main/asset/assets.xml",
+    "133027": "data/config/export/main/asset/assets.xml",
+    "133886": "data/config/export/main/asset/assets.xml",
+    "1337472516": "data/config/export/main/asset/assets.xml",
+    "1337472607": "data/config/export/main/asset/assets.xml",
+    "1337472608": "data/config/export/main/asset/assets.xml",
+    "1337472609": "data/config/export/main/asset/assets.xml",
+    "1337472610": "data/config/export/main/asset/assets.xml",
+    "1500302770": "data/config/export/main/asset/assets.xml",
+    "1500302774": "data/config/export/main/asset/assets.xml",
+    "1500302776": "data/config/export/main/asset/assets.xml",
+    "1500302777": "data/config/export/main/asset/assets.xml",
+    "1500302779": "data/config/export/main/asset/assets.xml",
+    "1999002241": "data/config/export/main/asset/assets.xml"
   }
 }

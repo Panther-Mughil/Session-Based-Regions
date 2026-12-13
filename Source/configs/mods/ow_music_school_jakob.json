@@ -1,6 +1,6 @@
 {
   "mod_id": "ow_music_school_jakob",
-  "source_name": "ow-music-school-jakob",
+  "source_name": "Music School (Jakob)",
   "version": "1.0.1",
   "regions": {
     "Moderate": [
@@ -8,6 +8,6 @@
     ]
   },
   "provenance": {
-    "1500010800": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3227009/[Addon] Industrial Cities (Jakob)/ow-music-school-jakob/data/config/export/main/asset/assets.xml"
+    "1500010800": "data/config/export/main/asset/assets.xml"
   }
 }

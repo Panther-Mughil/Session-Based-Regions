@@ -1,6 +1,6 @@
 {
   "mod_id": "Spice_CommuterAfrica",
-  "source_name": "Spice_CommuterAfrica",
+  "source_name": "Commuter pier for Enbesa",
   "version": "1.1.2",
   "regions": {
     "Africa": [
@@ -8,6 +8,6 @@
     ]
   },
   "provenance": {
-    "1440133001": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3210573/[Gameplay] Commuter pier for Enbesa/data/config/export/main/asset/assets.xml"
+    "1440133001": "data/config/export/main/asset/assets.xml"
   }
 }

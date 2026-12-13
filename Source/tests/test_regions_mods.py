@@ -26,12 +26,12 @@ MODS = ROOT / "configs" / "mods"
 SESSIONS = ROOT / "configs" / "sessions"
 OUT = ROOT.parent / "Mod"
 MENU_TOTALS = {
-    "Moderate": 1850,
-    "Colony01": 833,
-    "Arctic": 415,
-    "Africa": 685,
-    "Mod2": 291,
-    "Mod3": 127,
+    "Moderate": 1636,
+    "Colony01": 832,
+    "Arctic": 412,
+    "Africa": 900,
+    "Mod2": 295,
+    "Mod3": 111,
 }
 
 
@@ -71,10 +71,10 @@ class RegionFilesTest(unittest.TestCase):
             self.assertIs(entry["menu_items_complete"], True)
 
     def test_base_items_match_the_imported_presets(self):
-        self.assertEqual(len(region_file("Moderate")["base_items"]), 150)
+        self.assertEqual(len(region_file("Moderate")["base_items"]), 159)
         self.assertEqual(len(region_file("Colony01")["base_items"]), 123)
-        self.assertEqual(len(region_file("Arctic")["base_items"]), 36)
-        self.assertEqual(len(region_file("Africa")["base_items"]), 65)
+        self.assertEqual(len(region_file("Arctic")["base_items"]), 45)
+        self.assertEqual(len(region_file("Africa")["base_items"]), 196)
         self.assertEqual(region_file("Mod2")["base_items"], [])
         self.assertEqual(region_file("Mod3")["base_items"], [])
 
@@ -87,99 +87,42 @@ class RegionFilesTest(unittest.TestCase):
 
 class ModsFilesTest(unittest.TestCase):
     def test_one_file_per_source_mod(self):
-        ids = {
+        import re
+
+        actual = {
             json.loads(path.read_text(encoding="utf-8"))["mod_id"]
             for path in MODS.glob("*.json")
         }
-        self.assertEqual(
-            ids,
-            {
-                'A_World_of_flavours', 'Archibalds_Castle', 'Arktis_Ornamente', 'Automotive_Industry',
-                'Bank_Branch', 'BigBettyOnWater', 'Buildable_Monument', 'Cattle_Needs_to_be_butchered',
-                'City_Cobbler_aw', 'Clarks_Tailoring', 'Desalination', 'Different_powerplants',
-                'DiploActions_Serp', 'DiplomacyExpansionSabotage_Serp', 'Drakkam_new_population_Merchants', 'Early_Research_more_Serp',
-                'FamTaubeLexy_NewWorldHotels', 'Farmer_School', 'Fe_Be_Ce_MU', 'Fire_Station_MU',
-                'Fishboss_Metropolic', 'Fishboss_Oldtown', 'Flavours_and_spices_Vol_1_A_southern_delight', 'Gameplay_02_Combat_Overhaul_AI',
-                'Gameplay_Nitraria_A_saltpeter_story', 'Gas_Fracking_NW_Mortimer', 'Gas_Fracking_OW_Mortimer', 'Gas_Fuel_ENB_Mortimer',
-                'Gas_Fuel_NW_Mortimer', 'Gas_Fuel_OW_Mortimer', 'GoldOreMine_OW', 'Green_Energy',
-                'Hackner_ArcticAirshipPlatformEnhanced', 'Hackner_EnbesaMailIntegration', 'Hadleys_AllWorld_CommuterPiers', 'Hadleys_Hafenkraftwerke',
-                'Harbor_Crates', 'Historic_Harbour', 'Hospital_MU', 'Immigrants_And_Their_Fields_MU',
-                'Imperio_Handelskammer', 'Imperio_Schiffswerft_2_0', 'IndustrializedLowTierProduction', 'Intetsch_BBNW',
-                'Intetsch_LubricantneuOW', 'JDG_02_build_on_the_water', 'JDG_02_where_is_my_bus', 'JDG_06_quay_system_fc',
-                'JDG_06_quay_system_fc_2', 'LandDepot_Serp', 'Landflak', 'Lux_et_Industria',
-                'MAUG_Tagebau', 'MP_Fertilizer_OW_Enbesa', 'Marble_Slabs_Drakkam', 'Marketplaces_MU',
-                'Maug_Das_Windkraftwerk', 'Maug_Lehmgruben_bebauen', 'Maug_Mod_1800_1_55', 'Maug_Mod_1800_Arktis_1_35',
-                'Maug_Mod_1800_Arktis_Pendlerflughafen_1_01', 'Maug_Mod_1800_Atomkraftwerk_1_12', 'Maug_Mod_1800_Baumaterial_NW_1_01', 'Maug_Mod_1800_Enbeas_1_02',
-                'Maug_Mod_1800_Plastik_glasses_1_0', 'Maug_Mod_1800_Zusatzliche_Produktionsgebaude_1_4', 'Maug_Mod_1800_kraftwerke_1_31', 'Maug_Mod_1800_more_Oilstationen_1_21',
-                'Maug_Mod_1800_zierbuildings_1_90', 'Mayan_Treasures', 'More_Oilstations', 'Mugges_Missing_Ornaments',
-                'NewHorizons', 'NewWorldDocklands', 'Newspaper_Printing_Company_AW', 'Old_Jacks_Rum',
-                'Old_World_Cathedral', 'OrchardRework', 'PamboS_ConcreteStreet', 'Pet_Needs_For_Residents',
-                'Police_Station_MU', 'Rails_Related_MU', 'RickyTaludas_OWHacienda', 'Rockefellers_Dream_MU',
-                'Sabotage_Serp', 'School_New_World', 'Skyline_New_Era_MU', 'Small_Socket_Buildings_schwubbe',
-                'Spice_AIShipyard', 'Spice_ArcticVariableResources', 'Spice_Cargostorage', 'Spice_CommuterAfrica',
-                'Spice_CommuterArctic', 'Spice_CommuterNewWorld', 'Spice_Docklands', 'Spice_Harborlife',
-                'Spice_OilPier', 'Spice_Palace', 'Streets_Related_MU', 'Streets_Unified',
-                'TaludasKurilaLordys_TrueJamExperience', 'Taludas_ArcticZoo', 'Taludas_ArtistasNeedTouristBuildings', 'Taludas_CoffeeTobaccoEnbesa_modio',
-                'Taludas_ForestGlass', 'Taludas_HighLifeSouvenirs', 'Taludas_NewWorldExpanded_Mayabeque', 'Taludas_TheWholesomeHaciendaHaul',
-                'Taludas_VanillaRiverSlotBuildingsNW', 'Taludas_VanillaRiverSlotBuildingsOW', 'Taludas_ZooMuseumBotanicalGardenInEnbesa', 'Taludas_sharedproduction_avocados',
-                'Tisogno_AnnoArts', 'Tisogno_FunnyShips', 'Tisogno_GarbageCollection', 'Tisogno_Headquarter',
-                'Tisogno_Munchausen', 'Tisogno_WateringEnbesa', 'Tourists_Alternativ_Buildings_MU', 'Townhall_Monument',
-                'Trainstations_Hotels', 'WalGier_Hafengebiet_Enbesa', 'Walnut_Workshop', 'Worlds_New_Depots_MU',
-                'Xobra_More_Socket_Buildings', 'ancient_shores', 'arctic_fish_smokery_kurila', 'arctic_fishery_kurila',
-                'arctic_harbour_kurila', 'arctic_harbourmaster_kurila', 'arctic_heater_upgrade_kurila', 'arctic_husky_sled_revision_kurila',
-                'arctic_mine_menu_kurila', 'arctic_repair_crane_kurila', 'arctic_ropes_kurila', 'biscuit_works_kurila',
-                'black_tea', 'bourse', 'bread_works_kurila', 'buildable_residences',
-                'cable_works_kurila', 'central_hall', 'cheese_works_kurila', 'chemical_works_kurila',
-                'chocolate_works_kurila', 'city_bakery_aw', 'city_butcher', 'city_hall',
-                'cloth_works_kurila', 'coffee_works_kurila', 'diagonal_harbor', 'districts_dev_spike',
-                'dockland_speed_kurila', 'drink_works_1_kurila', 'drink_works_2_kurila', 'dynamite_storage_kurila',
-                'early_game_kurila', 'electricity_for_new_horizons', 'enbesa_bakery_kurila', 'enbesa_car_station_kurila',
-                'enbesa_cheese_dairy_kurila', 'enbesa_food_works_kurila', 'enbesa_incense_kurila', 'enbesa_orchards_kurila',
-                'enbesa_ropes_kurila', 'farm_modules_kurila', 'fertiliser_works_kurila', 'fish_oil_plus',
-                'gas_works', 'glass_works_kurila', 'goulash_works_kurila', 'grand_monuments',
-                'gymnasium_school', 'hadley_hafenmagazine_all_regions', 'hadley_zentralmagazin_aw_nw_ar_en', 'harbour_service_overhaul_kurila',
-                'horai_barrels_kurila', 'horai_mail_integration_kurila', 'horai_ropes_kurila', 'horai_salt_kurila',
-                'horai_schnapps_kurila', 'horai_soap_kurila', 'horai_tools_kurila', 'husky_sled_revision_kurila',
-                'industrial_site_trains_and_rails', 'industrial_sites', 'industrial_sites_quarries', 'industrial_sites_workshops',
-                'jakob_Nates_Windmill', 'jakob_alternative_needs', 'jakob_biogas', 'jakob_city_variations',
-                'jakob_compact_menus', 'jakob_diagonal_residences', 'jakob_docklands_gate', 'jakob_industrial_cities',
-                'jakob_modular_factories', 'jakob_new_world_cities', 'jakob_pescatarians', 'jakob_power_plants',
-                'jakob_small_post', 'jakob_terraced_houses', 'jewelry_works_kurila', 'job_advertisements_kurila',
-                'khobs_new_world_shipyard', 'khobs_nw_downtown', 'land_quay_street_kurila', 'lion053_Enbesa_Tourism',
-                'lion053_Local_Department_Variation_Knights_Castle', 'lion053_Safari_to_Old_Enbesa', 'lion053_downtown', 'lion053_ow_chapels',
-                'lion053_ow_chocolate_production', 'lion053_paper_mill_ow', 'liqueur_recipes_kurila', 'merge_tabs_jakob',
-                'military_attention', 'military_attention_legendary_ai', 'military_attention_pirates', 'military_attention_ships',
-                'mod_adjustments_early_game_kurila', 'mod_adjustments_extended_enbesa_kurila', 'mod_adjustments_new_docklands_kurila', 'mod_adjustments_production_works_kurila',
-                'municipal_theatre', 'music_to_my_ears', 'national_civic_hall', 'natoncy_return_to_the_orient',
-                'new_world_cathedral', 'new_world_seat_of_power', 'nw_ropes_kurila', 'nw_steel_beams',
-                'open_pit_mines', 'orchards_kurila', 'ow_cheese_jakob', 'ow_commercial_jakob',
-                'ow_music_school_jakob', 'ow_orchard_list_kurila', 'ow_ropes_jakob', 'ow_sardines_jakob',
-                'ow_seafood_jakob', 'ow_suits_jakob', 'ow_tea_jakob', 'pineapple_luxury_good',
-                'post_offices', 'public_service_overhaul_kurila', 'queens_clocktower', 'red_tile_roof_building_variations',
-                'sandwich_recipes_kurila', 'sausage_works_kurila', 'shared_DifficultySettings_Serp', 'shared_beer_brewery_kurila',
-                'shared_chrome_mine_kurila', 'shared_freight_import_caoutchouc', 'shared_goods_gunpowder', 'shared_lubricant_works_kurila',
-                'shared_schnapps_kurila', 'shared_small_elevator_factory_lion053', 'shared_steam_boiler_khobs', 'shared_strategic_harbour',
-                'shared_wanza_sawmill_kurila', 'smoked_fish_recipes_kurila', 'soap_works_kurila', 'sternwarte',
-                'subway_network_lion053', 'sulphur_works_kurila', 'swiss_food', 'tanning_works_kurila',
-                'tool_integration_kurila', 'uraniummine', 'votive_church', 'war_effort',
-                'white_and_cold', 'woodworking_kurila', 'work_horse_stables',
-            },
-        )
+        frozen = MODS.parent.parent / "menu_scanner_out" / "final_frozen_workers_a" / "mods"
+        expected = {"Streets_Unified"}
+        for path in frozen.glob("*.json"):
+            row = json.loads(path.read_text(encoding="utf-8"))
+            contributes = any(
+                (set(delta.get("added", [])) | set(delta.get("categories_attached", [])))
+                - (set(delta.get("removed", [])) | set(delta.get("categories_detached", [])))
+                for delta in row.get("changes", {}).get("regions", {}).values()
+            )
+            if contributes:
+                mod_id = re.sub(r"[^A-Za-z0-9_]+", "_", row["mod_id"].strip()).strip("_") or "mod"
+                expected.add(mod_id)
+        self.assertEqual(actual, expected)
 
     def test_defining_mods_carry_their_own_region_and_base_insertions(self):
         # The cross-region point: NewHorizons fills Mod2 and also inserts into
         # Moderate; Return to the Orient fills Mod3 and inserts into the base
         # regions.
         new_horizons = json.loads(
-            (MODS / "NewHorizons.json").read_text(encoding="utf-8"))
-        self.assertEqual(len(new_horizons["regions"]["Mod2"]), 188)
-        self.assertEqual(len(new_horizons["regions"]["Moderate"]), 103)
+            (MODS / "new_horizons_buildmenu.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(new_horizons["regions"]["Mod2"]), 104)
+        self.assertEqual(len(new_horizons["regions"]["Moderate"]), 13)
         orient = json.loads(
             (MODS / "natoncy_return_to_the_orient.json").read_text(
                 encoding="utf-8"))
-        self.assertEqual(len(orient["regions"]["Mod3"]), 126)
-        for key in ("Moderate", "Colony01", "Arctic", "Africa", "Mod2"):
-            self.assertIn(key, orient["regions"])
+        self.assertEqual(len(orient["regions"]["Mod3"]), 110)
+        self.assertEqual(
+            set(orient["regions"]),
+            {"Africa", "Arctic", "Colony01", "Mod3", "Moderate"},
+        )
 
     def test_the_mods_merge_reproduces_every_menu(self):
         data = generate.load_registry_data(REGISTRY)
@@ -265,17 +208,17 @@ class MergeTest(unittest.TestCase):
     def test_removing_a_mod_file_drops_its_items(self):
         # One NewHorizons GUID in Mod2 and one in Moderate.
         item = json.loads(
-            (MODS / "NewHorizons.json").read_text(encoding="utf-8"))["regions"]["Mod2"][0]
+            (MODS / "new_horizons_buildmenu.json").read_text(encoding="utf-8"))["regions"]["Mod2"][0]
         base_item = None
         new_horizons = json.loads(
-            (MODS / "NewHorizons.json").read_text(encoding="utf-8"))
+            (MODS / "new_horizons_buildmenu.json").read_text(encoding="utf-8"))
         if new_horizons["regions"].get("Moderate"):
             base_item = new_horizons["regions"]["Moderate"][0]
         with tempfile.TemporaryDirectory() as tmp:
             root = temp_tree(tmp)
             before = generate.load_registry_data(root / "registry.json")
             self.assertIn(item, before["regions"]["Mod2"]["menu_items"])
-            (root / "mods" / "NewHorizons.json").unlink()
+            (root / "mods" / "new_horizons_buildmenu.json").unlink()
             after = generate.load_registry_data(root / "registry.json")
             self.assertNotIn(item, after["regions"]["Mod2"]["menu_items"])
             if base_item is not None:

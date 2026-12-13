@@ -1,25 +1,29 @@
 {
   "mod_id": "JDG_06_quay_system_fc_2",
-  "source_name": "JDG_06_quay_system_fc_2",
+  "source_name": "Quay System Full Corners",
   "version": "2.2.1",
   "regions": {
-    "Moderate": [
-      "1500303270"
-    ],
-    "Colony01": [
-      "1500303271"
+    "Africa": [
+      "1500303272"
     ],
     "Arctic": [
       "1500303273"
     ],
-    "Africa": [
-      "1500303272"
+    "Colony01": [
+      "1500303271"
+    ],
+    "Mod2": [
+      "1500303282"
+    ],
+    "Moderate": [
+      "1500303270"
     ]
   },
   "provenance": {
-    "1500303270": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3216423/[Addon] Extended Arctic (Kurila)/JDG_06_quay_system_fc_2/data/config/export/main/asset/assets.xml",
-    "1500303271": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3216423/[Addon] Extended Arctic (Kurila)/JDG_06_quay_system_fc_2/data/config/export/main/asset/assets.xml",
-    "1500303272": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3216423/[Addon] Extended Arctic (Kurila)/JDG_06_quay_system_fc_2/data/config/export/main/asset/assets.xml",
-    "1500303273": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3216423/[Addon] Extended Arctic (Kurila)/JDG_06_quay_system_fc_2/data/config/export/main/asset/assets.xml"
+    "1500303270": "data/config/export/main/asset/assets.xml",
+    "1500303271": "data/config/export/main/asset/assets.xml",
+    "1500303272": "data/config/export/main/asset/assets.xml",
+    "1500303273": "data/config/export/main/asset/assets.xml",
+    "1500303282": "data/config/export/main/asset/assets.xml"
   }
 }

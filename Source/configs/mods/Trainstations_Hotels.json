@@ -1,6 +1,6 @@
 {
   "mod_id": "Trainstations_Hotels",
-  "source_name": "Trainstations_Hotels",
+  "source_name": "Trainstations & Hotels",
   "version": "2.2.1",
   "regions": {
     "Moderate": [
@@ -14,12 +14,12 @@
     ]
   },
   "provenance": {
-    "850009": "/mnt/F/Anno-Modding/Mod-Library/trainstations-and-amp-hotels/data/config/export/main/asset/assets.xml",
-    "850010": "/mnt/F/Anno-Modding/Mod-Library/trainstations-and-amp-hotels/data/config/export/main/asset/assets.xml",
-    "850030": "/mnt/F/Anno-Modding/Mod-Library/trainstations-and-amp-hotels/data/config/export/main/asset/assets.xml",
-    "850042": "/mnt/F/Anno-Modding/Mod-Library/trainstations-and-amp-hotels/data/config/export/main/asset/assets.xml",
-    "850113": "/mnt/F/Anno-Modding/Mod-Library/trainstations-and-amp-hotels/data/config/export/main/asset/assets.xml",
-    "850114": "/mnt/F/Anno-Modding/Mod-Library/trainstations-and-amp-hotels/data/config/export/main/asset/assets.xml",
-    "859982": "/mnt/F/Anno-Modding/Mod-Library/trainstations-and-amp-hotels/data/config/export/main/asset/assets.xml"
+    "850009": "data/config/export/main/asset/assets.xml",
+    "850010": "data/config/export/main/asset/assets.xml",
+    "850030": "data/config/export/main/asset/assets.xml",
+    "850042": "data/config/export/main/asset/assets.xml",
+    "850113": "data/config/export/main/asset/assets.xml",
+    "850114": "data/config/export/main/asset/assets.xml",
+    "859982": "data/config/export/main/asset/assets.xml"
   }
 }

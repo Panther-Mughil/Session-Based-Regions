@@ -1,6 +1,6 @@
 {
   "mod_id": "Gas_Fuel_ENB_Mortimer",
-  "source_name": "Gas_Fuel_ENB_Mortimer",
+  "source_name": "Gas Fuel Station ENB",
   "version": "1.2.0",
   "regions": {
     "Africa": [
@@ -8,6 +8,6 @@
     ]
   },
   "provenance": {
-    "1400000207": "/mnt/F/Anno-Modding/Mod-Library/fuel-station-gas-enbesa/data/config/export/main/asset/assets.xml"
+    "1400000207": "data/config/export/main/asset/assets.xml"
   }
 }

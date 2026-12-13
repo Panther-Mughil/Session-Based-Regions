@@ -1,6 +1,6 @@
 {
   "mod_id": "Spice_Docklands",
-  "source_name": "Spice_Docklands",
+  "source_name": "Ornamental Docklands",
   "version": "1.1.2",
   "regions": {
     "Moderate": [
@@ -15,13 +15,13 @@
     ]
   },
   "provenance": {
-    "1440134031": "/mnt/F/Anno-Modding/Mod-Library/ornamental-docklands-spice-it-up/data/config/export/main/asset/assets.xml",
-    "1440134032": "/mnt/F/Anno-Modding/Mod-Library/ornamental-docklands-spice-it-up/data/config/export/main/asset/assets.xml",
-    "1440134033": "/mnt/F/Anno-Modding/Mod-Library/ornamental-docklands-spice-it-up/data/config/export/main/asset/assets.xml",
-    "1440134034": "/mnt/F/Anno-Modding/Mod-Library/ornamental-docklands-spice-it-up/data/config/export/main/asset/assets.xml",
-    "1440134035": "/mnt/F/Anno-Modding/Mod-Library/ornamental-docklands-spice-it-up/data/config/export/main/asset/assets.xml",
-    "1440134036": "/mnt/F/Anno-Modding/Mod-Library/ornamental-docklands-spice-it-up/data/config/export/main/asset/assets.xml",
-    "1440134037": "/mnt/F/Anno-Modding/Mod-Library/ornamental-docklands-spice-it-up/data/config/export/main/asset/assets.xml",
-    "1440134038": "/mnt/F/Anno-Modding/Mod-Library/ornamental-docklands-spice-it-up/data/config/export/main/asset/assets.xml"
+    "1440134031": "data/config/export/main/asset/assets.xml",
+    "1440134032": "data/config/export/main/asset/assets.xml",
+    "1440134033": "data/config/export/main/asset/assets.xml",
+    "1440134034": "data/config/export/main/asset/assets.xml",
+    "1440134035": "data/config/export/main/asset/assets.xml",
+    "1440134036": "data/config/export/main/asset/assets.xml",
+    "1440134037": "data/config/export/main/asset/assets.xml",
+    "1440134038": "data/config/export/main/asset/assets.xml"
   }
 }

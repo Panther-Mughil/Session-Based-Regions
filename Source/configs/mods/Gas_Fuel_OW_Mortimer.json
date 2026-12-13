@@ -1,6 +1,6 @@
 {
   "mod_id": "Gas_Fuel_OW_Mortimer",
-  "source_name": "Gas_Fuel_OW_Mortimer",
+  "source_name": "Gas Fuel Station OW",
   "version": "1.2.0",
   "regions": {
     "Moderate": [
@@ -8,6 +8,6 @@
     ]
   },
   "provenance": {
-    "1400000215": "/mnt/F/Anno-Modding/Mod-Library/fuel-station-gas-old-world/data/config/export/main/asset/assets.xml"
+    "1400000215": "data/config/export/main/asset/assets.xml"
   }
 }

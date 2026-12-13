@@ -136,7 +136,7 @@
     "2100118246"
   ],
   "menu_items_complete": true,
-  "note": "Complete: the full vanilla membership, imported from Projects/Public/Anno_Session_Regions/presets/items/new_world_core.json (123 locked items: tabs + leaves + containers). never_unlock holds menu items SBR must never unlock for the player: Burrito Chain AI (2100118246) exists for the New Horizons AI (its cattle farm 2100118244 is SecondPartyRelevant), so the restore skips its trigger and relocks it for the current participant only.",
+  "note": "Base membership rebuilt from the frozen menu_scanner master build graph; ornament-mode entries are excluded. never_unlock holds menu items SBR must never unlock for the player; see the session fragment and menu_scanner_out/handoff.md for provenance.",
   "vanilla_sessions": [
     {
       "guid": "180025",

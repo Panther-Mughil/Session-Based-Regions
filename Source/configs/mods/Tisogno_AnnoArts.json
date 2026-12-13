@@ -1,6 +1,6 @@
 {
   "mod_id": "Tisogno_AnnoArts",
-  "source_name": "Tisogno_AnnoArts",
+  "source_name": "Anno Arts (Tisogno)",
   "version": "1.10.0",
   "regions": {
     "Moderate": [
@@ -10,8 +10,8 @@
     ]
   },
   "provenance": {
-    "1957007000": "/mnt/F/Anno-Modding/Mod-Library/anno-arts/data/config/export/main/asset/arthouse.include.xml",
-    "1957007001": "/mnt/F/Anno-Modding/Mod-Library/anno-arts/data/config/export/main/asset/arthouse.include.xml",
-    "1957007401": "/mnt/F/Anno-Modding/Mod-Library/anno-arts/data/config/export/main/asset/arthouse.include.xml"
+    "1957007000": "data/config/export/main/asset/arthouse.include.xml",
+    "1957007001": "data/config/export/main/asset/arthouse.include.xml",
+    "1957007401": "data/config/export/main/asset/arthouse.include.xml"
   }
 }

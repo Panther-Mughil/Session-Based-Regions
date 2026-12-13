@@ -1,12 +1,9 @@
 {
   "mod_id": "DiploActions_Serp",
-  "source_name": "DiploActions_Serp",
+  "source_name": "DiploActions Embassy (Serp)",
   "version": "1.012",
   "regions": {
-    "Moderate": [
-      "930078"
-    ],
-    "Colony01": [
+    "Africa": [
       "930075",
       "930078"
     ],
@@ -14,13 +11,16 @@
       "930075",
       "930078"
     ],
-    "Africa": [
+    "Colony01": [
       "930075",
+      "930078"
+    ],
+    "Moderate": [
       "930078"
     ]
   },
   "provenance": {
-    "930075": "/mnt/F/Anno-Modding/Mod-Library/beta-diplomacy-and-sabotage-serp/DiploActions_Serp/data/config/export/main/asset/Building.include.xml",
-    "930078": "/mnt/F/Anno-Modding/Mod-Library/beta-diplomacy-and-sabotage-serp/DiploActions_Serp/data/config/export/main/asset/Building.include.xml"
+    "930075": "data/config/export/main/asset/Building.include.xml",
+    "930078": "data/config/export/main/asset/Building.include.xml"
   }
 }

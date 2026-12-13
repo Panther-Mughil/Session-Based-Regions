@@ -1,6 +1,6 @@
 {
   "mod_id": "Gas_Fuel_NW_Mortimer",
-  "source_name": "Gas_Fuel_NW_Mortimer",
+  "source_name": "Gas Fuel Station NW",
   "version": "1.2.0",
   "regions": {
     "Colony01": [
@@ -8,6 +8,6 @@
     ]
   },
   "provenance": {
-    "1400000211": "/mnt/F/Anno-Modding/Mod-Library/fuel-station-gas-new-world/data/config/export/main/asset/assets.xml"
+    "1400000211": "data/config/export/main/asset/assets.xml"
   }
 }

@@ -3,19 +3,12 @@
   "source_name": "Maug_Mod_1800_more_Oilstationen_1.21",
   "version": "0",
   "regions": {
-    "Moderate": [
-      "2031004150",
-      "2031004151",
-      "2031004152",
-      "2031004153",
-      "2031004154"
-    ],
-    "Colony01": [
-      "2031004155",
-      "2031004156",
-      "2031004157",
-      "2031004158",
-      "2031004159"
+    "Africa": [
+      "2031004170",
+      "2031004171",
+      "2031004172",
+      "2031004173",
+      "2031004174"
     ],
     "Arctic": [
       "2031004165",
@@ -24,34 +17,41 @@
       "2031004168",
       "2031004169"
     ],
-    "Africa": [
-      "2031004170",
-      "2031004171",
-      "2031004172",
-      "2031004173",
-      "2031004174"
+    "Colony01": [
+      "2031004155",
+      "2031004156",
+      "2031004157",
+      "2031004158",
+      "2031004159"
+    ],
+    "Moderate": [
+      "2031004150",
+      "2031004151",
+      "2031004152",
+      "2031004153",
+      "2031004154"
     ]
   },
   "provenance": {
-    "2031004150": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/ALLE/Maug_Mod_1800_more_Oilstationen_1.21/mods/Maug_Mod_1800_more_Oilstationen_1.21/data/config/export/main/asset/assets.xml",
-    "2031004151": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/ALLE/Maug_Mod_1800_more_Oilstationen_1.21/mods/Maug_Mod_1800_more_Oilstationen_1.21/data/config/export/main/asset/assets.xml",
-    "2031004152": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/ALLE/Maug_Mod_1800_more_Oilstationen_1.21/mods/Maug_Mod_1800_more_Oilstationen_1.21/data/config/export/main/asset/assets.xml",
-    "2031004153": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/ALLE/Maug_Mod_1800_more_Oilstationen_1.21/mods/Maug_Mod_1800_more_Oilstationen_1.21/data/config/export/main/asset/assets.xml",
-    "2031004154": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/ALLE/Maug_Mod_1800_more_Oilstationen_1.21/mods/Maug_Mod_1800_more_Oilstationen_1.21/data/config/export/main/asset/assets.xml",
-    "2031004155": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/ALLE/Maug_Mod_1800_more_Oilstationen_1.21/mods/Maug_Mod_1800_more_Oilstationen_1.21/data/config/export/main/asset/assets.xml",
-    "2031004156": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/ALLE/Maug_Mod_1800_more_Oilstationen_1.21/mods/Maug_Mod_1800_more_Oilstationen_1.21/data/config/export/main/asset/assets.xml",
-    "2031004157": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/ALLE/Maug_Mod_1800_more_Oilstationen_1.21/mods/Maug_Mod_1800_more_Oilstationen_1.21/data/config/export/main/asset/assets.xml",
-    "2031004158": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/ALLE/Maug_Mod_1800_more_Oilstationen_1.21/mods/Maug_Mod_1800_more_Oilstationen_1.21/data/config/export/main/asset/assets.xml",
-    "2031004159": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/ALLE/Maug_Mod_1800_more_Oilstationen_1.21/mods/Maug_Mod_1800_more_Oilstationen_1.21/data/config/export/main/asset/assets.xml",
-    "2031004165": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/ALLE/Maug_Mod_1800_more_Oilstationen_1.21/mods/Maug_Mod_1800_more_Oilstationen_1.21/data/config/export/main/asset/assets.xml",
-    "2031004166": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/ALLE/Maug_Mod_1800_more_Oilstationen_1.21/mods/Maug_Mod_1800_more_Oilstationen_1.21/data/config/export/main/asset/assets.xml",
-    "2031004167": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/ALLE/Maug_Mod_1800_more_Oilstationen_1.21/mods/Maug_Mod_1800_more_Oilstationen_1.21/data/config/export/main/asset/assets.xml",
-    "2031004168": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/ALLE/Maug_Mod_1800_more_Oilstationen_1.21/mods/Maug_Mod_1800_more_Oilstationen_1.21/data/config/export/main/asset/assets.xml",
-    "2031004169": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/ALLE/Maug_Mod_1800_more_Oilstationen_1.21/mods/Maug_Mod_1800_more_Oilstationen_1.21/data/config/export/main/asset/assets.xml",
-    "2031004170": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/ALLE/Maug_Mod_1800_more_Oilstationen_1.21/mods/Maug_Mod_1800_more_Oilstationen_1.21/data/config/export/main/asset/assets.xml",
-    "2031004171": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/ALLE/Maug_Mod_1800_more_Oilstationen_1.21/mods/Maug_Mod_1800_more_Oilstationen_1.21/data/config/export/main/asset/assets.xml",
-    "2031004172": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/ALLE/Maug_Mod_1800_more_Oilstationen_1.21/mods/Maug_Mod_1800_more_Oilstationen_1.21/data/config/export/main/asset/assets.xml",
-    "2031004173": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/ALLE/Maug_Mod_1800_more_Oilstationen_1.21/mods/Maug_Mod_1800_more_Oilstationen_1.21/data/config/export/main/asset/assets.xml",
-    "2031004174": "/mnt/F/Anno-Modding/Mod-Library/maug-komplett/ALLE/Maug_Mod_1800_more_Oilstationen_1.21/mods/Maug_Mod_1800_more_Oilstationen_1.21/data/config/export/main/asset/assets.xml"
+    "2031004150": "data/config/export/main/asset/assets.xml",
+    "2031004151": "data/config/export/main/asset/assets.xml",
+    "2031004152": "data/config/export/main/asset/assets.xml",
+    "2031004153": "data/config/export/main/asset/assets.xml",
+    "2031004154": "data/config/export/main/asset/assets.xml",
+    "2031004155": "data/config/export/main/asset/assets.xml",
+    "2031004156": "data/config/export/main/asset/assets.xml",
+    "2031004157": "data/config/export/main/asset/assets.xml",
+    "2031004158": "data/config/export/main/asset/assets.xml",
+    "2031004159": "data/config/export/main/asset/assets.xml",
+    "2031004165": "data/config/export/main/asset/assets.xml",
+    "2031004166": "data/config/export/main/asset/assets.xml",
+    "2031004167": "data/config/export/main/asset/assets.xml",
+    "2031004168": "data/config/export/main/asset/assets.xml",
+    "2031004169": "data/config/export/main/asset/assets.xml",
+    "2031004170": "data/config/export/main/asset/assets.xml",
+    "2031004171": "data/config/export/main/asset/assets.xml",
+    "2031004172": "data/config/export/main/asset/assets.xml",
+    "2031004173": "data/config/export/main/asset/assets.xml",
+    "2031004174": "data/config/export/main/asset/assets.xml"
   }
 }

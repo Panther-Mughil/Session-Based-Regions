@@ -3,29 +3,29 @@
   "source_name": "Rails_Related_MU",
   "version": "1.5",
   "regions": {
-    "Moderate": [
-      "1337505206",
-      "1337505242"
+    "Africa": [
+      "1337505208",
+      "1337506131"
     ],
     "Colony01": [
       "1337505207",
       "1337506130"
     ],
-    "Africa": [
-      "1337505208",
-      "1337506131"
-    ],
     "Mod2": [
       "1337507286"
+    ],
+    "Moderate": [
+      "1337505206",
+      "1337505242"
     ]
   },
   "provenance": {
-    "1337505206": "/mnt/F/Anno-Modding/Mod-Library/rails-related-mu/data/config/export/main/asset/new_oil_chains.include.xml",
-    "1337505207": "/mnt/F/Anno-Modding/Mod-Library/rails-related-mu/data/config/export/main/asset/new_oil_chains.include.xml",
-    "1337505208": "/mnt/F/Anno-Modding/Mod-Library/rails-related-mu/data/config/export/main/asset/new_oil_chains.include.xml",
-    "1337505242": "/mnt/F/Anno-Modding/Mod-Library/rails-related-mu/data/config/export/main/asset/coal_refinement.include.xml",
-    "1337506130": "/mnt/F/Anno-Modding/Mod-Library/rails-related-mu/data/config/export/main/asset/coal_refinement.include.xml",
-    "1337506131": "/mnt/F/Anno-Modding/Mod-Library/rails-related-mu/data/config/export/main/asset/coal_refinement.include.xml",
-    "1337507286": "/mnt/F/Anno-Modding/Mod-Library/rails-related-mu/data/config/export/main/asset/new_oil_chains.include.xml"
+    "1337505206": "data/config/export/main/asset/new_oil_chains.include.xml",
+    "1337505207": "data/config/export/main/asset/new_oil_chains.include.xml",
+    "1337505208": "data/config/export/main/asset/new_oil_chains.include.xml",
+    "1337505242": "data/config/export/main/asset/coal_refinement.include.xml",
+    "1337506130": "data/config/export/main/asset/coal_refinement.include.xml",
+    "1337506131": "data/config/export/main/asset/coal_refinement.include.xml",
+    "1337507286": "data/config/export/main/asset/new_oil_chains.include.xml"
   }
 }

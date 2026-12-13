@@ -1,6 +1,6 @@
 {
   "mod_id": "open_pit_mines",
-  "source_name": "open_pit_mines",
+  "source_name": "Open Pit Mines",
   "version": "1.2",
   "regions": {
     "Colony01": [
@@ -10,12 +10,18 @@
     "Mod2": [
       "1742101051",
       "1742101052"
+    ],
+    "Moderate": [
+      "1742100163",
+      "1742100165"
     ]
   },
   "provenance": {
-    "1742100602": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/4057443/[DLC] Military Attention - L&P/[Gameplay] Open Pit Mines/data/config/export/main/asset/assets.xml",
-    "1742100603": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/4057443/[DLC] Military Attention - L&P/[Gameplay] Open Pit Mines/data/config/export/main/asset/assets.xml",
-    "1742101051": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/4057443/[DLC] Military Attention - L&P/[Gameplay] Open Pit Mines/data/config/export/main/asset/assets.xml",
-    "1742101052": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/4057443/[DLC] Military Attention - L&P/[Gameplay] Open Pit Mines/data/config/export/main/asset/assets.xml"
+    "1742100163": "data/config/export/main/asset/assets.xml",
+    "1742100165": "data/config/export/main/asset/assets.xml",
+    "1742100602": "data/config/export/main/asset/assets.xml",
+    "1742100603": "data/config/export/main/asset/assets.xml",
+    "1742101051": "data/config/export/main/asset/assets.xml",
+    "1742101052": "data/config/export/main/asset/assets.xml"
   }
 }

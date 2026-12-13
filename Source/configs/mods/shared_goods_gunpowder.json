@@ -1,6 +1,6 @@
 {
   "mod_id": "shared_goods_gunpowder",
-  "source_name": "shared_goods_gunpowder",
+  "source_name": "Gunpowder",
   "version": "1.13",
   "regions": {
     "Mod2": [
@@ -8,6 +8,6 @@
     ]
   },
   "provenance": {
-    "1742100698": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/4057443/[DLC] Military Attention - L&P/shared_goods_gunpowder/data/config/export/main/asset/assets.xml"
+    "1742100698": "data/config/export/main/asset/assets.xml"
   }
 }

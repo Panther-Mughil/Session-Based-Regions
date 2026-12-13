@@ -1,6 +1,6 @@
 {
   "mod_id": "fish_oil_plus",
-  "source_name": "fish-oil-plus",
+  "source_name": "Fish Oil Plus",
   "version": "1.0.0",
   "regions": {
     "Colony01": [
@@ -8,6 +8,6 @@
     ]
   },
   "provenance": {
-    "1742511801": "/mnt/F/Anno-Modding/Mod-Library/fish-oil/data/config/export/main/asset/assets.xml"
+    "1742511801": "data/config/export/main/asset/assets.xml"
   }
 }

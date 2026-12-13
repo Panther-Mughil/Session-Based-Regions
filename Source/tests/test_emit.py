@@ -258,7 +258,7 @@ class EmitTest(unittest.TestCase):
         marudia_block = block.split("[2001202000] = {", 1)[1].split("},", 1)[0]
         carried = {int(tok) for tok in re.findall(r"\b\d+\b", marudia_block)}
         self.assertEqual(carried, {int(g) for g in expected})
-        self.assertEqual(len(carried), 970)
+        self.assertEqual(len(carried), 968)
         # The four genuinely unenumerated compat GUIDs stay in the policy, the
         # Oud / P. parasiticum chain is carried, and a scanned Colony01
         # addition is carried once.
@@ -334,7 +334,7 @@ class EmitTest(unittest.TestCase):
         marudia_block = block.split("[2001202000] = {", 1)[1].split("},", 1)[0]
         carried = {int(tok) for tok in re.findall(r"\b\d+\b", marudia_block)}
         self.assertEqual(carried, {int(g) for g in expected})
-        self.assertEqual(len(carried), 970)
+        self.assertEqual(len(carried), 968)
 
     def test_restore_items_are_the_union_of_the_emitted_hide_sets(self):
         emission = self.plan()
@@ -533,25 +533,27 @@ class EmitTest(unittest.TestCase):
         progression = guids("PROGRESSION", marudia.session_guid)
         always = guids("ALWAYS_ON_ENTRY", marudia.session_guid)
         forced = guids("FORCED", marudia.session_guid)
+        tier_goods = guids("TIER_GOODS", marudia.session_guid)
         self.assertEqual(progression, {int(g) for g in marudia.progression_items})
         self.assertEqual(always, {int(g) for g in marudia.always_on_entry})
         self.assertEqual(forced, {int(g) for g in marudia.forced_content})
-        self.assertEqual(len(progression), 22)
-        self.assertEqual(len(always), 19)
-        self.assertEqual(len(forced), 65)
-        # The nineteen entry-baseline GUIDs are emitted verbatim.
+        self.assertEqual(len(progression), 38)
+        self.assertEqual(len(always), 12)
+        self.assertEqual(len(forced), 55)
+        self.assertEqual(tier_goods, {int(g) for g in marudia.tier_goods})
+        self.assertEqual(len(tier_goods), 31)
+        # The entry-baseline GUIDs are emitted verbatim.
         self.assertEqual(always, {
             2001202102, 2001202104, 2001202136, 2001202140,
-            2001202141, 2001202142, 2001202143, 2001202144,
-            2001202145, 2001202146, 2001202149, 2001202150,
-            2001202152, 2001202153, 2001202154, 2001202155,
-            2001202156, 2001202171, 2001202172})
+            2001202141, 2001202150, 2001202152, 2001202153,
+            2001202154, 2001202155, 2001202156, 2001202171})
         # The split is exact: pairwise disjoint, union is content_items.
         self.assertFalse(progression & always)
         self.assertFalse(progression & forced)
         self.assertFalse(always & forced)
+        self.assertFalse(tier_goods & (progression | always | forced))
         self.assertEqual(
-            progression | always | forced,
+            progression | always | forced | tier_goods,
             {int(g) for g in marudia.content_items})
         self.assertNotIn("2001202106", forced)
         self.assertNotIn("OWN_CONTENT", apply)
@@ -613,7 +615,7 @@ class EmitTest(unittest.TestCase):
                     for i, level, count in rows}
         self.assertEqual(
             total, sum(len(s.progression_thresholds) for s in self.real))
-        self.assertEqual(total, 58)
+        self.assertEqual(total, sum(len(s.progression_thresholds) for s in self.real))
         # Iximil's Big Harbour (2001204189) is a tier-2 row at 200 Milpero.
         self.assertIn((2001204189, 2001204010, 200), got)
         # The Vanigar Residence is not SBR progression; it must not be caught up.
@@ -969,10 +971,10 @@ class EmitTest(unittest.TestCase):
         self.assertIn("local EXPECTED_HIDE_MIN = {", apply)
         self.assertIn("local EXPECTED_PROGRESSION = {", apply)
         self.assertIn("local EXPECTED_ALWAYS = {", apply)
-        self.assertIn("[2001202000] = 970,", apply)
-        self.assertIn("[2001202000] = 22,", apply)
-        self.assertIn("[2001202000] = 19,", apply)
-        self.assertIn("[2001204000] = 937,", apply)
+        self.assertIn("[2001202000] = 968,", apply)
+        self.assertIn("[2001202000] = 38,", apply)
+        self.assertIn("[2001202000] = 12,", apply)
+        self.assertIn("[2001204000] = 965,", apply)
         self.assertIn("[2001204000] = 36,", apply)
         self.assertIn("[2001204000] = 14,", apply)
         self.assertIn('gate_log(sid, "BAD-FRAGMENT", "selfcheck"', apply)

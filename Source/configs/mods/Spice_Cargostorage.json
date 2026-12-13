@@ -1,33 +1,29 @@
 {
   "mod_id": "Spice_Cargostorage",
-  "source_name": "Spice_Cargostorage",
+  "source_name": "Cargostorage on Land",
   "version": "1.1.2",
   "regions": {
-    "Moderate": [
-      "901004",
-      "901005",
-      "902296",
-      "902297",
-      "902298",
-      "902299",
-      "902300",
-      "902301"
-    ],
     "Colony01": [
       "901005",
       "902298",
       "902299",
       "902301"
+    ],
+    "Moderate": [
+      "901004",
+      "902296",
+      "902297",
+      "902300"
     ]
   },
   "provenance": {
-    "901004": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3210563/[Gameplay] Cargostorage/data/config/export/main/asset/assets.xml",
-    "901005": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3210563/[Gameplay] Cargostorage/data/config/export/main/asset/assets.xml",
-    "902296": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3210563/[Gameplay] Cargostorage/data/config/export/main/asset/assets.xml",
-    "902297": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3210563/[Gameplay] Cargostorage/data/config/export/main/asset/assets.xml",
-    "902298": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3210563/[Gameplay] Cargostorage/data/config/export/main/asset/assets.xml",
-    "902299": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3210563/[Gameplay] Cargostorage/data/config/export/main/asset/assets.xml",
-    "902300": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3210563/[Gameplay] Cargostorage/data/config/export/main/asset/assets.xml",
-    "902301": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3210563/[Gameplay] Cargostorage/data/config/export/main/asset/assets.xml"
+    "901004": "data/config/export/main/asset/assets.xml",
+    "901005": "data/config/export/main/asset/assets.xml",
+    "902296": "data/config/export/main/asset/assets.xml",
+    "902297": "data/config/export/main/asset/assets.xml",
+    "902298": "data/config/export/main/asset/assets.xml",
+    "902299": "data/config/export/main/asset/assets.xml",
+    "902300": "data/config/export/main/asset/assets.xml",
+    "902301": "data/config/export/main/asset/assets.xml"
   }
 }

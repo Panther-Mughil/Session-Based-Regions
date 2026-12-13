@@ -1,6 +1,6 @@
 {
   "mod_id": "Arktis_Ornamente",
-  "source_name": "Arktis Ornamente",
+  "source_name": "Arctic Ornaments",
   "version": "1.0",
   "regions": {
     "Arctic": [
@@ -16,14 +16,14 @@
     ]
   },
   "provenance": {
-    "2130020176": "/mnt/F/Anno-Modding/Mod-Library/ornaments-arctic-finchen/data/config/export/main/asset/assets.xml",
-    "2130020178": "/mnt/F/Anno-Modding/Mod-Library/ornaments-arctic-finchen/data/config/export/main/asset/assets.xml",
-    "2130020180": "/mnt/F/Anno-Modding/Mod-Library/ornaments-arctic-finchen/data/config/export/main/asset/assets.xml",
-    "2130020181": "/mnt/F/Anno-Modding/Mod-Library/ornaments-arctic-finchen/data/config/export/main/asset/assets.xml",
-    "2130020184": "/mnt/F/Anno-Modding/Mod-Library/ornaments-arctic-finchen/data/config/export/main/asset/assets.xml",
-    "2130020187": "/mnt/F/Anno-Modding/Mod-Library/ornaments-arctic-finchen/data/config/export/main/asset/assets.xml",
-    "2130020188": "/mnt/F/Anno-Modding/Mod-Library/ornaments-arctic-finchen/data/config/export/main/asset/assets.xml",
-    "2130020190": "/mnt/F/Anno-Modding/Mod-Library/ornaments-arctic-finchen/data/config/export/main/asset/assets.xml",
-    "2130020996": "/mnt/F/Anno-Modding/Mod-Library/ornaments-arctic-finchen/data/config/export/main/asset/assets.xml"
+    "2130020176": "data/config/export/main/asset/assets.xml",
+    "2130020178": "data/config/export/main/asset/assets.xml",
+    "2130020180": "data/config/export/main/asset/assets.xml",
+    "2130020181": "data/config/export/main/asset/assets.xml",
+    "2130020184": "data/config/export/main/asset/assets.xml",
+    "2130020187": "data/config/export/main/asset/kontor.include.xml",
+    "2130020188": "data/config/export/main/asset/assets.xml",
+    "2130020190": "data/config/export/main/asset/assets.xml",
+    "2130020996": "data/config/export/main/asset/assets.xml"
   }
 }

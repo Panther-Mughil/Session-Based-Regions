@@ -11,9 +11,9 @@
     ]
   },
   "provenance": {
-    "2130020113": "/mnt/F/Anno-Modding/Mod-Library/bank-branch-finchen/data/config/export/main/asset/assets.xml",
-    "2130020992": "/mnt/F/Anno-Modding/Mod-Library/bank-branch-finchen/data/config/export/main/asset/assets.xml",
-    "2130020993": "/mnt/F/Anno-Modding/Mod-Library/bank-branch-finchen/data/config/export/main/asset/assets.xml",
-    "2130020994": "/mnt/F/Anno-Modding/Mod-Library/bank-branch-finchen/data/config/export/main/asset/assets.xml"
+    "2130020113": "data/config/export/main/asset/assets.xml",
+    "2130020992": "data/config/export/main/asset/assets.xml",
+    "2130020993": "data/config/export/main/asset/assets.xml",
+    "2130020994": "data/config/export/main/asset/assets.xml"
   }
 }

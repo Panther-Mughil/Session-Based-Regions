@@ -1,37 +1,13 @@
 {
   "mod_id": "ow_tea_jakob",
-  "source_name": "ow-tea-jakob",
+  "source_name": "OW Tea (Jakob)",
   "version": "2.0.7",
   "regions": {
     "Moderate": [
-      "1500011687",
-      "1999005376",
-      "1999005377",
-      "1999005378",
-      "1999005379",
-      "1999005380",
-      "1999005381",
-      "1999005382",
-      "1999005384",
-      "1999005385",
-      "1999005388",
-      "1999005409",
-      "1999005648"
+      "1500011687"
     ]
   },
   "provenance": {
-    "1500011687": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3227009/[Addon] Industrial Cities (Jakob)/ow-tea-jakob/data/config/export/main/asset/assets.xml",
-    "1999005376": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3227009/[Addon] Industrial Cities (Jakob)/ow-tea-jakob/data/config/export/main/asset/trading.include.xml",
-    "1999005377": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3227009/[Addon] Industrial Cities (Jakob)/ow-tea-jakob/data/config/export/main/asset/trading.include.xml",
-    "1999005378": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3227009/[Addon] Industrial Cities (Jakob)/ow-tea-jakob/data/config/export/main/asset/trading.include.xml",
-    "1999005379": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3227009/[Addon] Industrial Cities (Jakob)/ow-tea-jakob/data/config/export/main/asset/trading.include.xml",
-    "1999005380": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3227009/[Addon] Industrial Cities (Jakob)/ow-tea-jakob/data/config/export/main/asset/trading.include.xml",
-    "1999005381": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3227009/[Addon] Industrial Cities (Jakob)/ow-tea-jakob/data/config/export/main/asset/trading.include.xml",
-    "1999005382": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3227009/[Addon] Industrial Cities (Jakob)/ow-tea-jakob/data/config/export/main/asset/trading.include.xml",
-    "1999005384": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3227009/[Addon] Industrial Cities (Jakob)/ow-tea-jakob/data/config/export/main/asset/trading.include.xml",
-    "1999005385": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3227009/[Addon] Industrial Cities (Jakob)/ow-tea-jakob/data/config/export/main/asset/trading.include.xml",
-    "1999005388": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3227009/[Addon] Industrial Cities (Jakob)/ow-tea-jakob/data/config/export/main/asset/trading.include.xml",
-    "1999005409": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3227009/[Addon] Industrial Cities (Jakob)/ow-tea-jakob/data/config/export/main/asset/trading.include.xml",
-    "1999005648": "/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods/3227009/[Addon] Industrial Cities (Jakob)/ow-tea-jakob/data/config/export/main/asset/trading.include.xml"
+    "1500011687": "data/config/export/main/asset/assets.xml"
   }
 }

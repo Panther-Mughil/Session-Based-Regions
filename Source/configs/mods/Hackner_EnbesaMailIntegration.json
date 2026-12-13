@@ -1,9 +1,17 @@
 {
   "mod_id": "Hackner_EnbesaMailIntegration",
-  "source_name": "Hackner_EnbesaMailIntegration",
+  "source_name": "Enbesa Mail Integration (Hackner)",
   "version": "1.21",
   "regions": {
     "Africa": [
+      "3356",
+      "3357",
+      "3358",
+      "3360",
+      "3361",
+      "3362",
+      "3363",
+      "3368",
       "103693000",
       "103693001",
       "103693002",
@@ -15,13 +23,21 @@
     ]
   },
   "provenance": {
-    "103693000": "/mnt/F/Anno-Modding/Mod-Library/hackner-s-enbesa-mail-integration/data/config/export/main/asset/assets.xml",
-    "103693001": "/mnt/F/Anno-Modding/Mod-Library/hackner-s-enbesa-mail-integration/data/config/export/main/asset/assets.xml",
-    "103693002": "/mnt/F/Anno-Modding/Mod-Library/hackner-s-enbesa-mail-integration/data/config/export/main/asset/assets.xml",
-    "103693003": "/mnt/F/Anno-Modding/Mod-Library/hackner-s-enbesa-mail-integration/data/config/export/main/asset/assets.xml",
-    "103693004": "/mnt/F/Anno-Modding/Mod-Library/hackner-s-enbesa-mail-integration/data/config/export/main/asset/assets.xml",
-    "103693005": "/mnt/F/Anno-Modding/Mod-Library/hackner-s-enbesa-mail-integration/data/config/export/main/asset/assets.xml",
-    "103693018": "/mnt/F/Anno-Modding/Mod-Library/hackner-s-enbesa-mail-integration/data/config/export/main/asset/assets.xml",
-    "1500300839": "/mnt/F/Anno-Modding/Mod-Library/hackner-s-enbesa-mail-integration/data/config/export/main/asset/assets.xml"
+    "3356": "data/config/export/main/asset/assets.xml",
+    "3357": "data/config/export/main/asset/assets.xml",
+    "3358": "data/config/export/main/asset/assets.xml",
+    "3360": "data/config/export/main/asset/assets.xml",
+    "3361": "data/config/export/main/asset/assets.xml",
+    "3362": "data/config/export/main/asset/assets.xml",
+    "3363": "data/config/export/main/asset/assets.xml",
+    "3368": "data/config/export/main/asset/assets.xml",
+    "103693000": "data/config/export/main/asset/assets.xml",
+    "103693001": "data/config/export/main/asset/assets.xml",
+    "103693002": "data/config/export/main/asset/assets.xml",
+    "103693003": "data/config/export/main/asset/assets.xml",
+    "103693004": "data/config/export/main/asset/assets.xml",
+    "103693005": "data/config/export/main/asset/assets.xml",
+    "103693018": "data/config/export/main/asset/assets.xml",
+    "1500300839": "data/config/export/main/asset/assets.xml"
   }
 }

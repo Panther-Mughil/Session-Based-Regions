@@ -1,6 +1,6 @@
 {
   "mod_id": "Early_Research_more_Serp",
-  "source_name": "Early_Research_more_Serp",
+  "source_name": "Early Research Balanced (Serp)",
   "version": "1.102",
   "regions": {
     "Moderate": [
@@ -8,6 +8,6 @@
     ]
   },
   "provenance": {
-    "1500000050": "/mnt/F/Anno-Modding/Mod-Library/early-research-balanced-serp/data/config/export/main/asset/assets.xml"
+    "1500000050": "data/config/export/main/asset/assets.xml"
   }
 }
