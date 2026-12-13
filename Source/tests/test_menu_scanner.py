@@ -39,15 +39,21 @@ def test_master_lists_retain_empty_categories_names_sources_and_owner_extras(tmp
         {"GUID": "710", "category_path": ["700"], "category_paths": [["700"]], "name": "", "template": ""},
         {"GUID": "720", "category_path": ["700"], "category_paths": [["700"]], "name": "Mod Leaf", "template": "Building"},
     ]}
-    for name, data in (("build_regions.json", build), ("ornament_regions.json", {"Colony01": []})):
+    ornament = {"Colony01": [
+        {"GUID": "710", "category_path": ["700"], "category_paths": [["700"]], "name": "", "template": ""},
+        {"GUID": "730", "category_path": ["700"], "category_paths": [["700"]], "name": "Ornament Only", "template": "OrnamentalBuilding"},
+        {"GUID": "740", "category_path": ["700"], "category_paths": [["700"]], "name": "Ornament Only Category", "template": "ConstructionCategory"},
+    ]}
+    for name, data in (("build_regions.json", build), ("ornament_regions.json", ornament)):
         (combined / name).write_text(json.dumps(data))
     (combined / "categories.json").write_text(json.dumps({
-        "guids": ["700"], "names": {"700": "Fixture Tab"},
-        "menu": {"Colony01": {"build": ["700"], "ornament": []}},
+        "guids": ["700", "740"], "names": {"700": "Fixture Tab", "740": "Ornament Only Category"},
+        "menu": {"Colony01": {"build": ["700"], "ornament": ["700"]}},
     }))
     (combined / "vanilla_base.json").write_text(json.dumps({
         "entries": {"build:Colony01": [{"GUID": "700", "name": "Fixture Tab", "template": "ConstructionCategory"},
-                                          {"GUID": "710", "name": "Vanilla Leaf", "template": "Building"}]}
+                                          {"GUID": "710", "name": "Vanilla Leaf", "template": "Building"}],
+                    "ornament:Colony01": [{"GUID": "710", "name": "Vanilla Leaf", "template": "Building"}]}
     }))
     unit = {"mod_id": "fixture_mod", "source_name": "Fixture Mod", "relpath": "fixture_mod",
             "changes": {"regions": {"Colony01": {"added": ["720"], "categories_attached": [],
@@ -81,7 +87,14 @@ def test_master_lists_retain_empty_categories_names_sources_and_owner_extras(tmp
     assert by_guid["2001229951"]["source"] == ["Streets_Unified"]
     assert by_guid["1404005050"]["source"] == ["curated"]
     assert by_guid["1404005050"]["membership"] == "curated_hide_extra_not_in_scanned_menu_graph"
-    assert set(result["hide_set"]) == set(by_guid)
+    assert "710" in result["hide_set"]  # shared entries remain because build mode uses them
+    assert "730" not in result["hide_set"]  # ornament-only leaves never reach the hide set
+    assert "740" not in result["hide_set"]  # ornament-only categories never reach the hide set
+    assert {row["GUID"] for row in result["shared_build_and_ornament"]} == {"710"}
+    assert result["shared_build_and_ornament"][0]["name"] == "Vanilla Leaf"
+    assert result["counts"]["ornaments"] == 3
+    assert result["counts"]["shared_build_and_ornament"] == 1
+    assert set(result["hide_set"]) == {"700", "710", "720", "2001229951", "1404005050"}
     sort_keys = [(e["category_paths"][0][0]["name"].casefold() if e["category_paths"] else "",
                   e["name"].casefold(), int(e["GUID"]), e["mode"]) for e in result["entries"]]
     assert sort_keys == sorted(sort_keys)

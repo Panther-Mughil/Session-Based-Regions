@@ -280,14 +280,24 @@ def build(scan_out: Path, out_dir: Path, vanilla_xml: Path, mod_library: Path,
 
     out_dir.mkdir(parents=True, exist_ok=True)
     summary = ["# Master region lists", "", "Sources: frozen scanner output plus explicitly flagged SBR Streets and Colony01 curated extras.", ""]
-    summary.append("| Region | Entries | Vanilla leaves | Mod leaves | Categories | Conditional | Curated extras | Contributing mods | Unnamed | Missing templates |")
-    summary.append("|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
+    summary.append("| Region | Build-only hide_set | Shared build + ornament | Ornaments | Entries | Vanilla leaves | Mod leaves | Categories | Conditional | Curated extras | Contributing mods | Unnamed | Missing templates |")
+    summary.append("|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
     for region in region_keys:
         entries = region_entries[region]
         entries.sort(key=lambda e: (e.get("tab", "").casefold(), e.get("name", "").casefold(), int(e["GUID"]), e["mode"]))
         for entry in entries:
             entry.pop("tab", None)
-        hide_set = sorted({e["GUID"] for e in entries}, key=int)
+        build_guids = {e["GUID"] for e in entries if e["mode"] == "build"}
+        ornament_guids = {e["GUID"] for e in entries if e["mode"] == "ornament"}
+        hide_set = sorted(build_guids, key=int)
+        shared_guids = sorted(build_guids & ornament_guids, key=int)
+        by_guid = defaultdict(list)
+        for entry in entries:
+            by_guid[entry["GUID"]].append(entry)
+        shared = [{"GUID": guid,
+                   "name": next((e["name"] for e in by_guid[guid] if e["mode"] == "build" and e["name"]),
+                                next((e["name"] for e in by_guid[guid] if e["name"]), ""))}
+                  for guid in shared_guids]
         contributors = sorted({s for e in entries for s in (e["source"] if isinstance(e["source"], list) else [])
                                if s not in {"curated", "Streets_Unified"}}, key=str.casefold)
         unnamed = [e for e in entries if not e.get("name")]
@@ -297,19 +307,23 @@ def build(scan_out: Path, out_dir: Path, vanilla_xml: Path, mod_library: Path,
         vanilla_leaves = sum(e["kind"] == "leaf" and e["source"] == "vanilla" for e in entries)
         conditional_count = sum(bool(e["conditional"]) for e in entries)
         curated_count = sum(e.get("membership") == "curated_hide_extra_not_in_scanned_menu_graph" for e in entries)
+        ornament_count = sum(e["mode"] == "ornament" for e in entries)
         doc = {"region": region, "display_name": _display(region),
-               "counts": {"entries": len(entries), "vanilla_leaves": vanilla_leaves,
+               "counts": {"entries": len(entries), "build_hide_set": len(hide_set),
+                          "shared_build_and_ornament": len(shared), "ornaments": ornament_count,
+                          "vanilla_leaves": vanilla_leaves,
                           "mod_leaves": mod_leaves, "categories": categories,
                           "conditional": conditional_count, "curated_extras": curated_count,
                           "unnamed": len(unnamed), "missing_templates": len(missing_templates),
                           "contributing_mods": len(contributors)},
                "entries": entries, "hide_set": hide_set,
+               "shared_build_and_ornament": shared,
                "unnamed_reasons": {e["GUID"]: ("no name in frozen vanilla metadata or contributing unit XML" if not e.get("name") else "")
                                    for e in unnamed},
                "missing_template_reasons": {e["GUID"]: "template absent from vanilla asset, or no definition/inheritance metadata was found in the contributing mod XML"
                                             for e in missing_templates}}
         (out_dir / f"{region}.json").write_text(json.dumps(doc, indent=2, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
-        summary.append(f"| {region} | {len(entries)} | {vanilla_leaves} | {mod_leaves} | {categories} | {conditional_count} | {curated_count} | {len(contributors)} | {len(unnamed)} | {len(missing_templates)} |")
+        summary.append(f"| {region} | {len(hide_set)} | {len(shared)} | {ornament_count} | {len(entries)} | {vanilla_leaves} | {mod_leaves} | {categories} | {conditional_count} | {curated_count} | {len(contributors)} | {len(unnamed)} | {len(missing_templates)} |")
     (out_dir / "summary.md").write_text("\n".join(summary) + "\n", encoding="utf-8")
     return region_keys
 

@@ -603,6 +603,16 @@
 
 CHECKLIST COMPLETE.
 
+## 2026-12-13 SBR-18 owner ruling: Enclaves hide build mode only
+
+- **CONFIRMED** — Applied the owner's ruling in `Source/menu_scanner/master_lists.py`: `hide_set` is now the numeric-sorted unique GUID set from `mode=build` entries only. Ornament-mode leaves and categories remain in `entries` as information. GUIDs that occur in both modes stay in `hide_set` and are listed by GUID/name in `shared_build_and_ornament` for review.
+- **CONFIRMED** — Each JSON has `counts.ornaments` for its ornament-mode entry rows, `counts.shared_build_and_ornament`, and `counts.build_hide_set`. `summary.md` reports build-only hide-set size, shared count and ornament-entry count per region.
+- **CONFIRMED** — Frozen scan verification shows no ornament-only GUID in any hide set. Build graph GUIDs plus the two explicit Colony01 build extras are all present. Results: Africa build 899, shared 169, ornaments 2,981; Arctic 411, shared 3, ornaments 1,121; Colony01 832 including Streets and the curated extra, shared 15, ornaments 3,115; Mod2 295, shared 24, ornaments 2,323; Mod3 111, shared 0, ornaments 170; Moderate 1,635, shared 186, ornaments 3,192.
+- **CONFIRMED** — Added regression coverage that ornament-only leaves and categories stay out of `hide_set`, while a GUID shared by build and ornament remains in the hide set and appears with its name in the shared list. The full scanner suite passes: **59 passed in 0.36 s**.
+- **CONFIRMED** — Regenerated into `master/` and `master_repeat/`; `diff -r` exited **0**. Only `Source/menu_scanner/master_lists.py`, `Source/tests/test_menu_scanner.py`, `Source/menu_scanner_out/master/`, `Source/menu_scanner_out/master_repeat/` and this handoff were changed for this ruling.
+
+CHECKLIST COMPLETE.
+
 ## 2026-12-13 SBR-18 master region lists and NW 58-GUID addendum
 
 - **CONFIRMED** — Added `Source/menu_scanner/master_lists.py`; it consumes only the frozen scanner JSON and writes one master per detected region plus `summary.md`. The six outputs are Africa, Arctic, Colony01, Mod2, Mod3 and Moderate. It preserves reachable categories, emits name/GUID category paths, source and conditional metadata, and includes both specifically authorized owner additions with explicit source fields.
