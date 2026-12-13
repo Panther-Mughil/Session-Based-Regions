@@ -827,6 +827,9 @@ end
 -- what the player had instead of re-registering completed one-shot triggers
 -- (which never refire). File: logs/sbr_snapshot_<participant>.txt --
 -- header "v1|participant|registry|session|time|count", then GUIDs the same way.
+-- The header pattern and both header writers are generated in emit.py from
+-- one field list (SNAPSHOT_HEADER_FIELDS), so reader and writer cannot drift.
+-- A stale copy is archived next to it as .stale.txt (one copy kept).
 -- ---------------------------------------------------------------------------
 local function snapshot_dir()
     return "logs"
@@ -836,6 +839,11 @@ local function snapshot_file(key)
     return "logs/sbr_snapshot_" .. tostring(key) .. ".txt"
 end
 
+-- The pattern is emitted from SNAPSHOT_HEADER_FIELDS in emit.py: it matches
+-- exactly the header both writers below produce.
+local SNAPSHOT_HEADER_PATTERN = "^v1|([^|]*)|([^|]*)|([^|]*)|(%-?%d+)|(%-?%d+)%s*\n?"
+local SNAPSHOT_STALE_SUFFIX = ".stale"
+
 local function snapshot_read(key)
     local path = snapshot_file(key)
     if not marker_exists(path) then return nil end
@@ -844,8 +852,8 @@ local function snapshot_read(key)
     local rok, data = pcall(function() return f:read("*a") end)
     pcall(function() f:close() end)
     if not (rok and type(data) == "string") then return nil end
-    local version, part, reg, sess, at, count = data:match("^v1|([^|]*)|([^|]*)|([^|]*)|([^|]*)|(%-?%d+)|(%-?%d+)%s*\n?")
-    if not version or part ~= tostring(key) then return nil end
+    local part, reg, sess, at, count = data:match(SNAPSHOT_HEADER_PATTERN)
+    if not part or part ~= tostring(key) then return nil end
     local guids = {}
     local seen = {}
     local body_start = 1
@@ -869,14 +877,37 @@ local function snapshot_read(key)
     return { file = path, registry = reg, session = sess, at = tonumber(at) or 0, guids = guids, tries = tries }
 end
 
+-- Move the live snapshot to its stale archive: logs/sbr_snapshot_<p>.stale.txt,
+-- replacing the one previous stale copy. Used only when the sentinel state
+-- proves the hide set is not applied, so the recorded unlocks belong to a
+-- different context (another save or an aborted trip). Never called on a
+-- snapshot the current entry still owns.
+local function snapshot_archive_stale(key)
+    local path = snapshot_file(key)
+    if not marker_exists(path) then return end
+    local ok, err = pcall(function()
+        local stale = path:gsub("%.txt$", SNAPSHOT_STALE_SUFFIX .. ".txt")
+        if stale == path then error("stale path unchanged") end
+        local rok, rerr = os.rename(path, stale)
+        if not rok then error(tostring(rerr or "rename failed")) end
+    end)
+    if not ok then note_fail(path, "snapshot_archive:" .. tostring(err)) end
+end
+
+local function snapshot_header_line(key, reg, sess, at, count)
+    -- One writer for every header: the fields are exactly the ones
+    -- SNAPSHOT_HEADER_FIELDS names in emit.py, joined the same way.
+    return "v1|" .. tostring(key) .. "|" .. tostring(reg) .. "|"
+        .. tostring(sess) .. "|" .. tostring(at) .. "|" .. tostring(count) .. "\n"
+end
+
 local function snapshot_write(key, sess, guids)
     local path = snapshot_file(key)
     local ok, err = pcall(function()
         local out = io.open(path, "w")
         if not out then error("cannot open for write") end
         local now = marker_now() or 0
-        out:write("v1|" .. tostring(key) .. "|" .. tostring(REGISTRY_HASH) .. "|"
-            .. tostring(sess) .. "|" .. tostring(now) .. "|" .. tostring(#guids) .. "\n")
+        out:write(snapshot_header_line(key, REGISTRY_HASH, sess, now, #guids))
         out:write("tries=0\n")
         for i = 1, #guids do out:write(tostring(guids[i]) .. "\n") end
         out:close()
@@ -911,8 +942,7 @@ local function snapshot_write_tries(key, tries)
         local out = io.open(path, "w")
         if not out then error("cannot open for write") end
         local now = marker_now() or snap.at or 0
-        out:write("v1|" .. tostring(key) .. "|" .. tostring(snap.registry) .. "|"
-            .. tostring(snap.session) .. "|" .. tostring(now) .. "|" .. tostring(#snap.guids) .. "\n")
+        out:write(snapshot_header_line(key, snap.registry, snap.session, now, #snap.guids))
         out:write("tries=" .. tostring(tries) .. "\n")
         for i = 1, #snap.guids do out:write(tostring(snap.guids[i]) .. "\n") end
         out:close()
@@ -1516,9 +1546,12 @@ end
 -- Entry snapshot (normal mode only), taken before this entry's first
 -- relock. Re-registered one-shot triggers never refire, so departure needs
 -- the record of what was unlocked on entry instead. Capture runs only when
--- arriving from outside with no live snapshot: an existing snapshot means
--- Enclave-to-Enclave or a re-fire, and a save that loaded directly inside
--- an Enclave has nothing unlocked to record (skipped_inside_load, decided
+-- arriving from outside with no live snapshot: an existing snapshot with
+-- sentinels locked means Enclave-to-Enclave or a re-fire (skip_existing);
+-- an existing snapshot with sentinels unlocked is stale (from another
+-- save or an aborted trip) and is archived to .stale.txt before a fresh
+-- capture (replaced_stale). A save that loaded directly inside an
+-- Enclave has nothing unlocked to record (skipped_inside_load, decided
 -- by the sentinel state check, never by timing). The
 -- apply marker latches this pass, so the 2 s re-fire never recaptures; the
 -- snapshot file itself also guards a second capture. Reads never follow a
@@ -1527,6 +1560,11 @@ local snapshot_action = "none"
 local snapshot_count = 0
 if mode == "normal" then
     local state = snapshot_state()
+    if state == "exists" and sentinel_unlocked() then
+        snapshot_archive_stale(participant_key())
+        state = "none"
+        snapshot_action = "replaced_stale"
+    end
     if state == "exists" then
         snapshot_action = "skip_existing"
     elseif not sentinel_unlocked() then
@@ -1546,7 +1584,9 @@ if mode == "normal" then
         end
         snapshot_write(participant_key(), sid_num, got)
         snapshot_count = #got
-        snapshot_action = "captured"
+        if snapshot_action ~= "replaced_stale" then
+            snapshot_action = "captured"
+        end
     end
 end
 

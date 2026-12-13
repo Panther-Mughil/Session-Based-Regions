@@ -350,6 +350,38 @@ local MARKER_CREATIVE = "logs/sbr_restore_creative.restore"
 local APPLY_MARKER = "logs/sbr_apply.restore"
 local SETTLE_FLAG = 2001229972
 
+-- Entry sentinels: host hide-set items unlocked by default at game start
+-- (no unlock trigger, never DefaultLockedState 1). Generated at emit time
+-- from the vanilla trigger index and the region membership (see
+-- plan_emission); never hand-picked. Shared by apply (which decides
+-- capture vs skip) and restore (which decides whether a snapshot is
+-- still valid) so both scripts judge staleness by the same lock state.
+local SENTINELS = {
+    101257,
+    101258,
+    101259,
+    101262,
+    101270,
+    101277,
+    101278,
+    635,
+    692,
+    906,
+    907,
+    908,
+}
+
+local function sentinel_unlocked()
+    -- True when any default-unlocked sentinel still reads unlocked: the
+    -- hide set has not been applied, so an entry here is a fresh arrival
+    -- from outside, not a continuation inside the Enclave.
+    for i = 1, #SENTINELS do
+        local ok, v = pcall(function() return ts.Unlock.GetIsUnlocked(SENTINELS[i]) end)
+        if ok and (v == true or v == 1) then return true end
+    end
+    return false
+end
+
 -- ---------------------------------------------------------------------------
 -- Runtime log and file helpers. Writes logs/sbr.log next to the game's other
 -- logs. One line per state change; an identical script+session+branch+marker+
@@ -676,6 +708,9 @@ end
 -- what the player had instead of re-registering completed one-shot triggers
 -- (which never refire). File: logs/sbr_snapshot_<participant>.txt --
 -- header "v1|participant|registry|session|time|count", then GUIDs the same way.
+-- The header pattern and both header writers are generated in emit.py from
+-- one field list (SNAPSHOT_HEADER_FIELDS), so reader and writer cannot drift.
+-- A stale copy is archived next to it as .stale.txt (one copy kept).
 -- ---------------------------------------------------------------------------
 local function snapshot_dir()
     return "logs"
@@ -685,6 +720,11 @@ local function snapshot_file(key)
     return "logs/sbr_snapshot_" .. tostring(key) .. ".txt"
 end
 
+-- The pattern is emitted from SNAPSHOT_HEADER_FIELDS in emit.py: it matches
+-- exactly the header both writers below produce.
+local SNAPSHOT_HEADER_PATTERN = "^v1|([^|]*)|([^|]*)|([^|]*)|(%-?%d+)|(%-?%d+)%s*\n?"
+local SNAPSHOT_STALE_SUFFIX = ".stale"
+
 local function snapshot_read(key)
     local path = snapshot_file(key)
     if not marker_exists(path) then return nil end
@@ -693,8 +733,8 @@ local function snapshot_read(key)
     local rok, data = pcall(function() return f:read("*a") end)
     pcall(function() f:close() end)
     if not (rok and type(data) == "string") then return nil end
-    local version, part, reg, sess, at, count = data:match("^v1|([^|]*)|([^|]*)|([^|]*)|([^|]*)|(%-?%d+)|(%-?%d+)%s*\n?")
-    if not version or part ~= tostring(key) then return nil end
+    local part, reg, sess, at, count = data:match(SNAPSHOT_HEADER_PATTERN)
+    if not part or part ~= tostring(key) then return nil end
     local guids = {}
     local seen = {}
     local body_start = 1
@@ -718,14 +758,37 @@ local function snapshot_read(key)
     return { file = path, registry = reg, session = sess, at = tonumber(at) or 0, guids = guids, tries = tries }
 end
 
+-- Move the live snapshot to its stale archive: logs/sbr_snapshot_<p>.stale.txt,
+-- replacing the one previous stale copy. Used only when the sentinel state
+-- proves the hide set is not applied, so the recorded unlocks belong to a
+-- different context (another save or an aborted trip). Never called on a
+-- snapshot the current entry still owns.
+local function snapshot_archive_stale(key)
+    local path = snapshot_file(key)
+    if not marker_exists(path) then return end
+    local ok, err = pcall(function()
+        local stale = path:gsub("%.txt$", SNAPSHOT_STALE_SUFFIX .. ".txt")
+        if stale == path then error("stale path unchanged") end
+        local rok, rerr = os.rename(path, stale)
+        if not rok then error(tostring(rerr or "rename failed")) end
+    end)
+    if not ok then note_fail(path, "snapshot_archive:" .. tostring(err)) end
+end
+
+local function snapshot_header_line(key, reg, sess, at, count)
+    -- One writer for every header: the fields are exactly the ones
+    -- SNAPSHOT_HEADER_FIELDS names in emit.py, joined the same way.
+    return "v1|" .. tostring(key) .. "|" .. tostring(reg) .. "|"
+        .. tostring(sess) .. "|" .. tostring(at) .. "|" .. tostring(count) .. "\n"
+end
+
 local function snapshot_write(key, sess, guids)
     local path = snapshot_file(key)
     local ok, err = pcall(function()
         local out = io.open(path, "w")
         if not out then error("cannot open for write") end
         local now = marker_now() or 0
-        out:write("v1|" .. tostring(key) .. "|" .. tostring(REGISTRY_HASH) .. "|"
-            .. tostring(sess) .. "|" .. tostring(now) .. "|" .. tostring(#guids) .. "\n")
+        out:write(snapshot_header_line(key, REGISTRY_HASH, sess, now, #guids))
         out:write("tries=0\n")
         for i = 1, #guids do out:write(tostring(guids[i]) .. "\n") end
         out:close()
@@ -760,8 +823,7 @@ local function snapshot_write_tries(key, tries)
         local out = io.open(path, "w")
         if not out then error("cannot open for write") end
         local now = marker_now() or snap.at or 0
-        out:write("v1|" .. tostring(key) .. "|" .. tostring(snap.registry) .. "|"
-            .. tostring(snap.session) .. "|" .. tostring(now) .. "|" .. tostring(#snap.guids) .. "\n")
+        out:write(snapshot_header_line(key, snap.registry, snap.session, now, #snap.guids))
         out:write("tries=" .. tostring(tries) .. "\n")
         for i = 1, #snap.guids do out:write(tostring(snap.guids[i]) .. "\n") end
         out:close()
@@ -1058,6 +1120,17 @@ local never = {}
 for i = 1, #NEVER_UNLOCK do never[NEVER_UNLOCK[i]] = true end
 local _, watch_ctx = pcall(watch_restore, "normal", ITEMS, never, CONTENT_ITEMS)
 
+-- Stale-snapshot guard, before ANY write in this pass: if a snapshot
+-- file sits here while any sentinel reads unlocked, the hide set is not
+-- applied, so the file belongs to another save or an aborted trip.
+-- Archive it now and take the fallback below; the write order test in
+-- tests/test_watch.py pins this guard ahead of every game write.
+local snap_stale = false
+if marker_exists(snapshot_file(participant_key())) and sentinel_unlocked() then
+    snapshot_archive_stale(participant_key())
+    snap_stale = true
+end
+
 for i = 1, #ALWAYS_UNLOCKED do
     local ok, err = pcall(ts.Unlock.SetUnlockNet, ALWAYS_UNLOCKED[i])
     if not ok then note_fail(ALWAYS_UNLOCKED[i], "keep_unlocked:" .. tostring(err)) end
@@ -1107,7 +1180,10 @@ end
 -- not fired yet. With no snapshot, the old behaviour plus the max-ever
 -- catch-up below applies. Success counters feed the new log keys; the
 -- flat ok= count is kept only for the marker latch test.
+-- The stale guard above already archived a foreign file before any
+-- write; snap_stale forces the fallback path here.
 local snap_state, snap = snapshot_state()
+if snap_stale then snap_state, snap = "none", nil end
 local recorded_n = 0
 local unlocked_n = 0
 local catchup_n = 0
@@ -1214,6 +1290,10 @@ end
 local verified_n = 0
 local missing_n = 0
 local missing_names = {}
+-- Whether the snapshot was used this pass, for the log line. The verify
+-- pass below clears `snap` once every recorded GUID reads back unlocked,
+-- so the log must read this, not the (possibly nil) table.
+local snap_present = snap ~= nil
 if snap then
     local tries = snap.tries or 0
     if tries < 3 then
@@ -1293,7 +1373,7 @@ if okc + never_skipped == #ITEMS and #fails == 0 then
 end
 
 gate_log(sid, "restore", via_for(sid_num), "absent", #ITEMS, okc, {
-    "snapshot=" .. (snap and "present" or "none"),
+    "snapshot=" .. (snap_stale and "stale" or (snap_present and "present" or "none")),
     "recorded=" .. tostring(recorded_n),
     "unlocked=" .. tostring(unlocked_n),
     "verified=" .. tostring(verified_n),

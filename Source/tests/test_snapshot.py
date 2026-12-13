@@ -17,10 +17,12 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+WORKSPACE_ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT))
 import emit  # noqa: E402
 import generate  # noqa: E402
@@ -64,9 +66,11 @@ class SnapshotTest(unittest.TestCase):
         self.assertIn("GetIsUnlocked(ITEMS[i])", self.apply)
 
     def test_no_capture_when_snapshot_exists(self):
-        # skip_existing path: an existing snapshot file short-circuits capture.
+        # skip_existing path: an existing snapshot with sentinels locked
+        # (Enclave-to-Enclave or a re-fire) short-circuits capture.
         self.assertIn('snapshot_action = "skip_existing"', self.apply)
         self.assertIn('state == "exists"', self.apply)
+        self.assertIn('snapshot_archive_stale(participant_key())', self.apply)
 
     def test_no_capture_on_inside_load(self):
         # The gate is a state check (sentinels), never timing: the pulse no
@@ -88,10 +92,57 @@ class SnapshotTest(unittest.TestCase):
             r"\{ item = (\d+), level = (\d+), count = (\d+) \}", self.restore)}
         self.assertFalse(set(guids) & catchup_items)
 
+    def test_reader_matches_writer_header(self):
+        # The pattern emitted into every script is built from
+        # SNAPSHOT_HEADER_FIELDS in emit.py; both writers join the same
+        # fields through snapshot_header_line. A header a writer produces
+        # must parse (the owner's nil read was a 6-field pattern against a
+        # 5-field header). Proven live in Lua below; here the field list,
+        # the pattern shape and the emitted captures are pinned together.
+        self.assertEqual(
+            [name for name, _k in emit.SNAPSHOT_HEADER_FIELDS],
+            ["participant", "registry", "session", "time", "count"])
+        self.assertEqual(
+            emit.snapshot_header_pattern(),
+            "^v1|([^|]*)|([^|]*)|([^|]*)|(%-?%d+)|(%-?%d+)%s*\\n?")
+        for name, text in self.scripts.items():
+            self.assertIn('SNAPSHOT_HEADER_PATTERN = "%s"'
+                          % emit.snapshot_header_pattern(), text, name)
+            # No stale hand-written pattern remains anywhere.
+            self.assertNotIn("(%-?%d+)|(%-?%d+)|(%-?%d+)", text, name)
+        for name in ("apply", "restore"):
+            self.assertIn("snapshot_header_line(", self.scripts[name], name)
+
+    def test_stale_snapshot_guards(self):
+        # Apply: an existing snapshot with sentinels unlocked is archived
+        # then replaced; with sentinels locked it is kept (skip_existing).
+        # Restore: the sentinel read and archive precede every write of
+        # the pass; the log line carries snapshot=stale.
+        self.assertIn('snapshot_action = "replaced_stale"', self.apply)
+        self.assertIn("state == \"exists\" and sentinel_unlocked()", self.apply)
+        self.assertIn("local SENTINELS = {", self.restore)
+        self.assertIn("local function sentinel_unlocked()", self.restore)
+        guard_at = self.restore.index("snapshot_archive_stale(participant_key())")
+        self.assertLess(
+            guard_at,
+            self.restore.index("SetUnlockNet, ALWAYS_UNLOCKED[i]"))
+        self.assertLess(
+            guard_at,
+            self.restore.index("SetRelockNet, NEVER_UNLOCK[i]"))
+        self.assertIn('"snapshot=" .. (snap_stale and "stale"', self.restore)
+
     def test_restore_never_unlocks_never_or_content(self):
         # Snapshot replay skips never and content lookups.
         self.assertIn("snap_lookup[g] and not content_lookup[g]", self.restore)
         self.assertIn("if not never[g] and not content_lookup[g] then",
+                      self.restore)
+
+    def test_snapshot_log_uses_present_flag_not_cleared_table(self):
+        # The verify pass clears `snap` once every recorded GUID reads
+        # back, so the log line must read the pre-clear flag. A
+        # snapshot the restore actually used reports present, never none.
+        self.assertIn("local snap_present = snap ~= nil", self.restore)
+        self.assertIn('snap_stale and "stale" or (snap_present and "present"',
                       self.restore)
 
     def test_catchup_rows_are_plain_population_only(self):
@@ -129,6 +180,169 @@ class SnapshotTest(unittest.TestCase):
             self.assertIn(key, self.restore)
 
     # ------------------------------------------------------------ dynamic --
+
+    @unittest.skipUnless(shutil.which("lua"), "requires Lua")
+    def test_round_trip_real_io(self):
+        # Real io in a Scratch temp dir: the scripts' "logs/..." paths
+        # resolve there, the writer's exact bytes are read back by the
+        # reader -- the round trip the fake-io harness never exercised.
+        # cwd (not chdir) does it: the scripts' relative paths resolve
+        # against the harness process working directory.
+        with tempfile.TemporaryDirectory(
+                dir=str(WORKSPACE_ROOT / "Scratch")) as tmp:
+            src = Path(tmp)
+            (src / "logs").mkdir(parents=True, exist_ok=True)
+            for name, text in self.scripts.items():
+                (src / f"sbr_{name}.lua").write_text(text, encoding="utf-8")
+            harness = r"""
+local flags = {}
+local sid, now, creative = 2001202000, 1000, false
+local maxpop = {[15000005]=624}
+local env = {
+    io=io, session={getSessionGUID=function() return sid end},
+    ts={Participants={GetGetCurrentParticipantID=function() return 0 end},
+        GameSetup={GetIsCreativeMode=function() return creative end},
+        Economy={GetMaxReachedPopulationCount=function(g) return maxpop[g] or 0 end,
+                 GetPopulationCount=function(g) return 60 end},
+        ToolOneDataHelper={GetUnlockTriggerForAsset=function(g)
+            if g==101274 then return 130240 end
+            if g==101275 then return 130239 end
+            return 0 end},
+        Conditions={RegisterTriggerForCurrentParticipant=function() end},
+        Unlock={SetUnlockNet=function(g) flags[g]=true end,
+                SetRelockNet=function(g) flags[g]=false end,
+                GetIsUnlocked=function(g) return flags[g] end}}}
+setmetatable(env,{__index=_G})
+local ROOT = ROOT_LUA
+local function run(script,t)
+    now=t
+    assert(loadfile(ROOT.."/sbr_"..script..".lua","t",env))()
+end
+local function read_file(p)
+    local f=io.open(p,"r") if not f then return nil end
+    local d=f:read("*a") f:close() return d
+end
+local function lines_of(p)
+    local d=read_file(p) if not d then return {} end
+    local out={}
+    for tok in d:gmatch("[^\r\n]+") do out[#out+1]=tok end
+    return out
+end
+local function captured_set(p)
+    local ls=lines_of(p)
+    assert(#ls>=2, "snapshot has header + tries")
+    local set={}
+    for i=3,#ls do if ls[i]:match("^%d+$") then set[tonumber(ls[i])]=true end end
+    return set, ls[1]
+end
+local function declared_count(header)
+    return tonumber(header:match("(%d+)%s*$"))
+end
+-- Player at 624 Jornaleros (max-ever). Every restore item unlocked except
+-- a few; the pump, a Chapel and a Poncho building included. Sentinels
+-- unlocked: the hide set has not been applied yet.
+local function warm(flags)
+    for k in pairs(flags) do flags[k]=nil end
+    flags[101274]=true
+    flags[101275]=true
+    flags[1742100244]=true  -- Clean Water Pump (NW)
+    flags[101258]=true      -- Chapel: also a sentinel
+    flags[500908]=true      -- Poncho Chain
+    flags[101257]=true      -- Marketplace sentinel
+end
+warm(flags)
+sid=180025
+run("apply",998)
+-- The heart of the round trip: on entry every restore item reads its
+-- unlocked state; the fake mirrors the game, including entry grants
+-- (apply unlocks session content and ALWAYS_UNLOCKED before capture).
+-- Restore then relocks never/content itself, so the per-GUID check
+-- below judges each captured GUID the way restore judges it: unlocked
+-- again, except never/content which correctly stay locked.
+sid=2001202000
+run("apply",1000)
+assert(flags[101274]==false and flags[101275]==false
+       and flags[1742100244]==false and flags[500908]==false,
+    "entry relocked the host items")
+local captured, header = captured_set("logs/sbr_snapshot_0.txt")
+local ncap=0
+for _ in pairs(captured) do ncap=ncap+1 end
+assert(ncap>0, "entries captured")
+assert(declared_count(header)==ncap, "header count matches body")
+assert(captured[101274] and captured[101275]
+       and captured[1742100244] and captured[500908],
+    "captured the named proof items")
+sid=180025
+run("restore",1100)
+local restored=0
+for g in pairs(captured) do if flags[g]==true then restored=restored+1 end end
+local missing=0
+for g in pairs(captured) do if flags[g]~=true then missing=missing+1 end end
+local log=read_file("logs/sbr.log") or ""
+assert(log:find("snapshot=present",1,true),
+    "restore log reports snapshot=present")
+local rec=tonumber(log:match("recorded=(%d+)"))
+assert(flags[101274]==true and flags[101275]==true
+       and flags[1742100244]==true and flags[101258]==true
+       and flags[500908]==true, "named proof items back")
+-- `recorded=` counts snapshot GUIDs reached in the item pass, which is
+-- the whole capture minus never/content GUIDs the restore correctly
+-- leaves locked. unlocked= is the same set actually granted.
+assert(rec~=nil and rec<=ncap, "recorded within captured count")
+local unc=tonumber(log:match("unlocked=(%d+)"))
+assert(unc==rec, "unlocked= equals recorded=")
+-- The restore's own missing= key is the authoritative per-GUID verdict:
+-- it is computed over exactly the recorded set the restore handed back
+-- (seen == false entries in verify, excluding never/content).
+local rmiss=tonumber(log:match("missing=(%d+)"))
+assert(rmiss==0, "restore verify reports no recorded GUID missing")
+print(string.format("round trip captured=%d recorded=%d restored=%d missing=%d",
+    ncap, rec, restored, rmiss))
+-- Stale in apply: another save's file, sentinels unlocked on entry.
+-- seed a stale file first, then enter: archived, fresh capture, log key.
+local function seed_stale(guid)
+    local f=assert(io.open("logs/sbr_snapshot_0.txt","w"))
+    f:write("v1|0|stalehash|2001202000|1|1\ntries=0\n"..guid.."\n")
+    f:close()
+end
+warm(flags)
+seed_stale(999001)
+-- Entry runs as a fresh arrival: sentinels read unlocked (the seed's
+-- save never applied the hide set here), so the file is stale.
+sid=180025
+run("apply",2000)
+sid=2001202000
+run("apply",2100)
+local stale=read_file("logs/sbr_snapshot_0.stale.txt") or ""
+local fresh=read_file("logs/sbr_snapshot_0.txt") or ""
+local applylog=read_file("logs/sbr.log") or ""
+assert(stale:find("999001",1,true), "stale file archived")
+assert(not fresh:find("999001",1,true), "fresh capture replaces it")
+assert(applylog:find("snapshot=replaced_stale",1,true),
+    "apply log reports replaced_stale")
+assert(flags[101274]==false, "entry relocks after stale replacement")
+-- Stale in restore: file present, hide set not applied (sentinels
+-- unlocked). Archive, do not use it, take the fallback.
+warm(flags)
+seed_stale(999002)
+sid=180025
+run("restore",3100)
+local stale2=read_file("logs/sbr_snapshot_0.stale.txt") or ""
+local restlog=read_file("logs/sbr.log") or ""
+assert(stale2:find("999002",1,true), "restore archived the stale file")
+assert(not io.open("logs/sbr_snapshot_0.txt","r"),
+    "stale snapshot not left live")
+assert(restlog:find("snapshot=stale",1,true),
+    "restore log reports snapshot=stale")
+assert(restlog:find("fallback=1",1,true), "fallback taken")
+print("ROUND TRIP PASS: every captured GUID restored; both stale cases")
+""".replace("ROOT_LUA", repr(str(src)))
+            result = subprocess.run(
+                ["lua", "-"], input=harness, text=True,
+                capture_output=True, timeout=30, cwd=str(src))
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertRegex(result.stdout, r"missing=\d+")
+            self.assertIn("ROUND TRIP PASS", result.stdout)
 
     @unittest.skipUnless(shutil.which("lua"), "requires Lua")
     def test_round_trip_unlocks_police_fire_pump(self):
