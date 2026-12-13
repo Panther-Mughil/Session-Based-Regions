@@ -743,7 +743,7 @@ local watch_items = {
     {133496, "Orchard: Jam"}, {1742004391, "Ice Building Menu (NW)"},
     {1742004388, "Ice Depot (NW)"}, {1742004372, "Coastal Ice Storage (NW)"},
     {1742004378, "Ice Storage (NW)"}, {1742004597, "Ice-distribution Service (NW)"},
-    {269602, "Palace Ministry"},
+    {269602, "Palace Ministry"}, {1742100244, "Clean Water Pump (NW)"},
 }
 local watch_levels = {
     {15000005, "Jornaleros"}, {15000006, "Obreros"}, {5403, "Artistas"},
@@ -794,7 +794,7 @@ local function watch_context(sid, mode)
     local who = participant_label()
     local key = "session=" .. session_name(sid) .. " | mode=" .. mode
         .. " | participant=" .. who .. " | registry=" .. REGISTRY_HASH .. " | build=watch1"
-    local ctx = {now=now, key=key, mode=mode, seen={}}
+    local ctx = {now=now, key=key, mode=mode, seen={}, sid=tonumber(sid)}
     local data = watch_read(watch_file)
     local first = tonumber(data:match(" | at=(%d+) | "))
     if not first or now - first < 10 then data = watch_read(watch_backup) .. data end
@@ -833,6 +833,8 @@ end
 
 local function watch_write(ctx, phase, extra, plan, lookups)
     if type(ctx) ~= "table" then return end
+    local hidden = {}
+    for _, g in ipairs(HIDE_SETS[ctx.sid] or {}) do hidden[g] = true end
     local rows = {}
     for _, row in ipairs(watch_items) do
         local g = row[1]
@@ -840,6 +842,7 @@ local function watch_write(ctx, phase, extra, plan, lookups)
         local ok, t = pcall(watch_trigger, g)
         local line = "item=" .. watch_label(row) .. " | unlocked=" .. u
             .. " | trigger=" .. watch_value(ok, t)
+            .. " | in_hide_set=" .. (ctx.sid and tostring(hidden[g] or false) or "unknown")
         if plan then
             line = line .. plan(g, ok, t)
         elseif lookups then

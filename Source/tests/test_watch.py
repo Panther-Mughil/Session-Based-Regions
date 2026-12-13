@@ -55,6 +55,7 @@ class WatchTest(unittest.TestCase):
             133496: "Orchard: Jam", 1742004391: "Ice Building Menu",
             1742004388: "Ice Depot", 1742004372: "Coastal Ice Storage",
             1742004378: "Ice Storage", 1742004597: "Ice-distribution Service",
+            1742100244: "Clean Water Pump (NW)",
             269602: "Palace Ministry", 15000005: "Jornaleros", 15000006: "Obreros",
             5403: "Artistas", 601379: "Tourists", 15000000: "Farmers",
             15000001: "Workers", 112643: "Technicians",
@@ -123,6 +124,7 @@ flags[101274]=true
 run("apply",100)
 assert(files[log]:find("apply:pre | item=Police (101274) | unlocked=boolean:true",1,true))
 assert(files[log]:find("apply:post | item=Police (101274) | unlocked=boolean:false",1,true))
+assert(files[log]:match("apply:post | item=Clean Water Pump %(NW%) %(1742100244%)[^\n]*in_hide_set=true"))
 for t=102,112,2 do run("apply",t) end
 count("inside",0)
 flags[1742004391]=true
@@ -138,6 +140,7 @@ count("apply:post",1)
 sid=180025
 run("restore",125)
 assert(files[log]:find("branch=register-trigger",1,true))
+assert(files[log]:match("restore:pre | item=Clean Water Pump %(NW%) %(1742100244%)[^\n]*in_hide_set=false"))
 assert(files[log]:find("first=number:130240 | second=number:130240",1,true))
 flags[2001229972]=true
 run("restore",126)
