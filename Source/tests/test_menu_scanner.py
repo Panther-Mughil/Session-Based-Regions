@@ -12,11 +12,82 @@ spec = importlib.util.spec_from_file_location("sbr_menu_scanner_engine", SRC / "
 engine = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(engine)
 FIX = SRC / "tests" / "fixtures" / "menu_scanner"
+master_spec = importlib.util.spec_from_file_location("sbr_menu_scanner_master", SRC / "menu_scanner" / "master_lists.py")
+master = importlib.util.module_from_spec(master_spec)
+master_spec.loader.exec_module(master)
 
 
 def test_local_tag_name_strips_one_namespace_prefix():
     assert engine.local("Asset") == "Asset"
     assert engine.local("{anno}Asset") == "Asset"
+
+
+def test_master_lists_retain_empty_categories_names_sources_and_owner_extras(tmp_path):
+    scan = tmp_path / "scan"
+    combined = scan / "combined"
+    mods = scan / "mods"
+    combined.mkdir(parents=True)
+    mods.mkdir()
+    out = tmp_path / "master"
+    vanilla = tmp_path / "vanilla.xml"
+    vanilla.write_text('''<AssetList>
+      <Asset><Template>ConstructionCategory</Template><Values><Standard><GUID>700</GUID><Name>Fixture Tab</Name></Standard><ConstructionCategory><BuildingList/></ConstructionCategory></Values></Asset>
+      <Asset><Template>Building</Template><Values><Standard><GUID>710</GUID><Name>Vanilla Leaf</Name></Standard></Values></Asset>
+    </AssetList>''')
+    build = {"Colony01": [
+        {"GUID": "700", "category_path": [], "category_paths": [], "name": "", "template": ""},
+        {"GUID": "710", "category_path": ["700"], "category_paths": [["700"]], "name": "", "template": ""},
+        {"GUID": "720", "category_path": ["700"], "category_paths": [["700"]], "name": "Mod Leaf", "template": "Building"},
+    ]}
+    for name, data in (("build_regions.json", build), ("ornament_regions.json", {"Colony01": []})):
+        (combined / name).write_text(json.dumps(data))
+    (combined / "categories.json").write_text(json.dumps({
+        "guids": ["700"], "names": {"700": "Fixture Tab"},
+        "menu": {"Colony01": {"build": ["700"], "ornament": []}},
+    }))
+    (combined / "vanilla_base.json").write_text(json.dumps({
+        "entries": {"build:Colony01": [{"GUID": "700", "name": "Fixture Tab", "template": "ConstructionCategory"},
+                                          {"GUID": "710", "name": "Vanilla Leaf", "template": "Building"}]}
+    }))
+    unit = {"mod_id": "fixture_mod", "source_name": "Fixture Mod", "relpath": "fixture_mod",
+            "changes": {"regions": {"Colony01": {"added": ["720"], "categories_attached": [],
+                                                     "categories_detached": [], "moved": [], "removed": []}},
+                        "ornament_regions": {}},
+            "conditional_changes": [], "provenance": {"720": "assets.xml"}}
+    (mods / "fixture.json").write_text(json.dumps(unit))
+    mod_library = tmp_path / "library"
+    (mod_library / "fixture_mod").mkdir(parents=True)
+    (mod_library / "fixture_mod/assets.xml").write_text('''<ModOps><ModOp Type="add"><Asset><Template>Building</Template><Values><Standard><GUID>720</GUID><Name>Mod Leaf</Name></Standard></Values></Asset></ModOp></ModOps>''')
+    component = tmp_path / "component"
+    asset_dir = component / "data/config/export/main/asset"
+    asset_dir.mkdir(parents=True)
+    (asset_dir / "assets.xml").write_text('''<ModOps><ModOp Type="add"><Asset><Template>ConstructionCategory</Template><Values><Standard><GUID>2001229951</GUID><Name>Streets</Name></Standard></Values></Asset></ModOp></ModOps>''')
+    config = tmp_path / "Colony01.json"
+    config.write_text(json.dumps({"curated": ["1404005050"]}))
+    oud = mod_library / "return-to-the-orient/data/config/export/main/asset/assets_includes/production_chains/assets_orient_oud_chain.xml"
+    oud.parent.mkdir(parents=True)
+    oud.write_text('''<Asset><Template>ProductionChain</Template><Values><Standard><GUID>1404005050</GUID><Name>orient oud chain</Name></Standard></Values></Asset>''')
+
+    master.build(scan, out, vanilla, mod_library, component, config)
+    result = json.loads((out / "Colony01.json").read_text())
+    by_guid = {entry["GUID"]: entry for entry in result["entries"]}
+    assert by_guid["700"]["kind"] == "category"  # empty categories are retained
+    assert by_guid["700"]["template"] == "ConstructionCategory"
+    assert by_guid["710"]["name"] == "Vanilla Leaf"
+    assert by_guid["710"]["template"] == "Building"
+    assert by_guid["720"]["source"] == ["fixture_mod"]
+    assert by_guid["720"]["name"] == "Mod Leaf"
+    assert by_guid["720"]["template"] == "Building"
+    assert by_guid["2001229951"]["source"] == ["Streets_Unified"]
+    assert by_guid["1404005050"]["source"] == ["curated"]
+    assert by_guid["1404005050"]["membership"] == "curated_hide_extra_not_in_scanned_menu_graph"
+    assert set(result["hide_set"]) == set(by_guid)
+    sort_keys = [(e["category_paths"][0][0]["name"].casefold() if e["category_paths"] else "",
+                  e["name"].casefold(), int(e["GUID"]), e["mode"]) for e in result["entries"]]
+    assert sort_keys == sorted(sort_keys)
+    first = (out / "Colony01.json").read_bytes()
+    master.build(scan, out, vanilla, mod_library, component, config)
+    assert (out / "Colony01.json").read_bytes() == first
 
 
 def test_descendant_xpath_index_preserves_order_and_invalidates_after_modop():
