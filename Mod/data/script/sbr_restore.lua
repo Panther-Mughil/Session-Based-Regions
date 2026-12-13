@@ -307,10 +307,48 @@ local ALWAYS_UNLOCKED = {
     101308, 101309, 112113, 114523, 119029, 1000178, 1010035, 1500005200
 }
 
+-- Max-ever catch-up rows for host items whose vanilla unlock is a plain
+-- PopulationByLevel threshold, sibling-filtered at build time (no creative,
+-- DLC or extra conditions; preview-only items are absent). { item, level,
+-- count }: unlock when the level's max-ever count reaches count.
+local RESTORE_THRESHOLDS = {
+    { item = 632, level = 15000006, count = 300 },
+    { item = 4797, level = 15000006, count = 1500 },
+    { item = 24792, level = 15000006, count = 1 },
+    { item = 24793, level = 15000006, count = 1 },
+    { item = 24798, level = 15000006, count = 1 },
+    { item = 24801, level = 15000006, count = 1 },
+    { item = 25003, level = 15000006, count = 1 },
+    { item = 25005, level = 15000006, count = 300 },
+    { item = 25006, level = 15000006, count = 1 },
+    { item = 25009, level = 15000006, count = 600 },
+    { item = 25019, level = 15000006, count = 1 },
+    { item = 25020, level = 15000006, count = 1 },
+    { item = 25064, level = 15000006, count = 600 },
+    { item = 25126, level = 15000006, count = 1 },
+    { item = 25128, level = 15000006, count = 1 },
+    { item = 25350, level = 15000006, count = 1 },
+    { item = 25508, level = 15000006, count = 1 },
+    { item = 101255, level = 15000005, count = 200 },
+    { item = 101274, level = 15000005, count = 300 },
+    { item = 101275, level = 15000005, count = 200 },
+    { item = 101276, level = 15000006, count = 600 },
+    { item = 101284, level = 15000005, count = 50 },
+    { item = 101285, level = 15000006, count = 1 },
+    { item = 101286, level = 15000005, count = 100 },
+    { item = 101311, level = 15000006, count = 300 },
+    { item = 102282, level = 15000006, count = 1000 },
+    { item = 102283, level = 15000006, count = 1500 },
+    { item = 102284, level = 15000006, count = 300 },
+    { item = 1010339, level = 15000005, count = 300 },
+    { item = 1010524, level = 15000003, count = 500 },
+}
+
 local MARKER = "logs/sbr_restore.restore"
 local MARKER_CREATIVE = "logs/sbr_restore_creative.restore"
 
 local APPLY_MARKER = "logs/sbr_apply.restore"
+local SETTLE_FLAG = 2001229972
 
 -- ---------------------------------------------------------------------------
 -- Runtime log and file helpers. Writes logs/sbr.log next to the game's other
@@ -631,6 +669,125 @@ local function gate_log(sid, branch, via, marker, items, okc, extra)
     if wrote and now then log_state_write(now, key) end
 end
 
+-- ---------------------------------------------------------------------------
+-- Entry snapshot. Written by sbr_apply (normal mode only) before this entry's
+-- first relock, read by sbr_restore on departure. It records every restore
+-- ITEMS GUID that read unlocked on entry, so departure can hand back exactly
+-- what the player had instead of re-registering completed one-shot triggers
+-- (which never refire). File: logs/sbr_snapshot_<participant>.txt --
+-- header "v1|participant|registry|session|time|count", then GUIDs the same way.
+-- ---------------------------------------------------------------------------
+local function snapshot_dir()
+    return "logs"
+end
+
+local function snapshot_file(key)
+    return "logs/sbr_snapshot_" .. tostring(key) .. ".txt"
+end
+
+local function snapshot_read(key)
+    local path = snapshot_file(key)
+    if not marker_exists(path) then return nil end
+    local ok, f = pcall(function() return io.open(path, "r") end)
+    if not (ok and f) then return nil end
+    local rok, data = pcall(function() return f:read("*a") end)
+    pcall(function() f:close() end)
+    if not (rok and type(data) == "string") then return nil end
+    local version, part, reg, sess, at, count = data:match("^v1|([^|]*)|([^|]*)|([^|]*)|([^|]*)|(%-?%d+)|(%-?%d+)%s*\n?")
+    if not version or part ~= tostring(key) then return nil end
+    local guids = {}
+    local seen = {}
+    local body_start = 1
+    local _, e1 = data:find("\n", 1, true)
+    if e1 then body_start = e1 + 1 end
+    local _, e2 = data:find("\n", body_start, true)
+    if e2 then body_start = e2 + 1 end
+    for token in (data:sub(body_start)):gmatch("[^\r\n]+") do
+        if token:match("^%d+$") and not seen[token] then
+            seen[token] = true
+            guids[#guids + 1] = tonumber(token)
+        end
+    end
+    local tries = tonumber(data:match("\ntries=(%d+)")) or 0
+    local declared = tonumber(count)
+    if declared and #guids ~= declared then
+        -- Truncated or hand-edited file: trust the GUIDs that parsed, the
+        -- count only guards against a half-written capture.
+        note_fail(path, "snapshot_count:" .. tostring(declared) .. "~" .. tostring(#guids))
+    end
+    return { file = path, registry = reg, session = sess, at = tonumber(at) or 0, guids = guids, tries = tries }
+end
+
+local function snapshot_write(key, sess, guids)
+    local path = snapshot_file(key)
+    local ok, err = pcall(function()
+        local out = io.open(path, "w")
+        if not out then error("cannot open for write") end
+        local now = marker_now() or 0
+        out:write("v1|" .. tostring(key) .. "|" .. tostring(REGISTRY_HASH) .. "|"
+            .. tostring(sess) .. "|" .. tostring(now) .. "|" .. tostring(#guids) .. "\n")
+        out:write("tries=0\n")
+        for i = 1, #guids do out:write(tostring(guids[i]) .. "\n") end
+        out:close()
+    end)
+    if not ok then note_fail(path, "snapshot_write:" .. tostring(err)) end
+    return ok
+end
+
+local function snapshot_remove(key)
+    local path = snapshot_file(key)
+    if not marker_exists(path) then return end
+    local ok, err = pcall(function()
+        local rok, rerr = os.remove(path)
+        if not rok then error(tostring(rerr or "remove failed")) end
+    end)
+    if ok then return end
+    note_fail(path, "snapshot_remove:" .. tostring(err))
+    -- Invalidate in place so a stale file never replays twice.
+    pcall(function()
+        local out = io.open(path, "w")
+        if out then out:write("v0|invalidated|0\n") out:close() end
+    end)
+end
+
+local function snapshot_write_tries(key, tries)
+    -- Rewrite the header's tries counter in place, GUIDs untouched, so the
+    -- verify budget survives a reload. A missing file is a no-op.
+    local path = snapshot_file(key)
+    local snap = snapshot_read(key)
+    if not snap then return end
+    local ok, err = pcall(function()
+        local out = io.open(path, "w")
+        if not out then error("cannot open for write") end
+        local now = marker_now() or snap.at or 0
+        out:write("v1|" .. tostring(key) .. "|" .. tostring(snap.registry) .. "|"
+            .. tostring(snap.session) .. "|" .. tostring(now) .. "|" .. tostring(#snap.guids) .. "\n")
+        out:write("tries=" .. tostring(tries) .. "\n")
+        for i = 1, #snap.guids do out:write(tostring(snap.guids[i]) .. "\n") end
+        out:close()
+    end)
+    if not ok then note_fail(path, "snapshot_tries:" .. tostring(err)) end
+end
+
+local function snapshot_guids(items)
+    local got = {}
+    for i = 1, #items do
+        local ok, v = pcall(function() return ts.Unlock.GetIsUnlocked(items[i]) end)
+        if ok and (v == true or v == 1) then got[#got + 1] = items[i] end
+    end
+    return got
+end
+
+local function snapshot_state()
+    -- "none" with no usable snapshot, "exists" with a parseable one for this
+    -- participant. Never reads lock state: this is the cheap probe that
+    -- decides capture vs skip.
+    local key = participant_key()
+    local snap = snapshot_read(key)
+    if snap then return "exists", snap end
+    return "none", nil
+end
+
 local function session_guid()
     local active = nil
     pcall(function() active = session.getSessionGUID() end)
@@ -690,6 +847,7 @@ local watch_items = {
     {1742004388, "Ice Depot (NW)"}, {1742004372, "Coastal Ice Storage (NW)"},
     {1742004378, "Ice Storage (NW)"}, {1742004597, "Ice-distribution Service (NW)"},
     {269602, "Palace Ministry"}, {1742100244, "Clean Water Pump (NW)"},
+    {1010333, "Caoutchouc Farm"}, {500908, "Poncho Chain"},
 }
 local watch_levels = {
     {15000005, "Jornaleros"}, {15000006, "Obreros"}, {5403, "Artistas"},
@@ -740,7 +898,7 @@ local function watch_context(sid, mode)
     local who = participant_label()
     local key = "session=" .. session_name(sid) .. " | mode=" .. mode
         .. " | participant=" .. who .. " | registry=" .. REGISTRY_HASH .. " | build=watch1"
-    local ctx = {now=now, key=key, mode=mode, seen={}, sid=tonumber(sid)}
+    local ctx = {now=now, key=key, mode=mode, seen={}, sid=tonumber(sid), settle_seen=false}
     local data = watch_read(watch_file)
     local first = tonumber(data:match(" | at=(%d+) | "))
     if not first or now - first < 10 then data = watch_read(watch_backup) .. data end
@@ -764,7 +922,7 @@ local function watch_context(sid, mode)
                 end
                 if phase == "apply:pre" then ctx.sample = nil end
                 if phase == "restore:post" then ctx.pending = true end
-                if phase == "restore:settle" then ctx.pending = false end
+                if phase == "restore:settle" then ctx.pending = false ctx.settle_seen = true end
             end
         end
     end
@@ -813,7 +971,22 @@ local function watch_write(ctx, phase, extra, plan, lookups)
     local header = phase .. " | at=" .. tostring(log_now() or ctx.now) .. " | " .. ctx.key
         .. " | utc=" .. log_stamp() .. (extra or "") .. "\n"
     local block = header .. body(phase)
-    log_rotate(watch_file, watch_backup)
+    -- Watch log keeps up to 2 MB before rotating (the main log still rotates
+    -- at LOGLIMIT): watch blocks are the sustained diagnostics, not the
+    -- one-line gate log, so they need the larger window.
+    do
+        local ok, f = pcall(function() return io.open(watch_file, "r") end)
+        if ok and f then
+            local sok, size = pcall(function() return f:seek("end") end)
+            pcall(function() f:close() end)
+            if sok and type(size) == "number" and size >= 2097152 then
+                pcall(function()
+                    local r, e = os.rename(watch_file, watch_backup)
+                    if not r then error(tostring(e or "rename failed")) end
+                end)
+            end
+        end
+    end
     local out = io.open(watch_file, "a")
     if out then
         pcall(function() out:write(block) end)
@@ -852,17 +1025,29 @@ local function watch_restore(mode, items, never, content)
             return watch_route(plan, mode, g, good, trigger)
         end)
     end
+    -- Arrival settle fires once: at most one watch block per arrival, written
+    -- only when the flag state changed since the last block this visit. The
+    -- live settle flood came from the generic restore re-unlocking the flag
+    -- on every 2 s reset; the watch copy mirrors that one observation.
     if ok and (flag == true or flag == 1) then
-        watch_write(ctx, "restore:settle", extra .. " | source=flag")
+        if ctx.settle_seen ~= true then
+            watch_write(ctx, "restore:settle", extra .. " | source=flag")
+            ctx.settle_seen = true
+        end
         ctx.pending = false
     end
     return ctx
 end
 
 local function watch_repeat(ctx)
-    if ctx and ctx.pending then
+    -- Same one-per-arrival rule as the flag path above: the pending repeat
+    -- logs once, then the arrival is settled. The 10 s gate is belt and the
+    -- settle_seen flag is braces.
+    if ctx and ctx.pending and ctx.settle_seen ~= true and watch_due(ctx, "restore:settle") then
         watch_write(ctx, "restore:settle", " | source=first-marker-repeat")
+        ctx.settle_seen = true
     end
+    if ctx then ctx.pending = false end
 end
 
 
@@ -916,6 +1101,24 @@ if marker_valid(MARKER, SIG, MARKER_AGE) then
     return
 end
 
+-- Entry snapshot, when present, is the authority: unlock exactly the
+-- recorded GUIDs (minus never/content). Trigger re-registration below is
+-- kept for items the snapshot does not cover and for triggers that have
+-- not fired yet. With no snapshot, the old behaviour plus the max-ever
+-- catch-up below applies. Success counters feed the new log keys; the
+-- flat ok= count is kept only for the marker latch test.
+local snap_state, snap = snapshot_state()
+local recorded_n = 0
+local unlocked_n = 0
+local catchup_n = 0
+local fallback = (snap_state ~= "exists") and "1" or "0"
+local content_lookup = {}
+for i = 1, #CONTENT_ITEMS do content_lookup[CONTENT_ITEMS[i]] = true end
+local snap_lookup = {}
+if snap then
+    for i = 1, #snap.guids do snap_lookup[snap.guids[i]] = true end
+end
+
 local triggers = {}
 for i = 1, #ITEMS do
     if not never[ITEMS[i]] then
@@ -954,6 +1157,13 @@ for i = 1, #ITEMS do
             -- to a direct unlock after a failed lookup: that grants an unearned
             -- item.
             note_fail(g, "lookup:" .. tostring(t))
+        elseif snap_lookup[g] and not content_lookup[g] then
+            -- Recorded on entry: hand it back directly. A re-registered
+            -- one-shot trigger never refires, and some items (the pump)
+            -- only expose a creative trigger that can never fire here.
+            recorded_n = recorded_n + 1
+            local ok, err = pcall(ts.Unlock.SetUnlockNet, g)
+            if ok then unlocked_n = unlocked_n + 1 okc = okc + 1 else note_fail(g, err) end
         elseif t and tonumber(t) and tonumber(t) ~= 0 then
             local tt = tonumber(t)
             -- Success is counted only for a trigger this run actually
@@ -968,6 +1178,91 @@ for i = 1, #ITEMS do
             local ok, err = pcall(ts.Unlock.SetUnlockNet, g)
             if ok then okc = okc + 1 else note_fail(g, err) end
         end
+    end
+end
+
+-- Max-ever catch-up for plain PopulationByLevel host items. Covers items
+-- earned while inside, and the no-snapshot fallback. GetMaxReachedPopulationCount
+-- survives a later population fall, unlike the live counter, so an earned
+-- item is handed back even at 60/624. Rows are pre-filtered at build time:
+-- no creative, DLC or extra conditions, never a preview-only item.
+do
+    local level_counts = {}
+    for i = 1, #RESTORE_THRESHOLDS do
+        local row = RESTORE_THRESHOLDS[i]
+        if not never[row.item] and not content_lookup[row.item] then
+            local cached = level_counts[row.level]
+            if not cached then
+                local ok, v = pcall(function() return ts.Economy.GetMaxReachedPopulationCount(row.level) end)
+                if ok and type(v) == "number" then cached = v else cached = -1 end
+                level_counts[row.level] = cached
+            end
+            if cached >= row.count then
+                local ok, err = pcall(ts.Unlock.SetUnlockNet, row.item)
+                if ok then catchup_n = catchup_n + 1 else note_fail(row.item, "catchup_unlock:" .. tostring(err)) end
+            end
+        end
+    end
+end
+
+-- Deferred verification. A Net write takes effect later, so this pass never
+-- reads in the same pass it wrote: it runs on the NEXT restore invocation
+-- (settle / re-fire), reads the recorded set back, retries missing GUIDs up
+-- to three passes, then keeps the copy and logs the names still missing.
+-- The pass counter lives in the snapshot file header line 2 so a save /
+-- reload cannot reset it.
+local verified_n = 0
+local missing_n = 0
+local missing_names = {}
+if snap then
+    local tries = snap.tries or 0
+    if tries < 3 then
+        local still = {}
+        for i = 1, #snap.guids do
+            local g = snap.guids[i]
+            if not never[g] and not content_lookup[g] then
+                local ok, v = pcall(function() return ts.Unlock.GetIsUnlocked(g) end)
+                if ok and (v == true or v == 1) then
+                    verified_n = verified_n + 1
+                else
+                    still[#still + 1] = g
+                end
+            end
+        end
+        if #still == 0 then
+            missing_n = 0
+            snapshot_remove(participant_key())
+            snap = nil
+        else
+            missing_n = #still
+            for i = 1, #still do
+                local g = still[i]
+                missing_names[#missing_names + 1] = "missing=" .. tostring(g)
+                local ok, err = pcall(ts.Unlock.SetUnlockNet, g)
+                if not ok then note_fail(g, "verify_retry:" .. tostring(err)) end
+            end
+            snapshot_write_tries(participant_key(), tries + 1)
+        end
+    else
+        -- Three passes spent and the copy is still incomplete: keep the
+        -- file, log the recorded set once per dedupe window.
+        for i = 1, #snap.guids do
+            missing_names[#missing_names + 1] = "missing=" .. tostring(snap.guids[i])
+        end
+        missing_n = #snap.guids
+    end
+end
+
+-- Settle single-fire: the settle trigger relocks the flag itself when it
+-- completes, but its ActionLockAsset only runs on the completion path; a
+-- re-registration without completion leaves the flag set, and the generic
+-- restore re-unlocks it every 2 s. Lock it here too, so one arrival settles
+-- once. The generic trigger still sets it for the next arrival.
+do
+    local sok, flagged = pcall(function() return ts.Unlock.GetIsUnlocked(SETTLE_FLAG) end)
+    if sok and (flagged == true or flagged == 1) then
+        local ok, err = pcall(ts.Unlock.SetRelockNet, SETTLE_FLAG)
+        if not ok then note_fail(SETTLE_FLAG, "settle_relock:" .. tostring(err)) end
     end
 end
 
@@ -998,5 +1293,13 @@ if okc + never_skipped == #ITEMS and #fails == 0 then
 end
 
 gate_log(sid, "restore", via_for(sid_num), "absent", #ITEMS, okc, {
+    "snapshot=" .. (snap and "present" or "none"),
+    "recorded=" .. tostring(recorded_n),
+    "unlocked=" .. tostring(unlocked_n),
+    "verified=" .. tostring(verified_n),
+    "missing=" .. tostring(missing_n),
+    "catchup=" .. tostring(catchup_n),
+    "fallback=" .. tostring(fallback),
     "skipped=" .. tostring(never_skipped),
+    (table.unpack or unpack)(missing_names),
 })

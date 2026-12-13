@@ -37,11 +37,18 @@ class WatchTest(unittest.TestCase):
         register = "RegisterTriggerForCurrentParticipant, t"
         finish = ["SetUnlockNet, g", "SetRelockNet, NEVER_UNLOCK[i]",
                   "SetRelockNet, CONTENT_ITEMS[i]"]
+        # Restore gained the entry-snapshot unlock, the max-ever catch-up, the
+        # deferred verify retry and the settle-flag relock, all before the
+        # never/content relocks (finish[0] is that first direct unlock, now
+        # the snapshot path). Apply's writes are unchanged: the snapshot
+        # capture is reads only and sits before the hide relock.
         expected = {
             "apply": [keep, register, "SetUnlockNet, row.item",
                       "SetUnlockNet, always_items[i]", "SetUnlockNet, forced_items[i]",
                       "SetUnlockNet, items[i]", hide],
-            "restore": [keep, hide, register, *finish],
+            "restore": [keep, hide, register, "SetUnlockNet, g", "SetUnlockNet, g",
+                        "SetUnlockNet, row.item", "SetUnlockNet, g",
+                        "SetRelockNet, SETTLE_FLAG", *finish[1:]],
             "restore_creative": [keep, hide, *finish],
         }
         for name, text in self.scripts.items():
@@ -56,7 +63,8 @@ class WatchTest(unittest.TestCase):
             1742004388: "Ice Depot", 1742004372: "Coastal Ice Storage",
             1742004378: "Ice Storage", 1742004597: "Ice-distribution Service",
             1742100244: "Clean Water Pump (NW)",
-            269602: "Palace Ministry", 15000005: "Jornaleros", 15000006: "Obreros",
+            269602: "Palace Ministry", 1010333: "Caoutchouc Farm",
+            500908: "Poncho Chain", 15000005: "Jornaleros", 15000006: "Obreros",
             5403: "Artistas", 601379: "Tourists", 15000000: "Farmers",
             15000001: "Workers", 112643: "Technicians",
         }
@@ -161,10 +169,10 @@ creative=true
 run("restore_creative",137)
 count("restore:post",2)
 assert(files[log]:find("first=skipped | second=skipped",1,true))
-files[log]=string.rep("x",262145).."\n"
+files[log]=string.rep("x",2097153).."\n"
 sid=180023
 run("restore_creative",140)
-assert(files["logs/sbr_watch.prev.log"] and #files[log]<262144)
+assert(files["logs/sbr_watch.prev.log"] and #files[log]<2097152)
 """
         result = subprocess.run(["lua", "-"], input="local scripts={}\n" + scripts + harness,
                                 text=True, capture_output=True, timeout=10)

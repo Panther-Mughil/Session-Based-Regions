@@ -635,6 +635,125 @@ local function gate_log(sid, branch, via, marker, items, okc, extra)
     if wrote and now then log_state_write(now, key) end
 end
 
+-- ---------------------------------------------------------------------------
+-- Entry snapshot. Written by sbr_apply (normal mode only) before this entry's
+-- first relock, read by sbr_restore on departure. It records every restore
+-- ITEMS GUID that read unlocked on entry, so departure can hand back exactly
+-- what the player had instead of re-registering completed one-shot triggers
+-- (which never refire). File: logs/sbr_snapshot_<participant>.txt --
+-- header "v1|participant|registry|session|time|count", then GUIDs the same way.
+-- ---------------------------------------------------------------------------
+local function snapshot_dir()
+    return "logs"
+end
+
+local function snapshot_file(key)
+    return "logs/sbr_snapshot_" .. tostring(key) .. ".txt"
+end
+
+local function snapshot_read(key)
+    local path = snapshot_file(key)
+    if not marker_exists(path) then return nil end
+    local ok, f = pcall(function() return io.open(path, "r") end)
+    if not (ok and f) then return nil end
+    local rok, data = pcall(function() return f:read("*a") end)
+    pcall(function() f:close() end)
+    if not (rok and type(data) == "string") then return nil end
+    local version, part, reg, sess, at, count = data:match("^v1|([^|]*)|([^|]*)|([^|]*)|([^|]*)|(%-?%d+)|(%-?%d+)%s*\n?")
+    if not version or part ~= tostring(key) then return nil end
+    local guids = {}
+    local seen = {}
+    local body_start = 1
+    local _, e1 = data:find("\n", 1, true)
+    if e1 then body_start = e1 + 1 end
+    local _, e2 = data:find("\n", body_start, true)
+    if e2 then body_start = e2 + 1 end
+    for token in (data:sub(body_start)):gmatch("[^\r\n]+") do
+        if token:match("^%d+$") and not seen[token] then
+            seen[token] = true
+            guids[#guids + 1] = tonumber(token)
+        end
+    end
+    local tries = tonumber(data:match("\ntries=(%d+)")) or 0
+    local declared = tonumber(count)
+    if declared and #guids ~= declared then
+        -- Truncated or hand-edited file: trust the GUIDs that parsed, the
+        -- count only guards against a half-written capture.
+        note_fail(path, "snapshot_count:" .. tostring(declared) .. "~" .. tostring(#guids))
+    end
+    return { file = path, registry = reg, session = sess, at = tonumber(at) or 0, guids = guids, tries = tries }
+end
+
+local function snapshot_write(key, sess, guids)
+    local path = snapshot_file(key)
+    local ok, err = pcall(function()
+        local out = io.open(path, "w")
+        if not out then error("cannot open for write") end
+        local now = marker_now() or 0
+        out:write("v1|" .. tostring(key) .. "|" .. tostring(REGISTRY_HASH) .. "|"
+            .. tostring(sess) .. "|" .. tostring(now) .. "|" .. tostring(#guids) .. "\n")
+        out:write("tries=0\n")
+        for i = 1, #guids do out:write(tostring(guids[i]) .. "\n") end
+        out:close()
+    end)
+    if not ok then note_fail(path, "snapshot_write:" .. tostring(err)) end
+    return ok
+end
+
+local function snapshot_remove(key)
+    local path = snapshot_file(key)
+    if not marker_exists(path) then return end
+    local ok, err = pcall(function()
+        local rok, rerr = os.remove(path)
+        if not rok then error(tostring(rerr or "remove failed")) end
+    end)
+    if ok then return end
+    note_fail(path, "snapshot_remove:" .. tostring(err))
+    -- Invalidate in place so a stale file never replays twice.
+    pcall(function()
+        local out = io.open(path, "w")
+        if out then out:write("v0|invalidated|0\n") out:close() end
+    end)
+end
+
+local function snapshot_write_tries(key, tries)
+    -- Rewrite the header's tries counter in place, GUIDs untouched, so the
+    -- verify budget survives a reload. A missing file is a no-op.
+    local path = snapshot_file(key)
+    local snap = snapshot_read(key)
+    if not snap then return end
+    local ok, err = pcall(function()
+        local out = io.open(path, "w")
+        if not out then error("cannot open for write") end
+        local now = marker_now() or snap.at or 0
+        out:write("v1|" .. tostring(key) .. "|" .. tostring(snap.registry) .. "|"
+            .. tostring(snap.session) .. "|" .. tostring(now) .. "|" .. tostring(#snap.guids) .. "\n")
+        out:write("tries=" .. tostring(tries) .. "\n")
+        for i = 1, #snap.guids do out:write(tostring(snap.guids[i]) .. "\n") end
+        out:close()
+    end)
+    if not ok then note_fail(path, "snapshot_tries:" .. tostring(err)) end
+end
+
+local function snapshot_guids(items)
+    local got = {}
+    for i = 1, #items do
+        local ok, v = pcall(function() return ts.Unlock.GetIsUnlocked(items[i]) end)
+        if ok and (v == true or v == 1) then got[#got + 1] = items[i] end
+    end
+    return got
+end
+
+local function snapshot_state()
+    -- "none" with no usable snapshot, "exists" with a parseable one for this
+    -- participant. Never reads lock state: this is the cheap probe that
+    -- decides capture vs skip.
+    local key = participant_key()
+    local snap = snapshot_read(key)
+    if snap then return "exists", snap end
+    return "none", nil
+end
+
 local function session_guid()
     local active = nil
     pcall(function() active = session.getSessionGUID() end)
@@ -694,6 +813,7 @@ local watch_items = {
     {1742004388, "Ice Depot (NW)"}, {1742004372, "Coastal Ice Storage (NW)"},
     {1742004378, "Ice Storage (NW)"}, {1742004597, "Ice-distribution Service (NW)"},
     {269602, "Palace Ministry"}, {1742100244, "Clean Water Pump (NW)"},
+    {1010333, "Caoutchouc Farm"}, {500908, "Poncho Chain"},
 }
 local watch_levels = {
     {15000005, "Jornaleros"}, {15000006, "Obreros"}, {5403, "Artistas"},
@@ -744,7 +864,7 @@ local function watch_context(sid, mode)
     local who = participant_label()
     local key = "session=" .. session_name(sid) .. " | mode=" .. mode
         .. " | participant=" .. who .. " | registry=" .. REGISTRY_HASH .. " | build=watch1"
-    local ctx = {now=now, key=key, mode=mode, seen={}, sid=tonumber(sid)}
+    local ctx = {now=now, key=key, mode=mode, seen={}, sid=tonumber(sid), settle_seen=false}
     local data = watch_read(watch_file)
     local first = tonumber(data:match(" | at=(%d+) | "))
     if not first or now - first < 10 then data = watch_read(watch_backup) .. data end
@@ -768,7 +888,7 @@ local function watch_context(sid, mode)
                 end
                 if phase == "apply:pre" then ctx.sample = nil end
                 if phase == "restore:post" then ctx.pending = true end
-                if phase == "restore:settle" then ctx.pending = false end
+                if phase == "restore:settle" then ctx.pending = false ctx.settle_seen = true end
             end
         end
     end
@@ -817,7 +937,22 @@ local function watch_write(ctx, phase, extra, plan, lookups)
     local header = phase .. " | at=" .. tostring(log_now() or ctx.now) .. " | " .. ctx.key
         .. " | utc=" .. log_stamp() .. (extra or "") .. "\n"
     local block = header .. body(phase)
-    log_rotate(watch_file, watch_backup)
+    -- Watch log keeps up to 2 MB before rotating (the main log still rotates
+    -- at LOGLIMIT): watch blocks are the sustained diagnostics, not the
+    -- one-line gate log, so they need the larger window.
+    do
+        local ok, f = pcall(function() return io.open(watch_file, "r") end)
+        if ok and f then
+            local sok, size = pcall(function() return f:seek("end") end)
+            pcall(function() f:close() end)
+            if sok and type(size) == "number" and size >= 2097152 then
+                pcall(function()
+                    local r, e = os.rename(watch_file, watch_backup)
+                    if not r then error(tostring(e or "rename failed")) end
+                end)
+            end
+        end
+    end
     local out = io.open(watch_file, "a")
     if out then
         pcall(function() out:write(block) end)
@@ -856,17 +991,29 @@ local function watch_restore(mode, items, never, content)
             return watch_route(plan, mode, g, good, trigger)
         end)
     end
+    -- Arrival settle fires once: at most one watch block per arrival, written
+    -- only when the flag state changed since the last block this visit. The
+    -- live settle flood came from the generic restore re-unlocking the flag
+    -- on every 2 s reset; the watch copy mirrors that one observation.
     if ok and (flag == true or flag == 1) then
-        watch_write(ctx, "restore:settle", extra .. " | source=flag")
+        if ctx.settle_seen ~= true then
+            watch_write(ctx, "restore:settle", extra .. " | source=flag")
+            ctx.settle_seen = true
+        end
         ctx.pending = false
     end
     return ctx
 end
 
 local function watch_repeat(ctx)
-    if ctx and ctx.pending then
+    -- Same one-per-arrival rule as the flag path above: the pending repeat
+    -- logs once, then the arrival is settled. The 10 s gate is belt and the
+    -- settle_seen flag is braces.
+    if ctx and ctx.pending and ctx.settle_seen ~= true and watch_due(ctx, "restore:settle") then
         watch_write(ctx, "restore:settle", " | source=first-marker-repeat")
+        ctx.settle_seen = true
     end
+    if ctx then ctx.pending = false end
 end
 
 

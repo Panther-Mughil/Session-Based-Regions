@@ -1150,9 +1150,14 @@ class EmitTest(unittest.TestCase):
         self.assertIn(
             2100118246, {int(tok) for tok in re.findall(r"\b\d+\b", marudia)})
         self.assertIn("pcall(ts.Unlock.SetRelockNet, hide_items[i])", apply)
-        # No never_unlock machinery is added to the apply path.
-        self.assertNotIn("NEVER_UNLOCK", apply)
+        # The apply path relocks the burrito through the hide set only. The
+        # entry snapshot mirrors NEVER_UNLOCK as a read-only capture filter
+        # (never recorded, never unlocked), but no never-unlock relock pass
+        # and no never_skipped counter live in apply.
         self.assertNotIn("never_skipped", apply)
+        self.assertNotIn("SetRelockNet, NEVER_UNLOCK", apply)
+        self.assertNotIn("SetUnlockNet, NEVER_UNLOCK", apply)
+        self.assertIn("NEVER_UNLOCK_APPLY", apply)
 
 
 if __name__ == "__main__":

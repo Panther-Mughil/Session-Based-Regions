@@ -353,6 +353,141 @@ local ALWAYS_UNLOCKED = {
     101308, 101309, 112113, 114523, 119029, 1000178, 1010035, 1500005200
 }
 
+-- Entry sentinels: host hide-set items unlocked by default at game start
+-- (no unlock trigger, never DefaultLockedState 1). Generated at emit time
+-- from the vanilla trigger index and the region membership (see
+-- plan_emission); never hand-picked. On entry, if any sentinel still reads
+-- unlocked, the hide set has not been applied yet and the snapshot may be
+-- captured; if all read locked, the save loaded directly inside the
+-- Enclave and no capture happens (skipped_inside_load).
+local SENTINELS = {
+    101257,
+    101258,
+    101259,
+    101262,
+    101270,
+    101277,
+    101278,
+    635,
+    692,
+    906,
+    907,
+    908,
+}
+
+local function sentinel_unlocked()
+    -- True when any default-unlocked sentinel still reads unlocked: the
+    -- hide set has not been applied in this entry yet, so capture is safe.
+    for i = 1, #SENTINELS do
+        local ok, v = pcall(function() return ts.Unlock.GetIsUnlocked(SENTINELS[i]) end)
+        if ok and (v == true or v == 1) then return true end
+    end
+    return false
+end
+
+-- Every GUID the restore hands back on departure (the ITEMS union: all
+-- Enclaves' hide sets). The entry snapshot reads these before relocking.
+local ITEMS = {
+    632, 635, 692, 742, 906, 907, 908, 915, 916, 963, 967, 1351,
+    1361, 1418, 2274, 2276, 2280, 2457, 3661, 3761, 4797, 5405, 5465, 5466,
+    5806, 5808, 5811, 5813, 5823, 5939, 5940, 6086, 6117, 6121, 6264, 6610,
+    6623, 7085, 7178, 7179, 7180, 7181, 7182, 7281, 7300, 7301, 7303, 7305,
+    7425, 7427, 7879, 7880, 7895, 7919, 24768, 24770, 24775, 24792, 24793, 24794,
+    24798, 24800, 24801, 24805, 25003, 25005, 25006, 25009, 25019, 25020, 25064, 25126,
+    25128, 25224, 25350, 25508, 101254, 101255, 101257, 101258, 101259, 101262, 101270, 101274,
+    101275, 101276, 101277, 101278, 101284, 101285, 101286, 101311, 101323, 101339, 101344, 101563,
+    101570, 101573, 101642, 102282, 102283, 102284, 114141, 133004, 133030, 133031, 133496, 134614,
+    137604, 137605, 137606, 137607, 137608, 137609, 269602, 269835, 500005, 500137, 500138, 500145,
+    500149, 500150, 500904, 500905, 500906, 500907, 500908, 500909, 500910, 500911, 500912, 500913,
+    500914, 500916, 500949, 500950, 501007, 501008, 501254, 501429, 501637, 531004, 531006, 531007,
+    531011, 901005, 901007, 901008, 902298, 902299, 902301, 930075, 930078, 1010136, 1010333, 1010339,
+    1010524, 1310006, 1310007, 1310008, 1310055, 1310065, 1310074, 1310075, 1310081, 1310086, 1310096, 1310108,
+    1310109, 1310110, 1310111, 1310112, 1310116, 1310302, 1310304, 1310309, 1310317, 1310322, 1310323, 1310328,
+    1310329, 1310330, 1310331, 1310410, 1310411, 1310412, 1310413, 1310414, 1310415, 1310511, 1440200, 8855005,
+    8855011, 8855015, 8855017, 8855019, 8855051, 8855053, 8855055, 8855081, 8855882, 8855889, 8855906, 8855907,
+    8856006, 8856017, 8856018, 8856019, 8856021, 8877200, 8877203, 8877204, 8877306, 8877316, 8877317, 8877330,
+    8877331, 8877332, 8877333, 8877334, 8877335, 8877758, 8877760, 8877761, 8877782, 8877950, 8877951, 8877952,
+    8877953, 8877954, 8877955, 8877956, 13100434, 13100435, 13100439, 13100442, 13100521, 25000193, 25000194, 102037222,
+    600038110, 601126110, 601128120, 601128121, 603336111, 1011921826, 1337500001, 1337500002, 1337500003, 1337500008, 1337500011, 1337500012,
+    1337500015, 1337500018, 1337500019, 1337500770, 1337500778, 1337500780, 1337500788, 1337502935, 1337502938, 1337502941, 1337502942, 1337502943,
+    1337502944, 1337502945, 1337502946, 1337502947, 1337502948, 1337502949, 1337502950, 1337502951, 1337502952, 1337502953, 1337502954, 1337502969,
+    1337502970, 1337502971, 1337502972, 1337502975, 1337502976, 1337502979, 1337504085, 1337504086, 1337504087, 1337504088, 1337504089, 1337504090,
+    1337504091, 1337504092, 1337504093, 1337504094, 1337504095, 1337504096, 1337504097, 1337504098, 1337504099, 1337504100, 1337504101, 1337504102,
+    1337504103, 1337504104, 1337504105, 1337504397, 1337504399, 1337504400, 1337504402, 1337504404, 1337504407, 1337504409, 1337504897, 1337504913,
+    1337504929, 1337504942, 1337504973, 1337505062, 1337505067, 1337505207, 1337506130, 1337506993, 1358000003, 1358000075, 1358000095, 1400000061,
+    1400000137, 1400000211, 1400150157, 1400150216, 1400150223, 1400150224, 1400150225, 1400150226, 1400150227, 1400150228, 1400150229, 1400150230,
+    1400150231, 1400150232, 1400150233, 1400150235, 1400200002, 1400200003, 1400200008, 1400200009, 1400200016, 1400200017, 1400200172, 1400200176,
+    1400200179, 1400201001, 1400201009, 1404005037, 1404005047, 1404005050, 1404005056, 1404005074, 1404422060, 1404422061, 1404422062, 1404422063,
+    1404422070, 1404422077, 1404422078, 1404422079, 1404422090, 1404423028, 1404424000, 1440134300, 1440134301, 1440134340, 1440134341, 1440134342,
+    1440134380, 1440134430, 1440134446, 1440137004, 1440137006, 1440137008, 1440137110, 1440137111, 1453239050, 1500001002, 1500001192, 1500006071,
+    1500010080, 1500010452, 1500010456, 1500010457, 1500010458, 1500010529, 1500010703, 1500010704, 1500010705, 1500010933, 1500010934, 1500011043,
+    1500011044, 1500011087, 1500011121, 1500011232, 1500011233, 1500011236, 1500011238, 1500011250, 1500011380, 1500011381, 1500011382, 1500011567,
+    1500011680, 1500300010, 1500300071, 1500301089, 1500301095, 1500301202, 1500301323, 1500301411, 1500301440, 1500301744, 1500301839, 1500301899,
+    1500302132, 1500302274, 1500302373, 1500302491, 1500302521, 1500302682, 1500302886, 1500303022, 1500303023, 1500303024, 1500303025, 1500303026,
+    1500303027, 1500303028, 1500303029, 1500303043, 1500303044, 1500303045, 1500303046, 1500303047, 1500303048, 1500303049, 1500303059, 1500303126,
+    1500303271, 1555000079, 1555000164, 1555000259, 1555000278, 1555000602, 1555001128, 1651000212, 1651000350, 1651000354, 1651000357, 1651000370,
+    1651000372, 1651000381, 1651000506, 1651000508, 1651000511, 1651000513, 1742004372, 1742004378, 1742004388, 1742004391, 1742004597, 1742006017,
+    1742100244, 1742100276, 1742100321, 1742100333, 1742100337, 1742100351, 1742100354, 1742100362, 1742100363, 1742100364, 1742100365, 1742100366,
+    1742100367, 1742100424, 1742100449, 1742100524, 1742100544, 1742100549, 1742100602, 1742100603, 1742100606, 1742100607, 1742100617, 1742100620,
+    1742100695, 1742101058, 1742102000, 1742102002, 1742102037, 1742102039, 1742102047, 1742102052, 1742102054, 1742102056, 1742102060, 1742102064,
+    1742102080, 1742102082, 1742102084, 1742102086, 1742102088, 1742102090, 1742102101, 1742102103, 1742102105, 1742102107, 1742102116, 1742102118,
+    1742102120, 1742102122, 1742102126, 1742110051, 1742110092, 1742110094, 1742200041, 1742511801, 1888999369, 1888999380, 1888999390, 1888999396,
+    1888999427, 1888999434, 1888999440, 1888999441, 1888999442, 1888999447, 1888999471, 1888999479, 1888999496, 1888999499, 1888999504, 1888999538,
+    1888999648, 1888999714, 1888999722, 1888999726, 1888999822, 1888999824, 1888999847, 1888999915, 1900100020, 1900100029, 1900100046, 1900100246,
+    1957001165, 1957006500, 1957008402, 1957008412, 1957008421, 1957008432, 1957008452, 1957009017, 1999000009, 1999000010, 1999000059, 1999002001,
+    1999002004, 1999002007, 1999002010, 1999002020, 1999002021, 1999002023, 1999002025, 1999002070, 1999002072, 1999002074, 1999002075, 1999002076,
+    1999002078, 1999002091, 1999002093, 1999002098, 1999002099, 1999002100, 1999002103, 1999002104, 1999002110, 1999002112, 1999002124, 1999002145,
+    1999002146, 1999002147, 1999002164, 1999002169, 1999002219, 1999002257, 1999002259, 1999002260, 1999002262, 1999002310, 1999002376, 1999002385,
+    1999002386, 1999002393, 1999002394, 1999003201, 1999003202, 1999003214, 1999003215, 1999003224, 1999003233, 1999003391, 1999003393, 1999003396,
+    1999005350, 1999010327, 1999010337, 1999010339, 1999010341, 1999010343, 1999010345, 1999010347, 1999010362, 1999910328, 2000010017, 2000999013,
+    2000999101, 2000999163, 2000999602, 2001202020, 2001202027, 2001202028, 2001202029, 2001202030, 2001202037, 2001202038, 2001202039, 2001202040,
+    2001202060, 2001202061, 2001202062, 2001202063, 2001202064, 2001202066, 2001202067, 2001202068, 2001202069, 2001202070, 2001202071, 2001202072,
+    2001202073, 2001202075, 2001202076, 2001202077, 2001202078, 2001202079, 2001202080, 2001202081, 2001202082, 2001202083, 2001202084, 2001202085,
+    2001202086, 2001202087, 2001202088, 2001202089, 2001202090, 2001202091, 2001202092, 2001202093, 2001202094, 2001202095, 2001202096, 2001202097,
+    2001202098, 2001202099, 2001202102, 2001202104, 2001202108, 2001202109, 2001202110, 2001202111, 2001202112, 2001202113, 2001202114, 2001202115,
+    2001202116, 2001202117, 2001202118, 2001202120, 2001202121, 2001202122, 2001202123, 2001202124, 2001202125, 2001202126, 2001202127, 2001202128,
+    2001202129, 2001202130, 2001202131, 2001202132, 2001202133, 2001202134, 2001202135, 2001202136, 2001202137, 2001202138, 2001202139, 2001202140,
+    2001202141, 2001202142, 2001202143, 2001202144, 2001202145, 2001202146, 2001202147, 2001202148, 2001202149, 2001202150, 2001202151, 2001202152,
+    2001202153, 2001202154, 2001202155, 2001202156, 2001202157, 2001202158, 2001202159, 2001202160, 2001202161, 2001202162, 2001202163, 2001202164,
+    2001202166, 2001202167, 2001202168, 2001202169, 2001202170, 2001202171, 2001202172, 2001202173, 2001202174, 2001202175, 2001202176, 2001202177,
+    2001202178, 2001202179, 2001202180, 2001202181, 2001202182, 2001202183, 2001202184, 2001202185, 2001202186, 2001202187, 2001202200, 2001202242,
+    2001202472, 2001202494, 2001202495, 2001202496, 2001204010, 2001204011, 2001204012, 2001204013, 2001204020, 2001204021, 2001204022, 2001204025,
+    2001204026, 2001204027, 2001204050, 2001204051, 2001204052, 2001204053, 2001204054, 2001204055, 2001204056, 2001204057, 2001204058, 2001204059,
+    2001204060, 2001204061, 2001204062, 2001204063, 2001204064, 2001204065, 2001204066, 2001204067, 2001204068, 2001204069, 2001204070, 2001204071,
+    2001204072, 2001204073, 2001204074, 2001204075, 2001204100, 2001204101, 2001204102, 2001204103, 2001204104, 2001204105, 2001204106, 2001204107,
+    2001204108, 2001204109, 2001204110, 2001204111, 2001204112, 2001204113, 2001204114, 2001204115, 2001204116, 2001204117, 2001204118, 2001204120,
+    2001204121, 2001204122, 2001204123, 2001204124, 2001204125, 2001204126, 2001204127, 2001204128, 2001204129, 2001204130, 2001204131, 2001204132,
+    2001204133, 2001204134, 2001204135, 2001204137, 2001204140, 2001204141, 2001204142, 2001204143, 2001204144, 2001204145, 2001204146, 2001204147,
+    2001204148, 2001204149, 2001204150, 2001204151, 2001204152, 2001204153, 2001204155, 2001204160, 2001204161, 2001204162, 2001204165, 2001204166,
+    2001204167, 2001204168, 2001204169, 2001204170, 2001204171, 2001204172, 2001204174, 2001204175, 2001204176, 2001204177, 2001204178, 2001204180,
+    2001204181, 2001204182, 2001204183, 2001204184, 2001204185, 2001204186, 2001204187, 2001204188, 2001204189, 2001204231, 2001204232, 2001204250,
+    2001204251, 2001204252, 2001204259, 2001204600, 2001204601, 2001204602, 2001204603, 2001204604, 2001204605, 2001204606, 2001204610, 2001204611,
+    2001204612, 2001204613, 2001204614, 2001204615, 2001204616, 2001204617, 2001204618, 2001204619, 2001204620, 2001204621, 2001204622, 2001229951,
+    2005001002, 2023071206, 2023072804, 2023081103, 2023081104, 2023081107, 2023081108, 2023081110, 2023081201, 2024101030, 2031000113, 2031000114,
+    2031000115, 2031000116, 2031000117, 2031000118, 2031000119, 2031004018, 2031004020, 2031004022, 2031004024, 2031004026, 2031004030, 2031004031,
+    2031004155, 2031004156, 2031004157, 2031004158, 2031004159, 2031330000, 2031330001, 2031330002, 2031330003, 2031330004, 2031330005, 2031330006,
+    2031330007, 2031330008, 2031330009, 2031330010, 2031330011, 2031330012, 2031330013, 2031330014, 2031330015, 2031330016, 2031330017, 2031330020,
+    2031330021, 2031330022, 2031330023, 2031330024, 2031330025, 2031330026, 2031330027, 2031330028, 2031330029, 2031330031, 2031330033, 2031330035,
+    2031330036, 2031330040, 2031330041, 2031330042, 2031330043, 2031330044, 2031330045, 2031330046, 2031330047, 2031330048, 2031330050, 2031330051,
+    2031330052, 2031330053, 2031330054, 2031330055, 2031330056, 2031330057, 2031330058, 2031330059, 2031330060, 2031330061, 2031330062, 2031330064,
+    2031330065, 2031330066, 2031330067, 2031330068, 2031330069, 2031330070, 2031330071, 2031330072, 2031330073, 2031330074, 2031330075, 2031330076,
+    2031330077, 2031330078, 2031330079, 2031330080, 2031330081, 2031330082, 2031330083, 2031330084, 2031330085, 2031330086, 2031330087, 2031330088,
+    2031330089, 2031330090, 2031330091, 2031330092, 2031330093, 2031330094, 2031330095, 2031330096, 2031330097, 2031330099, 2031330100, 2031330101,
+    2031330102, 2031330103, 2031330104, 2031330105, 2031330106, 2031330107, 2031330108, 2031330109, 2031330111, 2031330112, 2031330113, 2031330114,
+    2031330115, 2031330116, 2031330117, 2031330118, 2031330119, 2031330120, 2031330121, 2031330123, 2031330124, 2031330125, 2031330126, 2031330127,
+    2031330128, 2031330129, 2031330130, 2031330131, 2031330134, 2031330135, 2031330136, 2031330137, 2031330138, 2031330139, 2031330140, 2031330141,
+    2031330142, 2031330143, 2031330144, 2031330145, 2031330146, 2031330147, 2031330148, 2031330149, 2031330150, 2031330151, 2031330152, 2031330153,
+    2031330154, 2031330155, 2077021001, 2077021011, 2077061001, 2100118246, 2130020030, 2130020043, 2130020124, 2130020171, 2130020218, 2141010105,
+    2141010111, 2141010114, 2141010121, 2141010125, 2141010127, 2141010155, 2141010156, 2141010157, 2141010158, 2141010159, 2143505003, 2143505018,
+    2143505019, 2143505145, 2143505311, 2143505313, 2143505316, 2143505318, 2143505323, 2143505328, 2143505333, 2143505334, 2143505335, 2143505344
+}
+
+-- The restore's never-unlock set, mirrored here so a capture never records
+-- an item the restore must keep locked for the player.
+local NEVER_UNLOCK_APPLY = {
+    2100118243, 2100118246
+}
+
 local MARKER = "logs/sbr_restore.restore"
 local MARKER_CREATIVE = "logs/sbr_restore_creative.restore"
 local APPLY_MARKER = "logs/sbr_apply.restore"
@@ -685,6 +820,125 @@ local function gate_log(sid, branch, via, marker, items, okc, extra)
     if wrote and now then log_state_write(now, key) end
 end
 
+-- ---------------------------------------------------------------------------
+-- Entry snapshot. Written by sbr_apply (normal mode only) before this entry's
+-- first relock, read by sbr_restore on departure. It records every restore
+-- ITEMS GUID that read unlocked on entry, so departure can hand back exactly
+-- what the player had instead of re-registering completed one-shot triggers
+-- (which never refire). File: logs/sbr_snapshot_<participant>.txt --
+-- header "v1|participant|registry|session|time|count", then GUIDs the same way.
+-- ---------------------------------------------------------------------------
+local function snapshot_dir()
+    return "logs"
+end
+
+local function snapshot_file(key)
+    return "logs/sbr_snapshot_" .. tostring(key) .. ".txt"
+end
+
+local function snapshot_read(key)
+    local path = snapshot_file(key)
+    if not marker_exists(path) then return nil end
+    local ok, f = pcall(function() return io.open(path, "r") end)
+    if not (ok and f) then return nil end
+    local rok, data = pcall(function() return f:read("*a") end)
+    pcall(function() f:close() end)
+    if not (rok and type(data) == "string") then return nil end
+    local version, part, reg, sess, at, count = data:match("^v1|([^|]*)|([^|]*)|([^|]*)|([^|]*)|(%-?%d+)|(%-?%d+)%s*\n?")
+    if not version or part ~= tostring(key) then return nil end
+    local guids = {}
+    local seen = {}
+    local body_start = 1
+    local _, e1 = data:find("\n", 1, true)
+    if e1 then body_start = e1 + 1 end
+    local _, e2 = data:find("\n", body_start, true)
+    if e2 then body_start = e2 + 1 end
+    for token in (data:sub(body_start)):gmatch("[^\r\n]+") do
+        if token:match("^%d+$") and not seen[token] then
+            seen[token] = true
+            guids[#guids + 1] = tonumber(token)
+        end
+    end
+    local tries = tonumber(data:match("\ntries=(%d+)")) or 0
+    local declared = tonumber(count)
+    if declared and #guids ~= declared then
+        -- Truncated or hand-edited file: trust the GUIDs that parsed, the
+        -- count only guards against a half-written capture.
+        note_fail(path, "snapshot_count:" .. tostring(declared) .. "~" .. tostring(#guids))
+    end
+    return { file = path, registry = reg, session = sess, at = tonumber(at) or 0, guids = guids, tries = tries }
+end
+
+local function snapshot_write(key, sess, guids)
+    local path = snapshot_file(key)
+    local ok, err = pcall(function()
+        local out = io.open(path, "w")
+        if not out then error("cannot open for write") end
+        local now = marker_now() or 0
+        out:write("v1|" .. tostring(key) .. "|" .. tostring(REGISTRY_HASH) .. "|"
+            .. tostring(sess) .. "|" .. tostring(now) .. "|" .. tostring(#guids) .. "\n")
+        out:write("tries=0\n")
+        for i = 1, #guids do out:write(tostring(guids[i]) .. "\n") end
+        out:close()
+    end)
+    if not ok then note_fail(path, "snapshot_write:" .. tostring(err)) end
+    return ok
+end
+
+local function snapshot_remove(key)
+    local path = snapshot_file(key)
+    if not marker_exists(path) then return end
+    local ok, err = pcall(function()
+        local rok, rerr = os.remove(path)
+        if not rok then error(tostring(rerr or "remove failed")) end
+    end)
+    if ok then return end
+    note_fail(path, "snapshot_remove:" .. tostring(err))
+    -- Invalidate in place so a stale file never replays twice.
+    pcall(function()
+        local out = io.open(path, "w")
+        if out then out:write("v0|invalidated|0\n") out:close() end
+    end)
+end
+
+local function snapshot_write_tries(key, tries)
+    -- Rewrite the header's tries counter in place, GUIDs untouched, so the
+    -- verify budget survives a reload. A missing file is a no-op.
+    local path = snapshot_file(key)
+    local snap = snapshot_read(key)
+    if not snap then return end
+    local ok, err = pcall(function()
+        local out = io.open(path, "w")
+        if not out then error("cannot open for write") end
+        local now = marker_now() or snap.at or 0
+        out:write("v1|" .. tostring(key) .. "|" .. tostring(snap.registry) .. "|"
+            .. tostring(snap.session) .. "|" .. tostring(now) .. "|" .. tostring(#snap.guids) .. "\n")
+        out:write("tries=" .. tostring(tries) .. "\n")
+        for i = 1, #snap.guids do out:write(tostring(snap.guids[i]) .. "\n") end
+        out:close()
+    end)
+    if not ok then note_fail(path, "snapshot_tries:" .. tostring(err)) end
+end
+
+local function snapshot_guids(items)
+    local got = {}
+    for i = 1, #items do
+        local ok, v = pcall(function() return ts.Unlock.GetIsUnlocked(items[i]) end)
+        if ok and (v == true or v == 1) then got[#got + 1] = items[i] end
+    end
+    return got
+end
+
+local function snapshot_state()
+    -- "none" with no usable snapshot, "exists" with a parseable one for this
+    -- participant. Never reads lock state: this is the cheap probe that
+    -- decides capture vs skip.
+    local key = participant_key()
+    local snap = snapshot_read(key)
+    if snap then return "exists", snap end
+    return "none", nil
+end
+
 local function session_guid()
     local active = nil
     pcall(function() active = session.getSessionGUID() end)
@@ -744,6 +998,7 @@ local watch_items = {
     {1742004388, "Ice Depot (NW)"}, {1742004372, "Coastal Ice Storage (NW)"},
     {1742004378, "Ice Storage (NW)"}, {1742004597, "Ice-distribution Service (NW)"},
     {269602, "Palace Ministry"}, {1742100244, "Clean Water Pump (NW)"},
+    {1010333, "Caoutchouc Farm"}, {500908, "Poncho Chain"},
 }
 local watch_levels = {
     {15000005, "Jornaleros"}, {15000006, "Obreros"}, {5403, "Artistas"},
@@ -794,7 +1049,7 @@ local function watch_context(sid, mode)
     local who = participant_label()
     local key = "session=" .. session_name(sid) .. " | mode=" .. mode
         .. " | participant=" .. who .. " | registry=" .. REGISTRY_HASH .. " | build=watch1"
-    local ctx = {now=now, key=key, mode=mode, seen={}, sid=tonumber(sid)}
+    local ctx = {now=now, key=key, mode=mode, seen={}, sid=tonumber(sid), settle_seen=false}
     local data = watch_read(watch_file)
     local first = tonumber(data:match(" | at=(%d+) | "))
     if not first or now - first < 10 then data = watch_read(watch_backup) .. data end
@@ -818,7 +1073,7 @@ local function watch_context(sid, mode)
                 end
                 if phase == "apply:pre" then ctx.sample = nil end
                 if phase == "restore:post" then ctx.pending = true end
-                if phase == "restore:settle" then ctx.pending = false end
+                if phase == "restore:settle" then ctx.pending = false ctx.settle_seen = true end
             end
         end
     end
@@ -867,7 +1122,22 @@ local function watch_write(ctx, phase, extra, plan, lookups)
     local header = phase .. " | at=" .. tostring(log_now() or ctx.now) .. " | " .. ctx.key
         .. " | utc=" .. log_stamp() .. (extra or "") .. "\n"
     local block = header .. body(phase)
-    log_rotate(watch_file, watch_backup)
+    -- Watch log keeps up to 2 MB before rotating (the main log still rotates
+    -- at LOGLIMIT): watch blocks are the sustained diagnostics, not the
+    -- one-line gate log, so they need the larger window.
+    do
+        local ok, f = pcall(function() return io.open(watch_file, "r") end)
+        if ok and f then
+            local sok, size = pcall(function() return f:seek("end") end)
+            pcall(function() f:close() end)
+            if sok and type(size) == "number" and size >= 2097152 then
+                pcall(function()
+                    local r, e = os.rename(watch_file, watch_backup)
+                    if not r then error(tostring(e or "rename failed")) end
+                end)
+            end
+        end
+    end
     local out = io.open(watch_file, "a")
     if out then
         pcall(function() out:write(block) end)
@@ -919,6 +1189,10 @@ local function pulse_new_process()
 end
 
 local sid, sid_num = session_guid()
+-- Pulse every run, including outside runs that return below: the gap tells
+-- the next entry whether this process has been ticking outside (arrived
+-- from outside) or is fresh (loaded directly inside).
+local pulse_new = pulse_new_process()
 if not sid_num then return end
 
 local progression_items = PROGRESSION[sid_num]
@@ -986,7 +1260,6 @@ local sig = tostring(sid_num) .. "|" .. tostring(total) .. "|" .. mode
 -- session; the restore scripts only clear it on departure. On the first
 -- execution in a new process, drop it so this entry does its work; the normal
 -- 2 s re-fires then re-latch it as usual.
-local pulse_new = pulse_new_process()
 if pulse_new then marker_remove(APPLY_MARKER) end
 local _, watch_entry = pcall(watch_apply, sid_num, mode)
 if mode == "normal" and marker_valid(APPLY_MARKER, sig, MARKER_AGE) then return end
@@ -994,6 +1267,9 @@ if mode == "normal" and marker_valid(APPLY_MARKER, sig, MARKER_AGE) then return 
 -- The keep-unlocked grant belongs to a resolved mode. With an unknown mode the
 -- apply defers: it must not grant progression, so it leaves the keep-unlocked
 -- grants alone.
+local never_lookup = {}
+for i = 1, #NEVER_UNLOCK_APPLY do never_lookup[NEVER_UNLOCK_APPLY[i]] = true end
+
 local marker_before = marker_exists(MARKER) or marker_exists(MARKER_CREATIVE)
 if mode ~= "unknown" then
     for i = 1, #ALWAYS_UNLOCKED do
@@ -1237,6 +1513,43 @@ else
     deferred = "creative_unknown"
 end
 
+-- Entry snapshot (normal mode only), taken before this entry's first
+-- relock. Re-registered one-shot triggers never refire, so departure needs
+-- the record of what was unlocked on entry instead. Capture runs only when
+-- arriving from outside with no live snapshot: an existing snapshot means
+-- Enclave-to-Enclave or a re-fire, and a save that loaded directly inside
+-- an Enclave has nothing unlocked to record (skipped_inside_load, decided
+-- by the sentinel state check, never by timing). The
+-- apply marker latches this pass, so the 2 s re-fire never recaptures; the
+-- snapshot file itself also guards a second capture. Reads never follow a
+-- write in the same pass.
+local snapshot_action = "none"
+local snapshot_count = 0
+if mode == "normal" then
+    local state = snapshot_state()
+    if state == "exists" then
+        snapshot_action = "skip_existing"
+    elseif not sentinel_unlocked() then
+        -- All sentinels read locked: the hide set is already applied, so
+        -- this save loaded directly inside an Enclave and nothing is worth
+        -- recording. A timing signal (the pulse) cannot decide this: a
+        -- travel loading screen exceeds any gap. The relock below still
+        -- runs as today.
+        snapshot_action = "skipped_inside_load"
+    else
+        local got = {}
+        for i = 1, #ITEMS do
+            if not never_lookup[ITEMS[i]] then
+                local ok, v = pcall(function() return ts.Unlock.GetIsUnlocked(ITEMS[i]) end)
+                if ok and (v == true or v == 1) then got[#got + 1] = ITEMS[i] end
+            end
+        end
+        snapshot_write(participant_key(), sid_num, got)
+        snapshot_count = #got
+        snapshot_action = "captured"
+    end
+end
+
 -- Relock the hide set last, as today.
 if hide_items then
     for i = 1, #hide_items do
@@ -1261,6 +1574,8 @@ if mode == "normal" and catchup_missing == 0
 end
 
 gate_log(sid, "apply", "apply", marker_before and "present" or "absent", total, okc, {
+    "snapshot=" .. tostring(snapshot_action),
+    "snapshot_count=" .. tostring(snapshot_count),
     "progression=" .. tostring(progression_count),
     "forced=" .. tostring(forced_count),
     "always=" .. tostring(always_count),
