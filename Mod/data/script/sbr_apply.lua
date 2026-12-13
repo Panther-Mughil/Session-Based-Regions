@@ -537,7 +537,8 @@ local function marker_remove(path)
 end
 
 -- -------------------------------------------------------------------- log --
-local function log_rotate()
+local function log_rotate(path, backup)
+    local LOGFILE, LOGBACKUP = path or LOGFILE, backup or LOGBACKUP
     local ok, f = pcall(function() return io.open(LOGFILE, "r") end)
     if not (ok and f) then return end
     local sok, size = pcall(function() return f:seek("end") end)
@@ -732,6 +733,157 @@ local function startup_log()
 end
 
 startup_log()
+-- watch1 begin
+local watch_file = "logs/sbr_watch.log"
+local watch_backup = "logs/sbr_watch.prev.log"
+local watch_items = {
+    {101275, "Fire Department"}, {101274, "Police"},
+    {5405, "Artista Residence"}, {5806, "Ballsports Chain"},
+    {5807, "AssetPool Ballsports"}, {5466, "Artista tier"},
+    {133496, "Orchard: Jam"}, {1742004391, "Ice Building Menu (NW)"},
+    {1742004388, "Ice Depot (NW)"}, {1742004372, "Coastal Ice Storage (NW)"},
+    {1742004378, "Ice Storage (NW)"}, {1742004597, "Ice-distribution Service (NW)"},
+    {269602, "Palace Ministry"},
+}
+local watch_levels = {
+    {15000005, "Jornaleros"}, {15000006, "Obreros"}, {5403, "Artistas"},
+    {601379, "Tourists"}, {15000000, "Farmers"}, {15000001, "Workers"},
+    {112643, "Technicians"},
+}
+
+local function watch_value(ok, value)
+    if not ok then return "error:" .. log_clean(value) end
+    return type(value) .. ":" .. log_clean(tostring(value))
+end
+
+local function watch_unlock(g)
+    return ts.Unlock.GetIsUnlocked(g)
+end
+
+local function watch_trigger(g)
+    return ts.ToolOneDataHelper.GetUnlockTriggerForAsset(g)
+end
+
+local function watch_peak(g)
+    return ts.Economy.GetMaxReachedPopulationCount(g)
+end
+
+local function watch_current(g)
+    return ts.Economy.GetPopulationCount(g)
+end
+
+local function watch_label(row)
+    return row[2] .. " (" .. tostring(row[1]) .. ")"
+end
+
+-- The most recent blocks also supply the visit boundary and cooldowns.
+-- Read the previous generation only across a recent rotation.
+local function watch_read(path)
+    local f = io.open(path, "r")
+    if not f then return "" end
+    local ok, data = pcall(function() return f:read("*a") end)
+    f:close()
+    if not ok or type(data) ~= "string" then return "" end
+    return (data:gsub("\r\n", "\n"))
+end
+
+local function watch_context(sid, mode)
+    if log_disabled() then return end
+    local now = log_now()
+    if not now then return end
+    local who = participant_label()
+    local key = "session=" .. session_name(sid) .. " | mode=" .. mode
+        .. " | participant=" .. who .. " | registry=" .. REGISTRY_HASH .. " | build=watch1"
+    local ctx = {now=now, key=key, mode=mode, seen={}}
+    local data = watch_read(watch_file)
+    local first = tonumber(data:match(" | at=(%d+) | "))
+    if not first or now - first < 10 then data = watch_read(watch_backup) .. data end
+    data = "\n" .. data
+    local start = 1
+    while start <= #data do
+        local i, j, phase, at, label = data:find("\n([%a:]+) | at=(%d+) | ([^\n]- | build=watch1)[^\n]*\n", start)
+        if not i then break end
+        start = j + 1
+        if label:find(" | participant=" .. who .. " | ", 1, true) then
+            if phase == "apply:pre" or phase == "apply:post" or phase == "inside" then
+                ctx.last = label
+            elseif not HIDE_SETS[tonumber(label:match("^session=(%d+)"))] then
+                ctx.last = label
+            end
+            if label == key then
+                ctx.seen[phase] = tonumber(at)
+                if phase == "inside" or phase == "apply:post" then
+                    ctx.sample = j + 1
+                    ctx.prefix = phase
+                end
+                if phase == "apply:pre" then ctx.sample = nil end
+                if phase == "restore:post" then ctx.pending = true end
+                if phase == "restore:settle" then ctx.pending = false end
+            end
+        end
+    end
+    ctx.data = data
+    return ctx
+end
+
+local function watch_due(ctx, phase)
+    local at = ctx.seen[phase]
+    return not at or ctx.now < at or ctx.now - at >= 10
+end
+
+local function watch_write(ctx, phase, extra, plan, lookups)
+    if type(ctx) ~= "table" then return end
+    local rows = {}
+    for _, row in ipairs(watch_items) do
+        local g = row[1]
+        local u = watch_value(pcall(watch_unlock, g))
+        local ok, t = pcall(watch_trigger, g)
+        local line = "item=" .. watch_label(row) .. " | unlocked=" .. u
+            .. " | trigger=" .. watch_value(ok, t)
+        if plan then
+            line = line .. plan(g, ok, t)
+        elseif lookups then
+            local pair = lookups[g]
+            line = line .. " | first=" .. (pair[1] or "skipped")
+                .. " | second=" .. (pair[2] or "skipped")
+        end
+        rows[#rows+1] = line
+    end
+    for _, row in ipairs(watch_levels) do
+        rows[#rows+1] = "level=" .. watch_label(row)
+            .. " | max=" .. watch_value(pcall(watch_peak, row[1]))
+            .. " | current=" .. watch_value(pcall(watch_current, row[1]))
+    end
+    local function body(prefix)
+        return prefix .. " | " .. table.concat(rows, "\n" .. prefix .. " | ") .. "\n"
+    end
+    if phase == "inside" and ctx.sample then
+        local previous = body(ctx.prefix)
+        if ctx.data:sub(ctx.sample, ctx.sample + #previous - 1) == previous then return end
+    end
+    local header = phase .. " | at=" .. tostring(log_now() or ctx.now) .. " | " .. ctx.key
+        .. " | utc=" .. log_stamp() .. (extra or "") .. "\n"
+    local block = header .. body(phase)
+    log_rotate(watch_file, watch_backup)
+    local out = io.open(watch_file, "a")
+    if out then
+        pcall(function() out:write(block) end)
+        out:close()
+    end
+end
+
+local function watch_apply(sid, mode)
+    local ctx = watch_context(sid, mode)
+    if not ctx then return end
+    if ctx.last ~= ctx.key or (not ctx.seen["apply:pre"] and not ctx.sample) then
+        watch_write(ctx, "apply:pre")
+        return ctx
+    end
+    if watch_due(ctx, "inside") and watch_due(ctx, "apply:post") then
+        watch_write(ctx, "inside")
+    end
+end
+
 
 
 -- Returns true when this looks like the first execution in a new game process.
@@ -833,6 +985,7 @@ local sig = tostring(sid_num) .. "|" .. tostring(total) .. "|" .. mode
 -- 2 s re-fires then re-latch it as usual.
 local pulse_new = pulse_new_process()
 if pulse_new then marker_remove(APPLY_MARKER) end
+local _, watch_entry = pcall(watch_apply, sid_num, mode)
 if mode == "normal" and marker_valid(APPLY_MARKER, sig, MARKER_AGE) then return end
 
 -- The keep-unlocked grant belongs to a resolved mode. With an unknown mode the
@@ -1088,6 +1241,8 @@ if hide_items then
         if not ok then note_fail(hide_items[i], err) end
     end
 end
+
+pcall(watch_write, watch_entry, "apply:post")
 
 -- Write the marker only in normal mode, and only when every item is resolved:
 -- unlocked (okc) or deliberately left locked because it has no trigger

@@ -487,7 +487,8 @@ local function marker_remove(path)
 end
 
 -- -------------------------------------------------------------------- log --
-local function log_rotate()
+local function log_rotate(path, backup)
+    local LOGFILE, LOGBACKUP = path or LOGFILE, backup or LOGBACKUP
     local ok, f = pcall(function() return io.open(LOGFILE, "r") end)
     if not (ok and f) then return end
     local sok, size = pcall(function() return f:seek("end") end)
@@ -682,6 +683,188 @@ local function startup_log()
 end
 
 startup_log()
+-- watch1 begin
+local watch_file = "logs/sbr_watch.log"
+local watch_backup = "logs/sbr_watch.prev.log"
+local watch_items = {
+    {101275, "Fire Department"}, {101274, "Police"},
+    {5405, "Artista Residence"}, {5806, "Ballsports Chain"},
+    {5807, "AssetPool Ballsports"}, {5466, "Artista tier"},
+    {133496, "Orchard: Jam"}, {1742004391, "Ice Building Menu (NW)"},
+    {1742004388, "Ice Depot (NW)"}, {1742004372, "Coastal Ice Storage (NW)"},
+    {1742004378, "Ice Storage (NW)"}, {1742004597, "Ice-distribution Service (NW)"},
+    {269602, "Palace Ministry"},
+}
+local watch_levels = {
+    {15000005, "Jornaleros"}, {15000006, "Obreros"}, {5403, "Artistas"},
+    {601379, "Tourists"}, {15000000, "Farmers"}, {15000001, "Workers"},
+    {112643, "Technicians"},
+}
+
+local function watch_value(ok, value)
+    if not ok then return "error:" .. log_clean(value) end
+    return type(value) .. ":" .. log_clean(tostring(value))
+end
+
+local function watch_unlock(g)
+    return ts.Unlock.GetIsUnlocked(g)
+end
+
+local function watch_trigger(g)
+    return ts.ToolOneDataHelper.GetUnlockTriggerForAsset(g)
+end
+
+local function watch_peak(g)
+    return ts.Economy.GetMaxReachedPopulationCount(g)
+end
+
+local function watch_current(g)
+    return ts.Economy.GetPopulationCount(g)
+end
+
+local function watch_label(row)
+    return row[2] .. " (" .. tostring(row[1]) .. ")"
+end
+
+-- The most recent blocks also supply the visit boundary and cooldowns.
+-- Read the previous generation only across a recent rotation.
+local function watch_read(path)
+    local f = io.open(path, "r")
+    if not f then return "" end
+    local ok, data = pcall(function() return f:read("*a") end)
+    f:close()
+    if not ok or type(data) ~= "string" then return "" end
+    return (data:gsub("\r\n", "\n"))
+end
+
+local function watch_context(sid, mode)
+    if log_disabled() then return end
+    local now = log_now()
+    if not now then return end
+    local who = participant_label()
+    local key = "session=" .. session_name(sid) .. " | mode=" .. mode
+        .. " | participant=" .. who .. " | registry=" .. REGISTRY_HASH .. " | build=watch1"
+    local ctx = {now=now, key=key, mode=mode, seen={}}
+    local data = watch_read(watch_file)
+    local first = tonumber(data:match(" | at=(%d+) | "))
+    if not first or now - first < 10 then data = watch_read(watch_backup) .. data end
+    data = "\n" .. data
+    local start = 1
+    while start <= #data do
+        local i, j, phase, at, label = data:find("\n([%a:]+) | at=(%d+) | ([^\n]- | build=watch1)[^\n]*\n", start)
+        if not i then break end
+        start = j + 1
+        if label:find(" | participant=" .. who .. " | ", 1, true) then
+            if phase == "apply:pre" or phase == "apply:post" or phase == "inside" then
+                ctx.last = label
+            elseif not HIDE_SETS[tonumber(label:match("^session=(%d+)"))] then
+                ctx.last = label
+            end
+            if label == key then
+                ctx.seen[phase] = tonumber(at)
+                if phase == "inside" or phase == "apply:post" then
+                    ctx.sample = j + 1
+                    ctx.prefix = phase
+                end
+                if phase == "apply:pre" then ctx.sample = nil end
+                if phase == "restore:post" then ctx.pending = true end
+                if phase == "restore:settle" then ctx.pending = false end
+            end
+        end
+    end
+    ctx.data = data
+    return ctx
+end
+
+local function watch_due(ctx, phase)
+    local at = ctx.seen[phase]
+    return not at or ctx.now < at or ctx.now - at >= 10
+end
+
+local function watch_write(ctx, phase, extra, plan, lookups)
+    if type(ctx) ~= "table" then return end
+    local rows = {}
+    for _, row in ipairs(watch_items) do
+        local g = row[1]
+        local u = watch_value(pcall(watch_unlock, g))
+        local ok, t = pcall(watch_trigger, g)
+        local line = "item=" .. watch_label(row) .. " | unlocked=" .. u
+            .. " | trigger=" .. watch_value(ok, t)
+        if plan then
+            line = line .. plan(g, ok, t)
+        elseif lookups then
+            local pair = lookups[g]
+            line = line .. " | first=" .. (pair[1] or "skipped")
+                .. " | second=" .. (pair[2] or "skipped")
+        end
+        rows[#rows+1] = line
+    end
+    for _, row in ipairs(watch_levels) do
+        rows[#rows+1] = "level=" .. watch_label(row)
+            .. " | max=" .. watch_value(pcall(watch_peak, row[1]))
+            .. " | current=" .. watch_value(pcall(watch_current, row[1]))
+    end
+    local function body(prefix)
+        return prefix .. " | " .. table.concat(rows, "\n" .. prefix .. " | ") .. "\n"
+    end
+    if phase == "inside" and ctx.sample then
+        local previous = body(ctx.prefix)
+        if ctx.data:sub(ctx.sample, ctx.sample + #previous - 1) == previous then return end
+    end
+    local header = phase .. " | at=" .. tostring(log_now() or ctx.now) .. " | " .. ctx.key
+        .. " | utc=" .. log_stamp() .. (extra or "") .. "\n"
+    local block = header .. body(phase)
+    log_rotate(watch_file, watch_backup)
+    local out = io.open(watch_file, "a")
+    if out then
+        pcall(function() out:write(block) end)
+        out:close()
+    end
+end
+
+local watch_pairs = {}
+for _, row in ipairs(watch_items) do watch_pairs[row[1]] = {} end
+
+local function watch_route(plan, mode, g, ok, t)
+    local branch = "direct"
+    if plan.never[g] then branch = "never"
+    elseif not plan.items[g] then branch = "outside"
+    elseif mode ~= "creative" then
+        if not ok then branch = "lookup-error"
+        elseif tonumber(t) and tonumber(t) ~= 0 then branch = "register-trigger" end
+    end
+    return " | ITEMS=" .. tostring(plan.items[g] or false)
+        .. " | NEVER_UNLOCK=" .. tostring(plan.never[g] or false)
+        .. " | CONTENT_ITEMS=" .. tostring(plan.content[g] or false)
+        .. " | branch=" .. branch
+end
+
+local function watch_restore(mode, items, never, content)
+    local sid = session_guid()
+    local ctx = watch_context(sid, mode)
+    if not ctx then return end
+    local ok, flag = pcall(watch_unlock, 2001229972)
+    local extra = " | settle_flag=" .. watch_value(ok, flag)
+    if watch_due(ctx, "restore:pre") then
+        local plan = {items={}, never=never, content={}}
+        for _, g in ipairs(items) do plan.items[g] = true end
+        for _, g in ipairs(content) do plan.content[g] = true end
+        watch_write(ctx, "restore:pre", extra, function(g, good, trigger)
+            return watch_route(plan, mode, g, good, trigger)
+        end)
+    end
+    if ok and (flag == true or flag == 1) then
+        watch_write(ctx, "restore:settle", extra .. " | source=flag")
+        ctx.pending = false
+    end
+    return ctx
+end
+
+local function watch_repeat(ctx)
+    if ctx and ctx.pending then
+        watch_write(ctx, "restore:settle", " | source=first-marker-repeat")
+    end
+end
 
 
 local SIG = marker_sig_of(#ITEMS)
@@ -689,6 +872,7 @@ local SIG = marker_sig_of(#ITEMS)
 -- Lookup so an ITEMS entry in NEVER_UNLOCK is skipped without a second table.
 local never = {}
 for i = 1, #NEVER_UNLOCK do never[NEVER_UNLOCK[i]] = true end
+local _, watch_ctx = pcall(watch_restore, "creative", ITEMS, never, CONTENT_ITEMS)
 
 for i = 1, #ALWAYS_UNLOCKED do
     local ok, err = pcall(ts.Unlock.SetUnlockNet, ALWAYS_UNLOCKED[i])
@@ -721,6 +905,7 @@ marker_remove(APPLY_MARKER)
 -- no-work re-fire returns silently; the pass that does work finds no marker and
 -- logs branch=creative below.
 if marker_valid(MARKER, SIG, MARKER_AGE) then
+    pcall(watch_repeat, watch_ctx)
     return
 end
 
@@ -752,6 +937,8 @@ for i = 1, #CONTENT_ITEMS do
     local ok, err = pcall(ts.Unlock.SetRelockNet, CONTENT_ITEMS[i])
     if not ok then note_fail(CONTENT_ITEMS[i], "content_relock:" .. tostring(err)) end
 end
+
+pcall(watch_write, watch_ctx, "restore:post", nil, nil, watch_pairs)
 
 -- Written only when every item succeeded, so a partial restore is retried.
 if okc + never_skipped == #ITEMS and #fails == 0 then
