@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "000aff8c24165f9718bab05a65addcd05a57bb73ccc7d1d58426e4efc237febb",
+  "mod_id": "glacialpigeon69_2500t_harbor_depot_oil_storage",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "2500t-harbor-depot-and-oil-storage",
+  "removed_entries": {},
+  "source_name": "2500t Harbor Depot And Oil Storage",
+  "version": "1.0.0"
+}

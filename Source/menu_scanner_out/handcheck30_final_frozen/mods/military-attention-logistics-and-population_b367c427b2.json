@@ -1,0 +1,4147 @@
+{
+  "category_paths": {
+    "Africa:1742100282": [
+      [
+        "114553",
+        "114555"
+      ],
+      [
+        "1742100352",
+        "1742100355"
+      ]
+    ],
+    "Africa:1742100323": [
+      [
+        "1742100352"
+      ],
+      [
+        "119012"
+      ]
+    ],
+    "Africa:1742100335": [
+      [
+        "1742100352"
+      ],
+      [
+        "119012"
+      ]
+    ],
+    "Africa:1742100341": [
+      [
+        "1742100352"
+      ],
+      [
+        "119012"
+      ]
+    ],
+    "Africa:1742100352": [],
+    "Africa:1742100355": [],
+    "Africa:1742100368": [
+      [
+        "114553",
+        "114555"
+      ],
+      [
+        "1742100352",
+        "1742100355"
+      ]
+    ],
+    "Africa:1742100369": [
+      [
+        "114554",
+        "117897"
+      ],
+      [
+        "1742100352",
+        "1742100355"
+      ]
+    ],
+    "Africa:1742100370": [
+      [
+        "114553",
+        "114555"
+      ],
+      [
+        "1742100352",
+        "1742100355"
+      ]
+    ],
+    "Africa:1742100371": [
+      [
+        "114554",
+        "117897"
+      ],
+      [
+        "1742100352",
+        "1742100355"
+      ]
+    ],
+    "Africa:1742100372": [
+      [
+        "114554",
+        "117897"
+      ],
+      [
+        "1742100352",
+        "1742100355"
+      ]
+    ],
+    "Africa:1742100373": [
+      [
+        "114553",
+        "114555"
+      ],
+      [
+        "1742100352",
+        "1742100355"
+      ]
+    ],
+    "Africa:1742100425": [
+      [
+        "114553",
+        "114555"
+      ],
+      [
+        "1742100352",
+        "1742100355"
+      ]
+    ],
+    "Africa:1742100450": [
+      [
+        "114554",
+        "117897"
+      ],
+      [
+        "1742100352",
+        "1742100355"
+      ]
+    ],
+    "Africa:1742100525": [
+      [
+        "1742100352"
+      ],
+      [
+        "119012"
+      ]
+    ],
+    "Africa:1742100545": [
+      [
+        "114553"
+      ]
+    ],
+    "Africa:1742100550": [
+      [
+        "1742100352"
+      ],
+      [
+        "119012"
+      ]
+    ],
+    "Africa:1742100697": [
+      [
+        "114554",
+        "117897"
+      ],
+      [
+        "1742100352",
+        "1742100355"
+      ]
+    ],
+    "Africa:1742101059": [
+      [
+        "114553",
+        "114555"
+      ],
+      [
+        "1742100352",
+        "1742100355"
+      ]
+    ],
+    "Arctic:1742100017": [
+      [
+        "1742100350"
+      ],
+      [
+        "116343"
+      ]
+    ],
+    "Arctic:1742100274": [
+      [
+        "112791",
+        "112792"
+      ],
+      [
+        "1742100350",
+        "1742100353"
+      ]
+    ],
+    "Arctic:1742100307": [
+      [
+        "1742100350"
+      ],
+      [
+        "116343"
+      ]
+    ],
+    "Arctic:1742100310": [
+      [
+        "1742100350"
+      ],
+      [
+        "116343"
+      ]
+    ],
+    "Arctic:1742100350": [],
+    "Arctic:1742100353": [],
+    "Arctic:1742100356": [
+      [
+        "112791",
+        "112792"
+      ],
+      [
+        "1742100350",
+        "1742100353"
+      ]
+    ],
+    "Arctic:1742100357": [
+      [
+        "112791",
+        "112792"
+      ],
+      [
+        "1742100350",
+        "1742100353"
+      ]
+    ],
+    "Arctic:1742100358": [
+      [
+        "112791",
+        "112792"
+      ],
+      [
+        "1742100350",
+        "1742100353"
+      ]
+    ],
+    "Arctic:1742100359": [
+      [
+        "112791",
+        "112792"
+      ],
+      [
+        "1742100350",
+        "1742100353"
+      ]
+    ],
+    "Arctic:1742100360": [
+      [
+        "112791",
+        "112792"
+      ],
+      [
+        "1742100350",
+        "1742100353"
+      ]
+    ],
+    "Arctic:1742100361": [
+      [
+        "112791",
+        "112792"
+      ],
+      [
+        "1742100350",
+        "1742100353"
+      ]
+    ],
+    "Arctic:1742100423": [
+      [
+        "112791",
+        "112792"
+      ],
+      [
+        "1742100350",
+        "1742100353"
+      ]
+    ],
+    "Arctic:1742100448": [
+      [
+        "112791",
+        "112792"
+      ],
+      [
+        "1742100350",
+        "1742100353"
+      ]
+    ],
+    "Arctic:1742100546": [
+      [
+        "112790"
+      ]
+    ],
+    "Arctic:1742100551": [
+      [
+        "1742100350"
+      ],
+      [
+        "116343"
+      ]
+    ],
+    "Arctic:1742100696": [
+      [
+        "112791",
+        "112792"
+      ],
+      [
+        "1742100350",
+        "1742100353"
+      ]
+    ],
+    "Arctic:1742101057": [
+      [
+        "112791",
+        "112792"
+      ],
+      [
+        "1742100350",
+        "1742100353"
+      ]
+    ],
+    "Colony01:1742100244": [
+      [
+        "25000193"
+      ],
+      [
+        "500950"
+      ]
+    ],
+    "Colony01:1742100276": [
+      [
+        "25000193",
+        "501007"
+      ],
+      [
+        "1742100351",
+        "1742100354"
+      ]
+    ],
+    "Colony01:1742100321": [
+      [
+        "1742100351"
+      ],
+      [
+        "500138"
+      ]
+    ],
+    "Colony01:1742100333": [
+      [
+        "1742100351"
+      ],
+      [
+        "500137"
+      ]
+    ],
+    "Colony01:1742100337": [
+      [
+        "1742100351"
+      ],
+      [
+        "500138"
+      ]
+    ],
+    "Colony01:1742100351": [],
+    "Colony01:1742100354": [],
+    "Colony01:1742100362": [
+      [
+        "25000193",
+        "501007"
+      ],
+      [
+        "1742100351",
+        "1742100354"
+      ]
+    ],
+    "Colony01:1742100363": [
+      [
+        "25000194",
+        "501008"
+      ],
+      [
+        "1742100351",
+        "1742100354"
+      ]
+    ],
+    "Colony01:1742100364": [
+      [
+        "25000193",
+        "501007"
+      ],
+      [
+        "1742100351",
+        "1742100354"
+      ]
+    ],
+    "Colony01:1742100365": [
+      [
+        "25000194",
+        "501008"
+      ],
+      [
+        "1742100351",
+        "1742100354"
+      ]
+    ],
+    "Colony01:1742100366": [
+      [
+        "25000194",
+        "501008"
+      ],
+      [
+        "1742100351",
+        "1742100354"
+      ]
+    ],
+    "Colony01:1742100367": [
+      [
+        "25000193",
+        "501007"
+      ],
+      [
+        "1742100351",
+        "1742100354"
+      ]
+    ],
+    "Colony01:1742100424": [
+      [
+        "25000193",
+        "501007"
+      ],
+      [
+        "1742100351",
+        "1742100354"
+      ]
+    ],
+    "Colony01:1742100449": [
+      [
+        "25000194",
+        "501008"
+      ],
+      [
+        "1742100351",
+        "1742100354"
+      ]
+    ],
+    "Colony01:1742100524": [
+      [
+        "1742100351"
+      ],
+      [
+        "500137"
+      ]
+    ],
+    "Colony01:1742100544": [
+      [
+        "25000193"
+      ]
+    ],
+    "Colony01:1742100549": [
+      [
+        "1742100351"
+      ],
+      [
+        "500138"
+      ]
+    ],
+    "Colony01:1742100606": [
+      [
+        "1742100351"
+      ],
+      [
+        "500950"
+      ]
+    ],
+    "Colony01:1742100607": [
+      [
+        "1742100351"
+      ],
+      [
+        "500950"
+      ]
+    ],
+    "Colony01:1742100617": [
+      [
+        "1742100351"
+      ],
+      [
+        "500950"
+      ]
+    ],
+    "Colony01:1742100620": [
+      [
+        "1742100351"
+      ],
+      [
+        "500950"
+      ]
+    ],
+    "Colony01:1742100695": [
+      [
+        "25000194",
+        "501008"
+      ],
+      [
+        "1742100351",
+        "1742100354"
+      ]
+    ],
+    "Colony01:1742101058": [
+      [
+        "25000193",
+        "501007"
+      ],
+      [
+        "1742100351",
+        "1742100354"
+      ]
+    ],
+    "Moderate:1742100001": [
+      [
+        "1742100026"
+      ],
+      [
+        "500092"
+      ]
+    ],
+    "Moderate:1742100007": [
+      [
+        "1742100026"
+      ],
+      [
+        "500094"
+      ]
+    ],
+    "Moderate:1742100020": [
+      [
+        "1742100026"
+      ],
+      [
+        "500094"
+      ]
+    ],
+    "Moderate:1742100024": [
+      [
+        "1742100026"
+      ],
+      [
+        "500092"
+      ]
+    ],
+    "Moderate:1742100026": [],
+    "Moderate:1742100027": [],
+    "Moderate:1742100028": [
+      [
+        "1742100026"
+      ],
+      [
+        "500094"
+      ]
+    ],
+    "Moderate:1742100060": [
+      [
+        "25000190"
+      ],
+      [
+        "500945"
+      ]
+    ],
+    "Moderate:1742100066": [
+      [
+        "1742100026"
+      ],
+      [
+        "500945"
+      ]
+    ],
+    "Moderate:1742100070": [
+      [
+        "1742100026"
+      ],
+      [
+        "500945"
+      ]
+    ],
+    "Moderate:1742100076": [
+      [
+        "1742100026"
+      ],
+      [
+        "500094"
+      ]
+    ],
+    "Moderate:1742100078": [
+      [
+        "1742100026"
+      ],
+      [
+        "500094"
+      ]
+    ],
+    "Moderate:1742100082": [
+      [
+        "1742100026"
+      ],
+      [
+        "500116"
+      ]
+    ],
+    "Moderate:1742100187": [
+      [
+        "1742100026"
+      ],
+      [
+        "500945"
+      ]
+    ],
+    "Moderate:1742100193": [
+      [
+        "1742100026"
+      ],
+      [
+        "500094"
+      ]
+    ],
+    "Moderate:1742100209": [
+      [
+        "25000189"
+      ],
+      [
+        "500945"
+      ]
+    ],
+    "Moderate:1742100215": [
+      [
+        "25000190",
+        "500952"
+      ],
+      [
+        "1742100026",
+        "1742100027"
+      ]
+    ],
+    "Moderate:1742100216": [
+      [
+        "25000190",
+        "500952"
+      ],
+      [
+        "1742100026",
+        "1742100027"
+      ]
+    ],
+    "Moderate:1742100217": [
+      [
+        "25000190",
+        "500952"
+      ],
+      [
+        "1742100026",
+        "1742100027"
+      ]
+    ],
+    "Moderate:1742100218": [
+      [
+        "25000191",
+        "500953"
+      ],
+      [
+        "1742100026",
+        "1742100027"
+      ]
+    ],
+    "Moderate:1742100219": [
+      [
+        "25000192",
+        "500954"
+      ],
+      [
+        "1742100026",
+        "1742100027"
+      ]
+    ],
+    "Moderate:1742100220": [
+      [
+        "25000192",
+        "500954"
+      ],
+      [
+        "1742100026",
+        "1742100027"
+      ]
+    ],
+    "Moderate:1742100221": [
+      [
+        "25000190",
+        "500952"
+      ],
+      [
+        "1742100026",
+        "1742100027"
+      ]
+    ],
+    "Moderate:1742100226": [
+      [
+        "25000190",
+        "500952"
+      ],
+      [
+        "1742100026",
+        "1742100027"
+      ]
+    ],
+    "Moderate:1742100238": [
+      [
+        "1742100026"
+      ],
+      [
+        "500092"
+      ]
+    ],
+    "Moderate:1742100240": [
+      [
+        "25000189"
+      ],
+      [
+        "500945"
+      ]
+    ],
+    "Moderate:1742100299": [
+      [
+        "1742100026"
+      ],
+      [
+        "500943"
+      ],
+      [
+        "500945"
+      ]
+    ],
+    "Moderate:1742100301": [
+      [
+        "1742100026"
+      ],
+      [
+        "500943"
+      ]
+    ],
+    "Moderate:1742100303": [
+      [
+        "1742100026"
+      ],
+      [
+        "500943"
+      ]
+    ],
+    "Moderate:1742100348": [
+      [
+        "1742100026"
+      ],
+      [
+        "500945"
+      ]
+    ],
+    "Moderate:1742100401": [
+      [
+        "25000190",
+        "500952"
+      ],
+      [
+        "1742100026",
+        "1742100027"
+      ]
+    ],
+    "Moderate:1742100447": [
+      [
+        "1742100026"
+      ],
+      [
+        "500945"
+      ]
+    ],
+    "Moderate:1742100457": [
+      [
+        "1742100026"
+      ],
+      [
+        "500094"
+      ]
+    ],
+    "Moderate:1742100459": [
+      [
+        "1742100026"
+      ],
+      [
+        "500094"
+      ]
+    ],
+    "Moderate:1742100473": [
+      [
+        "1742100026"
+      ],
+      [
+        "500943"
+      ],
+      [
+        "500945"
+      ]
+    ],
+    "Moderate:1742100478": [],
+    "Moderate:1742100484": [
+      [
+        "1742100026"
+      ],
+      [
+        "500111"
+      ]
+    ],
+    "Moderate:1742100496": [
+      [
+        "1742100026"
+      ],
+      [
+        "500943"
+      ],
+      [
+        "500945"
+      ]
+    ],
+    "Moderate:1742100534": [
+      [
+        "1742100026"
+      ],
+      [
+        "500094"
+      ]
+    ],
+    "Moderate:1742100543": [
+      [
+        "25000189"
+      ]
+    ],
+    "Moderate:1742100552": [
+      [
+        "500069",
+        "1742100478"
+      ]
+    ],
+    "Moderate:1742100554": [
+      [
+        "500069",
+        "1742100478"
+      ]
+    ],
+    "Moderate:1742100558": [
+      [
+        "25000189"
+      ],
+      [
+        "500094"
+      ]
+    ],
+    "Moderate:1742100560": [
+      [
+        "25000191"
+      ],
+      [
+        "500094"
+      ]
+    ],
+    "Moderate:1742100562": [
+      [
+        "1742100026"
+      ],
+      [
+        "500094"
+      ]
+    ],
+    "Moderate:1742100572": [
+      [
+        "500069",
+        "1742100478"
+      ]
+    ],
+    "Moderate:1742100574": [
+      [
+        "500069",
+        "1742100478"
+      ]
+    ],
+    "Moderate:1742100689": [
+      [
+        "25000190"
+      ],
+      [
+        "500094"
+      ]
+    ],
+    "Moderate:1742100692": [
+      [
+        "25000192",
+        "500954"
+      ],
+      [
+        "1742100026",
+        "1742100027"
+      ]
+    ],
+    "Moderate:1742101056": [
+      [
+        "25000190",
+        "500952"
+      ],
+      [
+        "1742100026",
+        "1742100027"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {
+      "Moderate": {
+        "added": [
+          "1742100552",
+          "1742100554",
+          "1742100572",
+          "1742100574"
+        ],
+        "categories_attached": [
+          "1742100478"
+        ],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    },
+    "regions": {
+      "Africa": {
+        "added": [
+          "1742100282",
+          "1742100323",
+          "1742100335",
+          "1742100341",
+          "1742100368",
+          "1742100369",
+          "1742100370",
+          "1742100371",
+          "1742100372",
+          "1742100373",
+          "1742100425",
+          "1742100450",
+          "1742100525",
+          "1742100545",
+          "1742100550",
+          "1742100697",
+          "1742101059"
+        ],
+        "categories_attached": [
+          "1742100352",
+          "1742100355"
+        ],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Arctic": {
+        "added": [
+          "1742100017",
+          "1742100274",
+          "1742100307",
+          "1742100310",
+          "1742100356",
+          "1742100357",
+          "1742100358",
+          "1742100359",
+          "1742100360",
+          "1742100361",
+          "1742100423",
+          "1742100448",
+          "1742100546",
+          "1742100551",
+          "1742100696",
+          "1742101057"
+        ],
+        "categories_attached": [
+          "1742100350",
+          "1742100353"
+        ],
+        "categories_detached": [],
+        "moved": [
+          {
+            "guid": "114889",
+            "parents_added": [
+              "1742100350"
+            ],
+            "parents_removed": []
+          }
+        ],
+        "removed": []
+      },
+      "Colony01": {
+        "added": [
+          "1742100244",
+          "1742100276",
+          "1742100321",
+          "1742100333",
+          "1742100337",
+          "1742100362",
+          "1742100363",
+          "1742100364",
+          "1742100365",
+          "1742100366",
+          "1742100367",
+          "1742100424",
+          "1742100449",
+          "1742100524",
+          "1742100544",
+          "1742100549",
+          "1742100606",
+          "1742100607",
+          "1742100617",
+          "1742100620",
+          "1742100695",
+          "1742101058"
+        ],
+        "categories_attached": [
+          "1742100351",
+          "1742100354"
+        ],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Moderate": {
+        "added": [
+          "1742100001",
+          "1742100007",
+          "1742100020",
+          "1742100024",
+          "1742100028",
+          "1742100060",
+          "1742100066",
+          "1742100070",
+          "1742100076",
+          "1742100078",
+          "1742100082",
+          "1742100187",
+          "1742100193",
+          "1742100209",
+          "1742100215",
+          "1742100216",
+          "1742100217",
+          "1742100218",
+          "1742100219",
+          "1742100220",
+          "1742100221",
+          "1742100226",
+          "1742100238",
+          "1742100240",
+          "1742100299",
+          "1742100301",
+          "1742100303",
+          "1742100348",
+          "1742100401",
+          "1742100447",
+          "1742100457",
+          "1742100459",
+          "1742100473",
+          "1742100484",
+          "1742100496",
+          "1742100534",
+          "1742100543",
+          "1742100558",
+          "1742100560",
+          "1742100562",
+          "1742100689",
+          "1742100692",
+          "1742101056"
+        ],
+        "categories_attached": [
+          "1742100026",
+          "1742100027"
+        ],
+        "categories_detached": [],
+        "moved": [
+          {
+            "guid": "500029",
+            "parents_added": [
+              "1742100026"
+            ],
+            "parents_removed": []
+          },
+          {
+            "guid": "500145",
+            "parents_added": [
+              "500945",
+              "1742100026"
+            ],
+            "parents_removed": []
+          }
+        ],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [],
+      "condition": "!#military_attention_disable_vanilla_changes",
+      "conditional": true,
+      "file": "data/hier0nimus/tweaks/assets.include.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#military_attention_disable_vanilla_changes",
+      "conditional": true,
+      "file": "data/hier0nimus/tweaks/assets.include.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#military_attention_disable_vanilla_changes",
+      "conditional": true,
+      "file": "data/hier0nimus/tweaks/assets.include.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#military_attention_disable_vanilla_changes",
+      "conditional": true,
+      "file": "data/hier0nimus/tweaks/assets.include.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#military_attention_disable_vanilla_changes",
+      "conditional": true,
+      "file": "data/hier0nimus/tweaks/assets.include.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "2100115121",
+        "2100115127"
+      ],
+      "condition": "#lion053_ow_chapels",
+      "conditional": true,
+      "file": "data/hier0nimus/compatibility/assets.include.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "2100115121",
+        "2100115127"
+      ],
+      "condition": "#lion053_ow_chapels",
+      "conditional": true,
+      "file": "data/hier0nimus/compatibility/assets.include.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100651"
+      ],
+      "condition": "#new_horizons_session",
+      "conditional": true,
+      "file": "data/hier0nimus/military-buildings/assets.include.nh.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100652"
+      ],
+      "condition": "#new_horizons_session",
+      "conditional": true,
+      "file": "data/hier0nimus/military-buildings/assets.include.nh.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100647"
+      ],
+      "condition": "#new_horizons_session",
+      "conditional": true,
+      "file": "data/hier0nimus/military-buildings/assets.include.nh.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100699"
+      ],
+      "condition": "#new_horizons_session",
+      "conditional": true,
+      "file": "data/hier0nimus/military-buildings/assets.include.nh.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742101001"
+      ],
+      "condition": "#new_horizons_session",
+      "conditional": true,
+      "file": "data/hier0nimus/military-buildings/assets.include.nh.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742101003"
+      ],
+      "condition": "#new_horizons_session",
+      "conditional": true,
+      "file": "data/hier0nimus/military-buildings/assets.include.nh.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742101009",
+        "1742101010",
+        "1742101011",
+        "1742101012"
+      ],
+      "condition": "#new_horizons_session",
+      "conditional": true,
+      "file": "data/hier0nimus/military-buildings/assets.include.nh.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742101036"
+      ],
+      "condition": "#new_horizons_session",
+      "conditional": true,
+      "file": "data/hier0nimus/military-buildings/assets.include.nh.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742101037"
+      ],
+      "condition": "#new_horizons_session",
+      "conditional": true,
+      "file": "data/hier0nimus/military-buildings/assets.include.nh.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742101038"
+      ],
+      "condition": "#new_horizons_session",
+      "conditional": true,
+      "file": "data/hier0nimus/military-buildings/assets.include.nh.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742101039"
+      ],
+      "condition": "#new_horizons_session",
+      "conditional": true,
+      "file": "data/hier0nimus/military-buildings/assets.include.nh.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742101040"
+      ],
+      "condition": "#new_horizons_session",
+      "conditional": true,
+      "file": "data/hier0nimus/military-buildings/assets.include.nh.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742101041"
+      ],
+      "condition": "#new_horizons_session",
+      "conditional": true,
+      "file": "data/hier0nimus/military-buildings/assets.include.nh.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742101050"
+      ],
+      "condition": "#new_horizons_session",
+      "conditional": true,
+      "file": "data/hier0nimus/military-buildings/assets.include.nh.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742101054"
+      ],
+      "condition": "#new_horizons_session",
+      "conditional": true,
+      "file": "data/hier0nimus/military-buildings/assets.include.nh.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742101026"
+      ],
+      "condition": "#new_horizons_session",
+      "conditional": true,
+      "file": "data/hier0nimus/ammunition-depot/assets.include.nh.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742101060"
+      ],
+      "condition": "#new_horizons_session",
+      "conditional": true,
+      "file": "data/hier0nimus/ammunition-depot/assets.include.nh.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742101032"
+      ],
+      "condition": "#new_horizons_session",
+      "conditional": true,
+      "file": "data/hier0nimus/military-defenses/assets.include.nh.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742101027"
+      ],
+      "condition": "#new_horizons_session",
+      "conditional": true,
+      "file": "data/hier0nimus/military-defenses/assets.include.nh.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742101028"
+      ],
+      "condition": "#new_horizons_session",
+      "conditional": true,
+      "file": "data/hier0nimus/military-defenses/assets.include.nh.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742101029"
+      ],
+      "condition": "#new_horizons_session",
+      "conditional": true,
+      "file": "data/hier0nimus/military-defenses/assets.include.nh.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742101033"
+      ],
+      "condition": "#new_horizons_session",
+      "conditional": true,
+      "file": "data/hier0nimus/military-defenses/assets.include.nh.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742101030"
+      ],
+      "condition": "#new_horizons_session",
+      "conditional": true,
+      "file": "data/hier0nimus/military-defenses/assets.include.nh.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742101031"
+      ],
+      "condition": "#new_horizons_session",
+      "conditional": true,
+      "file": "data/hier0nimus/military-defenses/assets.include.nh.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742101034"
+      ],
+      "condition": "#new_horizons_session",
+      "conditional": true,
+      "file": "data/hier0nimus/military-defenses/assets.include.nh.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100653"
+      ],
+      "condition": "#new_horizons_session",
+      "conditional": true,
+      "file": "data/hier0nimus/military-buffs-effects/assets.include.nh.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100634",
+        "1742100636",
+        "1742100640",
+        "1742100646",
+        "1742100649",
+        "1742100651",
+        "1742100652"
+      ],
+      "condition": "#new_horizons_session",
+      "conditional": true,
+      "file": "data/hier0nimus/military-construction-menu/assets.include.nh.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100649",
+        "1742101016",
+        "1742101026",
+        "1742101027",
+        "1742101028",
+        "1742101029",
+        "1742101030",
+        "1742101031",
+        "1742101032",
+        "1742101033",
+        "1742101034",
+        "1742101060"
+      ],
+      "condition": "#new_horizons_session",
+      "conditional": true,
+      "file": "data/hier0nimus/military-construction-menu/assets.include.nh.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    }
+  ],
+  "content_hash": "60bb257cbaddcc1cee4e099f919c21012acad86da41bfda57eaac4227358bddb",
+  "mod_id": "military_attention",
+  "moved_entries": {
+    "Arctic": [
+      {
+        "guid": "114889",
+        "parents_added": [
+          "1742100350"
+        ],
+        "parents_removed": []
+      }
+    ],
+    "Moderate": [
+      {
+        "guid": "500029",
+        "parents_added": [
+          "1742100026"
+        ],
+        "parents_removed": []
+      },
+      {
+        "guid": "500145",
+        "parents_added": [
+          "500945",
+          "1742100026"
+        ],
+        "parents_removed": []
+      }
+    ]
+  },
+  "operations": [
+    {
+      "affected_guids": [
+        "190783",
+        "193770",
+        "193856",
+        "194027",
+        "1742100467",
+        "1742100510",
+        "1742100530",
+        "1742100531"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-buffs-effects/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "114445",
+        "194020",
+        "1010346",
+        "1010359",
+        "6000018",
+        "1742100245",
+        "1742100520",
+        "1742100522",
+        "1742100632"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-buffs-effects/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1010359",
+        "1742100633"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-buffs-effects/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100017",
+        "1742100238",
+        "1742100524",
+        "1742100525"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-buildings/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100024"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-buildings/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100608"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-buildings/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100604"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-buildings/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100183"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-buildings/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100195",
+        "1742100199",
+        "1742100201",
+        "1742100246"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-buildings/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100287"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-buildings/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100415"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-buildings/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100457"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-buildings/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100459"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-buildings/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100469"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-buildings/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100605"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-buildings/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100689"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-buildings/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100534"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-buildings/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100549"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-buildings/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100550"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-buildings/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100551"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-buildings/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100076"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-buildings/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100618"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-buildings/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100619"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-buildings/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100226"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/ammunition-depot/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100274"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/ammunition-depot/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100276"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/ammunition-depot/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100282"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/ammunition-depot/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742101056"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/ammunition-depot/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742101057"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/ammunition-depot/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742101058"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/ammunition-depot/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742101059"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/ammunition-depot/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100215"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-defenses/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100216"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-defenses/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100217"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-defenses/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100221"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-defenses/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100218"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-defenses/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100219"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-defenses/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100220"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-defenses/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100448"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-defenses/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100449"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-defenses/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100450"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-defenses/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100356"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-defenses/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100362"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-defenses/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100368"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-defenses/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100357"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-defenses/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100363"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-defenses/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100369"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-defenses/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100358"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-defenses/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100364"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-defenses/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100370"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-defenses/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100361"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-defenses/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100367"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-defenses/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100373"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-defenses/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100359"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-defenses/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100365"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-defenses/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100371"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-defenses/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100360"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-defenses/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100366"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-defenses/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100372"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-defenses/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100692"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-defenses/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100696"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-defenses/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100695"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-defenses/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100697"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-defenses/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100554"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/ornaments/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100209",
+        "1742100240"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-construction-menu/assets.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500505']",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100558"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-construction-menu/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500505']",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100558",
+        "1742100560"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-construction-menu/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010358']",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100689"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-construction-menu/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500952']",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100060"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-construction-menu/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500006']",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100560"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-construction-menu/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500019']",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100001"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-construction-menu/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010343']",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100024",
+        "1742100238"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-construction-menu/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010371']",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100007",
+        "1742100020",
+        "1742100028",
+        "1742100076",
+        "1742100078",
+        "1742100193",
+        "1742100457",
+        "1742100459",
+        "1742100534",
+        "1742100562",
+        "1742100689"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-construction-menu/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010359']",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "500145",
+        "1742100060",
+        "1742100066",
+        "1742100070",
+        "1742100187",
+        "1742100299",
+        "1742100348",
+        "1742100447",
+        "1742100473",
+        "1742100496"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-construction-menu/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500004']",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100027"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-construction-menu/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010519']",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100484"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-construction-menu/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010560']",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100299",
+        "1742100301",
+        "1742100303",
+        "1742100473",
+        "1742100496"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-construction-menu/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500005']",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100082"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-construction-menu/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='118938']",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "500029",
+        "500145",
+        "1742100001",
+        "1742100007",
+        "1742100020",
+        "1742100024",
+        "1742100026",
+        "1742100027",
+        "1742100028",
+        "1742100066",
+        "1742100070",
+        "1742100076",
+        "1742100078",
+        "1742100082",
+        "1742100187",
+        "1742100193",
+        "1742100238",
+        "1742100299",
+        "1742100301",
+        "1742100303",
+        "1742100348",
+        "1742100447",
+        "1742100457",
+        "1742100459",
+        "1742100473",
+        "1742100484",
+        "1742100496",
+        "1742100534",
+        "1742100562"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-construction-menu/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100017",
+        "1742100307",
+        "1742100551"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-construction-menu/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='112091']",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100310"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-construction-menu/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='114889']",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100353"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-construction-menu/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='116030']",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "114889",
+        "1742100017",
+        "1742100307",
+        "1742100310",
+        "1742100350",
+        "1742100353",
+        "1742100551"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-construction-menu/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100244"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-construction-menu/assets.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500905']",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100524"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-construction-menu/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='101323']",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100333"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-construction-menu/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='101254']",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100321",
+        "1742100337",
+        "1742100549"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-construction-menu/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='101257']",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100354"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-construction-menu/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='101344']",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100606",
+        "1742100607"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-construction-menu/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500908']",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100617",
+        "1742100620"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-construction-menu/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500911']",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100321",
+        "1742100333",
+        "1742100337",
+        "1742100351",
+        "1742100354",
+        "1742100524",
+        "1742100549",
+        "1742100606",
+        "1742100607",
+        "1742100617",
+        "1742100620"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-construction-menu/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100335"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-construction-menu/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='114436']",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100323",
+        "1742100341",
+        "1742100525",
+        "1742100550"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-construction-menu/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='114509']",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100355"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-construction-menu/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='117871']",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100323",
+        "1742100335",
+        "1742100341",
+        "1742100352",
+        "1742100355",
+        "1742100525",
+        "1742100550"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-construction-menu/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100026"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-construction-menu/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionMenu/RegionMenu/Moderate/CategoryMode/Tier/Categories/",
+      "type": "add",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100350"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-construction-menu/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionMenu/RegionMenu/Arctic/CategoryMode/Tier/Categories/",
+      "type": "add",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100351"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-construction-menu/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionMenu/RegionMenu/Colony01/CategoryMode/Tier/Categories/",
+      "type": "add",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100352"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-construction-menu/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionMenu/RegionMenu/Africa/CategoryMode/Tier/Categories/",
+      "type": "add",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100027",
+        "1742100215",
+        "1742100216",
+        "1742100217",
+        "1742100218",
+        "1742100219",
+        "1742100220",
+        "1742100221",
+        "1742100226",
+        "1742100401",
+        "1742100692",
+        "1742101056"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-construction-menu/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100274",
+        "1742100353",
+        "1742100356",
+        "1742100357",
+        "1742100358",
+        "1742100359",
+        "1742100360",
+        "1742100361",
+        "1742100423",
+        "1742100448",
+        "1742100696",
+        "1742101057"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-construction-menu/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100276",
+        "1742100354",
+        "1742100362",
+        "1742100363",
+        "1742100364",
+        "1742100365",
+        "1742100366",
+        "1742100367",
+        "1742100424",
+        "1742100449",
+        "1742100695",
+        "1742101058"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-construction-menu/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100282",
+        "1742100355",
+        "1742100368",
+        "1742100369",
+        "1742100370",
+        "1742100371",
+        "1742100372",
+        "1742100373",
+        "1742100425",
+        "1742100450",
+        "1742100697",
+        "1742101059"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-construction-menu/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100478",
+        "1742100552",
+        "1742100554",
+        "1742100572",
+        "1742100574"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-construction-menu/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100478"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-construction-menu/assets.include.xml",
+      "matches": 1,
+      "path": "Values/ConstructionCategory/BuildingList/Item[Building='501482']",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100215",
+        "1742100216",
+        "1742100217",
+        "1742100221",
+        "1742100226",
+        "1742100401",
+        "1742101056"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-construction-menu/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/",
+      "type": "add",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100218"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-construction-menu/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/",
+      "type": "add",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100219",
+        "1742100220",
+        "1742100692"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-construction-menu/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/",
+      "type": "add",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100276",
+        "1742100362",
+        "1742100364",
+        "1742100367",
+        "1742100424",
+        "1742101058"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-construction-menu/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/",
+      "type": "add",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100363",
+        "1742100365",
+        "1742100366",
+        "1742100449",
+        "1742100695"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-construction-menu/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/",
+      "type": "add",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100282",
+        "1742100368",
+        "1742100370",
+        "1742100373",
+        "1742100425",
+        "1742101059"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-construction-menu/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/",
+      "type": "add",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100369",
+        "1742100371",
+        "1742100372",
+        "1742100450",
+        "1742100697"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-construction-menu/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/",
+      "type": "add",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100274",
+        "1742100356",
+        "1742100357",
+        "1742100358",
+        "1742100359",
+        "1742100360",
+        "1742100361",
+        "1742100423",
+        "1742100448",
+        "1742100696",
+        "1742101057"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/military-construction-menu/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/",
+      "type": "add",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100537"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/ai/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100539"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/ai/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100623"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/ai/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100541"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/ai/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100542"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/ai/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100538"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/ai/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100691"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/ai/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100622"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/ai/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100621"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/ai/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100654"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/ai/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100688"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/ai/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100543"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/ai/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1000178']",
+      "type": "addprevsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100544"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/ai/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='101308']",
+      "type": "addprevsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100545"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/ai/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='114523']",
+      "type": "addprevsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100546"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/ai/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='112113']",
+      "type": "addprevsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/ai/assets.include.xml",
+      "matches": 2,
+      "path": "//ConstructionCategory/BuildingList/Item[Building='1010522']",
+      "type": "add",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/ai/assets.include.xml",
+      "matches": 2,
+      "path": "//ConstructionCategory/BuildingList/Item[Building='1010523']",
+      "type": "add",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/ai/assets.include.xml",
+      "matches": 2,
+      "path": "//ConstructionCategory/BuildingList/Item[Building='736']",
+      "type": "add",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/ai/assets.include.xml",
+      "matches": 2,
+      "path": "//ConstructionCategory/BuildingList/Item[Building='625']",
+      "type": "add",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/ai/assets.include.xml",
+      "matches": 2,
+      "path": "//ConstructionCategory/BuildingList/Item[Building='3700']",
+      "type": "add",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/ai/assets.include.xml",
+      "matches": 2,
+      "path": "//ConstructionCategory/BuildingList/Item[Building='1010524']",
+      "type": "add",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/ai/assets.include.xml",
+      "matches": 3,
+      "path": "//ConstructionCategory/BuildingList/Item[Building='101563']",
+      "type": "add",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/ai/assets.include.xml",
+      "matches": 3,
+      "path": "//ConstructionCategory/BuildingList/Item[Building='101570']",
+      "type": "add",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/ai/assets.include.xml",
+      "matches": 3,
+      "path": "//ConstructionCategory/BuildingList/Item[Building='632']",
+      "type": "add",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/ai/assets.include.xml",
+      "matches": 3,
+      "path": "//ConstructionCategory/BuildingList/Item[Building='742']",
+      "type": "add",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/ai/assets.include.xml",
+      "matches": 3,
+      "path": "//ConstructionCategory/BuildingList/Item[Building='4797']",
+      "type": "add",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/ai/assets.include.xml",
+      "matches": 2,
+      "path": "//ConstructionCategory/BuildingList/Item[Building='117861']",
+      "type": "add",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/ai/assets.include.xml",
+      "matches": 2,
+      "path": "//ConstructionCategory/BuildingList/Item[Building='743']",
+      "type": "add",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/ai/assets.include.xml",
+      "matches": 2,
+      "path": "//ConstructionCategory/BuildingList/Item[Building='117863']",
+      "type": "add",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/ai/assets.include.xml",
+      "matches": 2,
+      "path": "//ConstructionCategory/BuildingList/Item[Building='823']",
+      "type": "add",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/ai/assets.include.xml",
+      "matches": 2,
+      "path": "//ConstructionCategory/BuildingList/Item[Building='4799']",
+      "type": "add",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/ai/assets.include.xml",
+      "matches": 2,
+      "path": "//ConstructionCategory/BuildingList/Item[Building='112671']",
+      "type": "add",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/ai/assets.include.xml",
+      "matches": 2,
+      "path": "//ConstructionCategory/BuildingList/Item[Building='824']",
+      "type": "add",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/ai/assets.include.xml",
+      "matches": 2,
+      "path": "//ConstructionCategory/BuildingList/Item[Building='822']",
+      "type": "add",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/ai/assets.include.xml",
+      "matches": 2,
+      "path": "//ConstructionCategory/BuildingList/Item[Building='4798']",
+      "type": "add",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#military_attention_disable_vanilla_changes",
+      "conditional": true,
+      "file": "data/hier0nimus/tweaks/assets.include.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#military_attention_disable_vanilla_changes",
+      "conditional": true,
+      "file": "data/hier0nimus/tweaks/assets.include.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#military_attention_disable_vanilla_changes",
+      "conditional": true,
+      "file": "data/hier0nimus/tweaks/assets.include.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#military_attention_disable_vanilla_changes",
+      "conditional": true,
+      "file": "data/hier0nimus/tweaks/assets.include.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#military_attention_disable_vanilla_changes",
+      "conditional": true,
+      "file": "data/hier0nimus/tweaks/assets.include.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "2100115121",
+        "2100115127"
+      ],
+      "condition": "#lion053_ow_chapels",
+      "conditional": true,
+      "file": "data/hier0nimus/compatibility/assets.include.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "2100115121",
+        "2100115127"
+      ],
+      "condition": "#lion053_ow_chapels",
+      "conditional": true,
+      "file": "data/hier0nimus/compatibility/assets.include.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100651"
+      ],
+      "condition": "#new_horizons_session",
+      "conditional": true,
+      "file": "data/hier0nimus/military-buildings/assets.include.nh.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100652"
+      ],
+      "condition": "#new_horizons_session",
+      "conditional": true,
+      "file": "data/hier0nimus/military-buildings/assets.include.nh.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100647"
+      ],
+      "condition": "#new_horizons_session",
+      "conditional": true,
+      "file": "data/hier0nimus/military-buildings/assets.include.nh.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100699"
+      ],
+      "condition": "#new_horizons_session",
+      "conditional": true,
+      "file": "data/hier0nimus/military-buildings/assets.include.nh.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742101001"
+      ],
+      "condition": "#new_horizons_session",
+      "conditional": true,
+      "file": "data/hier0nimus/military-buildings/assets.include.nh.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742101003"
+      ],
+      "condition": "#new_horizons_session",
+      "conditional": true,
+      "file": "data/hier0nimus/military-buildings/assets.include.nh.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742101009",
+        "1742101010",
+        "1742101011",
+        "1742101012"
+      ],
+      "condition": "#new_horizons_session",
+      "conditional": true,
+      "file": "data/hier0nimus/military-buildings/assets.include.nh.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742101036"
+      ],
+      "condition": "#new_horizons_session",
+      "conditional": true,
+      "file": "data/hier0nimus/military-buildings/assets.include.nh.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742101037"
+      ],
+      "condition": "#new_horizons_session",
+      "conditional": true,
+      "file": "data/hier0nimus/military-buildings/assets.include.nh.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742101038"
+      ],
+      "condition": "#new_horizons_session",
+      "conditional": true,
+      "file": "data/hier0nimus/military-buildings/assets.include.nh.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742101039"
+      ],
+      "condition": "#new_horizons_session",
+      "conditional": true,
+      "file": "data/hier0nimus/military-buildings/assets.include.nh.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742101040"
+      ],
+      "condition": "#new_horizons_session",
+      "conditional": true,
+      "file": "data/hier0nimus/military-buildings/assets.include.nh.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742101041"
+      ],
+      "condition": "#new_horizons_session",
+      "conditional": true,
+      "file": "data/hier0nimus/military-buildings/assets.include.nh.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742101050"
+      ],
+      "condition": "#new_horizons_session",
+      "conditional": true,
+      "file": "data/hier0nimus/military-buildings/assets.include.nh.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742101054"
+      ],
+      "condition": "#new_horizons_session",
+      "conditional": true,
+      "file": "data/hier0nimus/military-buildings/assets.include.nh.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742101026"
+      ],
+      "condition": "#new_horizons_session",
+      "conditional": true,
+      "file": "data/hier0nimus/ammunition-depot/assets.include.nh.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742101060"
+      ],
+      "condition": "#new_horizons_session",
+      "conditional": true,
+      "file": "data/hier0nimus/ammunition-depot/assets.include.nh.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742101032"
+      ],
+      "condition": "#new_horizons_session",
+      "conditional": true,
+      "file": "data/hier0nimus/military-defenses/assets.include.nh.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742101027"
+      ],
+      "condition": "#new_horizons_session",
+      "conditional": true,
+      "file": "data/hier0nimus/military-defenses/assets.include.nh.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742101028"
+      ],
+      "condition": "#new_horizons_session",
+      "conditional": true,
+      "file": "data/hier0nimus/military-defenses/assets.include.nh.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742101029"
+      ],
+      "condition": "#new_horizons_session",
+      "conditional": true,
+      "file": "data/hier0nimus/military-defenses/assets.include.nh.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742101033"
+      ],
+      "condition": "#new_horizons_session",
+      "conditional": true,
+      "file": "data/hier0nimus/military-defenses/assets.include.nh.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742101030"
+      ],
+      "condition": "#new_horizons_session",
+      "conditional": true,
+      "file": "data/hier0nimus/military-defenses/assets.include.nh.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742101031"
+      ],
+      "condition": "#new_horizons_session",
+      "conditional": true,
+      "file": "data/hier0nimus/military-defenses/assets.include.nh.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742101034"
+      ],
+      "condition": "#new_horizons_session",
+      "conditional": true,
+      "file": "data/hier0nimus/military-defenses/assets.include.nh.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100653"
+      ],
+      "condition": "#new_horizons_session",
+      "conditional": true,
+      "file": "data/hier0nimus/military-buffs-effects/assets.include.nh.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100634",
+        "1742100636",
+        "1742100640",
+        "1742100646",
+        "1742100649",
+        "1742100651",
+        "1742100652"
+      ],
+      "condition": "#new_horizons_session",
+      "conditional": true,
+      "file": "data/hier0nimus/military-construction-menu/assets.include.nh.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    },
+    {
+      "affected_guids": [
+        "1742100649",
+        "1742101016",
+        "1742101026",
+        "1742101027",
+        "1742101028",
+        "1742101029",
+        "1742101030",
+        "1742101031",
+        "1742101032",
+        "1742101033",
+        "1742101034",
+        "1742101060"
+      ],
+      "condition": "#new_horizons_session",
+      "conditional": true,
+      "file": "data/hier0nimus/military-construction-menu/assets.include.nh.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention"
+    }
+  ],
+  "ornament_regions": {
+    "Moderate": [
+      "1742100478",
+      "1742100552",
+      "1742100554",
+      "1742100572",
+      "1742100574"
+    ]
+  },
+  "outcome": "applied",
+  "provenance": {
+    "1742100001": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100007": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100017": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100020": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100024": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100028": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100060": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100066": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100070": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100076": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100078": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100082": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100187": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100193": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100209": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100215": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100216": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100217": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100218": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100219": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100220": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100221": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100226": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100238": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100240": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100244": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100274": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100276": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100282": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100299": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100301": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100303": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100307": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100310": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100321": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100323": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100333": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100335": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100337": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100341": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100348": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100356": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100357": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100358": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100359": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100360": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100361": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100362": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100363": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100364": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100365": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100366": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100367": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100368": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100369": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100370": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100371": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100372": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100373": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100401": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100423": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100424": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100425": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100447": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100448": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100449": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100450": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100457": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100459": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100473": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100484": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100496": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100524": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100525": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100534": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100543": "data/hier0nimus/ai/assets.include.xml",
+    "1742100544": "data/hier0nimus/ai/assets.include.xml",
+    "1742100545": "data/hier0nimus/ai/assets.include.xml",
+    "1742100546": "data/hier0nimus/ai/assets.include.xml",
+    "1742100549": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100550": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100551": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100558": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100560": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100562": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100606": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100607": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100617": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100620": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100689": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100692": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100695": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100696": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742100697": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742101056": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742101057": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742101058": "data/hier0nimus/military-construction-menu/assets.include.xml",
+    "1742101059": "data/hier0nimus/military-construction-menu/assets.include.xml"
+  },
+  "regions": {
+    "Africa": [
+      "1742100282",
+      "1742100323",
+      "1742100335",
+      "1742100341",
+      "1742100352",
+      "1742100355",
+      "1742100368",
+      "1742100369",
+      "1742100370",
+      "1742100371",
+      "1742100372",
+      "1742100373",
+      "1742100425",
+      "1742100450",
+      "1742100525",
+      "1742100545",
+      "1742100550",
+      "1742100697",
+      "1742101059"
+    ],
+    "Arctic": [
+      "1742100017",
+      "1742100274",
+      "1742100307",
+      "1742100310",
+      "1742100350",
+      "1742100353",
+      "1742100356",
+      "1742100357",
+      "1742100358",
+      "1742100359",
+      "1742100360",
+      "1742100361",
+      "1742100423",
+      "1742100448",
+      "1742100546",
+      "1742100551",
+      "1742100696",
+      "1742101057"
+    ],
+    "Colony01": [
+      "1742100244",
+      "1742100276",
+      "1742100321",
+      "1742100333",
+      "1742100337",
+      "1742100351",
+      "1742100354",
+      "1742100362",
+      "1742100363",
+      "1742100364",
+      "1742100365",
+      "1742100366",
+      "1742100367",
+      "1742100424",
+      "1742100449",
+      "1742100524",
+      "1742100544",
+      "1742100549",
+      "1742100606",
+      "1742100607",
+      "1742100617",
+      "1742100620",
+      "1742100695",
+      "1742101058"
+    ],
+    "Moderate": [
+      "1742100001",
+      "1742100007",
+      "1742100020",
+      "1742100024",
+      "1742100026",
+      "1742100027",
+      "1742100028",
+      "1742100060",
+      "1742100066",
+      "1742100070",
+      "1742100076",
+      "1742100078",
+      "1742100082",
+      "1742100187",
+      "1742100193",
+      "1742100209",
+      "1742100215",
+      "1742100216",
+      "1742100217",
+      "1742100218",
+      "1742100219",
+      "1742100220",
+      "1742100221",
+      "1742100226",
+      "1742100238",
+      "1742100240",
+      "1742100299",
+      "1742100301",
+      "1742100303",
+      "1742100348",
+      "1742100401",
+      "1742100447",
+      "1742100457",
+      "1742100459",
+      "1742100473",
+      "1742100484",
+      "1742100496",
+      "1742100534",
+      "1742100543",
+      "1742100558",
+      "1742100560",
+      "1742100562",
+      "1742100689",
+      "1742100692",
+      "1742101056"
+    ]
+  },
+  "relpath": "military-attention-logistics-and-population",
+  "removed_entries": {},
+  "source_name": "Military Attention - Logistics and Population",
+  "version": "1.38"
+}

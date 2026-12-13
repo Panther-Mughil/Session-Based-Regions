@@ -1,0 +1,135 @@
+{
+  "category_paths": {
+    "Arctic:1999000131": [
+      [
+        "112791"
+      ],
+      [
+        "116343"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Arctic": {
+        "added": [
+          "1999000131"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [],
+      "condition": "@110935/ModuleOwner/ModuleBuildRadius[text()='32']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ModuleOwner",
+      "type": "add",
+      "unit_id": "Taludas_ArcticZoo"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@110935/ModuleOwner/ModuleLimits/Connector/Limit[text()='0']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ModuleOwner/ModuleLimits",
+      "type": "replace",
+      "unit_id": "Taludas_ArcticZoo"
+    }
+  ],
+  "content_hash": "d5911ea097e31365c6c2bea9a76966d901dea53f18dce1c171f65848677084c3",
+  "mod_id": "Taludas_ArcticZoo",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1999000131"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_ArcticZoo"
+    },
+    {
+      "affected_guids": [
+        "1999000131"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='112684']",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_ArcticZoo"
+    },
+    {
+      "affected_guids": [
+        "1999000131"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='112684']",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_ArcticZoo"
+    },
+    {
+      "affected_guids": [
+        "1999000132"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_ArcticZoo"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@110935/ModuleOwner/ModuleBuildRadius[text()='32']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ModuleOwner",
+      "type": "add",
+      "unit_id": "Taludas_ArcticZoo"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@110935/ModuleOwner/ModuleLimits/Connector/Limit[text()='0']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ModuleOwner/ModuleLimits",
+      "type": "replace",
+      "unit_id": "Taludas_ArcticZoo"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "1999000131": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Arctic": [
+      "1999000131"
+    ]
+  },
+  "relpath": "the-arctic-zoo-taludas",
+  "removed_entries": {},
+  "source_name": "The Arctic Zoo (Taludas)",
+  "version": "1.3.5"
+}

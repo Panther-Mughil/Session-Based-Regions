@@ -1,0 +1,432 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1500302310",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "glass_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1500010707",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "glass_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1500010707",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/FactoryBase/FactoryInputs/Item[Product='1010228']",
+      "type": "addnextsibling",
+      "unit_id": "glass_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1345",
+        "101260",
+        "1999002222"
+      ],
+      "condition": "!#disable_production_works_kurila @1500010707",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item[Building = '1500010707']/Tier2",
+      "type": "add",
+      "unit_id": "glass_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1445045",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "glass_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1441214",
+        "1441328"
+      ],
+      "condition": "!#disable_production_works_kurila @1445045",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1",
+      "type": "add",
+      "unit_id": "glass_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1441214",
+        "1441328"
+      ],
+      "condition": "!#disable_production_works_kurila @1445045 /Values/ProductionChain/Tier1/Item[Building = '1441265']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ProductionChain/Tier1/Item[Building = '1441265']/Tier2",
+      "type": "add",
+      "unit_id": "glass_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500303224"
+      ],
+      "condition": "!#disable_production_works_kurila @1445045",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "glass_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1441214",
+        "1441328"
+      ],
+      "condition": "!#disable_production_works_kurila @1445045 #horai_schnapps_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item[Building = '1441265']/Tier2",
+      "type": "add",
+      "unit_id": "glass_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1441214",
+        "1441328"
+      ],
+      "condition": "!#disable_production_works_kurila @1445045 #horai_schnapps_kurila @1500301080",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain//Tier2/Item[Building = '1441265']/Tier3",
+      "type": "add",
+      "unit_id": "glass_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #lion053_Enbesa_Spectacles_Production",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "glass_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #lion053_Enbesa_Spectacles_Production",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "glass_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #lion053_Enbesa_Spectacles_Production",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "glass_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #lion053_Enbesa_Spectacles_Production",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "glass_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1010339",
+        "1500302326"
+      ],
+      "condition": "!#disable_production_works_kurila #Taludas_sharedproduct_limestone",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "glass_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #Taludas_sharedproduct_limestone",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "glass_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #new_horizons_factories",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ProductionChain/Tier1/Item[Building='1441213' or Building='1441214']",
+      "type": "remove",
+      "unit_id": "glass_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1441213",
+        "1441214",
+        "1441328"
+      ],
+      "condition": "!#disable_production_works_kurila #new_horizons_factories",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1",
+      "type": "add",
+      "unit_id": "glass_works_kurila"
+    }
+  ],
+  "content_hash": "74ec13ce7d318e212ee74317a7b335ec516cb68e9d2b778269dbf3151b0b935f",
+  "mod_id": "glass_works_kurila",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1500302310",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "glass_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1500010707",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "glass_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1500010707",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/FactoryBase/FactoryInputs/Item[Product='1010228']",
+      "type": "addnextsibling",
+      "unit_id": "glass_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1345",
+        "101260",
+        "1999002222"
+      ],
+      "condition": "!#disable_production_works_kurila @1500010707",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item[Building = '1500010707']/Tier2",
+      "type": "add",
+      "unit_id": "glass_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1445045",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "glass_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1441214",
+        "1441328"
+      ],
+      "condition": "!#disable_production_works_kurila @1445045",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1",
+      "type": "add",
+      "unit_id": "glass_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1441214",
+        "1441328"
+      ],
+      "condition": "!#disable_production_works_kurila @1445045 /Values/ProductionChain/Tier1/Item[Building = '1441265']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ProductionChain/Tier1/Item[Building = '1441265']/Tier2",
+      "type": "add",
+      "unit_id": "glass_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500303224"
+      ],
+      "condition": "!#disable_production_works_kurila @1445045",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "glass_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1441214",
+        "1441328"
+      ],
+      "condition": "!#disable_production_works_kurila @1445045 #horai_schnapps_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item[Building = '1441265']/Tier2",
+      "type": "add",
+      "unit_id": "glass_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1441214",
+        "1441328"
+      ],
+      "condition": "!#disable_production_works_kurila @1445045 #horai_schnapps_kurila @1500301080",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain//Tier2/Item[Building = '1441265']/Tier3",
+      "type": "add",
+      "unit_id": "glass_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #lion053_Enbesa_Spectacles_Production",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "glass_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #lion053_Enbesa_Spectacles_Production",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "glass_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #lion053_Enbesa_Spectacles_Production",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "glass_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #lion053_Enbesa_Spectacles_Production",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "glass_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1010339",
+        "1500302326"
+      ],
+      "condition": "!#disable_production_works_kurila #Taludas_sharedproduct_limestone",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "glass_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #Taludas_sharedproduct_limestone",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "glass_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #new_horizons_factories",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ProductionChain/Tier1/Item[Building='1441213' or Building='1441214']",
+      "type": "remove",
+      "unit_id": "glass_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1441213",
+        "1441214",
+        "1441328"
+      ],
+      "condition": "!#disable_production_works_kurila #new_horizons_factories",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1",
+      "type": "add",
+      "unit_id": "glass_works_kurila"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "production-works-kurila/glass_works_kurila",
+  "removed_entries": {},
+  "source_name": "Glass Works (Kurila)",
+  "version": "2.1.3"
+}

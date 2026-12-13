@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "60ea42ca5d65498cbdc00e6344d8feb311efc3111f575b447d2067c2da6dcdbb",
+  "mod_id": "ExpansionBuffMDL",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "expansion-buff-mdl",
+  "removed_entries": {},
+  "source_name": "ExpansionBuffMDL",
+  "version": "1.0"
+}

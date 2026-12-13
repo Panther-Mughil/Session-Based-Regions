@@ -1,0 +1,21 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "no_assets_xml",
+  "mod_id": "new_horizons_text_english",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_no_assets_xml",
+  "provenance": {},
+  "reason": "No loader assets.xml found",
+  "regions": {},
+  "relpath": "new-horizons-updates-translation/[Texts] English",
+  "removed_entries": {},
+  "source_name": "New Horizons English",
+  "version": "1.0.5"
+}

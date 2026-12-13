@@ -1,0 +1,562 @@
+{
+  "category_paths": {
+    "Africa:2077022001": [
+      [
+        "114553",
+        "114555"
+      ],
+      [
+        "119014"
+      ]
+    ],
+    "Africa:2077022011": [
+      [
+        "114553",
+        "114555"
+      ],
+      [
+        "119014"
+      ]
+    ],
+    "Arctic:2077023001": [
+      [
+        "112791",
+        "112792"
+      ],
+      [
+        "116345"
+      ]
+    ],
+    "Arctic:2077023011": [
+      [
+        "112791",
+        "112792"
+      ],
+      [
+        "116345"
+      ]
+    ],
+    "Colony01:2077021001": [
+      [
+        "25000193",
+        "501007"
+      ],
+      [
+        "500149"
+      ]
+    ],
+    "Colony01:2077021011": [
+      [
+        "25000193",
+        "501007"
+      ],
+      [
+        "500149"
+      ]
+    ],
+    "Moderate:2077020001": [
+      [
+        "25000190",
+        "500952"
+      ],
+      [
+        "500111"
+      ]
+    ],
+    "Moderate:2077020003": [
+      [
+        "25000190",
+        "500952"
+      ],
+      [
+        "500111"
+      ]
+    ],
+    "Moderate:2077020011": [
+      [
+        "25000190",
+        "500952"
+      ],
+      [
+        "500111"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Africa": {
+        "added": [
+          "2077022001",
+          "2077022011"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Arctic": {
+        "added": [
+          "2077023001",
+          "2077023011"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Colony01": {
+        "added": [
+          "2077021001",
+          "2077021011"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Moderate": {
+        "added": [
+          "2077020001",
+          "2077020003",
+          "2077020011"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [],
+      "condition": "@901008",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Building",
+      "type": "merge",
+      "unit_id": "JDG_02_build_on_the_water"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@8857105",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Building",
+      "type": "merge",
+      "unit_id": "JDG_02_build_on_the_water"
+    }
+  ],
+  "content_hash": "1be40559eec984c8b1712b02836a42a5d661695bc4b637cfd3eb091e9ee5aae2",
+  "mod_id": "JDG_02_build_on_the_water",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "2077020001"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "JDG_02_build_on_the_water"
+    },
+    {
+      "affected_guids": [
+        "2077020002"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "JDG_02_build_on_the_water"
+    },
+    {
+      "affected_guids": [
+        "2077020003"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "JDG_02_build_on_the_water"
+    },
+    {
+      "affected_guids": [
+        "2077021001"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "JDG_02_build_on_the_water"
+    },
+    {
+      "affected_guids": [
+        "2077021002"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "JDG_02_build_on_the_water"
+    },
+    {
+      "affected_guids": [
+        "2077023001"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "JDG_02_build_on_the_water"
+    },
+    {
+      "affected_guids": [
+        "2077023002"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "JDG_02_build_on_the_water"
+    },
+    {
+      "affected_guids": [
+        "2077022001"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "JDG_02_build_on_the_water"
+    },
+    {
+      "affected_guids": [
+        "2077022002"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "JDG_02_build_on_the_water"
+    },
+    {
+      "affected_guids": [
+        "2077020011"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "JDG_02_build_on_the_water"
+    },
+    {
+      "affected_guids": [
+        "2077021011"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "JDG_02_build_on_the_water"
+    },
+    {
+      "affected_guids": [
+        "2077023011"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "JDG_02_build_on_the_water"
+    },
+    {
+      "affected_guids": [
+        "2077022011"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "JDG_02_build_on_the_water"
+    },
+    {
+      "affected_guids": [
+        "2077020102"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "JDG_02_build_on_the_water"
+    },
+    {
+      "affected_guids": [
+        "2077021101"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "JDG_02_build_on_the_water"
+    },
+    {
+      "affected_guids": [
+        "2077021102"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "JDG_02_build_on_the_water"
+    },
+    {
+      "affected_guids": [
+        "2077022101"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "JDG_02_build_on_the_water"
+    },
+    {
+      "affected_guids": [
+        "2077022102"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "JDG_02_build_on_the_water"
+    },
+    {
+      "affected_guids": [
+        "2077023101"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "JDG_02_build_on_the_water"
+    },
+    {
+      "affected_guids": [
+        "2077023102"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "JDG_02_build_on_the_water"
+    },
+    {
+      "affected_guids": [
+        "2077020001",
+        "2077020003",
+        "2077020011"
+      ],
+      "condition": null,
+      "conditional": false,
+      "conservative_removed_anchor": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 3,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010520']",
+      "reason": "selector matched a prior menu state but its anchor or parent path was removed; retained as a hide-set superset",
+      "type": "addnextsibling",
+      "unit_id": "JDG_02_build_on_the_water"
+    },
+    {
+      "affected_guids": [
+        "2077020001",
+        "2077020003",
+        "2077020011"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010567']",
+      "type": "addnextsibling",
+      "unit_id": "JDG_02_build_on_the_water"
+    },
+    {
+      "affected_guids": [
+        "2077021001",
+        "2077021011"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='101277']",
+      "type": "addnextsibling",
+      "unit_id": "JDG_02_build_on_the_water"
+    },
+    {
+      "affected_guids": [
+        "2077021001",
+        "2077021011"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='101339']",
+      "type": "addnextsibling",
+      "unit_id": "JDG_02_build_on_the_water"
+    },
+    {
+      "affected_guids": [
+        "2077023001",
+        "2077023011"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='112670']",
+      "type": "addprevsibling",
+      "unit_id": "JDG_02_build_on_the_water"
+    },
+    {
+      "affected_guids": [
+        "2077023001",
+        "2077023011"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='112670']",
+      "type": "addprevsibling",
+      "unit_id": "JDG_02_build_on_the_water"
+    },
+    {
+      "affected_guids": [
+        "2077022001",
+        "2077022011"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='117729']",
+      "type": "addnextsibling",
+      "unit_id": "JDG_02_build_on_the_water"
+    },
+    {
+      "affected_guids": [
+        "2077022001",
+        "2077022011"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='117729']",
+      "type": "addnextsibling",
+      "unit_id": "JDG_02_build_on_the_water"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@901008",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Building",
+      "type": "merge",
+      "unit_id": "JDG_02_build_on_the_water"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@8857105",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Building",
+      "type": "merge",
+      "unit_id": "JDG_02_build_on_the_water"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "2077020001": "data/config/export/main/asset/assets.xml",
+    "2077020003": "data/config/export/main/asset/assets.xml",
+    "2077020011": "data/config/export/main/asset/assets.xml",
+    "2077021001": "data/config/export/main/asset/assets.xml",
+    "2077021011": "data/config/export/main/asset/assets.xml",
+    "2077022001": "data/config/export/main/asset/assets.xml",
+    "2077022011": "data/config/export/main/asset/assets.xml",
+    "2077023001": "data/config/export/main/asset/assets.xml",
+    "2077023011": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Africa": [
+      "2077022001",
+      "2077022011"
+    ],
+    "Arctic": [
+      "2077023001",
+      "2077023011"
+    ],
+    "Colony01": [
+      "2077021001",
+      "2077021011"
+    ],
+    "Moderate": [
+      "2077020001",
+      "2077020003",
+      "2077020011"
+    ]
+  },
+  "relpath": "build-on-the-water",
+  "removed_entries": {},
+  "source_name": "Build on the Water",
+  "version": "2.0"
+}

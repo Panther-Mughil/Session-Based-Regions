@@ -1,0 +1,296 @@
+{
+  "category_paths": {
+    "Arctic:2024031903": [
+      [
+        "112791"
+      ],
+      [
+        "116344"
+      ]
+    ],
+    "Colony01:2023071206": [
+      [
+        "5466"
+      ],
+      [
+        "500949"
+      ]
+    ],
+    "Colony01:2023072804": [
+      [
+        "25000194"
+      ],
+      [
+        "500949"
+      ]
+    ],
+    "Colony01:2024101030": [
+      [
+        "25000194"
+      ],
+      [
+        "500950"
+      ]
+    ],
+    "Moderate:2023071211": [
+      [
+        "500447"
+      ],
+      [
+        "500945"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Arctic": {
+        "added": [
+          "2024031903"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Colony01": {
+        "added": [
+          "2023071206",
+          "2023072804",
+          "2024101030"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Moderate": {
+        "added": [
+          "2023071211"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [],
+      "condition": "#white_and_cold",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='2024031903']",
+      "type": "remove",
+      "unit_id": "Dockland_Trading_Currency"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#white_and_cold",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='2024031903']",
+      "type": "remove",
+      "unit_id": "Dockland_Trading_Currency"
+    }
+  ],
+  "content_hash": "f73d459c72d4e9f8e9b7c2f665ed6511160335e251d4b50a88459428ec06c93c",
+  "mod_id": "Dockland_Trading_Currency",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "2024031903"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='116029']",
+      "type": "addprevsibling",
+      "unit_id": "Dockland_Trading_Currency"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#white_and_cold",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='2024031903']",
+      "type": "remove",
+      "unit_id": "Dockland_Trading_Currency"
+    },
+    {
+      "affected_guids": [
+        "2024031903"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='116029']",
+      "type": "addprevsibling",
+      "unit_id": "Dockland_Trading_Currency"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#white_and_cold",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='2024031903']",
+      "type": "remove",
+      "unit_id": "Dockland_Trading_Currency"
+    },
+    {
+      "affected_guids": [
+        "2024101030"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='101311']",
+      "type": "addnextsibling",
+      "unit_id": "Dockland_Trading_Currency"
+    },
+    {
+      "affected_guids": [
+        "2024101030"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='101311']",
+      "type": "addnextsibling",
+      "unit_id": "Dockland_Trading_Currency"
+    },
+    {
+      "affected_guids": [
+        "2023071210"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Dockland_Trading_Currency"
+    },
+    {
+      "affected_guids": [
+        "2023072804"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='101311']",
+      "type": "addprevsibling",
+      "unit_id": "Dockland_Trading_Currency"
+    },
+    {
+      "affected_guids": [
+        "2023072804"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1351']",
+      "type": "addprevsibling",
+      "unit_id": "Dockland_Trading_Currency"
+    },
+    {
+      "affected_guids": [
+        "2023071206"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='5808']",
+      "type": "addprevsibling",
+      "unit_id": "Dockland_Trading_Currency"
+    },
+    {
+      "affected_guids": [
+        "2023071206"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='2457']",
+      "type": "addprevsibling",
+      "unit_id": "Dockland_Trading_Currency"
+    },
+    {
+      "affected_guids": [
+        "2023071211"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='137596']",
+      "type": "addnextsibling",
+      "unit_id": "Dockland_Trading_Currency"
+    },
+    {
+      "affected_guids": [
+        "2023071211"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='118739']",
+      "type": "addnextsibling",
+      "unit_id": "Dockland_Trading_Currency"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "possible_additions_from_prior_menu_roots": {
+    "by_mode": {
+      "ornament_regions": {},
+      "regions": {
+        "Arctic": {
+          "added": [
+            "2024031903"
+          ],
+          "categories_attached": []
+        }
+      }
+    },
+    "reason": "menu roots or category children appeared earlier in selected loader order and were later removed; retained for optional-mod hide-set coverage"
+  },
+  "provenance": {
+    "2023071206": "data/config/export/main/asset/assets.xml",
+    "2023071211": "data/config/export/main/asset/assets.xml",
+    "2023072804": "data/config/export/main/asset/assets.xml",
+    "2024101030": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Arctic": [
+      "2024031903"
+    ],
+    "Colony01": [
+      "2023071206",
+      "2023072804",
+      "2024101030"
+    ],
+    "Moderate": [
+      "2023071211"
+    ]
+  },
+  "relpath": "dockland-trading-currency",
+  "removed_entries": {},
+  "source_name": "Dockland Trading Currency",
+  "version": "3.3"
+}

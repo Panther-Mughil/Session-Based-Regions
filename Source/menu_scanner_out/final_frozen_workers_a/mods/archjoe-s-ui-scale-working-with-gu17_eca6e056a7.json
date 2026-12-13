@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "2feac4c7b58c4b1e6a8267a597c0e3902bec59241ed681c6288042093854ce80",
+  "mod_id": "joes_ui_scale",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "archjoe-s-ui-scale-working-with-gu17",
+  "removed_entries": {},
+  "source_name": "Joe's UI Scale",
+  "version": "1.0.4"
+}

@@ -1,0 +1,111 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "fc517f1c9c4e161c73c70837a6a5d2f5815e1cf8b3e486d5a096271271e683d3",
+  "mod_id": "ame_frappelands_4p_9fa15ae4",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//MapTemplate[../Standard/Name='moderate_islandarc_ll_01' or ../Standard/Name='moderate_islandarc_ll_02'][last()]/TemplateFilename",
+      "type": "replace",
+      "unit_id": "ame_frappelands_4p_9fa15ae4"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//MapTemplate[../Standard/Name='moderate_islandarc_lm_01' or ../Standard/Name='moderate_islandarc_lm_02'][last()]/TemplateFilename",
+      "type": "replace",
+      "unit_id": "ame_frappelands_4p_9fa15ae4"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//MapTemplate[../Standard/Name='moderate_islandarc_ls_01' or ../Standard/Name='moderate_islandarc_ls_02'][last()]/TemplateFilename",
+      "type": "replace",
+      "unit_id": "ame_frappelands_4p_9fa15ae4"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//MapTemplate[../Standard/Name='moderate_islandarc_ml_01' or ../Standard/Name='moderate_islandarc_ml_02'][last()]/TemplateFilename",
+      "type": "replace",
+      "unit_id": "ame_frappelands_4p_9fa15ae4"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//MapTemplate[../Standard/Name='moderate_islandarc_mm_01' or ../Standard/Name='moderate_islandarc_mm_02'][last()]/TemplateFilename",
+      "type": "replace",
+      "unit_id": "ame_frappelands_4p_9fa15ae4"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//MapTemplate[../Standard/Name='moderate_islandarc_ms_01' or ../Standard/Name='moderate_islandarc_ms_02'][last()]/TemplateFilename",
+      "type": "replace",
+      "unit_id": "ame_frappelands_4p_9fa15ae4"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//MapTemplate[../Standard/Name='moderate_islandarc_sl_01' or ../Standard/Name='moderate_islandarc_sl_02'][last()]/TemplateFilename",
+      "type": "replace",
+      "unit_id": "ame_frappelands_4p_9fa15ae4"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//MapTemplate[../Standard/Name='moderate_islandarc_sm_01' or ../Standard/Name='moderate_islandarc_sm_02'][last()]/TemplateFilename",
+      "type": "replace",
+      "unit_id": "ame_frappelands_4p_9fa15ae4"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//MapTemplate[../Standard/Name='moderate_islandarc_ss_01' or ../Standard/Name='moderate_islandarc_ss_02'][last()]/TemplateFilename",
+      "type": "replace",
+      "unit_id": "ame_frappelands_4p_9fa15ae4"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "map-frappelands-4p",
+  "removed_entries": {},
+  "source_name": "FrappeLands_4P",
+  "version": "1"
+}

@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "520902f16514a7039066178fa6c61e2368bf459fa4c6c6a5240e66f06ce833ff",
+  "mod_id": "disable_item_changes_kurila",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "disable-item-changes-kurila",
+  "removed_entries": {},
+  "source_name": "Item Changes (Kurila)",
+  "version": "1.0"
+}

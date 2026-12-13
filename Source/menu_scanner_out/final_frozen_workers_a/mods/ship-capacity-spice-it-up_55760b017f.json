@@ -1,0 +1,52 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [],
+      "condition": "/Values/ItemContainer[not(StackLimit) or StackLimit<75]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 5,
+      "path": "/Values/ItemContainer",
+      "type": "merge",
+      "unit_id": "Spice_Shipcapacity"
+    }
+  ],
+  "content_hash": "e7cd4fa25eebc5ee1c714fefb39db78598caaa4517f771f6ec5d8f4b4a4bd50d",
+  "mod_id": "Spice_Shipcapacity",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [],
+      "condition": "/Values/ItemContainer[not(StackLimit) or StackLimit<75]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 5,
+      "path": "/Values/ItemContainer",
+      "type": "merge",
+      "unit_id": "Spice_Shipcapacity"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 12,
+      "path": "//Asset[Template='AirShip' or Template = 'WarAirShip']/Values/ItemContainer[not(StackLimit) or StackLimit<100]",
+      "type": "merge",
+      "unit_id": "Spice_Shipcapacity"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "ship-capacity-spice-it-up",
+  "removed_entries": {},
+  "source_name": "Ship Capacity",
+  "version": "1.1.3"
+}

@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "a97f68becc91a86a2477374dd490d58640b900239f3b8ea79112203d434bc7e0",
+  "mod_id": "Taludas_BillardtablesIcon",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "fancy-billiardtables-taludas",
+  "removed_entries": {},
+  "source_name": "Fancy Billardtables Icon (Taludas)",
+  "version": "1.0"
+}

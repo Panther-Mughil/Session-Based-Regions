@@ -1,0 +1,344 @@
+{
+  "category_paths": {
+    "Colony01:1310302": [
+      [
+        "25000193",
+        "1310322"
+      ]
+    ],
+    "Colony01:1310304": [
+      [
+        "25000193",
+        "1310322"
+      ]
+    ],
+    "Colony01:1310309": [
+      [
+        "25000193",
+        "1310322"
+      ]
+    ],
+    "Colony01:1310317": [
+      [
+        "25000193",
+        "1310323"
+      ]
+    ],
+    "Colony01:1310322": [],
+    "Colony01:1310323": [],
+    "Colony01:1310328": [
+      [
+        "25000193",
+        "1310323"
+      ]
+    ],
+    "Colony01:1310329": [
+      [
+        "25000193",
+        "1310323"
+      ]
+    ],
+    "Colony01:1310330": [
+      [
+        "25000193",
+        "1310323"
+      ]
+    ],
+    "Colony01:1310331": [
+      [
+        "25000193",
+        "1310323"
+      ]
+    ],
+    "Moderate:1310301": [
+      [
+        "25000189",
+        "1310320"
+      ]
+    ],
+    "Moderate:1310303": [
+      [
+        "25000189",
+        "1310320"
+      ]
+    ],
+    "Moderate:1310305": [
+      [
+        "25000189",
+        "1310320"
+      ]
+    ],
+    "Moderate:1310312": [
+      [
+        "25000189",
+        "1310321"
+      ]
+    ],
+    "Moderate:1310320": [],
+    "Moderate:1310321": [],
+    "Moderate:1310324": [
+      [
+        "25000189",
+        "1310321"
+      ]
+    ],
+    "Moderate:1310325": [
+      [
+        "25000189",
+        "1310321"
+      ]
+    ],
+    "Moderate:1310326": [
+      [
+        "25000189",
+        "1310321"
+      ]
+    ],
+    "Moderate:1310327": [
+      [
+        "25000189",
+        "1310321"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Colony01": {
+        "added": [
+          "1310302",
+          "1310304",
+          "1310309",
+          "1310317",
+          "1310328",
+          "1310329",
+          "1310330",
+          "1310331"
+        ],
+        "categories_attached": [
+          "1310322",
+          "1310323"
+        ],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Moderate": {
+        "added": [
+          "1310301",
+          "1310303",
+          "1310305",
+          "1310312",
+          "1310324",
+          "1310325",
+          "1310326",
+          "1310327"
+        ],
+        "categories_attached": [
+          "1310320",
+          "1310321"
+        ],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [],
+  "content_hash": "c80107ae77f1c418dd280b447c6229ba2df1bff6301880db693ddda720dea2a5",
+  "mod_id": "Maug_Mod_1800_Lehmgrube_und_Oilfeld_1.05",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1310301",
+        "1310302",
+        "1310303",
+        "1310304",
+        "1310305",
+        "1310306",
+        "1310307"
+      ],
+      "asset_collection_projection": true,
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Assets[Asset/Values/Standard/GUID='100780']",
+      "selector_anchor_guids": [
+        "100780"
+      ],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "Maug_Mod_1800_Lehmgrube_und_Oilfeld_1.05"
+    },
+    {
+      "affected_guids": [
+        "1310309",
+        "1310310",
+        "1310311"
+      ],
+      "asset_collection_projection": true,
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Assets[Asset/Values/Standard/GUID='101325']",
+      "selector_anchor_guids": [
+        "101325"
+      ],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "Maug_Mod_1800_Lehmgrube_und_Oilfeld_1.05"
+    },
+    {
+      "affected_guids": [
+        "1310312",
+        "1310313",
+        "1310314",
+        "1310315",
+        "1310316",
+        "1310317",
+        "1310318",
+        "1310324",
+        "1310325",
+        "1310326",
+        "1310327",
+        "1310328",
+        "1310329",
+        "1310330",
+        "1310331"
+      ],
+      "asset_collection_projection": true,
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Assets[Asset/Values/Standard/GUID='101325']",
+      "selector_anchor_guids": [
+        "101325"
+      ],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "Maug_Mod_1800_Lehmgrube_und_Oilfeld_1.05"
+    },
+    {
+      "affected_guids": [
+        "1310301",
+        "1310302",
+        "1310303",
+        "1310304",
+        "1310305",
+        "1310309",
+        "1310312",
+        "1310317",
+        "1310320",
+        "1310321",
+        "1310322",
+        "1310323",
+        "1310324",
+        "1310325",
+        "1310326",
+        "1310327",
+        "1310328",
+        "1310329",
+        "1310330",
+        "1310331",
+        "1310333",
+        "1310334",
+        "1310335",
+        "1310336",
+        "1310337",
+        "2031003032"
+      ],
+      "asset_collection_projection": true,
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Assets[Asset/Values/Standard/GUID='130248']",
+      "selector_anchor_guids": [
+        "130248"
+      ],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "Maug_Mod_1800_Lehmgrube_und_Oilfeld_1.05"
+    },
+    {
+      "affected_guids": [
+        "1310320",
+        "1310321"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Maug_Mod_1800_Lehmgrube_und_Oilfeld_1.05"
+    },
+    {
+      "affected_guids": [
+        "1310322",
+        "1310323"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Maug_Mod_1800_Lehmgrube_und_Oilfeld_1.05"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "1310301": "data/config/export/main/asset/assets.xml",
+    "1310302": "data/config/export/main/asset/assets.xml",
+    "1310303": "data/config/export/main/asset/assets.xml",
+    "1310304": "data/config/export/main/asset/assets.xml",
+    "1310305": "data/config/export/main/asset/assets.xml",
+    "1310309": "data/config/export/main/asset/assets.xml",
+    "1310312": "data/config/export/main/asset/assets.xml",
+    "1310317": "data/config/export/main/asset/assets.xml",
+    "1310324": "data/config/export/main/asset/assets.xml",
+    "1310325": "data/config/export/main/asset/assets.xml",
+    "1310326": "data/config/export/main/asset/assets.xml",
+    "1310327": "data/config/export/main/asset/assets.xml",
+    "1310328": "data/config/export/main/asset/assets.xml",
+    "1310329": "data/config/export/main/asset/assets.xml",
+    "1310330": "data/config/export/main/asset/assets.xml",
+    "1310331": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Colony01": [
+      "1310302",
+      "1310304",
+      "1310309",
+      "1310317",
+      "1310322",
+      "1310323",
+      "1310328",
+      "1310329",
+      "1310330",
+      "1310331"
+    ],
+    "Moderate": [
+      "1310301",
+      "1310303",
+      "1310305",
+      "1310312",
+      "1310320",
+      "1310321",
+      "1310324",
+      "1310325",
+      "1310326",
+      "1310327"
+    ]
+  },
+  "relpath": "maug-komplett/ALLE/Maug_Mod_1800_Lehmgrube_und_Oilfeld_1.05/mods/Maug_Mod_1800_Lehmgrube_und_Oilfeld_1.05",
+  "removed_entries": {},
+  "source_name": "Maug_Mod_1800_Lehmgrube_und_Oilfeld_1.05",
+  "version": "0"
+}

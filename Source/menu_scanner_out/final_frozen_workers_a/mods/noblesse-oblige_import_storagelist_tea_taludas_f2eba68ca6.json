@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "c570cec5adc7d2a61967cd7d174645936a99ac3a7640f21f6914d26d55c3273d",
+  "mod_id": "import_storagelist_tea_taludas",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "noblesse-oblige/import_storagelist_tea_taludas",
+  "removed_entries": {},
+  "source_name": "import_storagelist_tea_taludas (Taludas)",
+  "version": "1.0"
+}

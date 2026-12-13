@@ -1,0 +1,21 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": null,
+  "mod_id": "shared_schnapps_kurila",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_inactive_duplicate",
+  "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit production-works-kurila/shared_schnapps_kurila",
+  "regions": {},
+  "relpath": "kurilas-modlist/[Addon] Production Works (Kurila)/shared_schnapps_kurila",
+  "removed_entries": {},
+  "source_name": "Schnapps (Kurila)",
+  "version": "1.2"
+}

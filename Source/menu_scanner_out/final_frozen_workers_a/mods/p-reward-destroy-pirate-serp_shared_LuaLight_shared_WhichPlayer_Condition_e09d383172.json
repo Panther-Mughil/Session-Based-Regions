@@ -1,0 +1,33 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "14b1033bbe2c5a80fc3599339c0d5eea21dfcdc7f2df87de4217e59167cc006c",
+  "mod_id": "WhichPlayer_Serp",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1500001672"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "WhichPlayer_Serp"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "p-reward-destroy-pirate-serp/shared_LuaLight/shared_WhichPlayer_Condition",
+  "removed_entries": {},
+  "source_name": "Which Player Condition",
+  "version": "1.091"
+}

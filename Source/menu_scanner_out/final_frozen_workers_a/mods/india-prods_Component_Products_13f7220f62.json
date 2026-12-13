@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "9ba4430488e5af1ef90ec0a1cbdee0f232555b5db93c222c8a596460e0353461",
+  "mod_id": "the_blossom_islands_products",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "india-prods/[Component] Products",
+  "removed_entries": {},
+  "source_name": "the_blossom_islands_products",
+  "version": "1.0.0"
+}

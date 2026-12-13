@@ -1,0 +1,69 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "c34629d3254ba22fee67b868ffc6ba4212b11e1def37b0213285a9203cd1f446",
+  "mod_id": "ObjectDummies_Serp",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1500001494"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "ObjectDummies_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500001027"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "ObjectDummies_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500001189"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "ObjectDummies_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500003837"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "ObjectDummies_Serp"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "return-to-the-orient/shared_misc/shared_ObjectDummies_serp",
+  "removed_entries": {},
+  "source_name": "Object Dummies",
+  "version": "1.21"
+}

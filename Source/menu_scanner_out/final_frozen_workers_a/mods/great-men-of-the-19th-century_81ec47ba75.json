@@ -1,0 +1,453 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "08afc69356e288a2d7adbb634a8b10edaee5935b94b5e15258f5d6bfe11b2626",
+  "mod_id": "Great_Men_Of_The_19th",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "2130024002"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Great_Men_Of_The_19th"
+    },
+    {
+      "affected_guids": [
+        "2130024005"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Great_Men_Of_The_19th"
+    },
+    {
+      "affected_guids": [
+        "2130024008"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Great_Men_Of_The_19th"
+    },
+    {
+      "affected_guids": [
+        "2130024011"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Great_Men_Of_The_19th"
+    },
+    {
+      "affected_guids": [
+        "2130024014"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Great_Men_Of_The_19th"
+    },
+    {
+      "affected_guids": [
+        "2130024017"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Great_Men_Of_The_19th"
+    },
+    {
+      "affected_guids": [
+        "2130024029"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Great_Men_Of_The_19th"
+    },
+    {
+      "affected_guids": [
+        "2130024032"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Great_Men_Of_The_19th"
+    },
+    {
+      "affected_guids": [
+        "2130024035"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Great_Men_Of_The_19th"
+    },
+    {
+      "affected_guids": [
+        "2130024038"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Great_Men_Of_The_19th"
+    },
+    {
+      "affected_guids": [
+        "2130024041"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Great_Men_Of_The_19th"
+    },
+    {
+      "affected_guids": [
+        "2130024053"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Great_Men_Of_The_19th"
+    },
+    {
+      "affected_guids": [
+        "2130024062"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Great_Men_Of_The_19th"
+    },
+    {
+      "affected_guids": [
+        "2130024077"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Great_Men_Of_The_19th"
+    },
+    {
+      "affected_guids": [
+        "2130024086"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Great_Men_Of_The_19th"
+    },
+    {
+      "affected_guids": [
+        "2130024089"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Great_Men_Of_The_19th"
+    },
+    {
+      "affected_guids": [
+        "2130024095"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Great_Men_Of_The_19th"
+    },
+    {
+      "affected_guids": [
+        "2130024104"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Great_Men_Of_The_19th"
+    },
+    {
+      "affected_guids": [
+        "2130024107"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Great_Men_Of_The_19th"
+    },
+    {
+      "affected_guids": [
+        "2130024113"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Great_Men_Of_The_19th"
+    },
+    {
+      "affected_guids": [
+        "2130024122"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Great_Men_Of_The_19th"
+    },
+    {
+      "affected_guids": [
+        "2130024128"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Great_Men_Of_The_19th"
+    },
+    {
+      "affected_guids": [
+        "2130024131"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Great_Men_Of_The_19th"
+    },
+    {
+      "affected_guids": [
+        "2130024137"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Great_Men_Of_The_19th"
+    },
+    {
+      "affected_guids": [
+        "2130024146"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Great_Men_Of_The_19th"
+    },
+    {
+      "affected_guids": [
+        "2130024149"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Great_Men_Of_The_19th"
+    },
+    {
+      "affected_guids": [
+        "2130024152"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Great_Men_Of_The_19th"
+    },
+    {
+      "affected_guids": [
+        "2130024164"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Great_Men_Of_The_19th"
+    },
+    {
+      "affected_guids": [
+        "2130024167"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Great_Men_Of_The_19th"
+    },
+    {
+      "affected_guids": [
+        "2130024170"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Great_Men_Of_The_19th"
+    },
+    {
+      "affected_guids": [
+        "2130024176"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Great_Men_Of_The_19th"
+    },
+    {
+      "affected_guids": [
+        "2130024182"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Great_Men_Of_The_19th"
+    },
+    {
+      "affected_guids": [
+        "2130024185"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Great_Men_Of_The_19th"
+    },
+    {
+      "affected_guids": [
+        "2130024194"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Great_Men_Of_The_19th"
+    },
+    {
+      "affected_guids": [
+        "2130024203"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Great_Men_Of_The_19th"
+    },
+    {
+      "affected_guids": [
+        "2130024209"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Great_Men_Of_The_19th"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "great-men-of-the-19th-century",
+  "removed_entries": {},
+  "source_name": "Great Men of the 19th",
+  "version": "1.0"
+}

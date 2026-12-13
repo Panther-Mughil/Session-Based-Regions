@@ -1,0 +1,45 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "007e3b2401a808d4a12aa6e0bc3f1c2e258a65632888fb0614e390eef9da58fa",
+  "mod_id": "[Gameplay] 1805 - Ships of the Line",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "100440"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/",
+      "type": "replace",
+      "unit_id": "[Gameplay] 1805 - Ships of the Line"
+    },
+    {
+      "affected_guids": [
+        "100439"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/",
+      "type": "replace",
+      "unit_id": "[Gameplay] 1805 - Ships of the Line"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "aj-s-1805-ships-of-the-line",
+  "removed_entries": {},
+  "source_name": "1805 - Ships of the Line",
+  "version": "1.4.3"
+}

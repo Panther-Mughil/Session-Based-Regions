@@ -1,0 +1,31 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "7c4f73b2bc1793fd4a29218ee62c8fc01790fb683ab87e749280dca1ab745999",
+  "mod_id": "Public_Buildings_Range",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.imyatweak.include.xml",
+      "matches": 1,
+      "path": "Values/PublicService",
+      "type": "merge",
+      "unit_id": "Public_Buildings_Range"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "various-buildings-range-modifier-customizable/[zZzCheat] Public buildings Range (hilosk)",
+  "removed_entries": {},
+  "source_name": "Public Buildings Range (hilosk)",
+  "version": "1.1.2"
+}

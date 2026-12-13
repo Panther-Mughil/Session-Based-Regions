@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "a51dfb0c7f43d9d6777c853b6f9f83b62aaab9719ab219e6adc90e7f0377772f",
+  "mod_id": "Spice_ItemBuildings",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "item-buildings-increased-radius-spice-it-up",
+  "removed_entries": {},
+  "source_name": "Increased influence radius of item buildings",
+  "version": "1.0.2"
+}

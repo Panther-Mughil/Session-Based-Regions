@@ -1,0 +1,21 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": null,
+  "mod_id": "ow-tools-jakob",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_inactive_duplicate",
+  "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit war-effort/[Production] OW Tools (Jakob)",
+  "regions": {},
+  "relpath": "jakobs-industrial-cities/ow-tools-jakob",
+  "removed_entries": {},
+  "source_name": "OW Tools (Jakob)",
+  "version": "1.0.10"
+}

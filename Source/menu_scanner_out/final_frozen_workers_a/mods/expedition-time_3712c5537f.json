@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "9bf559bdce628d7149bb5d36964fad9b969d3f64f0eb6f10c3bb06898e8ee773",
+  "mod_id": "Expedition time",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "expedition-time",
+  "removed_entries": {},
+  "source_name": "Expedition time",
+  "version": "1.0"
+}

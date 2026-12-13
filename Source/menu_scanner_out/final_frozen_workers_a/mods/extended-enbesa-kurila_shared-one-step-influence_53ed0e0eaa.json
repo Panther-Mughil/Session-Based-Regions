@@ -1,0 +1,21 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": null,
+  "mod_id": "shared-one-step-influence",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_inactive_duplicate",
+  "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit small-socket-buildings/shared-one-step-influence",
+  "regions": {},
+  "relpath": "extended-enbesa-kurila/shared-one-step-influence",
+  "removed_entries": {},
+  "source_name": "One Step Influence",
+  "version": "1.0.2"
+}

@@ -1,0 +1,40 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "851ad741d9bd425c2b953633cf21d394e6e71362a62dc33bedd1d50bf458bee2",
+  "mod_id": "Taludas_shared_tradingcompany_allimportpiers",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1441350",
+        "1441351",
+        "1441352",
+        "1441357",
+        "1441358",
+        "1441359",
+        "1441403",
+        "14443044"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_shared_tradingcompany_allimportpiers"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "noblesse-oblige/Taludas_shared_tradingcompany_allimportpiers",
+  "removed_entries": {},
+  "source_name": "shared_tradingcompany_allimportpiers_taludas (Taludas)",
+  "version": "1.0"
+}

@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "181aebd243510e16981981b21b457f63f57216cdb83fc9bb799e3214ad97981a",
+  "mod_id": "Maug_Mod_1800_bedurfnisse_more",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "maug-komplett/ALLE/Maug_Mod_1800_bedurfnisse_more_1.0/mods/Maug_Mod_1800_bedurfnisse_more",
+  "removed_entries": {},
+  "source_name": "Maug_Mod_1800_bedurfnisse_more",
+  "version": "0"
+}

@@ -1,0 +1,21 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": null,
+  "mod_id": "TT_MultipleInputAmountUpgrade",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_inactive_duplicate",
+  "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit production-works-kurila/TT_MultipleInputAmountUpgrade",
+  "regions": {},
+  "relpath": "extended-enbesa-kurila/TT_MultipleInputAmountUpgrade",
+  "removed_entries": {},
+  "source_name": "Tooltips Support multiple InputAmountUpgrade (Serp)",
+  "version": "1.02"
+}

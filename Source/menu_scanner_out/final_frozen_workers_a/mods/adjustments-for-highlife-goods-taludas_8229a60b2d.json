@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "fb674c30b8fa11fc94145f9c6a7ae095b0d8adef15fbf98a87507e6116befb39",
+  "mod_id": "Taludas_HighlifeIntegration",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "adjustments-for-highlife-goods-taludas",
+  "removed_entries": {},
+  "source_name": "Highlife and NWR Goods Fix for Tourist Season (Taludas)",
+  "version": "1.1"
+}

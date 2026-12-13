@@ -1,0 +1,279 @@
+{
+  "category_paths": {
+    "Colony01:1500302886": [
+      [
+        "25000193"
+      ],
+      [
+        "500950"
+      ]
+    ],
+    "Moderate:1500301001": [
+      [
+        "25000192"
+      ],
+      [
+        "500945"
+      ]
+    ],
+    "Moderate:1500301002": [
+      [
+        "25000189"
+      ],
+      [
+        "500945"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Colony01": {
+        "added": [
+          "1500302886"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Moderate": {
+        "added": [
+          "1500301001",
+          "1500301002"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [
+        "1500301001"
+      ],
+      "condition": "/Values/ConstructionCategory/BuildingList/Item[Engineer<=3000]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Engineer<=3000][last()]",
+      "type": "addnextsibling",
+      "unit_id": "jewelry_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "jewelry_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1441362",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "jewelry_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila !@1010328/FactoryBase/FactoryInputs/Item[Product='1010256']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "jewelry_works_kurila"
+    }
+  ],
+  "content_hash": "607ff97af19add72a34533c728e0c17969d66e3821df0c10844815e29a88ece4",
+  "mod_id": "jewelry_works_kurila",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1345",
+        "24820",
+        "24844",
+        "24861",
+        "101263",
+        "1010329",
+        "1010339",
+        "1500040169",
+        "1500040170",
+        "1500302794",
+        "1500302884",
+        "1500302885",
+        "1500302886",
+        "1500302887"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "jewelry_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500300990",
+        "1500300991",
+        "1500300992",
+        "1500300993",
+        "1500300994",
+        "1500300995",
+        "1500300996",
+        "1500301376",
+        "1500301377",
+        "1500301378",
+        "1500301379",
+        "1500301380",
+        "1500301381",
+        "1500301382"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "jewelry_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "26029",
+        "26030",
+        "122963",
+        "135088",
+        "192445",
+        "193862",
+        "1010266",
+        "1500300980",
+        "1500300981",
+        "1500300984",
+        "1500300987",
+        "1500300997",
+        "1500300998",
+        "1500300999",
+        "1500301000",
+        "1500301001",
+        "1500301002",
+        "1500301008",
+        "1500301950",
+        "1500302883",
+        "1500302889"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "jewelry_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500301002"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500002']",
+      "type": "addprevsibling",
+      "unit_id": "jewelry_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302886"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500906']",
+      "type": "addnextsibling",
+      "unit_id": "jewelry_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "//ConstructionCategory/BuildingList/Item[Building='500022']",
+      "type": "add",
+      "unit_id": "jewelry_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500301001"
+      ],
+      "condition": "/Values/ConstructionCategory/BuildingList/Item[Engineer<=3000]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Engineer<=3000][last()]",
+      "type": "addnextsibling",
+      "unit_id": "jewelry_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "jewelry_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1441362",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "jewelry_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila !@1010328/FactoryBase/FactoryInputs/Item[Product='1010256']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "jewelry_works_kurila"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "1500301001": "data/config/export/main/asset/assets.xml",
+    "1500301002": "data/config/export/main/asset/assets.xml",
+    "1500302886": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Colony01": [
+      "1500302886"
+    ],
+    "Moderate": [
+      "1500301001",
+      "1500301002"
+    ]
+  },
+  "relpath": "production-works-kurila/jewelry_works_kurila",
+  "removed_entries": {},
+  "source_name": "Jewelry Works (Kurila)",
+  "version": "2.2.3"
+}

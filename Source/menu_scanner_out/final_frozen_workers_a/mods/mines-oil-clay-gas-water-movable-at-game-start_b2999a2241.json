@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "f00191c71e5c67315deb78ebffb5d9523405b6178a5827576f62cae23d895093",
+  "mod_id": "Move Mines_Oil Well_Clay Deposit_Gas Deposit_Water Slot",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "mines-oil-clay-gas-water-movable-at-game-start",
+  "removed_entries": {},
+  "source_name": "Move Mines_Oil Well_Clay Deposit_Gas Deposit_Water Slot",
+  "version": "1.0.0"
+}

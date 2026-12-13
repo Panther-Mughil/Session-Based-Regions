@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "42d286b25895c84dd3a118a6a5ee8bdde2aa3b94b95e159442e8bfb98afe602a",
+  "mod_id": "Quests_for_Old_World_Nate",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "voluntary-quests-from-old-world-nate",
+  "removed_entries": {},
+  "source_name": "Quests_for_Old_World_Nate",
+  "version": "1.0"
+}

@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "b58e19dfc05a13c0022d46e45cce5f469686a92371399a4ebaca9efbcaa31c91",
+  "mod_id": "khobs_scrap_trading_old_nate",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "scrap-trading/scrap_trading_by_old_nate",
+  "removed_entries": {},
+  "source_name": "Scrap Trading by Old Nate",
+  "version": "1.0"
+}

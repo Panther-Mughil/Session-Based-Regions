@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "d52d44bc4a13201846b30c3495c5e56ea1d29e17fe534779560de4c990211f92",
+  "mod_id": "shared_pools_residences_tisogno",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "anno-arts/shared_PoolsForResidences_tisogno",
+  "removed_entries": {},
+  "source_name": "Shared Pools for Residences (Tisogno)",
+  "version": "1.0.1"
+}

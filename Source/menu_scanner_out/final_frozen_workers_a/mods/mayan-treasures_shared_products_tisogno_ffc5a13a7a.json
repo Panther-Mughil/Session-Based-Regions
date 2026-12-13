@@ -1,0 +1,76 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [
+        "1957000002"
+      ],
+      "condition": "!//FactoryBase[FactoryOutputs/Item/Product='1957000001']/IsMainFactory[text()='1']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "shared_products_tisogno"
+    }
+  ],
+  "content_hash": "59f73e4d7571a088aa0ab70ba066823cf26e6f570a904f39426b63ed41e85eaf",
+  "mod_id": "shared_products_tisogno",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1957000002"
+      ],
+      "condition": "!//FactoryBase[FactoryOutputs/Item/Product='1957000001']/IsMainFactory[text()='1']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "shared_products_tisogno"
+    },
+    {
+      "affected_guids": [
+        "1957000003",
+        "1957000004"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "shared_products_tisogno"
+    },
+    {
+      "affected_guids": [
+        "1957000009"
+      ],
+      "asset_collection_projection": true,
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Assets[Asset/Values/Standard/GUID='130248']",
+      "selector_anchor_guids": [
+        "130248"
+      ],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "shared_products_tisogno"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "mayan-treasures/shared_products_tisogno",
+  "removed_entries": {},
+  "source_name": "Shared Products (Tisogno)",
+  "version": "1.1.2"
+}

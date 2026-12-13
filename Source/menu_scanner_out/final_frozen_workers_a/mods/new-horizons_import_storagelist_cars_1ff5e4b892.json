@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "059d3963c7d46d4df2817d498b4f3b9ccdbd10b3163c787227973ac60ab45f13",
+  "mod_id": "import_storagelist_cars",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "new-horizons/import_storagelist_cars",
+  "removed_entries": {},
+  "source_name": "import_storagelist_cars",
+  "version": "1.0"
+}

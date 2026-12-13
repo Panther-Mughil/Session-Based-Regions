@@ -1,0 +1,21 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": null,
+  "mod_id": "Magnificient replicator",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_inactive_duplicate",
+  "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit cheat-magnificient-replicator-light",
+  "regions": {},
+  "relpath": "cheat-magnificient-replicator",
+  "removed_entries": {},
+  "source_name": "Magnificient replicator",
+  "version": "1.0"
+}

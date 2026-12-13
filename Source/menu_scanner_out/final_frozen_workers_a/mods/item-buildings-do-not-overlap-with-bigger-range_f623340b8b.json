@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "9a33424aefe1f40b1589f16e29dcb1b1c046e5f7d50ac759cfb7b57e1e250889",
+  "mod_id": "item_buildings_do_not_overlap_and_bigger_range_dreadnought1",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "item-buildings-do-not-overlap-with-bigger-range",
+  "removed_entries": {},
+  "source_name": "item-buildings-do-not-overlap-with-bigger-range",
+  "version": "1.0.0"
+}

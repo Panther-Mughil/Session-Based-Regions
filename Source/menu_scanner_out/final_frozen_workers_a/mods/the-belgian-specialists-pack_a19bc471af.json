@@ -1,0 +1,45 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "1b8afda8876ea45052717b3a793facacc532ef25c033f31a11bdba5a19bf311a",
+  "mod_id": "belgian_specialists_pack",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "2145100101"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "belgian_specialists_pack"
+    },
+    {
+      "affected_guids": [
+        "2145100103"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "belgian_specialists_pack"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "the-belgian-specialists-pack",
+  "removed_entries": {},
+  "source_name": "The Belgian specialists pack",
+  "version": "1.0.0"
+}

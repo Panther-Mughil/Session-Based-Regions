@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "1b211b80b7499c55458bc7c51ec3aa0151f4216e7aadcfe47daceded98597a03",
+  "mod_id": "new_horizons_lifestyleneeds",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "new-horizons-updates-translation/[Component] Lifestyle Needs Rework",
+  "removed_entries": {},
+  "source_name": "Lifestyle Needs",
+  "version": "1.0.1"
+}

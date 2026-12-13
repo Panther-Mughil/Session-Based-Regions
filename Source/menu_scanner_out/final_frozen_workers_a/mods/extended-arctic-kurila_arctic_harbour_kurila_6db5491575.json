@@ -1,0 +1,451 @@
+{
+  "category_paths": {
+    "Arctic:1500300098": [
+      [
+        "112791",
+        "112792"
+      ],
+      [
+        "116345"
+      ]
+    ],
+    "Arctic:1500302816": [
+      [
+        "112791",
+        "112792"
+      ],
+      [
+        "116345"
+      ]
+    ],
+    "Arctic:1500302817": [
+      [
+        "112791",
+        "1500300073"
+      ]
+    ],
+    "Arctic:1500302818": [
+      [
+        "112791",
+        "1500300073"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Arctic": {
+        "added": [
+          "1500300098",
+          "1500302816",
+          "1500302817",
+          "1500302818"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": [
+          "1500300097"
+        ]
+      }
+    }
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [
+        "114751",
+        "1500302399"
+      ],
+      "condition": "!@1500302399",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "arctic_harbour_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "/Values/ConstructionCategory/BuildingList/Item[Building='1500300097']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1500300097']",
+      "type": "remove",
+      "unit_id": "arctic_harbour_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500300098"
+      ],
+      "condition": "@1500300098",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "arctic_harbour_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@8857105",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "arctic_harbour_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500302812",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "arctic_harbour_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500302810",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "arctic_harbour_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500302814",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "arctic_harbour_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "arctic_harbour_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "arctic_harbour_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#item_sockets_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 3,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "arctic_harbour_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#item_sockets_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "arctic_harbour_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302817",
+        "1500302818"
+      ],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "conservative_loader_order": true,
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "reason": "menu target appeared later; retained because LoadAfter cycle ordering is undefined",
+      "type": "add",
+      "unit_id": "arctic_harbour_kurila"
+    }
+  ],
+  "content_hash": "00a907c6ba5f9fffc0a2a243fb022c8c46ecafb06c722cd694c83576e368a230",
+  "mod_id": "arctic_harbour_kurila",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1337500801",
+        "1337500802",
+        "1337500803",
+        "1337500804",
+        "1337500805",
+        "1337500806",
+        "1337500807",
+        "1337500808",
+        "1500300098",
+        "1500302816",
+        "1500302817",
+        "1500302818",
+        "1500302819",
+        "1500302826",
+        "1500302827"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "arctic_harbour_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302824",
+        "1500302825"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "arctic_harbour_kurila"
+    },
+    {
+      "affected_guids": [
+        "112674",
+        "112681",
+        "112682",
+        "114703",
+        "1500300095",
+        "1500300097",
+        "1500300098"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "arctic_harbour_kurila"
+    },
+    {
+      "affected_guids": [
+        "114751",
+        "1500302399"
+      ],
+      "condition": "!@1500302399",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "arctic_harbour_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302816",
+        "1500302817"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "//ItemEffectTargetPool/EffectTargetGUIDs[Item/GUID='114751']",
+      "type": "add",
+      "unit_id": "arctic_harbour_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302816"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "arctic_harbour_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "/Values/ConstructionCategory/BuildingList/Item[Building='1500300097']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1500300097']",
+      "type": "remove",
+      "unit_id": "arctic_harbour_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500300098"
+      ],
+      "condition": "@1500300098",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "arctic_harbour_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "arctic_harbour_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@8857105",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "arctic_harbour_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500302812",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "arctic_harbour_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500302810",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "arctic_harbour_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500302814",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "arctic_harbour_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "arctic_harbour_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "arctic_harbour_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "arctic_harbour_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#item_sockets_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 3,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "arctic_harbour_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#item_sockets_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "arctic_harbour_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302817",
+        "1500302818"
+      ],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "conservative_loader_order": true,
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "reason": "menu target appeared later; retained because LoadAfter cycle ordering is undefined",
+      "type": "add",
+      "unit_id": "arctic_harbour_kurila"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_conservatively_possible_menu_addition",
+  "possible_menu_additions": [
+    {
+      "condition": "#NewWorldDocklands",
+      "reason": "menu target appeared later; retained because LoadAfter cycle ordering is undefined",
+      "target_guids": [
+        "1500300073"
+      ]
+    }
+  ],
+  "provenance": {
+    "1500300098": "data/config/export/main/asset/assets.xml",
+    "1500302816": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Arctic": [
+      "1500300098",
+      "1500302816",
+      "1500302817",
+      "1500302818"
+    ]
+  },
+  "relpath": "extended-arctic-kurila/arctic_harbour_kurila",
+  "removed_entries": {
+    "Arctic": [
+      "1500300097"
+    ]
+  },
+  "source_name": "Arctic Harbour (Kurila)",
+  "version": "1.1.4"
+}

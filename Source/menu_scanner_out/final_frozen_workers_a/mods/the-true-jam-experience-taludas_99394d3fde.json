@@ -1,0 +1,419 @@
+{
+  "category_paths": {
+    "Colony01:1999000009": [
+      [
+        "1440134380"
+      ]
+    ],
+    "Colony01:1999000010": [
+      [
+        "25000194"
+      ],
+      [
+        "500950"
+      ]
+    ],
+    "Moderate:1999000009": [
+      [
+        "132779"
+      ],
+      [
+        "500945"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Colony01": {
+        "added": [
+          "1999000009",
+          "1999000010"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Moderate": {
+        "added": [
+          "1999000009"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": [
+          "1404420044"
+        ]
+      }
+    }
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [
+        "1999000009"
+      ],
+      "condition": "!@1404420042",
+      "conditional": true,
+      "conservative_removed_anchor": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='133496']",
+      "reason": "selector matched a prior menu state but its anchor or parent path was removed; retained as a hide-set superset",
+      "type": "replace",
+      "unit_id": "TaludasKurilaLordys_TrueJamExperience"
+    },
+    {
+      "affected_guids": [
+        "1999000009"
+      ],
+      "condition": "!@1404420042",
+      "conditional": true,
+      "conservative_removed_anchor": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='133496']",
+      "reason": "selector matched a prior menu state but its anchor or parent path was removed; retained as a hide-set superset",
+      "type": "replace",
+      "unit_id": "TaludasKurilaLordys_TrueJamExperience"
+    },
+    {
+      "affected_guids": [
+        "1999000010"
+      ],
+      "condition": "!@1404420042",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500913']",
+      "type": "addnextsibling",
+      "unit_id": "TaludasKurilaLordys_TrueJamExperience"
+    },
+    {
+      "affected_guids": [
+        "1999000009"
+      ],
+      "condition": "@1404420042",
+      "conditional": true,
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1404420044']",
+      "type": "replace",
+      "unit_id": "TaludasKurilaLordys_TrueJamExperience"
+    },
+    {
+      "affected_guids": [
+        "1999000009"
+      ],
+      "condition": "@1404420042",
+      "conditional": true,
+      "conservative_removed_anchor": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1404420044']",
+      "reason": "selector matched a prior menu state but its anchor or parent path was removed; retained as a hide-set superset",
+      "type": "replace",
+      "unit_id": "TaludasKurilaLordys_TrueJamExperience"
+    },
+    {
+      "affected_guids": [
+        "1999000009"
+      ],
+      "condition": "@1404420042",
+      "conditional": true,
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1404420044']",
+      "type": "replace",
+      "unit_id": "TaludasKurilaLordys_TrueJamExperience"
+    },
+    {
+      "affected_guids": [
+        "1999000009"
+      ],
+      "condition": "@1404420042",
+      "conditional": true,
+      "conservative_removed_anchor": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1404420044']",
+      "reason": "selector matched a prior menu state but its anchor or parent path was removed; retained as a hide-set superset",
+      "type": "replace",
+      "unit_id": "TaludasKurilaLordys_TrueJamExperience"
+    },
+    {
+      "affected_guids": [
+        "1999000010"
+      ],
+      "condition": "@1404420042",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500913']",
+      "type": "addnextsibling",
+      "unit_id": "TaludasKurilaLordys_TrueJamExperience"
+    },
+    {
+      "affected_guids": [
+        "1999000009"
+      ],
+      "condition": "@1440134380",
+      "conditional": true,
+      "conservative_removed_anchor": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='133496']",
+      "reason": "selector matched a prior menu state but its anchor or parent path was removed; retained as a hide-set superset",
+      "type": "replace",
+      "unit_id": "TaludasKurilaLordys_TrueJamExperience"
+    },
+    {
+      "affected_guids": [
+        "1404420011",
+        "1404420015",
+        "1404420019",
+        "1404420043"
+      ],
+      "condition": "!@1404420042",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "TaludasKurilaLordys_TrueJamExperience"
+    },
+    {
+      "affected_guids": [
+        "1404419506"
+      ],
+      "condition": "#OrchardRework",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "TaludasKurilaLordys_TrueJamExperience"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#OrchardRework",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/",
+      "type": "merge",
+      "unit_id": "TaludasKurilaLordys_TrueJamExperience"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#jakob_new_world_cities",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "TaludasKurilaLordys_TrueJamExperience"
+    }
+  ],
+  "content_hash": "86626b1766c8d954a04e772d1c84962e1d3d2981f13236b3025899849456e4e4",
+  "mod_id": "TaludasKurilaLordys_TrueJamExperience",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1999000009"
+      ],
+      "condition": "!@1404420042",
+      "conditional": true,
+      "conservative_removed_anchor": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='133496']",
+      "reason": "selector matched a prior menu state but its anchor or parent path was removed; retained as a hide-set superset",
+      "type": "replace",
+      "unit_id": "TaludasKurilaLordys_TrueJamExperience"
+    },
+    {
+      "affected_guids": [
+        "1999000009"
+      ],
+      "condition": "!@1404420042",
+      "conditional": true,
+      "conservative_removed_anchor": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='133496']",
+      "reason": "selector matched a prior menu state but its anchor or parent path was removed; retained as a hide-set superset",
+      "type": "replace",
+      "unit_id": "TaludasKurilaLordys_TrueJamExperience"
+    },
+    {
+      "affected_guids": [
+        "1999000010"
+      ],
+      "condition": "!@1404420042",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500913']",
+      "type": "addnextsibling",
+      "unit_id": "TaludasKurilaLordys_TrueJamExperience"
+    },
+    {
+      "affected_guids": [
+        "1999000009"
+      ],
+      "condition": "@1404420042",
+      "conditional": true,
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1404420044']",
+      "type": "replace",
+      "unit_id": "TaludasKurilaLordys_TrueJamExperience"
+    },
+    {
+      "affected_guids": [
+        "1999000009"
+      ],
+      "condition": "@1404420042",
+      "conditional": true,
+      "conservative_removed_anchor": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1404420044']",
+      "reason": "selector matched a prior menu state but its anchor or parent path was removed; retained as a hide-set superset",
+      "type": "replace",
+      "unit_id": "TaludasKurilaLordys_TrueJamExperience"
+    },
+    {
+      "affected_guids": [
+        "1999000009"
+      ],
+      "condition": "@1404420042",
+      "conditional": true,
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1404420044']",
+      "type": "replace",
+      "unit_id": "TaludasKurilaLordys_TrueJamExperience"
+    },
+    {
+      "affected_guids": [
+        "1999000009"
+      ],
+      "condition": "@1404420042",
+      "conditional": true,
+      "conservative_removed_anchor": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1404420044']",
+      "reason": "selector matched a prior menu state but its anchor or parent path was removed; retained as a hide-set superset",
+      "type": "replace",
+      "unit_id": "TaludasKurilaLordys_TrueJamExperience"
+    },
+    {
+      "affected_guids": [
+        "1999000010"
+      ],
+      "condition": "@1404420042",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500913']",
+      "type": "addnextsibling",
+      "unit_id": "TaludasKurilaLordys_TrueJamExperience"
+    },
+    {
+      "affected_guids": [
+        "1999000009"
+      ],
+      "condition": "@1440134380",
+      "conditional": true,
+      "conservative_removed_anchor": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='133496']",
+      "reason": "selector matched a prior menu state but its anchor or parent path was removed; retained as a hide-set superset",
+      "type": "replace",
+      "unit_id": "TaludasKurilaLordys_TrueJamExperience"
+    },
+    {
+      "affected_guids": [
+        "1404420011",
+        "1404420015",
+        "1404420019",
+        "1404420043"
+      ],
+      "condition": "!@1404420042",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "TaludasKurilaLordys_TrueJamExperience"
+    },
+    {
+      "affected_guids": [
+        "1404420047"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "TaludasKurilaLordys_TrueJamExperience"
+    },
+    {
+      "affected_guids": [
+        "1404419506"
+      ],
+      "condition": "#OrchardRework",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "TaludasKurilaLordys_TrueJamExperience"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#OrchardRework",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/",
+      "type": "merge",
+      "unit_id": "TaludasKurilaLordys_TrueJamExperience"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#jakob_new_world_cities",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "TaludasKurilaLordys_TrueJamExperience"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "1999000009": "data/config/export/main/asset/assets.xml",
+    "1999000010": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Colony01": [
+      "1999000009",
+      "1999000010"
+    ],
+    "Moderate": [
+      "1999000009"
+    ]
+  },
+  "relpath": "the-true-jam-experience-taludas",
+  "removed_entries": {
+    "Moderate": [
+      "1404420044"
+    ]
+  },
+  "source_name": "The True Jam Experience (Taludas/Kurila/Lordys)",
+  "version": "1.0.9"
+}

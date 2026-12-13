@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "b8292e284ea7e3103ce12b75548551d18dc90652c00946654d61b77fa606b9bc",
+  "mod_id": "SteamPunk_Skin_For_AirShip",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "steampunk-skin-for-colibri-airship",
+  "removed_entries": {},
+  "source_name": "SteamPunk Skin For AirShip",
+  "version": "1.0"
+}

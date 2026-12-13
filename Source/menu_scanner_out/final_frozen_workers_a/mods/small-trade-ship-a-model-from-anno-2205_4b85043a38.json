@@ -1,0 +1,45 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "09fa5d2e8ab5f806e65ec2b4f672b96c44b42809e5d5dc6614f16186b7c310d3",
+  "mod_id": "small-trade-ship-a-model-from-anno-2205",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1337481143"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "small-trade-ship-a-model-from-anno-2205"
+    },
+    {
+      "affected_guids": [
+        "1404420097"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "small-trade-ship-a-model-from-anno-2205"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "small-trade-ship-a-model-from-anno-2205",
+  "removed_entries": {},
+  "source_name": "small-trade-ship-a-model-from-anno-2205",
+  "version": "0"
+}

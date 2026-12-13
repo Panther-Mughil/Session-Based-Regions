@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "fd99c52cfbb536100ea4e38d2431d8ecc07451706ebeec5ca230e7d49dbcbd35",
+  "mod_id": "irrigation_well_kurila",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "kurilas-modlist/[Addon] Extended Enbesa (Kurila)/irrigation_well_kurila",
+  "removed_entries": {},
+  "source_name": "Enbesa Irrigation Well (Kurila)",
+  "version": "1.2"
+}

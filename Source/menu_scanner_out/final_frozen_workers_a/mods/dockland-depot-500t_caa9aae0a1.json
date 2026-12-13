@@ -1,0 +1,41 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "72ee3e9f71038ffebc574117423cbb244bc23d270a31a40a54d296538828a61c",
+  "mod_id": "Dockland_Depot_500t",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "//Asset[Template='DocklandStorageModule']/Values/Warehouse/WarehouseStorage",
+      "type": "merge",
+      "unit_id": "Dockland_Depot_500t"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "//Asset[Template='DocklandStorageModule']/Values/Maintenance/Maintenances",
+      "type": "merge",
+      "unit_id": "Dockland_Depot_500t"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "dockland-depot-500t",
+  "removed_entries": {},
+  "source_name": "Dockland Depot 500t",
+  "version": "1.0"
+}

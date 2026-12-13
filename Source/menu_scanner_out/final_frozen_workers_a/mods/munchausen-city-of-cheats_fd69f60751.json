@@ -1,0 +1,624 @@
+{
+  "category_paths": {
+    "Africa:1957008403": [],
+    "Africa:1957008413": [
+      [
+        "114554",
+        "1957008403"
+      ]
+    ],
+    "Africa:1957008421": [
+      [
+        "114554",
+        "1957008403"
+      ]
+    ],
+    "Africa:1957008433": [
+      [
+        "114554",
+        "1957008403"
+      ]
+    ],
+    "Africa:1957008443": [
+      [
+        "114554",
+        "1957008403"
+      ]
+    ],
+    "Arctic:1957008404": [],
+    "Arctic:1957008414": [
+      [
+        "112791",
+        "1957008404"
+      ]
+    ],
+    "Arctic:1957008434": [
+      [
+        "112791",
+        "1957008404"
+      ]
+    ],
+    "Colony01:1957008402": [],
+    "Colony01:1957008412": [
+      [
+        "25000194",
+        "1957008402"
+      ]
+    ],
+    "Colony01:1957008421": [
+      [
+        "25000194",
+        "1957008402"
+      ]
+    ],
+    "Colony01:1957008432": [
+      [
+        "25000194",
+        "1957008402"
+      ]
+    ],
+    "Colony01:1957008452": [
+      [
+        "25000194",
+        "1957008402"
+      ]
+    ],
+    "Mod2:1957008405": [],
+    "Mod2:1957008461": [
+      [
+        "1445603",
+        "1957008405"
+      ]
+    ],
+    "Moderate:1957008401": [],
+    "Moderate:1957008411": [
+      [
+        "25000190",
+        "1957008401"
+      ]
+    ],
+    "Moderate:1957008421": [
+      [
+        "25000190",
+        "1957008401"
+      ]
+    ],
+    "Moderate:1957008431": [
+      [
+        "25000190",
+        "1957008401"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Africa": {
+        "added": [
+          "1957008413",
+          "1957008421",
+          "1957008433",
+          "1957008443"
+        ],
+        "categories_attached": [
+          "1957008403"
+        ],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Arctic": {
+        "added": [
+          "1957008414",
+          "1957008434"
+        ],
+        "categories_attached": [
+          "1957008404"
+        ],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Colony01": {
+        "added": [
+          "1957008412",
+          "1957008421",
+          "1957008432",
+          "1957008452"
+        ],
+        "categories_attached": [
+          "1957008402"
+        ],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Mod2": {
+        "added": [
+          "1957008461"
+        ],
+        "categories_attached": [
+          "1957008405"
+        ],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Moderate": {
+        "added": [
+          "1957008411",
+          "1957008421",
+          "1957008431"
+        ],
+        "categories_attached": [
+          "1957008401"
+        ],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [
+        "1957008429"
+      ],
+      "condition": "#lion053_Enbesa_Tourism",
+      "conditional": true,
+      "file": "data/config/export/main/asset/cc_buildings.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Tisogno_Munchausen"
+    },
+    {
+      "affected_guids": [
+        "1957008429"
+      ],
+      "condition": "#Tisogno_WateringEnbesa",
+      "conditional": true,
+      "file": "data/config/export/main/asset/cc_buildings.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Tisogno_Munchausen"
+    },
+    {
+      "affected_guids": [
+        "1957008421"
+      ],
+      "condition": "@1957008429",
+      "conditional": true,
+      "file": "data/config/export/main/asset/cc_buildings.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1957008413']",
+      "type": "addnextsibling",
+      "unit_id": "Tisogno_Munchausen"
+    },
+    {
+      "affected_guids": [
+        "1957008405",
+        "1957008461"
+      ],
+      "condition": "#NewHorizons",
+      "conditional": true,
+      "file": "data/config/export/main/asset/cc_horai.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Tisogno_Munchausen"
+    },
+    {
+      "affected_guids": [
+        "1957008405"
+      ],
+      "condition": "#NewHorizons",
+      "conditional": true,
+      "file": "data/config/export/main/asset/cc_horai.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Tisogno_Munchausen"
+    },
+    {
+      "affected_guids": [
+        "1957008461"
+      ],
+      "condition": "#NewHorizons",
+      "conditional": true,
+      "file": "data/config/export/main/asset/cc_horai.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Tisogno_Munchausen"
+    },
+    {
+      "affected_guids": [
+        "1957008466"
+      ],
+      "condition": "#NewHorizons",
+      "conditional": true,
+      "file": "data/config/export/main/asset/cc_horai.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Tisogno_Munchausen"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewHorizons",
+      "conditional": true,
+      "file": "data/config/export/main/asset/cc_horai.include.xml",
+      "matches": 1,
+      "path": "/Values/QuestPool/Quests",
+      "type": "add",
+      "unit_id": "Tisogno_Munchausen"
+    },
+    {
+      "affected_guids": [
+        "1957008497"
+      ],
+      "asset_collection_projection": true,
+      "condition": "#NewHorizons",
+      "conditional": true,
+      "file": "data/config/export/main/asset/cc_horai.include.xml",
+      "matches": 1,
+      "path": "//Assets[Asset/Values/Standard/GUID='130248']",
+      "selector_anchor_guids": [
+        "130248"
+      ],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "Tisogno_Munchausen"
+    }
+  ],
+  "content_hash": "508a622c5cf9f3bf5367ded76f9b120f3e6e72e6b12caaa6d85f68149529dec1",
+  "mod_id": "Tisogno_Munchausen",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1957008401",
+        "1957008402",
+        "1957008403",
+        "1957008404",
+        "1957008411",
+        "1957008412",
+        "1957008413",
+        "1957008414",
+        "1957008421",
+        "1957008431",
+        "1957008432",
+        "1957008433",
+        "1957008434",
+        "1957008443",
+        "1957008452"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/cc_buildings.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Tisogno_Munchausen"
+    },
+    {
+      "affected_guids": [
+        "1957008401"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/cc_buildings.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Tisogno_Munchausen"
+    },
+    {
+      "affected_guids": [
+        "1957008402"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/cc_buildings.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Tisogno_Munchausen"
+    },
+    {
+      "affected_guids": [
+        "1957008403"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/cc_buildings.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Tisogno_Munchausen"
+    },
+    {
+      "affected_guids": [
+        "1957008404"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/cc_buildings.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Tisogno_Munchausen"
+    },
+    {
+      "affected_guids": [
+        "1957008411",
+        "1957008412",
+        "1957008413",
+        "1957008414"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/cc_buildings.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Tisogno_Munchausen"
+    },
+    {
+      "affected_guids": [
+        "1957008421"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/cc_buildings.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Tisogno_Munchausen"
+    },
+    {
+      "affected_guids": [
+        "1957008429"
+      ],
+      "condition": "#lion053_Enbesa_Tourism",
+      "conditional": true,
+      "file": "data/config/export/main/asset/cc_buildings.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Tisogno_Munchausen"
+    },
+    {
+      "affected_guids": [
+        "1957008429"
+      ],
+      "condition": "#Tisogno_WateringEnbesa",
+      "conditional": true,
+      "file": "data/config/export/main/asset/cc_buildings.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Tisogno_Munchausen"
+    },
+    {
+      "affected_guids": [
+        "1957008421"
+      ],
+      "condition": "@1957008429",
+      "conditional": true,
+      "file": "data/config/export/main/asset/cc_buildings.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1957008413']",
+      "type": "addnextsibling",
+      "unit_id": "Tisogno_Munchausen"
+    },
+    {
+      "affected_guids": [
+        "1957008431",
+        "1957008432",
+        "1957008433",
+        "1957008434"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/cc_buildings.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Tisogno_Munchausen"
+    },
+    {
+      "affected_guids": [
+        "114445",
+        "1957008443",
+        "1957008444"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/cc_buildings.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Tisogno_Munchausen"
+    },
+    {
+      "affected_guids": [
+        "1957008452"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/cc_buildings.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Tisogno_Munchausen"
+    },
+    {
+      "affected_guids": [
+        "1957008476",
+        "1957008477",
+        "1957008478",
+        "1957008479"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/cc_helpers.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Tisogno_Munchausen"
+    },
+    {
+      "affected_guids": [
+        "1957008470"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/cc_helpers.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Tisogno_Munchausen"
+    },
+    {
+      "affected_guids": [
+        "1957008491",
+        "1957008492",
+        "1957008493",
+        "1957008494",
+        "1957008495",
+        "1957008496"
+      ],
+      "asset_collection_projection": true,
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/cc_triggers.include.xml",
+      "matches": 1,
+      "path": "//Assets[Asset/Values/Standard/GUID='130248']",
+      "selector_anchor_guids": [
+        "130248"
+      ],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "Tisogno_Munchausen"
+    },
+    {
+      "affected_guids": [
+        "1957008405",
+        "1957008461"
+      ],
+      "condition": "#NewHorizons",
+      "conditional": true,
+      "file": "data/config/export/main/asset/cc_horai.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Tisogno_Munchausen"
+    },
+    {
+      "affected_guids": [
+        "1957008405"
+      ],
+      "condition": "#NewHorizons",
+      "conditional": true,
+      "file": "data/config/export/main/asset/cc_horai.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Tisogno_Munchausen"
+    },
+    {
+      "affected_guids": [
+        "1957008461"
+      ],
+      "condition": "#NewHorizons",
+      "conditional": true,
+      "file": "data/config/export/main/asset/cc_horai.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Tisogno_Munchausen"
+    },
+    {
+      "affected_guids": [
+        "1957008466"
+      ],
+      "condition": "#NewHorizons",
+      "conditional": true,
+      "file": "data/config/export/main/asset/cc_horai.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Tisogno_Munchausen"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewHorizons",
+      "conditional": true,
+      "file": "data/config/export/main/asset/cc_horai.include.xml",
+      "matches": 1,
+      "path": "/Values/QuestPool/Quests",
+      "type": "add",
+      "unit_id": "Tisogno_Munchausen"
+    },
+    {
+      "affected_guids": [
+        "1957008497"
+      ],
+      "asset_collection_projection": true,
+      "condition": "#NewHorizons",
+      "conditional": true,
+      "file": "data/config/export/main/asset/cc_horai.include.xml",
+      "matches": 1,
+      "path": "//Assets[Asset/Values/Standard/GUID='130248']",
+      "selector_anchor_guids": [
+        "130248"
+      ],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "Tisogno_Munchausen"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "1957008421": "data/config/export/main/asset/cc_buildings.include.xml"
+  },
+  "regions": {
+    "Africa": [
+      "1957008403",
+      "1957008413",
+      "1957008421",
+      "1957008433",
+      "1957008443"
+    ],
+    "Arctic": [
+      "1957008404",
+      "1957008414",
+      "1957008434"
+    ],
+    "Colony01": [
+      "1957008402",
+      "1957008412",
+      "1957008421",
+      "1957008432",
+      "1957008452"
+    ],
+    "Mod2": [
+      "1957008405",
+      "1957008461"
+    ],
+    "Moderate": [
+      "1957008401",
+      "1957008411",
+      "1957008421",
+      "1957008431"
+    ]
+  },
+  "relpath": "munchausen-city-of-cheats",
+  "removed_entries": {},
+  "source_name": "Munchausen (Tisogno)",
+  "version": "1.5.0"
+}

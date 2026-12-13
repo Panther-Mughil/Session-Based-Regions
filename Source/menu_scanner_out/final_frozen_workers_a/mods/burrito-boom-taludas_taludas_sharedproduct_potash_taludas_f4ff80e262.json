@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "59d10f73cf34b528caa96015b71fd69bbefdb40219912b1850122c1843a2b6ce",
+  "mod_id": "Taludas_sharedproduct_potash",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "burrito-boom-taludas/taludas/sharedproduct_potash_taludas",
+  "removed_entries": {},
+  "source_name": "sharedproduct_potash (Taludas)",
+  "version": "2.2"
+}

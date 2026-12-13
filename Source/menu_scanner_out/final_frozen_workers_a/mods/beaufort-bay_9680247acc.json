@@ -1,0 +1,123 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "63223fdcb2fe09ffa94e205195dfd13cc5ecfc1b9c2fa4c58dd65b6d081280ca",
+  "mod_id": "[Map] Beaufort Bay",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "2030000000"
+      ],
+      "asset_collection_projection": true,
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Assets[Asset/Values/Standard/GUID='180045']",
+      "selector_anchor_guids": [
+        "180045"
+      ],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "[Map] Beaufort Bay"
+    },
+    {
+      "affected_guids": [
+        "2030000006"
+      ],
+      "asset_collection_projection": true,
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Assets[Asset/Values/Standard/GUID='501917']",
+      "selector_anchor_guids": [
+        "501917"
+      ],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "[Map] Beaufort Bay"
+    },
+    {
+      "affected_guids": [
+        "2030000008"
+      ],
+      "asset_collection_projection": true,
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Assets[Asset/Values/Standard/GUID='116229']",
+      "selector_anchor_guids": [
+        "116229"
+      ],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "[Map] Beaufort Bay"
+    },
+    {
+      "affected_guids": [
+        "2030000004"
+      ],
+      "asset_collection_projection": true,
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Assets[Asset/Values/Standard/GUID='500877']",
+      "selector_anchor_guids": [
+        "500877"
+      ],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "[Map] Beaufort Bay"
+    },
+    {
+      "affected_guids": [
+        "2030000002"
+      ],
+      "asset_collection_projection": true,
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Assets[Asset/Values/Standard/GUID='110933']",
+      "selector_anchor_guids": [
+        "110933"
+      ],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "[Map] Beaufort Bay"
+    },
+    {
+      "affected_guids": [
+        "2030000010"
+      ],
+      "asset_collection_projection": true,
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Assets[Asset/Values/Standard/GUID='23427']",
+      "selector_anchor_guids": [
+        "23427"
+      ],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "[Map] Beaufort Bay"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "beaufort-bay",
+  "removed_entries": {},
+  "source_name": "Beaufort Bay",
+  "version": "1.0"
+}

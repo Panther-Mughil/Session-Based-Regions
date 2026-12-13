@@ -1,0 +1,142 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ModuleOwner/ModuleLimits",
+      "type": "replace",
+      "unit_id": "Docklands4x4"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Dockland/AdditionalModuleLimitsPerExportLevel",
+      "type": "replace",
+      "unit_id": "Docklands4x4"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ModuleOwner/ModuleLimits",
+      "type": "replace",
+      "unit_id": "Docklands4x4"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Dockland/AdditionalModuleLimitsPerExportLevel",
+      "type": "replace",
+      "unit_id": "Docklands4x4"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ModuleOwner/ModuleLimits",
+      "type": "replace",
+      "unit_id": "Docklands4x4"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Dockland/AdditionalModuleLimitsPerExportLevel",
+      "type": "replace",
+      "unit_id": "Docklands4x4"
+    }
+  ],
+  "content_hash": "b6a6ce7bc8fcb114ec1120e0eebc47ebaa1d701eb015c647d821299f0dfc4cb5",
+  "mod_id": "Docklands4x4",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ModuleOwner/ModuleLimits",
+      "type": "replace",
+      "unit_id": "Docklands4x4"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Dockland/AdditionalModuleLimitsPerExportLevel",
+      "type": "replace",
+      "unit_id": "Docklands4x4"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ModuleOwner/ModuleLimits",
+      "type": "replace",
+      "unit_id": "Docklands4x4"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Dockland/AdditionalModuleLimitsPerExportLevel",
+      "type": "replace",
+      "unit_id": "Docklands4x4"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ModuleOwner/ModuleLimits",
+      "type": "replace",
+      "unit_id": "Docklands4x4"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Dockland/AdditionalModuleLimitsPerExportLevel",
+      "type": "replace",
+      "unit_id": "Docklands4x4"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "docklands-export-4x4",
+  "removed_entries": {},
+  "source_name": "Docklands Pyramid to Square",
+  "version": "0.0.3"
+}

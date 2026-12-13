@@ -1,0 +1,1575 @@
+{
+  "category_paths": {
+    "Africa:930075": [
+      [
+        "114553",
+        "1500006071"
+      ],
+      [
+        "114553"
+      ],
+      [
+        "119012"
+      ]
+    ],
+    "Africa:930078": [
+      [
+        "114553",
+        "1500006071"
+      ],
+      [
+        "114553"
+      ],
+      [
+        "119012"
+      ]
+    ],
+    "Arctic:930075": [
+      [
+        "112790",
+        "1500006071"
+      ],
+      [
+        "112790"
+      ],
+      [
+        "116343"
+      ]
+    ],
+    "Arctic:930078": [
+      [
+        "112790",
+        "1500006071"
+      ],
+      [
+        "112790"
+      ],
+      [
+        "116343"
+      ]
+    ],
+    "Colony01:930075": [
+      [
+        "25000193",
+        "1500006071"
+      ],
+      [
+        "25000193"
+      ],
+      [
+        "500137"
+      ]
+    ],
+    "Colony01:930078": [
+      [
+        "25000193",
+        "1500006071"
+      ],
+      [
+        "25000193"
+      ],
+      [
+        "500137"
+      ]
+    ],
+    "Moderate:930078": [
+      [
+        "25000190",
+        "1500006071"
+      ],
+      [
+        "25000190"
+      ],
+      [
+        "500116"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Africa": {
+        "added": [
+          "930075",
+          "930078"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Arctic": {
+        "added": [
+          "930075",
+          "930078"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Colony01": {
+        "added": [
+          "930075",
+          "930078"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Moderate": {
+        "added": [
+          "930078"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [
+          {
+            "guid": "930075",
+            "parents_added": [
+              "25000190",
+              "1500006071"
+            ],
+            "parents_removed": [
+              "500447"
+            ]
+          },
+          {
+            "guid": "930100",
+            "parents_added": [],
+            "parents_removed": [
+              "500953"
+            ]
+          }
+        ],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [],
+      "condition": "#Spice_AIShipyard",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Building.include.xml",
+      "matches": 1,
+      "path": "/Values/Trigger/TriggerActions",
+      "type": "add",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [
+        "930075"
+      ],
+      "condition": "#Spice_AIShipyard #DiplomacyExpansionSabotage_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Building.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [
+        "930075"
+      ],
+      "condition": "#Spice_AIShipyard !#DiplomacyExpansionSabotage_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Building.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [
+        "930075"
+      ],
+      "condition": "#Spice_AIShipyard !#DiplomacyExpansionSabotage_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Building.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [
+        "930075"
+      ],
+      "condition": "#Spice_AIShipyard !#DiplomacyExpansionSabotage_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Building.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [
+        "930075"
+      ],
+      "condition": "#Spice_AIShipyard !#DiplomacyExpansionSabotage_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Building.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [
+        "930075"
+      ],
+      "condition": "#Spice_AIShipyard !#DiplomacyExpansionSabotage_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Building.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [
+        "930075"
+      ],
+      "condition": "#Spice_AIShipyard !#DiplomacyExpansionSabotage_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Building.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [
+        "930075"
+      ],
+      "condition": "#Spice_AIShipyard !#DiplomacyExpansionSabotage_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Building.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [
+        "930075"
+      ],
+      "condition": "#Spice_AIShipyard !#DiplomacyExpansionSabotage_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Building.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Spice_AIShipyard",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Building.include.xml",
+      "matches": 1,
+      "path": "/Values/Cost/Costs",
+      "type": "replace",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Spice_AIShipyard",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Building.include.xml",
+      "matches": 1,
+      "path": "/Values/Maintenance/Maintenances",
+      "type": "replace",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Spice_AIShipyard",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Building.include.xml",
+      "matches": 12,
+      "path": "/BaseAssetGUID",
+      "type": "replace",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Spice_AIShipyard",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Building.include.xml",
+      "matches": 12,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Spice_AIShipyard",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Building.include.xml",
+      "matches": 12,
+      "path": "/Values/Cost/Costs",
+      "type": "replace",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Spice_AIShipyard",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Building.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building = '930100']",
+      "type": "remove",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Spice_AIShipyard",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Building.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building = '930075']",
+      "type": "remove",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [
+        "930078"
+      ],
+      "condition": "!#Spice_AIShipyard #DiplomacyExpansionSabotage_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Building.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [
+        "930078"
+      ],
+      "condition": "!#Spice_AIShipyard !#DiplomacyExpansionSabotage_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Building.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [
+        "930078"
+      ],
+      "condition": "!#Spice_AIShipyard !#DiplomacyExpansionSabotage_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Building.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [
+        "930078"
+      ],
+      "condition": "!#Spice_AIShipyard !#DiplomacyExpansionSabotage_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Building.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [
+        "930078"
+      ],
+      "condition": "!#Spice_AIShipyard !#DiplomacyExpansionSabotage_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Building.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [
+        "930078"
+      ],
+      "condition": "!#Spice_AIShipyard !#DiplomacyExpansionSabotage_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Building.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [
+        "930078"
+      ],
+      "condition": "!#Spice_AIShipyard !#DiplomacyExpansionSabotage_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Building.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [
+        "930078"
+      ],
+      "condition": "!#Spice_AIShipyard !#DiplomacyExpansionSabotage_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Building.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [
+        "930078"
+      ],
+      "condition": "!#Spice_AIShipyard !#DiplomacyExpansionSabotage_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Building.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [
+        "930078",
+        "1500004020"
+      ],
+      "condition": "#Sabotage_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Actions/NoSpies.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [
+        "930078",
+        "1500004021"
+      ],
+      "condition": "#Sabotage_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Actions/NoSpies.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Sabotage_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Actions/NoSpies.include.xml",
+      "matches": 1,
+      "path": "/Values/Trigger/TriggerActions",
+      "type": "add",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500004022"
+      ],
+      "condition": "#Sabotage_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Actions/NoSpies.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500004023",
+        "1500004037"
+      ],
+      "condition": "#Sabotage_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Actions/NoSpies.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "DiploActions_Serp"
+    }
+  ],
+  "content_hash": "9f46809625d890d83ea7088705e33baacfdcf44f644e0244821e76a8ccf79b95",
+  "mod_id": "DiploActions_Serp",
+  "moved_entries": {
+    "Moderate": [
+      {
+        "guid": "930075",
+        "parents_added": [
+          "25000190",
+          "1500006071"
+        ],
+        "parents_removed": [
+          "500447"
+        ]
+      },
+      {
+        "guid": "930100",
+        "parents_added": [],
+        "parents_removed": [
+          "500953"
+        ]
+      }
+    ]
+  },
+  "operations": [
+    {
+      "affected_guids": [
+        "930078",
+        "1500005222",
+        "1500005223",
+        "1500005224",
+        "1500005225",
+        "1500005226",
+        "1500005227",
+        "1500005228",
+        "1500005229",
+        "1500005230",
+        "1500005231",
+        "1500005232",
+        "1500005233",
+        "1500005234",
+        "1500005235",
+        "1500005236",
+        "1500005237",
+        "1500005238",
+        "1500005239",
+        "1500005240",
+        "1500005241",
+        "1500005242",
+        "1500005243",
+        "1500005244",
+        "1500005245",
+        "1500005246",
+        "1500005247",
+        "1500005295"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500005326",
+        "1500005327",
+        "1500005328",
+        "1500005329",
+        "1500005330",
+        "1500005331",
+        "1500005332",
+        "1500005333",
+        "1500005334",
+        "1500005335",
+        "1500005336",
+        "1500005337",
+        "1500005338",
+        "1500005339",
+        "1500005340",
+        "1500005341",
+        "1500005342",
+        "1500005349"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500005221"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Building.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Spice_AIShipyard",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Building.include.xml",
+      "matches": 1,
+      "path": "/Values/Trigger/TriggerActions",
+      "type": "add",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [
+        "930075"
+      ],
+      "condition": "#Spice_AIShipyard #DiplomacyExpansionSabotage_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Building.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [
+        "930075"
+      ],
+      "condition": "#Spice_AIShipyard !#DiplomacyExpansionSabotage_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Building.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [
+        "930075"
+      ],
+      "condition": "#Spice_AIShipyard !#DiplomacyExpansionSabotage_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Building.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [
+        "930075"
+      ],
+      "condition": "#Spice_AIShipyard !#DiplomacyExpansionSabotage_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Building.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [
+        "930075"
+      ],
+      "condition": "#Spice_AIShipyard !#DiplomacyExpansionSabotage_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Building.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [
+        "930075"
+      ],
+      "condition": "#Spice_AIShipyard !#DiplomacyExpansionSabotage_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Building.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [
+        "930075"
+      ],
+      "condition": "#Spice_AIShipyard !#DiplomacyExpansionSabotage_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Building.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [
+        "930075"
+      ],
+      "condition": "#Spice_AIShipyard !#DiplomacyExpansionSabotage_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Building.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [
+        "930075"
+      ],
+      "condition": "#Spice_AIShipyard !#DiplomacyExpansionSabotage_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Building.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Spice_AIShipyard",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Building.include.xml",
+      "matches": 1,
+      "path": "/Values/Cost/Costs",
+      "type": "replace",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Spice_AIShipyard",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Building.include.xml",
+      "matches": 1,
+      "path": "/Values/Maintenance/Maintenances",
+      "type": "replace",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Spice_AIShipyard",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Building.include.xml",
+      "matches": 12,
+      "path": "/BaseAssetGUID",
+      "type": "replace",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Spice_AIShipyard",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Building.include.xml",
+      "matches": 12,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Spice_AIShipyard",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Building.include.xml",
+      "matches": 12,
+      "path": "/Values/Cost/Costs",
+      "type": "replace",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Spice_AIShipyard",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Building.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building = '930100']",
+      "type": "remove",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Spice_AIShipyard",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Building.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building = '930075']",
+      "type": "remove",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [
+        "930078"
+      ],
+      "condition": "!#Spice_AIShipyard #DiplomacyExpansionSabotage_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Building.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [
+        "930078"
+      ],
+      "condition": "!#Spice_AIShipyard !#DiplomacyExpansionSabotage_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Building.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [
+        "930078"
+      ],
+      "condition": "!#Spice_AIShipyard !#DiplomacyExpansionSabotage_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Building.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [
+        "930078"
+      ],
+      "condition": "!#Spice_AIShipyard !#DiplomacyExpansionSabotage_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Building.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [
+        "930078"
+      ],
+      "condition": "!#Spice_AIShipyard !#DiplomacyExpansionSabotage_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Building.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [
+        "930078"
+      ],
+      "condition": "!#Spice_AIShipyard !#DiplomacyExpansionSabotage_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Building.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [
+        "930078"
+      ],
+      "condition": "!#Spice_AIShipyard !#DiplomacyExpansionSabotage_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Building.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [
+        "930078"
+      ],
+      "condition": "!#Spice_AIShipyard !#DiplomacyExpansionSabotage_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Building.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [
+        "930078"
+      ],
+      "condition": "!#Spice_AIShipyard !#DiplomacyExpansionSabotage_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Building.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [
+        "930078"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Building.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500003907",
+        "1500004013",
+        "1500005250",
+        "1500005267",
+        "1500005304",
+        "1500005307",
+        "1500005308",
+        "1500005322"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Triggers.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500004000",
+        "1500004001",
+        "1500004002",
+        "1500004003",
+        "1500004004",
+        "1500004005",
+        "1500004006",
+        "1500004007",
+        "1500004008",
+        "1500004009",
+        "1500004010",
+        "1500004011",
+        "1500004012"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Triggers.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [
+        "930078",
+        "1500005253",
+        "1500005254",
+        "1500005268",
+        "1500005269",
+        "1500005270",
+        "1500005271",
+        "1500005272",
+        "1500005273",
+        "1500005274",
+        "1500005275",
+        "1500005276",
+        "1500005277",
+        "1500005278",
+        "1500005279",
+        "1500005280",
+        "1500005281",
+        "1500005282",
+        "1500005283",
+        "1500005284",
+        "1500005285",
+        "1500005286",
+        "1500005287",
+        "1500005288",
+        "1500005289",
+        "1500005290",
+        "1500005291",
+        "1500005294"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Buffs.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500005346"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Decisions/TriggerDecision.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [
+        "930078",
+        "1500005259"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Actions/JoinWar.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [
+        "930078",
+        "1500005260"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Actions/JoinWar.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Actions/JoinWar.include.xml",
+      "matches": 1,
+      "path": "/Values/Trigger/TriggerActions",
+      "type": "add",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500001298",
+        "1500005258",
+        "1500005266",
+        "1500005323",
+        "1500005324",
+        "1500005325"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Actions/JoinWar.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [
+        "930078",
+        "1500005300"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Actions/GiftShip.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [
+        "930078",
+        "1500005301"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Actions/GiftShip.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Actions/GiftShip.include.xml",
+      "matches": 1,
+      "path": "/Values/Trigger/TriggerActions",
+      "type": "add",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500001299",
+        "1500005302",
+        "1500005303"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Actions/GiftShip.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [
+        "930078",
+        "1500005356"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Actions/ShareGoods.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [
+        "930078",
+        "1500005357"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Actions/ShareGoods.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Actions/ShareGoods.include.xml",
+      "matches": 1,
+      "path": "/Values/Trigger/TriggerActions",
+      "type": "add",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500005358"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Actions/ShareGoods.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500005350",
+        "1500005351",
+        "1500005352",
+        "1500005353"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Actions/ShareGoods.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500005354",
+        "1500005355"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Actions/ShareGoods.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [
+        "930078",
+        "1500004014"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Actions/CommandAlly.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [
+        "930078",
+        "1500004015"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Actions/CommandAlly.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Actions/CommandAlly.include.xml",
+      "matches": 1,
+      "path": "/Values/Trigger/TriggerActions",
+      "type": "add",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500001297",
+        "1500004016"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Actions/CommandAlly.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500004017"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Actions/CommandAlly.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [
+        "930078",
+        "1500004020"
+      ],
+      "condition": "#Sabotage_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Actions/NoSpies.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [
+        "930078",
+        "1500004021"
+      ],
+      "condition": "#Sabotage_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Actions/NoSpies.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Sabotage_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Actions/NoSpies.include.xml",
+      "matches": 1,
+      "path": "/Values/Trigger/TriggerActions",
+      "type": "add",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500004022"
+      ],
+      "condition": "#Sabotage_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Actions/NoSpies.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500004023",
+        "1500004037"
+      ],
+      "condition": "#Sabotage_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Actions/NoSpies.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500001291",
+        "1500001292"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Actions/SFleet/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500001339"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Actions/SFleet/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [
+        "930078",
+        "1500003901",
+        "1500003902"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Actions/SFleet/DiploButton.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [
+        "930078",
+        "1500003911",
+        "1500003916"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Actions/SFleet/DiploButton.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Actions/SFleet/DiploButton.include.xml",
+      "matches": 1,
+      "path": "/Values/Trigger/TriggerActions",
+      "type": "add",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500001295",
+        "1500001296",
+        "1500003912",
+        "1500003917",
+        "1500003918"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Actions/SFleet/DiploButton.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500001246",
+        "1500001247",
+        "1500001248",
+        "1500001249",
+        "1500001250",
+        "1500001251",
+        "1500001252",
+        "1500001253",
+        "1500001254",
+        "1500001255",
+        "1500001256",
+        "1500001257",
+        "1500001258",
+        "1500001259",
+        "1500001260",
+        "1500001261",
+        "1500001262",
+        "1500001263",
+        "1500001264",
+        "1500001265",
+        "1500001266",
+        "1500001267",
+        "1500001268",
+        "1500001269",
+        "1500001270",
+        "1500001271",
+        "1500001272",
+        "1500001273",
+        "1500001274",
+        "1500001275",
+        "1500001286",
+        "1500001288"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Actions/SFleet/QuestFleet.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500001340",
+        "1500001341"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Actions/SFleet/Triggers.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Actions/SFleet/Triggers.include.xml",
+      "matches": 1,
+      "path": "/Values/Trigger/ResetTrigger/Values/Trigger/SubTriggers/Item/SubTrigger/Values/Trigger[TriggerCondition/Values/ConditionUnlocked/UnlockNeeded='1500001600']",
+      "type": "merge",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Actions/SFleet/Triggers.include.xml",
+      "matches": 1,
+      "path": "/Values/Trigger/ResetTrigger/Values/Trigger/SubTriggers/Item/SubTrigger/Values/Trigger[TriggerCondition/Values/ConditionUnlocked/UnlockNeeded='1500001600']/SubTriggers",
+      "type": "add",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500001330"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Actions/SFleet/FakeShips.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500001331"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Actions/SFleet/FakeShips.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500001332"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Actions/SFleet/FakeShips.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500001333"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Actions/SFleet/FakeShips.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "DiploActions_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500003870",
+        "1500003871",
+        "1500003872",
+        "1500003873",
+        "1500003874",
+        "1500003875",
+        "1500003876",
+        "1500003877",
+        "1500003878",
+        "1500003879",
+        "1500003880",
+        "1500003881",
+        "1500003882",
+        "1500003883",
+        "1500003884",
+        "1500003885",
+        "1500003903"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Actions/SFleet/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "DiploActions_Serp"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "930075": "data/config/export/main/asset/Building.include.xml",
+    "930078": "data/config/export/main/asset/Building.include.xml"
+  },
+  "regions": {
+    "Africa": [
+      "930075",
+      "930078"
+    ],
+    "Arctic": [
+      "930075",
+      "930078"
+    ],
+    "Colony01": [
+      "930075",
+      "930078"
+    ],
+    "Moderate": [
+      "930078"
+    ]
+  },
+  "relpath": "beta-diplomacy-and-sabotage-serp/DiploActions_Serp",
+  "removed_entries": {},
+  "source_name": "DiploActions Embassy (Serp)",
+  "version": "1.012"
+}

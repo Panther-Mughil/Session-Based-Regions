@@ -1,0 +1,232 @@
+{
+  "category_paths": {
+    "Africa:1500006071": [],
+    "Arctic:1500006071": [],
+    "Colony01:1500006071": [],
+    "Moderate:1500006071": []
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Africa": {
+        "added": [],
+        "categories_attached": [
+          "1500006071"
+        ],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Arctic": {
+        "added": [],
+        "categories_attached": [
+          "1500006071"
+        ],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Colony01": {
+        "added": [],
+        "categories_attached": [
+          "1500006071"
+        ],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Moderate": {
+        "added": [],
+        "categories_attached": [
+          "1500006071"
+        ],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [],
+  "content_hash": "9dc3d401461f4728761043035143df6466fbce35fe5b24069249942f9a16b9dd",
+  "mod_id": "DiplomacyExpansionSabotage_Serp",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/AIShipStatsSpy.include.xml",
+      "matches": 1,
+      "path": "/Values/Trigger/ResetTrigger/Values/Trigger/SubTriggers/Item/SubTrigger/Values/Trigger[TriggerCondition/Values/ConditionUnlocked/UnlockNeeded='1500001600']",
+      "type": "merge",
+      "unit_id": "DiplomacyExpansionSabotage_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/AIShipStatsSpy.include.xml",
+      "matches": 1,
+      "path": "/Values/Trigger/ResetTrigger/Values/Trigger/SubTriggers/Item/SubTrigger/Values/Trigger[TriggerCondition/Values/ConditionUnlocked/UnlockNeeded='1500001600']/SubTriggers",
+      "type": "add",
+      "unit_id": "DiplomacyExpansionSabotage_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500006076",
+        "1500006077",
+        "1500006078",
+        "1500006079",
+        "1500006080",
+        "1500006081",
+        "1500006082",
+        "1500006083",
+        "1500006084",
+        "1500006085",
+        "1500006086",
+        "1500006087",
+        "1500006088",
+        "1500006089",
+        "1500006090",
+        "1500006091",
+        "1500006092"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/AIShipStatsSpy.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "DiplomacyExpansionSabotage_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500006071"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "DiplomacyExpansionSabotage_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500006071"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "DiplomacyExpansionSabotage_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500006071"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "DiplomacyExpansionSabotage_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500006071"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "DiplomacyExpansionSabotage_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500006071"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "DiplomacyExpansionSabotage_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500006071"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "DiplomacyExpansionSabotage_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500006071"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "DiplomacyExpansionSabotage_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500006071"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "DiplomacyExpansionSabotage_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500006071"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "DiplomacyExpansionSabotage_Serp"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {},
+  "regions": {
+    "Africa": [
+      "1500006071"
+    ],
+    "Arctic": [
+      "1500006071"
+    ],
+    "Colony01": [
+      "1500006071"
+    ],
+    "Moderate": [
+      "1500006071"
+    ]
+  },
+  "relpath": "beta-diplomacy-and-sabotage-serp",
+  "removed_entries": {},
+  "source_name": "Diplomacy Expansion & Sabotage",
+  "version": "1.014"
+}

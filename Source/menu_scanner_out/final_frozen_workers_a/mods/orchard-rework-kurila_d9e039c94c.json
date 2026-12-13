@@ -1,0 +1,435 @@
+{
+  "category_paths": {
+    "Moderate:1404420044": [
+      [
+        "132779"
+      ],
+      [
+        "500945"
+      ]
+    ],
+    "Moderate:1404420046": [
+      [
+        "132779",
+        "1404419500"
+      ]
+    ],
+    "Moderate:1507000037": [
+      [
+        "132779",
+        "1404419500"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Moderate": {
+        "added": [
+          "1404420044",
+          "1404420046",
+          "1507000037"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [
+        "1404420046"
+      ],
+      "condition": "#ow_orchard_list_kurila #shared_apple_orchard_kurila !@1404419500/ConstructionCategory/BuildingList/Item[Building='1404420046'] /Values/ConstructionCategory/BuildingList/Item[Building='133496']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='133496']",
+      "type": "addprevsibling",
+      "unit_id": "OrchardRework"
+    },
+    {
+      "affected_guids": [
+        "1404420046"
+      ],
+      "condition": "#ow_orchard_list_kurila #shared_apple_orchard_kurila !@1404419500/ConstructionCategory/BuildingList/Item[Building='1404420046'] !/Values/ConstructionCategory/BuildingList/Item[Building='133496']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='133496']",
+      "type": "add",
+      "unit_id": "OrchardRework"
+    },
+    {
+      "affected_guids": [
+        "1507000037"
+      ],
+      "condition": "#ow_orchard_list_kurila #swiss_food !/Values/ConstructionCategory/BuildingList/Item[Building='1507000037']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "OrchardRework"
+    },
+    {
+      "affected_guids": [
+        "2100118206",
+        "2100118219"
+      ],
+      "condition": "#lion053-ow-chocolate-production",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item[Building='1010317']",
+      "type": "replace",
+      "unit_id": "OrchardRework"
+    },
+    {
+      "affected_guids": [
+        "7425"
+      ],
+      "condition": "/Values/ConstructionCategory/BuildingList/Item[Building='133004']",
+      "conditional": true,
+      "conservative_removed_anchor": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='133004']",
+      "reason": "selector matched a prior menu state but its anchor or parent path was removed; retained as a hide-set superset",
+      "type": "replace",
+      "unit_id": "OrchardRework"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500302774",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/",
+      "type": "merge",
+      "unit_id": "OrchardRework"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500302774",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/FreeAreaProductivity",
+      "type": "remove",
+      "unit_id": "OrchardRework"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500302774",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Blocking/DeletePropsRadius",
+      "type": "remove",
+      "unit_id": "OrchardRework"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500302774",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/RecipeBuilding",
+      "type": "remove",
+      "unit_id": "OrchardRework"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500302777",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/",
+      "type": "merge",
+      "unit_id": "OrchardRework"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500302777",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/FreeAreaProductivity",
+      "type": "remove",
+      "unit_id": "OrchardRework"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500302777",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Blocking/DeletePropsRadius",
+      "type": "remove",
+      "unit_id": "OrchardRework"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500302777",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/RecipeBuilding",
+      "type": "remove",
+      "unit_id": "OrchardRework"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#enbesa_honey_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "OrchardRework"
+    }
+  ],
+  "content_hash": "9204204ba2da463405b8a175bc50d2ab2b0d955c67f871f5bd2423666911e395",
+  "mod_id": "OrchardRework",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "133496",
+        "1010317",
+        "1010329",
+        "1404420042",
+        "1404420044"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "OrchardRework"
+    },
+    {
+      "affected_guids": [
+        "1404420044"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='132780']",
+      "type": "addnextsibling",
+      "unit_id": "OrchardRework"
+    },
+    {
+      "affected_guids": [
+        "1404420044"
+      ],
+      "condition": null,
+      "conditional": false,
+      "conservative_removed_anchor": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500019']",
+      "reason": "selector matched a prior menu state but its anchor or parent path was removed; retained as a hide-set superset",
+      "type": "addnextsibling",
+      "unit_id": "OrchardRework"
+    },
+    {
+      "affected_guids": [
+        "1404420046"
+      ],
+      "condition": "#ow_orchard_list_kurila #shared_apple_orchard_kurila !@1404419500/ConstructionCategory/BuildingList/Item[Building='1404420046'] /Values/ConstructionCategory/BuildingList/Item[Building='133496']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='133496']",
+      "type": "addprevsibling",
+      "unit_id": "OrchardRework"
+    },
+    {
+      "affected_guids": [
+        "1404420046"
+      ],
+      "condition": "#ow_orchard_list_kurila #shared_apple_orchard_kurila !@1404419500/ConstructionCategory/BuildingList/Item[Building='1404420046'] !/Values/ConstructionCategory/BuildingList/Item[Building='133496']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='133496']",
+      "type": "add",
+      "unit_id": "OrchardRework"
+    },
+    {
+      "affected_guids": [
+        "1507000037"
+      ],
+      "condition": "#ow_orchard_list_kurila #swiss_food !/Values/ConstructionCategory/BuildingList/Item[Building='1507000037']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "OrchardRework"
+    },
+    {
+      "affected_guids": [
+        "2100118206",
+        "2100118219"
+      ],
+      "condition": "#lion053-ow-chocolate-production",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item[Building='1010317']",
+      "type": "replace",
+      "unit_id": "OrchardRework"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/CategoryDescription",
+      "type": "replace",
+      "unit_id": "OrchardRework"
+    },
+    {
+      "affected_guids": [
+        "7425"
+      ],
+      "condition": "/Values/ConstructionCategory/BuildingList/Item[Building='133004']",
+      "conditional": true,
+      "conservative_removed_anchor": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='133004']",
+      "reason": "selector matched a prior menu state but its anchor or parent path was removed; retained as a hide-set superset",
+      "type": "replace",
+      "unit_id": "OrchardRework"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500302774",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/",
+      "type": "merge",
+      "unit_id": "OrchardRework"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500302774",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/FreeAreaProductivity",
+      "type": "remove",
+      "unit_id": "OrchardRework"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500302774",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Blocking/DeletePropsRadius",
+      "type": "remove",
+      "unit_id": "OrchardRework"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500302774",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/RecipeBuilding",
+      "type": "remove",
+      "unit_id": "OrchardRework"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500302777",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/",
+      "type": "merge",
+      "unit_id": "OrchardRework"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500302777",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/FreeAreaProductivity",
+      "type": "remove",
+      "unit_id": "OrchardRework"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500302777",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Blocking/DeletePropsRadius",
+      "type": "remove",
+      "unit_id": "OrchardRework"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500302777",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/RecipeBuilding",
+      "type": "remove",
+      "unit_id": "OrchardRework"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#enbesa_honey_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "OrchardRework"
+    },
+    {
+      "affected_guids": [
+        "1500302547"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "OrchardRework"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "1404420044": "data/config/export/main/asset/assets.xml",
+    "1404420046": "data/config/export/main/asset/assets.xml",
+    "1507000037": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Moderate": [
+      "1404420044",
+      "1404420046",
+      "1507000037"
+    ]
+  },
+  "relpath": "orchard-rework-kurila",
+  "removed_entries": {},
+  "source_name": "Orchard Rework (Kurila)",
+  "version": "2.6"
+}

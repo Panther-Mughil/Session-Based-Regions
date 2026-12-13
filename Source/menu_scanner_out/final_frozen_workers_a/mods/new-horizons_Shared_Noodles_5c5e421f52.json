@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "9de519276955b48b1151fa7c95774740149389a9ee0987c830dfe5dcdb67d430",
+  "mod_id": "noodles-newhorizons",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "new-horizons/[Shared] Noodles",
+  "removed_entries": {},
+  "source_name": "Noodles (New Horizons)",
+  "version": "1.0"
+}

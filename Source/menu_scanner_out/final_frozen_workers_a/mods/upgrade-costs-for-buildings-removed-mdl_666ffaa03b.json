@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "0b9be570d29f41e8692447b9ed5f5a3b29ca85bd9d9be03c5fd789568818523f",
+  "mod_id": "UpgradeCostsForBuildingsRemovedMDL",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "upgrade-costs-for-buildings-removed-mdl",
+  "removed_entries": {},
+  "source_name": "UpgradeCostsForBuildingsRemovedMDL",
+  "version": "1.0"
+}

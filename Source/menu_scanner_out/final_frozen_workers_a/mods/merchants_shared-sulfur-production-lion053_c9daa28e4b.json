@@ -1,0 +1,21 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": null,
+  "mod_id": "shared-sulfur-production-lion053",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_inactive_duplicate",
+  "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit production-works-kurila/shared-sulfur-production-lion053",
+  "regions": {},
+  "relpath": "merchants/shared-sulfur-production-lion053",
+  "removed_entries": {},
+  "source_name": "Sulfur Production (Lion053)",
+  "version": "1.4.1"
+}

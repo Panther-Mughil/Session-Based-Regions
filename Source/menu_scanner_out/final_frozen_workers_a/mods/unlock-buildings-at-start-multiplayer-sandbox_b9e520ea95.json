@@ -1,0 +1,31 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "043c0846a567bc9f2cdaa12740c3fdef4d85b435ef7fe11439ccdcca7dffd118",
+  "mod_id": "Sandbox",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 332,
+      "path": "//Asset/Values/Trigger/TriggerCondition[Values/ConditionPlayerCounter/PlayerCounter = 'PopulationByLevel']",
+      "type": "replace",
+      "unit_id": "Sandbox"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "unlock-buildings-at-start-multiplayer-sandbox",
+  "removed_entries": {},
+  "source_name": "Multiplayer Sandbox",
+  "version": "1"
+}

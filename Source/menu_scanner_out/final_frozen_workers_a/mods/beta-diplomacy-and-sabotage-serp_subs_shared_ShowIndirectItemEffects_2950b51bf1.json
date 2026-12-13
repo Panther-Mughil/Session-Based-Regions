@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "a073d78b13c0811580071b0d9d68d73bf341888f4a14a8f50c0428091875c9ec",
+  "mod_id": "ShowIndirectItemEffects_Serp",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "beta-diplomacy-and-sabotage-serp/subs/shared_ShowIndirectItemEffects",
+  "removed_entries": {},
+  "source_name": "ShowIndirectItemEffects (Serp)",
+  "version": "1.0"
+}

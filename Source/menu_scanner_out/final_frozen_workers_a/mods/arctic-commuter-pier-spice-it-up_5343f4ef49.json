@@ -1,0 +1,83 @@
+{
+  "category_paths": {
+    "Arctic:8857105": [
+      [
+        "112791",
+        "112792"
+      ],
+      [
+        "116345"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Arctic": {
+        "added": [
+          "8857105"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [],
+  "content_hash": "1a8624289dcb0defa6e00fc84c7f8530d8980e470fbc0cd6738231d82e56f3fc",
+  "mod_id": "Spice_CommuterArctic",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "8857105"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='116030']",
+      "type": "addnextsibling",
+      "unit_id": "Spice_CommuterArctic"
+    },
+    {
+      "affected_guids": [
+        "8857105"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='116030']",
+      "type": "addnextsibling",
+      "unit_id": "Spice_CommuterArctic"
+    },
+    {
+      "affected_guids": [
+        "8857105"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_CommuterArctic"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "8857105": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Arctic": [
+      "8857105"
+    ]
+  },
+  "relpath": "arctic-commuter-pier-spice-it-up",
+  "removed_entries": {},
+  "source_name": "Commuter pier for the Arctic",
+  "version": "1.1.2"
+}

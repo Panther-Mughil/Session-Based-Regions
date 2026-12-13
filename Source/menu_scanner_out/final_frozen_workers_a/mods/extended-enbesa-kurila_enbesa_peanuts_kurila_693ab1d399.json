@@ -1,0 +1,41 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "2bc61cbf9c8a6ec40b24d42f8aa89f95114bd9e1dc6a0d93c2be95f968275d6d",
+  "mod_id": "enbesa_peanuts_kurila",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1500303090",
+        "1500303091",
+        "1500303092",
+        "1500303093",
+        "1500303094",
+        "1500303095",
+        "1500303096",
+        "1500303097",
+        "1500303098"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "enbesa_peanuts_kurila"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "extended-enbesa-kurila/enbesa_peanuts_kurila",
+  "removed_entries": {},
+  "source_name": "Peanut Farm (Kurila)",
+  "version": "1.0.1"
+}

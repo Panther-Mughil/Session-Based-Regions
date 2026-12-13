@@ -1,0 +1,1411 @@
+{
+  "category_paths": {
+    "Africa:1651000460": [],
+    "Africa:1651000461": [
+      [
+        "500069",
+        "1651000460"
+      ]
+    ],
+    "Africa:1651000463": [
+      [
+        "500069",
+        "1651000460"
+      ]
+    ],
+    "Africa:1651000465": [
+      [
+        "500069",
+        "1651000460"
+      ]
+    ],
+    "Africa:1651000467": [
+      [
+        "500069",
+        "1651000460"
+      ]
+    ],
+    "Africa:1651000469": [
+      [
+        "500069",
+        "1651000460"
+      ]
+    ],
+    "Africa:1651000471": [
+      [
+        "500069",
+        "1651000460"
+      ]
+    ],
+    "Africa:1651000512": [],
+    "Africa:1651000520": [
+      [
+        "500069",
+        "1651000512"
+      ]
+    ],
+    "Africa:1651000521": [
+      [
+        "500069",
+        "1651000512"
+      ]
+    ],
+    "Africa:1651000522": [
+      [
+        "500069",
+        "1651000512"
+      ]
+    ],
+    "Colony01:1651000212": [
+      [
+        "25000194",
+        "1651000372"
+      ]
+    ],
+    "Colony01:1651000350": [
+      [
+        "5466"
+      ],
+      [
+        "500138"
+      ]
+    ],
+    "Colony01:1651000354": [
+      [
+        "25000194",
+        "1651000372"
+      ],
+      [
+        "500138"
+      ]
+    ],
+    "Colony01:1651000357": [
+      [
+        "25000194",
+        "1651000372"
+      ],
+      [
+        "500138"
+      ]
+    ],
+    "Colony01:1651000370": [
+      [
+        "25000194",
+        "1651000372"
+      ],
+      [
+        "500138"
+      ]
+    ],
+    "Colony01:1651000372": [],
+    "Colony01:1651000381": [
+      [
+        "25000194"
+      ],
+      [
+        "500949"
+      ]
+    ],
+    "Colony01:1651000460": [],
+    "Colony01:1651000461": [
+      [
+        "500079",
+        "1651000460"
+      ]
+    ],
+    "Colony01:1651000463": [
+      [
+        "500079",
+        "1651000460"
+      ]
+    ],
+    "Colony01:1651000465": [
+      [
+        "500079",
+        "1651000460"
+      ]
+    ],
+    "Colony01:1651000467": [
+      [
+        "500079",
+        "1651000460"
+      ]
+    ],
+    "Colony01:1651000469": [
+      [
+        "500079",
+        "1651000460"
+      ]
+    ],
+    "Colony01:1651000471": [
+      [
+        "500079",
+        "1651000460"
+      ]
+    ],
+    "Colony01:1651000506": [
+      [
+        "5466",
+        "1651000511"
+      ]
+    ],
+    "Colony01:1651000508": [
+      [
+        "5466",
+        "1651000511"
+      ]
+    ],
+    "Colony01:1651000511": [],
+    "Colony01:1651000512": [],
+    "Colony01:1651000513": [
+      [
+        "5466",
+        "1651000511"
+      ]
+    ],
+    "Colony01:1651000520": [
+      [
+        "500079",
+        "1651000512"
+      ]
+    ],
+    "Colony01:1651000521": [
+      [
+        "500079",
+        "1651000512"
+      ]
+    ],
+    "Colony01:1651000522": [
+      [
+        "500079",
+        "1651000512"
+      ]
+    ],
+    "Moderate:1651000210": [
+      [
+        "25000190",
+        "1651000371"
+      ]
+    ],
+    "Moderate:1651000350": [
+      [
+        "500447"
+      ],
+      [
+        "500094"
+      ]
+    ],
+    "Moderate:1651000352": [
+      [
+        "25000190",
+        "1651000371"
+      ],
+      [
+        "500094"
+      ]
+    ],
+    "Moderate:1651000355": [
+      [
+        "25000190",
+        "1651000371"
+      ],
+      [
+        "500094"
+      ]
+    ],
+    "Moderate:1651000358": [
+      [
+        "25000190",
+        "1651000371"
+      ],
+      [
+        "500094"
+      ]
+    ],
+    "Moderate:1651000371": [],
+    "Moderate:1651000380": [
+      [
+        "25000190"
+      ],
+      [
+        "500943"
+      ]
+    ],
+    "Moderate:1651000382": [
+      [
+        "25000190"
+      ],
+      [
+        "500943"
+      ]
+    ],
+    "Moderate:1651000460": [],
+    "Moderate:1651000461": [
+      [
+        "500069",
+        "1651000460"
+      ]
+    ],
+    "Moderate:1651000463": [
+      [
+        "500069",
+        "1651000460"
+      ]
+    ],
+    "Moderate:1651000465": [
+      [
+        "500069",
+        "1651000460"
+      ]
+    ],
+    "Moderate:1651000467": [
+      [
+        "500069",
+        "1651000460"
+      ]
+    ],
+    "Moderate:1651000469": [
+      [
+        "500069",
+        "1651000460"
+      ]
+    ],
+    "Moderate:1651000471": [
+      [
+        "500069",
+        "1651000460"
+      ]
+    ],
+    "Moderate:1651000505": [
+      [
+        "25000191",
+        "1651000510"
+      ]
+    ],
+    "Moderate:1651000507": [
+      [
+        "25000191",
+        "1651000510"
+      ]
+    ],
+    "Moderate:1651000509": [
+      [
+        "25000191",
+        "1651000510"
+      ]
+    ],
+    "Moderate:1651000510": [],
+    "Moderate:1651000512": [],
+    "Moderate:1651000520": [
+      [
+        "500069",
+        "1651000512"
+      ]
+    ],
+    "Moderate:1651000521": [
+      [
+        "500069",
+        "1651000512"
+      ]
+    ],
+    "Moderate:1651000522": [
+      [
+        "500069",
+        "1651000512"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {
+      "Africa": {
+        "added": [
+          "1651000461",
+          "1651000463",
+          "1651000465",
+          "1651000467",
+          "1651000469",
+          "1651000471",
+          "1651000520",
+          "1651000521",
+          "1651000522"
+        ],
+        "categories_attached": [
+          "1651000460",
+          "1651000512"
+        ],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Colony01": {
+        "added": [
+          "1651000461",
+          "1651000463",
+          "1651000465",
+          "1651000467",
+          "1651000469",
+          "1651000471",
+          "1651000520",
+          "1651000521",
+          "1651000522"
+        ],
+        "categories_attached": [
+          "1651000460",
+          "1651000512"
+        ],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Moderate": {
+        "added": [
+          "1651000461",
+          "1651000463",
+          "1651000465",
+          "1651000467",
+          "1651000469",
+          "1651000471",
+          "1651000520",
+          "1651000521",
+          "1651000522"
+        ],
+        "categories_attached": [
+          "1651000460",
+          "1651000512"
+        ],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    },
+    "regions": {
+      "Africa": {
+        "added": [
+          "1651000461",
+          "1651000463",
+          "1651000465",
+          "1651000467",
+          "1651000469",
+          "1651000471",
+          "1651000520",
+          "1651000521",
+          "1651000522"
+        ],
+        "categories_attached": [
+          "1651000460",
+          "1651000512"
+        ],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Colony01": {
+        "added": [
+          "1651000212",
+          "1651000350",
+          "1651000354",
+          "1651000357",
+          "1651000370",
+          "1651000381",
+          "1651000506",
+          "1651000508",
+          "1651000513"
+        ],
+        "categories_attached": [
+          "1651000372",
+          "1651000511"
+        ],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Moderate": {
+        "added": [
+          "1651000210",
+          "1651000350",
+          "1651000352",
+          "1651000355",
+          "1651000358",
+          "1651000380",
+          "1651000382",
+          "1651000505",
+          "1651000507",
+          "1651000509"
+        ],
+        "categories_attached": [
+          "1651000371",
+          "1651000510"
+        ],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [],
+  "content_hash": "3b6ee1d3312aee6cda40425a2570b929fa91732a45d5d5256562a072cd7e81f3",
+  "mod_id": "war_effort",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1651000500"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/harbor.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "war_effort"
+    },
+    {
+      "affected_guids": [
+        "1651000501"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/harbor.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "war_effort"
+    },
+    {
+      "affected_guids": [
+        "1651000502"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/harbor.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "war_effort"
+    },
+    {
+      "affected_guids": [
+        "1651000503"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/harbor.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "war_effort"
+    },
+    {
+      "affected_guids": [
+        "1651000505",
+        "1651000507",
+        "1651000509",
+        "1651000510"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/harbor.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "war_effort"
+    },
+    {
+      "affected_guids": [
+        "1651000510"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/harbor.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500953']",
+      "type": "addnextsibling",
+      "unit_id": "war_effort"
+    },
+    {
+      "affected_guids": [
+        "1651000510"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/harbor.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010522']",
+      "type": "addprevsibling",
+      "unit_id": "war_effort"
+    },
+    {
+      "affected_guids": [
+        "1651000505"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/harbor.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "war_effort"
+    },
+    {
+      "affected_guids": [
+        "1651000506",
+        "1651000508",
+        "1651000511",
+        "1651000513"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/harbor.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "war_effort"
+    },
+    {
+      "affected_guids": [
+        "1651000511"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/harbor.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='7301']",
+      "type": "addnextsibling",
+      "unit_id": "war_effort"
+    },
+    {
+      "affected_guids": [
+        "1651000511"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/harbor.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='4797']",
+      "type": "addnextsibling",
+      "unit_id": "war_effort"
+    },
+    {
+      "affected_guids": [
+        "1651000506"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/harbor.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "war_effort"
+    },
+    {
+      "affected_guids": [
+        "1651000507"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/harbor.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "war_effort"
+    },
+    {
+      "affected_guids": [
+        "1651000508"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/harbor.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "war_effort"
+    },
+    {
+      "affected_guids": [
+        "1651000509"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/harbor.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "war_effort"
+    },
+    {
+      "affected_guids": [
+        "1651000513"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/harbor.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "war_effort"
+    },
+    {
+      "affected_guids": [
+        "1651000512",
+        "1651000520",
+        "1651000521",
+        "1651000522"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/harbor.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "war_effort"
+    },
+    {
+      "affected_guids": [
+        "1651000512"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/harbor.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='4751']",
+      "type": "addnextsibling",
+      "unit_id": "war_effort"
+    },
+    {
+      "affected_guids": [
+        "1651000512"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/harbor.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500156']",
+      "type": "addnextsibling",
+      "unit_id": "war_effort"
+    },
+    {
+      "affected_guids": [
+        "1651000512"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/harbor.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='4751']",
+      "type": "addnextsibling",
+      "unit_id": "war_effort"
+    },
+    {
+      "affected_guids": [
+        "1651000512"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/harbor.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500157']",
+      "type": "addnextsibling",
+      "unit_id": "war_effort"
+    },
+    {
+      "affected_guids": [
+        "1651000512"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/harbor.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='130700']",
+      "type": "addnextsibling",
+      "unit_id": "war_effort"
+    },
+    {
+      "affected_guids": [
+        "1651000200"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "war_effort"
+    },
+    {
+      "affected_guids": [
+        "1651000201"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "war_effort"
+    },
+    {
+      "affected_guids": [
+        "1651000203"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "war_effort"
+    },
+    {
+      "affected_guids": [
+        "1651000207"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "war_effort"
+    },
+    {
+      "affected_guids": [
+        "1651000202"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "war_effort"
+    },
+    {
+      "affected_guids": [
+        "1651000204"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "war_effort"
+    },
+    {
+      "affected_guids": [
+        "1651000205"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "war_effort"
+    },
+    {
+      "affected_guids": [
+        "1651000206"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "war_effort"
+    },
+    {
+      "affected_guids": [
+        "1651000230"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "war_effort"
+    },
+    {
+      "affected_guids": [
+        "1651000210"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "war_effort"
+    },
+    {
+      "affected_guids": [
+        "1651000212"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "war_effort"
+    },
+    {
+      "affected_guids": [
+        "1651000350"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "war_effort"
+    },
+    {
+      "affected_guids": [
+        "1651000350"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010364']",
+      "type": "addnextsibling",
+      "unit_id": "war_effort"
+    },
+    {
+      "affected_guids": [
+        "1651000350"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010364']",
+      "type": "addnextsibling",
+      "unit_id": "war_effort"
+    },
+    {
+      "affected_guids": [
+        "1651000350"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='6117']",
+      "type": "addnextsibling",
+      "unit_id": "war_effort"
+    },
+    {
+      "affected_guids": [
+        "1651000350"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='101259']",
+      "type": "addnextsibling",
+      "unit_id": "war_effort"
+    },
+    {
+      "affected_guids": [
+        "1651000360"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "war_effort"
+    },
+    {
+      "affected_guids": [
+        "1651000362"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "war_effort"
+    },
+    {
+      "affected_guids": [
+        "1010267",
+        "1010297",
+        "1010304",
+        "1010305",
+        "1651000360",
+        "1651000380"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "war_effort"
+    },
+    {
+      "affected_guids": [
+        "101272",
+        "1010297",
+        "1010304",
+        "1010305",
+        "1651000362",
+        "1651000381"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "war_effort"
+    },
+    {
+      "affected_guids": [
+        "1651000363"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "war_effort"
+    },
+    {
+      "affected_guids": [
+        "1010266",
+        "1010297",
+        "1010304",
+        "1010305",
+        "1651000363",
+        "1651000382"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "war_effort"
+    },
+    {
+      "affected_guids": [
+        "1651000210",
+        "1651000352",
+        "1651000355",
+        "1651000358",
+        "1651000371"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "war_effort"
+    },
+    {
+      "affected_guids": [
+        "1651000212",
+        "1651000354",
+        "1651000357",
+        "1651000370",
+        "1651000372"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "war_effort"
+    },
+    {
+      "affected_guids": [
+        "1651000352"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "war_effort"
+    },
+    {
+      "affected_guids": [
+        "1651000354"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "war_effort"
+    },
+    {
+      "affected_guids": [
+        "1651000355"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "war_effort"
+    },
+    {
+      "affected_guids": [
+        "1651000357"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "war_effort"
+    },
+    {
+      "affected_guids": [
+        "1651000358"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "war_effort"
+    },
+    {
+      "affected_guids": [
+        "1651000370"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "war_effort"
+    },
+    {
+      "affected_guids": [
+        "1651000380",
+        "1651000382"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building = '500145']",
+      "type": "addnextsibling",
+      "unit_id": "war_effort"
+    },
+    {
+      "affected_guids": [
+        "1651000380",
+        "1651000382"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building = '500145']",
+      "type": "addnextsibling",
+      "unit_id": "war_effort"
+    },
+    {
+      "affected_guids": [
+        "1651000371"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building = '500145']",
+      "type": "addnextsibling",
+      "unit_id": "war_effort"
+    },
+    {
+      "affected_guids": [
+        "1651000352",
+        "1651000355",
+        "1651000358"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building = '1010360']",
+      "type": "addnextsibling",
+      "unit_id": "war_effort"
+    },
+    {
+      "affected_guids": [
+        "1651000381"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building = '500912']",
+      "type": "addnextsibling",
+      "unit_id": "war_effort"
+    },
+    {
+      "affected_guids": [
+        "1651000381"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building = '500910']",
+      "type": "addnextsibling",
+      "unit_id": "war_effort"
+    },
+    {
+      "affected_guids": [
+        "1651000372"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building = '500916']",
+      "type": "addnextsibling",
+      "unit_id": "war_effort"
+    },
+    {
+      "affected_guids": [
+        "1651000354",
+        "1651000357",
+        "1651000370"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building = '101258']",
+      "type": "addnextsibling",
+      "unit_id": "war_effort"
+    },
+    {
+      "affected_guids": [
+        "1742100209"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building = '500505']",
+      "type": "addnextsibling",
+      "unit_id": "war_effort"
+    },
+    {
+      "affected_guids": [
+        "1742100209"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building = '500505']",
+      "type": "addnextsibling",
+      "unit_id": "war_effort"
+    },
+    {
+      "affected_guids": [
+        "1651000460"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='4751']",
+      "type": "addnextsibling",
+      "unit_id": "war_effort"
+    },
+    {
+      "affected_guids": [
+        "1651000460"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='501496']",
+      "type": "addnextsibling",
+      "unit_id": "war_effort"
+    },
+    {
+      "affected_guids": [
+        "1651000460"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='4751']",
+      "type": "addnextsibling",
+      "unit_id": "war_effort"
+    },
+    {
+      "affected_guids": [
+        "1651000460"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='8536']",
+      "type": "addnextsibling",
+      "unit_id": "war_effort"
+    },
+    {
+      "affected_guids": [
+        "1651000460"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='130700']",
+      "type": "addnextsibling",
+      "unit_id": "war_effort"
+    },
+    {
+      "affected_guids": [
+        "1651000460",
+        "1651000461",
+        "1651000463",
+        "1651000465",
+        "1651000467",
+        "1651000469",
+        "1651000471"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "war_effort"
+    }
+  ],
+  "ornament_regions": {
+    "Africa": [
+      "1651000460",
+      "1651000461",
+      "1651000463",
+      "1651000465",
+      "1651000467",
+      "1651000469",
+      "1651000471",
+      "1651000512",
+      "1651000520",
+      "1651000521",
+      "1651000522"
+    ],
+    "Colony01": [
+      "1651000460",
+      "1651000461",
+      "1651000463",
+      "1651000465",
+      "1651000467",
+      "1651000469",
+      "1651000471",
+      "1651000512",
+      "1651000520",
+      "1651000521",
+      "1651000522"
+    ],
+    "Moderate": [
+      "1651000460",
+      "1651000461",
+      "1651000463",
+      "1651000465",
+      "1651000467",
+      "1651000469",
+      "1651000471",
+      "1651000512",
+      "1651000520",
+      "1651000521",
+      "1651000522"
+    ]
+  },
+  "outcome": "applied",
+  "provenance": {
+    "1651000350": "data/config/export/main/asset/assets.xml",
+    "1651000352": "data/config/export/main/asset/assets.xml",
+    "1651000354": "data/config/export/main/asset/assets.xml",
+    "1651000355": "data/config/export/main/asset/assets.xml",
+    "1651000357": "data/config/export/main/asset/assets.xml",
+    "1651000358": "data/config/export/main/asset/assets.xml",
+    "1651000370": "data/config/export/main/asset/assets.xml",
+    "1651000380": "data/config/export/main/asset/assets.xml",
+    "1651000381": "data/config/export/main/asset/assets.xml",
+    "1651000382": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Africa": [
+      "1651000460",
+      "1651000461",
+      "1651000463",
+      "1651000465",
+      "1651000467",
+      "1651000469",
+      "1651000471",
+      "1651000512",
+      "1651000520",
+      "1651000521",
+      "1651000522"
+    ],
+    "Colony01": [
+      "1651000212",
+      "1651000350",
+      "1651000354",
+      "1651000357",
+      "1651000370",
+      "1651000372",
+      "1651000381",
+      "1651000506",
+      "1651000508",
+      "1651000511",
+      "1651000513"
+    ],
+    "Moderate": [
+      "1651000210",
+      "1651000350",
+      "1651000352",
+      "1651000355",
+      "1651000358",
+      "1651000371",
+      "1651000380",
+      "1651000382",
+      "1651000505",
+      "1651000507",
+      "1651000509",
+      "1651000510"
+    ]
+  },
+  "relpath": "war-effort",
+  "removed_entries": {},
+  "source_name": "War Effort",
+  "version": "1.1"
+}

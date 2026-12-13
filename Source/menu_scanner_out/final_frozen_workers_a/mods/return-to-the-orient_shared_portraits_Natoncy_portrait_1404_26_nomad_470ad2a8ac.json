@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "8ba69751041d931aec56e75109b49c1ed564876a7758fae71d821dd5178529aa",
+  "mod_id": "natoncy_player_portrait_1404_26_nomad",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "return-to-the-orient/shared_portraits/Natoncy_portrait_1404_26_nomad",
+  "removed_entries": {},
+  "source_name": "Player Portrait 1404: Nomad",
+  "version": "1.0.0"
+}

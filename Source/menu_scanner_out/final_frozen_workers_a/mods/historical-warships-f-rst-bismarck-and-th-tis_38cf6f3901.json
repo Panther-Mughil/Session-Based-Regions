@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "96af39fbef378ce22566ef23affdffd2b4e3bdc3dcec01bfd9da7461f12151d7",
+  "mod_id": "chris-historical-warships",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "historical-warships-f-rst-bismarck-and-th-tis",
+  "removed_entries": {},
+  "source_name": "Historical Warships: Thétis & Fürst Bismarck",
+  "version": "1.0.0"
+}

@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "361acd6d7089e9041f32ca13c1932c7dbd87b88217a2b63a70c1716b458ef466",
+  "mod_id": "Taludas_UnhideArtistaOilChain",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "fix-community-patch/shared/[Fix] Unhide Artista Oil",
+  "removed_entries": {},
+  "source_name": "Unhide Artista Oil Chain (Taludas)",
+  "version": "1.0.0"
+}

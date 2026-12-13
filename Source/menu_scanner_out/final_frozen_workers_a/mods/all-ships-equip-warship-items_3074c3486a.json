@@ -1,0 +1,31 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "a38bf369f6ed311333d6f37f62d6255450114493c531c026c9ca9b513475c526",
+  "mod_id": "all_ships_equip_warship_items",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 178,
+      "path": "//SocketAllocation[contains(.,'Tradeship')]",
+      "type": "add",
+      "unit_id": "all_ships_equip_warship_items"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "all-ships-equip-warship-items",
+  "removed_entries": {},
+  "source_name": "all-ships-equip-warship-items",
+  "version": "1.0.0"
+}

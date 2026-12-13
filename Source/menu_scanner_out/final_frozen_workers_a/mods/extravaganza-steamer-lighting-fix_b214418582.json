@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "c47d83a113ca6bece2a252efa79add07eb9ffcf8092c25ec17759e13ba6b80b3",
+  "mod_id": "Extravaganza_Steamer_fix",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "extravaganza-steamer-lighting-fix",
+  "removed_entries": {},
+  "source_name": "Extravaganza Steam fix",
+  "version": "1.0"
+}

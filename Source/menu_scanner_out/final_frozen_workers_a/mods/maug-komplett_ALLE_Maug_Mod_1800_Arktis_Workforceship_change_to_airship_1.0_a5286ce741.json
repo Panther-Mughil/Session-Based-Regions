@@ -1,0 +1,21 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": null,
+  "mod_id": "Maug_Mod_1800_Arktis_Workforceship_change_to_airship_1.0",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_inactive_duplicate",
+  "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit maug-komplett/ALLE/Maug_Mod_1800_Arktis_Workforceship_change_to_airship_1.0/mods/Maug_Mod_1800_Arktis_Workforceship_change_to_airship_1.0",
+  "regions": {},
+  "relpath": "maug-komplett/ALLE/Maug_Mod_1800_Arktis_Workforceship_change_to_airship_1.0",
+  "removed_entries": {},
+  "source_name": "Maug_Mod_1800_Arktis_Workforceship_change_to_airship_1.0",
+  "version": "0"
+}

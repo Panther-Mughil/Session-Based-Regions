@@ -1,0 +1,21 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": null,
+  "mod_id": "work_horse_stables",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_inactive_duplicate",
+  "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit work-horse-stables",
+  "regions": {},
+  "relpath": "military-attention-logistics-and-population/[Gameplay] Work Horse Stables",
+  "removed_entries": {},
+  "source_name": "Work Horse Stables",
+  "version": "1.5"
+}

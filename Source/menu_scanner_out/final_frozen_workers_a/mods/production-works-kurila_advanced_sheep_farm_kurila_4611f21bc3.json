@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "9aade82f899584582cdd81d3b7444eb80f7081555e42c120543ac70cb0fc3378",
+  "mod_id": "advanced_sheep_farm_kurila",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "production-works-kurila/advanced_sheep_farm_kurila",
+  "removed_entries": {},
+  "source_name": "Advanced Sheep Farm (Kurila)",
+  "version": "1.5"
+}

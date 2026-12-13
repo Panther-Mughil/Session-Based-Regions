@@ -1,0 +1,46 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "c75659e640f85476cc5d9255d4051d0477a0fcc555e9ca2d8fc21ef27f33f6a6",
+  "mod_id": "Skin_PirateShips",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1500001390",
+        "1500001391",
+        "1500001392",
+        "1500001393"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Skin_PirateShips"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Object/Skins/SkinList/Item[SkinAssetGuid='133400']",
+      "type": "addnextsibling",
+      "unit_id": "Skin_PirateShips"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "beta-diplomacy-and-sabotage-serp/subs/shared_Skin_PirateShips",
+  "removed_entries": {},
+  "source_name": "Skin_PirateShips",
+  "version": "1.0"
+}

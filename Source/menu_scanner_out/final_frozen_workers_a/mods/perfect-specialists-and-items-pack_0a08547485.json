@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "8f62aa6b6766118ef6bdc174f0016d16ea80d189b5506860e51a66ce1ccc086b",
+  "mod_id": "the_perfect_specialists_and_items_pack",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "perfect-specialists-and-items-pack",
+  "removed_entries": {},
+  "source_name": "The perfect specialists & items pack",
+  "version": "19.17"
+}

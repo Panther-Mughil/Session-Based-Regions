@@ -1,0 +1,82 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [],
+      "condition": "!//PopulationInputs/Item[Product='5385'] !//Values[Building/AssociatedRegions='Moderate']//FactoryInputs/Item[Product='5385'] //ConstructionCategory/BuildingList/Item[Building='1500302615']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//ConstructionCategory/BuildingList/Item[Building='1500302615']",
+      "type": "remove",
+      "unit_id": "mod_adjustments_ILTP_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!//PopulationInputs/Item[Product='1500010102'] !//FactoryInputs/Item[Product='1500010102'] //ConstructionCategory/BuildingList/Item[Building='1500302340']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//ConstructionCategory/BuildingList/Item[Building='1500302340']",
+      "type": "remove",
+      "unit_id": "mod_adjustments_ILTP_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!//PopulationInputs/Item[Product='1555000100'] !//FactoryInputs/Item[Product='1555000100'] //ConstructionCategory/BuildingList/Item[Building='1500302602']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//ConstructionCategory/BuildingList/Item[Building='1500302602']",
+      "type": "remove",
+      "unit_id": "mod_adjustments_ILTP_kurila"
+    }
+  ],
+  "content_hash": "9fe1047b12b65749f5e68ac62dcd50db8389799c88fac5ce61975e18643c153f",
+  "mod_id": "mod_adjustments_ILTP_kurila",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [],
+      "condition": "!//PopulationInputs/Item[Product='5385'] !//Values[Building/AssociatedRegions='Moderate']//FactoryInputs/Item[Product='5385'] //ConstructionCategory/BuildingList/Item[Building='1500302615']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//ConstructionCategory/BuildingList/Item[Building='1500302615']",
+      "type": "remove",
+      "unit_id": "mod_adjustments_ILTP_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!//PopulationInputs/Item[Product='1500010102'] !//FactoryInputs/Item[Product='1500010102'] //ConstructionCategory/BuildingList/Item[Building='1500302340']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//ConstructionCategory/BuildingList/Item[Building='1500302340']",
+      "type": "remove",
+      "unit_id": "mod_adjustments_ILTP_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!//PopulationInputs/Item[Product='1555000100'] !//FactoryInputs/Item[Product='1555000100'] //ConstructionCategory/BuildingList/Item[Building='1500302602']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//ConstructionCategory/BuildingList/Item[Building='1500302602']",
+      "type": "remove",
+      "unit_id": "mod_adjustments_ILTP_kurila"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "industrial-low-tier-production-kurila/mod_adjustments_ILTP_kurila",
+  "removed_entries": {},
+  "source_name": "Mod Adjustment (Kurila)",
+  "version": "1.2.1"
+}

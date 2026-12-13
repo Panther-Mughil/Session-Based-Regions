@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "ab7838ae881050d120adbebe44d4edeaff98f8bfe80a83ae34e882b23a8e4495",
+  "mod_id": "[Boost] Population Density x2.0",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "captain/[Boost] Population Density x2.0",
+  "removed_entries": {},
+  "source_name": "[Boost] Population Density x2.0",
+  "version": "0"
+}

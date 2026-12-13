@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "3ee12cd6cc0763d6639f7005c374768b3006869787d2373f943b26077c1483cb",
+  "mod_id": "DisplayBuffsFromOthers_Serp",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "display-buffs-from-others-serp",
+  "removed_entries": {},
+  "source_name": "Display Buffs from Others (Serp)",
+  "version": "1.001"
+}

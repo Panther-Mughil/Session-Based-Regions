@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "7e0a31f7f06fb4e90eef308b7fd341e0d8871e07c3d8de5b800b29f4d7d824d6",
+  "mod_id": "additional_boiler_kurila",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "kurilas-modlist/[Addon] Extended Arctic (Kurila)/additional_boiler_kurila",
+  "removed_entries": {},
+  "source_name": "Arctic Additional Boiler (Kurila)",
+  "version": "1.2"
+}

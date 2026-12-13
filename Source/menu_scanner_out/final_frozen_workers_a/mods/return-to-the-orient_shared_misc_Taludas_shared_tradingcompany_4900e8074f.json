@@ -1,0 +1,100 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "b0e8528763783b59d6459e851e3bedf5b7051da2653bbeb634c7201fffbe5ed0",
+  "mod_id": "Taludas_shared_tradingcompany",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1500040200",
+        "1500040201",
+        "1500040204",
+        "1500040205",
+        "1500040208",
+        "1500040209",
+        "1999005376",
+        "1999005377",
+        "1999005378",
+        "1999005379",
+        "1999005380",
+        "1999005381",
+        "1999005382",
+        "1999005384",
+        "1999005385"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_shared_tradingcompany"
+    },
+    {
+      "affected_guids": [
+        "14443044",
+        "1999005376",
+        "1999005377",
+        "1999005378",
+        "1999005379",
+        "1999005380",
+        "1999005381",
+        "1999005382",
+        "1999005385",
+        "1999010500",
+        "1999010501"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_shared_tradingcompany"
+    },
+    {
+      "affected_guids": [
+        "1500040200",
+        "1500040201",
+        "1500040202",
+        "1500040204",
+        "1500040205",
+        "1500040206",
+        "1500040208",
+        "1500040209",
+        "1500040210",
+        "1999005376",
+        "1999005377",
+        "1999005378",
+        "1999005379",
+        "1999005380",
+        "1999005381",
+        "1999005382",
+        "1999005384",
+        "1999005385",
+        "1999005388",
+        "1999005648"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_shared_tradingcompany"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "return-to-the-orient/shared_misc/Taludas_shared_tradingcompany",
+  "removed_entries": {},
+  "source_name": "shared_tradingcompany_taludas (Taludas)",
+  "version": "2.0"
+}

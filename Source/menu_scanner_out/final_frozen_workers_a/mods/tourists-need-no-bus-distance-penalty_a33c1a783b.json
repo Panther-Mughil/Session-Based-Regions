@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "3e455d22a652ebcdba684be33fb02c4d041bb57476833bcf0dd78d68eadc0623",
+  "mod_id": "Tourists_Need_No_Bus_Distance_Penalty",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "tourists-need-no-bus-distance-penalty",
+  "removed_entries": {},
+  "source_name": "Tourists Need No Bus Distance Penalty",
+  "version": "1.0"
+}

@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "918879010f51927eecef95ddb5801cb17da206e6fb0b03c6caaa6efecb42571d",
+  "mod_id": "Quests_Yield_More_Money_Serp",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "bt-quests-yield-more-money-serp",
+  "removed_entries": {},
+  "source_name": "BT Quests Yield More Money (Serp)",
+  "version": "1.012"
+}

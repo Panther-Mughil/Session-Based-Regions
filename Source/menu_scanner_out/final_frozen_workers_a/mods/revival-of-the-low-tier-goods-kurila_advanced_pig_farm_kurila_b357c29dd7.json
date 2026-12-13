@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "3cd4d741c3a027d99399c7331937e50c7af9ba39da1a040efb9331f3453e7875",
+  "mod_id": "advanced_pig_farm_kurila",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "revival-of-the-low-tier-goods-kurila/advanced_pig_farm_kurila",
+  "removed_entries": {},
+  "source_name": "Advanced Pig Farm (Kurila)",
+  "version": "1.3.2"
+}

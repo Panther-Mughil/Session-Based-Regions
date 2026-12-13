@@ -1,0 +1,21 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "no_assets_xml",
+  "mod_id": "turkce-ceviri",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_no_assets_xml",
+  "provenance": {},
+  "reason": "No loader assets.xml found",
+  "regions": {},
+  "relpath": "turkish-localization-turkish-language-t-rk-e",
+  "removed_entries": {},
+  "source_name": "Turkce Ceviri / Turkish Translation",
+  "version": "1.0.0"
+}

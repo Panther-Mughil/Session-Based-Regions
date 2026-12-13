@@ -1,0 +1,242 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Arctic": {
+        "added": [],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [
+          {
+            "guid": "8857102",
+            "parents_added": [
+              "116343"
+            ],
+            "parents_removed": [
+              "116344"
+            ]
+          }
+        ],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [
+        "8857100"
+      ],
+      "condition": "@8857100",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "arctic_heater_upgrade_kurila"
+    },
+    {
+      "affected_guids": [
+        "8857102"
+      ],
+      "condition": "@8857100",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='8857102']",
+      "type": "remove",
+      "unit_id": "arctic_heater_upgrade_kurila"
+    },
+    {
+      "affected_guids": [
+        "8857102"
+      ],
+      "condition": "@8857100",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='112856']",
+      "type": "addnextsibling",
+      "unit_id": "arctic_heater_upgrade_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@8857100",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "arctic_heater_upgrade_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#item_sockets_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "arctic_heater_upgrade_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#item_sockets_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "arctic_heater_upgrade_kurila"
+    }
+  ],
+  "content_hash": "d7c8eff78128caebf54d833ffd76cf921fd1f050894f82b8364b2e24d9bb5c5b",
+  "mod_id": "arctic_heater_upgrade_kurila",
+  "moved_entries": {
+    "Arctic": [
+      {
+        "guid": "8857102",
+        "parents_added": [
+          "116343"
+        ],
+        "parents_removed": [
+          "116344"
+        ]
+      }
+    ]
+  },
+  "operations": [
+    {
+      "affected_guids": [
+        "1500300090",
+        "1500300091",
+        "1500302399",
+        "1500302400",
+        "1500302401",
+        "1500302402",
+        "1500302403",
+        "1500302404",
+        "1500302405",
+        "1500302406"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "arctic_heater_upgrade_kurila"
+    },
+    {
+      "affected_guids": [
+        "114751",
+        "1500302399"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "arctic_heater_upgrade_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302406"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//ItemEffectTargetPool/EffectTargetGUIDs[Item/GUID='114751']",
+      "type": "add",
+      "unit_id": "arctic_heater_upgrade_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "arctic_heater_upgrade_kurila"
+    },
+    {
+      "affected_guids": [
+        "8857100"
+      ],
+      "condition": "@8857100",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "arctic_heater_upgrade_kurila"
+    },
+    {
+      "affected_guids": [
+        "8857102"
+      ],
+      "condition": "@8857100",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='8857102']",
+      "type": "remove",
+      "unit_id": "arctic_heater_upgrade_kurila"
+    },
+    {
+      "affected_guids": [
+        "8857102"
+      ],
+      "condition": "@8857100",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='112856']",
+      "type": "addnextsibling",
+      "unit_id": "arctic_heater_upgrade_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@8857100",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "arctic_heater_upgrade_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#item_sockets_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "arctic_heater_upgrade_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#item_sockets_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "arctic_heater_upgrade_kurila"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {},
+  "regions": {
+    "Arctic": []
+  },
+  "relpath": "extended-arctic-kurila/arctic_heater_upgrade_kurila",
+  "removed_entries": {},
+  "source_name": "Arctic Heater Upgrade (Kurila)",
+  "version": "1.1.2"
+}

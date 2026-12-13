@@ -1,0 +1,106 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [
+        "1957008201"
+      ],
+      "condition": "!#Tisogno_FunnyShips",
+      "conditional": true,
+      "file": "data/config/export/main/asset/nautilus_base.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Tisogno_FindingNautilus"
+    }
+  ],
+  "content_hash": "fbe7243f097cc5a63dd0a70224f193184a8ee3d3d653dfa60a6654958f606dc8",
+  "mod_id": "Tisogno_FindingNautilus",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1957008201"
+      ],
+      "condition": "!#Tisogno_FunnyShips",
+      "conditional": true,
+      "file": "data/config/export/main/asset/nautilus_base.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Tisogno_FindingNautilus"
+    },
+    {
+      "affected_guids": [
+        "1957008203"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/nautilus_base.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Tisogno_FindingNautilus"
+    },
+    {
+      "affected_guids": [
+        "1957008210",
+        "1957008230",
+        "1957008250",
+        "1957008270",
+        "1957008290",
+        "1957008291",
+        "1957008310",
+        "1957008330"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/nautilus_quests.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Tisogno_FindingNautilus"
+    },
+    {
+      "affected_guids": [
+        "1957008211",
+        "1957008331"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/nautilus_quests.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Tisogno_FindingNautilus"
+    },
+    {
+      "affected_guids": [
+        "1957008391",
+        "1957008392",
+        "1957008394",
+        "1957008398",
+        "1957008399"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/nautilus_triggers.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Tisogno_FindingNautilus"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "finding-nautilus",
+  "removed_entries": {},
+  "source_name": "Finding Nautilus (Tisogno)",
+  "version": "1.3.0"
+}

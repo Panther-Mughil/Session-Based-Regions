@@ -1,0 +1,142 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [],
+      "condition": "/Values/PublicService",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/PublicService",
+      "type": "merge",
+      "unit_id": "hadleys-reichweiten-kapazitaeten-75"
+    },
+    {
+      "affected_guids": [],
+      "condition": "/Values/PublicService",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/PublicService",
+      "type": "merge",
+      "unit_id": "hadleys-reichweiten-kapazitaeten-75"
+    },
+    {
+      "affected_guids": [],
+      "condition": "/Values/Market",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "hadleys-reichweiten-kapazitaeten-75"
+    },
+    {
+      "affected_guids": [],
+      "condition": "/Values/Market",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "hadleys-reichweiten-kapazitaeten-75"
+    },
+    {
+      "affected_guids": [],
+      "condition": "/Values/Market",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "hadleys-reichweiten-kapazitaeten-75"
+    },
+    {
+      "affected_guids": [],
+      "condition": "/Values/Market",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "hadleys-reichweiten-kapazitaeten-75"
+    }
+  ],
+  "content_hash": "ce679caf7affe698d2486f8f7b95ca7f5c0c41b84df70d32a43c4e359b5d32f5",
+  "mod_id": "hadleys-reichweiten-kapazitaeten-75",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [],
+      "condition": "/Values/PublicService",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/PublicService",
+      "type": "merge",
+      "unit_id": "hadleys-reichweiten-kapazitaeten-75"
+    },
+    {
+      "affected_guids": [],
+      "condition": "/Values/PublicService",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/PublicService",
+      "type": "merge",
+      "unit_id": "hadleys-reichweiten-kapazitaeten-75"
+    },
+    {
+      "affected_guids": [],
+      "condition": "/Values/Market",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "hadleys-reichweiten-kapazitaeten-75"
+    },
+    {
+      "affected_guids": [],
+      "condition": "/Values/Market",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "hadleys-reichweiten-kapazitaeten-75"
+    },
+    {
+      "affected_guids": [],
+      "condition": "/Values/Market",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "hadleys-reichweiten-kapazitaeten-75"
+    },
+    {
+      "affected_guids": [],
+      "condition": "/Values/Market",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "hadleys-reichweiten-kapazitaeten-75"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "hadleys-reichweiten-vanilla",
+  "removed_entries": {},
+  "source_name": "[Hadleys] Ranges and Capacities",
+  "version": "1.1.1"
+}

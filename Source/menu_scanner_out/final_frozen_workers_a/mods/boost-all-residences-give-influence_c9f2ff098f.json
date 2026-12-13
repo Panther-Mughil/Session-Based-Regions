@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "e2612516c17f3f73afb6e14c60371182f3755d639eaf61197cf731b48faccf8c",
+  "mod_id": "All Residences give Influence",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "boost-all-residences-give-influence",
+  "removed_entries": {},
+  "source_name": "All Residences give Influence",
+  "version": "1.0"
+}

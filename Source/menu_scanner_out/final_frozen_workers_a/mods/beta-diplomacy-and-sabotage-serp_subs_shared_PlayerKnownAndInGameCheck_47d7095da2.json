@@ -1,0 +1,33 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "a0d4f81f9ae713e7d84e9740fa7ae8119e480b19e00a126d040ba6ae6ef06102",
+  "mod_id": "shared_PlayerKnownAndInGameCheck_Serp",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1500003868"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "shared_PlayerKnownAndInGameCheck_Serp"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "beta-diplomacy-and-sabotage-serp/subs/shared_PlayerKnownAndInGameCheck",
+  "removed_entries": {},
+  "source_name": "PlayerKnownAndInGameCheck",
+  "version": "1.02"
+}

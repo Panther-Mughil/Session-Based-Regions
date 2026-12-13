@@ -1,0 +1,878 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [],
+      "condition": "@1500300848",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/RecipeList/Recipes",
+      "type": "add",
+      "unit_id": "woodworking_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500300849",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/RecipeList/Recipes",
+      "type": "add",
+      "unit_id": "woodworking_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500300845",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/Recipe/RecipeIngredientUIData",
+      "type": "add",
+      "unit_id": "woodworking_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500300845",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "woodworking_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500300845",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "woodworking_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500300845",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/Standard/IconFilename",
+      "type": "replace",
+      "unit_id": "woodworking_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500301000",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Standard/IconFilename",
+      "type": "replace",
+      "unit_id": "woodworking_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1404423025",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "woodworking_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1500301325",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "woodworking_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1404423026",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "woodworking_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1500302220",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "woodworking_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500301325"
+      ],
+      "condition": "!#disable_production_works_kurila @1500301336",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1",
+      "type": "add",
+      "unit_id": "woodworking_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #jakob_alternative_needs",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "woodworking_kurila"
+    },
+    {
+      "affected_guids": [
+        "100451",
+        "1010266"
+      ],
+      "condition": "!#disable_production_works_kurila @1500301002",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item/Tier2/Item[Building='1010266']",
+      "type": "replace",
+      "unit_id": "woodworking_kurila"
+    },
+    {
+      "affected_guids": [
+        "135088",
+        "1500301320"
+      ],
+      "condition": "!#disable_production_works_kurila @1500301002",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item/Tier2/Item[Building='135088']",
+      "type": "replace",
+      "unit_id": "woodworking_kurila"
+    },
+    {
+      "affected_guids": [
+        "122963",
+        "1500301290"
+      ],
+      "condition": "!#disable_production_works_kurila @1500301002",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item/Tier2/Item[Building='122963']",
+      "type": "replace",
+      "unit_id": "woodworking_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #military_attention",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "woodworking_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #military_attention @1742101001",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "woodworking_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #military_attention /Values/FactoryBase/FactoryInputs/Item[Product='1742100293']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/FactoryBase/FactoryOutputs/Item/Amount",
+      "type": "replace",
+      "unit_id": "woodworking_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #music_to_my_ears",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/FactoryBase/FactoryInputs/Item[Product='120008']/Product",
+      "type": "replace",
+      "unit_id": "woodworking_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #music_to_my_ears",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/FactoryBase/FactoryInputs/Item[Product='135087']/Product",
+      "type": "replace",
+      "unit_id": "woodworking_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #RickyTaludas_OWHacienda",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/FactoryBase/FactoryInputs/Item[1]",
+      "type": "addprevsibling",
+      "unit_id": "woodworking_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #RickyTaludas_OWHacienda",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/FactoryBase/FactoryInputs/Item[Product='120008']/Product",
+      "type": "replace",
+      "unit_id": "woodworking_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #RickyTaludas_OWHacienda",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/FactoryBase/FactoryInputs/Item[Product='120008']/Product",
+      "type": "replace",
+      "unit_id": "woodworking_kurila"
+    },
+    {
+      "affected_guids": [
+        "100451",
+        "1010266"
+      ],
+      "condition": "!#disable_production_works_kurila #RickyTaludas_OWHacienda",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item/Tier2/Item[Building='1010266']",
+      "type": "addprevsibling",
+      "unit_id": "woodworking_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1404423027",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "woodworking_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1500301327",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "woodworking_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1404423026",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "woodworking_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1500302221",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "woodworking_kurila"
+    },
+    {
+      "affected_guids": [
+        "1404423027",
+        "1500302221"
+      ],
+      "condition": "!#disable_production_works_kurila @1500300010",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item/Tier2/Item[Building='101261']",
+      "type": "replace",
+      "unit_id": "woodworking_kurila"
+    },
+    {
+      "affected_guids": [
+        "1404423027",
+        "1500302221"
+      ],
+      "condition": "!#disable_production_works_kurila @1500010704",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item[Building='101260']",
+      "type": "replace",
+      "unit_id": "woodworking_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1500010701",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/FactoryBase/FactoryInputs/Item[Product='120008']/Product",
+      "type": "replace",
+      "unit_id": "woodworking_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1500010701",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Object/Variations/Item/Filename",
+      "type": "replace",
+      "unit_id": "woodworking_kurila"
+    },
+    {
+      "affected_guids": [
+        "1441234",
+        "1441236"
+      ],
+      "condition": "!#disable_production_works_kurila @1445077",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item[Building='1441234']",
+      "type": "replace",
+      "unit_id": "woodworking_kurila"
+    },
+    {
+      "affected_guids": [
+        "1441234",
+        "1441236"
+      ],
+      "condition": "!#disable_production_works_kurila @1445053",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item[Building='1441234']",
+      "type": "replace",
+      "unit_id": "woodworking_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1500303232",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "woodworking_kurila"
+    }
+  ],
+  "content_hash": "80b5df3b8204ca5012f870e24380875a15c3eb5721ee17b93e62fb33f56c91e2",
+  "mod_id": "woodworking_kurila",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1500301299"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "woodworking_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500301300",
+        "1500301301"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "woodworking_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500301302",
+        "1500301303"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "woodworking_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500301307",
+        "1500301309",
+        "1500301310",
+        "1500301311",
+        "1500301312",
+        "1500301313",
+        "1500301314"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "woodworking_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500301315",
+        "1500301316",
+        "1500301317",
+        "1500301318",
+        "1500301337",
+        "1500302228",
+        "1500302229"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "woodworking_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500300848",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/RecipeList/Recipes",
+      "type": "add",
+      "unit_id": "woodworking_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500300849",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/RecipeList/Recipes",
+      "type": "add",
+      "unit_id": "woodworking_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500300845",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/Recipe/RecipeIngredientUIData",
+      "type": "add",
+      "unit_id": "woodworking_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500300845",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "woodworking_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500300845",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "woodworking_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "woodworking_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500300845",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/Standard/IconFilename",
+      "type": "replace",
+      "unit_id": "woodworking_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500301000",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Standard/IconFilename",
+      "type": "replace",
+      "unit_id": "woodworking_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1404423025",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "woodworking_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1500301325",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "woodworking_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1404423026",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "woodworking_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1500302220",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "woodworking_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500301325"
+      ],
+      "condition": "!#disable_production_works_kurila @1500301336",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1",
+      "type": "add",
+      "unit_id": "woodworking_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #jakob_alternative_needs",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "woodworking_kurila"
+    },
+    {
+      "affected_guids": [
+        "100451",
+        "1010266"
+      ],
+      "condition": "!#disable_production_works_kurila @1500301002",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item/Tier2/Item[Building='1010266']",
+      "type": "replace",
+      "unit_id": "woodworking_kurila"
+    },
+    {
+      "affected_guids": [
+        "135088",
+        "1500301320"
+      ],
+      "condition": "!#disable_production_works_kurila @1500301002",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item/Tier2/Item[Building='135088']",
+      "type": "replace",
+      "unit_id": "woodworking_kurila"
+    },
+    {
+      "affected_guids": [
+        "122963",
+        "1500301290"
+      ],
+      "condition": "!#disable_production_works_kurila @1500301002",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item/Tier2/Item[Building='122963']",
+      "type": "replace",
+      "unit_id": "woodworking_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #military_attention",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "woodworking_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #military_attention @1742101001",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "woodworking_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #military_attention /Values/FactoryBase/FactoryInputs/Item[Product='1742100293']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/FactoryBase/FactoryOutputs/Item/Amount",
+      "type": "replace",
+      "unit_id": "woodworking_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #music_to_my_ears",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/FactoryBase/FactoryInputs/Item[Product='120008']/Product",
+      "type": "replace",
+      "unit_id": "woodworking_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #music_to_my_ears",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/FactoryBase/FactoryInputs/Item[Product='135087']/Product",
+      "type": "replace",
+      "unit_id": "woodworking_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #RickyTaludas_OWHacienda",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/FactoryBase/FactoryInputs/Item[1]",
+      "type": "addprevsibling",
+      "unit_id": "woodworking_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #RickyTaludas_OWHacienda",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/FactoryBase/FactoryInputs/Item[Product='120008']/Product",
+      "type": "replace",
+      "unit_id": "woodworking_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #RickyTaludas_OWHacienda",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/FactoryBase/FactoryInputs/Item[Product='120008']/Product",
+      "type": "replace",
+      "unit_id": "woodworking_kurila"
+    },
+    {
+      "affected_guids": [
+        "100451",
+        "1010266"
+      ],
+      "condition": "!#disable_production_works_kurila #RickyTaludas_OWHacienda",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item/Tier2/Item[Building='1010266']",
+      "type": "addprevsibling",
+      "unit_id": "woodworking_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1404423027",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "woodworking_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1500301327",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "woodworking_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1404423026",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "woodworking_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1500302221",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "woodworking_kurila"
+    },
+    {
+      "affected_guids": [
+        "1404423027",
+        "1500302221"
+      ],
+      "condition": "!#disable_production_works_kurila @1500300010",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item/Tier2/Item[Building='101261']",
+      "type": "replace",
+      "unit_id": "woodworking_kurila"
+    },
+    {
+      "affected_guids": [
+        "1404423027",
+        "1500302221"
+      ],
+      "condition": "!#disable_production_works_kurila @1500010704",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item[Building='101260']",
+      "type": "replace",
+      "unit_id": "woodworking_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1500010701",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/FactoryBase/FactoryInputs/Item[Product='120008']/Product",
+      "type": "replace",
+      "unit_id": "woodworking_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1500010701",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Object/Variations/Item/Filename",
+      "type": "replace",
+      "unit_id": "woodworking_kurila"
+    },
+    {
+      "affected_guids": [
+        "1441234",
+        "1441236"
+      ],
+      "condition": "!#disable_production_works_kurila @1445077",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item[Building='1441234']",
+      "type": "replace",
+      "unit_id": "woodworking_kurila"
+    },
+    {
+      "affected_guids": [
+        "1441234",
+        "1441236"
+      ],
+      "condition": "!#disable_production_works_kurila @1445053",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item[Building='1441234']",
+      "type": "replace",
+      "unit_id": "woodworking_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1500303232",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "woodworking_kurila"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "production-works-kurila/woodworking_kurila",
+  "removed_entries": {},
+  "source_name": "Woodworking (Kurila)",
+  "version": "2.3.4"
+}

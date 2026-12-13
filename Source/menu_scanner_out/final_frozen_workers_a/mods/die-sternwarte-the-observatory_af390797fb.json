@@ -1,0 +1,648 @@
+{
+  "category_paths": {
+    "Africa:1903250330": [
+      [
+        "500069"
+      ]
+    ],
+    "Africa:1903250332": [
+      [
+        "500069"
+      ]
+    ],
+    "Africa:1903250334": [
+      [
+        "500069"
+      ]
+    ],
+    "Africa:1903250336": [
+      [
+        "500069"
+      ]
+    ],
+    "Moderate:1903250201": [
+      [
+        "502107"
+      ],
+      [
+        "500094"
+      ]
+    ],
+    "Moderate:1903250250": [
+      [
+        "502107"
+      ]
+    ],
+    "Moderate:1903250262": [
+      [
+        "502107"
+      ]
+    ],
+    "Moderate:1903250266": [
+      [
+        "502107"
+      ]
+    ],
+    "Moderate:1903250330": [
+      [
+        "500069"
+      ]
+    ],
+    "Moderate:1903250332": [
+      [
+        "500069"
+      ]
+    ],
+    "Moderate:1903250334": [
+      [
+        "500069"
+      ]
+    ],
+    "Moderate:1903250336": [
+      [
+        "500069"
+      ]
+    ],
+    "Moderate:1903250600": [
+      [
+        "502107"
+      ]
+    ],
+    "Moderate:1903250850": [
+      [
+        "502107"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {
+      "Africa": {
+        "added": [
+          "1903250330",
+          "1903250332",
+          "1903250334",
+          "1903250336"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Moderate": {
+        "added": [
+          "1903250330",
+          "1903250332",
+          "1903250334",
+          "1903250336"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    },
+    "regions": {
+      "Moderate": {
+        "added": [
+          "1903250201",
+          "1903250250",
+          "1903250262",
+          "1903250266",
+          "1903250600",
+          "1903250850"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [],
+  "content_hash": "2d65e2aa35bea33b0a5a709c8b08b2048001b5ffa9cb9c2f1dff7a9b19ccaef1",
+  "mod_id": "sternwarte",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1903250206"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "sternwarte"
+    },
+    {
+      "affected_guids": [
+        "1903250201"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='118938']",
+      "type": "addprevsibling",
+      "unit_id": "sternwarte"
+    },
+    {
+      "affected_guids": [
+        "1903250201"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "sternwarte"
+    },
+    {
+      "affected_guids": [
+        "1903250282"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "sternwarte"
+    },
+    {
+      "affected_guids": [
+        "1903250250",
+        "1903250251"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "sternwarte"
+    },
+    {
+      "affected_guids": [
+        "1903250250"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='118938']",
+      "type": "addprevsibling",
+      "unit_id": "sternwarte"
+    },
+    {
+      "affected_guids": [
+        "835",
+        "1345",
+        "1418",
+        "5458",
+        "5459",
+        "5657",
+        "5658",
+        "5659",
+        "5862",
+        "5879",
+        "5933",
+        "6080",
+        "6083",
+        "6279",
+        "6594",
+        "100451",
+        "100659",
+        "101250",
+        "101252",
+        "101261",
+        "101264",
+        "101265",
+        "101266",
+        "101268",
+        "101271",
+        "101273",
+        "101296",
+        "101415",
+        "112668",
+        "112672",
+        "112675",
+        "112679",
+        "112680",
+        "112681",
+        "114441",
+        "114444",
+        "114459",
+        "114461",
+        "114464",
+        "114466",
+        "114467",
+        "114468",
+        "114469",
+        "114470",
+        "114471",
+        "114472",
+        "114704",
+        "114705",
+        "118725",
+        "118733",
+        "118734",
+        "118735",
+        "124737",
+        "124738",
+        "124739",
+        "190762",
+        "194027",
+        "1010280",
+        "1010281",
+        "1010282",
+        "1010283",
+        "1010284",
+        "1010285",
+        "1010286",
+        "1010288",
+        "1010289",
+        "1010291",
+        "1010292",
+        "1010293",
+        "1010294",
+        "1010295",
+        "1010296",
+        "1010297",
+        "1010298",
+        "1010299",
+        "1010300",
+        "1010301",
+        "1010302",
+        "1010303",
+        "1010312",
+        "1010313",
+        "1010314",
+        "1010315",
+        "1010316",
+        "1010317",
+        "1010318",
+        "1010319",
+        "1010320",
+        "1010321",
+        "1010323",
+        "1010324",
+        "1010325",
+        "1010326",
+        "1010327",
+        "1010328",
+        "1010340",
+        "1010341",
+        "1010342",
+        "1903250262",
+        "1903250264"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "sternwarte"
+    },
+    {
+      "affected_guids": [
+        "1010344",
+        "1010345",
+        "1903250266",
+        "1903250268",
+        "1903250269",
+        "1903250270",
+        "1903250271",
+        "1903250272"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "sternwarte"
+    },
+    {
+      "affected_guids": [
+        "1903250262",
+        "1903250266"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='118938']",
+      "type": "addprevsibling",
+      "unit_id": "sternwarte"
+    },
+    {
+      "affected_guids": [
+        "114445",
+        "1010344",
+        "1010345",
+        "1903250320",
+        "1903250322"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "sternwarte"
+    },
+    {
+      "affected_guids": [
+        "1903250330",
+        "1903250332",
+        "1903250334",
+        "1903250336"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "sternwarte"
+    },
+    {
+      "affected_guids": [
+        "1903250330",
+        "1903250332",
+        "1903250334",
+        "1903250336"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "sternwarte"
+    },
+    {
+      "affected_guids": [
+        "114445",
+        "1010343",
+        "1010344",
+        "1010345",
+        "1010346",
+        "1010347",
+        "1903250342"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "sternwarte"
+    },
+    {
+      "affected_guids": [
+        "1903250850"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "sternwarte"
+    },
+    {
+      "affected_guids": [
+        "1903250850"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1903250201']",
+      "type": "addnextsibling",
+      "unit_id": "sternwarte"
+    },
+    {
+      "affected_guids": [
+        "114445",
+        "1010346",
+        "1010347",
+        "1903250722"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "sternwarte"
+    },
+    {
+      "affected_guids": [
+        "114445",
+        "1903250772"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "sternwarte"
+    },
+    {
+      "affected_guids": [
+        "114445",
+        "1903250822"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "sternwarte"
+    },
+    {
+      "affected_guids": [
+        "1903250400"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "sternwarte"
+    },
+    {
+      "affected_guids": [
+        "114445",
+        "1010343",
+        "1010344",
+        "1010345",
+        "1010346",
+        "1010347",
+        "1903250461"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "sternwarte"
+    },
+    {
+      "affected_guids": [
+        "1010343",
+        "1010344",
+        "1903250522"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "sternwarte"
+    },
+    {
+      "affected_guids": [
+        "114445",
+        "1010343",
+        "1010344",
+        "1010345",
+        "1010346",
+        "1010347",
+        "1903250572"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "sternwarte"
+    },
+    {
+      "affected_guids": [
+        "1903250600",
+        "1903250601",
+        "1903250602",
+        "1903250603",
+        "1903250604",
+        "1903250605",
+        "1903250606",
+        "1903250607",
+        "1903250625",
+        "1903250626"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "sternwarte"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/FactoryBase/FactoryOutputs/Item[Product='1903250261']/Amount",
+      "type": "replace",
+      "unit_id": "sternwarte"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/FactoryBase/FactoryOutputs/Item[Product='1903250261']/StorageAmount",
+      "type": "replace",
+      "unit_id": "sternwarte"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/FactoryBase",
+      "type": "add",
+      "unit_id": "sternwarte"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Selection/ParticipantMessageArcheType",
+      "type": "replace",
+      "unit_id": "sternwarte"
+    },
+    {
+      "affected_guids": [
+        "1903250600"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='118938']",
+      "type": "addprevsibling",
+      "unit_id": "sternwarte"
+    }
+  ],
+  "ornament_regions": {
+    "Africa": [
+      "1903250330",
+      "1903250332",
+      "1903250334",
+      "1903250336"
+    ],
+    "Moderate": [
+      "1903250330",
+      "1903250332",
+      "1903250334",
+      "1903250336"
+    ]
+  },
+  "outcome": "applied",
+  "provenance": {
+    "1903250201": "data/config/export/main/asset/assets.xml",
+    "1903250250": "data/config/export/main/asset/assets.xml",
+    "1903250262": "data/config/export/main/asset/assets.xml",
+    "1903250266": "data/config/export/main/asset/assets.xml",
+    "1903250330": "data/config/export/main/asset/assets.xml",
+    "1903250332": "data/config/export/main/asset/assets.xml",
+    "1903250334": "data/config/export/main/asset/assets.xml",
+    "1903250336": "data/config/export/main/asset/assets.xml",
+    "1903250600": "data/config/export/main/asset/assets.xml",
+    "1903250850": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Moderate": [
+      "1903250201",
+      "1903250250",
+      "1903250262",
+      "1903250266",
+      "1903250600",
+      "1903250850"
+    ]
+  },
+  "relpath": "die-sternwarte-the-observatory",
+  "removed_entries": {},
+  "source_name": "Stars and Madness",
+  "version": "1.5.0"
+}

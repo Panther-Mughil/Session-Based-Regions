@@ -1,0 +1,45 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "01129ab6b34711ea6900aefd375ade1c9a0943cb0fa0f1ecb6effa5e0e4c81a1",
+  "mod_id": "shared_goods_djembe",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1742110001"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "shared_goods_djembe"
+    },
+    {
+      "affected_guids": [
+        "1742110116"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "shared_goods_djembe"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "music-to-my-ears/shared_goods_djembe",
+  "removed_entries": {},
+  "source_name": "Djembés",
+  "version": "1.2"
+}

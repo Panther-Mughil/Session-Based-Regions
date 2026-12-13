@@ -1,0 +1,95 @@
+{
+  "category_paths": {
+    "Moderate:2100115095": [
+      [
+        "25000190"
+      ],
+      [
+        "500945"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Moderate": {
+        "added": [
+          "2100115095"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [
+        "2100115095"
+      ],
+      "condition": "!/Values[Standard/GUID='25000190']/ConstructionCategory/BuildingList/Item[Building='2100115095']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ConstructionCategory/BuildingList/Item[Building='1010360']",
+      "type": "addnextsibling",
+      "unit_id": "lion053_paper_mill_ow"
+    },
+    {
+      "affected_guids": [
+        "2100115095"
+      ],
+      "condition": "!/Values[Standard/GUID='500945']/ConstructionCategory/BuildingList/Item[Building='2100115095']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ConstructionCategory/BuildingList/Item[Building='500006']",
+      "type": "addnextsibling",
+      "unit_id": "lion053_paper_mill_ow"
+    }
+  ],
+  "content_hash": "5781bb7c23539f5cc054a12c43ade73e261f6abe57cd06c3377da7449a92110e",
+  "mod_id": "lion053_paper_mill_ow",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "2100115095"
+      ],
+      "condition": "!/Values[Standard/GUID='25000190']/ConstructionCategory/BuildingList/Item[Building='2100115095']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ConstructionCategory/BuildingList/Item[Building='1010360']",
+      "type": "addnextsibling",
+      "unit_id": "lion053_paper_mill_ow"
+    },
+    {
+      "affected_guids": [
+        "2100115095"
+      ],
+      "condition": "!/Values[Standard/GUID='500945']/ConstructionCategory/BuildingList/Item[Building='2100115095']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ConstructionCategory/BuildingList/Item[Building='500006']",
+      "type": "addnextsibling",
+      "unit_id": "lion053_paper_mill_ow"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "2100115095": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Moderate": [
+      "2100115095"
+    ]
+  },
+  "relpath": "subway-network-2-0-lion053/[Building] Old World Paper Mill (Lion053)",
+  "removed_entries": {},
+  "source_name": "OW Paper Mill (Lion053)",
+  "version": "1.4"
+}

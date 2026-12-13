@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "e8bce1c1eec3d3292b19689f57dacf339af8187be37f2144dc7b7ba7c4116ef9",
+  "mod_id": "Balanced_PVP_World",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "map-balanced-pvp-world",
+  "removed_entries": {},
+  "source_name": "Balanced_PVP_World",
+  "version": "1"
+}

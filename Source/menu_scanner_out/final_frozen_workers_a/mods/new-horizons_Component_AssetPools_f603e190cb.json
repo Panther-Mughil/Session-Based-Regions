@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "b6c1af565dc778f2f0aeab7cb7c3f3eb6d787a6aff9583b7af364cd8a1a59084",
+  "mod_id": "new_horizons_assetpools",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "new-horizons/[Component] AssetPools",
+  "removed_entries": {},
+  "source_name": "Asset Pools",
+  "version": "1.0.0"
+}

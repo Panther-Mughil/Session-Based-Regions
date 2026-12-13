@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "26754af20f552796d21e59fc769acd69bbf14a86854299a5e7bdac7d85bd9cb2",
+  "mod_id": "Spice_OilPumpRadius",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "bigger-oil-pump-radius-spice-it-up",
+  "removed_entries": {},
+  "source_name": "Increased radius for oil refineries",
+  "version": "1.0.2"
+}

@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "38edc35386459fc43c653b1412b2e7ba6dfa2a7834f319f7665ad2edf1a3c505",
+  "mod_id": "small_piers",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "small-pier-kurila",
+  "removed_entries": {},
+  "source_name": "Small Piers (Kurila)",
+  "version": "1.2"
+}

@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "c8c5d68da052b982a764c884e144346728124bb1e641fe6eda22ff0355e9eba7",
+  "mod_id": "alternative_need_texts_kurila",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "production-works-kurila/alternative_need_texts_kurila",
+  "removed_entries": {},
+  "source_name": "Alternative Need Texts (Kurila)",
+  "version": "1.0"
+}

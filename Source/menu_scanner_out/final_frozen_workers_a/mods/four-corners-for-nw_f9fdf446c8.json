@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "296a7279e563c701a402b1c95094b3f5c59e9d7cf6e318a52c070f31cf30b75a",
+  "mod_id": "[Map] FourCorner NW",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "four-corners-for-nw",
+  "removed_entries": {},
+  "source_name": "Four Corner NW",
+  "version": "1.0.1"
+}

@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "591a54252ad0407ebaef3d846ab19beb6631dc90d561ac85cd49ee03cbd68489",
+  "mod_id": "Game Of Thrones Logo",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "game-of-thrones-logo-extended",
+  "removed_entries": {},
+  "source_name": "Game Of Thrones Logo",
+  "version": "1.0"
+}

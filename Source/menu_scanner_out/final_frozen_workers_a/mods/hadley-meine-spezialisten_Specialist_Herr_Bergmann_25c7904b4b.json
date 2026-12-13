@@ -1,0 +1,33 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "b1889cb30ec61608fd4e75ca6c74c49f7dde0b6e7a270e006bbf8cd9f467d323",
+  "mod_id": "Hadleys.HerrBergmann",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "2000999011"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Hadleys.HerrBergmann"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "hadley-meine-spezialisten/[Specialist] Herr Bergmann",
+  "removed_entries": {},
+  "source_name": "Herr Bergmann",
+  "version": "1.0.0"
+}

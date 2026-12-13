@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "32cad15252b351d3a64252dc23e578d82ca322252112bcf641abab205006052f",
+  "mod_id": "import_storagelist_nh_diamonds",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "new-horizons/import_storagelist_diamonds",
+  "removed_entries": {},
+  "source_name": "import_storagelist_nh_diamonds",
+  "version": "1.0"
+}

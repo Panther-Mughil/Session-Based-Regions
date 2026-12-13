@@ -1,0 +1,89 @@
+{
+  "category_paths": {
+    "Arctic:1500302812": [
+      [
+        "116345"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Arctic": {
+        "added": [
+          "1500302812"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [],
+      "condition": "#arctic_husky_sled_revision_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "arctic_fishery_kurila"
+    }
+  ],
+  "content_hash": "0c9700cf2356629d9fee914f340cda91279445e1a9d0e648578d8d43718ba2af",
+  "mod_id": "arctic_fishery_kurila",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1500302812",
+        "1500302813"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "arctic_fishery_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302812"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='112666']",
+      "type": "addprevsibling",
+      "unit_id": "arctic_fishery_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#arctic_husky_sled_revision_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "arctic_fishery_kurila"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "1500302812": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Arctic": [
+      "1500302812"
+    ]
+  },
+  "relpath": "extended-arctic-kurila/arctic_fishery_kurila",
+  "removed_entries": {},
+  "source_name": "Arctic Fishery (Kurila)",
+  "version": "1.0.1"
+}

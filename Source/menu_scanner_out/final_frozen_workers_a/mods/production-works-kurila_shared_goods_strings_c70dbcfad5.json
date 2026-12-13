@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "c5d37984f678dec38784d1c9df15f3dd635850b677d33111e21bcc66bc54bb70",
+  "mod_id": "shared_goods_strings",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "production-works-kurila/shared_goods_strings",
+  "removed_entries": {},
+  "source_name": "Strings",
+  "version": "1.7"
+}

@@ -1,0 +1,21 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": null,
+  "mod_id": "vegetables-jakob",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_inactive_duplicate",
+  "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit vegetable-integration-kurila/vegetables-jakob",
+  "regions": {},
+  "relpath": "merchants/vegetables-jakob",
+  "removed_entries": {},
+  "source_name": "Vegetables (Jakob)",
+  "version": "1.0.1"
+}

@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "db33da76e59057b55306ed9cfe97599da9195f695191da5f2ca844edc3adef4f",
+  "mod_id": "Taludas_FixedFanFactory",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "fix-community-patch/shared/[Fix] Fan Factory fixed (Taludas)",
+  "removed_entries": {},
+  "source_name": "Fan Factory fixed (Taludas)",
+  "version": "1.0.0"
+}

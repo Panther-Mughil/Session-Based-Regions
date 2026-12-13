@@ -1,0 +1,225 @@
+{
+  "category_paths": {
+    "Africa:1440134606": [
+      [
+        "500069",
+        "1440137034"
+      ]
+    ],
+    "Africa:1440134607": [
+      [
+        "500069",
+        "1440137034"
+      ]
+    ],
+    "Africa:1440134608": [
+      [
+        "500069",
+        "1440137034"
+      ]
+    ],
+    "Africa:1440137034": [],
+    "Colony01:1440134606": [
+      [
+        "500079",
+        "1440137034"
+      ]
+    ],
+    "Colony01:1440134607": [
+      [
+        "500079",
+        "1440137034"
+      ]
+    ],
+    "Colony01:1440134608": [
+      [
+        "500079",
+        "1440137034"
+      ]
+    ],
+    "Colony01:1440137034": [],
+    "Moderate:1440134606": [
+      [
+        "500069",
+        "1440137034"
+      ]
+    ],
+    "Moderate:1440134607": [
+      [
+        "500069",
+        "1440137034"
+      ]
+    ],
+    "Moderate:1440134608": [
+      [
+        "500069",
+        "1440137034"
+      ]
+    ],
+    "Moderate:1440137034": []
+  },
+  "changes": {
+    "ornament_regions": {
+      "Africa": {
+        "added": [
+          "1440134606",
+          "1440134607",
+          "1440134608"
+        ],
+        "categories_attached": [
+          "1440137034"
+        ],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Colony01": {
+        "added": [
+          "1440134606",
+          "1440134607",
+          "1440134608"
+        ],
+        "categories_attached": [
+          "1440137034"
+        ],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Moderate": {
+        "added": [
+          "1440134606",
+          "1440134607",
+          "1440134608"
+        ],
+        "categories_attached": [
+          "1440137034"
+        ],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    },
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "a21f0983851503ea57afebd50ecd728bbb402516784371da50daab36e656a0fe",
+  "mod_id": "ExtraStreets",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1440134606",
+        "1440134607",
+        "1440134608",
+        "1440137034"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "ExtraStreets"
+    },
+    {
+      "affected_guids": [
+        "1440137034"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 4,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "ExtraStreets"
+    },
+    {
+      "affected_guids": [
+        "1440134606"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "ExtraStreets"
+    },
+    {
+      "affected_guids": [
+        "1440134607"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "ExtraStreets"
+    },
+    {
+      "affected_guids": [
+        "1440134608"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "ExtraStreets"
+    },
+    {
+      "affected_guids": [
+        "9898765"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "ExtraStreets"
+    },
+    {
+      "affected_guids": [
+        "987000"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "ExtraStreets"
+    }
+  ],
+  "ornament_regions": {
+    "Africa": [
+      "1440134606",
+      "1440134607",
+      "1440134608",
+      "1440137034"
+    ],
+    "Colony01": [
+      "1440134606",
+      "1440134607",
+      "1440134608",
+      "1440137034"
+    ],
+    "Moderate": [
+      "1440134606",
+      "1440134607",
+      "1440134608",
+      "1440137034"
+    ]
+  },
+  "outcome": "applied",
+  "provenance": {},
+  "regions": {},
+  "relpath": "extra-streets",
+  "removed_entries": {},
+  "source_name": "extra-streets",
+  "version": "1.0"
+}

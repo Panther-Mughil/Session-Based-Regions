@@ -1,0 +1,552 @@
+{
+  "category_paths": {
+    "Moderate:1500301271": [
+      [
+        "25000192"
+      ],
+      [
+        "500945"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Moderate": {
+        "added": [
+          "1500301271"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [],
+      "condition": "@1500301389",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Trigger/TriggerActions/Item/TriggerAction/Values/ActionUnlockAsset/UnlockAssets/Item[Asset='1404423005']",
+      "type": "remove",
+      "unit_id": "sandwich_recipes_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500301389",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Trigger/TriggerActions/Item/TriggerAction/Values/ActionUnlockAsset/UnlockAssets/Item[Asset='1404423010']",
+      "type": "remove",
+      "unit_id": "sandwich_recipes_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500301389",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Trigger/TriggerActions/Item/TriggerAction/Values/ActionUnlockAsset/UnlockAssets/Item[Asset='1404423035']",
+      "type": "remove",
+      "unit_id": "sandwich_recipes_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500301388",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Trigger/TriggerActions/Item/TriggerAction/Values/ActionUnlockAsset/UnlockAssets/Item[Asset='1404423055']",
+      "type": "remove",
+      "unit_id": "sandwich_recipes_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500302347",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Trigger/TriggerActions/Item/TriggerAction/Values/ActionUnlockAsset/UnlockAssets/Item[Asset='1500302340']",
+      "type": "remove",
+      "unit_id": "sandwich_recipes_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500302347",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Trigger/TriggerActions/Item/TriggerAction/Values/ActionUnlockAsset/UnlockAssets/Item[Asset='1500302615']",
+      "type": "remove",
+      "unit_id": "sandwich_recipes_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500301260",
+        "1500301261",
+        "1500301264",
+        "1500301273"
+      ],
+      "condition": "@1500301269",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffectTargetPool/EffectTargetGUIDs",
+      "type": "add",
+      "unit_id": "sandwich_recipes_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500301268",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/RecipeList/Recipes",
+      "type": "add",
+      "unit_id": "sandwich_recipes_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500301271"
+      ],
+      "condition": "/Values/ConstructionCategory/BuildingList/Item[Engineer]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Engineer<=1750][last()]",
+      "type": "addnextsibling",
+      "unit_id": "sandwich_recipes_kurila"
+    },
+    {
+      "affected_guids": [
+        "1010262",
+        "1500302161"
+      ],
+      "condition": "@1500302185",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item[Building='1404423005']/Tier2",
+      "type": "add",
+      "unit_id": "sandwich_recipes_kurila"
+    },
+    {
+      "affected_guids": [
+        "133496",
+        "1500301273",
+        "1500303100"
+      ],
+      "condition": "#enbesa_peanutbutter_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1",
+      "type": "add",
+      "unit_id": "sandwich_recipes_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#enbesa_peanutbutter_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/RecipeList/Recipes",
+      "type": "add",
+      "unit_id": "sandwich_recipes_kurila"
+    },
+    {
+      "affected_guids": [
+        "133496",
+        "1010317",
+        "1404420042"
+      ],
+      "condition": "#OrchardRework /Values/ProductionChain/Tier1/Item/Tier2/Item[Building='133496']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item/Tier2/Item[Building='133496']",
+      "type": "replace",
+      "unit_id": "sandwich_recipes_kurila"
+    },
+    {
+      "affected_guids": [
+        "2100118206"
+      ],
+      "condition": "#lion053-ow-chocolate-production /Values/ProductionChain/Tier1/Item/Tier2/Item/Tier3/Item[Building='1010317']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item/Tier2/Item/Tier3/Item[Building='1010317']/Building",
+      "type": "replace",
+      "unit_id": "sandwich_recipes_kurila"
+    },
+    {
+      "affected_guids": [
+        "133496",
+        "1010317",
+        "1010319",
+        "1999000005"
+      ],
+      "condition": "#TaludasKurilaLordys_TrueJamExperience /Values/ProductionChain/Tier1/Item/Tier2/Item[Building='1404420042']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item/Tier2/Item[Building='1404420042']",
+      "type": "replace",
+      "unit_id": "sandwich_recipes_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302320"
+      ],
+      "condition": "@1500302327 /Values/ProductionChain/Tier1/Item/Tier2/Item/Tier3/Item[Building='1010319']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item/Tier2/Item/Tier3/Item[Building='1010319']/Building",
+      "type": "replace",
+      "unit_id": "sandwich_recipes_kurila"
+    }
+  ],
+  "content_hash": "51fa3bbe13c10fb2025244d813bd474e96e9a2b462b4bc08ded206d06f57395e",
+  "mod_id": "sandwich_recipes_kurila",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1010262",
+        "1010269",
+        "1010291",
+        "1010313",
+        "1010316",
+        "1500010103",
+        "1500010104",
+        "1500300062",
+        "1500300063"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "sandwich_recipes_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500301260"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "sandwich_recipes_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500301261",
+        "1500301262",
+        "1500301263"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "sandwich_recipes_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500301264",
+        "1500301265",
+        "1500301266"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "sandwich_recipes_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500301273",
+        "1500301277",
+        "1500301278"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "sandwich_recipes_kurila"
+    },
+    {
+      "affected_guids": [
+        "100654",
+        "192445",
+        "193862",
+        "1404423005",
+        "1404423010",
+        "1404423035",
+        "1404423055",
+        "1500301260",
+        "1500301261",
+        "1500301264",
+        "1500301271",
+        "1500301284",
+        "1500302340",
+        "1500302615"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "sandwich_recipes_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500301270",
+        "1500301272",
+        "1500301274",
+        "1500301275",
+        "1500301276",
+        "1500301283"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "sandwich_recipes_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500301200",
+        "1500301279",
+        "1500301281",
+        "1500301282"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "sandwich_recipes_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500301389",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Trigger/TriggerActions/Item/TriggerAction/Values/ActionUnlockAsset/UnlockAssets/Item[Asset='1404423005']",
+      "type": "remove",
+      "unit_id": "sandwich_recipes_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500301389",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Trigger/TriggerActions/Item/TriggerAction/Values/ActionUnlockAsset/UnlockAssets/Item[Asset='1404423010']",
+      "type": "remove",
+      "unit_id": "sandwich_recipes_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500301389",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Trigger/TriggerActions/Item/TriggerAction/Values/ActionUnlockAsset/UnlockAssets/Item[Asset='1404423035']",
+      "type": "remove",
+      "unit_id": "sandwich_recipes_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500301388",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Trigger/TriggerActions/Item/TriggerAction/Values/ActionUnlockAsset/UnlockAssets/Item[Asset='1404423055']",
+      "type": "remove",
+      "unit_id": "sandwich_recipes_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500302347",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Trigger/TriggerActions/Item/TriggerAction/Values/ActionUnlockAsset/UnlockAssets/Item[Asset='1500302340']",
+      "type": "remove",
+      "unit_id": "sandwich_recipes_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500302347",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Trigger/TriggerActions/Item/TriggerAction/Values/ActionUnlockAsset/UnlockAssets/Item[Asset='1500302615']",
+      "type": "remove",
+      "unit_id": "sandwich_recipes_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500301260",
+        "1500301261",
+        "1500301264",
+        "1500301273"
+      ],
+      "condition": "@1500301269",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffectTargetPool/EffectTargetGUIDs",
+      "type": "add",
+      "unit_id": "sandwich_recipes_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500301268",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/RecipeList/Recipes",
+      "type": "add",
+      "unit_id": "sandwich_recipes_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500301271"
+      ],
+      "condition": "/Values/ConstructionCategory/BuildingList/Item[Engineer]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Engineer<=1750][last()]",
+      "type": "addnextsibling",
+      "unit_id": "sandwich_recipes_kurila"
+    },
+    {
+      "affected_guids": [
+        "1010262",
+        "1500302161"
+      ],
+      "condition": "@1500302185",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item[Building='1404423005']/Tier2",
+      "type": "add",
+      "unit_id": "sandwich_recipes_kurila"
+    },
+    {
+      "affected_guids": [
+        "133496",
+        "1500301273",
+        "1500303100"
+      ],
+      "condition": "#enbesa_peanutbutter_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1",
+      "type": "add",
+      "unit_id": "sandwich_recipes_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#enbesa_peanutbutter_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/RecipeList/Recipes",
+      "type": "add",
+      "unit_id": "sandwich_recipes_kurila"
+    },
+    {
+      "affected_guids": [
+        "133496",
+        "1010317",
+        "1404420042"
+      ],
+      "condition": "#OrchardRework /Values/ProductionChain/Tier1/Item/Tier2/Item[Building='133496']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item/Tier2/Item[Building='133496']",
+      "type": "replace",
+      "unit_id": "sandwich_recipes_kurila"
+    },
+    {
+      "affected_guids": [
+        "2100118206"
+      ],
+      "condition": "#lion053-ow-chocolate-production /Values/ProductionChain/Tier1/Item/Tier2/Item/Tier3/Item[Building='1010317']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item/Tier2/Item/Tier3/Item[Building='1010317']/Building",
+      "type": "replace",
+      "unit_id": "sandwich_recipes_kurila"
+    },
+    {
+      "affected_guids": [
+        "133496",
+        "1010317",
+        "1010319",
+        "1999000005"
+      ],
+      "condition": "#TaludasKurilaLordys_TrueJamExperience /Values/ProductionChain/Tier1/Item/Tier2/Item[Building='1404420042']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item/Tier2/Item[Building='1404420042']",
+      "type": "replace",
+      "unit_id": "sandwich_recipes_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302320"
+      ],
+      "condition": "@1500302327 /Values/ProductionChain/Tier1/Item/Tier2/Item/Tier3/Item[Building='1010319']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item/Tier2/Item/Tier3/Item[Building='1010319']/Building",
+      "type": "replace",
+      "unit_id": "sandwich_recipes_kurila"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "1500301271": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Moderate": [
+      "1500301271"
+    ]
+  },
+  "relpath": "revival-of-the-low-tier-goods-kurila/sandwich_recipes_kurila",
+  "removed_entries": {},
+  "source_name": "Sandwiches (Kurila)",
+  "version": "2.2.1"
+}

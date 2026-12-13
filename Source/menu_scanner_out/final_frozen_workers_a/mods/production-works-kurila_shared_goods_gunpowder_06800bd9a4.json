@@ -1,0 +1,104 @@
+{
+  "category_paths": {
+    "Mod2:1742100698": [
+      [
+        "1445610"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Mod2": {
+        "added": [
+          "1742100698"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [
+        "1742100650"
+      ],
+      "condition": "#new_horizons_buildmenu",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "shared_goods_gunpowder"
+    },
+    {
+      "affected_guids": [
+        "1742100698"
+      ],
+      "condition": "#new_horizons_buildmenu",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1445049']",
+      "type": "addprevsibling",
+      "unit_id": "shared_goods_gunpowder"
+    }
+  ],
+  "content_hash": "c04d5f25a06cc1e724a253aa0cbb5974a0cde531a1cd33a8f1626f82a52240d7",
+  "mod_id": "shared_goods_gunpowder",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1742101064"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "shared_goods_gunpowder"
+    },
+    {
+      "affected_guids": [
+        "1742100650"
+      ],
+      "condition": "#new_horizons_buildmenu",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "shared_goods_gunpowder"
+    },
+    {
+      "affected_guids": [
+        "1742100698"
+      ],
+      "condition": "#new_horizons_buildmenu",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1445049']",
+      "type": "addprevsibling",
+      "unit_id": "shared_goods_gunpowder"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "1742100698": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Mod2": [
+      "1742100698"
+    ]
+  },
+  "relpath": "production-works-kurila/shared_goods_gunpowder",
+  "removed_entries": {},
+  "source_name": "Gunpowder",
+  "version": "1.13"
+}

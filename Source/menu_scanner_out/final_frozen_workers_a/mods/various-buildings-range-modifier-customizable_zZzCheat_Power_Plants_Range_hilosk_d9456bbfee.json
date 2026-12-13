@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "6b2fc4286e125c165b4b7b4e65d8dff093356c567daf9fc9f54bf688c8fd631d",
+  "mod_id": "Power_Plants_Range",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "various-buildings-range-modifier-customizable/[zZzCheat] Power Plants Range (hilosk)",
+  "removed_entries": {},
+  "source_name": "Power Plants Range (hilosk)",
+  "version": "1.1.4"
+}

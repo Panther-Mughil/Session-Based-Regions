@@ -1,0 +1,562 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values",
+      "type": "add",
+      "unit_id": "HacknerDocklandsNerf"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values",
+      "type": "add",
+      "unit_id": "HacknerDocklandsNerf"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Maintenance",
+      "type": "merge",
+      "unit_id": "HacknerDocklandsNerf"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Maintenance/Maintenances",
+      "type": "merge",
+      "unit_id": "HacknerDocklandsNerf"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Maintenance",
+      "type": "merge",
+      "unit_id": "HacknerDocklandsNerf"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Maintenance/Maintenances",
+      "type": "merge",
+      "unit_id": "HacknerDocklandsNerf"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Maintenance/Maintenances",
+      "type": "merge",
+      "unit_id": "HacknerDocklandsNerf"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Cost",
+      "type": "merge",
+      "unit_id": "HacknerDocklandsNerf"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Cost",
+      "type": "merge",
+      "unit_id": "HacknerDocklandsNerf"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Maintenance",
+      "type": "replace",
+      "unit_id": "HacknerDocklandsNerf"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Maintenance",
+      "type": "merge",
+      "unit_id": "HacknerDocklandsNerf"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Maintenance",
+      "type": "merge",
+      "unit_id": "HacknerDocklandsNerf"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Cost",
+      "type": "merge",
+      "unit_id": "HacknerDocklandsNerf"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "HacknerDocklandsNerf"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "HacknerDocklandsNerf"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "HacknerDocklandsNerf"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Cost",
+      "type": "merge",
+      "unit_id": "HacknerDocklandsNerf"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Cost",
+      "type": "merge",
+      "unit_id": "HacknerDocklandsNerf"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "HacknerDocklandsNerf"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/",
+      "type": "add",
+      "unit_id": "HacknerDocklandsNerf"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "HacknerDocklandsNerf"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Cost",
+      "type": "merge",
+      "unit_id": "HacknerDocklandsNerf"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "HacknerDocklandsNerf"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "HacknerDocklandsNerf"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "HacknerDocklandsNerf"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "HacknerDocklandsNerf"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "HacknerDocklandsNerf"
+    }
+  ],
+  "content_hash": "4a3e7cc39343cbb3b186c06a1556f0cf6779dfe4412517ff8d6446291e0a7dd5",
+  "mod_id": "HacknerDocklandsNerf",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values",
+      "type": "add",
+      "unit_id": "HacknerDocklandsNerf"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values",
+      "type": "add",
+      "unit_id": "HacknerDocklandsNerf"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Maintenance",
+      "type": "merge",
+      "unit_id": "HacknerDocklandsNerf"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Maintenance/Maintenances",
+      "type": "merge",
+      "unit_id": "HacknerDocklandsNerf"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Maintenance",
+      "type": "merge",
+      "unit_id": "HacknerDocklandsNerf"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Maintenance/Maintenances",
+      "type": "merge",
+      "unit_id": "HacknerDocklandsNerf"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Maintenance/Maintenances",
+      "type": "merge",
+      "unit_id": "HacknerDocklandsNerf"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Cost",
+      "type": "merge",
+      "unit_id": "HacknerDocklandsNerf"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Cost",
+      "type": "merge",
+      "unit_id": "HacknerDocklandsNerf"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Maintenance",
+      "type": "replace",
+      "unit_id": "HacknerDocklandsNerf"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Maintenance",
+      "type": "merge",
+      "unit_id": "HacknerDocklandsNerf"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Maintenance",
+      "type": "merge",
+      "unit_id": "HacknerDocklandsNerf"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Cost",
+      "type": "merge",
+      "unit_id": "HacknerDocklandsNerf"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "HacknerDocklandsNerf"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "HacknerDocklandsNerf"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "HacknerDocklandsNerf"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Cost",
+      "type": "merge",
+      "unit_id": "HacknerDocklandsNerf"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Cost",
+      "type": "merge",
+      "unit_id": "HacknerDocklandsNerf"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "HacknerDocklandsNerf"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/",
+      "type": "add",
+      "unit_id": "HacknerDocklandsNerf"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "HacknerDocklandsNerf"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Cost",
+      "type": "merge",
+      "unit_id": "HacknerDocklandsNerf"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "HacknerDocklandsNerf"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "HacknerDocklandsNerf"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "HacknerDocklandsNerf"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "HacknerDocklandsNerf"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "HacknerDocklandsNerf"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "hackner-s-docklands-nerf",
+  "removed_entries": {},
+  "source_name": "Hackner's Docklands Nerf",
+  "version": "1.3"
+}

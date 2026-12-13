@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "774b6efa8b11bc87364f8a3b529dd687fd7b808b70cce707c949b9872a917871",
+  "mod_id": "new_horizons_rewards",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "new-horizons/[Component] RewardPools",
+  "removed_entries": {},
+  "source_name": "Reward Pools",
+  "version": "1.0.0"
+}

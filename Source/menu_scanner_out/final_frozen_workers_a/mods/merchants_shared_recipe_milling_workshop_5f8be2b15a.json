@@ -1,0 +1,21 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": null,
+  "mod_id": "shared_recipe_milling_workshop",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_inactive_duplicate",
+  "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit music-to-my-ears/shared_recipe_milling_workshop",
+  "regions": {},
+  "relpath": "merchants/shared_recipe_milling_workshop",
+  "removed_entries": {},
+  "source_name": "Milling workshop",
+  "version": "1.0"
+}

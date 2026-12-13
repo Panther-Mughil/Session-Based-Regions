@@ -1,0 +1,46 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [
+        "1400201066"
+      ],
+      "condition": "!//FactoryBase[FactoryOutputs/Item/Product='1400201065']/IsMainFactory[text()='1']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Intetsch_sharedproduct_roasted_chickpeas"
+    }
+  ],
+  "content_hash": "729040cfaf4b04962ab5a617dd5aac223c5e1d72e90e42002ffc3f067ee4cc9a",
+  "mod_id": "Intetsch_sharedproduct_roasted_chickpeas",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1400201066"
+      ],
+      "condition": "!//FactoryBase[FactoryOutputs/Item/Product='1400201065']/IsMainFactory[text()='1']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Intetsch_sharedproduct_roasted_chickpeas"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "return-to-the-orient/shared_products/Intetsch_sharedproduct_roasted_chickpeas",
+  "removed_entries": {},
+  "source_name": "sharedproduct_roasted_chickpeas (Intetsch)",
+  "version": "1.2"
+}

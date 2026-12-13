@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "fbf65d098e193ef0f3b336efab36c2a0efc1abd8af16d3f86ae13fd99aeb3ec1",
+  "mod_id": "natoncy_player_portrait_1404_35_spy",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "portraits-from-1404/Natoncy_player_portrait_1404_35_spy",
+  "removed_entries": {},
+  "source_name": "Player Portrait 1404: Spy",
+  "version": "1.0.0"
+}

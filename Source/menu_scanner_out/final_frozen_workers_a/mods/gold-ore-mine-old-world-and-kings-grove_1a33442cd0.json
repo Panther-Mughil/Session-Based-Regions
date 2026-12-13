@@ -1,0 +1,58 @@
+{
+  "category_paths": {
+    "Moderate:1010311": [
+      [
+        "25000192"
+      ],
+      [
+        "500945"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Moderate": {
+        "added": [
+          "1010311"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [],
+  "content_hash": "b650176b6ab93a8121a4584cc5e6b06d71ae9fb2082abcb9d1b56e4332e163cd",
+  "mod_id": "GoldOreMine_OW",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1010311"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Goldmine_OW.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "GoldOreMine_OW"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "1010311": "data/config/export/main/asset/Goldmine_OW.include.xml"
+  },
+  "regions": {
+    "Moderate": [
+      "1010311"
+    ]
+  },
+  "relpath": "gold-ore-mine-old-world-and-kings-grove",
+  "removed_entries": {},
+  "source_name": "Gold  Ore Mine",
+  "version": "1.0.4"
+}

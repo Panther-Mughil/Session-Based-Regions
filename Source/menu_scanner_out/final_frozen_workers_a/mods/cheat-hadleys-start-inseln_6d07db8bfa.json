@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "578385709bba3e167e88603bacb9446a960c63aedc8ca3ef915b65c1df2099dc",
+  "mod_id": "[Cheat] Hadleys StartInseln",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "cheat-hadleys-start-inseln",
+  "removed_entries": {},
+  "source_name": "cheat-hadleys-start-inseln",
+  "version": "1.0.0.0"
+}

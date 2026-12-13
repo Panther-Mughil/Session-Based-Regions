@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "fe034a88b8cbadeb860c605f9e5447a7673e1b42940a49c16c284194f3f81c77",
+  "mod_id": "Spice_InfluenceRemoved",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "influence-removed-spice-it-up",
+  "removed_entries": {},
+  "source_name": "Influence Removed",
+  "version": "1.1.2"
+}

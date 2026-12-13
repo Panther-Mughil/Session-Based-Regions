@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "8c21574ca54d7de38af192f5fc3558022aad03c1b36d390bb2286eaaaae158ca",
+  "mod_id": "Hackner_BasicArcticResearch",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "hackner-s-arctic-technicians-research",
+  "removed_entries": {},
+  "source_name": "hackner-s-arctic-technicians-research",
+  "version": "1.0"
+}

@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "c9cb1ceea771cb270452ca0d54ea2583f6a8132b844fa93810961cd05e3c5ebd",
+  "mod_id": "Taludas_MorePortraitsatGamestart",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "more-portraits-at-gamestart-taludas",
+  "removed_entries": {},
+  "source_name": "More Portaits at Gamestart (Taludas)",
+  "version": "1.2.1"
+}

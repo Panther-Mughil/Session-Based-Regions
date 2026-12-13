@@ -1,0 +1,517 @@
+{
+  "category_paths": {
+    "Colony01:1400150157": [
+      [
+        "25000194",
+        "1400150223"
+      ]
+    ],
+    "Colony01:1400150216": [
+      [
+        "25000194",
+        "1400150223"
+      ]
+    ],
+    "Colony01:1400150223": [],
+    "Colony01:1400150224": [
+      [
+        "25000194",
+        "1400150223"
+      ]
+    ],
+    "Colony01:1400150225": [
+      [
+        "25000194",
+        "1400150223"
+      ]
+    ],
+    "Colony01:1400150226": [
+      [
+        "25000194",
+        "1400150223"
+      ]
+    ],
+    "Colony01:1400150227": [
+      [
+        "25000194",
+        "1400150223"
+      ]
+    ],
+    "Colony01:1400150228": [
+      [
+        "25000194",
+        "1400150223"
+      ]
+    ],
+    "Colony01:1400150229": [
+      [
+        "25000194",
+        "1400150223"
+      ]
+    ],
+    "Colony01:1400150230": [
+      [
+        "25000194",
+        "1400150223"
+      ]
+    ],
+    "Colony01:1400150231": [
+      [
+        "25000194",
+        "1400150223"
+      ]
+    ],
+    "Colony01:1400150232": [
+      [
+        "25000194",
+        "1400150223"
+      ]
+    ],
+    "Colony01:1400150233": [
+      [
+        "25000194",
+        "1400150223"
+      ]
+    ],
+    "Colony01:1400150235": [
+      [
+        "25000194",
+        "1400150223"
+      ]
+    ],
+    "Moderate:1400150100": [
+      [
+        "25000190",
+        "1400150103"
+      ]
+    ],
+    "Moderate:1400150103": [],
+    "Moderate:1400150107": [
+      [
+        "25000190",
+        "1400150103"
+      ]
+    ],
+    "Moderate:1400150115": [
+      [
+        "25000190",
+        "1400150103"
+      ]
+    ],
+    "Moderate:1400150121": [
+      [
+        "25000191",
+        "1400150167"
+      ]
+    ],
+    "Moderate:1400150122": [
+      [
+        "25000190",
+        "1400150103"
+      ]
+    ],
+    "Moderate:1400150148": [
+      [
+        "25000191",
+        "1400150167"
+      ]
+    ],
+    "Moderate:1400150166": [
+      [
+        "25000191",
+        "1400150167"
+      ]
+    ],
+    "Moderate:1400150167": [],
+    "Moderate:1400150168": [
+      [
+        "25000191",
+        "1400150167"
+      ]
+    ],
+    "Moderate:1400150173": [
+      [
+        "25000191",
+        "1400150167"
+      ]
+    ],
+    "Moderate:1400150178": [
+      [
+        "25000190",
+        "1400150103"
+      ]
+    ],
+    "Moderate:1400150180": [
+      [
+        "25000191",
+        "1400150167"
+      ]
+    ],
+    "Moderate:1400150184": [
+      [
+        "25000191",
+        "1400150167"
+      ]
+    ],
+    "Moderate:1400150185": [
+      [
+        "25000191",
+        "1400150167"
+      ]
+    ],
+    "Moderate:1400150188": [
+      [
+        "25000191",
+        "1400150167"
+      ]
+    ],
+    "Moderate:1400150196": [
+      [
+        "25000190",
+        "1400150103"
+      ]
+    ],
+    "Moderate:1400150199": [
+      [
+        "25000191",
+        "1400150167"
+      ]
+    ],
+    "Moderate:1400150203": [
+      [
+        "25000191",
+        "1400150167"
+      ]
+    ],
+    "Moderate:1400150205": [
+      [
+        "25000192"
+      ]
+    ],
+    "Moderate:1400150208": [
+      [
+        "25000191",
+        "1400150167"
+      ]
+    ],
+    "Moderate:1400150220": [
+      [
+        "25000191",
+        "1400150167"
+      ]
+    ],
+    "Moderate:1400150288": [
+      [
+        "25000191",
+        "1400150167"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Colony01": {
+        "added": [
+          "1400150157",
+          "1400150216",
+          "1400150224",
+          "1400150225",
+          "1400150226",
+          "1400150227",
+          "1400150228",
+          "1400150229",
+          "1400150230",
+          "1400150231",
+          "1400150232",
+          "1400150233",
+          "1400150235"
+        ],
+        "categories_attached": [
+          "1400150223"
+        ],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Moderate": {
+        "added": [
+          "1400150100",
+          "1400150107",
+          "1400150115",
+          "1400150121",
+          "1400150122",
+          "1400150148",
+          "1400150166",
+          "1400150168",
+          "1400150173",
+          "1400150178",
+          "1400150180",
+          "1400150184",
+          "1400150185",
+          "1400150188",
+          "1400150196",
+          "1400150199",
+          "1400150203",
+          "1400150205",
+          "1400150208",
+          "1400150220",
+          "1400150288"
+        ],
+        "categories_attached": [
+          "1400150103",
+          "1400150167"
+        ],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [],
+  "content_hash": "61f10fab81be164424a3d27000e44c258b0b4f3cce6e0fe98184c0d655dbd156",
+  "mod_id": "collection container",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1400150103"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ConstructionCategory/BuildingList/Item[Building = '500024']",
+      "type": "addnextsibling",
+      "unit_id": "collection container"
+    },
+    {
+      "affected_guids": [
+        "1400150167"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ConstructionCategory/BuildingList/Item[Building = '500010']",
+      "type": "addnextsibling",
+      "unit_id": "collection container"
+    },
+    {
+      "affected_guids": [
+        "1400150205"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ConstructionCategory/BuildingList/Item[Building = '500016']",
+      "type": "addnextsibling",
+      "unit_id": "collection container"
+    },
+    {
+      "affected_guids": [
+        "1400150223"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "Values/ConstructionCategory/BuildingList/Item[Building = '500910']",
+      "type": "addnextsibling",
+      "unit_id": "collection container"
+    },
+    {
+      "affected_guids": [
+        "1400150103"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500008']",
+      "type": "addnextsibling",
+      "unit_id": "collection container"
+    },
+    {
+      "affected_guids": [
+        "1400150100",
+        "1400150103",
+        "1400150107",
+        "1400150115",
+        "1400150122",
+        "1400150178",
+        "1400150196"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "collection container"
+    },
+    {
+      "affected_guids": [
+        "1400150121",
+        "1400150148",
+        "1400150166",
+        "1400150167",
+        "1400150168",
+        "1400150173",
+        "1400150180",
+        "1400150184",
+        "1400150185",
+        "1400150188",
+        "1400150199",
+        "1400150203",
+        "1400150208",
+        "1400150220",
+        "1400150288"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "collection container"
+    },
+    {
+      "affected_guids": [
+        "1400150188"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "collection container"
+    },
+    {
+      "affected_guids": [
+        "1400150230"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "collection container"
+    },
+    {
+      "affected_guids": [
+        "1400150185"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "collection container"
+    },
+    {
+      "affected_guids": [
+        "1400150157",
+        "1400150216",
+        "1400150223",
+        "1400150224",
+        "1400150225",
+        "1400150226",
+        "1400150227",
+        "1400150228",
+        "1400150229",
+        "1400150230",
+        "1400150231",
+        "1400150232",
+        "1400150233",
+        "1400150235"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "collection container"
+    },
+    {
+      "affected_guids": [
+        "1400150222"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "collection container"
+    },
+    {
+      "affected_guids": [
+        "1400150231"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "collection container"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "1400150205": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Colony01": [
+      "1400150157",
+      "1400150216",
+      "1400150223",
+      "1400150224",
+      "1400150225",
+      "1400150226",
+      "1400150227",
+      "1400150228",
+      "1400150229",
+      "1400150230",
+      "1400150231",
+      "1400150232",
+      "1400150233",
+      "1400150235"
+    ],
+    "Moderate": [
+      "1400150100",
+      "1400150103",
+      "1400150107",
+      "1400150115",
+      "1400150121",
+      "1400150122",
+      "1400150148",
+      "1400150166",
+      "1400150167",
+      "1400150168",
+      "1400150173",
+      "1400150178",
+      "1400150180",
+      "1400150184",
+      "1400150185",
+      "1400150188",
+      "1400150196",
+      "1400150199",
+      "1400150203",
+      "1400150205",
+      "1400150208",
+      "1400150220",
+      "1400150288"
+    ]
+  },
+  "relpath": "compost-fertilizer",
+  "removed_entries": {},
+  "source_name": "compost-fertilizer",
+  "version": "2.4"
+}

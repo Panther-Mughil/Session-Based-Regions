@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "b8d12bc350258c6425dd13584726b0c01a1653caf38aa247de4e80ca888f2c2d",
+  "mod_id": "BalancePatch_Pnski",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "balance-patch-0-0-1",
+  "removed_entries": {},
+  "source_name": "Balance Patch v 0.0.1",
+  "version": "0.0.2"
+}

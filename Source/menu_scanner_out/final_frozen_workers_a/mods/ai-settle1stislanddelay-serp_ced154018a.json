@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "52573caf1426de6617358c9b49ae3db43e0d1cdb9cf58689db7968ab381a632a",
+  "mod_id": "Settle1stIslandDelay_Serp",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "ai-settle1stislanddelay-serp",
+  "removed_entries": {},
+  "source_name": "AI Settle1stIslandDelay (Serp)",
+  "version": "1.001"
+}

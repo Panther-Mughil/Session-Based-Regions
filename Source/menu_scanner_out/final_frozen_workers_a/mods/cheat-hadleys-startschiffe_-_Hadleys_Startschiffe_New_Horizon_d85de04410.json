@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "e1f0a0d69b59064272167115359b1a7930ba2183e29c826cf720986484c854ba",
+  "mod_id": "Hadleys.Startschiffe.NewHorizon",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "cheat-hadleys-startschiffe/- [Hadleys] Startschiffe New Horizon",
+  "removed_entries": {},
+  "source_name": "- [Hadleys] Startschiffe New Horizon",
+  "version": "26"
+}

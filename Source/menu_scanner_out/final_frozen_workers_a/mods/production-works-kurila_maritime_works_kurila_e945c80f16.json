@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "2b09a4e93d85d196e09a914c8327d7852d8a31ce24bbe12e0cccd33764098f03",
+  "mod_id": "maritime_works_kurila",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "production-works-kurila/maritime_works_kurila",
+  "removed_entries": {},
+  "source_name": "Maritime Works (Kurila)",
+  "version": "1.0.3"
+}

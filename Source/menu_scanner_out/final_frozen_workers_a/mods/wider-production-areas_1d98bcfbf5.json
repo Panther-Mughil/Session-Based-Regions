@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "d61aa2e5eb0e0a255c36c138124f06a44e95cff19d20464ddb39e92098f7d3be",
+  "mod_id": "wider_production_areas_rasid",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "wider-production-areas",
+  "removed_entries": {},
+  "source_name": "Wider Production Areas",
+  "version": "1.0.0"
+}

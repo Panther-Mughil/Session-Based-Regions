@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "cf9befdad26162be0160bf1c1f7ee765c7c1461bd159707501c0a41322715c60",
+  "mod_id": "natoncy_player_portrait_1404_12_beggar",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "portraits-from-1404/Natoncy_player_portrait_1404_12_beggar",
+  "removed_entries": {},
+  "source_name": "Player Portrait 1404: Beggar",
+  "version": "1.0.0"
+}

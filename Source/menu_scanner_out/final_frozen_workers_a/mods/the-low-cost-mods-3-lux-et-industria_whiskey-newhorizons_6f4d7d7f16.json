@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "fa9e2a3c254a40fb044d2ae2a981279a689bf2fe49dd3f5ffccc9be7dbf673c4",
+  "mod_id": "whiskey-newhorizons",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "the-low-cost-mods-3-lux-et-industria/whiskey-newhorizons",
+  "removed_entries": {},
+  "source_name": "Whiskey (New Horizons)",
+  "version": "1.0"
+}

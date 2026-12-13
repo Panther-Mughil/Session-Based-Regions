@@ -1,0 +1,361 @@
+{
+  "category_paths": {
+    "Africa:1651002001": [],
+    "Africa:1651002002": [
+      [
+        "500069",
+        "1651002001"
+      ]
+    ],
+    "Africa:1651002004": [
+      [
+        "500069",
+        "1651002001"
+      ]
+    ],
+    "Africa:1651002006": [
+      [
+        "500069",
+        "1651002001"
+      ]
+    ],
+    "Africa:1651002008": [
+      [
+        "500069",
+        "1651002001"
+      ]
+    ],
+    "Africa:1651002010": [
+      [
+        "500069",
+        "1651002001"
+      ]
+    ],
+    "Africa:1651002012": [
+      [
+        "500069",
+        "1651002001"
+      ]
+    ],
+    "Colony01:1651002001": [],
+    "Colony01:1651002002": [
+      [
+        "500079",
+        "1651002001"
+      ]
+    ],
+    "Colony01:1651002004": [
+      [
+        "500079",
+        "1651002001"
+      ]
+    ],
+    "Colony01:1651002006": [
+      [
+        "500079",
+        "1651002001"
+      ]
+    ],
+    "Colony01:1651002008": [
+      [
+        "500079",
+        "1651002001"
+      ]
+    ],
+    "Colony01:1651002010": [
+      [
+        "500079",
+        "1651002001"
+      ]
+    ],
+    "Colony01:1651002012": [
+      [
+        "500079",
+        "1651002001"
+      ]
+    ],
+    "Moderate:1651002001": [],
+    "Moderate:1651002002": [
+      [
+        "500069",
+        "1651002001"
+      ]
+    ],
+    "Moderate:1651002004": [
+      [
+        "500069",
+        "1651002001"
+      ]
+    ],
+    "Moderate:1651002006": [
+      [
+        "500069",
+        "1651002001"
+      ]
+    ],
+    "Moderate:1651002008": [
+      [
+        "500069",
+        "1651002001"
+      ]
+    ],
+    "Moderate:1651002010": [
+      [
+        "500069",
+        "1651002001"
+      ]
+    ],
+    "Moderate:1651002012": [
+      [
+        "500069",
+        "1651002001"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {
+      "Africa": {
+        "added": [
+          "1651002002",
+          "1651002004",
+          "1651002006",
+          "1651002008",
+          "1651002010",
+          "1651002012"
+        ],
+        "categories_attached": [
+          "1651002001"
+        ],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Colony01": {
+        "added": [
+          "1651002002",
+          "1651002004",
+          "1651002006",
+          "1651002008",
+          "1651002010",
+          "1651002012"
+        ],
+        "categories_attached": [
+          "1651002001"
+        ],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Moderate": {
+        "added": [
+          "1651002002",
+          "1651002004",
+          "1651002006",
+          "1651002008",
+          "1651002010",
+          "1651002012"
+        ],
+        "categories_attached": [
+          "1651002001"
+        ],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    },
+    "regions": {
+      "Africa": {
+        "added": [
+          "1651002002",
+          "1651002004",
+          "1651002006",
+          "1651002008",
+          "1651002010",
+          "1651002012"
+        ],
+        "categories_attached": [
+          "1651002001"
+        ],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [],
+  "content_hash": "0457617635724274073d281c8e7bc80204c03cce01795e640b6261c7e0873cde",
+  "mod_id": "Antique_Ornaments",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1651002000"
+      ],
+      "asset_collection_projection": true,
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Assets[Asset/Values/Standard/GUID='130248']",
+      "selector_anchor_guids": [
+        "130248"
+      ],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "Antique_Ornaments"
+    },
+    {
+      "affected_guids": [
+        "1651002001",
+        "1651002002",
+        "1651002004",
+        "1651002006",
+        "1651002008",
+        "1651002010",
+        "1651002012"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Antique_Ornaments"
+    },
+    {
+      "affected_guids": [
+        "1651002001"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='4751']",
+      "type": "addnextsibling",
+      "unit_id": "Antique_Ornaments"
+    },
+    {
+      "affected_guids": [
+        "1651002001"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='501496']",
+      "type": "addnextsibling",
+      "unit_id": "Antique_Ornaments"
+    },
+    {
+      "affected_guids": [
+        "1651002001"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='4751']",
+      "type": "addnextsibling",
+      "unit_id": "Antique_Ornaments"
+    },
+    {
+      "affected_guids": [
+        "1651002001"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='8536']",
+      "type": "addnextsibling",
+      "unit_id": "Antique_Ornaments"
+    },
+    {
+      "affected_guids": [
+        "1651002001"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='114520']",
+      "type": "addnextsibling",
+      "unit_id": "Antique_Ornaments"
+    },
+    {
+      "affected_guids": [
+        "1651002001"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='130700']",
+      "type": "addnextsibling",
+      "unit_id": "Antique_Ornaments"
+    },
+    {
+      "affected_guids": [
+        "1651002002",
+        "1651002004",
+        "1651002006",
+        "1651002008",
+        "1651002010",
+        "1651002012"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Antique_Ornaments"
+    }
+  ],
+  "ornament_regions": {
+    "Africa": [
+      "1651002001",
+      "1651002002",
+      "1651002004",
+      "1651002006",
+      "1651002008",
+      "1651002010",
+      "1651002012"
+    ],
+    "Colony01": [
+      "1651002001",
+      "1651002002",
+      "1651002004",
+      "1651002006",
+      "1651002008",
+      "1651002010",
+      "1651002012"
+    ],
+    "Moderate": [
+      "1651002001",
+      "1651002002",
+      "1651002004",
+      "1651002006",
+      "1651002008",
+      "1651002010",
+      "1651002012"
+    ]
+  },
+  "outcome": "applied",
+  "provenance": {},
+  "regions": {
+    "Africa": [
+      "1651002001",
+      "1651002002",
+      "1651002004",
+      "1651002006",
+      "1651002008",
+      "1651002010",
+      "1651002012"
+    ]
+  },
+  "relpath": "antique-ornaments",
+  "removed_entries": {},
+  "source_name": "Antique Ornaments",
+  "version": "1.0"
+}

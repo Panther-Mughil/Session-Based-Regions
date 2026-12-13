@@ -1,0 +1,42 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 4,
+      "path": "Values/ItemContainer",
+      "type": "merge",
+      "unit_id": "mainwharf_radius_region"
+    }
+  ],
+  "content_hash": "6497cd9bc3b085607ddef67cace0b4b61b1aa08ac46d560d7a719538a46cbdc0",
+  "mod_id": "mainwharf_radius_region",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 4,
+      "path": "Values/ItemContainer",
+      "type": "merge",
+      "unit_id": "mainwharf_radius_region"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "docklands-radius-region-wide",
+  "removed_entries": {},
+  "source_name": "Docklands Radius region-wide",
+  "version": "1.0.3"
+}

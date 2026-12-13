@@ -1,0 +1,482 @@
+{
+  "category_paths": {
+    "Moderate:2143505864": [],
+    "Moderate:2143505866": [
+      [
+        "25000190",
+        "2143505864"
+      ]
+    ],
+    "Moderate:2143505867": [
+      [
+        "25000190",
+        "2143505864"
+      ]
+    ],
+    "Moderate:2143505868": [
+      [
+        "25000190",
+        "2143505864"
+      ]
+    ],
+    "Moderate:2143505869": [
+      [
+        "25000191"
+      ]
+    ],
+    "Moderate:2143505870": [
+      [
+        "25000191"
+      ]
+    ],
+    "Moderate:2143505871": [
+      [
+        "25000191"
+      ]
+    ],
+    "Moderate:2143505872": [
+      [
+        "25000191"
+      ]
+    ],
+    "Moderate:2143506029": [
+      [
+        "25000190",
+        "2143505864"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Moderate": {
+        "added": [
+          "2143505866",
+          "2143505867",
+          "2143505868",
+          "2143505869",
+          "2143505870",
+          "2143505871",
+          "2143505872",
+          "2143506029"
+        ],
+        "categories_attached": [
+          "2143505864"
+        ],
+        "categories_detached": [],
+        "moved": [
+          {
+            "guid": "135085",
+            "parents_added": [
+              "25000189"
+            ],
+            "parents_removed": []
+          }
+        ],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [],
+      "condition": "#Cattle Needs to be butchered",
+      "conditional": true,
+      "file": "data/config/export/main/asset/rural.include.xml",
+      "matches": 1,
+      "path": "Values/FactoryUpgrade/AdditionalOutput",
+      "type": "replace",
+      "unit_id": "industrial_sites_workshops"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Taludas_VanillaRiverSlotBuildingsOW",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/RecipeList/Recipes/",
+      "type": "add",
+      "unit_id": "industrial_sites_workshops"
+    }
+  ],
+  "content_hash": "01b7cdbb2fe9ee6b3b603224d3d18037fa90d18dfd417d64167c9fc82107635b",
+  "mod_id": "industrial_sites_workshops",
+  "moved_entries": {
+    "Moderate": [
+      {
+        "guid": "135085",
+        "parents_added": [
+          "25000189"
+        ],
+        "parents_removed": []
+      }
+    ]
+  },
+  "operations": [
+    {
+      "affected_guids": [
+        "2143505677",
+        "2143505864",
+        "2143506031",
+        "2143506032",
+        "2143506034",
+        "2143506041",
+        "2143506045",
+        "2143506050",
+        "2143506054",
+        "2143506056",
+        "2143506061",
+        "2143506065",
+        "2143506069"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/menu.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "industrial_sites_workshops"
+    },
+    {
+      "affected_guids": [
+        "2143505864"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/menu.include.xml",
+      "matches": 1,
+      "path": "Values/ConstructionCategory/BuildingList/Item[position()=1][1]",
+      "type": "addnextsibling",
+      "unit_id": "industrial_sites_workshops"
+    },
+    {
+      "affected_guids": [
+        "135085"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/menu.include.xml",
+      "matches": 1,
+      "path": "Values/ConstructionCategory/BuildingList/Item[last()]",
+      "type": "addnextsibling",
+      "unit_id": "industrial_sites_workshops"
+    },
+    {
+      "affected_guids": [
+        "2143505869",
+        "2143505870",
+        "2143505871",
+        "2143505872"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/menu.include.xml",
+      "matches": 1,
+      "path": "Values/ConstructionCategory/BuildingList/Item[last()]",
+      "type": "addnextsibling",
+      "unit_id": "industrial_sites_workshops"
+    },
+    {
+      "affected_guids": [
+        "2143505866",
+        "2143505867",
+        "2143505868",
+        "2143506029"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/menu.include.xml",
+      "matches": 1,
+      "path": "Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "industrial_sites_workshops"
+    },
+    {
+      "affected_guids": [
+        "2143505864"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/menu.include.xml",
+      "matches": 1,
+      "path": "Values/ConstructionCategory/BuildingList/Item[Building='500004']",
+      "type": "addnextsibling",
+      "unit_id": "industrial_sites_workshops"
+    },
+    {
+      "affected_guids": [
+        "2143505671",
+        "2143506055",
+        "2143506058",
+        "2143506062",
+        "2143506066",
+        "2143506070"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/craft.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "industrial_sites_workshops"
+    },
+    {
+      "affected_guids": [
+        "2143505670",
+        "2143506057",
+        "2143506060",
+        "2143506064",
+        "2143506068",
+        "2143506072"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/craft.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "industrial_sites_workshops"
+    },
+    {
+      "affected_guids": [
+        "1010291",
+        "1010292",
+        "1010293",
+        "1010294",
+        "1010316",
+        "2143505672",
+        "2143506059",
+        "2143506063",
+        "2143506067",
+        "2143506071"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/craft.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "industrial_sites_workshops"
+    },
+    {
+      "affected_guids": [
+        "2143505875",
+        "2143505877",
+        "2143505878",
+        "2143505880",
+        "2143506026",
+        "2143506027",
+        "2143506028",
+        "2143506038"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/unlocks.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "industrial_sites_workshops"
+    },
+    {
+      "affected_guids": [
+        "2143505679",
+        "2143505683",
+        "2143506029",
+        "2143506035",
+        "2143506039",
+        "2143506043",
+        "2143506047",
+        "2143506051"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/rural.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "industrial_sites_workshops"
+    },
+    {
+      "affected_guids": [
+        "2143505680",
+        "2143505684",
+        "2143506030",
+        "2143506033",
+        "2143506040",
+        "2143506044",
+        "2143506049",
+        "2143506053"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/rural.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "industrial_sites_workshops"
+    },
+    {
+      "affected_guids": [
+        "8924",
+        "190011",
+        "190778",
+        "190779",
+        "190914",
+        "194008",
+        "1010267",
+        "1010558",
+        "2143505681",
+        "2143505686",
+        "2143506037",
+        "2143506042",
+        "2143506046",
+        "2143506048",
+        "2143506052"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/rural.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "industrial_sites_workshops"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Cattle Needs to be butchered",
+      "conditional": true,
+      "file": "data/config/export/main/asset/rural.include.xml",
+      "matches": 1,
+      "path": "Values/FactoryUpgrade/AdditionalOutput",
+      "type": "replace",
+      "unit_id": "industrial_sites_workshops"
+    },
+    {
+      "affected_guids": [
+        "2143505866",
+        "2143505867",
+        "2143505868"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/workshop-tier2.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "industrial_sites_workshops"
+    },
+    {
+      "affected_guids": [
+        "2143505869",
+        "2143505870",
+        "2143505871",
+        "2143505872"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/workshop-tier3.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "industrial_sites_workshops"
+    },
+    {
+      "affected_guids": [
+        "2143505666"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "industrial_sites_workshops"
+    },
+    {
+      "affected_guids": [
+        "2143505667",
+        "2143505673",
+        "2143505687"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "industrial_sites_workshops"
+    },
+    {
+      "affected_guids": [
+        "2143505669",
+        "2143505674",
+        "2143505688"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "industrial_sites_workshops"
+    },
+    {
+      "affected_guids": [
+        "193771",
+        "1010291",
+        "1010293",
+        "1010316",
+        "2143505672",
+        "2143505678",
+        "2143505689",
+        "2143505691"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "industrial_sites_workshops"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Taludas_VanillaRiverSlotBuildingsOW",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/RecipeList/Recipes/",
+      "type": "add",
+      "unit_id": "industrial_sites_workshops"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "2143505866": "data/config/export/main/asset/menu.include.xml",
+    "2143505867": "data/config/export/main/asset/menu.include.xml",
+    "2143505868": "data/config/export/main/asset/menu.include.xml",
+    "2143505869": "data/config/export/main/asset/menu.include.xml",
+    "2143505870": "data/config/export/main/asset/menu.include.xml",
+    "2143505871": "data/config/export/main/asset/menu.include.xml",
+    "2143505872": "data/config/export/main/asset/menu.include.xml",
+    "2143506029": "data/config/export/main/asset/menu.include.xml"
+  },
+  "regions": {
+    "Moderate": [
+      "2143505864",
+      "2143505866",
+      "2143505867",
+      "2143505868",
+      "2143505869",
+      "2143505870",
+      "2143505871",
+      "2143505872",
+      "2143506029"
+    ]
+  },
+  "relpath": "industrial-sites-workshops",
+  "removed_entries": {},
+  "source_name": "Industrial Sites - Workshops",
+  "version": "2.1.2"
+}

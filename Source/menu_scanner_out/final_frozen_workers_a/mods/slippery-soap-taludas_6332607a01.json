@@ -1,0 +1,42 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [],
+      "condition": "@1500010108",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/FactoryBase/FactoryInputs",
+      "type": "add",
+      "unit_id": "Taludas_SlipperySoap"
+    }
+  ],
+  "content_hash": "b6166d06c5a8d33fbc7dbff758be7d92b18f699abc5ce841b7476e56d44c3e2f",
+  "mod_id": "Taludas_SlipperySoap",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [],
+      "condition": "@1500010108",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/FactoryBase/FactoryInputs",
+      "type": "add",
+      "unit_id": "Taludas_SlipperySoap"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "slippery-soap-taludas",
+  "removed_entries": {},
+  "source_name": "Slippery Soap (Taludas)",
+  "version": "2.0.2"
+}

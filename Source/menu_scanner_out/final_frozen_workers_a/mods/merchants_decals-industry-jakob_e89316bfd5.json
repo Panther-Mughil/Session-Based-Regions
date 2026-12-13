@@ -1,0 +1,21 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": null,
+  "mod_id": "decals-industry-jakob",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_inactive_duplicate",
+  "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit white-and-cold/[Shared] Decals Industry (Jakob)",
+  "regions": {},
+  "relpath": "merchants/decals-industry-jakob",
+  "removed_entries": {},
+  "source_name": "Decals Industry (Jakob)",
+  "version": "1.1"
+}

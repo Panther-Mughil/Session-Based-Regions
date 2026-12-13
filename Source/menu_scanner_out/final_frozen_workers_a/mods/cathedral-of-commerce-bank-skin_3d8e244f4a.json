@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "275689ca6c98e8cec59c72748dd67669ce002026d377658ebe76784ce89659a6",
+  "mod_id": "cathedral_of_commerce",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "cathedral-of-commerce-bank-skin",
+  "removed_entries": {},
+  "source_name": "Cathedral of Commerce",
+  "version": "1.0"
+}

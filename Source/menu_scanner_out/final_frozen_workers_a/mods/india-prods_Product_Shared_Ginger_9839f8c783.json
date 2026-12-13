@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "17019cc5b463b65bbd8ad6aa1c41c36b51008a6667fa7db89f6d0ad32294197b",
+  "mod_id": "Shared_Ginger",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "india-prods/[Product] Shared_Ginger",
+  "removed_entries": {},
+  "source_name": "Shared_Ginger",
+  "version": "1.0"
+}

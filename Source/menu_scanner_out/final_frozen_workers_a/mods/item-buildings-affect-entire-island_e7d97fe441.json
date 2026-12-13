@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "532aa41b95f843e065eb3f884248ea88722ace3874c38ab8df2e228a7875b90e",
+  "mod_id": "item_buildings_affect_entire_island_dreadnought1",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "item-buildings-affect-entire-island",
+  "removed_entries": {},
+  "source_name": "item-buildings-affect-entire-island",
+  "version": "1.0.0"
+}

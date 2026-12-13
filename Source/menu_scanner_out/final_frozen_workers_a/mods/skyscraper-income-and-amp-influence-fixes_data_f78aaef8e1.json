@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "354e3491c9e3a966c6e74c3c4dbfd8f98859c2ac950093ddfd965d256a1d93dd",
+  "mod_id": "skyscraper_fixes",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "skyscraper-income-and-amp-influence-fixes/data",
+  "removed_entries": {},
+  "source_name": "Rx's Skyscraper Income + Influence Fixes",
+  "version": "1.1.3"
+}

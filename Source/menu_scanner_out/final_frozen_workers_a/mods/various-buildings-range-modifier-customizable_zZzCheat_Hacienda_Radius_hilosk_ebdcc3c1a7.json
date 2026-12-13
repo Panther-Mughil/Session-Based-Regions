@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "0babeaea22b0c0007a2106597a84ae16817aa0f98e7458bb86d8a65cc86b4570",
+  "mod_id": "Hacienda_Radius",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "various-buildings-range-modifier-customizable/[zZzCheat] Hacienda Radius (hilosk)",
+  "removed_entries": {},
+  "source_name": "Hacienda Radius (hilosk)",
+  "version": "1.1.5"
+}

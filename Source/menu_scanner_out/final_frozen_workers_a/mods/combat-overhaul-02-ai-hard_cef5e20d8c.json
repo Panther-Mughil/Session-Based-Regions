@@ -1,0 +1,21 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": null,
+  "mod_id": "[Gameplay] 02 Combat Overhaul AI  ",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_inactive_duplicate",
+  "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit combat-overhaul-02-ai-normal",
+  "regions": {},
+  "relpath": "combat-overhaul-02-ai-hard",
+  "removed_entries": {},
+  "source_name": "02 Combat Overhaul AI",
+  "version": "17.2.1.7"
+}

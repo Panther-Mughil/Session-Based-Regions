@@ -1,0 +1,21 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": null,
+  "mod_id": "Taludas_shared_tradingcompany",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_inactive_duplicate",
+  "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit return-to-the-orient/shared_misc/Taludas_shared_tradingcompany",
+  "regions": {},
+  "relpath": "noblesse-oblige/Taludas_shared_tradingcompany",
+  "removed_entries": {},
+  "source_name": "shared_tradingcompany_taludas (Taludas)",
+  "version": "1.9"
+}

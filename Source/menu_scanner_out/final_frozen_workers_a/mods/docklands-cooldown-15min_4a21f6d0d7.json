@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "b63d065caaf6976ca8bb074a626f903bc599e9ffd6b7ddf6dd11d2691e4d8809",
+  "mod_id": "DocklandsCD10",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "docklands-cooldown-15min",
+  "removed_entries": {},
+  "source_name": "Docklands Cooldown 15min",
+  "version": "0.0.1"
+}

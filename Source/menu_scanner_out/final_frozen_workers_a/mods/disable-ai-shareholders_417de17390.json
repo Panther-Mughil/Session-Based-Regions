@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "1e480aea9b35c4571b3753ded1d405ed13f9ef3bf02476de21c15710293d8d9c",
+  "mod_id": "Disable AI Shareholders",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "disable-ai-shareholders",
+  "removed_entries": {},
+  "source_name": "Disable AI Shareholders",
+  "version": "1.0"
+}

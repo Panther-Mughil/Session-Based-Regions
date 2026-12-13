@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "1a44aa230ecb4530e204aba207e82d253c3ce139f616300e7cb045419e6be16b",
+  "mod_id": "mod_adjustments_full_corner",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "quay-system-full-corners/mod_adjustments_full_corner",
+  "removed_entries": {},
+  "source_name": "Mod Adjustment",
+  "version": "1.0"
+}

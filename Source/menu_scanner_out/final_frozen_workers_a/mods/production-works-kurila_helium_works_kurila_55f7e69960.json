@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "da761357224063f537ddf0562c85f006a2b53a50781095e2238f37f8b7a01e76",
+  "mod_id": "helium_works_kurila",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "production-works-kurila/helium_works_kurila",
+  "removed_entries": {},
+  "source_name": "Helium Works (Kurila)",
+  "version": "1.2"
+}

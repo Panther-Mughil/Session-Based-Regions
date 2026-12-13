@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "24905a20ec93601aa49adc4925e75b321c2ef93e91b08d89182e6e46c3e682e5",
+  "mod_id": "PirateDefeatHelpers_Serp",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "p-stronger-pirates-serp/shared_PirateExtraSpawn/shared_PirateDefeatHelpers",
+  "removed_entries": {},
+  "source_name": "PirateDefeatHelpers",
+  "version": "1.041"
+}

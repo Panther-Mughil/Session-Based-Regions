@@ -1,0 +1,21 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": null,
+  "mod_id": "Shared_SilverCyanide_Tisogno",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_inactive_duplicate",
+  "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit white-and-cold/shared_production_silver_bars/[Shared] Silver Amalgam",
+  "regions": {},
+  "relpath": "dockland-trading-currency/[Shared] Silver Cyanide",
+  "removed_entries": {},
+  "source_name": "Silver Cyanide",
+  "version": "1.0"
+}

@@ -1,0 +1,8 @@
+<ModOps>
+  <ModOp Type="add" GUID="700" Path="Values/ConstructionCategory/BuildingList"><Item><Building>704</Building></Item></ModOp>
+  <ModOp Type="remove" GUID="700" Path="Values/ConstructionCategory/BuildingList/Item[Building='705']"/>
+  <ModOp Type="replace" GUID="700" Path="Values/ConstructionCategory/BuildingList/Item[Building='706']"><Item><Building>706</Building></Item></ModOp>
+  <ModOp Type="merge" GUID="700" Path="Values/ConstructionCategory/BuildingList"><BuildingList><Item><Building>707</Building></Item></BuildingList></ModOp>
+  <ModOp Type="addPrevSibling" GUID="700" Path="Values/ConstructionCategory/BuildingList/Item[Building='702']"><Item><Building>708</Building></Item></ModOp>
+  <ModOp Type="addNextSibling" GUID="700" Path="Values/ConstructionCategory/BuildingList/Item[Building='702']"><Item><Building>709</Building></Item></ModOp>
+</ModOps>

@@ -1,0 +1,58 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [
+        "1500301145"
+      ],
+      "condition": "!//TradeLevels/Item/Trades[Item/Good='1500010150'] !//FactoryBase[FactoryOutputs/Item/Product='1500010150']/IsMainFactory[text()='1']",
+      "conditional": true,
+      "file": "data/products/wooden-jewelry/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "shared_products_kurila"
+    }
+  ],
+  "content_hash": "6e5b44027240cef327b8c88a7cec46fbcf79448854b794d84684a9cebd6e45d4",
+  "mod_id": "shared_products_kurila",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1500010150"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/products/wooden-jewelry/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "shared_products_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500301145"
+      ],
+      "condition": "!//TradeLevels/Item/Trades[Item/Good='1500010150'] !//FactoryBase[FactoryOutputs/Item/Product='1500010150']/IsMainFactory[text()='1']",
+      "conditional": true,
+      "file": "data/products/wooden-jewelry/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "shared_products_kurila"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "kurilas-modlist/[Gameplay] Revival of the Low Tier Goods (Kurila)/shared_products_kurila",
+  "removed_entries": {},
+  "source_name": "Products (Kurila)",
+  "version": "1.3"
+}

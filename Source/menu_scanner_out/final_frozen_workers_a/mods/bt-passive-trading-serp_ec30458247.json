@@ -1,0 +1,184 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [
+        "1500003063",
+        "1500003064",
+        "1500003065",
+        "1500003066"
+      ],
+      "condition": "#Cargo_Liner_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "More_Passive_Trade_Budget_Plus_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500000048",
+        "1500003067"
+      ],
+      "condition": "#Cargo_Liner_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/RemoveOutdatedShips.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "More_Passive_Trade_Budget_Plus_Serp"
+    }
+  ],
+  "content_hash": "b8e02c2fc0c2e0f3aff3a7faa38b54ffc9cc2333ffebe660f0204e11ff032b19",
+  "mod_id": "More_Passive_Trade_Budget_Plus_Serp",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1500000041",
+        "1500003001",
+        "1500003005",
+        "1500003009"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "More_Passive_Trade_Budget_Plus_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500000044",
+        "1500003002",
+        "1500003006",
+        "1500003010"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "More_Passive_Trade_Budget_Plus_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500000042",
+        "1500003003",
+        "1500003007",
+        "1500003011"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "More_Passive_Trade_Budget_Plus_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500000043",
+        "1500003004",
+        "1500003008",
+        "1500003012"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "More_Passive_Trade_Budget_Plus_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500003063",
+        "1500003064",
+        "1500003065",
+        "1500003066"
+      ],
+      "condition": "#Cargo_Liner_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "More_Passive_Trade_Budget_Plus_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500000040",
+        "1500000045",
+        "1500000046",
+        "1500000047",
+        "1500000049",
+        "1500001016"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/RemoveOutdatedShips.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "More_Passive_Trade_Budget_Plus_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500000048",
+        "1500003067"
+      ],
+      "condition": "#Cargo_Liner_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/RemoveOutdatedShips.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "More_Passive_Trade_Budget_Plus_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500000041",
+        "1500000042",
+        "1500000043",
+        "1500000044",
+        "1500003063",
+        "1500003068"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/SomeShipsSpeedBuff.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "More_Passive_Trade_Budget_Plus_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500003069"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/SomeShipsSpeedBuff.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "More_Passive_Trade_Budget_Plus_Serp"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "bt-passive-trading-serp",
+  "removed_entries": {},
+  "source_name": "BT Passive Trading (Serp)",
+  "version": "1.094"
+}

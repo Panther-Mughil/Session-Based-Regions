@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "18d9188482b43d255656324f6b51bf7a9e2c2bc06ec3238589adbab3e13eabbf",
+  "mod_id": "extended_tractors_kurila",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "kurilas-modlist/[Gameplay] Extended Tractors (Kurila)",
+  "removed_entries": {},
+  "source_name": "Extended Tractors (Kurila)",
+  "version": "1.4"
+}

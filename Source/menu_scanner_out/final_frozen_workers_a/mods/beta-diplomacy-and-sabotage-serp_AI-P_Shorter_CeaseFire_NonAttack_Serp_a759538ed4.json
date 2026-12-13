@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "4abf93dbe8ccfbdf15fd005332c5a3e74c6529ea0907c7abfa7a6f34bfd758ac",
+  "mod_id": "Shorter_CeaseFire_NonAttack_Serp",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "beta-diplomacy-and-sabotage-serp/AI-P Shorter CeaseFire NonAttack (Serp)",
+  "removed_entries": {},
+  "source_name": "Shorter CeaseFire/NonAttack (Serp)",
+  "version": "1.002"
+}

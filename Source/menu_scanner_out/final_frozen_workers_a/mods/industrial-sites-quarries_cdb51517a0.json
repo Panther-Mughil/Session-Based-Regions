@@ -1,0 +1,236 @@
+{
+  "category_paths": {
+    "Moderate:2143505518": [
+      [
+        "25000190",
+        "2143505865"
+      ]
+    ],
+    "Moderate:2143505536": [
+      [
+        "25000190",
+        "2143505865"
+      ]
+    ],
+    "Moderate:2143505812": [
+      [
+        "25000190",
+        "2143505865"
+      ]
+    ],
+    "Moderate:2143505861": [
+      [
+        "25000190",
+        "2143505865"
+      ]
+    ],
+    "Moderate:2143505862": [
+      [
+        "25000190",
+        "2143505865"
+      ]
+    ],
+    "Moderate:2143505863": [
+      [
+        "25000190",
+        "2143505865"
+      ]
+    ],
+    "Moderate:2143505865": []
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Moderate": {
+        "added": [
+          "2143505518",
+          "2143505536",
+          "2143505812",
+          "2143505861",
+          "2143505862",
+          "2143505863"
+        ],
+        "categories_attached": [
+          "2143505865"
+        ],
+        "categories_detached": [],
+        "moved": [
+          {
+            "guid": "1742100163",
+            "parents_added": [
+              "2143505865"
+            ],
+            "parents_removed": []
+          },
+          {
+            "guid": "1742100165",
+            "parents_added": [
+              "2143505865"
+            ],
+            "parents_removed": []
+          }
+        ],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [
+        "1742100163",
+        "1742100165"
+      ],
+      "condition": "#military_attention",
+      "conditional": true,
+      "file": "data/config/export/main/asset/menu.include.xml",
+      "matches": 1,
+      "path": "Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "industrial_sites_quarries"
+    }
+  ],
+  "content_hash": "330e6518f87981601c1e1db926d722c91a1cf17c16ae5044a44ddf5ef8f1685e",
+  "mod_id": "industrial_sites_quarries",
+  "moved_entries": {
+    "Moderate": [
+      {
+        "guid": "1742100163",
+        "parents_added": [
+          "2143505865"
+        ],
+        "parents_removed": []
+      },
+      {
+        "guid": "1742100165",
+        "parents_added": [
+          "2143505865"
+        ],
+        "parents_removed": []
+      }
+    ]
+  },
+  "operations": [
+    {
+      "affected_guids": [
+        "2143505865"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/menu.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "industrial_sites_quarries"
+    },
+    {
+      "affected_guids": [
+        "2143505865"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/menu.include.xml",
+      "matches": 1,
+      "path": "Values/ConstructionCategory/BuildingList/Item[position()=1][1]",
+      "type": "addnextsibling",
+      "unit_id": "industrial_sites_quarries"
+    },
+    {
+      "affected_guids": [
+        "2143505865"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/menu.include.xml",
+      "matches": 1,
+      "path": "Values/ConstructionCategory/BuildingList/Item[Building='500009']",
+      "type": "addnextsibling",
+      "unit_id": "industrial_sites_quarries"
+    },
+    {
+      "affected_guids": [
+        "2143505518",
+        "2143505536",
+        "2143505812",
+        "2143505861",
+        "2143505862",
+        "2143505863"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/menu.include.xml",
+      "matches": 1,
+      "path": "Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "industrial_sites_quarries"
+    },
+    {
+      "affected_guids": [
+        "1742100163",
+        "1742100165"
+      ],
+      "condition": "#military_attention",
+      "conditional": true,
+      "file": "data/config/export/main/asset/menu.include.xml",
+      "matches": 1,
+      "path": "Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "industrial_sites_quarries"
+    },
+    {
+      "affected_guids": [
+        "2143505812",
+        "2143505861",
+        "2143505862",
+        "2143505863"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/quarry.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "industrial_sites_quarries"
+    },
+    {
+      "affected_guids": [
+        "2143505880",
+        "2143505881",
+        "2143506074",
+        "2143506075",
+        "2143506076"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/unlocks.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "industrial_sites_quarries"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "2143505518": "data/config/export/main/asset/menu.include.xml",
+    "2143505536": "data/config/export/main/asset/menu.include.xml",
+    "2143505812": "data/config/export/main/asset/menu.include.xml",
+    "2143505861": "data/config/export/main/asset/menu.include.xml",
+    "2143505862": "data/config/export/main/asset/menu.include.xml",
+    "2143505863": "data/config/export/main/asset/menu.include.xml"
+  },
+  "regions": {
+    "Moderate": [
+      "2143505518",
+      "2143505536",
+      "2143505812",
+      "2143505861",
+      "2143505862",
+      "2143505863",
+      "2143505865"
+    ]
+  },
+  "relpath": "industrial-sites-quarries",
+  "removed_entries": {},
+  "source_name": "Industrial Sites - Quarries",
+  "version": "2.0.2"
+}

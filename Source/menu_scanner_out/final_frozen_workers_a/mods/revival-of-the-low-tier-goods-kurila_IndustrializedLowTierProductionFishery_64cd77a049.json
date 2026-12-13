@@ -1,0 +1,84 @@
+{
+  "category_paths": {
+    "Moderate:1404423000": [
+      [
+        "25000191"
+      ],
+      [
+        "500111"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Moderate": {
+        "added": [
+          "1404423000"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [],
+  "content_hash": "0ef40a89c4c0e9327f4545232e0f6dc76567a3f1df4f2d0e184f9a845a70c834",
+  "mod_id": "IndustrializedLowTierProductionFishery",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1404423000",
+        "1404423003",
+        "1404423004"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "IndustrializedLowTierProductionFishery"
+    },
+    {
+      "affected_guids": [
+        "1404423000"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010361']",
+      "type": "addnextsibling",
+      "unit_id": "IndustrializedLowTierProductionFishery"
+    },
+    {
+      "affected_guids": [
+        "1404423000"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010278']",
+      "type": "addnextsibling",
+      "unit_id": "IndustrializedLowTierProductionFishery"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "1404423000": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Moderate": [
+      "1404423000"
+    ]
+  },
+  "relpath": "revival-of-the-low-tier-goods-kurila/IndustrializedLowTierProductionFishery",
+  "removed_entries": {},
+  "source_name": "Large Fishery (Kurila)",
+  "version": "1.7"
+}

@@ -1,0 +1,21 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "no_assets_xml",
+  "mod_id": "Spice_Mapseeds",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_no_assets_xml",
+  "provenance": {},
+  "reason": "No loader assets.xml found",
+  "regions": {},
+  "relpath": "alternate-map-templates-spice-it-up",
+  "removed_entries": {},
+  "source_name": "Map seeds Patch 3",
+  "version": "1.1.2"
+}

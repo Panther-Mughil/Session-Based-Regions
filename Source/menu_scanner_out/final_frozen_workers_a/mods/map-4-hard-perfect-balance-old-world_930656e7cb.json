@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "9c4b08a3395b5db70e4b59e317ebbb4dcef8bffa2c06e9b4b9e2a904a41ef3fa",
+  "mod_id": "ame_perfect_balance_ow_359c8ccc",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "map-4-hard-perfect-balance-old-world",
+  "removed_entries": {},
+  "source_name": "Perfect Balance OW",
+  "version": "1"
+}

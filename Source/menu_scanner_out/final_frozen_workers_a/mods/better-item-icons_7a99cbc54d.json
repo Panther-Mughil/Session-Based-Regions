@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "df31c4cf4a03ac2ba8809ad8d6029e63300d6227c0116b474af405dd79d7f753",
+  "mod_id": "better-item-icons",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "better-item-icons",
+  "removed_entries": {},
+  "source_name": "better-item-icons",
+  "version": "0"
+}

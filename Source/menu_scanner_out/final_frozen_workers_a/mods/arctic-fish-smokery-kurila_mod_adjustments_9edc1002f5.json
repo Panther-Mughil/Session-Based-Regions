@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "566006e1de761fa721776bf2a287b51e440af36273ab47e4161e5e1f7c1e9759",
+  "mod_id": "mod_adjustments_arctic_fish_smokery_kurila",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "arctic-fish-smokery-kurila/mod_adjustments",
+  "removed_entries": {},
+  "source_name": "Mod Adjustment (Kurila)",
+  "version": "1.0.3"
+}

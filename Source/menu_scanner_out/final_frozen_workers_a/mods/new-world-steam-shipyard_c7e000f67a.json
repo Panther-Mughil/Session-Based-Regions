@@ -1,0 +1,83 @@
+{
+  "category_paths": {
+    "Colony01:2143505003": [
+      [
+        "25000194",
+        "501008"
+      ],
+      [
+        "500149"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Colony01": {
+        "added": [
+          "2143505003"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [],
+  "content_hash": "37de52ac9f375f1abd919751452d843ebacb4c6130281a04c5b3ae02e2b1fc5e",
+  "mod_id": "khobs_new_world_shipyard",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "2143505003"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='102284']",
+      "type": "addnextsibling",
+      "unit_id": "khobs_new_world_shipyard"
+    },
+    {
+      "affected_guids": [
+        "2143505003"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='101277']",
+      "type": "addnextsibling",
+      "unit_id": "khobs_new_world_shipyard"
+    },
+    {
+      "affected_guids": [
+        "2143505003"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "khobs_new_world_shipyard"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "2143505003": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Colony01": [
+      "2143505003"
+    ]
+  },
+  "relpath": "new-world-steam-shipyard",
+  "removed_entries": {},
+  "source_name": "New World Steam Shipyard",
+  "version": "1.0"
+}

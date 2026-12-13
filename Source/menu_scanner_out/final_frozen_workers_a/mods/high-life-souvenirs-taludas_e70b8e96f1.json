@@ -1,0 +1,753 @@
+{
+  "category_paths": {
+    "Colony01:1999000059": [
+      [
+        "1440134380"
+      ]
+    ],
+    "Colony01:1999002257": [
+      [
+        "1440134380",
+        "1999002262"
+      ]
+    ],
+    "Colony01:1999002259": [
+      [
+        "1440134380",
+        "1999002262"
+      ]
+    ],
+    "Colony01:1999002260": [
+      [
+        "1440134380",
+        "1999002262"
+      ]
+    ],
+    "Colony01:1999002262": [],
+    "Moderate:1999000059": [
+      [
+        "132779"
+      ],
+      [
+        "500945"
+      ]
+    ],
+    "Moderate:1999002257": [
+      [
+        "132779",
+        "1999002262"
+      ]
+    ],
+    "Moderate:1999002259": [
+      [
+        "132779",
+        "1999002262"
+      ]
+    ],
+    "Moderate:1999002260": [
+      [
+        "132779",
+        "1999002262"
+      ]
+    ],
+    "Moderate:1999002262": []
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Colony01": {
+        "added": [
+          "1999000059",
+          "1999002257",
+          "1999002259",
+          "1999002260"
+        ],
+        "categories_attached": [
+          "1999002262"
+        ],
+        "categories_detached": [],
+        "moved": [
+          {
+            "guid": "137609",
+            "parents_added": [],
+            "parents_removed": [
+              "1440134380"
+            ]
+          }
+        ],
+        "removed": []
+      },
+      "Moderate": {
+        "added": [
+          "1999000059",
+          "1999002257",
+          "1999002259",
+          "1999002260"
+        ],
+        "categories_attached": [
+          "1999002262"
+        ],
+        "categories_detached": [],
+        "moved": [],
+        "removed": [
+          "137606",
+          "137609"
+        ]
+      }
+    }
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [
+        "1999002262"
+      ],
+      "condition": "@1440134380",
+      "conditional": true,
+      "file": "data/config/export/main/asset/highlifesouvenirs.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='137609']",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_HighLifeSouvenirs"
+    },
+    {
+      "affected_guids": [
+        "1999000059"
+      ],
+      "condition": "!@1999002247",
+      "conditional": true,
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='137609']",
+      "type": "replace",
+      "unit_id": "Taludas_HighLifeSouvenirs"
+    },
+    {
+      "affected_guids": [
+        "1999000059"
+      ],
+      "condition": "!@1999002247",
+      "conditional": true,
+      "conservative_removed_anchor": true,
+      "file": "data/config/export/main/asset/lowlifesouvenirs.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='137609']",
+      "reason": "selector matched a prior menu state but its anchor or parent path was removed; retained as a hide-set superset",
+      "type": "replace",
+      "unit_id": "Taludas_HighLifeSouvenirs"
+    },
+    {
+      "affected_guids": [
+        "1999000059"
+      ],
+      "condition": "@1999002247",
+      "conditional": true,
+      "conservative_removed_anchor": true,
+      "file": "data/config/export/main/asset/lowlifesouvenirs.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='137609']",
+      "reason": "selector matched a prior menu state but its anchor or parent path was removed; retained as a hide-set superset",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_HighLifeSouvenirs"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!@1999002247",
+      "conditional": true,
+      "file": "data/config/export/main/asset/lowlifesouvenirs.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='137605']",
+      "type": "remove",
+      "unit_id": "Taludas_HighLifeSouvenirs"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!@1999002247",
+      "conditional": true,
+      "file": "data/config/export/main/asset/lowlifesouvenirs.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='137606']",
+      "type": "remove",
+      "unit_id": "Taludas_HighLifeSouvenirs"
+    },
+    {
+      "affected_guids": [
+        "137605"
+      ],
+      "condition": "!@1999002247",
+      "conditional": true,
+      "file": "data/config/export/main/asset/lowlifesouvenirs.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500909']",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_HighLifeSouvenirs"
+    },
+    {
+      "affected_guids": [
+        "137606"
+      ],
+      "condition": "!@1999002247",
+      "conditional": true,
+      "file": "data/config/export/main/asset/lowlifesouvenirs.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='137605']",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_HighLifeSouvenirs"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!@1999002247",
+      "conditional": true,
+      "file": "data/config/export/main/asset/lowlifesouvenirs.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='137605']",
+      "type": "remove",
+      "unit_id": "Taludas_HighLifeSouvenirs"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!@1999002247",
+      "conditional": true,
+      "file": "data/config/export/main/asset/lowlifesouvenirs.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='137606']",
+      "type": "remove",
+      "unit_id": "Taludas_HighLifeSouvenirs"
+    },
+    {
+      "affected_guids": [
+        "137605"
+      ],
+      "condition": "!@1999002247",
+      "conditional": true,
+      "file": "data/config/export/main/asset/lowlifesouvenirs.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500909']",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_HighLifeSouvenirs"
+    },
+    {
+      "affected_guids": [
+        "137606"
+      ],
+      "condition": "!@1999002247",
+      "conditional": true,
+      "file": "data/config/export/main/asset/lowlifesouvenirs.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='137605']",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_HighLifeSouvenirs"
+    },
+    {
+      "affected_guids": [
+        "1999002257",
+        "1999002259",
+        "1999002260"
+      ],
+      "condition": "!@1999002257",
+      "conditional": true,
+      "file": "data/config/export/main/asset/lowlifesouvenirs.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_HighLifeSouvenirs"
+    },
+    {
+      "affected_guids": [
+        "1999002257",
+        "1999002259",
+        "1999002260",
+        "1999002262"
+      ],
+      "condition": "!@1999002257",
+      "conditional": true,
+      "file": "data/config/export/main/asset/lowlifesouvenirs.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_HighLifeSouvenirs"
+    },
+    {
+      "affected_guids": [
+        "1999002262"
+      ],
+      "condition": "!@1999002257",
+      "conditional": true,
+      "file": "data/config/export/main/asset/lowlifesouvenirs.include.xml",
+      "matches": 6,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1999000059']",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_HighLifeSouvenirs"
+    },
+    {
+      "affected_guids": [
+        "1999002262"
+      ],
+      "condition": "!@1999002257 @1440134380",
+      "conditional": true,
+      "file": "data/config/export/main/asset/lowlifesouvenirs.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='137609']",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_HighLifeSouvenirs"
+    },
+    {
+      "affected_guids": [
+        "1999000059"
+      ],
+      "condition": "@1999002247 @1440134380",
+      "conditional": true,
+      "file": "data/config/export/main/asset/lowlifesouvenirs.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='137609']",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_HighLifeSouvenirs"
+    },
+    {
+      "affected_guids": [
+        "1999000059"
+      ],
+      "condition": "!@1999002247 @1440134380",
+      "conditional": true,
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='137609']",
+      "type": "replace",
+      "unit_id": "Taludas_HighLifeSouvenirs"
+    },
+    {
+      "affected_guids": [
+        "1999000059"
+      ],
+      "condition": "!@1999002247 @1440134380",
+      "conditional": true,
+      "conservative_removed_anchor": true,
+      "file": "data/config/export/main/asset/lowlifesouvenirs.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='137609']",
+      "reason": "selector matched a prior menu state but its anchor or parent path was removed; retained as a hide-set superset",
+      "type": "replace",
+      "unit_id": "Taludas_HighLifeSouvenirs"
+    }
+  ],
+  "content_hash": "50a2394cc8f8b8264b6cb1381f9c2f998a20fa9b4791cb688daeff6cc081e90a",
+  "mod_id": "Taludas_HighLifeSouvenirs",
+  "moved_entries": {
+    "Colony01": [
+      {
+        "guid": "137609",
+        "parents_added": [],
+        "parents_removed": [
+          "1440134380"
+        ]
+      }
+    ]
+  },
+  "operations": [
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/highlifesouvenirs.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='137606']",
+      "type": "remove",
+      "unit_id": "Taludas_HighLifeSouvenirs"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/highlifesouvenirs.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='137606']",
+      "type": "remove",
+      "unit_id": "Taludas_HighLifeSouvenirs"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/highlifesouvenirs.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='137605']",
+      "type": "remove",
+      "unit_id": "Taludas_HighLifeSouvenirs"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/highlifesouvenirs.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='137606']",
+      "type": "remove",
+      "unit_id": "Taludas_HighLifeSouvenirs"
+    },
+    {
+      "affected_guids": [
+        "137605"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/highlifesouvenirs.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500909']",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_HighLifeSouvenirs"
+    },
+    {
+      "affected_guids": [
+        "137606"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/highlifesouvenirs.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='137605']",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_HighLifeSouvenirs"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/highlifesouvenirs.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='137605']",
+      "type": "remove",
+      "unit_id": "Taludas_HighLifeSouvenirs"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/highlifesouvenirs.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='137606']",
+      "type": "remove",
+      "unit_id": "Taludas_HighLifeSouvenirs"
+    },
+    {
+      "affected_guids": [
+        "137605"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/highlifesouvenirs.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500909']",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_HighLifeSouvenirs"
+    },
+    {
+      "affected_guids": [
+        "137606"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/highlifesouvenirs.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='137605']",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_HighLifeSouvenirs"
+    },
+    {
+      "affected_guids": [
+        "1999002257",
+        "1999002259",
+        "1999002260"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/highlifesouvenirs.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_HighLifeSouvenirs"
+    },
+    {
+      "affected_guids": [
+        "1999002257",
+        "1999002259",
+        "1999002260",
+        "1999002262"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/highlifesouvenirs.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_HighLifeSouvenirs"
+    },
+    {
+      "affected_guids": [
+        "1999002262"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/highlifesouvenirs.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='137609']",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_HighLifeSouvenirs"
+    },
+    {
+      "affected_guids": [
+        "1999002262"
+      ],
+      "condition": "@1440134380",
+      "conditional": true,
+      "file": "data/config/export/main/asset/highlifesouvenirs.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='137609']",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_HighLifeSouvenirs"
+    },
+    {
+      "affected_guids": [
+        "1999000059"
+      ],
+      "condition": "!@1999002247",
+      "conditional": true,
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='137609']",
+      "type": "replace",
+      "unit_id": "Taludas_HighLifeSouvenirs"
+    },
+    {
+      "affected_guids": [
+        "1999000059"
+      ],
+      "condition": "!@1999002247",
+      "conditional": true,
+      "conservative_removed_anchor": true,
+      "file": "data/config/export/main/asset/lowlifesouvenirs.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='137609']",
+      "reason": "selector matched a prior menu state but its anchor or parent path was removed; retained as a hide-set superset",
+      "type": "replace",
+      "unit_id": "Taludas_HighLifeSouvenirs"
+    },
+    {
+      "affected_guids": [
+        "1999000059"
+      ],
+      "condition": "@1999002247",
+      "conditional": true,
+      "conservative_removed_anchor": true,
+      "file": "data/config/export/main/asset/lowlifesouvenirs.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='137609']",
+      "reason": "selector matched a prior menu state but its anchor or parent path was removed; retained as a hide-set superset",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_HighLifeSouvenirs"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!@1999002247",
+      "conditional": true,
+      "file": "data/config/export/main/asset/lowlifesouvenirs.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='137605']",
+      "type": "remove",
+      "unit_id": "Taludas_HighLifeSouvenirs"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!@1999002247",
+      "conditional": true,
+      "file": "data/config/export/main/asset/lowlifesouvenirs.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='137606']",
+      "type": "remove",
+      "unit_id": "Taludas_HighLifeSouvenirs"
+    },
+    {
+      "affected_guids": [
+        "137605"
+      ],
+      "condition": "!@1999002247",
+      "conditional": true,
+      "file": "data/config/export/main/asset/lowlifesouvenirs.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500909']",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_HighLifeSouvenirs"
+    },
+    {
+      "affected_guids": [
+        "137606"
+      ],
+      "condition": "!@1999002247",
+      "conditional": true,
+      "file": "data/config/export/main/asset/lowlifesouvenirs.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='137605']",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_HighLifeSouvenirs"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!@1999002247",
+      "conditional": true,
+      "file": "data/config/export/main/asset/lowlifesouvenirs.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='137605']",
+      "type": "remove",
+      "unit_id": "Taludas_HighLifeSouvenirs"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!@1999002247",
+      "conditional": true,
+      "file": "data/config/export/main/asset/lowlifesouvenirs.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='137606']",
+      "type": "remove",
+      "unit_id": "Taludas_HighLifeSouvenirs"
+    },
+    {
+      "affected_guids": [
+        "137605"
+      ],
+      "condition": "!@1999002247",
+      "conditional": true,
+      "file": "data/config/export/main/asset/lowlifesouvenirs.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500909']",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_HighLifeSouvenirs"
+    },
+    {
+      "affected_guids": [
+        "137606"
+      ],
+      "condition": "!@1999002247",
+      "conditional": true,
+      "file": "data/config/export/main/asset/lowlifesouvenirs.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='137605']",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_HighLifeSouvenirs"
+    },
+    {
+      "affected_guids": [
+        "1999002257",
+        "1999002259",
+        "1999002260"
+      ],
+      "condition": "!@1999002257",
+      "conditional": true,
+      "file": "data/config/export/main/asset/lowlifesouvenirs.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_HighLifeSouvenirs"
+    },
+    {
+      "affected_guids": [
+        "1999002257",
+        "1999002259",
+        "1999002260",
+        "1999002262"
+      ],
+      "condition": "!@1999002257",
+      "conditional": true,
+      "file": "data/config/export/main/asset/lowlifesouvenirs.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_HighLifeSouvenirs"
+    },
+    {
+      "affected_guids": [
+        "1999002262"
+      ],
+      "condition": "!@1999002257",
+      "conditional": true,
+      "file": "data/config/export/main/asset/lowlifesouvenirs.include.xml",
+      "matches": 6,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1999000059']",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_HighLifeSouvenirs"
+    },
+    {
+      "affected_guids": [
+        "1999002262"
+      ],
+      "condition": "!@1999002257 @1440134380",
+      "conditional": true,
+      "file": "data/config/export/main/asset/lowlifesouvenirs.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='137609']",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_HighLifeSouvenirs"
+    },
+    {
+      "affected_guids": [
+        "1999000059"
+      ],
+      "condition": "@1999002247 @1440134380",
+      "conditional": true,
+      "file": "data/config/export/main/asset/lowlifesouvenirs.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='137609']",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_HighLifeSouvenirs"
+    },
+    {
+      "affected_guids": [
+        "1999000059"
+      ],
+      "condition": "!@1999002247 @1440134380",
+      "conditional": true,
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='137609']",
+      "type": "replace",
+      "unit_id": "Taludas_HighLifeSouvenirs"
+    },
+    {
+      "affected_guids": [
+        "1999000059"
+      ],
+      "condition": "!@1999002247 @1440134380",
+      "conditional": true,
+      "conservative_removed_anchor": true,
+      "file": "data/config/export/main/asset/lowlifesouvenirs.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='137609']",
+      "reason": "selector matched a prior menu state but its anchor or parent path was removed; retained as a hide-set superset",
+      "type": "replace",
+      "unit_id": "Taludas_HighLifeSouvenirs"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "1999000059": "data/config/export/main/asset/lowlifesouvenirs.include.xml"
+  },
+  "regions": {
+    "Colony01": [
+      "1999000059",
+      "1999002257",
+      "1999002259",
+      "1999002260",
+      "1999002262"
+    ],
+    "Moderate": [
+      "1999000059",
+      "1999002257",
+      "1999002259",
+      "1999002260",
+      "1999002262"
+    ]
+  },
+  "relpath": "high-life-souvenirs-taludas",
+  "removed_entries": {
+    "Moderate": [
+      "137606",
+      "137609"
+    ]
+  },
+  "source_name": "High Life Souvenirs (Taludas)",
+  "version": "1.0.4"
+}

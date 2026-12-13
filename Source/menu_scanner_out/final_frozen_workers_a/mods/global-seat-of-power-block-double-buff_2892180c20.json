@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "0f5ace202c2001473ee95e7a2d75376b0a5609e86b9a94273eac7ed351fb9318",
+  "mod_id": "Global Seat of Power - block double buff",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "global-seat-of-power-block-double-buff",
+  "removed_entries": {},
+  "source_name": "global-seat-of-power-block-double-buff",
+  "version": "1.0"
+}

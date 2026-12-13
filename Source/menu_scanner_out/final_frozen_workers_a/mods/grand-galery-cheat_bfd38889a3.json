@@ -1,0 +1,556 @@
+{
+  "category_paths": {
+    "Africa:102466": [
+      [
+        "500069",
+        "4751"
+      ],
+      [
+        "500069",
+        "501488"
+      ],
+      [
+        "500068",
+        "501823"
+      ]
+    ],
+    "Colony01:102461": [
+      [
+        "500079",
+        "4751"
+      ],
+      [
+        "500079",
+        "501695"
+      ]
+    ],
+    "Colony01:102463": [
+      [
+        "500079",
+        "4751"
+      ],
+      [
+        "500079",
+        "501695"
+      ]
+    ],
+    "Colony01:102466": [
+      [
+        "500079",
+        "4751"
+      ],
+      [
+        "500079",
+        "501695"
+      ]
+    ],
+    "Moderate:102466": [
+      [
+        "500069",
+        "4751"
+      ],
+      [
+        "500069",
+        "501488"
+      ],
+      [
+        "500068",
+        "501823"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {
+      "Africa": {
+        "added": [
+          "102466"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [
+          {
+            "guid": "102461",
+            "parents_added": [
+              "4751"
+            ],
+            "parents_removed": []
+          },
+          {
+            "guid": "102463",
+            "parents_added": [
+              "4751"
+            ],
+            "parents_removed": []
+          },
+          {
+            "guid": "102464",
+            "parents_added": [
+              "4751"
+            ],
+            "parents_removed": []
+          },
+          {
+            "guid": "102465",
+            "parents_added": [
+              "4751"
+            ],
+            "parents_removed": []
+          },
+          {
+            "guid": "102467",
+            "parents_added": [
+              "4751"
+            ],
+            "parents_removed": []
+          },
+          {
+            "guid": "102468",
+            "parents_added": [
+              "4751"
+            ],
+            "parents_removed": []
+          },
+          {
+            "guid": "102469",
+            "parents_added": [
+              "4751"
+            ],
+            "parents_removed": []
+          },
+          {
+            "guid": "102470",
+            "parents_added": [
+              "4751"
+            ],
+            "parents_removed": []
+          },
+          {
+            "guid": "102471",
+            "parents_added": [
+              "4751"
+            ],
+            "parents_removed": []
+          },
+          {
+            "guid": "102472",
+            "parents_added": [
+              "4751"
+            ],
+            "parents_removed": []
+          },
+          {
+            "guid": "102473",
+            "parents_added": [
+              "4751"
+            ],
+            "parents_removed": []
+          },
+          {
+            "guid": "102474",
+            "parents_added": [
+              "4751"
+            ],
+            "parents_removed": []
+          },
+          {
+            "guid": "102475",
+            "parents_added": [
+              "4751"
+            ],
+            "parents_removed": []
+          }
+        ],
+        "removed": []
+      },
+      "Colony01": {
+        "added": [
+          "102461",
+          "102463",
+          "102466"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [
+          {
+            "guid": "102464",
+            "parents_added": [
+              "4751"
+            ],
+            "parents_removed": []
+          },
+          {
+            "guid": "102465",
+            "parents_added": [
+              "4751"
+            ],
+            "parents_removed": []
+          },
+          {
+            "guid": "102467",
+            "parents_added": [
+              "4751"
+            ],
+            "parents_removed": []
+          },
+          {
+            "guid": "102468",
+            "parents_added": [
+              "4751"
+            ],
+            "parents_removed": []
+          },
+          {
+            "guid": "102469",
+            "parents_added": [
+              "4751"
+            ],
+            "parents_removed": []
+          },
+          {
+            "guid": "102470",
+            "parents_added": [
+              "4751"
+            ],
+            "parents_removed": []
+          },
+          {
+            "guid": "102471",
+            "parents_added": [
+              "4751"
+            ],
+            "parents_removed": []
+          },
+          {
+            "guid": "102472",
+            "parents_added": [
+              "4751"
+            ],
+            "parents_removed": []
+          },
+          {
+            "guid": "102473",
+            "parents_added": [
+              "4751"
+            ],
+            "parents_removed": []
+          },
+          {
+            "guid": "102474",
+            "parents_added": [
+              "4751"
+            ],
+            "parents_removed": []
+          },
+          {
+            "guid": "102475",
+            "parents_added": [
+              "4751"
+            ],
+            "parents_removed": []
+          }
+        ],
+        "removed": []
+      },
+      "Moderate": {
+        "added": [
+          "102466"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [
+          {
+            "guid": "102461",
+            "parents_added": [
+              "4751"
+            ],
+            "parents_removed": []
+          },
+          {
+            "guid": "102463",
+            "parents_added": [
+              "4751"
+            ],
+            "parents_removed": []
+          },
+          {
+            "guid": "102464",
+            "parents_added": [
+              "4751"
+            ],
+            "parents_removed": []
+          },
+          {
+            "guid": "102465",
+            "parents_added": [
+              "4751"
+            ],
+            "parents_removed": []
+          },
+          {
+            "guid": "102467",
+            "parents_added": [
+              "4751"
+            ],
+            "parents_removed": []
+          },
+          {
+            "guid": "102468",
+            "parents_added": [
+              "4751"
+            ],
+            "parents_removed": []
+          },
+          {
+            "guid": "102469",
+            "parents_added": [
+              "4751"
+            ],
+            "parents_removed": []
+          },
+          {
+            "guid": "102470",
+            "parents_added": [
+              "4751"
+            ],
+            "parents_removed": []
+          },
+          {
+            "guid": "102471",
+            "parents_added": [
+              "4751"
+            ],
+            "parents_removed": []
+          },
+          {
+            "guid": "102472",
+            "parents_added": [
+              "4751"
+            ],
+            "parents_removed": []
+          },
+          {
+            "guid": "102473",
+            "parents_added": [
+              "4751"
+            ],
+            "parents_removed": []
+          },
+          {
+            "guid": "102474",
+            "parents_added": [
+              "4751"
+            ],
+            "parents_removed": []
+          },
+          {
+            "guid": "102475",
+            "parents_added": [
+              "4751"
+            ],
+            "parents_removed": []
+          }
+        ],
+        "removed": []
+      }
+    },
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "58b2de55b5068cfb95a29d6fe09c636529b8ab3e0473ad582c64766c17451b8f",
+  "mod_id": "Grand Galery Overhaul",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "102461"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ornaments.include.xml",
+      "matches": 1,
+      "path": "Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Grand Galery Overhaul"
+    },
+    {
+      "affected_guids": [
+        "102463"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ornaments.include.xml",
+      "matches": 1,
+      "path": "Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Grand Galery Overhaul"
+    },
+    {
+      "affected_guids": [
+        "102464"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ornaments.include.xml",
+      "matches": 1,
+      "path": "Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Grand Galery Overhaul"
+    },
+    {
+      "affected_guids": [
+        "102465"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ornaments.include.xml",
+      "matches": 1,
+      "path": "Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Grand Galery Overhaul"
+    },
+    {
+      "affected_guids": [
+        "102466"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ornaments.include.xml",
+      "matches": 1,
+      "path": "Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Grand Galery Overhaul"
+    },
+    {
+      "affected_guids": [
+        "102467"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ornaments.include.xml",
+      "matches": 1,
+      "path": "Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Grand Galery Overhaul"
+    },
+    {
+      "affected_guids": [
+        "102468"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ornaments.include.xml",
+      "matches": 1,
+      "path": "Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Grand Galery Overhaul"
+    },
+    {
+      "affected_guids": [
+        "102469"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ornaments.include.xml",
+      "matches": 1,
+      "path": "Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Grand Galery Overhaul"
+    },
+    {
+      "affected_guids": [
+        "102470"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ornaments.include.xml",
+      "matches": 1,
+      "path": "Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Grand Galery Overhaul"
+    },
+    {
+      "affected_guids": [
+        "102471"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ornaments.include.xml",
+      "matches": 1,
+      "path": "Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Grand Galery Overhaul"
+    },
+    {
+      "affected_guids": [
+        "102472"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ornaments.include.xml",
+      "matches": 1,
+      "path": "Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Grand Galery Overhaul"
+    },
+    {
+      "affected_guids": [
+        "102473"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ornaments.include.xml",
+      "matches": 1,
+      "path": "Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Grand Galery Overhaul"
+    },
+    {
+      "affected_guids": [
+        "102474"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ornaments.include.xml",
+      "matches": 1,
+      "path": "Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Grand Galery Overhaul"
+    },
+    {
+      "affected_guids": [
+        "102475"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ornaments.include.xml",
+      "matches": 1,
+      "path": "Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Grand Galery Overhaul"
+    }
+  ],
+  "ornament_regions": {
+    "Africa": [
+      "102466"
+    ],
+    "Colony01": [
+      "102461",
+      "102463",
+      "102466"
+    ],
+    "Moderate": [
+      "102466"
+    ]
+  },
+  "outcome": "applied",
+  "provenance": {
+    "102461": "data/config/export/main/asset/ornaments.include.xml",
+    "102463": "data/config/export/main/asset/ornaments.include.xml",
+    "102466": "data/config/export/main/asset/ornaments.include.xml"
+  },
+  "regions": {},
+  "relpath": "grand-galery-cheat",
+  "removed_entries": {},
+  "source_name": "Grand Galery Overhaul",
+  "version": "1.4"
+}

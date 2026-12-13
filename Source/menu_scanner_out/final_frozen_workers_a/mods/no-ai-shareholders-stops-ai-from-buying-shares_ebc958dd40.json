@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "d3c8cfbf4903749e28b1fd2e3c057a99b8a8ebf05bef02a8404b2992deb11642",
+  "mod_id": "NoAIShareholders_tomh",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "no-ai-shareholders-stops-ai-from-buying-shares",
+  "removed_entries": {},
+  "source_name": "No AI Shareholders",
+  "version": "1.0"
+}

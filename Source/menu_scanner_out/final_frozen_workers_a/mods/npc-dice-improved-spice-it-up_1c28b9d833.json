@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "704ce8a091c87928682d6fc943b27f6a43033bfae6f534bf90ec6c51b63677c2",
+  "mod_id": "Spice_NPCDiceDefault",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "npc-dice-improved-spice-it-up",
+  "removed_entries": {},
+  "source_name": "NPC Diceroll improved",
+  "version": "1.1.2"
+}

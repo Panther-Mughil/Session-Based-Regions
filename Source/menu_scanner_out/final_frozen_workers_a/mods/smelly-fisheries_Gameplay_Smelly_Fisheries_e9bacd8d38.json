@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "1d3ba65a8bb4d935a9d34611ce52ba1f54167fef1f6b37091d81ab23ceace2a3",
+  "mod_id": "ManuKero_SmellyFisheries",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "smelly-fisheries/[Gameplay] Smelly Fisheries",
+  "removed_entries": {},
+  "source_name": "Smelly Fisheries",
+  "version": "1.0.0"
+}

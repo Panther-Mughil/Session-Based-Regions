@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "65c7d6805778a3a05aa3ef6674315b713b5330813aa24e588b0527083748b032",
+  "mod_id": "arctic_public_service_upgrade_kurila",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "extended-arctic-kurila/arctic_public_service_upgrade_kurila",
+  "removed_entries": {},
+  "source_name": "Arctic Public Service Upgrade (Kurila)",
+  "version": "1.0.2"
+}

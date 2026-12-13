@@ -1,0 +1,21 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": null,
+  "mod_id": "ropes-jakob",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_inactive_duplicate",
+  "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit jakobs-industrial-cities/ropes-jakob",
+  "regions": {},
+  "relpath": "extended-enbesa-kurila/ropes-jakob",
+  "removed_entries": {},
+  "source_name": "Ropes (Jakob)",
+  "version": "1.0.3"
+}

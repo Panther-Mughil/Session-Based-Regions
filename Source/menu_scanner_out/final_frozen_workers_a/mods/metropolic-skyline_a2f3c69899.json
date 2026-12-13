@@ -1,0 +1,768 @@
+{
+  "category_paths": {
+    "Moderate:850057": [
+      [
+        "500447",
+        "859898"
+      ]
+    ],
+    "Moderate:850069": [
+      [
+        "500447",
+        "859898"
+      ]
+    ],
+    "Moderate:850072": [
+      [
+        "500447",
+        "859898"
+      ]
+    ],
+    "Moderate:850078": [
+      [
+        "500447",
+        "859898"
+      ]
+    ],
+    "Moderate:850082": [
+      [
+        "500447",
+        "859898"
+      ]
+    ],
+    "Moderate:850087": [
+      [
+        "500447",
+        "859898"
+      ]
+    ],
+    "Moderate:850093": [
+      [
+        "500447",
+        "859898"
+      ]
+    ],
+    "Moderate:850099": [
+      [
+        "500447",
+        "859898"
+      ]
+    ],
+    "Moderate:850106": [
+      [
+        "500447",
+        "859898"
+      ]
+    ],
+    "Moderate:850122": [
+      [
+        "500447",
+        "859898"
+      ]
+    ],
+    "Moderate:850127": [
+      [
+        "500447",
+        "859898"
+      ]
+    ],
+    "Moderate:850128": [
+      [
+        "500447",
+        "859898"
+      ]
+    ],
+    "Moderate:850132": [
+      [
+        "500447",
+        "859898"
+      ]
+    ],
+    "Moderate:850163": [
+      [
+        "500447",
+        "859898"
+      ]
+    ],
+    "Moderate:850202": [
+      [
+        "500447",
+        "859898"
+      ]
+    ],
+    "Moderate:859898": []
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Moderate": {
+        "added": [
+          "850057",
+          "850069",
+          "850072",
+          "850078",
+          "850082",
+          "850087",
+          "850093",
+          "850099",
+          "850106",
+          "850122",
+          "850127",
+          "850128",
+          "850132",
+          "850163",
+          "850202"
+        ],
+        "categories_attached": [
+          "859898"
+        ],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [],
+  "content_hash": "e6a5a002c33b222cba539f773216d8b0a3ebba398f0a1a4f7dbf3967c387fad7",
+  "mod_id": "Fishboss_Metropolic",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "859893"
+      ],
+      "asset_collection_projection": true,
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Assets[Asset/Values/Standard/GUID='130248']",
+      "selector_anchor_guids": [
+        "130248"
+      ],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "Fishboss_Metropolic"
+    },
+    {
+      "affected_guids": [
+        "859814"
+      ],
+      "asset_collection_projection": true,
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Assets[Asset/Values/Standard/GUID='130248']",
+      "selector_anchor_guids": [
+        "130248"
+      ],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "Fishboss_Metropolic"
+    },
+    {
+      "affected_guids": [
+        "859783"
+      ],
+      "asset_collection_projection": true,
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Assets[Asset/Values/Standard/GUID='130248']",
+      "selector_anchor_guids": [
+        "130248"
+      ],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "Fishboss_Metropolic"
+    },
+    {
+      "affected_guids": [
+        "859809"
+      ],
+      "asset_collection_projection": true,
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Assets[Asset/Values/Standard/GUID='130248']",
+      "selector_anchor_guids": [
+        "130248"
+      ],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "Fishboss_Metropolic"
+    },
+    {
+      "affected_guids": [
+        "859894"
+      ],
+      "asset_collection_projection": true,
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Assets[Asset/Values/Standard/GUID='130248']",
+      "selector_anchor_guids": [
+        "130248"
+      ],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "Fishboss_Metropolic"
+    },
+    {
+      "affected_guids": [
+        "859892"
+      ],
+      "asset_collection_projection": true,
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Assets[Asset/Values/Standard/GUID='130248']",
+      "selector_anchor_guids": [
+        "130248"
+      ],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "Fishboss_Metropolic"
+    },
+    {
+      "affected_guids": [
+        "859889"
+      ],
+      "asset_collection_projection": true,
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Assets[Asset/Values/Standard/GUID='130248']",
+      "selector_anchor_guids": [
+        "130248"
+      ],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "Fishboss_Metropolic"
+    },
+    {
+      "affected_guids": [
+        "859890"
+      ],
+      "asset_collection_projection": true,
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Assets[Asset/Values/Standard/GUID='130248']",
+      "selector_anchor_guids": [
+        "130248"
+      ],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "Fishboss_Metropolic"
+    },
+    {
+      "affected_guids": [
+        "859888"
+      ],
+      "asset_collection_projection": true,
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Assets[Asset/Values/Standard/GUID='130248']",
+      "selector_anchor_guids": [
+        "130248"
+      ],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "Fishboss_Metropolic"
+    },
+    {
+      "affected_guids": [
+        "859784"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Fishboss_Metropolic"
+    },
+    {
+      "affected_guids": [
+        "850057",
+        "850069",
+        "850072",
+        "850078",
+        "850082",
+        "850087",
+        "850093",
+        "850099",
+        "850106",
+        "850122",
+        "850127",
+        "850128",
+        "850132",
+        "850163",
+        "850202",
+        "859898"
+      ],
+      "asset_collection_projection": true,
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Assets[Asset/Values/Standard/GUID='501486']",
+      "selector_anchor_guids": [
+        "501486"
+      ],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "Fishboss_Metropolic"
+    },
+    {
+      "affected_guids": [
+        "859898"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='7431']",
+      "type": "addnextsibling",
+      "unit_id": "Fishboss_Metropolic"
+    },
+    {
+      "affected_guids": [
+        "850069"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Fishboss_Metropolic"
+    },
+    {
+      "affected_guids": [
+        "850070"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Fishboss_Metropolic"
+    },
+    {
+      "affected_guids": [
+        "850078"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Fishboss_Metropolic"
+    },
+    {
+      "affected_guids": [
+        "850079"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Fishboss_Metropolic"
+    },
+    {
+      "affected_guids": [
+        "850080"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Fishboss_Metropolic"
+    },
+    {
+      "affected_guids": [
+        "850082"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Fishboss_Metropolic"
+    },
+    {
+      "affected_guids": [
+        "850083"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Fishboss_Metropolic"
+    },
+    {
+      "affected_guids": [
+        "850084"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Fishboss_Metropolic"
+    },
+    {
+      "affected_guids": [
+        "850093"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Fishboss_Metropolic"
+    },
+    {
+      "affected_guids": [
+        "850094"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Fishboss_Metropolic"
+    },
+    {
+      "affected_guids": [
+        "850095"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Fishboss_Metropolic"
+    },
+    {
+      "affected_guids": [
+        "850096"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Fishboss_Metropolic"
+    },
+    {
+      "affected_guids": [
+        "850099"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Fishboss_Metropolic"
+    },
+    {
+      "affected_guids": [
+        "850100"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Fishboss_Metropolic"
+    },
+    {
+      "affected_guids": [
+        "850101"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Fishboss_Metropolic"
+    },
+    {
+      "affected_guids": [
+        "850102"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Fishboss_Metropolic"
+    },
+    {
+      "affected_guids": [
+        "850106"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Fishboss_Metropolic"
+    },
+    {
+      "affected_guids": [
+        "850107"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Fishboss_Metropolic"
+    },
+    {
+      "affected_guids": [
+        "850108"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Fishboss_Metropolic"
+    },
+    {
+      "affected_guids": [
+        "850057"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Fishboss_Metropolic"
+    },
+    {
+      "affected_guids": [
+        "850058"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Fishboss_Metropolic"
+    },
+    {
+      "affected_guids": [
+        "850059"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Fishboss_Metropolic"
+    },
+    {
+      "affected_guids": [
+        "850122"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Fishboss_Metropolic"
+    },
+    {
+      "affected_guids": [
+        "850123"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Fishboss_Metropolic"
+    },
+    {
+      "affected_guids": [
+        "850124"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Fishboss_Metropolic"
+    },
+    {
+      "affected_guids": [
+        "850127"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Fishboss_Metropolic"
+    },
+    {
+      "affected_guids": [
+        "850128"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Fishboss_Metropolic"
+    },
+    {
+      "affected_guids": [
+        "850072"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Fishboss_Metropolic"
+    },
+    {
+      "affected_guids": [
+        "850132"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Fishboss_Metropolic"
+    },
+    {
+      "affected_guids": [
+        "850133"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Fishboss_Metropolic"
+    },
+    {
+      "affected_guids": [
+        "850163",
+        "850164"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Fishboss_Metropolic"
+    },
+    {
+      "affected_guids": [
+        "850165"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Fishboss_Metropolic"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "850057": "data/config/export/main/asset/assets.xml",
+    "850069": "data/config/export/main/asset/assets.xml",
+    "850072": "data/config/export/main/asset/assets.xml",
+    "850078": "data/config/export/main/asset/assets.xml",
+    "850082": "data/config/export/main/asset/assets.xml",
+    "850087": "data/config/export/main/asset/assets.xml",
+    "850093": "data/config/export/main/asset/assets.xml",
+    "850099": "data/config/export/main/asset/assets.xml",
+    "850106": "data/config/export/main/asset/assets.xml",
+    "850122": "data/config/export/main/asset/assets.xml",
+    "850127": "data/config/export/main/asset/assets.xml",
+    "850128": "data/config/export/main/asset/assets.xml",
+    "850132": "data/config/export/main/asset/assets.xml",
+    "850163": "data/config/export/main/asset/assets.xml",
+    "850202": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Moderate": [
+      "850057",
+      "850069",
+      "850072",
+      "850078",
+      "850082",
+      "850087",
+      "850093",
+      "850099",
+      "850106",
+      "850122",
+      "850127",
+      "850128",
+      "850132",
+      "850163",
+      "850202",
+      "859898"
+    ]
+  },
+  "relpath": "metropolic-skyline",
+  "removed_entries": {},
+  "source_name": "Metropolic Skyline",
+  "version": "2.3.1"
+}

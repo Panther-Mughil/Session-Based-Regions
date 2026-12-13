@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "60739e54ae78c525a23f3f447e39d7c6c0754628467284fa3287e5a4ca8d29d1",
+  "mod_id": "More Water",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "more-water-for-enbesa",
+  "removed_entries": {},
+  "source_name": "More Water",
+  "version": "1.0"
+}

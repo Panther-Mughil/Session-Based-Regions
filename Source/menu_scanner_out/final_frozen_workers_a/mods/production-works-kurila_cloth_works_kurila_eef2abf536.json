@@ -1,0 +1,1075 @@
+{
+  "category_paths": {
+    "Colony01:1500302132": [
+      [
+        "500950"
+      ]
+    ],
+    "Moderate:1500302135": [
+      [
+        "25000191",
+        "1404423043"
+      ]
+    ],
+    "Moderate:1500302154": [
+      [
+        "25000191",
+        "1404423043"
+      ]
+    ],
+    "Moderate:1500302159": [
+      [
+        "25000191"
+      ],
+      [
+        "500945"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Colony01": {
+        "added": [
+          "1500302132"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Moderate": {
+        "added": [
+          "1500302135",
+          "1500302154",
+          "1500302159"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [
+        "1500302141",
+        "1500302794"
+      ],
+      "condition": "#shared-pools-and-definitions",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ItemEffectTargetPool/EffectTargetGUIDs",
+      "type": "add",
+      "unit_id": "cloth_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302140"
+      ],
+      "condition": "#shared-pools-and-definitions",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ItemEffectTargetPool/EffectTargetGUIDs",
+      "type": "add",
+      "unit_id": "cloth_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302142"
+      ],
+      "condition": "#shared-pools-and-definitions",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ItemEffectTargetPool/EffectTargetGUIDs",
+      "type": "add",
+      "unit_id": "cloth_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#enbesa_car_station_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "cloth_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "cloth_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1500011460",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "cloth_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500010124",
+        "1500011458",
+        "1500302138",
+        "1500302153"
+      ],
+      "condition": "!#disable_production_works_kurila @1500011460 @1500011465",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item[Building='1500011458']",
+      "type": "replace",
+      "unit_id": "cloth_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1500011460 @1500011465",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "cloth_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1010267",
+        "1500011458",
+        "1500302134",
+        "1500302153"
+      ],
+      "condition": "!#disable_production_works_kurila @1500011321",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item[Building='1010315']/Tier2",
+      "type": "replace",
+      "unit_id": "cloth_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500010124",
+        "1500011458",
+        "1500302138",
+        "1500302153"
+      ],
+      "condition": "!#disable_production_works_kurila @1500011321",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item[Building='1500011460']/Tier2",
+      "type": "replace",
+      "unit_id": "cloth_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1404423015",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "cloth_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1500010129",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "cloth_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500011458",
+        "1500302154"
+      ],
+      "condition": "!#disable_production_works_kurila #new_horizons_factories",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item[Building='1010318']",
+      "type": "addnextsibling",
+      "unit_id": "cloth_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #military_attention",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "cloth_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #military_attention @1742101037",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "cloth_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #military_attention @1742101038",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "cloth_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #military_attention @1742101040",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "cloth_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1500010124",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "cloth_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1500010126",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "cloth_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1500010126",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "cloth_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302131"
+      ],
+      "condition": "!#disable_production_works_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "cloth_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#military_attention",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 3,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1742100558' or Building='1742100240' or Building='1742100209']",
+      "type": "merge",
+      "unit_id": "cloth_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1010267"
+      ],
+      "condition": "/Values/ConstructionCategory/BuildingList/Item[Building='500505']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500505']",
+      "type": "addnextsibling",
+      "unit_id": "cloth_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1010267"
+      ],
+      "condition": "!/Values/ConstructionCategory/BuildingList/Item[Building='500505']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Farmer<=100][last()]",
+      "type": "addnextsibling",
+      "unit_id": "cloth_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "/Values/ConstructionCategory/BuildingList/Item[Building='500505']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500505']",
+      "type": "merge",
+      "unit_id": "cloth_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302158"
+      ],
+      "condition": "/Values/ConstructionCategory/BuildingList/Item[Building='500505']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500505']",
+      "type": "addprevsibling",
+      "unit_id": "cloth_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302158"
+      ],
+      "condition": "!/Values/ConstructionCategory/BuildingList/Item[Building='500505']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Worker<=1 and not(Building='1010035') and not(Building='500024')][last()]",
+      "type": "addnextsibling",
+      "unit_id": "cloth_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302158"
+      ],
+      "condition": "/Values/ConstructionCategory/BuildingList/Item[Building='25000244']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='25000244']",
+      "type": "addprevsibling",
+      "unit_id": "cloth_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302158"
+      ],
+      "condition": "!/Values/ConstructionCategory/BuildingList/Item[Building='25000244']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Worker<=1 and not(Building='1010035') and not(Building='500024')][last()]",
+      "type": "addnextsibling",
+      "unit_id": "cloth_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "/Values/ConstructionCategory/BuildingList/Item[Building='500505']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500505']",
+      "type": "merge",
+      "unit_id": "cloth_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1404423016"
+      ],
+      "condition": "@25000190/ConstructionCategory/BuildingList/Item[Building='1404423011'] !/Values/ConstructionCategory/BuildingList/Item[Building='1404423016']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 4,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1500302158']",
+      "type": "addnextsibling",
+      "unit_id": "cloth_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1010288",
+        "1010315",
+        "1010371",
+        "1500302785",
+        "1500302786",
+        "1500302788",
+        "1500302790",
+        "1500302791",
+        "1500302792"
+      ],
+      "condition": "!@1500302790",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "cloth_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302790"
+      ],
+      "condition": "!/Values/ConstructionCategory/BuildingList/Item[Building='1500302790']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "cloth_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302135",
+        "1500302154"
+      ],
+      "condition": "#IndustrializedLowTierProduction",
+      "conditional": true,
+      "conservative_loader_order": true,
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1500302750']",
+      "reason": "menu target appeared later; retained because LoadAfter cycle ordering is undefined",
+      "type": "addnextsibling",
+      "unit_id": "cloth_works_kurila"
+    }
+  ],
+  "content_hash": "009a85f98fffc2068a27528f842d371e8553e08bbea88d02424cb09938694e0a",
+  "mod_id": "cloth_works_kurila",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "5879",
+        "5933",
+        "101266",
+        "101273",
+        "114466",
+        "114469",
+        "114470",
+        "118734",
+        "118737",
+        "135188",
+        "1010288",
+        "1010315",
+        "1010325",
+        "1441308",
+        "1404423015",
+        "1404423030",
+        "1500011150",
+        "1500011460",
+        "1500302134",
+        "1500302135",
+        "1500302136",
+        "1500302137",
+        "1500302138",
+        "1500302139",
+        "1500302146",
+        "1500302147",
+        "1500302148",
+        "1500302149",
+        "1500302153",
+        "1500302154",
+        "1500302157",
+        "1742100062",
+        "1742101037",
+        "1742101038",
+        "1742101040",
+        "2122390045"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "cloth_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302136",
+        "1500302137",
+        "1500302153",
+        "1500302154"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ItemEffectTargetPool/EffectTargetGUIDs",
+      "type": "add",
+      "unit_id": "cloth_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302134",
+        "1500302135"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ItemEffectTargetPool/EffectTargetGUIDs",
+      "type": "add",
+      "unit_id": "cloth_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302140",
+        "1500302141",
+        "1500302794"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "cloth_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302141",
+        "1500302794"
+      ],
+      "condition": "#shared-pools-and-definitions",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ItemEffectTargetPool/EffectTargetGUIDs",
+      "type": "add",
+      "unit_id": "cloth_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302140"
+      ],
+      "condition": "#shared-pools-and-definitions",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ItemEffectTargetPool/EffectTargetGUIDs",
+      "type": "add",
+      "unit_id": "cloth_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302142"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "cloth_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302142"
+      ],
+      "condition": "#shared-pools-and-definitions",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ItemEffectTargetPool/EffectTargetGUIDs",
+      "type": "add",
+      "unit_id": "cloth_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#enbesa_car_station_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "cloth_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500303288"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "cloth_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500303288"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ItemEffectTargetPool/EffectTargetGUIDs",
+      "type": "add",
+      "unit_id": "cloth_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1010343",
+        "1500302123",
+        "1500302124",
+        "1500302158",
+        "1500302159",
+        "1500303286",
+        "1500303287"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "cloth_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "cloth_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1500011460",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "cloth_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500010124",
+        "1500011458",
+        "1500302138",
+        "1500302153"
+      ],
+      "condition": "!#disable_production_works_kurila @1500011460 @1500011465",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item[Building='1500011458']",
+      "type": "replace",
+      "unit_id": "cloth_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1500011460 @1500011465",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "cloth_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1010267",
+        "1500011458",
+        "1500302134",
+        "1500302153"
+      ],
+      "condition": "!#disable_production_works_kurila @1500011321",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item[Building='1010315']/Tier2",
+      "type": "replace",
+      "unit_id": "cloth_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500010124",
+        "1500011458",
+        "1500302138",
+        "1500302153"
+      ],
+      "condition": "!#disable_production_works_kurila @1500011321",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item[Building='1500011460']/Tier2",
+      "type": "replace",
+      "unit_id": "cloth_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1404423015",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "cloth_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1500010129",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "cloth_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500011458",
+        "1500302154"
+      ],
+      "condition": "!#disable_production_works_kurila #new_horizons_factories",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item[Building='1010318']",
+      "type": "addnextsibling",
+      "unit_id": "cloth_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #military_attention",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "cloth_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #military_attention @1742101037",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "cloth_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #military_attention @1742101038",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "cloth_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #military_attention @1742101040",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "cloth_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1500010124",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "cloth_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1500010126",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "cloth_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1500010126",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "cloth_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302131"
+      ],
+      "condition": "!#disable_production_works_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "cloth_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#military_attention",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 3,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1742100558' or Building='1742100240' or Building='1742100209']",
+      "type": "merge",
+      "unit_id": "cloth_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1010267"
+      ],
+      "condition": "/Values/ConstructionCategory/BuildingList/Item[Building='500505']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500505']",
+      "type": "addnextsibling",
+      "unit_id": "cloth_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1010267"
+      ],
+      "condition": "!/Values/ConstructionCategory/BuildingList/Item[Building='500505']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Farmer<=100][last()]",
+      "type": "addnextsibling",
+      "unit_id": "cloth_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "/Values/ConstructionCategory/BuildingList/Item[Building='500505']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500505']",
+      "type": "merge",
+      "unit_id": "cloth_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302158"
+      ],
+      "condition": "/Values/ConstructionCategory/BuildingList/Item[Building='500505']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500505']",
+      "type": "addprevsibling",
+      "unit_id": "cloth_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302158"
+      ],
+      "condition": "!/Values/ConstructionCategory/BuildingList/Item[Building='500505']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Worker<=1 and not(Building='1010035') and not(Building='500024')][last()]",
+      "type": "addnextsibling",
+      "unit_id": "cloth_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302158"
+      ],
+      "condition": "/Values/ConstructionCategory/BuildingList/Item[Building='25000244']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='25000244']",
+      "type": "addprevsibling",
+      "unit_id": "cloth_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302158"
+      ],
+      "condition": "!/Values/ConstructionCategory/BuildingList/Item[Building='25000244']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Worker<=1 and not(Building='1010035') and not(Building='500024')][last()]",
+      "type": "addnextsibling",
+      "unit_id": "cloth_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "/Values/ConstructionCategory/BuildingList/Item[Building='500505']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500505']",
+      "type": "merge",
+      "unit_id": "cloth_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1404423016"
+      ],
+      "condition": "@25000190/ConstructionCategory/BuildingList/Item[Building='1404423011'] !/Values/ConstructionCategory/BuildingList/Item[Building='1404423016']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 4,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1500302158']",
+      "type": "addnextsibling",
+      "unit_id": "cloth_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500011465"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 4,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1500302158']",
+      "type": "addnextsibling",
+      "unit_id": "cloth_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302159"
+      ],
+      "condition": null,
+      "conditional": false,
+      "conservative_removed_anchor": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500019']",
+      "reason": "selector matched a prior menu state but its anchor or parent path was removed; retained as a hide-set superset",
+      "type": "addnextsibling",
+      "unit_id": "cloth_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='120290']",
+      "type": "add",
+      "unit_id": "cloth_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302132"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='5811']",
+      "type": "addprevsibling",
+      "unit_id": "cloth_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1010288",
+        "1010315",
+        "1010371",
+        "1500302785",
+        "1500302786",
+        "1500302788",
+        "1500302790",
+        "1500302791",
+        "1500302792"
+      ],
+      "condition": "!@1500302790",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "cloth_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302790"
+      ],
+      "condition": "!/Values/ConstructionCategory/BuildingList/Item[Building='1500302790']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "cloth_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302135",
+        "1500302154"
+      ],
+      "condition": "#IndustrializedLowTierProduction",
+      "conditional": true,
+      "conservative_loader_order": true,
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1500302750']",
+      "reason": "menu target appeared later; retained because LoadAfter cycle ordering is undefined",
+      "type": "addnextsibling",
+      "unit_id": "cloth_works_kurila"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_conservatively_possible_menu_addition",
+  "possible_menu_additions": [
+    {
+      "condition": "#IndustrializedLowTierProduction",
+      "reason": "menu target appeared later; retained because LoadAfter cycle ordering is undefined",
+      "target_guids": [
+        "1404423043"
+      ]
+    }
+  ],
+  "provenance": {
+    "1500302132": "data/config/export/main/asset/assets.xml",
+    "1500302159": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Colony01": [
+      "1500302132"
+    ],
+    "Moderate": [
+      "1500302135",
+      "1500302154",
+      "1500302159"
+    ]
+  },
+  "relpath": "production-works-kurila/cloth_works_kurila",
+  "removed_entries": {},
+  "source_name": "Cloth Works (Kurila)",
+  "version": "2.4.1"
+}

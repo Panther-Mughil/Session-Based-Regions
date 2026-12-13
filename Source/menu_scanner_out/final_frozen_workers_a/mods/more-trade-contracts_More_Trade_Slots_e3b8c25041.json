@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "9e393e25d03c6e7711422aa8e9635cae8e80ab6a5d5570051ae4eb3a5fda5703",
+  "mod_id": "More Trade Slots",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "more-trade-contracts/More Trade Slots",
+  "removed_entries": {},
+  "source_name": "More Trade Slots",
+  "version": "0"
+}

@@ -1,0 +1,21 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": null,
+  "mod_id": "new_horizons_text_english",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_inactive_duplicate",
+  "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit new-horizons-updates-translation/[Texts] English",
+  "regions": {},
+  "relpath": "new-horizons/[Texts] English",
+  "removed_entries": {},
+  "source_name": "New Horizons English",
+  "version": "1.0.0"
+}

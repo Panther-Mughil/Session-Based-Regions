@@ -1,0 +1,21 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": null,
+  "mod_id": "wool_fabric_kurila",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_inactive_duplicate",
+  "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit the-low-cost-mods-3-lux-et-industria/wool_fabric_kurila",
+  "regions": {},
+  "relpath": "merchants/wool_fabric_kurila",
+  "removed_entries": {},
+  "source_name": "Wool Fabric (Kurila)",
+  "version": "1.0"
+}

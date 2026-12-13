@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "19651132610eea2f01003e7445cd659436800d663106150dba8f39d8a7615cc9",
+  "mod_id": "Hadleys_Satanoy_Balance_Mod",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "dj-hadleys-satanoy-balance-mod",
+  "removed_entries": {},
+  "source_name": "SATANOY Balance Mod (BETA)",
+  "version": "0.9.4.0"
+}

@@ -1,0 +1,104 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [
+        "1500302134",
+        "1500302136",
+        "1500302148",
+        "1500302149",
+        "1500302153"
+      ],
+      "condition": "!#cloth_works_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "kurila-shared-wool-mill"
+    },
+    {
+      "affected_guids": [
+        "1500302136",
+        "1500302153"
+      ],
+      "condition": "!#cloth_works_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffectTargetPool/EffectTargetGUIDs",
+      "type": "add",
+      "unit_id": "kurila-shared-wool-mill"
+    },
+    {
+      "affected_guids": [
+        "1500302134"
+      ],
+      "condition": "!#cloth_works_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffectTargetPool/EffectTargetGUIDs",
+      "type": "add",
+      "unit_id": "kurila-shared-wool-mill"
+    }
+  ],
+  "content_hash": "7a952036814b14bc6322f3a82a409ab23b7c9dca17c51bc67afba1f881c6d3af",
+  "mod_id": "kurila-shared-wool-mill",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1500302134",
+        "1500302136",
+        "1500302148",
+        "1500302149",
+        "1500302153"
+      ],
+      "condition": "!#cloth_works_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "kurila-shared-wool-mill"
+    },
+    {
+      "affected_guids": [
+        "1500302136",
+        "1500302153"
+      ],
+      "condition": "!#cloth_works_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffectTargetPool/EffectTargetGUIDs",
+      "type": "add",
+      "unit_id": "kurila-shared-wool-mill"
+    },
+    {
+      "affected_guids": [
+        "1500302134"
+      ],
+      "condition": "!#cloth_works_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffectTargetPool/EffectTargetGUIDs",
+      "type": "add",
+      "unit_id": "kurila-shared-wool-mill"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "merchants/kurila-shared-wool-mill",
+  "removed_entries": {},
+  "source_name": "Wool Mill",
+  "version": "0.5.0"
+}

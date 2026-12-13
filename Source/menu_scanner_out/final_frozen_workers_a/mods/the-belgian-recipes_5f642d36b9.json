@@ -1,0 +1,102 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "0e78fbab93978395236428a2ac916e5999e8c089e08334c0208af12375bf7210",
+  "mod_id": "belgian_recipes",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "2145100402"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "belgian_recipes"
+    },
+    {
+      "affected_guids": [
+        "2145100408"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "belgian_recipes"
+    },
+    {
+      "affected_guids": [
+        "2145100414"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "belgian_recipes"
+    },
+    {
+      "affected_guids": [
+        "194015",
+        "2145100403",
+        "2145100404",
+        "2145100405"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "belgian_recipes"
+    },
+    {
+      "affected_guids": [
+        "194015",
+        "2145100409",
+        "2145100410",
+        "2145100411"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "belgian_recipes"
+    },
+    {
+      "affected_guids": [
+        "194015",
+        "2145100415",
+        "2145100416",
+        "2145100417"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "belgian_recipes"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "the-belgian-recipes",
+  "removed_entries": {},
+  "source_name": "The Belgian recipes",
+  "version": "0.2.0"
+}

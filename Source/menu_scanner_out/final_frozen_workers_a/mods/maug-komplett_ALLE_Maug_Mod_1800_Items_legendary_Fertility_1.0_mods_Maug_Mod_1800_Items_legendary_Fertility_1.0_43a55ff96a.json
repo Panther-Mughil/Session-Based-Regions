@@ -1,0 +1,96 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "64ce1c3286169f8a5f2b347a2a65d454623d6868bb6bd6c43b9596dc8bee1140",
+  "mod_id": "Maug_Mod_1800_Items_legendary_Fertility_1.0",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "100654",
+        "100655",
+        "101251",
+        "101263",
+        "101270",
+        "190785",
+        "1010262",
+        "1010264",
+        "1010329",
+        "1010330",
+        "1010331",
+        "1010332",
+        "1010333",
+        "1010558",
+        "1310327",
+        "1310328",
+        "1310330",
+        "1310331",
+        "13160046",
+        "13160047",
+        "13160048",
+        "13160049",
+        "13160050",
+        "13160051",
+        "13160052",
+        "13160053",
+        "13160054",
+        "13160055",
+        "13160056",
+        "13160057",
+        "13160058",
+        "13160059"
+      ],
+      "asset_collection_projection": true,
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Assets[Asset/Values/Standard/GUID='190951']",
+      "selector_anchor_guids": [
+        "190951"
+      ],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "Maug_Mod_1800_Items_legendary_Fertility_1.0"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/RewardPool/ItemsPool",
+      "type": "add",
+      "unit_id": "Maug_Mod_1800_Items_legendary_Fertility_1.0"
+    },
+    {
+      "affected_guids": [
+        "13160060"
+      ],
+      "asset_collection_projection": true,
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Assets[Asset/Values/Standard/GUID='130233']",
+      "selector_anchor_guids": [
+        "130233"
+      ],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "Maug_Mod_1800_Items_legendary_Fertility_1.0"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "maug-komplett/ALLE/Maug_Mod_1800_Items_legendary_Fertility_1.0/mods/Maug_Mod_1800_Items_legendary_Fertility_1.0",
+  "removed_entries": {},
+  "source_name": "Maug_Mod_1800_Items_legendary_Fertility_1.0",
+  "version": "0"
+}

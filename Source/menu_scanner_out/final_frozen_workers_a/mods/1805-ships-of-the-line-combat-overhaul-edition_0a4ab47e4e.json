@@ -1,0 +1,201 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "16d9aa4880ca7b29058b470d4968f213ad3a00393a98c52b3111102b9e81991d",
+  "mod_id": "[Gameplay] 1805 - Ships of the Line - Combat Overhaul Edition",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1450150205"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "[Gameplay] 1805 - Ships of the Line - Combat Overhaul Edition"
+    },
+    {
+      "affected_guids": [
+        "1450150207"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "[Gameplay] 1805 - Ships of the Line - Combat Overhaul Edition"
+    },
+    {
+      "affected_guids": [
+        "1450150206"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "[Gameplay] 1805 - Ships of the Line - Combat Overhaul Edition"
+    },
+    {
+      "affected_guids": [
+        "1450150208"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "[Gameplay] 1805 - Ships of the Line - Combat Overhaul Edition"
+    },
+    {
+      "affected_guids": [
+        "1450150302"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "[Gameplay] 1805 - Ships of the Line - Combat Overhaul Edition"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Object/Skins/SkinList",
+      "type": "add",
+      "unit_id": "[Gameplay] 1805 - Ships of the Line - Combat Overhaul Edition"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Object/Variations/Item/Filename",
+      "type": "replace",
+      "unit_id": "[Gameplay] 1805 - Ships of the Line - Combat Overhaul Edition"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Standard/IconFilename",
+      "type": "replace",
+      "unit_id": "[Gameplay] 1805 - Ships of the Line - Combat Overhaul Edition"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Object/Skins/SkinList",
+      "type": "replace",
+      "unit_id": "[Gameplay] 1805 - Ships of the Line - Combat Overhaul Edition"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Object/Skins/SkinList",
+      "type": "add",
+      "unit_id": "[Gameplay] 1805 - Ships of the Line - Combat Overhaul Edition"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Object/Variations/Item/Filename",
+      "type": "replace",
+      "unit_id": "[Gameplay] 1805 - Ships of the Line - Combat Overhaul Edition"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Standard/IconFilename",
+      "type": "replace",
+      "unit_id": "[Gameplay] 1805 - Ships of the Line - Combat Overhaul Edition"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Standard/InfoDescription",
+      "type": "replace",
+      "unit_id": "[Gameplay] 1805 - Ships of the Line - Combat Overhaul Edition"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Object/Skins/SkinList",
+      "type": "add",
+      "unit_id": "[Gameplay] 1805 - Ships of the Line - Combat Overhaul Edition"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Object/Variations/Item/Filename",
+      "type": "merge",
+      "unit_id": "[Gameplay] 1805 - Ships of the Line - Combat Overhaul Edition"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Standard/IconFilename",
+      "type": "replace",
+      "unit_id": "[Gameplay] 1805 - Ships of the Line - Combat Overhaul Edition"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Standard/InfoDescription",
+      "type": "replace",
+      "unit_id": "[Gameplay] 1805 - Ships of the Line - Combat Overhaul Edition"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "1805-ships-of-the-line-combat-overhaul-edition",
+  "removed_entries": {},
+  "source_name": "1805 - Ships of the Line - Combat Overhaul Edition",
+  "version": "1.3.0"
+}

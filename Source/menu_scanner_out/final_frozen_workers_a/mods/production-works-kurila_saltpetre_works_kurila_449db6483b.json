@@ -1,0 +1,311 @@
+{
+  "category_paths": {
+    "Moderate:1500302338": [
+      [
+        "25000190"
+      ],
+      [
+        "500943"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Moderate": {
+        "added": [
+          "1500302338"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #shared_saltpetre_works_kurila #jakob_new_world_cities",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "saltpetre_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #shared_saltpetre_works_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/FactoryBase/FactoryInputs/Item[Product='120008']/Product",
+      "type": "replace",
+      "unit_id": "saltpetre_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #shared_goods_gunpowder",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "saltpetre_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #shared_goods_gunpowder @1742100650",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "saltpetre_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #horai_fireworks_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item[Building='1742100650']/Tier2/Item[Building='1441328']",
+      "type": "remove",
+      "unit_id": "saltpetre_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1441328"
+      ],
+      "condition": "!#disable_production_works_kurila #horai_fireworks_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item[Building='1742100650']/Tier2",
+      "type": "add",
+      "unit_id": "saltpetre_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila !#military_attention",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "saltpetre_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1010297",
+        "1010305",
+        "1500302337",
+        "1500302338",
+        "1500302560"
+      ],
+      "condition": "!#disable_production_works_kurila !#military_attention",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "saltpetre_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302338"
+      ],
+      "condition": "!#disable_production_works_kurila !#military_attention",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "saltpetre_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302330"
+      ],
+      "condition": "!#disable_production_works_kurila @1500302521 /Values/ProductionChain//Item[Building='101272' and ForceIcon]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain//Item[Building='101272' and ForceIcon]",
+      "type": "replace",
+      "unit_id": "saltpetre_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #shared_lubricant_works_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/",
+      "type": "merge",
+      "unit_id": "saltpetre_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #military_attention @1742101001",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "saltpetre_works_kurila"
+    }
+  ],
+  "content_hash": "9f62cef31b352d81bb9d51d8d2106424f5f25e078fde360f0f8d8c792c791532",
+  "mod_id": "saltpetre_works_kurila",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #shared_saltpetre_works_kurila #jakob_new_world_cities",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "saltpetre_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #shared_saltpetre_works_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/FactoryBase/FactoryInputs/Item[Product='120008']/Product",
+      "type": "replace",
+      "unit_id": "saltpetre_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #shared_goods_gunpowder",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "saltpetre_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #shared_goods_gunpowder @1742100650",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "saltpetre_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #horai_fireworks_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item[Building='1742100650']/Tier2/Item[Building='1441328']",
+      "type": "remove",
+      "unit_id": "saltpetre_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1441328"
+      ],
+      "condition": "!#disable_production_works_kurila #horai_fireworks_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item[Building='1742100650']/Tier2",
+      "type": "add",
+      "unit_id": "saltpetre_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila !#military_attention",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "saltpetre_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1010297",
+        "1010305",
+        "1500302337",
+        "1500302338",
+        "1500302560"
+      ],
+      "condition": "!#disable_production_works_kurila !#military_attention",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "saltpetre_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302338"
+      ],
+      "condition": "!#disable_production_works_kurila !#military_attention",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "saltpetre_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302330"
+      ],
+      "condition": "!#disable_production_works_kurila @1500302521 /Values/ProductionChain//Item[Building='101272' and ForceIcon]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain//Item[Building='101272' and ForceIcon]",
+      "type": "replace",
+      "unit_id": "saltpetre_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #shared_lubricant_works_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/",
+      "type": "merge",
+      "unit_id": "saltpetre_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #military_attention @1742101001",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "saltpetre_works_kurila"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "1500302338": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Moderate": [
+      "1500302338"
+    ]
+  },
+  "relpath": "production-works-kurila/saltpetre_works_kurila",
+  "removed_entries": {},
+  "source_name": "Saltpetre Works (Kurila)",
+  "version": "2.1.5"
+}

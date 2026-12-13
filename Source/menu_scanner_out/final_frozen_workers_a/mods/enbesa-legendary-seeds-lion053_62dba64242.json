@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "c7c2351becd03fac60ef068d71c382a9207dc755d02679207f6a17af7f898fcd",
+  "mod_id": "lion053_Legendary_Seeds_Enbesa",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "enbesa-legendary-seeds-lion053",
+  "removed_entries": {},
+  "source_name": "Legendary Seeds _Enbesa_ (Lion053)",
+  "version": "1.1"
+}

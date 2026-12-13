@@ -1,0 +1,21 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "no_assets_xml",
+  "mod_id": "models-railway-jakob",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_no_assets_xml",
+  "provenance": {},
+  "reason": "No loader assets.xml found",
+  "regions": {},
+  "relpath": "merchants/models-railway-jakob",
+  "removed_entries": {},
+  "source_name": "Models Railway (Jakob)",
+  "version": "1.0"
+}

@@ -1,0 +1,1962 @@
+{
+  "category_paths": {
+    "Colony01:1440137004": [
+      [
+        "25000194",
+        "8855889"
+      ]
+    ],
+    "Colony01:1440137006": [
+      [
+        "25000194",
+        "8855889"
+      ]
+    ],
+    "Colony01:1440137008": [
+      [
+        "25000194",
+        "8855889"
+      ]
+    ],
+    "Colony01:1440137110": [
+      [
+        "25000194",
+        "8855889"
+      ]
+    ],
+    "Colony01:1440137111": [
+      [
+        "25000194",
+        "8855889"
+      ]
+    ],
+    "Colony01:8855005": [
+      [
+        "25000193",
+        "8855882"
+      ]
+    ],
+    "Colony01:8855011": [
+      [
+        "25000193",
+        "8855882"
+      ]
+    ],
+    "Colony01:8855015": [
+      [
+        "25000193",
+        "8855882"
+      ]
+    ],
+    "Colony01:8855017": [
+      [
+        "25000193",
+        "8855882"
+      ]
+    ],
+    "Colony01:8855019": [
+      [
+        "25000193",
+        "8855882"
+      ]
+    ],
+    "Colony01:8855051": [
+      [
+        "25000194",
+        "8855889"
+      ]
+    ],
+    "Colony01:8855053": [
+      [
+        "25000194",
+        "8855889"
+      ]
+    ],
+    "Colony01:8855055": [
+      [
+        "25000194",
+        "8855889"
+      ]
+    ],
+    "Colony01:8855882": [],
+    "Colony01:8855889": [],
+    "Colony01:8855906": [
+      [
+        "25000194",
+        "501008"
+      ],
+      [
+        "500149"
+      ]
+    ],
+    "Colony01:8855907": [
+      [
+        "25000194",
+        "501008"
+      ],
+      [
+        "500149"
+      ]
+    ],
+    "Colony01:8856006": [
+      [
+        "25000194",
+        "8855889"
+      ]
+    ],
+    "Colony01:8856017": [
+      [
+        "25000194",
+        "8855889"
+      ]
+    ],
+    "Colony01:8856018": [
+      [
+        "25000194",
+        "8855889"
+      ]
+    ],
+    "Colony01:8856019": [
+      [
+        "25000194",
+        "8855889"
+      ]
+    ],
+    "Colony01:8856021": [
+      [
+        "25000194",
+        "8855889"
+      ]
+    ],
+    "Colony01:901007": [
+      [
+        "25000194",
+        "501008"
+      ],
+      [
+        "500149"
+      ]
+    ],
+    "Moderate:1440133040": [
+      [
+        "25000191",
+        "8855888"
+      ]
+    ],
+    "Moderate:1440133043": [
+      [
+        "25000191",
+        "8855888"
+      ]
+    ],
+    "Moderate:1440134520": [
+      [
+        "25000191",
+        "8855888"
+      ]
+    ],
+    "Moderate:1440134530": [
+      [
+        "25000191",
+        "8855888"
+      ]
+    ],
+    "Moderate:1440134550": [
+      [
+        "25000191",
+        "8855888"
+      ]
+    ],
+    "Moderate:1440134570": [
+      [
+        "25000191",
+        "8855888"
+      ]
+    ],
+    "Moderate:1440137100": [
+      [
+        "25000191",
+        "8855888"
+      ]
+    ],
+    "Moderate:1440137101": [
+      [
+        "25000191",
+        "8855888"
+      ]
+    ],
+    "Moderate:8855001": [
+      [
+        "25000190",
+        "8855881"
+      ]
+    ],
+    "Moderate:8855008": [
+      [
+        "25000190",
+        "8855881"
+      ]
+    ],
+    "Moderate:8855014": [
+      [
+        "25000190",
+        "8855881"
+      ]
+    ],
+    "Moderate:8855016": [
+      [
+        "25000190",
+        "8855881"
+      ]
+    ],
+    "Moderate:8855018": [
+      [
+        "25000190",
+        "8855881"
+      ]
+    ],
+    "Moderate:8855050": [
+      [
+        "25000191",
+        "8855888"
+      ]
+    ],
+    "Moderate:8855052": [
+      [
+        "25000191",
+        "8855888"
+      ]
+    ],
+    "Moderate:8855054": [
+      [
+        "25000191",
+        "8855888"
+      ]
+    ],
+    "Moderate:8855881": [],
+    "Moderate:8855888": [],
+    "Moderate:8855900": [
+      [
+        "25000191",
+        "500953"
+      ],
+      [
+        "500111"
+      ]
+    ],
+    "Moderate:8855902": [
+      [
+        "25000191",
+        "500953"
+      ],
+      [
+        "500111"
+      ]
+    ],
+    "Moderate:8856001": [
+      [
+        "25000191",
+        "8855888"
+      ]
+    ],
+    "Moderate:8856008": [
+      [
+        "25000191",
+        "8855888"
+      ]
+    ],
+    "Moderate:8856009": [
+      [
+        "25000191",
+        "8855888"
+      ]
+    ],
+    "Moderate:8856010": [
+      [
+        "25000191",
+        "8855888"
+      ]
+    ],
+    "Moderate:8856011": [
+      [
+        "25000191",
+        "8855888"
+      ]
+    ],
+    "Moderate:8856012": [
+      [
+        "25000191",
+        "8855888"
+      ]
+    ],
+    "Moderate:8856013": [
+      [
+        "25000191",
+        "8855888"
+      ]
+    ],
+    "Moderate:8856014": [
+      [
+        "25000191",
+        "8855888"
+      ]
+    ],
+    "Moderate:8856015": [
+      [
+        "25000191",
+        "8855888"
+      ]
+    ],
+    "Moderate:8856016": [
+      [
+        "25000191",
+        "8855888"
+      ]
+    ],
+    "Moderate:8856020": [
+      [
+        "25000191",
+        "8855888"
+      ]
+    ],
+    "Moderate:901006": [
+      [
+        "25000191",
+        "500953"
+      ],
+      [
+        "500111"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Colony01": {
+        "added": [
+          "901007",
+          "8855005",
+          "8855011",
+          "8855015",
+          "8855017",
+          "8855019",
+          "8855051",
+          "8855053",
+          "8855055",
+          "8855906",
+          "8855907",
+          "8856006",
+          "8856017",
+          "8856018",
+          "8856019",
+          "8856021",
+          "1440137004",
+          "1440137006",
+          "1440137008",
+          "1440137110",
+          "1440137111"
+        ],
+        "categories_attached": [
+          "8855882",
+          "8855889"
+        ],
+        "categories_detached": [],
+        "moved": [
+          {
+            "guid": "101278",
+            "parents_added": [
+              "8855882"
+            ],
+            "parents_removed": [
+              "500149",
+              "501007"
+            ]
+          }
+        ],
+        "removed": []
+      },
+      "Moderate": {
+        "added": [
+          "901006",
+          "8855001",
+          "8855008",
+          "8855014",
+          "8855016",
+          "8855018",
+          "8855050",
+          "8855052",
+          "8855054",
+          "8855900",
+          "8855902",
+          "8856001",
+          "8856008",
+          "8856009",
+          "8856010",
+          "8856011",
+          "8856012",
+          "8856013",
+          "8856014",
+          "8856015",
+          "8856016",
+          "8856020",
+          "1440133040",
+          "1440133043",
+          "1440134520",
+          "1440134530",
+          "1440134550",
+          "1440134570",
+          "1440137100",
+          "1440137101"
+        ],
+        "categories_attached": [
+          "8855881",
+          "8855888"
+        ],
+        "categories_detached": [],
+        "moved": [
+          {
+            "guid": "1010519",
+            "parents_added": [
+              "8855881"
+            ],
+            "parents_removed": [
+              "500111",
+              "500952"
+            ]
+          }
+        ],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [],
+  "content_hash": "25f7191e09563dcc4991f08986bf1867655d62cbe3a3a51d7acb2553c962cf6a",
+  "mod_id": "Spice_Harborlife",
+  "moved_entries": {
+    "Colony01": [
+      {
+        "guid": "101278",
+        "parents_added": [
+          "8855882"
+        ],
+        "parents_removed": [
+          "500149",
+          "501007"
+        ]
+      }
+    ],
+    "Moderate": [
+      {
+        "guid": "1010519",
+        "parents_added": [
+          "8855881"
+        ],
+        "parents_removed": [
+          "500111",
+          "500952"
+        ]
+      }
+    ]
+  },
+  "operations": [
+    {
+      "affected_guids": [
+        "8856001"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/residence.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "8856002"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/residence.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "8856003"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/residence.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "8856001",
+        "8856002",
+        "8856003",
+        "8856004",
+        "8856005",
+        "1440134500",
+        "1440134501",
+        "1440134502",
+        "1440134503",
+        "1440134504",
+        "1440134505",
+        "1440134506",
+        "1440134507"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/residence.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "8856001",
+        "8856002",
+        "8856003",
+        "8856004",
+        "8856005",
+        "1440134500",
+        "1440134501",
+        "1440134502",
+        "1440134503",
+        "1440134504",
+        "1440134505",
+        "1440134506",
+        "1440134507"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/residence.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "1440133040"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/residence.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "8856006"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/residence.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "8856007"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/residence.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "1440137000"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/residence.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "8856001",
+        "8856002",
+        "8856003",
+        "8856004",
+        "8856005",
+        "1440134500",
+        "1440134501",
+        "1440134502",
+        "1440134503",
+        "1440134504",
+        "1440134505",
+        "1440134506",
+        "1440134507"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/residence.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "1440135000"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/residence.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "1440135001"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/residence.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "1440135002"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/residence.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "1440135003"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/residence.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "1440135004"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/residence.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "1440135005"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/residence.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "1440135007"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/residence.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "1440135008"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/residence.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "1440135009"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/residence.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "1440135010"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/residence.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "1440135011"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/residence.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "1440135012"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/residence.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "1440135013"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/residence.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "1440135014"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/residence.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "1440135015"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/residence.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "8856008"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/publicservice.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "8856009"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/publicservice.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "8856010"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/publicservice.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "8856011"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/publicservice.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "8856012"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/publicservice.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "8856013"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/publicservice.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "8856014"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/publicservice.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "8856015"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/publicservice.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "1440133043"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/publicservice.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "8856016",
+        "1440137008"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/publicservice.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "8856020"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/publicservice.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "8856017"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/publicservice.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "8856018"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/publicservice.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "8856019"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/publicservice.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "1440137004"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/publicservice.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "1440137006"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/publicservice.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "8856021"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/publicservice.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "8855050"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/publicservice.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "8855052"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/publicservice.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "8855054"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/publicservice.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "1440137100"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/publicservice.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "1440137101"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/publicservice.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "8855051"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/publicservice.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "8855053"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/publicservice.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "8855055"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/publicservice.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "1440137110"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/publicservice.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "1440137111"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/publicservice.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "1440134530",
+        "1440134531",
+        "1440134532",
+        "1440134533",
+        "1440134534",
+        "1440134535",
+        "1440134550",
+        "1440134551",
+        "1440134552",
+        "1440134553",
+        "1440134554",
+        "1440134555",
+        "1440134570",
+        "1440134571",
+        "1440134572",
+        "1440134573",
+        "1440134574",
+        "1440134575"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/publicservice.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "1440134536",
+        "1440134537",
+        "1440134538",
+        "1440134539",
+        "1440134540",
+        "1440134541",
+        "1440134556",
+        "1440134557",
+        "1440134558",
+        "1440134559",
+        "1440134560",
+        "1440134561",
+        "1440134576",
+        "1440134577",
+        "1440134578",
+        "1440134579",
+        "1440134580",
+        "1440134581"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/publicservice.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "1440134520",
+        "1440134521"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/publicservice.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "1440137025"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/publicservice.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "1440137026"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/publicservice.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "1440137027"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/publicservice.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "1440137028"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/publicservice.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "1440137029"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/publicservice.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "1440137030"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/publicservice.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "8855900",
+        "8855902",
+        "8855906",
+        "8855907"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ornaments.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "1440133082"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/infrastructure.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "8855008"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/infrastructure.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "8855009"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/infrastructure.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "8855010"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/infrastructure.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "8855014"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/infrastructure.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "8855016"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/infrastructure.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "8855018"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/infrastructure.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "8855005"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/infrastructure.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "8855006"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/infrastructure.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "8855011"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/infrastructure.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "8855012"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/infrastructure.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "1440133083"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/infrastructure.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "8855015"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/infrastructure.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "8855017"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/infrastructure.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "8855019"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/infrastructure.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "1010519",
+        "8855001",
+        "8855008",
+        "8855014",
+        "8855016",
+        "8855018",
+        "8855881"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/menu.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "8855900",
+        "8855902"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/menu.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "8855906",
+        "8855907"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/menu.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "8855881"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building = '500952']",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "8855881"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building = '1010520']",
+      "type": "addprevsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building = '1010519']",
+      "type": "remove",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building = '1010519']",
+      "type": "remove",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "901006"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "901006"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "101278",
+        "8855005",
+        "8855011",
+        "8855015",
+        "8855017",
+        "8855019",
+        "8855882"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/menu.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "8855882"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building = '501007']",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "8855882"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/menu.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building = '101277']",
+      "type": "addprevsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building = '101278']",
+      "type": "remove",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/menu.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building = '101278']",
+      "type": "remove",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "901007"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "901007"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/menu.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building = '101563']",
+      "type": "addprevsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "8855050",
+        "8855052",
+        "8855054",
+        "8855888",
+        "8856001",
+        "8856008",
+        "8856009",
+        "8856010",
+        "8856011",
+        "8856012",
+        "8856013",
+        "8856014",
+        "8856015",
+        "8856016",
+        "8856020",
+        "1440133040",
+        "1440133043",
+        "1440134520",
+        "1440134530",
+        "1440134550",
+        "1440134570",
+        "1440137100",
+        "1440137101"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/menu.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "8855888"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building = '500953']",
+      "type": "addprevsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "8855888"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building = '1010343']",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "8855051",
+        "8855053",
+        "8855055",
+        "8855889",
+        "8856006",
+        "8856017",
+        "8856018",
+        "8856019",
+        "8856021",
+        "1440137004",
+        "1440137006",
+        "1440137008",
+        "1440137110",
+        "1440137111"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/menu.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "8855889"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building = '501008']",
+      "type": "addprevsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "8855889"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building = '101254']",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "978000"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "978001"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "88530000"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "88530001"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "88530002"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "88530003"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "88530004"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "88530006"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "88530005"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    },
+    {
+      "affected_guids": [
+        "88530007"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Harborlife"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "8855900": "data/config/export/main/asset/menu.include.xml",
+    "8855902": "data/config/export/main/asset/menu.include.xml",
+    "8855906": "data/config/export/main/asset/menu.include.xml",
+    "8855907": "data/config/export/main/asset/menu.include.xml",
+    "901006": "data/config/export/main/asset/menu.include.xml",
+    "901007": "data/config/export/main/asset/menu.include.xml"
+  },
+  "regions": {
+    "Colony01": [
+      "901007",
+      "8855005",
+      "8855011",
+      "8855015",
+      "8855017",
+      "8855019",
+      "8855051",
+      "8855053",
+      "8855055",
+      "8855882",
+      "8855889",
+      "8855906",
+      "8855907",
+      "8856006",
+      "8856017",
+      "8856018",
+      "8856019",
+      "8856021",
+      "1440137004",
+      "1440137006",
+      "1440137008",
+      "1440137110",
+      "1440137111"
+    ],
+    "Moderate": [
+      "901006",
+      "8855001",
+      "8855008",
+      "8855014",
+      "8855016",
+      "8855018",
+      "8855050",
+      "8855052",
+      "8855054",
+      "8855881",
+      "8855888",
+      "8855900",
+      "8855902",
+      "8856001",
+      "8856008",
+      "8856009",
+      "8856010",
+      "8856011",
+      "8856012",
+      "8856013",
+      "8856014",
+      "8856015",
+      "8856016",
+      "8856020",
+      "1440133040",
+      "1440133043",
+      "1440134520",
+      "1440134530",
+      "1440134550",
+      "1440134570",
+      "1440137100",
+      "1440137101"
+    ]
+  },
+  "relpath": "harborlife-spice-it-up",
+  "removed_entries": {},
+  "source_name": "Harborlife",
+  "version": "1.6.6"
+}

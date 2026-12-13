@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "4ac1c5886ec4b4bfb620baae5c0fc664cde9b299e7838e1710e5c2ecde37971e",
+  "mod_id": "Shared_Curcuma",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "india-prods/[Product] Shared_Curcuma",
+  "removed_entries": {},
+  "source_name": "Shared_Curcuma",
+  "version": "1.0"
+}

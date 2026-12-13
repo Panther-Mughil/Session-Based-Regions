@@ -1,0 +1,417 @@
+{
+  "category_paths": {
+    "Moderate:1900100017": [
+      [
+        "25000190"
+      ],
+      [
+        "500945"
+      ]
+    ],
+    "Moderate:1900100024": [
+      [
+        "500447"
+      ],
+      [
+        "500945"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Moderate": {
+        "added": [
+          "1900100017",
+          "1900100024"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [],
+  "content_hash": "aae763a88a674f20715da6da653f2634d36b219b0a1a42729a94ac19a8d254d8",
+  "mod_id": "Flavours and spices Vol. 1: A southern delight",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1900100020"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Flavours and spices Vol. 1: A southern delight"
+    },
+    {
+      "affected_guids": [
+        "1900100021"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Flavours and spices Vol. 1: A southern delight"
+    },
+    {
+      "affected_guids": [
+        "1900100022"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Flavours and spices Vol. 1: A southern delight"
+    },
+    {
+      "affected_guids": [
+        "1900100020"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 70,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='133031' or (position()=1 and (not(../Item[Building='133031'])))]",
+      "type": "addprevsibling",
+      "unit_id": "Flavours and spices Vol. 1: A southern delight"
+    },
+    {
+      "affected_guids": [
+        "1900100020"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 44,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='7425' or (position()=14 and (not(../Item[Building='7425'])))]",
+      "type": "addnextsibling",
+      "unit_id": "Flavours and spices Vol. 1: A southern delight"
+    },
+    {
+      "affected_guids": [
+        "1900100035"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Flavours and spices Vol. 1: A southern delight"
+    },
+    {
+      "affected_guids": [
+        "1900100036"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Flavours and spices Vol. 1: A southern delight"
+    },
+    {
+      "affected_guids": [
+        "1900100033"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Flavours and spices Vol. 1: A southern delight"
+    },
+    {
+      "affected_guids": [
+        "1900100034"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Flavours and spices Vol. 1: A southern delight"
+    },
+    {
+      "affected_guids": [
+        "1900100000"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Flavours and spices Vol. 1: A southern delight"
+    },
+    {
+      "affected_guids": [
+        "1900100004"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Flavours and spices Vol. 1: A southern delight"
+    },
+    {
+      "affected_guids": [
+        "1900100005"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Flavours and spices Vol. 1: A southern delight"
+    },
+    {
+      "affected_guids": [
+        "1900100016"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Flavours and spices Vol. 1: A southern delight"
+    },
+    {
+      "affected_guids": [
+        "1900100017"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 431,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500024' or (position()=2 and (not(../Item[Building='500024'])))]",
+      "type": "addnextsibling",
+      "unit_id": "Flavours and spices Vol. 1: A southern delight"
+    },
+    {
+      "affected_guids": [
+        "1900100017"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 769,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500505' or (position()=3 and (not(../Item[Building='500505'])))]",
+      "type": "addnextsibling",
+      "unit_id": "Flavours and spices Vol. 1: A southern delight"
+    },
+    {
+      "affected_guids": [
+        "1900100006"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Flavours and spices Vol. 1: A southern delight"
+    },
+    {
+      "affected_guids": [
+        "1900100007"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Flavours and spices Vol. 1: A southern delight"
+    },
+    {
+      "affected_guids": [
+        "1900100039"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Flavours and spices Vol. 1: A southern delight"
+    },
+    {
+      "affected_guids": [
+        "1900100040"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Flavours and spices Vol. 1: A southern delight"
+    },
+    {
+      "affected_guids": [
+        "1900100002"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Flavours and spices Vol. 1: A southern delight"
+    },
+    {
+      "affected_guids": [
+        "1900100029"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Flavours and spices Vol. 1: A southern delight"
+    },
+    {
+      "affected_guids": [
+        "1900100030"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Flavours and spices Vol. 1: A southern delight"
+    },
+    {
+      "affected_guids": [
+        "1900100008"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Flavours and spices Vol. 1: A southern delight"
+    },
+    {
+      "affected_guids": [
+        "1900100043"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Flavours and spices Vol. 1: A southern delight"
+    },
+    {
+      "affected_guids": [
+        "1900100044"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Flavours and spices Vol. 1: A southern delight"
+    },
+    {
+      "affected_guids": [
+        "1900100023"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Flavours and spices Vol. 1: A southern delight"
+    },
+    {
+      "affected_guids": [
+        "1900100024"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1538,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500434' or (position()=22 and (not(../Item[Building='500434'])))]",
+      "type": "addnextsibling",
+      "unit_id": "Flavours and spices Vol. 1: A southern delight"
+    },
+    {
+      "affected_guids": [
+        "1900100024"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 65,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='117559' or (position()=3 and (not(../Item[Building='117559'])))]",
+      "type": "addnextsibling",
+      "unit_id": "Flavours and spices Vol. 1: A southern delight"
+    },
+    {
+      "affected_guids": [
+        "1900100025"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Flavours and spices Vol. 1: A southern delight"
+    },
+    {
+      "affected_guids": [
+        "1900100026"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Flavours and spices Vol. 1: A southern delight"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "1900100017": "data/config/export/main/asset/assets.xml",
+    "1900100024": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Moderate": [
+      "1900100017",
+      "1900100024"
+    ]
+  },
+  "relpath": "flavours-and-spices-vol-1-a-southern-delight",
+  "removed_entries": {},
+  "source_name": "Flavours and spices Vol. 1: A southern delight",
+  "version": "1.0.1"
+}

@@ -1,0 +1,70 @@
+{
+  "category_paths": {
+    "Moderate:2122390024": [
+      [
+        "25000190"
+      ],
+      [
+        "500945"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Moderate": {
+        "added": [
+          "2122390024"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [],
+  "content_hash": "2ff80154706a9af470a5c954ba31d5d81618952fe947f184ca038a0c09ad0a9c",
+  "mod_id": "city_bakery_aw",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "2122390024"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 42,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500004' or (position()=9 and (not(../Item[Building='500004'])))]",
+      "type": "addprevsibling",
+      "unit_id": "city_bakery_aw"
+    },
+    {
+      "affected_guids": [
+        "2122390024"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 166,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500004' or (position()=9 and (not(../Item[Building='500004'])))]",
+      "type": "addprevsibling",
+      "unit_id": "city_bakery_aw"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "2122390024": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Moderate": [
+      "2122390024"
+    ]
+  },
+  "relpath": "building-city-bakery-aw",
+  "removed_entries": {},
+  "source_name": "city_bakery_aw",
+  "version": "2.0"
+}

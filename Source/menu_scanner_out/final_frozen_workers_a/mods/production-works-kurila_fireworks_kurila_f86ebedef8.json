@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "115d62a98ab7d52ae5554e820b1ce67d27191aa98c8ab9db7d9b0fd3022ca11c",
+  "mod_id": "fireworks_kurila",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "production-works-kurila/fireworks_kurila",
+  "removed_entries": {},
+  "source_name": "Fireworks (Kurila)",
+  "version": "1.0"
+}

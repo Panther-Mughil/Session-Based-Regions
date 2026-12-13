@@ -1,0 +1,432 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [],
+      "condition": "@2100115701",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "trade_union_rebalance_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#jakob_new_world_cities",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "trade_union_rebalance_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#jakob_new_world_cities",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "trade_union_rebalance_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#lion053_Enbesa_Spectacles_Production",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/FactoryBase/FactoryInputs",
+      "type": "replace",
+      "unit_id": "trade_union_rebalance_kurila"
+    }
+  ],
+  "content_hash": "2c8468cf6d7adb8fffcb1a051790be8f38599db5a570bf8bf78e4c45cb8d0b18",
+  "mod_id": "trade_union_rebalance_kurila",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "//RewardPool/ItemsPool/Item[ItemLink='190744']",
+      "type": "remove",
+      "unit_id": "trade_union_rebalance_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "//RewardPool/ItemsPool/Item[ItemLink='190747']",
+      "type": "remove",
+      "unit_id": "trade_union_rebalance_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 3,
+      "path": "//RewardPool/ItemsPool/Item[ItemLink='190748']",
+      "type": "remove",
+      "unit_id": "trade_union_rebalance_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 3,
+      "path": "//RewardPool/ItemsPool/Item[ItemLink='190751']",
+      "type": "remove",
+      "unit_id": "trade_union_rebalance_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 3,
+      "path": "//RewardPool/ItemsPool/Item[ItemLink='193187']",
+      "type": "remove",
+      "unit_id": "trade_union_rebalance_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302052"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "trade_union_rebalance_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//RewardPool/ItemsPool/Item[ItemLink='190686']",
+      "type": "remove",
+      "unit_id": "trade_union_rebalance_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//RewardPool/ItemsPool/Item[ItemLink='190688']",
+      "type": "remove",
+      "unit_id": "trade_union_rebalance_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "//RewardPool/ItemsPool/Item[ItemLink='190690']",
+      "type": "remove",
+      "unit_id": "trade_union_rebalance_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "//RewardPool/ItemsPool/Item[ItemLink='190692']",
+      "type": "remove",
+      "unit_id": "trade_union_rebalance_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302053"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "trade_union_rebalance_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "//RewardPool/ItemsPool/Item[ItemLink='190858']",
+      "type": "remove",
+      "unit_id": "trade_union_rebalance_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//RewardPool/ItemsPool/Item[ItemLink='190857']",
+      "type": "remove",
+      "unit_id": "trade_union_rebalance_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 4,
+      "path": "//RewardPool/ItemsPool/Item[ItemLink='111179']",
+      "type": "remove",
+      "unit_id": "trade_union_rebalance_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//RewardPool/ItemsPool/Item[ItemLink='110938']",
+      "type": "remove",
+      "unit_id": "trade_union_rebalance_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//RewardPool/ItemsPool/Item[ItemLink='110937']",
+      "type": "remove",
+      "unit_id": "trade_union_rebalance_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302050"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "trade_union_rebalance_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302054"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "trade_union_rebalance_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302055"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "trade_union_rebalance_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302056"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "trade_union_rebalance_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//RewardPool/ItemsPool/Item[ItemLink='110943']",
+      "type": "remove",
+      "unit_id": "trade_union_rebalance_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//RewardPool/ItemsPool/Item[ItemLink='110944']",
+      "type": "remove",
+      "unit_id": "trade_union_rebalance_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302048"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "trade_union_rebalance_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//RewardPool/ItemsPool/Item[ItemLink='191676']",
+      "type": "remove",
+      "unit_id": "trade_union_rebalance_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//RewardPool/ItemsPool/Item[ItemLink='191677']",
+      "type": "remove",
+      "unit_id": "trade_union_rebalance_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302044"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "trade_union_rebalance_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//RewardPool/ItemsPool/Item[ItemLink='191682']",
+      "type": "remove",
+      "unit_id": "trade_union_rebalance_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//RewardPool/ItemsPool/Item[ItemLink='191683']",
+      "type": "remove",
+      "unit_id": "trade_union_rebalance_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302045"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "trade_union_rebalance_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "trade_union_rebalance_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@2100115701",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "trade_union_rebalance_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#jakob_new_world_cities",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "trade_union_rebalance_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#jakob_new_world_cities",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "trade_union_rebalance_kurila"
+    },
+    {
+      "affected_guids": [
+        "190882"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//ItemEffect/EffectTargets/Item[GUID='190786']",
+      "type": "replace",
+      "unit_id": "trade_union_rebalance_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#lion053_Enbesa_Spectacles_Production",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/FactoryBase/FactoryInputs",
+      "type": "replace",
+      "unit_id": "trade_union_rebalance_kurila"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "item-overhaul-kurila/a.trade_union_rebalance",
+  "removed_entries": {},
+  "source_name": "Trade Union Rebalance (Kurila)",
+  "version": "1.0.2"
+}

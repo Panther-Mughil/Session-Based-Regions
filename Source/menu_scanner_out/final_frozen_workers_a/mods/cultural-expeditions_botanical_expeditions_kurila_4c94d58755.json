@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "4a853bc2623df906020410e6659a75abf2dc6797af15a23dbb5c3611330bdd43",
+  "mod_id": "botanical_expeditions_kurila",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "cultural-expeditions/botanical_expeditions_kurila",
+  "removed_entries": {},
+  "source_name": "Cultural Botanical Expeditions (Kurila)",
+  "version": "1.1.1"
+}

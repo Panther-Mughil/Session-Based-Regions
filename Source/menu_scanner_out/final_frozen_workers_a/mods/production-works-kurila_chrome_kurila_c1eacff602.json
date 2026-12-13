@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "2aba35d7bf5c4e5a1393cd9b209d762bebf8e8a86869d1c3599a4ed63a11b8d1",
+  "mod_id": "chrome_kurila",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "production-works-kurila/chrome_kurila",
+  "removed_entries": {},
+  "source_name": "Chrome (Kurila)",
+  "version": "1.1"
+}

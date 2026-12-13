@@ -1,0 +1,225 @@
+{
+  "category_paths": {
+    "Moderate:1500301236": [
+      [
+        "25000192"
+      ],
+      [
+        "500945"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Moderate": {
+        "added": [
+          "1500301236"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [
+        "1500301236"
+      ],
+      "condition": "/Values/ConstructionCategory/BuildingList/Item[Engineer]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Engineer<=1750][last()]",
+      "type": "addnextsibling",
+      "unit_id": "smoked_fish_recipes_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1404423000",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "smoked_fish_recipes_kurila"
+    }
+  ],
+  "content_hash": "ea61119af18d3dc5ef4e301d9c625b315bd54cf97e4aa68896de326356113f9d",
+  "mod_id": "smoked_fish_recipes_kurila",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1500300022"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "smoked_fish_recipes_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500301220"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "smoked_fish_recipes_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500301221",
+        "1500301222",
+        "1500301223"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "smoked_fish_recipes_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500301224",
+        "1500301225",
+        "1500301226"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "smoked_fish_recipes_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500301227",
+        "1500301228",
+        "1500301229"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "smoked_fish_recipes_kurila"
+    },
+    {
+      "affected_guids": [
+        "122963",
+        "135088",
+        "192445",
+        "193862",
+        "1404423000",
+        "1500300024",
+        "1500300025",
+        "1500301220",
+        "1500301221",
+        "1500301224",
+        "1500301227",
+        "1500301230",
+        "1500301231",
+        "1500301232",
+        "1500301234",
+        "1500301236",
+        "1500302161",
+        "1500302220"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "smoked_fish_recipes_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500301233",
+        "1500301239",
+        "1500301240",
+        "1500301241",
+        "1500301242",
+        "1500301243",
+        "1500301244",
+        "1500301245",
+        "1500301246",
+        "1500301247"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "smoked_fish_recipes_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500301238",
+        "1500301248",
+        "1500301249",
+        "1500301251",
+        "1500301252",
+        "1500301253",
+        "1500301255"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "smoked_fish_recipes_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500301236"
+      ],
+      "condition": "/Values/ConstructionCategory/BuildingList/Item[Engineer]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Engineer<=1750][last()]",
+      "type": "addnextsibling",
+      "unit_id": "smoked_fish_recipes_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1404423000",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "smoked_fish_recipes_kurila"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "1500301236": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Moderate": [
+      "1500301236"
+    ]
+  },
+  "relpath": "revival-of-the-low-tier-goods-kurila/smoked_fish_recipes_kurila",
+  "removed_entries": {},
+  "source_name": "Smoked Fish (Kurila)",
+  "version": "2.2.1"
+}

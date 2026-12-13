@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "6c7a9569bc48a80c71d44bad0c311524d49bfa8c4d37011aab46818b5b67573f",
+  "mod_id": "ame_old_world_3_corner_crown_falls_cce0592a",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "old-world-3-corner-crown-fall",
+  "removed_entries": {},
+  "source_name": "Old World 3 Corner Crown Falls",
+  "version": "1"
+}

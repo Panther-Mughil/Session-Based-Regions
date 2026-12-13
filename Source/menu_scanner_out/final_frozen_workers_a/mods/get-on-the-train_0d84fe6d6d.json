@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "8a508df8b8338f5aa0dbf473e798e6c80d0dfecc2b4473e869d8072e6f7f3d7e",
+  "mod_id": "JDG_04_get_on_the_train",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "get-on-the-train",
+  "removed_entries": {},
+  "source_name": "Get On The Train",
+  "version": "1.0"
+}

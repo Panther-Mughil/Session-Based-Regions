@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "d3216f83d4548b0247aa0b6bf16c7c06343310faa43ef28fcf2adc8aed1cd70c",
+  "mod_id": "SoundsSpy1404_Serp",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "beta-diplomacy-and-sabotage-serp/Sabotage (Serp)/shared_SoundsSpy1404",
+  "removed_entries": {},
+  "source_name": "SoundsSpy1404 (Serp)",
+  "version": "1.00"
+}

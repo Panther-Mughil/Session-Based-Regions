@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "e36c53018b79d15ee23c67f3683871517caed399442203eb49bdfea1a3e9dd63",
+  "mod_id": "poseidons_armada",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "poseidon-s-armada",
+  "removed_entries": {},
+  "source_name": "poseidon-s-armada",
+  "version": "1.0.0"
+}

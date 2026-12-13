@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "d94f038c521d94649ef0d8e85802a72c553a93af66bc8df7ed9965d21ce8752c",
+  "mod_id": "UltimateDocklandGoods",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "ultimate-docklands-goods",
+  "removed_entries": {},
+  "source_name": "Ultimate Dockland Goods",
+  "version": "1.0.2"
+}

@@ -1,0 +1,246 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "b6896cd845eecc353bb5e3bc6d925ce23b41c75c918f3ffd867172627a429f65",
+  "mod_id": "new_horizons_ships",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "14740073"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "new_horizons_ships"
+    },
+    {
+      "affected_guids": [
+        "14740029"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "new_horizons_ships"
+    },
+    {
+      "affected_guids": [
+        "14740031"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "new_horizons_ships"
+    },
+    {
+      "affected_guids": [
+        "14740033"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "new_horizons_ships"
+    },
+    {
+      "affected_guids": [
+        "14740038",
+        "14740078",
+        "14740100",
+        "14740101",
+        "14740102",
+        "14740105",
+        "14740106",
+        "14740107",
+        "14740108",
+        "14740109",
+        "14740110",
+        "14740111",
+        "14740112",
+        "14740113",
+        "14740114",
+        "14740115",
+        "14740116",
+        "14740117",
+        "14740118",
+        "14740120",
+        "14740121",
+        "14740122",
+        "14740123",
+        "14740124",
+        "14740126",
+        "14740127",
+        "14740128",
+        "14740129"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "new_horizons_ships"
+    },
+    {
+      "affected_guids": [
+        "14740071"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "new_horizons_ships"
+    },
+    {
+      "affected_guids": [
+        "14740067"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "new_horizons_ships"
+    },
+    {
+      "affected_guids": [
+        "14740068"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "new_horizons_ships"
+    },
+    {
+      "affected_guids": [
+        "14740069"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "new_horizons_ships"
+    },
+    {
+      "affected_guids": [
+        "14740070",
+        "14740125"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "new_horizons_ships"
+    },
+    {
+      "affected_guids": [
+        "14740072"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "new_horizons_ships"
+    },
+    {
+      "affected_guids": [
+        "14740053",
+        "14740054",
+        "14740055",
+        "14740056",
+        "14740057",
+        "14740058",
+        "14740059",
+        "14740075",
+        "14740076",
+        "14740077"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "new_horizons_ships"
+    },
+    {
+      "affected_guids": [
+        "14740079"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "new_horizons_ships"
+    },
+    {
+      "affected_guids": [
+        "14740080"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "new_horizons_ships"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "new_horizons_ships"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 3,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "new_horizons_ships"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "new-horizons/[Component] Ships",
+  "removed_entries": {},
+  "source_name": "Ships",
+  "version": "1.0.0"
+}

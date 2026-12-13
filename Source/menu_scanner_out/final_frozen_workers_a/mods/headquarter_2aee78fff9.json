@@ -1,0 +1,712 @@
+{
+  "category_paths": {
+    "Africa:1957009018": [
+      [
+        "114554"
+      ],
+      [
+        "119012"
+      ]
+    ],
+    "Colony01:1957009017": [
+      [
+        "25000194"
+      ],
+      [
+        "500137"
+      ]
+    ],
+    "Mod2:1957009019": [
+      [
+        "1445603"
+      ],
+      [
+        "1445608"
+      ]
+    ],
+    "Moderate:1957009000": [],
+    "Moderate:1957009001": [
+      [
+        "500447",
+        "1957009000"
+      ]
+    ],
+    "Moderate:1957009011": [
+      [
+        "500447",
+        "1957009000"
+      ]
+    ],
+    "Moderate:1957009012": [
+      [
+        "500447",
+        "1957009000"
+      ]
+    ],
+    "Moderate:1957009013": [
+      [
+        "500447",
+        "1957009000"
+      ]
+    ],
+    "Moderate:1957009014": [
+      [
+        "500447",
+        "1957009000"
+      ]
+    ],
+    "Moderate:1957009016": [
+      [
+        "500447",
+        "1957009000"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Africa": {
+        "added": [
+          "1957009018"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Colony01": {
+        "added": [
+          "1957009017"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Mod2": {
+        "added": [
+          "1957009019"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Moderate": {
+        "added": [
+          "1957009001",
+          "1957009011",
+          "1957009012",
+          "1957009013",
+          "1957009014",
+          "1957009016"
+        ],
+        "categories_attached": [
+          "1957009000"
+        ],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [],
+      "condition": "//Values[Standard/GUID='406']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/hq_buildings.include.xml",
+      "matches": 1,
+      "path": "/Values/Object/Variations/Item[position()=1]",
+      "type": "addprevsibling",
+      "unit_id": "Tisogno_Headquarter"
+    },
+    {
+      "affected_guids": [],
+      "condition": "//Values[Standard/GUID='406'] //Values[Standard/GUID='963']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/hq_buildings.include.xml",
+      "matches": 1,
+      "path": "/Values/Object/Variations/Item[position()=1]",
+      "type": "addprevsibling",
+      "unit_id": "Tisogno_Headquarter"
+    },
+    {
+      "affected_guids": [],
+      "condition": "//Values[Standard/GUID='406']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/hq_buildings.include.xml",
+      "matches": 1,
+      "path": "/Values/Building",
+      "type": "add",
+      "unit_id": "Tisogno_Headquarter"
+    },
+    {
+      "affected_guids": [],
+      "condition": "//Values[Standard/GUID='110935']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/hq_buildings.include.xml",
+      "matches": 1,
+      "path": "/Values/Object/Variations",
+      "type": "add",
+      "unit_id": "Tisogno_Headquarter"
+    },
+    {
+      "affected_guids": [],
+      "condition": "//Values[Standard/GUID='118736']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/hq_buildings.include.xml",
+      "matches": 1,
+      "path": "/Values/Object/Variations/Item[position()=1]",
+      "type": "addprevsibling",
+      "unit_id": "Tisogno_Headquarter"
+    },
+    {
+      "affected_guids": [
+        "1957009030"
+      ],
+      "condition": "//Values[Standard/GUID='80063']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/hq_buildings.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Tisogno_Headquarter"
+    },
+    {
+      "affected_guids": [
+        "1957009018"
+      ],
+      "condition": "#lion053_Enbesa_Tourism",
+      "conditional": true,
+      "file": "data/config/export/main/asset/hq_compatibility.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Tisogno_Headquarter"
+    },
+    {
+      "affected_guids": [
+        "1957009018"
+      ],
+      "condition": "#lion053_Enbesa_Tourism",
+      "conditional": true,
+      "file": "data/config/export/main/asset/hq_compatibility.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='117859' or (not(../Item/Building='117859'))][last()]",
+      "type": "addnextsibling",
+      "unit_id": "Tisogno_Headquarter"
+    },
+    {
+      "affected_guids": [
+        "1957009353",
+        "1957009354"
+      ],
+      "asset_collection_projection": true,
+      "condition": "#lion053_Enbesa_Tourism",
+      "conditional": true,
+      "file": "data/config/export/main/asset/hq_compatibility.include.xml",
+      "matches": 1,
+      "path": "//Assets[Asset/Values/Standard/GUID='130248']",
+      "selector_anchor_guids": [
+        "130248"
+      ],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "Tisogno_Headquarter"
+    },
+    {
+      "affected_guids": [
+        "1957009019"
+      ],
+      "condition": "#NewHorizons",
+      "conditional": true,
+      "file": "data/config/export/main/asset/hq_compatibility.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Tisogno_Headquarter"
+    },
+    {
+      "affected_guids": [
+        "1957009019"
+      ],
+      "condition": "#NewHorizons",
+      "conditional": true,
+      "file": "data/config/export/main/asset/hq_compatibility.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1447916' or (not(../Item/Building='1447916'))][last()]",
+      "type": "addnextsibling",
+      "unit_id": "Tisogno_Headquarter"
+    },
+    {
+      "affected_guids": [
+        "1957009355",
+        "1957009356"
+      ],
+      "asset_collection_projection": true,
+      "condition": "#NewHorizons",
+      "conditional": true,
+      "file": "data/config/export/main/asset/hq_compatibility.include.xml",
+      "matches": 1,
+      "path": "//Assets[Asset/Values/Standard/GUID='130248']",
+      "selector_anchor_guids": [
+        "130248"
+      ],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "Tisogno_Headquarter"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Drakkam-new-population-Merchants",
+      "conditional": true,
+      "file": "data/config/export/main/asset/hq_compatibility.include.xml",
+      "matches": 1,
+      "path": "/Values/Cost/Costs",
+      "type": "add",
+      "unit_id": "Tisogno_Headquarter"
+    }
+  ],
+  "content_hash": "760c31dcc067cdc97ff8625663fe58a88a7a0b372f01850884e99775a3611e83",
+  "mod_id": "Tisogno_Headquarter",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1957009000",
+        "1957009001",
+        "1957009011",
+        "1957009012",
+        "1957009013",
+        "1957009014",
+        "1957009016"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/hq_buildings.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Tisogno_Headquarter"
+    },
+    {
+      "affected_guids": [
+        "1957009000"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/hq_buildings.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='7431' or (not(../Item/Building='7431'))][last()]",
+      "type": "addnextsibling",
+      "unit_id": "Tisogno_Headquarter"
+    },
+    {
+      "affected_guids": [
+        "1957009012"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/hq_buildings.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Tisogno_Headquarter"
+    },
+    {
+      "affected_guids": [],
+      "condition": "//Values[Standard/GUID='406']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/hq_buildings.include.xml",
+      "matches": 1,
+      "path": "/Values/Object/Variations/Item[position()=1]",
+      "type": "addprevsibling",
+      "unit_id": "Tisogno_Headquarter"
+    },
+    {
+      "affected_guids": [],
+      "condition": "//Values[Standard/GUID='406'] //Values[Standard/GUID='963']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/hq_buildings.include.xml",
+      "matches": 1,
+      "path": "/Values/Object/Variations/Item[position()=1]",
+      "type": "addprevsibling",
+      "unit_id": "Tisogno_Headquarter"
+    },
+    {
+      "affected_guids": [],
+      "condition": "//Values[Standard/GUID='406']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/hq_buildings.include.xml",
+      "matches": 1,
+      "path": "/Values/Building",
+      "type": "add",
+      "unit_id": "Tisogno_Headquarter"
+    },
+    {
+      "affected_guids": [
+        "1957009013"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/hq_buildings.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Tisogno_Headquarter"
+    },
+    {
+      "affected_guids": [],
+      "condition": "//Values[Standard/GUID='110935']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/hq_buildings.include.xml",
+      "matches": 1,
+      "path": "/Values/Object/Variations",
+      "type": "add",
+      "unit_id": "Tisogno_Headquarter"
+    },
+    {
+      "affected_guids": [],
+      "condition": "//Values[Standard/GUID='118736']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/hq_buildings.include.xml",
+      "matches": 1,
+      "path": "/Values/Object/Variations/Item[position()=1]",
+      "type": "addprevsibling",
+      "unit_id": "Tisogno_Headquarter"
+    },
+    {
+      "affected_guids": [
+        "1957009014"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/hq_buildings.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Tisogno_Headquarter"
+    },
+    {
+      "affected_guids": [
+        "1957009016",
+        "1957009373",
+        "1957009376"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/hq_buildings.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Tisogno_Headquarter"
+    },
+    {
+      "affected_guids": [
+        "1957009017"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/hq_buildings.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Tisogno_Headquarter"
+    },
+    {
+      "affected_guids": [
+        "1957009017"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/hq_buildings.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='101285' or (not(../Item/Building='101285'))][last()]",
+      "type": "addnextsibling",
+      "unit_id": "Tisogno_Headquarter"
+    },
+    {
+      "affected_guids": [
+        "1957009027",
+        "1957009028",
+        "1957009029"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/hq_buildings.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Tisogno_Headquarter"
+    },
+    {
+      "affected_guids": [
+        "1957009030"
+      ],
+      "condition": "//Values[Standard/GUID='80063']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/hq_buildings.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Tisogno_Headquarter"
+    },
+    {
+      "affected_guids": [
+        "1957009300",
+        "1957009301",
+        "1957009302",
+        "1957009303",
+        "1957009304",
+        "1957009305",
+        "1957009306",
+        "1957009307",
+        "1957009308",
+        "1957009309",
+        "1957009310"
+      ],
+      "asset_collection_projection": true,
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/hq_triggers.include.xml",
+      "matches": 1,
+      "path": "//Assets[Asset/Values/Standard/GUID='130248']",
+      "selector_anchor_guids": [
+        "130248"
+      ],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "Tisogno_Headquarter"
+    },
+    {
+      "affected_guids": [
+        "1957009311",
+        "1957009312",
+        "1957009313",
+        "1957009314",
+        "1957009316",
+        "1957009317",
+        "1957009318",
+        "1957009319",
+        "1957009320",
+        "1957009321",
+        "1957009322",
+        "1957009323",
+        "1957009324",
+        "1957009326",
+        "1957009327",
+        "1957009328",
+        "1957009329",
+        "1957009330",
+        "1957009331",
+        "1957009332",
+        "1957009333",
+        "1957009334",
+        "1957009336",
+        "1957009337",
+        "1957009338",
+        "1957009339",
+        "1957009340",
+        "1957009341",
+        "1957009342",
+        "1957009343",
+        "1957009344",
+        "1957009346",
+        "1957009347",
+        "1957009348",
+        "1957009349",
+        "1957009350"
+      ],
+      "asset_collection_projection": true,
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/hq_triggers.include.xml",
+      "matches": 1,
+      "path": "//Assets[Asset/Values/Standard/GUID='130248']",
+      "selector_anchor_guids": [
+        "130248"
+      ],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "Tisogno_Headquarter"
+    },
+    {
+      "affected_guids": [
+        "1957009351",
+        "1957009352"
+      ],
+      "asset_collection_projection": true,
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/hq_triggers.include.xml",
+      "matches": 1,
+      "path": "//Assets[Asset/Values/Standard/GUID='130248']",
+      "selector_anchor_guids": [
+        "130248"
+      ],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "Tisogno_Headquarter"
+    },
+    {
+      "affected_guids": [
+        "1957009361"
+      ],
+      "asset_collection_projection": true,
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/hq_triggers.include.xml",
+      "matches": 1,
+      "path": "//Assets[Asset/Values/Standard/GUID='130248']",
+      "selector_anchor_guids": [
+        "130248"
+      ],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "Tisogno_Headquarter"
+    },
+    {
+      "affected_guids": [
+        "1957009398"
+      ],
+      "asset_collection_projection": true,
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/hq_triggers.include.xml",
+      "matches": 1,
+      "path": "//Assets[Asset/Values/Standard/GUID='130248']",
+      "selector_anchor_guids": [
+        "130248"
+      ],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "Tisogno_Headquarter"
+    },
+    {
+      "affected_guids": [
+        "1957009018"
+      ],
+      "condition": "#lion053_Enbesa_Tourism",
+      "conditional": true,
+      "file": "data/config/export/main/asset/hq_compatibility.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Tisogno_Headquarter"
+    },
+    {
+      "affected_guids": [
+        "1957009018"
+      ],
+      "condition": "#lion053_Enbesa_Tourism",
+      "conditional": true,
+      "file": "data/config/export/main/asset/hq_compatibility.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='117859' or (not(../Item/Building='117859'))][last()]",
+      "type": "addnextsibling",
+      "unit_id": "Tisogno_Headquarter"
+    },
+    {
+      "affected_guids": [
+        "1957009353",
+        "1957009354"
+      ],
+      "asset_collection_projection": true,
+      "condition": "#lion053_Enbesa_Tourism",
+      "conditional": true,
+      "file": "data/config/export/main/asset/hq_compatibility.include.xml",
+      "matches": 1,
+      "path": "//Assets[Asset/Values/Standard/GUID='130248']",
+      "selector_anchor_guids": [
+        "130248"
+      ],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "Tisogno_Headquarter"
+    },
+    {
+      "affected_guids": [
+        "1957009019"
+      ],
+      "condition": "#NewHorizons",
+      "conditional": true,
+      "file": "data/config/export/main/asset/hq_compatibility.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Tisogno_Headquarter"
+    },
+    {
+      "affected_guids": [
+        "1957009019"
+      ],
+      "condition": "#NewHorizons",
+      "conditional": true,
+      "file": "data/config/export/main/asset/hq_compatibility.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1447916' or (not(../Item/Building='1447916'))][last()]",
+      "type": "addnextsibling",
+      "unit_id": "Tisogno_Headquarter"
+    },
+    {
+      "affected_guids": [
+        "1957009355",
+        "1957009356"
+      ],
+      "asset_collection_projection": true,
+      "condition": "#NewHorizons",
+      "conditional": true,
+      "file": "data/config/export/main/asset/hq_compatibility.include.xml",
+      "matches": 1,
+      "path": "//Assets[Asset/Values/Standard/GUID='130248']",
+      "selector_anchor_guids": [
+        "130248"
+      ],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "Tisogno_Headquarter"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Drakkam-new-population-Merchants",
+      "conditional": true,
+      "file": "data/config/export/main/asset/hq_compatibility.include.xml",
+      "matches": 1,
+      "path": "/Values/Cost/Costs",
+      "type": "add",
+      "unit_id": "Tisogno_Headquarter"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "1957009017": "data/config/export/main/asset/hq_buildings.include.xml",
+    "1957009018": "data/config/export/main/asset/hq_compatibility.include.xml",
+    "1957009019": "data/config/export/main/asset/hq_compatibility.include.xml"
+  },
+  "regions": {
+    "Africa": [
+      "1957009018"
+    ],
+    "Colony01": [
+      "1957009017"
+    ],
+    "Mod2": [
+      "1957009019"
+    ],
+    "Moderate": [
+      "1957009000",
+      "1957009001",
+      "1957009011",
+      "1957009012",
+      "1957009013",
+      "1957009014",
+      "1957009016"
+    ]
+  },
+  "relpath": "headquarter",
+  "removed_entries": {},
+  "source_name": "Headquarter (Tisogno)",
+  "version": "1.12.0"
+}

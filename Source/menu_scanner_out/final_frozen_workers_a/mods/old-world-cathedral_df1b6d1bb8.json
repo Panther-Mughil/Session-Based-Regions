@@ -1,0 +1,154 @@
+{
+  "category_paths": {
+    "Moderate:1337473001": [
+      [
+        "500447"
+      ],
+      [
+        "500116"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Moderate": {
+        "added": [
+          "1337473001"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [],
+  "content_hash": "2755b48f4f65b50c0b1a041e5f9012f290bba86678f61fc65ca1a7273a2d8729",
+  "mod_id": "Old World Cathedral",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1337473001"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Old World Cathedral"
+    },
+    {
+      "affected_guids": [
+        "1337473002"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Old World Cathedral"
+    },
+    {
+      "affected_guids": [
+        "1337473003"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Old World Cathedral"
+    },
+    {
+      "affected_guids": [
+        "1337473004"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Old World Cathedral"
+    },
+    {
+      "affected_guids": [
+        "1337473001"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='7431']",
+      "type": "addnextsibling",
+      "unit_id": "Old World Cathedral"
+    },
+    {
+      "affected_guids": [
+        "1337473001"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='7431']",
+      "type": "addnextsibling",
+      "unit_id": "Old World Cathedral"
+    },
+    {
+      "affected_guids": [
+        "1337473008"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Old World Cathedral"
+    },
+    {
+      "affected_guids": [
+        "1337473009"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Old World Cathedral"
+    },
+    {
+      "affected_guids": [
+        "1337473010"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Old World Cathedral"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "1337473001": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Moderate": [
+      "1337473001"
+    ]
+  },
+  "relpath": "old-world-cathedral",
+  "removed_entries": {},
+  "source_name": "Old World Cathedral",
+  "version": "1.0"
+}

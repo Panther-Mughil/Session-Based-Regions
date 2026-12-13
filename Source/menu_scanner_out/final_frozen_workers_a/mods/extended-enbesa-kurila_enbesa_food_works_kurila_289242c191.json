@@ -1,0 +1,286 @@
+{
+  "category_paths": {
+    "Africa:1500303092": [
+      [
+        "114553"
+      ],
+      [
+        "119024"
+      ]
+    ],
+    "Africa:1500303101": [
+      [
+        "114554"
+      ],
+      [
+        "119024"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Africa": {
+        "added": [
+          "1500303092",
+          "1500303101"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [],
+      "condition": "@1337472608",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/FactoryBase/FactoryInputs",
+      "type": "add",
+      "unit_id": "enbesa_food_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1337472608",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "enbesa_food_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500303100",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "enbesa_food_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302770",
+        "1500303065"
+      ],
+      "condition": "@1500303100",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1",
+      "type": "add",
+      "unit_id": "enbesa_food_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "114440",
+        "1010339",
+        "2100115701",
+        "2100115702",
+        "2100115705"
+      ],
+      "condition": "@1500303100 #TaludasKurilaLordys_TrueJamExperience #lion053_Enbesa_Spectacles_Production",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1",
+      "type": "add",
+      "unit_id": "enbesa_food_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "114440",
+        "1010309",
+        "1500302569",
+        "1500302570"
+      ],
+      "condition": "@1500303100 #TaludasKurilaLordys_TrueJamExperience #lion053_Enbesa_Spectacles_Production #glass_works_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item[Building='2100115705']/Tier2/Item[Building='2100115702']/Tier3",
+      "type": "replace",
+      "unit_id": "enbesa_food_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500303100 #TaludasKurilaLordys_TrueJamExperience #lion053_Enbesa_Spectacles_Production",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/FactoryBase/FactoryInputs",
+      "type": "add",
+      "unit_id": "enbesa_food_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500303101"
+      ],
+      "condition": "/Values/ConstructionCategory/BuildingList/Item[Building='1500301391']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1500301391']",
+      "type": "addnextsibling",
+      "unit_id": "enbesa_food_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500303101"
+      ],
+      "condition": "!/Values/ConstructionCategory/BuildingList/Item[Building='1500303101']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='118726']",
+      "type": "addprevsibling",
+      "unit_id": "enbesa_food_works_kurila"
+    }
+  ],
+  "content_hash": "111810b6cf5c0d89f8a54fc692628b1891938761c69d0807da98633b9d08bd1d",
+  "mod_id": "enbesa_food_works_kurila",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [],
+      "condition": "@1337472608",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/FactoryBase/FactoryInputs",
+      "type": "add",
+      "unit_id": "enbesa_food_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1337472608",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "enbesa_food_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500303100",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "enbesa_food_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302770",
+        "1500303065"
+      ],
+      "condition": "@1500303100",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1",
+      "type": "add",
+      "unit_id": "enbesa_food_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "114440",
+        "1010339",
+        "2100115701",
+        "2100115702",
+        "2100115705"
+      ],
+      "condition": "@1500303100 #TaludasKurilaLordys_TrueJamExperience #lion053_Enbesa_Spectacles_Production",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1",
+      "type": "add",
+      "unit_id": "enbesa_food_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "114440",
+        "1010309",
+        "1500302569",
+        "1500302570"
+      ],
+      "condition": "@1500303100 #TaludasKurilaLordys_TrueJamExperience #lion053_Enbesa_Spectacles_Production #glass_works_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item[Building='2100115705']/Tier2/Item[Building='2100115702']/Tier3",
+      "type": "replace",
+      "unit_id": "enbesa_food_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500303100 #TaludasKurilaLordys_TrueJamExperience #lion053_Enbesa_Spectacles_Production",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/FactoryBase/FactoryInputs",
+      "type": "add",
+      "unit_id": "enbesa_food_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500303092"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='114456']",
+      "type": "addprevsibling",
+      "unit_id": "enbesa_food_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500303101"
+      ],
+      "condition": "/Values/ConstructionCategory/BuildingList/Item[Building='1500301391']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1500301391']",
+      "type": "addnextsibling",
+      "unit_id": "enbesa_food_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500303101"
+      ],
+      "condition": "!/Values/ConstructionCategory/BuildingList/Item[Building='1500303101']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='118726']",
+      "type": "addprevsibling",
+      "unit_id": "enbesa_food_works_kurila"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "1500303092": "data/config/export/main/asset/assets.xml",
+    "1500303101": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Africa": [
+      "1500303092",
+      "1500303101"
+    ]
+  },
+  "relpath": "extended-enbesa-kurila/enbesa_food_works_kurila",
+  "removed_entries": {},
+  "source_name": "Enbesa Food Works (Kurila)",
+  "version": "1.1.3"
+}

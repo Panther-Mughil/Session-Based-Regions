@@ -1,0 +1,405 @@
+{
+  "category_paths": {
+    "Moderate:100654": [
+      [
+        "25000189",
+        "1500301176"
+      ]
+    ],
+    "Moderate:1010265": [
+      [
+        "25000189",
+        "1500301176"
+      ]
+    ],
+    "Moderate:1500010104": [
+      [
+        "25000189",
+        "1500301176"
+      ]
+    ],
+    "Moderate:1500301176": [],
+    "Moderate:2084100601": [
+      [
+        "25000189",
+        "1500301176"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Moderate": {
+        "added": [
+          "100654",
+          "1010265",
+          "1500010104",
+          "2084100601"
+        ],
+        "categories_attached": [
+          "1500301176"
+        ],
+        "categories_detached": [],
+        "moved": [
+          {
+            "guid": "1010278",
+            "parents_added": [
+              "1500301176"
+            ],
+            "parents_removed": []
+          },
+          {
+            "guid": "1999002380",
+            "parents_added": [
+              "1500301176"
+            ],
+            "parents_removed": []
+          }
+        ],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [
+        "1500301176"
+      ],
+      "condition": "#Taludas_VanillaRiverSlotBuildingsOW /Values/ConstructionCategory/BuildingList/Item[Building='1999002381']",
+      "conditional": true,
+      "matches": 6,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1999002381']",
+      "type": "replace",
+      "unit_id": "mod_adjustments_early_game_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500301176"
+      ],
+      "condition": "#Taludas_VanillaRiverSlotBuildingsOW /Values/ConstructionCategory/BuildingList/Item[Building='1999002381']",
+      "conditional": true,
+      "conservative_removed_anchor": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1999002381']",
+      "reason": "selector matched a prior menu state but its anchor or parent path was removed; retained as a hide-set superset",
+      "type": "replace",
+      "unit_id": "mod_adjustments_early_game_kurila"
+    },
+    {
+      "affected_guids": [
+        "1999002380"
+      ],
+      "condition": "#Taludas_VanillaRiverSlotBuildingsOW /Values/ConstructionCategory/BuildingList/Item[Building='1010278']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010278']",
+      "type": "addnextsibling",
+      "unit_id": "mod_adjustments_early_game_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500301177"
+      ],
+      "condition": "#jakob_alternative_needs",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "mod_adjustments_early_game_kurila"
+    },
+    {
+      "affected_guids": [
+        "2084100601"
+      ],
+      "condition": "@2084100600",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "mod_adjustments_early_game_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500301176"
+      ],
+      "condition": "/Values/ConstructionCategory/BuildingList/Item[Building='1010278']",
+      "conditional": true,
+      "conservative_removed_anchor": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010278']",
+      "reason": "selector matched a prior menu state but its anchor or parent path was removed; retained as a hide-set superset",
+      "type": "replace",
+      "unit_id": "mod_adjustments_early_game_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#military_attention",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1742100240']",
+      "type": "merge",
+      "unit_id": "mod_adjustments_early_game_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#military_attention",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1742100558']",
+      "type": "remove",
+      "unit_id": "mod_adjustments_early_game_kurila"
+    },
+    {
+      "affected_guids": [
+        "1742100558"
+      ],
+      "condition": "#military_attention",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Farmer<=100][last()]",
+      "type": "addnextsibling",
+      "unit_id": "mod_adjustments_early_game_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#military_attention",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1742100560']",
+      "type": "remove",
+      "unit_id": "mod_adjustments_early_game_kurila"
+    },
+    {
+      "affected_guids": [
+        "1742100560"
+      ],
+      "condition": "#military_attention",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Artisan<=250][last()]",
+      "type": "addnextsibling",
+      "unit_id": "mod_adjustments_early_game_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500010601",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1500010154']",
+      "type": "merge",
+      "unit_id": "mod_adjustments_early_game_kurila"
+    }
+  ],
+  "content_hash": "6df6662cb4ec08e3a78c480c3963af2782f1b58c79fb2caefb74ebc5a22ef2e4",
+  "mod_id": "mod_adjustments_early_game_kurila",
+  "moved_entries": {
+    "Moderate": [
+      {
+        "guid": "1010278",
+        "parents_added": [
+          "1500301176"
+        ],
+        "parents_removed": []
+      },
+      {
+        "guid": "1999002380",
+        "parents_added": [
+          "1500301176"
+        ],
+        "parents_removed": []
+      }
+    ]
+  },
+  "operations": [
+    {
+      "affected_guids": [
+        "1500301176"
+      ],
+      "condition": "#Taludas_VanillaRiverSlotBuildingsOW /Values/ConstructionCategory/BuildingList/Item[Building='1999002381']",
+      "conditional": true,
+      "matches": 6,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1999002381']",
+      "type": "replace",
+      "unit_id": "mod_adjustments_early_game_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500301176"
+      ],
+      "condition": "#Taludas_VanillaRiverSlotBuildingsOW /Values/ConstructionCategory/BuildingList/Item[Building='1999002381']",
+      "conditional": true,
+      "conservative_removed_anchor": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1999002381']",
+      "reason": "selector matched a prior menu state but its anchor or parent path was removed; retained as a hide-set superset",
+      "type": "replace",
+      "unit_id": "mod_adjustments_early_game_kurila"
+    },
+    {
+      "affected_guids": [
+        "1999002380"
+      ],
+      "condition": "#Taludas_VanillaRiverSlotBuildingsOW /Values/ConstructionCategory/BuildingList/Item[Building='1010278']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010278']",
+      "type": "addnextsibling",
+      "unit_id": "mod_adjustments_early_game_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500301177"
+      ],
+      "condition": "#jakob_alternative_needs",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "mod_adjustments_early_game_kurila"
+    },
+    {
+      "affected_guids": [
+        "2084100601"
+      ],
+      "condition": "@2084100600",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "mod_adjustments_early_game_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500301176"
+      ],
+      "condition": "/Values/ConstructionCategory/BuildingList/Item[Building='1010278']",
+      "conditional": true,
+      "conservative_removed_anchor": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010278']",
+      "reason": "selector matched a prior menu state but its anchor or parent path was removed; retained as a hide-set superset",
+      "type": "replace",
+      "unit_id": "mod_adjustments_early_game_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500905']",
+      "type": "remove",
+      "unit_id": "mod_adjustments_early_game_kurila"
+    },
+    {
+      "affected_guids": [
+        "500905"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500908']",
+      "type": "addnextsibling",
+      "unit_id": "mod_adjustments_early_game_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#military_attention",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1742100240']",
+      "type": "merge",
+      "unit_id": "mod_adjustments_early_game_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#military_attention",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1742100558']",
+      "type": "remove",
+      "unit_id": "mod_adjustments_early_game_kurila"
+    },
+    {
+      "affected_guids": [
+        "1742100558"
+      ],
+      "condition": "#military_attention",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Farmer<=100][last()]",
+      "type": "addnextsibling",
+      "unit_id": "mod_adjustments_early_game_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#military_attention",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1742100560']",
+      "type": "remove",
+      "unit_id": "mod_adjustments_early_game_kurila"
+    },
+    {
+      "affected_guids": [
+        "1742100560"
+      ],
+      "condition": "#military_attention",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Artisan<=250][last()]",
+      "type": "addnextsibling",
+      "unit_id": "mod_adjustments_early_game_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500010601",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1500010154']",
+      "type": "merge",
+      "unit_id": "mod_adjustments_early_game_kurila"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "2084100601": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Moderate": [
+      "100654",
+      "1010265",
+      "1500010104",
+      "1500301176",
+      "2084100601"
+    ]
+  },
+  "relpath": "early-game-kurila/mod_adjustments",
+  "removed_entries": {},
+  "source_name": "Mod Adjustment (Kurila)",
+  "version": "1.4.7"
+}

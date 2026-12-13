@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "c77ddfc7a35d2d0bfd0a9a4c71ed7f6937bc605a34593f17705f23488966c8de",
+  "mod_id": "natoncy_player_portrait_1404_02_hildegard_von_lewenstein",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "portraits-from-1404/Natoncy_player_portrait_1404_02_hildegard_von_lewenstein",
+  "removed_entries": {},
+  "source_name": "Player Portrait 1404: Hildegard von Lewenstein",
+  "version": "1.0.0"
+}

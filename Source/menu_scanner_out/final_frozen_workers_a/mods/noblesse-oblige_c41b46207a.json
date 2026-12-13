@@ -1,0 +1,1735 @@
+{
+  "category_paths": {
+    "Africa:1999005270": [
+      [
+        "500069",
+        "502338"
+      ]
+    ],
+    "Colony01:1999005350": [
+      [
+        "25000193",
+        "501007"
+      ],
+      [
+        "25000194",
+        "501008"
+      ],
+      [
+        "500149"
+      ]
+    ],
+    "Moderate:1010558": [
+      [
+        "1999005050"
+      ]
+    ],
+    "Moderate:1500010959": [
+      [
+        "1999005050"
+      ]
+    ],
+    "Moderate:1999005050": [],
+    "Moderate:1999005102": [
+      [
+        "1999005050"
+      ]
+    ],
+    "Moderate:1999005131": [
+      [
+        "1999005050"
+      ]
+    ],
+    "Moderate:1999005201": [
+      [
+        "1999005050"
+      ]
+    ],
+    "Moderate:1999005222": [
+      [
+        "1999005050",
+        "1999005234"
+      ]
+    ],
+    "Moderate:1999005223": [
+      [
+        "1999005050",
+        "1999005234"
+      ]
+    ],
+    "Moderate:1999005224": [
+      [
+        "1999005050",
+        "1999005234"
+      ]
+    ],
+    "Moderate:1999005226": [
+      [
+        "1999005050",
+        "1999005234"
+      ]
+    ],
+    "Moderate:1999005227": [
+      [
+        "1999005050",
+        "1999005234"
+      ]
+    ],
+    "Moderate:1999005228": [
+      [
+        "1999005050",
+        "1999005234"
+      ]
+    ],
+    "Moderate:1999005229": [
+      [
+        "1999005050",
+        "1999005234"
+      ]
+    ],
+    "Moderate:1999005230": [
+      [
+        "1999005050",
+        "1999005234"
+      ]
+    ],
+    "Moderate:1999005234": [],
+    "Moderate:1999005259": [
+      [
+        "1999005050"
+      ]
+    ],
+    "Moderate:1999005261": [
+      [
+        "1999005050",
+        "1999005264"
+      ]
+    ],
+    "Moderate:1999005264": [],
+    "Moderate:1999005270": [
+      [
+        "500069",
+        "502338"
+      ]
+    ],
+    "Moderate:1999005283": [
+      [
+        "1999005050",
+        "1999005289"
+      ]
+    ],
+    "Moderate:1999005284": [
+      [
+        "1999005050",
+        "1999005289"
+      ]
+    ],
+    "Moderate:1999005285": [
+      [
+        "1999005050",
+        "1999005289"
+      ]
+    ],
+    "Moderate:1999005286": [
+      [
+        "1999005050",
+        "1999005289"
+      ]
+    ],
+    "Moderate:1999005287": [
+      [
+        "1999005050",
+        "1999005289"
+      ]
+    ],
+    "Moderate:1999005289": [],
+    "Moderate:1999005291": [
+      [
+        "1999005050"
+      ]
+    ],
+    "Moderate:1999005296": [
+      [
+        "1999005050"
+      ]
+    ],
+    "Moderate:1999005298": [
+      [
+        "1999005050"
+      ]
+    ],
+    "Moderate:1999005300": [
+      [
+        "1999005050"
+      ]
+    ],
+    "Moderate:1999005306": [
+      [
+        "1999005050"
+      ]
+    ],
+    "Moderate:1999005331": [
+      [
+        "1999005050",
+        "1999005336"
+      ]
+    ],
+    "Moderate:1999005332": [
+      [
+        "1999005050",
+        "1999005336"
+      ]
+    ],
+    "Moderate:1999005333": [
+      [
+        "1999005050",
+        "1999005336"
+      ]
+    ],
+    "Moderate:1999005334": [
+      [
+        "1999005050",
+        "1999005336"
+      ]
+    ],
+    "Moderate:1999005336": [],
+    "Moderate:1999005338": [
+      [
+        "1999005050"
+      ]
+    ],
+    "Moderate:1999005340": [
+      [
+        "1999005050"
+      ]
+    ],
+    "Moderate:1999005342": [
+      [
+        "1999005050"
+      ]
+    ],
+    "Moderate:1999005344": [
+      [
+        "1999005050"
+      ]
+    ],
+    "Moderate:1999005347": [
+      [
+        "1999005050"
+      ]
+    ],
+    "Moderate:1999005349": [
+      [
+        "1999005050"
+      ]
+    ],
+    "Moderate:1999005356": [
+      [
+        "1999005050"
+      ]
+    ],
+    "Moderate:1999005415": [
+      [
+        "1999005050"
+      ]
+    ],
+    "Moderate:1999005554": [
+      [
+        "1999005050",
+        "1999005591"
+      ]
+    ],
+    "Moderate:1999005587": [
+      [
+        "1999005050",
+        "1999005591"
+      ]
+    ],
+    "Moderate:1999005588": [
+      [
+        "1999005050",
+        "1999005591"
+      ]
+    ],
+    "Moderate:1999005589": [
+      [
+        "1999005050",
+        "1999005591"
+      ]
+    ],
+    "Moderate:1999005590": [
+      [
+        "1999005050",
+        "1999005591"
+      ]
+    ],
+    "Moderate:1999005591": [],
+    "Moderate:1999005639": [
+      [
+        "1999005050",
+        "1999005336"
+      ]
+    ],
+    "Moderate:500912": [
+      [
+        "1999005050"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {
+      "Africa": {
+        "added": [
+          "1999005270"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Moderate": {
+        "added": [
+          "1999005270"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    },
+    "regions": {
+      "Colony01": {
+        "added": [
+          "1999005350"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Moderate": {
+        "added": [
+          "500912",
+          "1010558",
+          "1500010959",
+          "1999005102",
+          "1999005131",
+          "1999005201",
+          "1999005222",
+          "1999005223",
+          "1999005224",
+          "1999005226",
+          "1999005227",
+          "1999005228",
+          "1999005229",
+          "1999005230",
+          "1999005259",
+          "1999005261",
+          "1999005283",
+          "1999005284",
+          "1999005285",
+          "1999005286",
+          "1999005287",
+          "1999005291",
+          "1999005296",
+          "1999005298",
+          "1999005300",
+          "1999005306",
+          "1999005331",
+          "1999005332",
+          "1999005333",
+          "1999005334",
+          "1999005338",
+          "1999005340",
+          "1999005342",
+          "1999005344",
+          "1999005347",
+          "1999005349",
+          "1999005356",
+          "1999005415",
+          "1999005554",
+          "1999005587",
+          "1999005588",
+          "1999005589",
+          "1999005590",
+          "1999005639"
+        ],
+        "categories_attached": [
+          "1999005050",
+          "1999005234",
+          "1999005264",
+          "1999005289",
+          "1999005336",
+          "1999005591"
+        ],
+        "categories_detached": [],
+        "moved": [
+          {
+            "guid": "102037222",
+            "parents_added": [
+              "1999005050"
+            ],
+            "parents_removed": []
+          },
+          {
+            "guid": "1742100209",
+            "parents_added": [
+              "1999005050"
+            ],
+            "parents_removed": []
+          },
+          {
+            "guid": "1999005385",
+            "parents_added": [
+              "1999005050"
+            ],
+            "parents_removed": []
+          }
+        ],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [
+        "1010263",
+        "1010267",
+        "1010269",
+        "1500010104",
+        "1742100209",
+        "1999005246",
+        "1999005248",
+        "1999005249",
+        "1999005250",
+        "1999005251",
+        "1999005252",
+        "1999005253"
+      ],
+      "condition": "!#jakob_biogas",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [
+        "1500010015"
+      ],
+      "condition": "#jakob_biogas",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item[Building = '1999005246']/Building",
+      "type": "replace",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [
+        "1742100209"
+      ],
+      "condition": "#jakob_biogas",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!~/Values/ModuleOwner/ConstructionOptions/Item[ModuleGUID = '1999005376']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ModuleOwner/ConstructionOptions",
+      "type": "add",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!~/Values/ModuleOwner/ConstructionOptions/Item[ModuleGUID = '1999005377']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ModuleOwner/ConstructionOptions",
+      "type": "add",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!~/Values/ModuleOwner/ConstructionOptions/Item[ModuleGUID = '1999005378']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ModuleOwner/ConstructionOptions",
+      "type": "add",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!~/Values/ModuleOwner/ConstructionOptions/Item[ModuleGUID = '1999005379']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ModuleOwner/ConstructionOptions",
+      "type": "add",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!~/Values/ModuleOwner/ConstructionOptions/Item[ModuleGUID = '1999005380']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ModuleOwner/ConstructionOptions",
+      "type": "add",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!~/Values/ModuleOwner/ConstructionOptions/Item[ModuleGUID = '1999005381']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ModuleOwner/ConstructionOptions",
+      "type": "add",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!~/Values/ModuleOwner/ConstructionOptions/Item[ModuleGUID = '1999005382']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ModuleOwner/ConstructionOptions",
+      "type": "add",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#lion053_ow_chapels",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/PublicService/PublicServiceOutputs/Item[1]",
+      "type": "addprevsibling",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#lion053_ow_chapels",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Object/Variations",
+      "type": "add",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [
+        "1999005302"
+      ],
+      "condition": "@1555000011",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Building/InfluencedByNeighbors",
+      "type": "add",
+      "unit_id": "RickyTaludas_OWHacienda"
+    }
+  ],
+  "content_hash": "952cb92ca393d7e4f1a9f7561bd38d05bd72dff88e0dd4f28dfa166ee3001ec3",
+  "mod_id": "RickyTaludas_OWHacienda",
+  "moved_entries": {
+    "Moderate": [
+      {
+        "guid": "102037222",
+        "parents_added": [
+          "1999005050"
+        ],
+        "parents_removed": []
+      },
+      {
+        "guid": "1742100209",
+        "parents_added": [
+          "1999005050"
+        ],
+        "parents_removed": []
+      },
+      {
+        "guid": "1999005385",
+        "parents_added": [
+          "1999005050"
+        ],
+        "parents_removed": []
+      }
+    ]
+  },
+  "operations": [
+    {
+      "affected_guids": [
+        "1500010155"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010360'][last()]",
+      "type": "addprevsibling",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [
+        "500912",
+        "1010558",
+        "102037222",
+        "1500010959",
+        "1742100209",
+        "1999005050",
+        "1999005102",
+        "1999005131",
+        "1999005201",
+        "1999005222",
+        "1999005223",
+        "1999005224",
+        "1999005226",
+        "1999005227",
+        "1999005228",
+        "1999005229",
+        "1999005230",
+        "1999005234",
+        "1999005259",
+        "1999005261",
+        "1999005264",
+        "1999005283",
+        "1999005284",
+        "1999005285",
+        "1999005286",
+        "1999005287",
+        "1999005289",
+        "1999005291",
+        "1999005296",
+        "1999005298",
+        "1999005300",
+        "1999005306",
+        "1999005331",
+        "1999005332",
+        "1999005333",
+        "1999005334",
+        "1999005336",
+        "1999005338",
+        "1999005340",
+        "1999005342",
+        "1999005344",
+        "1999005347",
+        "1999005349",
+        "1999005356",
+        "1999005376",
+        "1999005377",
+        "1999005378",
+        "1999005379",
+        "1999005380",
+        "1999005381",
+        "1999005382",
+        "1999005384",
+        "1999005385",
+        "1999005389",
+        "1999005405",
+        "1999005406",
+        "1999005407",
+        "1999005408",
+        "1999005409",
+        "1999005410",
+        "1999005412",
+        "1999005554",
+        "1999005587",
+        "1999005588",
+        "1999005589",
+        "1999005590",
+        "1999005591",
+        "1999005639"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [
+        "1999005415"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [
+        "1999005050"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionMenu/RegionMenu/Moderate/CategoryMode/Tier/Categories/Item[Category='25000189']",
+      "type": "addprevsibling",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [
+        "1999005050"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionMenu/RegionMenu/Moderate/CategoryMode/BuildingCategory/Categories/Item[Category='500092']",
+      "type": "addnextsibling",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [
+        "1999005134"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [
+        "1999005228"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 3,
+      "path": "/Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [
+        "1999005228"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [
+        "1999005224"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [
+        "1999005273",
+        "1999005274",
+        "1999005276",
+        "1999005277",
+        "1999005278",
+        "1999005279",
+        "1999005280",
+        "1999005283",
+        "1999005284",
+        "1999005285",
+        "1999005286",
+        "1999005287"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [
+        "1500301061",
+        "1999005269",
+        "1999005284",
+        "1999005291"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [
+        "1999005320",
+        "1999005321",
+        "1999005323",
+        "1999005324",
+        "1999005325",
+        "1999005326",
+        "1999005331",
+        "1999005332",
+        "1999005333",
+        "1999005334",
+        "1999005638",
+        "1999005639"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [
+        "1010263",
+        "1010266",
+        "1010267",
+        "1010269",
+        "1500301061",
+        "1742100209",
+        "1999005200",
+        "1999005201",
+        "1999005202",
+        "1999005246",
+        "1999005331",
+        "1999005581",
+        "1999005583"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [
+        "1010263",
+        "1010267",
+        "1010269",
+        "1500010104",
+        "1742100209",
+        "1999005246",
+        "1999005248",
+        "1999005249",
+        "1999005250",
+        "1999005251",
+        "1999005252",
+        "1999005253"
+      ],
+      "condition": "!#jakob_biogas",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [
+        "1500010015"
+      ],
+      "condition": "#jakob_biogas",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item[Building = '1999005246']/Building",
+      "type": "replace",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [
+        "1742100209"
+      ],
+      "condition": "#jakob_biogas",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [
+        "1500010822",
+        "1999005224",
+        "1999005254",
+        "1999005258",
+        "1999005259",
+        "1999005260"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [
+        "194015",
+        "1999005261",
+        "1999005593",
+        "1999005594"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [
+        "1999005270"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [
+        "1999005295"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [
+        "1010278",
+        "1999005228",
+        "1999005261",
+        "1999005295",
+        "1999005296"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [
+        "1999005297"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [
+        "1010317",
+        "1010329",
+        "1999005230",
+        "1999005254",
+        "1999005297",
+        "1999005298"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [
+        "1999005299"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [
+        "1010317",
+        "1010329",
+        "1010332",
+        "1010341",
+        "1999005254",
+        "1999005299",
+        "1999005338",
+        "1999005384",
+        "1999005405"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [
+        "1999005339"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [
+        "1010263",
+        "1999005222",
+        "1999005223",
+        "1999005339",
+        "1999005340"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [
+        "1500010126",
+        "1999005224",
+        "1999005341",
+        "1999005342",
+        "1999005384",
+        "1999005407"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "//Standard[IconFilename ='data/ui/2kimages/main/3dicons/goods_africa/icon_suits.png']/IconFilename",
+      "type": "replace",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [
+        "1999005343",
+        "1999005344",
+        "1999005384",
+        "1999005406",
+        "1999005407"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [
+        "1010266",
+        "1010333",
+        "1010560",
+        "1500010126",
+        "1999005224",
+        "1999005230",
+        "1999005333",
+        "1999005345",
+        "1999005346",
+        "1999005347"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [
+        "118729",
+        "1999005228",
+        "1999005348",
+        "1999005349",
+        "1999005350",
+        "1999005384",
+        "1999005408"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [
+        "1999005350"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [
+        "1999005350"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building = '1010339']",
+      "type": "addnextsibling",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [
+        "1999005350"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [
+        "1999005228"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item[Building = '1500010848']",
+      "type": "replace",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [
+        "1999005384",
+        "1999005409"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item[Building = '1500011160']",
+      "type": "replace",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [
+        "1010333",
+        "1010560",
+        "1999005230",
+        "1999005345",
+        "1999005355",
+        "1999005356",
+        "1999005384",
+        "1999005406",
+        "1999005410"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/FactoryBase/CycleTime",
+      "type": "replace",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Maintenance/Maintenances/Item[Product = '1010115']/Product",
+      "type": "replace",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [
+        "1999005391",
+        "1999005392",
+        "1999005393",
+        "1999005394",
+        "1999005395",
+        "1999005396",
+        "1999005397",
+        "1999005411"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!~/Values/ModuleOwner/ConstructionOptions/Item[ModuleGUID = '1999005376']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ModuleOwner/ConstructionOptions",
+      "type": "add",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!~/Values/ModuleOwner/ConstructionOptions/Item[ModuleGUID = '1999005377']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ModuleOwner/ConstructionOptions",
+      "type": "add",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!~/Values/ModuleOwner/ConstructionOptions/Item[ModuleGUID = '1999005378']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ModuleOwner/ConstructionOptions",
+      "type": "add",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!~/Values/ModuleOwner/ConstructionOptions/Item[ModuleGUID = '1999005379']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ModuleOwner/ConstructionOptions",
+      "type": "add",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!~/Values/ModuleOwner/ConstructionOptions/Item[ModuleGUID = '1999005380']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ModuleOwner/ConstructionOptions",
+      "type": "add",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!~/Values/ModuleOwner/ConstructionOptions/Item[ModuleGUID = '1999005381']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ModuleOwner/ConstructionOptions",
+      "type": "add",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!~/Values/ModuleOwner/ConstructionOptions/Item[ModuleGUID = '1999005382']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ModuleOwner/ConstructionOptions",
+      "type": "add",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [
+        "1999005306"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#lion053_ow_chapels",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/PublicService/PublicServiceOutputs/Item[1]",
+      "type": "addprevsibling",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#lion053_ow_chapels",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Object/Variations",
+      "type": "add",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Standard/IconFilename",
+      "type": "replace",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Standard",
+      "type": "add",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Building",
+      "type": "add",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Cost/Costs/Item[Ingredient = '1010231']",
+      "type": "remove",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Cost/Costs/Item[Ingredient = '120044']",
+      "type": "remove",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Cost/Costs/Item[Ingredient = '1010249']",
+      "type": "remove",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Template",
+      "type": "replace",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/PublicService",
+      "type": "remove",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [
+        "1999005102",
+        "1999005117",
+        "1999005118",
+        "1999005546",
+        "1999005547",
+        "1999005548",
+        "1999005549",
+        "1999005550",
+        "1999005551",
+        "1999005552",
+        "1999005553",
+        "1999005554"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "add",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "add",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/UpgradeList",
+      "type": "replace",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [
+        "1999005104",
+        "1999010494",
+        "1999010495"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [
+        "1999005105"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "//Asset[Template = 'CultureModule']/Values",
+      "type": "merge",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [
+        "1999005102",
+        "1999005117",
+        "1999005118",
+        "1999005512",
+        "1999005597",
+        "1999010302"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [
+        "1999005300"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [
+        "1999005300"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "//ItemEffect/EffectTargets[Item/GUID='1010343']",
+      "type": "add",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [
+        "601387"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [
+        "1999005301"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [
+        "601882",
+        "601883",
+        "601884",
+        "601886",
+        "601888",
+        "601889",
+        "601890",
+        "601891",
+        "1010343",
+        "1010344",
+        "1010345",
+        "1010346",
+        "1010347",
+        "1500010200",
+        "1500010201",
+        "1500010225",
+        "1500010226",
+        "1555000011",
+        "1999005300",
+        "1999005301",
+        "1999005302",
+        "1999005346",
+        "1999005348"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [
+        "1999005302"
+      ],
+      "condition": "@1555000011",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Building/InfluencedByNeighbors",
+      "type": "add",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [
+        "1999005503",
+        "1999010303"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [
+        "1999010320"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "RickyTaludas_OWHacienda"
+    }
+  ],
+  "ornament_regions": {
+    "Africa": [
+      "1999005270"
+    ],
+    "Moderate": [
+      "1999005270"
+    ]
+  },
+  "outcome": "applied",
+  "provenance": {
+    "1999005270": "data/config/export/main/asset/assets.xml",
+    "1999005350": "data/config/export/main/asset/assets.xml",
+    "1999005415": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Colony01": [
+      "1999005350"
+    ],
+    "Moderate": [
+      "500912",
+      "1010558",
+      "1500010959",
+      "1999005050",
+      "1999005102",
+      "1999005131",
+      "1999005201",
+      "1999005222",
+      "1999005223",
+      "1999005224",
+      "1999005226",
+      "1999005227",
+      "1999005228",
+      "1999005229",
+      "1999005230",
+      "1999005234",
+      "1999005259",
+      "1999005261",
+      "1999005264",
+      "1999005283",
+      "1999005284",
+      "1999005285",
+      "1999005286",
+      "1999005287",
+      "1999005289",
+      "1999005291",
+      "1999005296",
+      "1999005298",
+      "1999005300",
+      "1999005306",
+      "1999005331",
+      "1999005332",
+      "1999005333",
+      "1999005334",
+      "1999005336",
+      "1999005338",
+      "1999005340",
+      "1999005342",
+      "1999005344",
+      "1999005347",
+      "1999005349",
+      "1999005356",
+      "1999005415",
+      "1999005554",
+      "1999005587",
+      "1999005588",
+      "1999005589",
+      "1999005590",
+      "1999005591",
+      "1999005639"
+    ]
+  },
+  "relpath": "noblesse-oblige",
+  "removed_entries": {},
+  "source_name": "Noblesse oblige (Ricky & Taludas)",
+  "version": "1.3.7"
+}

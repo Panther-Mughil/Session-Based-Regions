@@ -1,0 +1,45 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "c48923720a1610c656c7ce503482d33c563bc2d2874e410d17bb365d4be4426a",
+  "mod_id": "heavy-cargo-transport",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1337481155"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "heavy-cargo-transport"
+    },
+    {
+      "affected_guids": [
+        "1337481156"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "heavy-cargo-transport"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "heavy-cargo-transport",
+  "removed_entries": {},
+  "source_name": "heavy-cargo-transport",
+  "version": "0"
+}

@@ -1,0 +1,412 @@
+{
+  "category_paths": {
+    "Africa:133003": [
+      [
+        "114553",
+        "134879"
+      ]
+    ],
+    "Africa:133026": [
+      [
+        "114553",
+        "134879"
+      ]
+    ],
+    "Africa:133027": [
+      [
+        "114553",
+        "134879"
+      ]
+    ],
+    "Africa:1337472516": [],
+    "Africa:1337472607": [
+      [
+        "114553",
+        "1337472516"
+      ]
+    ],
+    "Africa:1337472608": [
+      [
+        "114553",
+        "1337472516"
+      ]
+    ],
+    "Africa:1337472609": [
+      [
+        "114553",
+        "1337472516"
+      ]
+    ],
+    "Africa:1337472610": [
+      [
+        "114553",
+        "1337472516"
+      ]
+    ],
+    "Africa:133886": [
+      [
+        "114553",
+        "134879"
+      ]
+    ],
+    "Africa:1500302770": [
+      [
+        "114553",
+        "1337472516"
+      ]
+    ],
+    "Africa:1500302774": [
+      [
+        "114553",
+        "1337472516"
+      ]
+    ],
+    "Africa:1500302776": [
+      [
+        "114553",
+        "134879"
+      ]
+    ],
+    "Africa:1500302777": [
+      [
+        "114553",
+        "1337472516"
+      ]
+    ],
+    "Africa:1500302779": [
+      [
+        "114553",
+        "134879"
+      ]
+    ],
+    "Africa:1999002241": [
+      [
+        "114553",
+        "134879"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Africa": {
+        "added": [
+          "133003",
+          "133026",
+          "133027",
+          "133886",
+          "1337472607",
+          "1337472608",
+          "1337472609",
+          "1337472610",
+          "1500302770",
+          "1500302774",
+          "1500302776",
+          "1500302777",
+          "1500302779",
+          "1999002241"
+        ],
+        "categories_attached": [
+          "1337472516"
+        ],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [
+        "1500302770"
+      ],
+      "condition": "#shared_lubricant_works_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "enbesa_orchards_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302774"
+      ],
+      "condition": "#Taludas_sharedproduct_almonds",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "enbesa_orchards_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302777"
+      ],
+      "condition": "#Taludas_sharedproduct_ebony",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "enbesa_orchards_kurila"
+    },
+    {
+      "affected_guids": [
+        "133886"
+      ],
+      "condition": "#shared_lubricant_works_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='133026']",
+      "type": "addnextsibling",
+      "unit_id": "enbesa_orchards_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302776"
+      ],
+      "condition": "#Taludas_sharedproduct_almonds",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "enbesa_orchards_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302779"
+      ],
+      "condition": "#Taludas_sharedproduct_ebony",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "enbesa_orchards_kurila"
+    },
+    {
+      "affected_guids": [
+        "1999002241"
+      ],
+      "condition": "@1999002241",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='133003']",
+      "type": "addnextsibling",
+      "unit_id": "enbesa_orchards_kurila"
+    }
+  ],
+  "content_hash": "c3a14cf571704a8a0d798def13a5cd6a76457f83d90cef682fff32b995d38fb3",
+  "mod_id": "enbesa_orchards_kurila",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1500302774",
+        "1500302775",
+        "1500302776"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "enbesa_orchards_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302777",
+        "1500302778",
+        "1500302779"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "enbesa_orchards_kurila"
+    },
+    {
+      "affected_guids": [
+        "1337472516",
+        "1337472607",
+        "1337472608",
+        "1337472609",
+        "1337472610"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "enbesa_orchards_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302770"
+      ],
+      "condition": "#shared_lubricant_works_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "enbesa_orchards_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302774"
+      ],
+      "condition": "#Taludas_sharedproduct_almonds",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "enbesa_orchards_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302777"
+      ],
+      "condition": "#Taludas_sharedproduct_ebony",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "enbesa_orchards_kurila"
+    },
+    {
+      "affected_guids": [
+        "1337472516"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='114563']",
+      "type": "addnextsibling",
+      "unit_id": "enbesa_orchards_kurila"
+    },
+    {
+      "affected_guids": [
+        "1337472516"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='117714']",
+      "type": "addnextsibling",
+      "unit_id": "enbesa_orchards_kurila"
+    },
+    {
+      "affected_guids": [
+        "133003",
+        "133026",
+        "133027"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "enbesa_orchards_kurila"
+    },
+    {
+      "affected_guids": [
+        "133886"
+      ],
+      "condition": "#shared_lubricant_works_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='133026']",
+      "type": "addnextsibling",
+      "unit_id": "enbesa_orchards_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302776"
+      ],
+      "condition": "#Taludas_sharedproduct_almonds",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "enbesa_orchards_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302779"
+      ],
+      "condition": "#Taludas_sharedproduct_ebony",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "enbesa_orchards_kurila"
+    },
+    {
+      "affected_guids": [
+        "1999002241"
+      ],
+      "condition": "@1999002241",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='133003']",
+      "type": "addnextsibling",
+      "unit_id": "enbesa_orchards_kurila"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "133003": "data/config/export/main/asset/assets.xml",
+    "133026": "data/config/export/main/asset/assets.xml",
+    "133027": "data/config/export/main/asset/assets.xml",
+    "133886": "data/config/export/main/asset/assets.xml",
+    "1500302770": "data/config/export/main/asset/assets.xml",
+    "1500302774": "data/config/export/main/asset/assets.xml",
+    "1500302776": "data/config/export/main/asset/assets.xml",
+    "1500302777": "data/config/export/main/asset/assets.xml",
+    "1500302779": "data/config/export/main/asset/assets.xml",
+    "1999002241": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Africa": [
+      "133003",
+      "133026",
+      "133027",
+      "133886",
+      "1337472516",
+      "1337472607",
+      "1337472608",
+      "1337472609",
+      "1337472610",
+      "1500302770",
+      "1500302774",
+      "1500302776",
+      "1500302777",
+      "1500302779",
+      "1999002241"
+    ]
+  },
+  "relpath": "extended-enbesa-kurila/enbesa_orchards_kurila",
+  "removed_entries": {},
+  "source_name": "Enbesa Orchards (Kurila)",
+  "version": "1.4"
+}

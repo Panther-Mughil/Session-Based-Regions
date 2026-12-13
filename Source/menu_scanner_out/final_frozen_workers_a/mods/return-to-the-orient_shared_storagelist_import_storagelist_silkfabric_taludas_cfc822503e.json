@@ -1,0 +1,21 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": null,
+  "mod_id": "import_storagelist_silkfabric_taludas",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_inactive_duplicate",
+  "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit white-and-cold/import_storagelist_silkfabric_taludas",
+  "regions": {},
+  "relpath": "return-to-the-orient/shared_storagelist/import_storagelist_silkfabric_taludas",
+  "removed_entries": {},
+  "source_name": "import_storagelist_silkfabric_taludas (Taludas)",
+  "version": "1.0"
+}

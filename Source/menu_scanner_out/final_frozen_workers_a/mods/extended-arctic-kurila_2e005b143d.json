@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "bea6b20d832f8c68bf370c6849d2bb9ee1fb0a1c49ae14e704a182c31633f8c2",
+  "mod_id": "extended_arctic_kurila",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "extended-arctic-kurila",
+  "removed_entries": {},
+  "source_name": "Extended Arctic (Kurila)",
+  "version": "2.1.13"
+}

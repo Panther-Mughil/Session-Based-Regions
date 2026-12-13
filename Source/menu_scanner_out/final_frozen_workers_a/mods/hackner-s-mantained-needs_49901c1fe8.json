@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "75d0da3ab0cd77bd70f324d4b3fb4e25557b2a0d7d48f30dabf506b8af84f39d",
+  "mod_id": "Hackner's Mantained Needs",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "hackner-s-mantained-needs",
+  "removed_entries": {},
+  "source_name": "Hackner's Maintained Needs",
+  "version": "1.7"
+}

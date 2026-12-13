@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "2d012e908f88e2bb122a420d726823872f27f3f2d1155d1a08e8ebf2b3de13a8",
+  "mod_id": "Spice_BauxiteFix",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "bauxite-and-aluminum-at-endgame-stage",
+  "removed_entries": {},
+  "source_name": "Bauxite and Aluminum at Endgame",
+  "version": "1.0.1"
+}

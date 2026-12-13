@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "dd8d4f611b5338448e87c77b4d8062b24bfa7e4f914d6e4d173ecf1390b37032",
+  "mod_id": "universal-provider-rasid",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "the-universal-provider",
+  "removed_entries": {},
+  "source_name": "The Universal Provider",
+  "version": "1.0.1"
+}

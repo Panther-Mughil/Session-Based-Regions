@@ -1,0 +1,31 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "fe45a3d8f6011f9fb183571652cd1f27e6999582b2c3608f40096f530daa0c94",
+  "mod_id": "Spice_Harborblocking",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/Blocking/HarbourAreaExpand",
+      "type": "replace",
+      "unit_id": "Spice_Harborblocking"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "harbor-blocking-spice-it-up",
+  "removed_entries": {},
+  "source_name": "Harbor Blocking",
+  "version": "1.0.2"
+}

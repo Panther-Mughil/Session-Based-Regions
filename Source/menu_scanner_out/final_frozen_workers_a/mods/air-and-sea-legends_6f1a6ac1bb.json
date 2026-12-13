@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "483f941a6e467d7ca5a1b7bcbaeb1f919b7b1f11b78ac6c949ae709d77888efc",
+  "mod_id": "Grand Galery Ship Legends",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "air-and-sea-legends",
+  "removed_entries": {},
+  "source_name": "Grand Galery Ship Legends",
+  "version": "1.0"
+}

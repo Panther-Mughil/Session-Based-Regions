@@ -1,0 +1,21 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": null,
+  "mod_id": "StoryQuestsInCoop_Serp",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_inactive_duplicate",
+  "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit beta-campaign-in-coop-serp/Story Quests in Coop (Serp)",
+  "regions": {},
+  "relpath": "beta-story-quests-in-coop-serp",
+  "removed_entries": {},
+  "source_name": "Story Quests in Coop (Serp)",
+  "version": "1.031"
+}

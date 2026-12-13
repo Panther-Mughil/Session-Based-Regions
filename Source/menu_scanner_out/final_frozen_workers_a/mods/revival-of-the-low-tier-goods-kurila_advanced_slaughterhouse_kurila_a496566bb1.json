@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "10fed26afc6ef65c2885253fcd542ed9f9d497469b4a3943b560d55f51972893",
+  "mod_id": "advanced_slaughterhouse_kurila",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "revival-of-the-low-tier-goods-kurila/advanced_slaughterhouse_kurila",
+  "removed_entries": {},
+  "source_name": "Advanced Slaughterhouse (Kurila)",
+  "version": "1.2"
+}

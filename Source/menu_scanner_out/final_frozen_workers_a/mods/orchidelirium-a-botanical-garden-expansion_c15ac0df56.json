@@ -1,0 +1,368 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [],
+      "condition": "#Taludas_ZooMuseumBotanicalGardenInEnbesa #Fam_EnbesanFlora #Taludas_AlkaloidCollection",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Culture/Sets",
+      "type": "add",
+      "unit_id": "jje1000_orchidelirium"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Taludas_ZooMuseumBotanicalGardenInEnbesa #Fam_EnbesanFlora #Taludas_AlkaloidCollection",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Values/Culture/Sets[count(Item)=22]",
+      "type": "add",
+      "unit_id": "jje1000_orchidelirium"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Taludas_ZooMuseumBotanicalGardenInEnbesa #Fam_EnbesanFlora #Taludas_AlkaloidCollection",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Values/Culture/Sets/Item[Set/text()=\"65488\"][1]/Set",
+      "type": "replace",
+      "unit_id": "jje1000_orchidelirium"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Taludas_ZooMuseumBotanicalGardenInEnbesa #Fam_EnbesanFlora !#Taludas_AlkaloidCollection",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Values/Culture/Sets[count(Item)=16]",
+      "type": "add",
+      "unit_id": "jje1000_orchidelirium"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Taludas_ZooMuseumBotanicalGardenInEnbesa #Fam_EnbesanFlora !#Taludas_AlkaloidCollection",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Values/Culture/Sets/Item[Set/text()=\"65488\"][1]/Set",
+      "type": "replace",
+      "unit_id": "jje1000_orchidelirium"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Taludas_ZooMuseumBotanicalGardenInEnbesa #Fam_EnbesanFlora !#Taludas_AlkaloidCollection",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Values/Culture/Sets/Item[Set/text()=\"65488\"][1]/Set",
+      "type": "replace",
+      "unit_id": "jje1000_orchidelirium"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Taludas_ZooMuseumBotanicalGardenInEnbesa #Fam_EnbesanFlora !#Taludas_AlkaloidCollection",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Values/Culture/Sets/Item[Set/text()=\"65488\"][1]/Set",
+      "type": "replace",
+      "unit_id": "jje1000_orchidelirium"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Taludas_ZooMuseumBotanicalGardenInEnbesa #Fam_EnbesanFlora !#Taludas_AlkaloidCollection",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Values/Culture/Sets/Item[Set/text()=\"65488\"][1]/Set",
+      "type": "replace",
+      "unit_id": "jje1000_orchidelirium"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Taludas_ZooMuseumBotanicalGardenInEnbesa #Fam_EnbesanFlora !#Taludas_AlkaloidCollection",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Values/Culture/Sets/Item[Set/text()=\"65488\"][1]/Set",
+      "type": "replace",
+      "unit_id": "jje1000_orchidelirium"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Taludas_ZooMuseumBotanicalGardenInEnbesa !#Fam_EnbesanFlora #Taludas_AlkaloidCollection",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Culture/Sets",
+      "type": "add",
+      "unit_id": "jje1000_orchidelirium"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Taludas_ZooMuseumBotanicalGardenInEnbesa !#Fam_EnbesanFlora !#Taludas_AlkaloidCollection",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Values/Culture/Sets[count(Item)=12]",
+      "type": "add",
+      "unit_id": "jje1000_orchidelirium"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Taludas_ZooMuseumBotanicalGardenInEnbesa !#Fam_EnbesanFlora !#Taludas_AlkaloidCollection",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Values/Culture/Sets/Item[Set/text()=\"65488\"][1]/Set",
+      "type": "replace",
+      "unit_id": "jje1000_orchidelirium"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Taludas_ZooMuseumBotanicalGardenInEnbesa !#Fam_EnbesanFlora !#Taludas_AlkaloidCollection",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Values/Culture/Sets/Item[Set/text()=\"65488\"][1]/Set",
+      "type": "replace",
+      "unit_id": "jje1000_orchidelirium"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Taludas_ZooMuseumBotanicalGardenInEnbesa !#Fam_EnbesanFlora !#Taludas_AlkaloidCollection",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Values/Culture/Sets/Item[Set/text()=\"65488\"][1]/Set",
+      "type": "replace",
+      "unit_id": "jje1000_orchidelirium"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Taludas_ZooMuseumBotanicalGardenInEnbesa !#Fam_EnbesanFlora !#Taludas_AlkaloidCollection",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Values/Culture/Sets/Item[Set/text()=\"65488\"][1]/Set",
+      "type": "replace",
+      "unit_id": "jje1000_orchidelirium"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Taludas_ZooMuseumBotanicalGardenInEnbesa !#Fam_EnbesanFlora !#Taludas_AlkaloidCollection",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Values/Culture/Sets/Item[Set/text()=\"65488\"][1]/Set",
+      "type": "replace",
+      "unit_id": "jje1000_orchidelirium"
+    }
+  ],
+  "content_hash": "eade2cc325e05bf6596ef72777cb0787c4065dc821766ee1550a4b437ff1c981",
+  "mod_id": "jje1000_orchidelirium",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [],
+      "condition": "#Taludas_ZooMuseumBotanicalGardenInEnbesa #Fam_EnbesanFlora #Taludas_AlkaloidCollection",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Culture/Sets",
+      "type": "add",
+      "unit_id": "jje1000_orchidelirium"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Taludas_ZooMuseumBotanicalGardenInEnbesa #Fam_EnbesanFlora #Taludas_AlkaloidCollection",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Values/Culture/Sets[count(Item)=22]",
+      "type": "add",
+      "unit_id": "jje1000_orchidelirium"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Taludas_ZooMuseumBotanicalGardenInEnbesa #Fam_EnbesanFlora #Taludas_AlkaloidCollection",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Values/Culture/Sets/Item[Set/text()=\"65488\"][1]/Set",
+      "type": "replace",
+      "unit_id": "jje1000_orchidelirium"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Taludas_ZooMuseumBotanicalGardenInEnbesa #Fam_EnbesanFlora !#Taludas_AlkaloidCollection",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Values/Culture/Sets[count(Item)=16]",
+      "type": "add",
+      "unit_id": "jje1000_orchidelirium"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Taludas_ZooMuseumBotanicalGardenInEnbesa #Fam_EnbesanFlora !#Taludas_AlkaloidCollection",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Values/Culture/Sets/Item[Set/text()=\"65488\"][1]/Set",
+      "type": "replace",
+      "unit_id": "jje1000_orchidelirium"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Taludas_ZooMuseumBotanicalGardenInEnbesa #Fam_EnbesanFlora !#Taludas_AlkaloidCollection",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Values/Culture/Sets/Item[Set/text()=\"65488\"][1]/Set",
+      "type": "replace",
+      "unit_id": "jje1000_orchidelirium"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Taludas_ZooMuseumBotanicalGardenInEnbesa #Fam_EnbesanFlora !#Taludas_AlkaloidCollection",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Values/Culture/Sets/Item[Set/text()=\"65488\"][1]/Set",
+      "type": "replace",
+      "unit_id": "jje1000_orchidelirium"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Taludas_ZooMuseumBotanicalGardenInEnbesa #Fam_EnbesanFlora !#Taludas_AlkaloidCollection",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Values/Culture/Sets/Item[Set/text()=\"65488\"][1]/Set",
+      "type": "replace",
+      "unit_id": "jje1000_orchidelirium"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Taludas_ZooMuseumBotanicalGardenInEnbesa #Fam_EnbesanFlora !#Taludas_AlkaloidCollection",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Values/Culture/Sets/Item[Set/text()=\"65488\"][1]/Set",
+      "type": "replace",
+      "unit_id": "jje1000_orchidelirium"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Taludas_ZooMuseumBotanicalGardenInEnbesa !#Fam_EnbesanFlora #Taludas_AlkaloidCollection",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Culture/Sets",
+      "type": "add",
+      "unit_id": "jje1000_orchidelirium"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Taludas_ZooMuseumBotanicalGardenInEnbesa !#Fam_EnbesanFlora !#Taludas_AlkaloidCollection",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Values/Culture/Sets[count(Item)=12]",
+      "type": "add",
+      "unit_id": "jje1000_orchidelirium"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Taludas_ZooMuseumBotanicalGardenInEnbesa !#Fam_EnbesanFlora !#Taludas_AlkaloidCollection",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Values/Culture/Sets/Item[Set/text()=\"65488\"][1]/Set",
+      "type": "replace",
+      "unit_id": "jje1000_orchidelirium"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Taludas_ZooMuseumBotanicalGardenInEnbesa !#Fam_EnbesanFlora !#Taludas_AlkaloidCollection",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Values/Culture/Sets/Item[Set/text()=\"65488\"][1]/Set",
+      "type": "replace",
+      "unit_id": "jje1000_orchidelirium"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Taludas_ZooMuseumBotanicalGardenInEnbesa !#Fam_EnbesanFlora !#Taludas_AlkaloidCollection",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Values/Culture/Sets/Item[Set/text()=\"65488\"][1]/Set",
+      "type": "replace",
+      "unit_id": "jje1000_orchidelirium"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Taludas_ZooMuseumBotanicalGardenInEnbesa !#Fam_EnbesanFlora !#Taludas_AlkaloidCollection",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Values/Culture/Sets/Item[Set/text()=\"65488\"][1]/Set",
+      "type": "replace",
+      "unit_id": "jje1000_orchidelirium"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Taludas_ZooMuseumBotanicalGardenInEnbesa !#Fam_EnbesanFlora !#Taludas_AlkaloidCollection",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Values/Culture/Sets/Item[Set/text()=\"65488\"][1]/Set",
+      "type": "replace",
+      "unit_id": "jje1000_orchidelirium"
+    },
+    {
+      "affected_guids": [
+        "123060009"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "jje1000_orchidelirium"
+    },
+    {
+      "affected_guids": [
+        "123061001",
+        "123061002",
+        "123061003"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "jje1000_orchidelirium"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "orchidelirium-a-botanical-garden-expansion",
+  "removed_entries": {},
+  "source_name": "Orchidelirium",
+  "version": "1.0.1"
+}

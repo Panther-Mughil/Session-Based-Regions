@@ -1,0 +1,1360 @@
+{
+  "category_paths": {
+    "Africa:1888999751": [
+      [
+        "114553"
+      ],
+      [
+        "119024"
+      ]
+    ],
+    "Africa:1888999756": [
+      [
+        "114554"
+      ],
+      [
+        "119024"
+      ]
+    ],
+    "Africa:1900100010": [
+      [
+        "114553"
+      ],
+      [
+        "119024"
+      ]
+    ],
+    "Africa:1900100126": [
+      [
+        "114554"
+      ],
+      [
+        "119024"
+      ]
+    ],
+    "Colony01:1900100020": [
+      [
+        "25000193"
+      ],
+      [
+        "500950"
+      ]
+    ],
+    "Colony01:1900100029": [
+      [
+        "25000194"
+      ]
+    ],
+    "Colony01:1900100046": [
+      [
+        "5466"
+      ],
+      [
+        "500950"
+      ]
+    ],
+    "Moderate:1900100012": [
+      [
+        "25000192"
+      ],
+      [
+        "500945"
+      ]
+    ],
+    "Moderate:1900100046": [
+      [
+        "500447"
+      ],
+      [
+        "500945"
+      ]
+    ],
+    "Moderate:1900100059": [
+      [
+        "25000189"
+      ],
+      [
+        "500945"
+      ]
+    ],
+    "Moderate:1900100064": [
+      [
+        "25000189"
+      ],
+      [
+        "500945"
+      ]
+    ],
+    "Moderate:1900100075": [
+      [
+        "500447"
+      ],
+      [
+        "500945"
+      ]
+    ],
+    "Moderate:1900100082": [
+      [
+        "25000191"
+      ],
+      [
+        "500945"
+      ]
+    ],
+    "Moderate:1900100088": [
+      [
+        "25000190"
+      ],
+      [
+        "500945"
+      ]
+    ],
+    "Moderate:1900100096": [
+      [
+        "25000191"
+      ],
+      [
+        "500945"
+      ]
+    ],
+    "Moderate:1900100100": [
+      [
+        "25000189"
+      ],
+      [
+        "500945"
+      ]
+    ],
+    "Moderate:1900100101": [
+      [
+        "25000191"
+      ],
+      [
+        "500945"
+      ]
+    ],
+    "Moderate:1900100123": [
+      [
+        "25000190"
+      ],
+      [
+        "500945"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Africa": {
+        "added": [
+          "1888999751",
+          "1888999756",
+          "1900100010",
+          "1900100126"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Colony01": {
+        "added": [
+          "1900100020",
+          "1900100029",
+          "1900100046"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Moderate": {
+        "added": [
+          "1900100012",
+          "1900100046",
+          "1900100059",
+          "1900100064",
+          "1900100075",
+          "1900100082",
+          "1900100088",
+          "1900100096",
+          "1900100100",
+          "1900100101",
+          "1900100123"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [
+        "2100116115"
+      ],
+      "condition": "#lion053_downtown",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "2100116115"
+      ],
+      "condition": "#lion053_downtown",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "2100116115"
+      ],
+      "condition": "#lion053_downtown",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "2100116115"
+      ],
+      "condition": "#lion053_downtown",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "850138"
+      ],
+      "condition": "#Fishboss_Oldtown",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "850138"
+      ],
+      "condition": "#Fishboss_Oldtown",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "850138"
+      ],
+      "condition": "#Fishboss_Oldtown",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "850138"
+      ],
+      "condition": "#Fishboss_Oldtown",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "1500010500"
+      ],
+      "condition": "#jakob_small_hotels",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "1500010500"
+      ],
+      "condition": "#jakob_small_hotels",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "1500010500"
+      ],
+      "condition": "#jakob_small_hotels",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "1500010500"
+      ],
+      "condition": "#jakob_small_hotels",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "601382"
+      ],
+      "condition": "#jakob_pescatarians",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "601382"
+      ],
+      "condition": "#jakob_pescatarians",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "601382"
+      ],
+      "condition": "#jakob_pescatarians",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "601382"
+      ],
+      "condition": "#jakob_pescatarians",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "1337502282"
+      ],
+      "condition": "#Rockefellers_Dream_MU",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "1337502282"
+      ],
+      "condition": "#Rockefellers_Dream_MU",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "1337502282"
+      ],
+      "condition": "#Rockefellers_Dream_MU",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "1337502282"
+      ],
+      "condition": "#Rockefellers_Dream_MU",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "850113"
+      ],
+      "condition": "#Trainstations_Hotels",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "850113"
+      ],
+      "condition": "#Trainstations_Hotels",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "850113"
+      ],
+      "condition": "#Trainstations_Hotels",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "850113"
+      ],
+      "condition": "#Trainstations_Hotels",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Taludas_sharedproduct_saffron",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/FactoryUpgrade/AdditionalOutput",
+      "type": "add",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "1500301220",
+        "1500301221",
+        "1500301224",
+        "1500301227"
+      ],
+      "condition": "#smoked_fish_recipes_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "1888999913"
+      ],
+      "condition": "#Refined_Expatriates",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Refined_Expatriates",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/FactoryUpgrade/ReplaceInputs",
+      "type": "add",
+      "unit_id": "A_World_of_flavours"
+    }
+  ],
+  "content_hash": "a69b2a4096a7a26cee354aab1fa8d8e21b3eec0abd0f1c2778f0a625cb697dd4",
+  "mod_id": "A_World_of_flavours",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1900100076"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "1900100023"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "1900100073"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "1900100091"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "190041",
+        "601445",
+        "1900100111"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "190041",
+        "601445",
+        "1900100119"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "190041",
+        "601445",
+        "1900100107"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "190041",
+        "601445",
+        "1900100115"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "1900100030"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "191472",
+        "194013",
+        "1900100053"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "1900100044"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "1900100046",
+        "1900100075"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='137599']",
+      "type": "addnextsibling",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "1900100012"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500015']",
+      "type": "addnextsibling",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "1900100082",
+        "1900100096",
+        "1900100101"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500008']",
+      "type": "addnextsibling",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "1900100088",
+        "1900100123"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500006']",
+      "type": "addnextsibling",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "1900100059",
+        "1900100064",
+        "1900100100"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500002']",
+      "type": "addnextsibling",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "1900100046"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='5465']",
+      "type": "addnextsibling",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "1900100029"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500911']",
+      "type": "addnextsibling",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "1900100020"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500905']",
+      "type": "addnextsibling",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "1888999751",
+        "1900100010"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='114563']",
+      "type": "addnextsibling",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "1888999756",
+        "1900100126"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='117714']",
+      "type": "addnextsibling",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "1900100081",
+        "1900100201"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "1900100139",
+        "1900100213"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "1500302230",
+        "1900100083",
+        "1900100205"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "1900100091",
+        "1900100229"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "1900100082",
+        "1900100233"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "1900100073",
+        "1900100217"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "1900100124",
+        "1900100127",
+        "1900100221"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "1900100100",
+        "1900100209"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "135361",
+        "1900100122",
+        "1900100225"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "1888999751",
+        "1900100136"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "1500200672",
+        "1500200679",
+        "1500301953",
+        "1900100134"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "2100116115"
+      ],
+      "condition": "#lion053_downtown",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "2100116115"
+      ],
+      "condition": "#lion053_downtown",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "2100116115"
+      ],
+      "condition": "#lion053_downtown",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "2100116115"
+      ],
+      "condition": "#lion053_downtown",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "850138"
+      ],
+      "condition": "#Fishboss_Oldtown",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "850138"
+      ],
+      "condition": "#Fishboss_Oldtown",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "850138"
+      ],
+      "condition": "#Fishboss_Oldtown",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "850138"
+      ],
+      "condition": "#Fishboss_Oldtown",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "1500010500"
+      ],
+      "condition": "#jakob_small_hotels",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "1500010500"
+      ],
+      "condition": "#jakob_small_hotels",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "1500010500"
+      ],
+      "condition": "#jakob_small_hotels",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "1500010500"
+      ],
+      "condition": "#jakob_small_hotels",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "601382"
+      ],
+      "condition": "#jakob_pescatarians",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "601382"
+      ],
+      "condition": "#jakob_pescatarians",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "601382"
+      ],
+      "condition": "#jakob_pescatarians",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "601382"
+      ],
+      "condition": "#jakob_pescatarians",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "1337502282"
+      ],
+      "condition": "#Rockefellers_Dream_MU",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "1337502282"
+      ],
+      "condition": "#Rockefellers_Dream_MU",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "1337502282"
+      ],
+      "condition": "#Rockefellers_Dream_MU",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "1337502282"
+      ],
+      "condition": "#Rockefellers_Dream_MU",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "850113"
+      ],
+      "condition": "#Trainstations_Hotels",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "850113"
+      ],
+      "condition": "#Trainstations_Hotels",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "850113"
+      ],
+      "condition": "#Trainstations_Hotels",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "850113"
+      ],
+      "condition": "#Trainstations_Hotels",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Taludas_sharedproduct_saffron",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/FactoryUpgrade/AdditionalOutput",
+      "type": "add",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "1500301220",
+        "1500301221",
+        "1500301224",
+        "1500301227"
+      ],
+      "condition": "#smoked_fish_recipes_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "1888999913"
+      ],
+      "condition": "#Refined_Expatriates",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Refined_Expatriates",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/FactoryUpgrade/ReplaceInputs",
+      "type": "add",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [
+        "133003"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "A_World_of_flavours"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "A_World_of_flavours"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "1888999751": "data/config/export/main/asset/assets.xml",
+    "1888999756": "data/config/export/main/asset/assets.xml",
+    "1900100010": "data/config/export/main/asset/assets.xml",
+    "1900100012": "data/config/export/main/asset/assets.xml",
+    "1900100020": "data/config/export/main/asset/assets.xml",
+    "1900100029": "data/config/export/main/asset/assets.xml",
+    "1900100046": "data/config/export/main/asset/assets.xml",
+    "1900100059": "data/config/export/main/asset/assets.xml",
+    "1900100064": "data/config/export/main/asset/assets.xml",
+    "1900100075": "data/config/export/main/asset/assets.xml",
+    "1900100082": "data/config/export/main/asset/assets.xml",
+    "1900100088": "data/config/export/main/asset/assets.xml",
+    "1900100096": "data/config/export/main/asset/assets.xml",
+    "1900100100": "data/config/export/main/asset/assets.xml",
+    "1900100101": "data/config/export/main/asset/assets.xml",
+    "1900100123": "data/config/export/main/asset/assets.xml",
+    "1900100126": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Africa": [
+      "1888999751",
+      "1888999756",
+      "1900100010",
+      "1900100126"
+    ],
+    "Colony01": [
+      "1900100020",
+      "1900100029",
+      "1900100046"
+    ],
+    "Moderate": [
+      "1900100012",
+      "1900100046",
+      "1900100059",
+      "1900100064",
+      "1900100075",
+      "1900100082",
+      "1900100088",
+      "1900100096",
+      "1900100100",
+      "1900100101",
+      "1900100123"
+    ]
+  },
+  "relpath": "the-low-cost-mods-2-a-world-of-flavours",
+  "removed_entries": {},
+  "source_name": "A World of Flavours",
+  "version": "0.00362"
+}

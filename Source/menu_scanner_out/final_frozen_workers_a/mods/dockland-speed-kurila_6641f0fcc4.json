@@ -1,0 +1,363 @@
+{
+  "category_paths": {
+    "Arctic:1500300066": [
+      [
+        "112791",
+        "1500300073"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Arctic": {
+        "added": [
+          "1500300066"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [],
+      "condition": "#Spice_OilPier",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "dockland_speed_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1404422070",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 4,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "dockland_speed_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1404422070",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/Dockland/LoadingSpeedBoostPerModule",
+      "type": "merge",
+      "unit_id": "dockland_speed_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1337500801",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "dockland_speed_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1337500801",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Dockland/LoadingSpeedBoostPerModule",
+      "type": "merge",
+      "unit_id": "dockland_speed_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500303290",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "dockland_speed_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500303290",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Dockland/LoadingSpeedBoostPerModule",
+      "type": "merge",
+      "unit_id": "dockland_speed_kurila"
+    },
+    {
+      "affected_guids": [
+        "112726",
+        "116003",
+        "116004",
+        "1337500801",
+        "1337500802",
+        "1337500803",
+        "1337500804",
+        "1337500805",
+        "1337500806",
+        "1337500807",
+        "1337500808",
+        "1500300066",
+        "1500300067",
+        "1500300068",
+        "1500300069"
+      ],
+      "condition": "@1337500801",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "dockland_speed_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1337500801",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ModuleOwner/ConstructionOptions",
+      "type": "add",
+      "unit_id": "dockland_speed_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500300066"
+      ],
+      "condition": "@1337500801",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 5,
+      "path": "/Values/Building/InfluencedByNeighbors",
+      "type": "add",
+      "unit_id": "dockland_speed_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500300066"
+      ],
+      "condition": "@1337500801 @1500302817",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Building/InfluencedByNeighbors",
+      "type": "add",
+      "unit_id": "dockland_speed_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302817"
+      ],
+      "condition": "@1337500801 @1500302817",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Building/InfluencedByNeighbors",
+      "type": "add",
+      "unit_id": "dockland_speed_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500300066"
+      ],
+      "condition": "@1337500801",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "dockland_speed_kurila"
+    }
+  ],
+  "content_hash": "23ac5dc0a0fa06bdd9c83d2d49fbb87a518870644d5597d2564a1b8deac382a2",
+  "mod_id": "dockland_speed_kurila",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [],
+      "condition": "#Spice_OilPier",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "dockland_speed_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "dockland_speed_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1404422070",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 4,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "dockland_speed_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1404422070",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/Dockland/LoadingSpeedBoostPerModule",
+      "type": "merge",
+      "unit_id": "dockland_speed_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1337500801",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "dockland_speed_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1337500801",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Dockland/LoadingSpeedBoostPerModule",
+      "type": "merge",
+      "unit_id": "dockland_speed_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500303290",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "dockland_speed_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500303290",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Dockland/LoadingSpeedBoostPerModule",
+      "type": "merge",
+      "unit_id": "dockland_speed_kurila"
+    },
+    {
+      "affected_guids": [
+        "112726",
+        "116003",
+        "116004",
+        "1337500801",
+        "1337500802",
+        "1337500803",
+        "1337500804",
+        "1337500805",
+        "1337500806",
+        "1337500807",
+        "1337500808",
+        "1500300066",
+        "1500300067",
+        "1500300068",
+        "1500300069"
+      ],
+      "condition": "@1337500801",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "dockland_speed_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1337500801",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ModuleOwner/ConstructionOptions",
+      "type": "add",
+      "unit_id": "dockland_speed_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500300066"
+      ],
+      "condition": "@1337500801",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 5,
+      "path": "/Values/Building/InfluencedByNeighbors",
+      "type": "add",
+      "unit_id": "dockland_speed_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500300066"
+      ],
+      "condition": "@1337500801 @1500302817",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Building/InfluencedByNeighbors",
+      "type": "add",
+      "unit_id": "dockland_speed_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302817"
+      ],
+      "condition": "@1337500801 @1500302817",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Building/InfluencedByNeighbors",
+      "type": "add",
+      "unit_id": "dockland_speed_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500300066"
+      ],
+      "condition": "@1337500801",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "dockland_speed_kurila"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "1500300066": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Arctic": [
+      "1500300066"
+    ]
+  },
+  "relpath": "dockland-speed-kurila",
+  "removed_entries": {},
+  "source_name": "Dockland Speed (Kurila)",
+  "version": "1.5.1"
+}

@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "122e56f200709333c08cfc488f5b50cbac13f7cead3c2970c234a9ba74661e8f",
+  "mod_id": "Researchtime removed",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "researchtime-removed",
+  "removed_entries": {},
+  "source_name": "Researchtime removed ",
+  "version": "1.0"
+}

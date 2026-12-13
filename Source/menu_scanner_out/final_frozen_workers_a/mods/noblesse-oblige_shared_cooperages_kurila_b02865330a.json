@@ -1,0 +1,21 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": null,
+  "mod_id": "shared_cooperages_kurila",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_inactive_duplicate",
+  "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit production-works-kurila/shared_cooperages_kurila",
+  "regions": {},
+  "relpath": "noblesse-oblige/shared_cooperages_kurila",
+  "removed_entries": {},
+  "source_name": "Cooperages (Kurila)",
+  "version": "1.0"
+}

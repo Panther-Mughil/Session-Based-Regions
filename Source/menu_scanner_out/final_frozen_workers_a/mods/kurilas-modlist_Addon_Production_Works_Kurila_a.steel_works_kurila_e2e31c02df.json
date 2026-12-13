@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "f933d94722914a8ab796fe22a6fd7481b8073823c4ad53f5aa95588bcfdd27b1",
+  "mod_id": "steel_works_kurila",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "kurilas-modlist/[Addon] Production Works (Kurila)/a.steel_works_kurila",
+  "removed_entries": {},
+  "source_name": "Steel Works (Kurila)",
+  "version": "1.1"
+}

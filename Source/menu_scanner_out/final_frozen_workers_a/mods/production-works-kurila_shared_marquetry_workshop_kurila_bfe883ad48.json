@@ -1,0 +1,38 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "44433d5a80c8cac96a5522e46841d8e595aee0bfe3bb5b0bff02a147a06340d8",
+  "mod_id": "shared_marquetry_workshop_kurila",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1500300844",
+        "1500300845",
+        "1500300846",
+        "1500300847",
+        "1500300848",
+        "1500300849"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "shared_marquetry_workshop_kurila"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "production-works-kurila/shared_marquetry_workshop_kurila",
+  "removed_entries": {},
+  "source_name": "Marquetry Workshop (Kurila)",
+  "version": "1.2"
+}

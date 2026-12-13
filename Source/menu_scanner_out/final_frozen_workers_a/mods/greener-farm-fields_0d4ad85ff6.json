@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "242c9eb2cdcaef7a9daa8fc44ea15d1462872666e4efc268bef02b7c9ac02318",
+  "mod_id": "Greener Farm Fields",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "greener-farm-fields",
+  "removed_entries": {},
+  "source_name": "Greener Farm Fields",
+  "version": "1.0"
+}

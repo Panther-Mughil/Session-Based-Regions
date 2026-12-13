@@ -1,0 +1,232 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [],
+      "condition": "#Spice_Harborlife",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "integrated_warehouse_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Spice_Harborlife",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "integrated_warehouse_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Spice_Harborlife",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "integrated_warehouse_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Imperio Handelskammer",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 5,
+      "path": "/Values/Selection/UnlockSecondGUI",
+      "type": "remove",
+      "unit_id": "integrated_warehouse_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Imperio Handelskammer",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 5,
+      "path": "/Values/Selection/SecondGUIType",
+      "type": "remove",
+      "unit_id": "integrated_warehouse_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Imperio Handelskammer",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 5,
+      "path": "/Values/Warehouse",
+      "type": "replace",
+      "unit_id": "integrated_warehouse_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Imperio Handelskammer",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 5,
+      "path": "/Values/StorageBase",
+      "type": "replace",
+      "unit_id": "integrated_warehouse_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Imperio Handelskammer",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 5,
+      "path": "/Values/LogisticNode",
+      "type": "replace",
+      "unit_id": "integrated_warehouse_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1446010",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "integrated_warehouse_kurila"
+    }
+  ],
+  "content_hash": "002f72e3f11497ea3f1019fb9d6f01212b0535bd41b6e8e872a23c01ada02359",
+  "mod_id": "integrated_warehouse_kurila",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 43390,
+      "path": "//Values[../Template='HarborDepot']",
+      "type": "merge",
+      "unit_id": "integrated_warehouse_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 43390,
+      "path": "//Values[../Template='DocklandStorageModule' or ../Template='DocklandItemModule']",
+      "type": "merge",
+      "unit_id": "integrated_warehouse_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Spice_Harborlife",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "integrated_warehouse_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Spice_Harborlife",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "integrated_warehouse_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Spice_Harborlife",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "integrated_warehouse_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 43390,
+      "path": "//Values[../Template='Guildhouse' or ../Template='HarborOffice'and not(NoWarehouse)]",
+      "type": "merge",
+      "unit_id": "integrated_warehouse_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Imperio Handelskammer",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 5,
+      "path": "/Values/Selection/UnlockSecondGUI",
+      "type": "remove",
+      "unit_id": "integrated_warehouse_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Imperio Handelskammer",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 5,
+      "path": "/Values/Selection/SecondGUIType",
+      "type": "remove",
+      "unit_id": "integrated_warehouse_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Imperio Handelskammer",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 5,
+      "path": "/Values/Warehouse",
+      "type": "replace",
+      "unit_id": "integrated_warehouse_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Imperio Handelskammer",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 5,
+      "path": "/Values/StorageBase",
+      "type": "replace",
+      "unit_id": "integrated_warehouse_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Imperio Handelskammer",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 5,
+      "path": "/Values/LogisticNode",
+      "type": "replace",
+      "unit_id": "integrated_warehouse_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1446010",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "integrated_warehouse_kurila"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "integrated-warehouses-kurila",
+  "removed_entries": {},
+  "source_name": "Integrated Warehouses (Kurila)",
+  "version": "1.4.1"
+}

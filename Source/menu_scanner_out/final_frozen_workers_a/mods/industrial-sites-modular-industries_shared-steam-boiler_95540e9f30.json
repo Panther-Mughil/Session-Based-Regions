@@ -1,0 +1,109 @@
+{
+  "category_paths": {
+    "Moderate:2143506018": [
+      [
+        "25000191"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Moderate": {
+        "added": [
+          "2143506018"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [],
+  "content_hash": "3b703b6f2349765b485fee7876e2b4d9a39b5546cd6e36af341bc5b5190bbec8",
+  "mod_id": "shared-steam-boiler-khobs",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "2143506010"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "shared-steam-boiler-khobs"
+    },
+    {
+      "affected_guids": [
+        "1010298",
+        "1010304",
+        "1742100240",
+        "2143506010",
+        "2143506018"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "shared-steam-boiler-khobs"
+    },
+    {
+      "affected_guids": [
+        "193856",
+        "2143506012"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "shared-steam-boiler-khobs"
+    },
+    {
+      "affected_guids": [
+        "2143506016",
+        "2143506017"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "shared-steam-boiler-khobs"
+    },
+    {
+      "affected_guids": [
+        "2143506018"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ConstructionCategory/BuildingList/Item[position()=1][1]",
+      "type": "addprevsibling",
+      "unit_id": "shared-steam-boiler-khobs"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "2143506018": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Moderate": [
+      "2143506018"
+    ]
+  },
+  "relpath": "industrial-sites-modular-industries/shared-steam-boiler",
+  "removed_entries": {},
+  "source_name": "Steam Boiler",
+  "version": "1.0.0"
+}

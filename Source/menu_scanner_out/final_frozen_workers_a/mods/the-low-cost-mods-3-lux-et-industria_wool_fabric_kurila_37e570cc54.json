@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "9f46738165ff2bae112ed20254c16510bdd4ec3e332280e82f80ec31ac3462a0",
+  "mod_id": "wool_fabric_kurila",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "the-low-cost-mods-3-lux-et-industria/wool_fabric_kurila",
+  "removed_entries": {},
+  "source_name": "Wool Fabric (Kurila)",
+  "version": "1.0"
+}

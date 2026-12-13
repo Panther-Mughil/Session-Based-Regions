@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "9e2f8dc91caa494d108a3c77c663c42c94b46f421af1122a824436d1b1d89145",
+  "mod_id": "NPC All Card Selling",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "npc-all-card-selling",
+  "removed_entries": {},
+  "source_name": "NPC All Card Selling",
+  "version": "2025.06.27"
+}

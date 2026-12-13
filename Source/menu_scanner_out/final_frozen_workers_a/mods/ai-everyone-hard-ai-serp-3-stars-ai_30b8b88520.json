@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "b3cd6a11e2f28cc1d56c89a57926c1a97b0f9e4dc4af25b4882404816479652b",
+  "mod_id": "Everyone_Hard_AI_Serp",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "ai-everyone-hard-ai-serp-3-stars-ai",
+  "removed_entries": {},
+  "source_name": "AI Everyone Hard AI (Serp)",
+  "version": "1.142"
+}

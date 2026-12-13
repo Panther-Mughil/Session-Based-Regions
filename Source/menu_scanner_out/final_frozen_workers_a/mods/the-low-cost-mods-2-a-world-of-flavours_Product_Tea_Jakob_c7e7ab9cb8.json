@@ -1,0 +1,21 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": null,
+  "mod_id": "tea-jakob",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_inactive_duplicate",
+  "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit white-and-cold/[Product] Tea (Jakob)",
+  "regions": {},
+  "relpath": "the-low-cost-mods-2-a-world-of-flavours/[Product] Tea (Jakob)",
+  "removed_entries": {},
+  "source_name": "Tea (Jakob)",
+  "version": "1.0.2"
+}

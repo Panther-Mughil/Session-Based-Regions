@@ -1,0 +1,308 @@
+{
+  "category_paths": {
+    "Colony01:1500300010": [
+      [
+        "5466"
+      ],
+      [
+        "500950"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Colony01": {
+        "added": [
+          "1500300010"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1999002310",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/",
+      "type": "merge",
+      "unit_id": "drink_works_2_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1999002310",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/FactoryBase/FactoryInputs/Item[Product='135087']",
+      "type": "remove",
+      "unit_id": "drink_works_2_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1999002310 @1500010707",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/FactoryBase/FactoryInputs",
+      "type": "add",
+      "unit_id": "drink_works_2_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #new_horizons_factories #horai_barrels_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "drink_works_2_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #new_horizons_factories #horai_barrels_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item[Building='1445092']",
+      "type": "remove",
+      "unit_id": "drink_works_2_kurila"
+    },
+    {
+      "affected_guids": [
+        "1445092"
+      ],
+      "condition": "!#disable_production_works_kurila #new_horizons_factories #horai_barrels_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item[Building='1441202']",
+      "type": "addnextsibling",
+      "unit_id": "drink_works_2_kurila"
+    },
+    {
+      "affected_guids": [
+        "1441234",
+        "1441236",
+        "1441240",
+        "1441263",
+        "1441328",
+        "1500303225"
+      ],
+      "condition": "!#disable_production_works_kurila #new_horizons_factories #horai_barrels_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item[Building='1441265']",
+      "type": "replace",
+      "unit_id": "drink_works_2_kurila"
+    },
+    {
+      "affected_guids": [
+        "100451",
+        "1010266",
+        "1010297",
+        "1010304",
+        "1010305",
+        "1500301340"
+      ],
+      "condition": "!#disable_production_works_kurila #new_horizons_factories #horai_barrels_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item[Building='1010319']",
+      "type": "replace",
+      "unit_id": "drink_works_2_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500303323"
+      ],
+      "condition": "!#disable_production_works_kurila #shared_cooperages_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffectTargetPool/EffectTargetGUIDs",
+      "type": "add",
+      "unit_id": "drink_works_2_kurila"
+    }
+  ],
+  "content_hash": "d0cc4a45df84c45ece2896b004fc9687ea551b591f4b125301c35533f60fa192",
+  "mod_id": "drink_works_2_kurila",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1345",
+        "1388",
+        "6080",
+        "101260",
+        "101261",
+        "1010329",
+        "1010340",
+        "1500300010",
+        "1500301350"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "drink_works_2_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500300010"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='6623']",
+      "type": "addnextsibling",
+      "unit_id": "drink_works_2_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1999002310",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/",
+      "type": "merge",
+      "unit_id": "drink_works_2_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1999002310",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/FactoryBase/FactoryInputs/Item[Product='135087']",
+      "type": "remove",
+      "unit_id": "drink_works_2_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1999002310 @1500010707",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/FactoryBase/FactoryInputs",
+      "type": "add",
+      "unit_id": "drink_works_2_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #new_horizons_factories #horai_barrels_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "drink_works_2_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #new_horizons_factories #horai_barrels_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item[Building='1445092']",
+      "type": "remove",
+      "unit_id": "drink_works_2_kurila"
+    },
+    {
+      "affected_guids": [
+        "1445092"
+      ],
+      "condition": "!#disable_production_works_kurila #new_horizons_factories #horai_barrels_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item[Building='1441202']",
+      "type": "addnextsibling",
+      "unit_id": "drink_works_2_kurila"
+    },
+    {
+      "affected_guids": [
+        "1441234",
+        "1441236",
+        "1441240",
+        "1441263",
+        "1441328",
+        "1500303225"
+      ],
+      "condition": "!#disable_production_works_kurila #new_horizons_factories #horai_barrels_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item[Building='1441265']",
+      "type": "replace",
+      "unit_id": "drink_works_2_kurila"
+    },
+    {
+      "affected_guids": [
+        "100451",
+        "1010266",
+        "1010297",
+        "1010304",
+        "1010305",
+        "1500301340"
+      ],
+      "condition": "!#disable_production_works_kurila #new_horizons_factories #horai_barrels_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item[Building='1010319']",
+      "type": "replace",
+      "unit_id": "drink_works_2_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500303323"
+      ],
+      "condition": "!#disable_production_works_kurila #shared_cooperages_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffectTargetPool/EffectTargetGUIDs",
+      "type": "add",
+      "unit_id": "drink_works_2_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500300002",
+        "1500300003"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "drink_works_2_kurila"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "1500300010": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Colony01": [
+      "1500300010"
+    ]
+  },
+  "relpath": "production-works-kurila/drink_works_2_kurila",
+  "removed_entries": {},
+  "source_name": "Drink Works 2 (Kurila)",
+  "version": "3.2.5"
+}

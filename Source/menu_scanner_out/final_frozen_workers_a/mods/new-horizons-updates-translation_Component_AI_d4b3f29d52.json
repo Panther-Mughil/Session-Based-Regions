@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "9c0fa3d5b381bc9aeb272cf2398aad7dc9b5291e7e1c9e460cd56a1af43d4389",
+  "mod_id": "new_horizons_ai",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "new-horizons-updates-translation/[Component] AI",
+  "removed_entries": {},
+  "source_name": "AI",
+  "version": "1.0.2"
+}

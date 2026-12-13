@@ -1,0 +1,20 @@
+<ModOps>
+  <ModOp Type="add" Path="//Assets[Asset/Values/Standard/GUID='900']">
+    <Asset>
+      <Template>ConstructionCategory</Template>
+      <Values>
+        <Standard><GUID>710</GUID><Name>Imported fixture category</Name></Standard>
+        <ConstructionCategory>
+          <BuildingList><Item><Building>711</Building></Item></BuildingList>
+        </ConstructionCategory>
+      </Values>
+    </Asset>
+    <Asset>
+      <Template>OrnamentalBuilding</Template>
+      <Values><Standard><GUID>711</GUID><Name>Imported fixture leaf</Name></Standard></Values>
+    </Asset>
+  </ModOp>
+  <ModOp Type="add" GUID="700" Path="/Values/ConstructionCategory/BuildingList">
+    <Item><Building>710</Building></Item>
+  </ModOp>
+</ModOps>

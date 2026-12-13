@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "6f9d995d92e6db9d66a52f2364a612bf370d29baf7020a278211f5a1bae3e868",
+  "mod_id": "Shadow_LessDemandingSkylineTower",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "less-demanding-skyline-tower",
+  "removed_entries": {},
+  "source_name": "Less Demanding Skyline Tower",
+  "version": "1"
+}

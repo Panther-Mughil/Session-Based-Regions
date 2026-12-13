@@ -1,0 +1,33 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "f1d9ba9df00820ac2f1d4d785b59931b263980f1f53e8cbda571ed061925a123",
+  "mod_id": "Agarwood_chips",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1889000381"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Agarwood_chips"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "india-prods/[Product] Agarwoodchips_Fridmhyr",
+  "removed_entries": {},
+  "source_name": "Agarwood chips",
+  "version": "1.0"
+}

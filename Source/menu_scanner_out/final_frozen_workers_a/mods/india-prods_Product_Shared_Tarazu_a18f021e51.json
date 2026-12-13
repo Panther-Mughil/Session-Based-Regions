@@ -1,0 +1,33 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "b7afa8370a62850c747d3792b4f8e18f7edb6653cd2b96877441d78fc344a389",
+  "mod_id": "Shared_Tarazu",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1416000349"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Shared_Tarazu"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "india-prods/[Product] Shared_Tarazu",
+  "removed_entries": {},
+  "source_name": "Shared_Tarazu",
+  "version": "1.0"
+}

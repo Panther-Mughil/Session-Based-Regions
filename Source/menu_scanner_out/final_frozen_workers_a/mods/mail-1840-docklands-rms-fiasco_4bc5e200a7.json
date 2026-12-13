@@ -1,0 +1,82 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [],
+      "condition": "//Values[Standard/GUID='103693031']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Product/BasePrice/",
+      "type": "replace",
+      "unit_id": "Fiasco-Mods_Mail1840_DocklandsRMS+"
+    }
+  ],
+  "content_hash": "f9a5e0ac22c37bdd848aacd84b9b8d71c4ad61dc7359a21d74e5a03cde0f84aa",
+  "mod_id": "Fiasco-Mods_Mail1840_DocklandsRMS+",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 96,
+      "path": "/Values/Postbox/ProductivityFactorByResidents/Item",
+      "type": "merge",
+      "unit_id": "Fiasco-Mods_Mail1840_DocklandsRMS+"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 4,
+      "path": "/Values/Postbox/ProductivityFactorByResidents/Item/VectorElement",
+      "type": "remove",
+      "unit_id": "Fiasco-Mods_Mail1840_DocklandsRMS+"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Postbox/ProductivityFactorByResidents",
+      "type": "merge",
+      "unit_id": "Fiasco-Mods_Mail1840_DocklandsRMS+"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 4,
+      "path": "/Values/Postbox/ProductivityFactorByResidents",
+      "type": "add",
+      "unit_id": "Fiasco-Mods_Mail1840_DocklandsRMS+"
+    },
+    {
+      "affected_guids": [],
+      "condition": "//Values[Standard/GUID='103693031']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Product/BasePrice/",
+      "type": "replace",
+      "unit_id": "Fiasco-Mods_Mail1840_DocklandsRMS+"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "mail-1840-docklands-rms-fiasco",
+  "removed_entries": {},
+  "source_name": "mail-1840-docklands-rms-fiasco",
+  "version": "1.0.1"
+}

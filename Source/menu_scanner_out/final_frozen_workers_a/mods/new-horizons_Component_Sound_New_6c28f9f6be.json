@@ -1,0 +1,49 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "4f1c31e21647a5ceb97ca44f6e6b31d7e3cc1920b692a202fb9f0dce6d4af30e",
+  "mod_id": "new_horizons_sound",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1414021000",
+        "1414021001",
+        "1414021002",
+        "1414021003",
+        "1414021005"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "new_horizons_sound"
+    },
+    {
+      "affected_guids": [
+        "1414021004"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "new_horizons_sound"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "new-horizons/[Component] Sound New",
+  "removed_entries": {},
+  "source_name": "Sound",
+  "version": "1.0.0"
+}

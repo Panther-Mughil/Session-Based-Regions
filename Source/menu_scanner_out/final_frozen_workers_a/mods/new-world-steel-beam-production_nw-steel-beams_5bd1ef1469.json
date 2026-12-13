@@ -1,0 +1,67 @@
+{
+  "category_paths": {
+    "Colony01:1400201009": [
+      [
+        "25000194"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Colony01": {
+        "added": [
+          "1400201009"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [],
+  "content_hash": "661cae22895ed800ed61f5679f20fe48a5654d10f8fcd799c47b689f19e2e6a2",
+  "mod_id": "nw-steel-beams",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1400201008"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "nw-steel-beams"
+    },
+    {
+      "affected_guids": [
+        "1400201009"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500909']",
+      "type": "addnextsibling",
+      "unit_id": "nw-steel-beams"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "1400201009": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Colony01": [
+      "1400201009"
+    ]
+  },
+  "relpath": "new-world-steel-beam-production/nw-steel-beams",
+  "removed_entries": {},
+  "source_name": "New World Steel Beams Production",
+  "version": "1.0.0"
+}

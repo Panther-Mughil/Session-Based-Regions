@@ -1,0 +1,21 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": null,
+  "mod_id": "shared_info_parts_kurila",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_inactive_duplicate",
+  "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit revival-of-the-low-tier-goods-kurila/shared_info_parts_kurila",
+  "regions": {},
+  "relpath": "production-works-kurila/shared_info_parts_kurila",
+  "removed_entries": {},
+  "source_name": "Info Parts (Kurila)",
+  "version": "1.7"
+}

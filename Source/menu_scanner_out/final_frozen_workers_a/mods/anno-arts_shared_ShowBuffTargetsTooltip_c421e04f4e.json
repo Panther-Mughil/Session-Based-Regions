@@ -1,0 +1,21 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": null,
+  "mod_id": "ShowBuffTargetsTooltip_Serp",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_inactive_duplicate",
+  "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit mayan-treasures/shared_ShowBuffTargetsTooltip",
+  "regions": {},
+  "relpath": "anno-arts/shared_ShowBuffTargetsTooltip",
+  "removed_entries": {},
+  "source_name": "ShowBuffTargetsTooltip (Serp)",
+  "version": "1.0"
+}

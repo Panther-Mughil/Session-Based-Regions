@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "b2e5d9fe3c4a6d836af0c806a69144c16bb109a65e312eb0a7176fee664294b6",
+  "mod_id": "cheese-jakob",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "new-world-cities/cheese-jakob",
+  "removed_entries": {},
+  "source_name": "Cheese (Jakob)",
+  "version": "1.0.1"
+}

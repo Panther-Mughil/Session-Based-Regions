@@ -1,0 +1,21 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": null,
+  "mod_id": "open_pit_mines",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_inactive_duplicate",
+  "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit open-pit-mines",
+  "regions": {},
+  "relpath": "military-attention-logistics-and-population/[Gameplay] Open Pit Mines",
+  "removed_entries": {},
+  "source_name": "Open Pit Mines",
+  "version": "1.2"
+}

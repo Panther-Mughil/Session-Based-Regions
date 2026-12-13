@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "29eaa115125e18b867d03803f9616254dc16fc689a0d56acdd7d81158c9ec9b1",
+  "mod_id": "tools-jakob",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "war-effort/tools-jakob",
+  "removed_entries": {},
+  "source_name": "Tools (Jakob)",
+  "version": "1.0.1"
+}

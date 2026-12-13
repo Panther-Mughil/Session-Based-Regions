@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "6d9cf0e474c538db75ff995b68aa4483eec85a79d6a53dd706b8515d96ee1626",
+  "mod_id": "new_horizons_invasions_easy",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "new-horizons-invasions-easy",
+  "removed_entries": {},
+  "source_name": "Invasions Easy",
+  "version": "1.0"
+}

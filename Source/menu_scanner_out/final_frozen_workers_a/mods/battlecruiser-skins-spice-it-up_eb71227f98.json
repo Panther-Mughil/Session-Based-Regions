@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "480deef8b85d1c4af11c4a4c544d7af4a9a78f672806fefe94aa7e35fa2c0c14",
+  "mod_id": "Spice_Battlecruiserskins",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "battlecruiser-skins-spice-it-up",
+  "removed_entries": {},
+  "source_name": "Battlecruiser Skins",
+  "version": "1.1.2"
+}

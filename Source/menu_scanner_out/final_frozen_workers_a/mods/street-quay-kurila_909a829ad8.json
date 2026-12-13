@@ -1,0 +1,142 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [],
+      "condition": "@2077060001",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/Street",
+      "type": "merge",
+      "unit_id": "street_quay_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@2077061001",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/Street",
+      "type": "merge",
+      "unit_id": "street_quay_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewHorizons",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Street",
+      "type": "merge",
+      "unit_id": "street_quay_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@8857106",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "street_quay_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@2077063001",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "street_quay_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@2077062001",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/Street",
+      "type": "merge",
+      "unit_id": "street_quay_kurila"
+    }
+  ],
+  "content_hash": "32ac5a08bac9999e10d6b79b9d48968df6d42cb114ca8f30f88a8211ef32415c",
+  "mod_id": "street_quay_kurila",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [],
+      "condition": "@2077060001",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/Street",
+      "type": "merge",
+      "unit_id": "street_quay_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@2077061001",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/Street",
+      "type": "merge",
+      "unit_id": "street_quay_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewHorizons",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Street",
+      "type": "merge",
+      "unit_id": "street_quay_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@8857106",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "street_quay_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@2077063001",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "street_quay_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@2077062001",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/Street",
+      "type": "merge",
+      "unit_id": "street_quay_kurila"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "street-quay-kurila",
+  "removed_entries": {},
+  "source_name": "Street Quay (Kurila)",
+  "version": "1.2"
+}

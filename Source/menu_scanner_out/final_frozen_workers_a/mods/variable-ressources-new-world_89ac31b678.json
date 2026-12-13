@@ -1,0 +1,378 @@
+{
+  "category_paths": {
+    "Colony01:8877200": [
+      [
+        "25000194",
+        "8877306"
+      ]
+    ],
+    "Colony01:8877203": [
+      [
+        "25000194",
+        "8877306"
+      ]
+    ],
+    "Colony01:8877204": [
+      [
+        "25000194",
+        "8877306"
+      ]
+    ],
+    "Colony01:8877306": [],
+    "Colony01:8877316": [
+      [
+        "25000194",
+        "8877306"
+      ]
+    ],
+    "Colony01:8877317": [
+      [
+        "25000194",
+        "8877306"
+      ]
+    ],
+    "Colony01:8877330": [],
+    "Colony01:8877331": [
+      [
+        "25000194",
+        "8877330"
+      ]
+    ],
+    "Colony01:8877332": [
+      [
+        "25000194",
+        "8877330"
+      ]
+    ],
+    "Colony01:8877333": [
+      [
+        "25000194",
+        "8877330"
+      ]
+    ],
+    "Colony01:8877334": [
+      [
+        "25000194",
+        "8877330"
+      ]
+    ],
+    "Colony01:8877335": [
+      [
+        "25000194",
+        "8877330"
+      ]
+    ],
+    "Colony01:8877758": [
+      [
+        "25000194",
+        "8877330"
+      ]
+    ],
+    "Colony01:8877760": [
+      [
+        "25000194",
+        "8877306"
+      ]
+    ],
+    "Colony01:8877761": [
+      [
+        "25000194",
+        "8877306"
+      ]
+    ],
+    "Colony01:8877782": [
+      [
+        "25000194",
+        "8877330"
+      ]
+    ],
+    "Colony01:8877950": [
+      [
+        "25000194",
+        "8877330"
+      ]
+    ],
+    "Colony01:8877951": [
+      [
+        "25000194",
+        "8877330"
+      ]
+    ],
+    "Colony01:8877952": [
+      [
+        "25000194",
+        "8877330"
+      ]
+    ],
+    "Colony01:8877953": [
+      [
+        "25000194",
+        "8877330"
+      ]
+    ],
+    "Colony01:8877954": [
+      [
+        "25000194",
+        "8877330"
+      ]
+    ],
+    "Colony01:8877955": [
+      [
+        "25000194",
+        "8877330"
+      ]
+    ],
+    "Colony01:8877956": [
+      [
+        "25000194",
+        "8877330"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Colony01": {
+        "added": [
+          "8877200",
+          "8877203",
+          "8877204",
+          "8877316",
+          "8877317",
+          "8877331",
+          "8877332",
+          "8877333",
+          "8877334",
+          "8877335",
+          "8877758",
+          "8877760",
+          "8877761",
+          "8877782",
+          "8877950",
+          "8877951",
+          "8877952",
+          "8877953",
+          "8877954",
+          "8877955",
+          "8877956"
+        ],
+        "categories_attached": [
+          "8877306",
+          "8877330"
+        ],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [],
+  "content_hash": "dd46e48ab003d18e183508646628989d0714ee32f9ed0f6e23011b58e823526c",
+  "mod_id": "Variable_Resources_NW",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "8877950",
+        "8877951",
+        "8877952",
+        "8877953",
+        "8877954",
+        "8877955",
+        "8877956"
+      ],
+      "asset_collection_projection": true,
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/maug.tagebau.include.xml",
+      "matches": 1,
+      "path": "//Assets[Asset/Values/Standard/GUID='100780']",
+      "selector_anchor_guids": [
+        "100780"
+      ],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "Variable_Resources_NW"
+    },
+    {
+      "affected_guids": [
+        "8877949"
+      ],
+      "asset_collection_projection": true,
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/maug.tagebau.include.xml",
+      "matches": 1,
+      "path": "//Assets[Asset/Values/Standard/GUID='130233']",
+      "selector_anchor_guids": [
+        "130233"
+      ],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "Variable_Resources_NW"
+    },
+    {
+      "affected_guids": [
+        "8877780"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Variable_Resources_NW"
+    },
+    {
+      "affected_guids": [
+        "8877783"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Variable_Resources_NW"
+    },
+    {
+      "affected_guids": [
+        "8877331",
+        "8877332",
+        "8877333",
+        "8877334",
+        "8877335",
+        "8877758"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Variable_Resources_NW"
+    },
+    {
+      "affected_guids": [
+        "8877200",
+        "8877203",
+        "8877204",
+        "8877316",
+        "8877317",
+        "8877760",
+        "8877761"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Variable_Resources_NW"
+    },
+    {
+      "affected_guids": [
+        "8877759"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Variable_Resources_NW"
+    },
+    {
+      "affected_guids": [
+        "8877330",
+        "8877331",
+        "8877332",
+        "8877333",
+        "8877334",
+        "8877335",
+        "8877758",
+        "8877782",
+        "8877950",
+        "8877951",
+        "8877952",
+        "8877953",
+        "8877954",
+        "8877955",
+        "8877956"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addprevsibling",
+      "unit_id": "Variable_Resources_NW"
+    },
+    {
+      "affected_guids": [
+        "8877200",
+        "8877203",
+        "8877204",
+        "8877306",
+        "8877316",
+        "8877317",
+        "8877760",
+        "8877761"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Variable_Resources_NW"
+    },
+    {
+      "affected_guids": [
+        "8877306",
+        "8877330"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Variable_Resources_NW"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {},
+  "regions": {
+    "Colony01": [
+      "8877200",
+      "8877203",
+      "8877204",
+      "8877306",
+      "8877316",
+      "8877317",
+      "8877330",
+      "8877331",
+      "8877332",
+      "8877333",
+      "8877334",
+      "8877335",
+      "8877758",
+      "8877760",
+      "8877761",
+      "8877782",
+      "8877950",
+      "8877951",
+      "8877952",
+      "8877953",
+      "8877954",
+      "8877955",
+      "8877956"
+    ]
+  },
+  "relpath": "variable-ressources-new-world",
+  "removed_entries": {},
+  "source_name": "Variable Resources - New World",
+  "version": "3.0"
+}

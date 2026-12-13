@@ -1,0 +1,21 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": null,
+  "mod_id": "jakob_compact_menus",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_inactive_duplicate",
+  "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit compact-menus-jakob",
+  "regions": {},
+  "relpath": "jakobs-industrial-cities/jakob_compact_menus",
+  "removed_entries": {},
+  "source_name": "Compact Menus (Jakob)",
+  "version": "3.1.3"
+}

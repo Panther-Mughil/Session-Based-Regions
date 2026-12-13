@@ -1,0 +1,43 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "b046c67767086034c5e5d96796ca1529a00dc74959626de659c5a95f868530ab",
+  "mod_id": "UnhideAllShipsandBuildings_Serp",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 19,
+      "path": "//Values/BuildPermit",
+      "type": "merge",
+      "unit_id": "UnhideAllShipsandBuildings_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500006073"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "UnhideAllShipsandBuildings_Serp"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "unhide-all-buildings-and-ships-serp",
+  "removed_entries": {},
+  "source_name": "Unhide All Ships and Buildings (Serp)",
+  "version": "1.001"
+}

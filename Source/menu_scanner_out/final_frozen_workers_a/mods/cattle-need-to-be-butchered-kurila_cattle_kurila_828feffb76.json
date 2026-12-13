@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "1bd03a8fcba3741a9e4492ab224b89bd6dcc6faf18f9802eedaccddf6ffcdf3b",
+  "mod_id": "cattle_kurila",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "cattle-need-to-be-butchered-kurila/cattle_kurila",
+  "removed_entries": {},
+  "source_name": "Cattle (Kurila)",
+  "version": "1.0"
+}

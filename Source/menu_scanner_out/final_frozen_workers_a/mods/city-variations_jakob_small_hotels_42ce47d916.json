@@ -1,0 +1,110 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "c0190b99336e197fb7f88db28349cf4041733ec7e89843999a871618c5adfabe",
+  "mod_id": "jakob_small_hotels",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "850113",
+        "1500010500",
+        "1500010501",
+        "1500010502",
+        "1500010503",
+        "1500010504",
+        "1500010511",
+        "1500010512",
+        "1500010516",
+        "1500010529",
+        "1500010542",
+        "1500010543",
+        "1500010544",
+        "1500010545"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "jakob_small_hotels"
+    },
+    {
+      "affected_guids": [
+        "1500010507",
+        "1500010508",
+        "1500010509",
+        "1500010510",
+        "1500010515",
+        "1500010531",
+        "1500010536",
+        "1500010537",
+        "1500010538"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "jakob_small_hotels"
+    },
+    {
+      "affected_guids": [
+        "1500010529",
+        "1500010532",
+        "1500010533",
+        "1500010534",
+        "1500010535",
+        "1500010539",
+        "1500010541",
+        "1500010546"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "jakob_small_hotels"
+    },
+    {
+      "affected_guids": [
+        "1440134393",
+        "1440134441",
+        "1500010530",
+        "1500010540"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "jakob_small_hotels"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": ".",
+      "type": "remove",
+      "unit_id": "jakob_small_hotels"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "city-variations/jakob_small_hotels",
+  "removed_entries": {},
+  "source_name": "Small Hotels (Jakob)",
+  "version": "1.6.4"
+}

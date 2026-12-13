@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "5ecda18cb2d2885808a7eb6b60eb649d4d1fa0f3f9c06417e614ff31018b77f6",
+  "mod_id": "ship_of_the_line_retexture",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "ship-of-the-line-retexture",
+  "removed_entries": {},
+  "source_name": "Ship-of-the Line Retexture",
+  "version": "1.0"
+}

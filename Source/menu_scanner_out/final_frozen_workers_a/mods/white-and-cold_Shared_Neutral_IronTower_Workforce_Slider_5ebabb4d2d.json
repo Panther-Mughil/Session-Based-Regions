@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "1cc2738d877d58f26bef6a4a192e893ae82805d19c694a25d8371d305672c097",
+  "mod_id": "Taludas_neutral_irontower_workforceslider",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "white-and-cold/[Shared] Neutral IronTower Workforce Slider",
+  "removed_entries": {},
+  "source_name": "Neutral Iron Tower Workforce Slider (Taludas)",
+  "version": "1.0.1"
+}

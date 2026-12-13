@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "54669f805746f6277e331ec34d8ecaaaf7d3cac9c041b9217e862d5a08e073de",
+  "mod_id": "the-universal-harvest-rasid",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "the-universal-harvest",
+  "removed_entries": {},
+  "source_name": "The Universal Harvest",
+  "version": "1.0.0"
+}

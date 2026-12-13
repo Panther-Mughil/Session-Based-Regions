@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "50be0b274f0722041b6e8f1ab051c0cdb7af52fac84432b7cae6990891ffd53b",
+  "mod_id": "new_horizons_resourceset",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "new-horizons/[Component] Resource Sets",
+  "removed_entries": {},
+  "source_name": "Resources",
+  "version": "1.0.0"
+}

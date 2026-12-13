@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "c7823cc4f45a61d6261f7c2332baed7317931c04d7271d6b303756e54ad24481",
+  "mod_id": "MerchantsOfferingMoreGoods_Serp",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "bt-merchants-offering-more-goods-serp",
+  "removed_entries": {},
+  "source_name": "BT Merchants Offering More Goods (Serp)",
+  "version": "1.082"
+}

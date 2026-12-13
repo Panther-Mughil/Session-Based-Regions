@@ -1,0 +1,21 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": null,
+  "mod_id": "AMaug_Mod_1800_AKI_BuildingReplacements",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_inactive_duplicate",
+  "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit maug-komplett/ALLE/Maug_Mod_1800_more_Oilstationen_1.21/mods/AMaug_Mod_1800_AKI_BuildingReplacements",
+  "regions": {},
+  "relpath": "maug-komplett/ALLE/AMaug_Mod_1800_AKI_BuildingReplacements",
+  "removed_entries": {},
+  "source_name": "AMaug_Mod_1800_AKI_BuildingReplacements",
+  "version": "0"
+}

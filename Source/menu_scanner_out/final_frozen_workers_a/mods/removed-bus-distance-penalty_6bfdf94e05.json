@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "cf527f2ced530dba5ac82bba1ffca2d6e91a5fa5e69abee275e5005702924622",
+  "mod_id": "glacialpigeon69_removed_bus_distance_penalty",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "removed-bus-distance-penalty",
+  "removed_entries": {},
+  "source_name": "Removed Bus Distance Penalty",
+  "version": "1.1.1"
+}

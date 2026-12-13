@@ -1,0 +1,46 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [
+        "1404000605"
+      ],
+      "condition": "!//FactoryBase[FactoryOutputs/Item/Product='1404000250']/IsMainFactory[text()='1']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "natoncy_sharedproduct_hookahs"
+    }
+  ],
+  "content_hash": "a4957abb979377177a856247eb5c33896c7d6d2c2f19851b9a403002b2790e2f",
+  "mod_id": "natoncy_sharedproduct_hookahs",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1404000605"
+      ],
+      "condition": "!//FactoryBase[FactoryOutputs/Item/Product='1404000250']/IsMainFactory[text()='1']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "natoncy_sharedproduct_hookahs"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "return-to-the-orient/shared_products/Natoncy_sharedproduct_hookahs",
+  "removed_entries": {},
+  "source_name": "sharedproduct_hookahs (Natoncy)",
+  "version": "1.2"
+}

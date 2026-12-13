@@ -1,0 +1,320 @@
+{
+  "category_paths": {
+    "Africa:8877563": [
+      [
+        "114553",
+        "8877710"
+      ]
+    ],
+    "Africa:8877701": [
+      [
+        "114553",
+        "8877710"
+      ]
+    ],
+    "Africa:8877703": [
+      [
+        "114553",
+        "8877710"
+      ]
+    ],
+    "Africa:8877704": [
+      [
+        "114553",
+        "8877710"
+      ]
+    ],
+    "Africa:8877706": [
+      [
+        "114553",
+        "8877710"
+      ]
+    ],
+    "Africa:8877707": [
+      [
+        "114553",
+        "8877710"
+      ]
+    ],
+    "Africa:8877708": [
+      [
+        "114553",
+        "8877710"
+      ]
+    ],
+    "Africa:8877709": [
+      [
+        "114553",
+        "8877710"
+      ]
+    ],
+    "Africa:8877710": [],
+    "Africa:8877714": [
+      [
+        "114553",
+        "8877710"
+      ]
+    ],
+    "Africa:8877717": [
+      [
+        "114553",
+        "8877710"
+      ]
+    ],
+    "Africa:8877718": [
+      [
+        "114553",
+        "8877710"
+      ]
+    ],
+    "Africa:8877722": [
+      [
+        "114553",
+        "8877710"
+      ]
+    ],
+    "Africa:8877789": [
+      [
+        "114553",
+        "8877710"
+      ]
+    ],
+    "Africa:8877936": [
+      [
+        "114553",
+        "8877710"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Africa": {
+        "added": [
+          "8877563",
+          "8877701",
+          "8877703",
+          "8877704",
+          "8877706",
+          "8877707",
+          "8877708",
+          "8877709",
+          "8877714",
+          "8877717",
+          "8877718",
+          "8877722",
+          "8877789",
+          "8877936"
+        ],
+        "categories_attached": [
+          "8877710"
+        ],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [
+        "8877937"
+      ],
+      "asset_collection_projection": true,
+      "condition": "#Tisogno_WateringEnbesa",
+      "conditional": true,
+      "file": "data/config/export/main/asset/wassertank.include.xml",
+      "matches": 1,
+      "path": "//Assets[Asset/Values/Standard/GUID='130248']",
+      "selector_anchor_guids": [
+        "130248"
+      ],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "WalGier_Hafengebiet_Enbesa"
+    }
+  ],
+  "content_hash": "f77f9e8755657d4db8729dc02c83444c14f0235145982dc7cdb93283d7ed6325",
+  "mod_id": "WalGier_Hafengebiet_Enbesa",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "8877937"
+      ],
+      "asset_collection_projection": true,
+      "condition": "#Tisogno_WateringEnbesa",
+      "conditional": true,
+      "file": "data/config/export/main/asset/wassertank.include.xml",
+      "matches": 1,
+      "path": "//Assets[Asset/Values/Standard/GUID='130248']",
+      "selector_anchor_guids": [
+        "130248"
+      ],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "WalGier_Hafengebiet_Enbesa"
+    },
+    {
+      "affected_guids": [
+        "8877563"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "WalGier_Hafengebiet_Enbesa"
+    },
+    {
+      "affected_guids": [
+        "8877564"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "WalGier_Hafengebiet_Enbesa"
+    },
+    {
+      "affected_guids": [
+        "8877565"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "WalGier_Hafengebiet_Enbesa"
+    },
+    {
+      "affected_guids": [
+        "8877701",
+        "8877702"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "WalGier_Hafengebiet_Enbesa"
+    },
+    {
+      "affected_guids": [
+        "8877714"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "WalGier_Hafengebiet_Enbesa"
+    },
+    {
+      "affected_guids": [
+        "8877706"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "WalGier_Hafengebiet_Enbesa"
+    },
+    {
+      "affected_guids": [
+        "8877708"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "WalGier_Hafengebiet_Enbesa"
+    },
+    {
+      "affected_guids": [
+        "8877709"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "WalGier_Hafengebiet_Enbesa"
+    },
+    {
+      "affected_guids": [
+        "8877563",
+        "8877701",
+        "8877703",
+        "8877704",
+        "8877706",
+        "8877707",
+        "8877708",
+        "8877709",
+        "8877710",
+        "8877714",
+        "8877717",
+        "8877718",
+        "8877722",
+        "8877789",
+        "8877936"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "WalGier_Hafengebiet_Enbesa"
+    },
+    {
+      "affected_guids": [
+        "8877710"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building = '114509']",
+      "type": "addnextsibling",
+      "unit_id": "WalGier_Hafengebiet_Enbesa"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {},
+  "regions": {
+    "Africa": [
+      "8877563",
+      "8877701",
+      "8877703",
+      "8877704",
+      "8877706",
+      "8877707",
+      "8877708",
+      "8877709",
+      "8877710",
+      "8877714",
+      "8877717",
+      "8877718",
+      "8877722",
+      "8877789",
+      "8877936"
+    ]
+  },
+  "relpath": "harbor-area-enbesa",
+  "removed_entries": {},
+  "source_name": "Harbour area Enbesa",
+  "version": "2.0"
+}

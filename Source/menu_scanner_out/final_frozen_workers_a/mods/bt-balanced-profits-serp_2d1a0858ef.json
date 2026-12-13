@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "b16e76a3ed4c8e1d1c82a0277423210b108b61ce4b0f6c499ad1e856870398da",
+  "mod_id": "Balanced_Trading_Serp",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "bt-balanced-profits-serp",
+  "removed_entries": {},
+  "source_name": "BT Balanced Profits (Serp)",
+  "version": "1.094"
+}

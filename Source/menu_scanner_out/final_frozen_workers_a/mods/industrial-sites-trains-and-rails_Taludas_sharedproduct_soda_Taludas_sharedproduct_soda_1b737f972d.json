@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "7ccb7ea399b776baff2b43ff3843476e7b75f60e9388c4ce7439cab606c20f7f",
+  "mod_id": "Taludas_sharedproduct_soda",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "industrial-sites-trains-and-rails/Taludas_sharedproduct_soda/Taludas_sharedproduct_soda",
+  "removed_entries": {},
+  "source_name": "sharedproduct_soda (Taludas)",
+  "version": "2.1"
+}

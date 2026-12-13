@@ -1,0 +1,60 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Colony01": {
+        "added": [],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [],
+  "content_hash": "073063e3e96f35f4234869cac560079ca0c01fb71a283b293a822f855963238a",
+  "mod_id": "shared_schnapps_kurila",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1500300864",
+        "1500300865",
+        "1500300866",
+        "1500300867",
+        "1500300868",
+        "1500300869"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "shared_schnapps_kurila"
+    },
+    {
+      "affected_guids": [
+        "25350"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='24800']",
+      "type": "addnextsibling",
+      "unit_id": "shared_schnapps_kurila"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {},
+  "regions": {
+    "Colony01": []
+  },
+  "relpath": "production-works-kurila/shared_schnapps_kurila",
+  "removed_entries": {},
+  "source_name": "Schnapps (Kurila)",
+  "version": "1.2"
+}

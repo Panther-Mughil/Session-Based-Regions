@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "1e35690a4b579e9138341fdb3db1c13b991bc5054f6e82dcfaa3f18e4bfbeee9",
+  "mod_id": "Higher_Advanced_Productivity_Serp",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "doubled-advanced-production-serp",
+  "removed_entries": {},
+  "source_name": "Doubled Advanced Productivity (Serp)",
+  "version": "1.011"
+}

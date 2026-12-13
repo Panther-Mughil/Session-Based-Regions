@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "61b59c1a84ed7fd43511936d4ad7526740d3ae11cf048e677b29ae7fc6290b38",
+  "mod_id": "IncidentsRemovedMDL",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "incidents-removed-mdl",
+  "removed_entries": {},
+  "source_name": "IncidentsRemovedMDL",
+  "version": "1.0"
+}

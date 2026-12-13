@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "51590571fd21f7738ca5ec1b2ab701a7004bceff5652851ea71a9506e3bf3cb3",
+  "mod_id": "import_storagelist_diamonds_taludas",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "noblesse-oblige/import_storagelist_diamonds_taludas",
+  "removed_entries": {},
+  "source_name": "import_storagelist_diamonds_taludas (Taludas)",
+  "version": "1.0"
+}

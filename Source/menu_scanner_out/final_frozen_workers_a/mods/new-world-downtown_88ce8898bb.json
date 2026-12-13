@@ -1,0 +1,534 @@
+{
+  "category_paths": {
+    "Colony01:2143505311": [],
+    "Colony01:2143505313": [
+      [
+        "25000194",
+        "2143505311"
+      ]
+    ],
+    "Colony01:2143505316": [
+      [
+        "25000194",
+        "2143505311"
+      ]
+    ],
+    "Colony01:2143505318": [
+      [
+        "25000194",
+        "2143505311"
+      ]
+    ],
+    "Colony01:2143505323": [
+      [
+        "25000194",
+        "2143505311"
+      ]
+    ],
+    "Colony01:2143505328": [
+      [
+        "25000194",
+        "2143505311"
+      ]
+    ],
+    "Colony01:2143505333": [
+      [
+        "25000194",
+        "2143505311"
+      ]
+    ],
+    "Colony01:2143505334": [
+      [
+        "25000194",
+        "2143505311"
+      ]
+    ],
+    "Colony01:2143505335": [
+      [
+        "25000194",
+        "2143505311"
+      ]
+    ],
+    "Colony01:2143505344": [
+      [
+        "25000194",
+        "2143505311"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Colony01": {
+        "added": [
+          "2143505313",
+          "2143505316",
+          "2143505318",
+          "2143505323",
+          "2143505328",
+          "2143505333",
+          "2143505334",
+          "2143505335",
+          "2143505344"
+        ],
+        "categories_attached": [
+          "2143505311"
+        ],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [],
+      "condition": "#HacknerWorkforceRequired",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/Maintenance/Maintenances",
+      "type": "add",
+      "unit_id": "khobs_nw_downtown"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#HacknerWorkforceRequired",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Maintenance/Maintenances",
+      "type": "add",
+      "unit_id": "khobs_nw_downtown"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#HacknerWorkforceRequired",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/Maintenance/Maintenances",
+      "type": "add",
+      "unit_id": "khobs_nw_downtown"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#HacknerWorkforceRequired",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Maintenance/Maintenances",
+      "type": "add",
+      "unit_id": "khobs_nw_downtown"
+    },
+    {
+      "affected_guids": [
+        "2143505335"
+      ],
+      "condition": "#FamTaubeLexy_NewWorldHotels",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "khobs_nw_downtown"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#FamTaubeLexy_NewWorldHotels",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Template/",
+      "type": "replace",
+      "unit_id": "khobs_nw_downtown"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#FamTaubeLexy_NewWorldHotels",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/",
+      "type": "add",
+      "unit_id": "khobs_nw_downtown"
+    },
+    {
+      "affected_guids": [
+        "2143505344"
+      ],
+      "condition": "#nw-tier4",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "khobs_nw_downtown"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#public_service_overhaul_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "khobs_nw_downtown"
+    }
+  ],
+  "content_hash": "bd91f032f93ba0ccaaaf4b0f3cb2fad5326ced26cfba6aa6c4131c9da305add2",
+  "mod_id": "khobs_nw_downtown",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "2143505311",
+        "2143505313",
+        "2143505316",
+        "2143505318",
+        "2143505323",
+        "2143505328",
+        "2143505333",
+        "2143505334"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "khobs_nw_downtown"
+    },
+    {
+      "affected_guids": [
+        "2143505335",
+        "2143505338",
+        "2143505339",
+        "2143505341"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "khobs_nw_downtown"
+    },
+    {
+      "affected_guids": [
+        "2143505311"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='101259' or (not(../Item/Building='101259'))][last()]",
+      "type": "addnextsibling",
+      "unit_id": "khobs_nw_downtown"
+    },
+    {
+      "affected_guids": [
+        "2143505311"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='101259' or (not(../Item/Building='101259'))][last()]",
+      "type": "addnextsibling",
+      "unit_id": "khobs_nw_downtown"
+    },
+    {
+      "affected_guids": [
+        "2143505313",
+        "2143505315"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "khobs_nw_downtown"
+    },
+    {
+      "affected_guids": [
+        "2143505316"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "khobs_nw_downtown"
+    },
+    {
+      "affected_guids": [
+        "2143505334"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "khobs_nw_downtown"
+    },
+    {
+      "affected_guids": [
+        "2143505323",
+        "2143505325"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "khobs_nw_downtown"
+    },
+    {
+      "affected_guids": [
+        "2143505326",
+        "2143505327"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "khobs_nw_downtown"
+    },
+    {
+      "affected_guids": [
+        "2143505318",
+        "2143505321"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "khobs_nw_downtown"
+    },
+    {
+      "affected_guids": [
+        "2143505319",
+        "2143505322"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "khobs_nw_downtown"
+    },
+    {
+      "affected_guids": [
+        "2143505328",
+        "2143505329"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "khobs_nw_downtown"
+    },
+    {
+      "affected_guids": [
+        "2143505332"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "khobs_nw_downtown"
+    },
+    {
+      "affected_guids": [
+        "2143505333"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "khobs_nw_downtown"
+    },
+    {
+      "affected_guids": [
+        "2143505344"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "khobs_nw_downtown"
+    },
+    {
+      "affected_guids": [
+        "2143505308"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "khobs_nw_downtown"
+    },
+    {
+      "affected_guids": [
+        "2143505309"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "khobs_nw_downtown"
+    },
+    {
+      "affected_guids": [
+        "2143505310"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "khobs_nw_downtown"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#HacknerWorkforceRequired",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/Maintenance/Maintenances",
+      "type": "add",
+      "unit_id": "khobs_nw_downtown"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#HacknerWorkforceRequired",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Maintenance/Maintenances",
+      "type": "add",
+      "unit_id": "khobs_nw_downtown"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#HacknerWorkforceRequired",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/Maintenance/Maintenances",
+      "type": "add",
+      "unit_id": "khobs_nw_downtown"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#HacknerWorkforceRequired",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Maintenance/Maintenances",
+      "type": "add",
+      "unit_id": "khobs_nw_downtown"
+    },
+    {
+      "affected_guids": [
+        "2143505335"
+      ],
+      "condition": "#FamTaubeLexy_NewWorldHotels",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "khobs_nw_downtown"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#FamTaubeLexy_NewWorldHotels",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Template/",
+      "type": "replace",
+      "unit_id": "khobs_nw_downtown"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#FamTaubeLexy_NewWorldHotels",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/",
+      "type": "add",
+      "unit_id": "khobs_nw_downtown"
+    },
+    {
+      "affected_guids": [
+        "2143505344"
+      ],
+      "condition": "#nw-tier4",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "khobs_nw_downtown"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#public_service_overhaul_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "khobs_nw_downtown"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "2143505335": "data/config/export/main/asset/assets.xml",
+    "2143505344": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Colony01": [
+      "2143505311",
+      "2143505313",
+      "2143505316",
+      "2143505318",
+      "2143505323",
+      "2143505328",
+      "2143505333",
+      "2143505334",
+      "2143505335",
+      "2143505344"
+    ]
+  },
+  "relpath": "new-world-downtown",
+  "removed_entries": {},
+  "source_name": "New World Downtown (Khobs)",
+  "version": "1.0.4"
+}

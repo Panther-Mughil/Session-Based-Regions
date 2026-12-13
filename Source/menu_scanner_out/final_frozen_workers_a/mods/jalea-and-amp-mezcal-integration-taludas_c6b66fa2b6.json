@@ -1,0 +1,115 @@
+{
+  "category_paths": {
+    "Colony01:1999910328": [
+      [
+        "5466"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Colony01": {
+        "added": [
+          "1999910328"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [],
+  "content_hash": "2b52a77c376c1537dccfd49ebb854f7f1fec84670079e549b0c0a62f7f0b361b",
+  "mod_id": "Taludas_ArtistasNeedTouristBuildings",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1999910328"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building = '5813']",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_ArtistasNeedTouristBuildings"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/RecipeList/Recipes",
+      "type": "add",
+      "unit_id": "Taludas_ArtistasNeedTouristBuildings"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/RecipeList/Recipes",
+      "type": "add",
+      "unit_id": "Taludas_ArtistasNeedTouristBuildings"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/RecipeList/Recipes",
+      "type": "add",
+      "unit_id": "Taludas_ArtistasNeedTouristBuildings"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 3,
+      "path": "//Asset[Values/BusActivation/BusNeed = '132751']/Values/BuffFactory",
+      "type": "add",
+      "unit_id": "Taludas_ArtistasNeedTouristBuildings"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 3,
+      "path": "//Asset[Values/BusActivation/BusNeed = '132755']/Values/BuffFactory",
+      "type": "add",
+      "unit_id": "Taludas_ArtistasNeedTouristBuildings"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 3,
+      "path": "//Asset[Values/BusActivation/BusNeed = '132754']/Values/BuffFactory",
+      "type": "add",
+      "unit_id": "Taludas_ArtistasNeedTouristBuildings"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "1999910328": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Colony01": [
+      "1999910328"
+    ]
+  },
+  "relpath": "jalea-and-amp-mezcal-integration-taludas",
+  "removed_entries": {},
+  "source_name": "Artistas need Tourist Buildings (Taludas)",
+  "version": "1.0.6"
+}

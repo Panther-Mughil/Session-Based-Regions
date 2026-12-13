@@ -1,0 +1,123 @@
+{
+  "category_paths": {
+    "Africa:1400000207": [
+      [
+        "114554"
+      ],
+      [
+        "119011"
+      ],
+      [
+        "119012"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Africa": {
+        "added": [
+          "1400000207"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [],
+  "content_hash": "80c128d32b76ca67cb87ef2fefe03f3817fb0f5ef9d16d8f7b084e032aef754a",
+  "mod_id": "Gas_Fuel_ENB_Mortimer",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1400000193"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Gas_Fuel_ENB_Mortimer"
+    },
+    {
+      "affected_guids": [
+        "1400000207"
+      ],
+      "condition": null,
+      "conditional": false,
+      "conservative_removed_anchor": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='119892']",
+      "reason": "selector matched a prior menu state but its anchor or parent path was removed; retained as a hide-set superset",
+      "type": "addnextsibling",
+      "unit_id": "Gas_Fuel_ENB_Mortimer"
+    },
+    {
+      "affected_guids": [
+        "1400000207"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='119030']",
+      "type": "addnextsibling",
+      "unit_id": "Gas_Fuel_ENB_Mortimer"
+    },
+    {
+      "affected_guids": [
+        "1400000207"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500145']",
+      "type": "addnextsibling",
+      "unit_id": "Gas_Fuel_ENB_Mortimer"
+    },
+    {
+      "affected_guids": [
+        "1400000208"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Gas_Fuel_ENB_Mortimer"
+    },
+    {
+      "affected_guids": [
+        "1400000209"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Gas_Fuel_ENB_Mortimer"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "1400000207": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Africa": [
+      "1400000207"
+    ]
+  },
+  "relpath": "fuel-station-gas-enbesa",
+  "removed_entries": {},
+  "source_name": "Gas Fuel Station ENB",
+  "version": "1.2.0"
+}

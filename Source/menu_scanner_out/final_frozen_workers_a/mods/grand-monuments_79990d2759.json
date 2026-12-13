@@ -1,0 +1,818 @@
+{
+  "category_paths": {
+    "Africa:601127010": [
+      [
+        "500069",
+        "976503"
+      ],
+      [
+        "500069",
+        "501488"
+      ],
+      [
+        "500068",
+        "500011"
+      ]
+    ],
+    "Africa:601127011": [
+      [
+        "500069",
+        "976503"
+      ],
+      [
+        "500069",
+        "501488"
+      ],
+      [
+        "500068",
+        "500011"
+      ]
+    ],
+    "Africa:601127012": [
+      [
+        "500069",
+        "976503"
+      ],
+      [
+        "500069",
+        "501488"
+      ],
+      [
+        "500068",
+        "500011"
+      ]
+    ],
+    "Africa:601127013": [
+      [
+        "500069",
+        "976503"
+      ],
+      [
+        "500069",
+        "501488"
+      ],
+      [
+        "500068",
+        "501497"
+      ]
+    ],
+    "Africa:601127014": [
+      [
+        "500069",
+        "976503"
+      ],
+      [
+        "500069",
+        "501488"
+      ],
+      [
+        "500068",
+        "500011"
+      ]
+    ],
+    "Africa:601127015": [
+      [
+        "500069",
+        "976503"
+      ],
+      [
+        "500069",
+        "501488"
+      ],
+      [
+        "500068",
+        "500011"
+      ]
+    ],
+    "Africa:601127016": [
+      [
+        "500069",
+        "976503"
+      ],
+      [
+        "500069",
+        "501488"
+      ],
+      [
+        "500068",
+        "501497"
+      ]
+    ],
+    "Africa:601127017": [
+      [
+        "500069",
+        "976503"
+      ],
+      [
+        "500069",
+        "501488"
+      ],
+      [
+        "500068",
+        "500011"
+      ]
+    ],
+    "Africa:601127018": [
+      [
+        "500069",
+        "976503"
+      ],
+      [
+        "500069",
+        "501488"
+      ],
+      [
+        "500068",
+        "500011"
+      ]
+    ],
+    "Colony01:601127010": [
+      [
+        "500079",
+        "902263"
+      ],
+      [
+        "500079",
+        "501695"
+      ],
+      [
+        "500055",
+        "8537"
+      ]
+    ],
+    "Colony01:601127011": [
+      [
+        "500079",
+        "902263"
+      ],
+      [
+        "500079",
+        "501695"
+      ],
+      [
+        "500055",
+        "8537"
+      ]
+    ],
+    "Colony01:601127012": [
+      [
+        "500079",
+        "902263"
+      ],
+      [
+        "500079",
+        "501695"
+      ],
+      [
+        "500055",
+        "8537"
+      ]
+    ],
+    "Colony01:601127013": [
+      [
+        "500079",
+        "902263"
+      ],
+      [
+        "500079",
+        "501695"
+      ]
+    ],
+    "Colony01:601127014": [
+      [
+        "500079",
+        "902263"
+      ],
+      [
+        "500079",
+        "501695"
+      ],
+      [
+        "500055",
+        "8537"
+      ]
+    ],
+    "Colony01:601127015": [
+      [
+        "500079",
+        "902263"
+      ],
+      [
+        "500079",
+        "501695"
+      ],
+      [
+        "500055",
+        "8537"
+      ]
+    ],
+    "Colony01:601127016": [
+      [
+        "500079",
+        "902263"
+      ],
+      [
+        "500079",
+        "501695"
+      ]
+    ],
+    "Colony01:601127017": [
+      [
+        "500079",
+        "902263"
+      ],
+      [
+        "500079",
+        "501695"
+      ],
+      [
+        "500055",
+        "8537"
+      ]
+    ],
+    "Colony01:601127018": [
+      [
+        "500079",
+        "902263"
+      ],
+      [
+        "500079",
+        "501695"
+      ],
+      [
+        "500055",
+        "8537"
+      ]
+    ],
+    "Moderate:601127010": [
+      [
+        "500069",
+        "976503"
+      ],
+      [
+        "500069",
+        "501488"
+      ],
+      [
+        "500068",
+        "500011"
+      ]
+    ],
+    "Moderate:601127011": [
+      [
+        "500069",
+        "976503"
+      ],
+      [
+        "500069",
+        "501488"
+      ],
+      [
+        "500068",
+        "500011"
+      ]
+    ],
+    "Moderate:601127012": [
+      [
+        "500069",
+        "976503"
+      ],
+      [
+        "500069",
+        "501488"
+      ],
+      [
+        "500068",
+        "500011"
+      ]
+    ],
+    "Moderate:601127013": [
+      [
+        "500069",
+        "976503"
+      ],
+      [
+        "500069",
+        "501488"
+      ],
+      [
+        "500068",
+        "501497"
+      ]
+    ],
+    "Moderate:601127014": [
+      [
+        "500069",
+        "976503"
+      ],
+      [
+        "500069",
+        "501488"
+      ],
+      [
+        "500068",
+        "500011"
+      ]
+    ],
+    "Moderate:601127015": [
+      [
+        "500069",
+        "976503"
+      ],
+      [
+        "500069",
+        "501488"
+      ],
+      [
+        "500068",
+        "500011"
+      ]
+    ],
+    "Moderate:601127016": [
+      [
+        "500069",
+        "976503"
+      ],
+      [
+        "500069",
+        "501488"
+      ],
+      [
+        "500068",
+        "501497"
+      ]
+    ],
+    "Moderate:601127017": [
+      [
+        "500069",
+        "976503"
+      ],
+      [
+        "500069",
+        "501488"
+      ],
+      [
+        "500068",
+        "500011"
+      ]
+    ],
+    "Moderate:601127018": [
+      [
+        "500069",
+        "976503"
+      ],
+      [
+        "500069",
+        "501488"
+      ],
+      [
+        "500068",
+        "500011"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {
+      "Africa": {
+        "added": [
+          "601127010",
+          "601127011",
+          "601127012",
+          "601127013",
+          "601127014",
+          "601127015",
+          "601127016",
+          "601127017",
+          "601127018"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Colony01": {
+        "added": [
+          "601127010",
+          "601127011",
+          "601127012",
+          "601127013",
+          "601127014",
+          "601127015",
+          "601127016",
+          "601127017",
+          "601127018"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Moderate": {
+        "added": [
+          "601127010",
+          "601127011",
+          "601127012",
+          "601127013",
+          "601127014",
+          "601127015",
+          "601127016",
+          "601127017",
+          "601127018"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    },
+    "regions": {
+      "Africa": {
+        "added": [
+          "601127010",
+          "601127011",
+          "601127012",
+          "601127013",
+          "601127014",
+          "601127015",
+          "601127016",
+          "601127017",
+          "601127018"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [],
+  "content_hash": "80eab9c775cf19b7fd31bb40791f1594f797051e03e2c6218b3260858b847414",
+  "mod_id": "grand_monuments",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "601127000"
+      ],
+      "asset_collection_projection": true,
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Assets",
+      "selector_anchor_guids": [],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "grand_monuments"
+    },
+    {
+      "affected_guids": [
+        "601127001"
+      ],
+      "asset_collection_projection": true,
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Assets",
+      "selector_anchor_guids": [],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "grand_monuments"
+    },
+    {
+      "affected_guids": [
+        "601127002"
+      ],
+      "asset_collection_projection": true,
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Assets",
+      "selector_anchor_guids": [],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "grand_monuments"
+    },
+    {
+      "affected_guids": [
+        "601127003"
+      ],
+      "asset_collection_projection": true,
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Assets",
+      "selector_anchor_guids": [],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "grand_monuments"
+    },
+    {
+      "affected_guids": [
+        "601127004"
+      ],
+      "asset_collection_projection": true,
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Assets",
+      "selector_anchor_guids": [],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "grand_monuments"
+    },
+    {
+      "affected_guids": [
+        "601127005"
+      ],
+      "asset_collection_projection": true,
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Assets",
+      "selector_anchor_guids": [],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "grand_monuments"
+    },
+    {
+      "affected_guids": [
+        "601127006"
+      ],
+      "asset_collection_projection": true,
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Assets",
+      "selector_anchor_guids": [],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "grand_monuments"
+    },
+    {
+      "affected_guids": [
+        "601127007"
+      ],
+      "asset_collection_projection": true,
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Assets",
+      "selector_anchor_guids": [],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "grand_monuments"
+    },
+    {
+      "affected_guids": [
+        "601127008"
+      ],
+      "asset_collection_projection": true,
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Assets",
+      "selector_anchor_guids": [],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "grand_monuments"
+    },
+    {
+      "affected_guids": [
+        "601127009"
+      ],
+      "asset_collection_projection": true,
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Assets",
+      "selector_anchor_guids": [],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "grand_monuments"
+    },
+    {
+      "affected_guids": [
+        "601127010",
+        "601127011",
+        "601127012",
+        "601127013",
+        "601127014",
+        "601127015",
+        "601127016",
+        "601127017",
+        "601127018"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "grand_monuments"
+    },
+    {
+      "affected_guids": [
+        "601127010",
+        "601127011",
+        "601127012",
+        "601127013",
+        "601127014",
+        "601127015",
+        "601127016",
+        "601127017",
+        "601127018"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "grand_monuments"
+    },
+    {
+      "affected_guids": [
+        "601127010",
+        "601127011",
+        "601127012",
+        "601127014",
+        "601127015",
+        "601127017",
+        "601127018"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "grand_monuments"
+    },
+    {
+      "affected_guids": [
+        "601127013",
+        "601127016"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "grand_monuments"
+    },
+    {
+      "affected_guids": [
+        "601127010",
+        "601127011",
+        "601127012",
+        "601127013",
+        "601127014",
+        "601127015",
+        "601127016",
+        "601127017",
+        "601127018"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "grand_monuments"
+    },
+    {
+      "affected_guids": [
+        "601127010",
+        "601127011",
+        "601127012",
+        "601127013",
+        "601127014",
+        "601127015",
+        "601127016",
+        "601127017",
+        "601127018"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "grand_monuments"
+    },
+    {
+      "affected_guids": [
+        "601127010",
+        "601127011",
+        "601127012",
+        "601127013",
+        "601127014",
+        "601127015",
+        "601127016",
+        "601127017",
+        "601127018"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "grand_monuments"
+    },
+    {
+      "affected_guids": [
+        "601127020",
+        "601127021",
+        "601127023",
+        "601127024",
+        "601127025",
+        "601127026",
+        "601127027",
+        "601127028"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "grand_monuments"
+    }
+  ],
+  "ornament_regions": {
+    "Africa": [
+      "601127010",
+      "601127011",
+      "601127012",
+      "601127013",
+      "601127014",
+      "601127015",
+      "601127016",
+      "601127017",
+      "601127018"
+    ],
+    "Colony01": [
+      "601127010",
+      "601127011",
+      "601127012",
+      "601127013",
+      "601127014",
+      "601127015",
+      "601127016",
+      "601127017",
+      "601127018"
+    ],
+    "Moderate": [
+      "601127010",
+      "601127011",
+      "601127012",
+      "601127013",
+      "601127014",
+      "601127015",
+      "601127016",
+      "601127017",
+      "601127018"
+    ]
+  },
+  "outcome": "applied",
+  "provenance": {
+    "601127010": "data/config/export/main/asset/assets.xml",
+    "601127011": "data/config/export/main/asset/assets.xml",
+    "601127012": "data/config/export/main/asset/assets.xml",
+    "601127013": "data/config/export/main/asset/assets.xml",
+    "601127014": "data/config/export/main/asset/assets.xml",
+    "601127015": "data/config/export/main/asset/assets.xml",
+    "601127016": "data/config/export/main/asset/assets.xml",
+    "601127017": "data/config/export/main/asset/assets.xml",
+    "601127018": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Africa": [
+      "601127010",
+      "601127011",
+      "601127012",
+      "601127013",
+      "601127014",
+      "601127015",
+      "601127016",
+      "601127017",
+      "601127018"
+    ]
+  },
+  "relpath": "grand-monuments",
+  "removed_entries": {},
+  "source_name": "Grand Monuments",
+  "version": "1.2"
+}

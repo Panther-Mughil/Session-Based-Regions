@@ -1,0 +1,310 @@
+{
+  "category_paths": {
+    "Africa:2031004170": [],
+    "Africa:2031004171": [
+      [
+        "114554",
+        "2031004170"
+      ]
+    ],
+    "Africa:2031004172": [
+      [
+        "114554",
+        "2031004170"
+      ]
+    ],
+    "Africa:2031004173": [
+      [
+        "114554",
+        "2031004170"
+      ]
+    ],
+    "Africa:2031004174": [
+      [
+        "114554",
+        "2031004170"
+      ]
+    ],
+    "Arctic:2031004165": [
+      [
+        "112791",
+        "2031004169"
+      ]
+    ],
+    "Arctic:2031004166": [
+      [
+        "112791",
+        "2031004169"
+      ]
+    ],
+    "Arctic:2031004167": [
+      [
+        "112791",
+        "2031004169"
+      ]
+    ],
+    "Arctic:2031004168": [
+      [
+        "112791",
+        "2031004169"
+      ]
+    ],
+    "Arctic:2031004169": [],
+    "Colony01:2031004155": [
+      [
+        "25000194",
+        "2031004159"
+      ]
+    ],
+    "Colony01:2031004156": [
+      [
+        "25000194",
+        "2031004159"
+      ]
+    ],
+    "Colony01:2031004157": [
+      [
+        "25000194",
+        "2031004159"
+      ]
+    ],
+    "Colony01:2031004158": [
+      [
+        "25000194",
+        "2031004159"
+      ]
+    ],
+    "Colony01:2031004159": [],
+    "Moderate:2031004150": [
+      [
+        "25000192",
+        "2031004152"
+      ]
+    ],
+    "Moderate:2031004151": [
+      [
+        "25000192",
+        "2031004152"
+      ]
+    ],
+    "Moderate:2031004152": [],
+    "Moderate:2031004153": [
+      [
+        "25000192",
+        "2031004152"
+      ]
+    ],
+    "Moderate:2031004154": [
+      [
+        "25000192",
+        "2031004152"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Africa": {
+        "added": [
+          "2031004171",
+          "2031004172",
+          "2031004173",
+          "2031004174"
+        ],
+        "categories_attached": [
+          "2031004170"
+        ],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Arctic": {
+        "added": [
+          "2031004165",
+          "2031004166",
+          "2031004167",
+          "2031004168"
+        ],
+        "categories_attached": [
+          "2031004169"
+        ],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Colony01": {
+        "added": [
+          "2031004155",
+          "2031004156",
+          "2031004157",
+          "2031004158"
+        ],
+        "categories_attached": [
+          "2031004159"
+        ],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Moderate": {
+        "added": [
+          "2031004150",
+          "2031004151",
+          "2031004153",
+          "2031004154"
+        ],
+        "categories_attached": [
+          "2031004152"
+        ],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [],
+  "content_hash": "02d7f199659984cac5f8dcd361dee991797b95abf57eecc5136eb19068f338dd",
+  "mod_id": "Maug_Mod_1800_more_Oilstationen_1.21",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "2031004150",
+        "2031004151",
+        "2031004152",
+        "2031004153",
+        "2031004154",
+        "2031004155",
+        "2031004156",
+        "2031004157",
+        "2031004158",
+        "2031004159",
+        "2031004165",
+        "2031004166",
+        "2031004167",
+        "2031004168",
+        "2031004169",
+        "2031004170",
+        "2031004171",
+        "2031004172",
+        "2031004173",
+        "2031004174",
+        "2031004175"
+      ],
+      "asset_collection_projection": true,
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Assets[Asset/Values/Standard/GUID='130216']",
+      "selector_anchor_guids": [
+        "130216"
+      ],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "Maug_Mod_1800_more_Oilstationen_1.21"
+    },
+    {
+      "affected_guids": [
+        "2031004152"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Maug_Mod_1800_more_Oilstationen_1.21"
+    },
+    {
+      "affected_guids": [
+        "2031004159"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Maug_Mod_1800_more_Oilstationen_1.21"
+    },
+    {
+      "affected_guids": [
+        "2031004170"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Maug_Mod_1800_more_Oilstationen_1.21"
+    },
+    {
+      "affected_guids": [
+        "2031004169"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Maug_Mod_1800_more_Oilstationen_1.21"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "2031004150": "data/config/export/main/asset/assets.xml",
+    "2031004151": "data/config/export/main/asset/assets.xml",
+    "2031004153": "data/config/export/main/asset/assets.xml",
+    "2031004154": "data/config/export/main/asset/assets.xml",
+    "2031004155": "data/config/export/main/asset/assets.xml",
+    "2031004156": "data/config/export/main/asset/assets.xml",
+    "2031004157": "data/config/export/main/asset/assets.xml",
+    "2031004158": "data/config/export/main/asset/assets.xml",
+    "2031004165": "data/config/export/main/asset/assets.xml",
+    "2031004166": "data/config/export/main/asset/assets.xml",
+    "2031004167": "data/config/export/main/asset/assets.xml",
+    "2031004168": "data/config/export/main/asset/assets.xml",
+    "2031004171": "data/config/export/main/asset/assets.xml",
+    "2031004172": "data/config/export/main/asset/assets.xml",
+    "2031004173": "data/config/export/main/asset/assets.xml",
+    "2031004174": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Africa": [
+      "2031004170",
+      "2031004171",
+      "2031004172",
+      "2031004173",
+      "2031004174"
+    ],
+    "Arctic": [
+      "2031004165",
+      "2031004166",
+      "2031004167",
+      "2031004168",
+      "2031004169"
+    ],
+    "Colony01": [
+      "2031004155",
+      "2031004156",
+      "2031004157",
+      "2031004158",
+      "2031004159"
+    ],
+    "Moderate": [
+      "2031004150",
+      "2031004151",
+      "2031004152",
+      "2031004153",
+      "2031004154"
+    ]
+  },
+  "relpath": "maug-komplett/ALLE/Maug_Mod_1800_more_Oilstationen_1.21/mods/Maug_Mod_1800_more_Oilstationen_1.21",
+  "removed_entries": {},
+  "source_name": "Maug_Mod_1800_more_Oilstationen_1.21",
+  "version": "0"
+}

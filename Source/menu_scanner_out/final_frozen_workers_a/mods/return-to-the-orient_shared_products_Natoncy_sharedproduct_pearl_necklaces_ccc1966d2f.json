@@ -1,0 +1,46 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [
+        "1404000608"
+      ],
+      "condition": "!//FactoryBase[FactoryOutputs/Item/Product='1404000262']/IsMainFactory[text()='1']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "natoncy_sharedproduct_pearl_necklaces"
+    }
+  ],
+  "content_hash": "085e527a6c20cb2197b19265b2084cd01cc4bdcbc4c59698923b65cbf5e9daf6",
+  "mod_id": "natoncy_sharedproduct_pearl_necklaces",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1404000608"
+      ],
+      "condition": "!//FactoryBase[FactoryOutputs/Item/Product='1404000262']/IsMainFactory[text()='1']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "natoncy_sharedproduct_pearl_necklaces"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "return-to-the-orient/shared_products/Natoncy_sharedproduct_pearl_necklaces",
+  "removed_entries": {},
+  "source_name": "sharedproduct_pearl_necklaces (Natoncy)",
+  "version": "1.2"
+}

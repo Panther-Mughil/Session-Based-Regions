@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "7fac89d8aff71097ef5068bf733ed3dd61a31298e0e911ddf2c88291b4c1b22b",
+  "mod_id": "advanced_mill_kurila",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "revival-of-the-low-tier-goods-kurila/advanced_mill_kurila",
+  "removed_entries": {},
+  "source_name": "Advanced Mill (Kurila)",
+  "version": "1.2"
+}

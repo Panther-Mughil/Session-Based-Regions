@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "4626a51b5689b0c824e28343da1382dfd853d5ba7fff3e0dd65f4dfd13e95007",
+  "mod_id": "GetGodlikePowers",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "add-1337-godlike",
+  "removed_entries": {},
+  "source_name": "GetGodlikePowers",
+  "version": "0.0.2"
+}

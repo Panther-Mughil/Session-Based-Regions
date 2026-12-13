@@ -1,0 +1,33 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "7a60fc87b54030489a85bebbdf708df645f1868d7b422cd08dd8e3b636341c5a",
+  "mod_id": "Shared_Salmon",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1900100139"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Shared_Salmon"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "the-low-cost-mods-2-a-world-of-flavours/[Product] Shared_Salmon_fridhmyr",
+  "removed_entries": {},
+  "source_name": "Shared_Salmon",
+  "version": "1.0"
+}

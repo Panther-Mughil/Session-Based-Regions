@@ -1,0 +1,126 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [
+        "1500301176"
+      ],
+      "condition": "#Taludas_VanillaRiverSlotBuildingsOW /Values/ConstructionCategory/BuildingList/Item[Building='1999002381']",
+      "conditional": true,
+      "conservative_removed_anchor": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1999002381']",
+      "reason": "selector matched a prior menu state but its anchor or parent path was removed; retained as a hide-set superset",
+      "type": "replace",
+      "unit_id": "mod_adjustments_kurila"
+    },
+    {
+      "affected_guids": [
+        "1999002380"
+      ],
+      "condition": "#Taludas_VanillaRiverSlotBuildingsOW @1999002380",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010278']",
+      "type": "addnextsibling",
+      "unit_id": "mod_adjustments_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500301177"
+      ],
+      "condition": "#jakob_alternative_needs",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "mod_adjustments_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500301176"
+      ],
+      "condition": "/Values/ConstructionCategory/BuildingList/Item[Building='1010278']",
+      "conditional": true,
+      "conservative_removed_anchor": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010278']",
+      "reason": "selector matched a prior menu state but its anchor or parent path was removed; retained as a hide-set superset",
+      "type": "replace",
+      "unit_id": "mod_adjustments_kurila"
+    }
+  ],
+  "content_hash": "02235c35bd47f618378fda8b771b2d056e62c02aa6c48be40e2d68b60d943a06",
+  "mod_id": "mod_adjustments_kurila",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1500301176"
+      ],
+      "condition": "#Taludas_VanillaRiverSlotBuildingsOW /Values/ConstructionCategory/BuildingList/Item[Building='1999002381']",
+      "conditional": true,
+      "conservative_removed_anchor": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1999002381']",
+      "reason": "selector matched a prior menu state but its anchor or parent path was removed; retained as a hide-set superset",
+      "type": "replace",
+      "unit_id": "mod_adjustments_kurila"
+    },
+    {
+      "affected_guids": [
+        "1999002380"
+      ],
+      "condition": "#Taludas_VanillaRiverSlotBuildingsOW @1999002380",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010278']",
+      "type": "addnextsibling",
+      "unit_id": "mod_adjustments_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500301177"
+      ],
+      "condition": "#jakob_alternative_needs",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "mod_adjustments_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500301176"
+      ],
+      "condition": "/Values/ConstructionCategory/BuildingList/Item[Building='1010278']",
+      "conditional": true,
+      "conservative_removed_anchor": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010278']",
+      "reason": "selector matched a prior menu state but its anchor or parent path was removed; retained as a hide-set superset",
+      "type": "replace",
+      "unit_id": "mod_adjustments_kurila"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "kurilas-modlist/[Gameplay] Early Game (Kurila)/mod_adjustments",
+  "removed_entries": {},
+  "source_name": "Mod Adjustment (Kurila)",
+  "version": "1.1"
+}

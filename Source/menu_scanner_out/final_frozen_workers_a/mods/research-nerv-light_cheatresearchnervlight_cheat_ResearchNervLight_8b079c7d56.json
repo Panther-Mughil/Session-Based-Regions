@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "ac1483d7bcf69a3bc55b4b3f4b60996516367bb7149e983dda0368d7561e9e3e",
+  "mod_id": "Research Nerv Light",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "research-nerv-light/cheatresearchnervlight/[cheat] ResearchNervLight",
+  "removed_entries": {},
+  "source_name": "Research Nerv Light",
+  "version": "1.0"
+}

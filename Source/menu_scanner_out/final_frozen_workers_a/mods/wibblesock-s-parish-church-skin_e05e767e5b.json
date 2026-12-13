@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "47500ee93b223ee7f0034bcfd794f3e87e48f30464867c3f85a98a9dac3a31b8",
+  "mod_id": "wibblesock_parish",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "wibblesock-s-parish-church-skin",
+  "removed_entries": {},
+  "source_name": "Wibblesock's Parish",
+  "version": "1.0"
+}

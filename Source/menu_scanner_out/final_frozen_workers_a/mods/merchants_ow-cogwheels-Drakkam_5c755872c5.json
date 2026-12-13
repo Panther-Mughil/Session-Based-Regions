@@ -1,0 +1,33 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "c49e94772434a765907d21981926ca667717265154b431938ee1c763a84cb86a",
+  "mod_id": "ow-cogwheels-Drakkam",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1555001053"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "ow-cogwheels-Drakkam"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "merchants/ow-cogwheels-Drakkam",
+  "removed_entries": {},
+  "source_name": "OW Cogwheels (Drakkam)",
+  "version": "1.2.5"
+}

@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "1c14a7c67fb23d676ceb4022bbcff24f39b27a3d66b985ae6bad95eb6d49295e",
+  "mod_id": "Shared_SilverOre_Tisogno",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "white-and-cold/shared_production_silver_bars/[Shared] Silver Ore",
+  "removed_entries": {},
+  "source_name": "Silver Ore",
+  "version": "1.1"
+}

@@ -1,0 +1,21 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": null,
+  "mod_id": "Taludas_sharedproduct_almonds",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_inactive_duplicate",
+  "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit return-to-the-orient/shared_products/Taludas_sharedproduct_almonds",
+  "regions": {},
+  "relpath": "noblesse-oblige/sharedproduct_almonds_taludas",
+  "removed_entries": {},
+  "source_name": "sharedproduct_almonds (Taludas)",
+  "version": "1.2"
+}

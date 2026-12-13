@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "69ac07b66da1aa9087439e79794168c9e43f87a0390898a6fd3521c9c2b8cfb6",
+  "mod_id": "Visitors15Minutes",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "visitors-arrive-every-15-minutes",
+  "removed_entries": {},
+  "source_name": "Visitors arrive every 15 minutes",
+  "version": "1.0.0"
+}

@@ -1,0 +1,74 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "ffef01f554845c44a98d81d64b33a60b403a0fe4876095bc6265e57f79303181",
+  "mod_id": "Steam_Carriage_horai",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "2142000009"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Steam_Carriage_horai"
+    },
+    {
+      "affected_guids": [
+        "2142000009"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='4751']",
+      "type": "addnextsibling",
+      "unit_id": "Steam_Carriage_horai"
+    },
+    {
+      "affected_guids": [
+        "2142000009"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='4751']",
+      "type": "addnextsibling",
+      "unit_id": "Steam_Carriage_horai"
+    },
+    {
+      "affected_guids": [
+        "2142000010"
+      ],
+      "asset_collection_projection": true,
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Assets[Asset/Values/Standard/GUID='130248']",
+      "selector_anchor_guids": [
+        "130248"
+      ],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "Steam_Carriage_horai"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "ornamental-ford-model-t-horai-version",
+  "removed_entries": {},
+  "source_name": "Ford Model T Horai version",
+  "version": "1.0"
+}

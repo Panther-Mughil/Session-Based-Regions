@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "b888c470ffa82b73ffe1871041f8a3c6b345d94028db7f819bd8a41457c02ce4",
+  "mod_id": "AIEnterSessionsAfterHuman_Serp",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "ai-enter-sessions-after-human-asks-settle-serp",
+  "removed_entries": {},
+  "source_name": "AI Enters Sessions After Human, Asks Permission (Serp)",
+  "version": "1.021"
+}

@@ -1,0 +1,46 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [
+        "1404423065"
+      ],
+      "condition": "@1999005249",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "advanced_cattle_farm_kurila"
+    }
+  ],
+  "content_hash": "9890dc0a9da3dff1a6e1e04bdf3b7e9dbb2a7300ee79c185abe8683f7c1dc08f",
+  "mod_id": "advanced_cattle_farm_kurila",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1404423065"
+      ],
+      "condition": "@1999005249",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "advanced_cattle_farm_kurila"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "production-works-kurila/advanced_cattle_farm_kurila",
+  "removed_entries": {},
+  "source_name": "Advanced Cattle Farm (Kurila)",
+  "version": "1.6.5"
+}

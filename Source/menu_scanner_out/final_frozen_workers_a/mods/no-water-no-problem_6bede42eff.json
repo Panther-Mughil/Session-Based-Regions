@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "1722a8877d4238bca9f9a5294cd34776ea4f63454058802e5726f46f45771d84",
+  "mod_id": "glacialpigeon69_no_water_no_problem",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "no-water-no-problem",
+  "removed_entries": {},
+  "source_name": "No Water No Problem",
+  "version": "1.0.0"
+}

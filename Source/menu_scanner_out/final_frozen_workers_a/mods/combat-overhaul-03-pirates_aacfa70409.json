@@ -1,0 +1,165 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "b3e47d087dbf165036458a7e80cc5649dee3c50f91e0452d0c4f0dd628892650",
+  "mod_id": "[Gameplay] 03 Combat Overhaul Pirates  ",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "6800020"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "[Gameplay] 03 Combat Overhaul Pirates  "
+    },
+    {
+      "affected_guids": [
+        "6799962"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "[Gameplay] 03 Combat Overhaul Pirates  "
+    },
+    {
+      "affected_guids": [
+        "6799973"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "[Gameplay] 03 Combat Overhaul Pirates  "
+    },
+    {
+      "affected_guids": [
+        "6799967"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "[Gameplay] 03 Combat Overhaul Pirates  "
+    },
+    {
+      "affected_guids": [
+        "6799966"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "[Gameplay] 03 Combat Overhaul Pirates  "
+    },
+    {
+      "affected_guids": [
+        "6799965"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "[Gameplay] 03 Combat Overhaul Pirates  "
+    },
+    {
+      "affected_guids": [
+        "6799998"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "[Gameplay] 03 Combat Overhaul Pirates  "
+    },
+    {
+      "affected_guids": [
+        "6799999"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "[Gameplay] 03 Combat Overhaul Pirates  "
+    },
+    {
+      "affected_guids": [
+        "6799987"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "[Gameplay] 03 Combat Overhaul Pirates  "
+    },
+    {
+      "affected_guids": [
+        "6799997"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "[Gameplay] 03 Combat Overhaul Pirates  "
+    },
+    {
+      "affected_guids": [
+        "6799969"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "[Gameplay] 03 Combat Overhaul Pirates  "
+    },
+    {
+      "affected_guids": [
+        "6799996"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "[Gameplay] 03 Combat Overhaul Pirates  "
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "combat-overhaul-03-pirates",
+  "removed_entries": {},
+  "source_name": "03 Combat Overhaul Pirates",
+  "version": "17.2.1.7"
+}

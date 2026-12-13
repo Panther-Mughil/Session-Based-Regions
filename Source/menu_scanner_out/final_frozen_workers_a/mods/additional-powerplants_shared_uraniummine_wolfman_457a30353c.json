@@ -1,0 +1,177 @@
+{
+  "category_paths": {
+    "Colony01:2141010105": [
+      [
+        "25000194"
+      ],
+      [
+        "500949"
+      ]
+    ],
+    "Moderate:2141010104": [
+      [
+        "25000192"
+      ],
+      [
+        "500943"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Colony01": {
+        "added": [
+          "2141010105"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Moderate": {
+        "added": [
+          "2141010104"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [
+        "2141010104"
+      ],
+      "condition": "!#Different powerplants",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "uraniummine"
+    },
+    {
+      "affected_guids": [
+        "2141010105"
+      ],
+      "condition": "!#Different powerplants",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "uraniummine"
+    },
+    {
+      "affected_guids": [
+        "2141010104"
+      ],
+      "condition": "#Different powerplants !@2141010110",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "uraniummine"
+    },
+    {
+      "affected_guids": [
+        "2141010105"
+      ],
+      "condition": "#Different powerplants !@2141010111",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "uraniummine"
+    }
+  ],
+  "content_hash": "6803350d60dd040d5e36c69e1b3b8f3edd419be6cb6dcfac44ffec5334fbbfd9",
+  "mod_id": "uraniummine",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "2141010104",
+        "2141010105"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "uraniummine"
+    },
+    {
+      "affected_guids": [
+        "2141010104"
+      ],
+      "condition": "!#Different powerplants",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "uraniummine"
+    },
+    {
+      "affected_guids": [
+        "2141010105"
+      ],
+      "condition": "!#Different powerplants",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "uraniummine"
+    },
+    {
+      "affected_guids": [
+        "2141010104"
+      ],
+      "condition": "#Different powerplants !@2141010110",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "uraniummine"
+    },
+    {
+      "affected_guids": [
+        "2141010105"
+      ],
+      "condition": "#Different powerplants !@2141010111",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "uraniummine"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "2141010104": "data/config/export/main/asset/assets.xml",
+    "2141010105": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Colony01": [
+      "2141010105"
+    ],
+    "Moderate": [
+      "2141010104"
+    ]
+  },
+  "relpath": "additional-powerplants/shared_uraniummine_wolfman",
+  "removed_entries": {},
+  "source_name": "uraniummine",
+  "version": "1.0.0"
+}

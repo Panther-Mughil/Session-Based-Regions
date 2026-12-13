@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "aa8e368409f2852e51a6f64740f5e96bbe34fa9a003bed6051e31f8b71599fec",
+  "mod_id": "Shared_Pongal",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "india-prods/[Product] Shared_Pongal",
+  "removed_entries": {},
+  "source_name": "Shared_Pongal",
+  "version": "1.0"
+}

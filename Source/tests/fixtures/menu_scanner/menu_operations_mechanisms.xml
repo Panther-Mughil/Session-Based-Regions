@@ -1,0 +1,18 @@
+<ModOps>
+  <Asset>
+    <Template>ConstructionCategory</Template>
+    <Values><Standard><GUID>721</GUID><Name>New Submenu</Name></Standard>
+      <ConstructionCategory><BuildingList><Item><Building>730</Building></Item></BuildingList></ConstructionCategory>
+    </Values>
+  </Asset>
+  <ModOp Type="add" GUID="25000035" Path="Values/ConstructionMenu/RegionMenu">
+    <Mod3><BuildMode><Category>720</Category></BuildMode></Mod3>
+  </ModOp>
+  <ModOp Type="add" GUID="700" Path="Values/ConstructionCategory/BuildingList">
+    <Item><Building>721</Building></Item>
+  </ModOp>
+  <ModOp Type="remove" GUID="700" Path="Values/ConstructionCategory/BuildingList/Item[Building='702']" />
+  <ModOp Type="add" GUID="721" Path="Values/ConstructionCategory/BuildingList">
+    <Item><Building>702</Building></Item>
+  </ModOp>
+</ModOps>

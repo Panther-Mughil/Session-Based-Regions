@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "b6a14ed0b0412ee096f4f52a792a64e0df4cc13c0335821052bc67c4e259148b",
+  "mod_id": "Shared_Masala_Chai",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "india-prods/[Product] Shared_Masala_Chai",
+  "removed_entries": {},
+  "source_name": "Shared_Masala_Chai",
+  "version": "1.0"
+}

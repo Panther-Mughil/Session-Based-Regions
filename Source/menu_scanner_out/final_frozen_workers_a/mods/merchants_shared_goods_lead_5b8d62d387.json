@@ -1,0 +1,21 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": null,
+  "mod_id": "shared_goods_lead",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_inactive_duplicate",
+  "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit military-attention-logistics-and-population/shared_goods_lead",
+  "regions": {},
+  "relpath": "merchants/shared_goods_lead",
+  "removed_entries": {},
+  "source_name": "Lead",
+  "version": "1.5"
+}

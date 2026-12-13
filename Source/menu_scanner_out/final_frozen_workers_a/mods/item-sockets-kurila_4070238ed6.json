@@ -1,0 +1,302 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [],
+      "condition": "@1500010100",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "item_sockets_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "//Values[../Template='Multimine']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 42087,
+      "path": "//Values[../Template='Multimine']",
+      "type": "merge",
+      "unit_id": "item_sockets_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1446010",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "item_sockets_kurila"
+    }
+  ],
+  "content_hash": "f19ffb14ac6af419839f1650003624f9f0e76b6ff2f194412d569ea021da62b5",
+  "mod_id": "item_sockets_kurila",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 684,
+      "path": "//Values[../Template='GuildhouseItem' or ../Template='HarborOfficeItem' or ../Template='TownhallItem']/ItemEffect",
+      "type": "merge",
+      "unit_id": "item_sockets_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 42087,
+      "path": "//Values[../Template='RepairCrane' or ../Template='DocklandModuleRepair']",
+      "type": "merge",
+      "unit_id": "item_sockets_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 42087,
+      "path": "//Values[../Template='HarborBuildingAttacker']",
+      "type": "merge",
+      "unit_id": "item_sockets_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "item_sockets_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 42087,
+      "path": "//Values[../Template='PublicServiceBuilding' or ../Template='PublicServiceBuildingWithMusicInfluencer' or ../Template='PublicServiceBuildingWithBus']",
+      "type": "merge",
+      "unit_id": "item_sockets_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "item_sockets_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 42087,
+      "path": "//Values[../Template='Market']",
+      "type": "merge",
+      "unit_id": "item_sockets_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500010100",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "item_sockets_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 42087,
+      "path": "//Values[../Template='VisitorPier' or ../Template='VisitorPierColony']",
+      "type": "merge",
+      "unit_id": "item_sockets_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 42087,
+      "path": "//Values[../Template='CityInstitutionBuilding' or ../Template='CityInstitutionBuildingAdvanced' or ../Template='CityInstitutionBuilding_Africa' or ../Template='CityInstitutionBuildingHeated']",
+      "type": "merge",
+      "unit_id": "item_sockets_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 42087,
+      "path": "//Values[../Template='CityInstitutionBuildingHeated']",
+      "type": "merge",
+      "unit_id": "item_sockets_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 42087,
+      "path": "//Values[../Template='PostBoxBuildingWithDepot' or ../Template='PostBoxBuildingWithPublicService']",
+      "type": "merge",
+      "unit_id": "item_sockets_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 42087,
+      "path": "//Values[../Template='PowerplantBuilding']",
+      "type": "merge",
+      "unit_id": "item_sockets_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "//Values[../Template='Multimine']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 42087,
+      "path": "//Values[../Template='Multimine']",
+      "type": "merge",
+      "unit_id": "item_sockets_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 42087,
+      "path": "//Values[../Template='SlotFactoryBuilding7'and not(Slot/SlotType='Clay')]",
+      "type": "merge",
+      "unit_id": "item_sockets_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 42087,
+      "path": "//Values[../Template='SlotFactoryBuilding7_Arctic']",
+      "type": "merge",
+      "unit_id": "item_sockets_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 42087,
+      "path": "//Values[../Template='SlotFactoryBuilding7'and Slot/SlotType='River']",
+      "type": "merge",
+      "unit_id": "item_sockets_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 42087,
+      "path": "//Values[../Template='IrrigationPropagationSource']",
+      "type": "merge",
+      "unit_id": "item_sockets_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 42087,
+      "path": "//Values[../Template='Heater_Arctic']",
+      "type": "merge",
+      "unit_id": "item_sockets_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 42087,
+      "path": "//Values[../Template='Shipyard' or ../Template='Monument_with_Shipyard']",
+      "type": "merge",
+      "unit_id": "item_sockets_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 42087,
+      "path": "//Values[../Template='AirshipPlatformPostModule']",
+      "type": "merge",
+      "unit_id": "item_sockets_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 42087,
+      "path": "//Values[../Template='HarborWarehouse7']",
+      "type": "merge",
+      "unit_id": "item_sockets_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 42087,
+      "path": "//Values[../Template='Mall']",
+      "type": "merge",
+      "unit_id": "item_sockets_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 42087,
+      "path": "//Values[../Template='Restaurant']",
+      "type": "merge",
+      "unit_id": "item_sockets_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1446010",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "item_sockets_kurila"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "item-sockets-kurila",
+  "removed_entries": {},
+  "source_name": "Item Sockets (Kurila)",
+  "version": "1.7.1"
+}

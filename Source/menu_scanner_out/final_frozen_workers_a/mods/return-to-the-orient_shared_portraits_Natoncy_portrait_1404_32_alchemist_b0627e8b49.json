@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "7dfdee4b8e6ee24dfd3409cebc357d4abac907791866183a0366e8935e29b89b",
+  "mod_id": "natoncy_player_portrait_1404_32_alchemist",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "return-to-the-orient/shared_portraits/Natoncy_portrait_1404_32_alchemist",
+  "removed_entries": {},
+  "source_name": "Player Portrait 1404: Alchemist",
+  "version": "1.0.0"
+}

@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "1b0cec93f9562a71a2dcd0f36bb62a68629b20fe186565534f2f9dfc26ea2f86",
+  "mod_id": "[Gameplay] Instant Item Transfer Time",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "instant-item-transfer",
+  "removed_entries": {},
+  "source_name": "Instant Item Transfer Time",
+  "version": "1"
+}

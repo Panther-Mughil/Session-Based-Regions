@@ -1,0 +1,106 @@
+{
+  "category_paths": {
+    "Africa:2023052510": [
+      [
+        "114553"
+      ],
+      [
+        "119024"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Africa": {
+        "added": [
+          "2023052510"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [],
+  "content_hash": "ae1f6a148ea6081a190405ff6fc489412e894bcc2b83e93843761189b3f6355d",
+  "mod_id": "Pet_Needs_For_Residents",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "2023071403"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Pet_Needs_For_Residents"
+    },
+    {
+      "affected_guids": [
+        "2023052510"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='114563']",
+      "type": "addnextsibling",
+      "unit_id": "Pet_Needs_For_Residents"
+    },
+    {
+      "affected_guids": [
+        "2023052510"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='117714']",
+      "type": "addnextsibling",
+      "unit_id": "Pet_Needs_For_Residents"
+    },
+    {
+      "affected_guids": [
+        "2023052500"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Pet_Needs_For_Residents"
+    },
+    {
+      "affected_guids": [
+        "2023052600"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Pet_Needs_For_Residents"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "2023052510": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Africa": [
+      "2023052510"
+    ]
+  },
+  "relpath": "pet-needs-for-residents",
+  "removed_entries": {},
+  "source_name": "Pet Needs For Residents",
+  "version": "1.5"
+}

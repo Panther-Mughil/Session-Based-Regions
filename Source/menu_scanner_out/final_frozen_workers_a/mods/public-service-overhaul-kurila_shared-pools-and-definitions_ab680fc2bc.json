@@ -1,0 +1,21 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": null,
+  "mod_id": "shared-pools-and-definitions",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_inactive_duplicate",
+  "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit work-horse-stables/[Shared] Pools and Definitions",
+  "regions": {},
+  "relpath": "public-service-overhaul-kurila/shared-pools-and-definitions",
+  "removed_entries": {},
+  "source_name": "Pools and Definitions",
+  "version": "10.13"
+}

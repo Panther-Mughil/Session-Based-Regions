@@ -1,0 +1,101 @@
+{
+  "category_paths": {
+    "Colony01:1400201001": [
+      [
+        "25000194",
+        "501008"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Colony01": {
+        "added": [
+          "1400201001"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [
+        "1400201001"
+      ],
+      "condition": "!#military_attention",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Intetsch_BBNW"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#military_attention",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Building",
+      "type": "merge",
+      "unit_id": "Intetsch_BBNW"
+    }
+  ],
+  "content_hash": "db1864240d5017056b4abbf2dab6906f70e3bc42b9d8bc13a3f9eea6617cb8d6",
+  "mod_id": "Intetsch_BBNW",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1400201001"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Intetsch_BBNW"
+    },
+    {
+      "affected_guids": [
+        "1400201001"
+      ],
+      "condition": "!#military_attention",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Intetsch_BBNW"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#military_attention",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Building",
+      "type": "merge",
+      "unit_id": "Intetsch_BBNW"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "1400201001": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Colony01": [
+      "1400201001"
+    ]
+  },
+  "relpath": "big-betty-in-new-world",
+  "removed_entries": {},
+  "source_name": "Big Betty New World",
+  "version": "1.0"
+}

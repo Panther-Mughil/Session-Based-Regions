@@ -1,0 +1,115 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "410c8143bebe9e31d007303eb2a4c4e80900cf82df64fa22942bc86f4423acb8",
+  "mod_id": "skin-new-town-halls-jakob",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1500011220",
+        "1500011221"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/guildhouse.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "skin-new-town-halls-jakob"
+    },
+    {
+      "affected_guids": [
+        "194018",
+        "1500010024",
+        "1500010025",
+        "1500010026",
+        "1500010027",
+        "1500010028"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "skin-new-town-halls-jakob"
+    },
+    {
+      "affected_guids": [
+        "1500010021",
+        "1500010022",
+        "1500010023",
+        "1500010054",
+        "1500010055",
+        "1500010056",
+        "1500010057"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "skin-new-town-halls-jakob"
+    },
+    {
+      "affected_guids": [
+        "1500010051",
+        "1500010052",
+        "1500010053"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "skin-new-town-halls-jakob"
+    },
+    {
+      "affected_guids": [
+        "1500011140",
+        "1500011141",
+        "1500011142",
+        "1500011143",
+        "1500011144",
+        "1500011145"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "skin-new-town-halls-jakob"
+    },
+    {
+      "affected_guids": [
+        "1500010021",
+        "1500010024",
+        "1500010050",
+        "1500010051"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "skin-new-town-halls-jakob"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "city-variations/skin-new-town-halls-jakob",
+  "removed_entries": {},
+  "source_name": "New Town Halls (Jakob)",
+  "version": "2.1.7"
+}

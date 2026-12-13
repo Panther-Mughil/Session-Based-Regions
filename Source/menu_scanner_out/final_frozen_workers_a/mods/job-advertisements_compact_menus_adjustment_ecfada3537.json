@@ -1,0 +1,187 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Colony01": {
+        "added": [],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [
+          {
+            "guid": "1500301744",
+            "parents_added": [
+              "1500010934"
+            ],
+            "parents_removed": []
+          },
+          {
+            "guid": "1500301839",
+            "parents_added": [
+              "1500010934"
+            ],
+            "parents_removed": []
+          },
+          {
+            "guid": "1500301899",
+            "parents_added": [
+              "1500010934"
+            ],
+            "parents_removed": []
+          }
+        ],
+        "removed": []
+      },
+      "Moderate": {
+        "added": [],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [
+          {
+            "guid": "1500301584",
+            "parents_added": [
+              "1500010931"
+            ],
+            "parents_removed": []
+          },
+          {
+            "guid": "1500301809",
+            "parents_added": [
+              "1500010931"
+            ],
+            "parents_removed": []
+          },
+          {
+            "guid": "1500301894",
+            "parents_added": [
+              "1500010931"
+            ],
+            "parents_removed": []
+          }
+        ],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [
+        "1500301584",
+        "1500301809",
+        "1500301894"
+      ],
+      "condition": "#jakob_compact_menus",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "compact_menus_adjustment_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500301744",
+        "1500301839",
+        "1500301899"
+      ],
+      "condition": "#jakob_compact_menus",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "compact_menus_adjustment_kurila"
+    }
+  ],
+  "content_hash": "bd552bfde3e1df9433bcbbee9570baec4c374f2d482a9c59a3e95ef59a5427d5",
+  "mod_id": "compact_menus_adjustment_kurila",
+  "moved_entries": {
+    "Colony01": [
+      {
+        "guid": "1500301744",
+        "parents_added": [
+          "1500010934"
+        ],
+        "parents_removed": []
+      },
+      {
+        "guid": "1500301839",
+        "parents_added": [
+          "1500010934"
+        ],
+        "parents_removed": []
+      },
+      {
+        "guid": "1500301899",
+        "parents_added": [
+          "1500010934"
+        ],
+        "parents_removed": []
+      }
+    ],
+    "Moderate": [
+      {
+        "guid": "1500301584",
+        "parents_added": [
+          "1500010931"
+        ],
+        "parents_removed": []
+      },
+      {
+        "guid": "1500301809",
+        "parents_added": [
+          "1500010931"
+        ],
+        "parents_removed": []
+      },
+      {
+        "guid": "1500301894",
+        "parents_added": [
+          "1500010931"
+        ],
+        "parents_removed": []
+      }
+    ]
+  },
+  "operations": [
+    {
+      "affected_guids": [
+        "1500301584",
+        "1500301809",
+        "1500301894"
+      ],
+      "condition": "#jakob_compact_menus",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "compact_menus_adjustment_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500301744",
+        "1500301839",
+        "1500301899"
+      ],
+      "condition": "#jakob_compact_menus",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "compact_menus_adjustment_kurila"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {},
+  "regions": {
+    "Colony01": [],
+    "Moderate": []
+  },
+  "relpath": "job-advertisements/compact_menus_adjustment",
+  "removed_entries": {},
+  "source_name": "Compact Menus Adjustment (Kurila)",
+  "version": "1.0"
+}

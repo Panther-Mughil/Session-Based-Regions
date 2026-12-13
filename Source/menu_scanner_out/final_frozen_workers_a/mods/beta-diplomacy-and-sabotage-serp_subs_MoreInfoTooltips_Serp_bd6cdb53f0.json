@@ -1,0 +1,21 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": null,
+  "mod_id": "MoreInfoTooltipsNew_Serp",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_inactive_duplicate",
+  "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit merchants/MoreInfoTooltipsNew_Serp",
+  "regions": {},
+  "relpath": "beta-diplomacy-and-sabotage-serp/subs/MoreInfoTooltips (Serp)",
+  "removed_entries": {},
+  "source_name": "MoreInfoTooltips (Serp)",
+  "version": "1.0051"
+}

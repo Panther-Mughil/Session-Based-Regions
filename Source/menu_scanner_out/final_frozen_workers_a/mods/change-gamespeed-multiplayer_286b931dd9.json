@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "40f9871e9329e520dff7a860bfab00fa6961c6591ce04cfc6fb08bc10fcafffa",
+  "mod_id": "Change GameSpeed",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "change-gamespeed-multiplayer",
+  "removed_entries": {},
+  "source_name": "Change GameSpeed in Multiplayer",
+  "version": "1.0"
+}

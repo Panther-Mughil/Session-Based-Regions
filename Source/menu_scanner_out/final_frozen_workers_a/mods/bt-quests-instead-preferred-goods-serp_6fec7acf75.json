@@ -1,0 +1,996 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [],
+      "condition": "//Values[Standard/GUID='1500003623']/PlayerCounterContextPool/Contexts/Item",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Archibald.include.xml",
+      "matches": 1,
+      "path": "/Values/QuestPool/Quests",
+      "type": "add",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": "//Values[Standard/GUID='1500003632']/PlayerCounterContextPool/Contexts/Item",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Archibald.include.xml",
+      "matches": 1,
+      "path": "/Values/QuestPool/Quests",
+      "type": "add",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": "//Values[Standard/GUID='1500003625']/PlayerCounterContextPool/Contexts/Item",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Kahina.include.xml",
+      "matches": 1,
+      "path": "/Values/QuestPool/Quests",
+      "type": "add",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": "//Values[Standard/GUID='1500003634']/PlayerCounterContextPool/Contexts/Item",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Kahina.include.xml",
+      "matches": 1,
+      "path": "/Values/QuestPool/Quests",
+      "type": "add",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": "//Values[Standard/GUID='1500003624']/PlayerCounterContextPool/Contexts/Item",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Eli.include.xml",
+      "matches": 1,
+      "path": "/Values/QuestPool/Quests",
+      "type": "add",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": "//Values[Standard/GUID='1500003633']/PlayerCounterContextPool/Contexts/Item",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Eli.include.xml",
+      "matches": 1,
+      "path": "/Values/QuestPool/Quests",
+      "type": "add",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": "//Values[Standard/GUID='1500003626']/PlayerCounterContextPool/Contexts/Item",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Harlow.include.xml",
+      "matches": 1,
+      "path": "/Values/QuestPool/Quests",
+      "type": "add",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": "//Values[Standard/GUID='1500003635']/PlayerCounterContextPool/Contexts/Item",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Harlow.include.xml",
+      "matches": 1,
+      "path": "/Values/QuestPool/Quests",
+      "type": "add",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": "//Values[Standard/GUID='1500003629']/PlayerCounterContextPool/Contexts/Item",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Nate.include.xml",
+      "matches": 1,
+      "path": "/Values/QuestPool/Quests",
+      "type": "add",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": "//Values[Standard/GUID='1500003638']/PlayerCounterContextPool/Contexts/Item",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Nate.include.xml",
+      "matches": 1,
+      "path": "/Values/QuestPool/Quests",
+      "type": "add",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NateInOldWorld_Serp /Values/Quest/QuestSessionDependencies/Item[SessionOrRegion='110934']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Nate.include.xml",
+      "matches": 1,
+      "path": "/Values/Quest/QuestSessionDependencies/Item[SessionOrRegion='110934']/SessionOrRegion",
+      "type": "replace",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NateInOldWorld_Serp /Values/Quest/QuestHints/Item[Text='110934']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Nate.include.xml",
+      "matches": 3,
+      "path": "/Values/Quest/QuestHints/Item[Text='110934']/Text",
+      "type": "replace",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NateInOldWorld_Serp /Values/Objectives/WinConditions/Item/Objective/Values/ConditionPlayerCounter[CounterScopeContext='110934']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Nate.include.xml",
+      "matches": 8,
+      "path": "/Values/Objectives/WinConditions/Item/Objective/Values/ConditionPlayerCounter[CounterScopeContext='110934']/CounterScopeContext",
+      "type": "replace",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": "//Values[Standard/GUID='1500003627']/PlayerCounterContextPool/Contexts/Item",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Sarmento.include.xml",
+      "matches": 1,
+      "path": "/Values/QuestPool/Quests",
+      "type": "add",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": "//Values[Standard/GUID='1500003636']/PlayerCounterContextPool/Contexts/Item",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Sarmento.include.xml",
+      "matches": 1,
+      "path": "/Values/QuestPool/Quests",
+      "type": "add",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": "//Values[Standard/GUID='1500003628']/PlayerCounterContextPool/Contexts/Item",
+      "conditional": true,
+      "file": "data/config/export/main/asset/LaFortune.include.xml",
+      "matches": 1,
+      "path": "/Values/QuestPool/Quests",
+      "type": "add",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": "//Values[Standard/GUID='1500003637']/PlayerCounterContextPool/Contexts/Item",
+      "conditional": true,
+      "file": "data/config/export/main/asset/LaFortune.include.xml",
+      "matches": 1,
+      "path": "/Values/QuestPool/Quests",
+      "type": "add",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": "//Values[Standard/GUID='1500003631']/PlayerCounterContextPool/Contexts/Item",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Ketema.include.xml",
+      "matches": 1,
+      "path": "/Values/QuestPool/Quests",
+      "type": "add",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": "//Values[Standard/GUID='1500003640']/PlayerCounterContextPool/Contexts/Item",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Ketema.include.xml",
+      "matches": 1,
+      "path": "/Values/QuestPool/Quests",
+      "type": "add",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": "//Values[Standard/GUID='1500003630']/PlayerCounterContextPool/Contexts/Item",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Inuit.include.xml",
+      "matches": 1,
+      "path": "/Values/QuestPool/Quests",
+      "type": "add",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": "//Values[Standard/GUID='1500003639']/PlayerCounterContextPool/Contexts/Item",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Inuit.include.xml",
+      "matches": 1,
+      "path": "/Values/QuestPool/Quests",
+      "type": "add",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    }
+  ],
+  "content_hash": "c83c56e8f99cefd1267a476b61658d44e94e937af3087a26baa872e1dac7fcd0",
+  "mod_id": "QuestsInsteadPreferred_Serp",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1500003505",
+        "1500003595"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500003515"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Archibald.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500003506"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Archibald.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": "//Values[Standard/GUID='1500003623']/PlayerCounterContextPool/Contexts/Item",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Archibald.include.xml",
+      "matches": 1,
+      "path": "/Values/QuestPool/Quests",
+      "type": "add",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": "//Values[Standard/GUID='1500003632']/PlayerCounterContextPool/Contexts/Item",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Archibald.include.xml",
+      "matches": 1,
+      "path": "/Values/QuestPool/Quests",
+      "type": "add",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500003540",
+        "1500003541",
+        "1500003542",
+        "1500003543"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Archibald.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500003517"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Kahina.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500003507"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Kahina.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": "//Values[Standard/GUID='1500003625']/PlayerCounterContextPool/Contexts/Item",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Kahina.include.xml",
+      "matches": 1,
+      "path": "/Values/QuestPool/Quests",
+      "type": "add",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": "//Values[Standard/GUID='1500003634']/PlayerCounterContextPool/Contexts/Item",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Kahina.include.xml",
+      "matches": 1,
+      "path": "/Values/QuestPool/Quests",
+      "type": "add",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500003544",
+        "1500003545",
+        "1500003546",
+        "1500003547"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Kahina.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500003516"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Eli.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500003508"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Eli.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": "//Values[Standard/GUID='1500003624']/PlayerCounterContextPool/Contexts/Item",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Eli.include.xml",
+      "matches": 1,
+      "path": "/Values/QuestPool/Quests",
+      "type": "add",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": "//Values[Standard/GUID='1500003633']/PlayerCounterContextPool/Contexts/Item",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Eli.include.xml",
+      "matches": 1,
+      "path": "/Values/QuestPool/Quests",
+      "type": "add",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500003548",
+        "1500003549",
+        "1500003550",
+        "1500003551"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Eli.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500003520"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Harlow.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500003509"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Harlow.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": "//Values[Standard/GUID='1500003626']/PlayerCounterContextPool/Contexts/Item",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Harlow.include.xml",
+      "matches": 1,
+      "path": "/Values/QuestPool/Quests",
+      "type": "add",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": "//Values[Standard/GUID='1500003635']/PlayerCounterContextPool/Contexts/Item",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Harlow.include.xml",
+      "matches": 1,
+      "path": "/Values/QuestPool/Quests",
+      "type": "add",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500003552",
+        "1500003553",
+        "1500003554",
+        "1500003555"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Harlow.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500003519"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Nate.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500003510"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Nate.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": "//Values[Standard/GUID='1500003629']/PlayerCounterContextPool/Contexts/Item",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Nate.include.xml",
+      "matches": 1,
+      "path": "/Values/QuestPool/Quests",
+      "type": "add",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": "//Values[Standard/GUID='1500003638']/PlayerCounterContextPool/Contexts/Item",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Nate.include.xml",
+      "matches": 1,
+      "path": "/Values/QuestPool/Quests",
+      "type": "add",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500003556",
+        "1500003557",
+        "1500003558",
+        "1500003559"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Nate.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NateInOldWorld_Serp /Values/Quest/QuestSessionDependencies/Item[SessionOrRegion='110934']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Nate.include.xml",
+      "matches": 1,
+      "path": "/Values/Quest/QuestSessionDependencies/Item[SessionOrRegion='110934']/SessionOrRegion",
+      "type": "replace",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NateInOldWorld_Serp /Values/Quest/QuestHints/Item[Text='110934']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Nate.include.xml",
+      "matches": 3,
+      "path": "/Values/Quest/QuestHints/Item[Text='110934']/Text",
+      "type": "replace",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NateInOldWorld_Serp /Values/Objectives/WinConditions/Item/Objective/Values/ConditionPlayerCounter[CounterScopeContext='110934']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Nate.include.xml",
+      "matches": 8,
+      "path": "/Values/Objectives/WinConditions/Item/Objective/Values/ConditionPlayerCounter[CounterScopeContext='110934']/CounterScopeContext",
+      "type": "replace",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500003518"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Sarmento.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500003511"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Sarmento.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": "//Values[Standard/GUID='1500003627']/PlayerCounterContextPool/Contexts/Item",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Sarmento.include.xml",
+      "matches": 1,
+      "path": "/Values/QuestPool/Quests",
+      "type": "add",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": "//Values[Standard/GUID='1500003636']/PlayerCounterContextPool/Contexts/Item",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Sarmento.include.xml",
+      "matches": 1,
+      "path": "/Values/QuestPool/Quests",
+      "type": "add",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500003560",
+        "1500003561",
+        "1500003562",
+        "1500003563"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Sarmento.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500003521"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/LaFortune.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500003512"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/LaFortune.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": "//Values[Standard/GUID='1500003628']/PlayerCounterContextPool/Contexts/Item",
+      "conditional": true,
+      "file": "data/config/export/main/asset/LaFortune.include.xml",
+      "matches": 1,
+      "path": "/Values/QuestPool/Quests",
+      "type": "add",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": "//Values[Standard/GUID='1500003637']/PlayerCounterContextPool/Contexts/Item",
+      "conditional": true,
+      "file": "data/config/export/main/asset/LaFortune.include.xml",
+      "matches": 1,
+      "path": "/Values/QuestPool/Quests",
+      "type": "add",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500003564",
+        "1500003565",
+        "1500003566",
+        "1500003567"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/LaFortune.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500003523"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Ketema.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500003513"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Ketema.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": "//Values[Standard/GUID='1500003631']/PlayerCounterContextPool/Contexts/Item",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Ketema.include.xml",
+      "matches": 1,
+      "path": "/Values/QuestPool/Quests",
+      "type": "add",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": "//Values[Standard/GUID='1500003640']/PlayerCounterContextPool/Contexts/Item",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Ketema.include.xml",
+      "matches": 1,
+      "path": "/Values/QuestPool/Quests",
+      "type": "add",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500003568",
+        "1500003569",
+        "1500003570",
+        "1500003571"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Ketema.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500003522"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Inuit.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500003514"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Inuit.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": "//Values[Standard/GUID='1500003630']/PlayerCounterContextPool/Contexts/Item",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Inuit.include.xml",
+      "matches": 1,
+      "path": "/Values/QuestPool/Quests",
+      "type": "add",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": "//Values[Standard/GUID='1500003639']/PlayerCounterContextPool/Contexts/Item",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Inuit.include.xml",
+      "matches": 1,
+      "path": "/Values/QuestPool/Quests",
+      "type": "add",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500003572",
+        "1500003573",
+        "1500003574",
+        "1500003575"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Inuit.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500003596"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Moderate_Archibald.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500003524",
+        "1500003525",
+        "1500003660",
+        "1500003661",
+        "1500003662",
+        "1500003663",
+        "1500003664",
+        "1500003665"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Moderate_Archibald.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500003597"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/America_Sarmento.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500003528",
+        "1500003529",
+        "1500003674",
+        "1500003675",
+        "1500003676",
+        "1500003677",
+        "1500003678",
+        "1500003679"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/America_Sarmento.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500003598"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Africa_Ketema.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500003530",
+        "1500003531",
+        "1500003680",
+        "1500003681",
+        "1500003682",
+        "1500003683",
+        "1500003684",
+        "1500003685"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Africa_Ketema.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500003599"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Arctic_Inuit.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500003532",
+        "1500003533",
+        "1500003686",
+        "1500003687",
+        "1500003688",
+        "1500003689",
+        "1500003690",
+        "1500003691"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Arctic_Inuit.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500003594"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/GlobalBuys.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500003526",
+        "1500003527",
+        "1500003672",
+        "1500003673"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/GlobalBuys.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500003666",
+        "1500003667"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/GlobalBuys.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500003668",
+        "1500003669"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/GlobalBuys.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500003670",
+        "1500003671"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/GlobalBuys.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "QuestsInsteadPreferred_Serp"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "bt-quests-instead-preferred-goods-serp",
+  "removed_entries": {},
+  "source_name": "BT Quests Instead Preferred Goods (Serp)",
+  "version": "1.0127"
+}

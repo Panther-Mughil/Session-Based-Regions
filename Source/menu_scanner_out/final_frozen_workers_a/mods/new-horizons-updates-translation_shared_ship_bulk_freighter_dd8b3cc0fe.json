@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "48e57ad66127807684a3df9d216e45360387d8ec2bdd267167a53f4402f2da05",
+  "mod_id": "shared_ship_bulk_freighter",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "new-horizons-updates-translation/shared_ship_bulk_freighter",
+  "removed_entries": {},
+  "source_name": "Bulk Freighter",
+  "version": "1.1"
+}

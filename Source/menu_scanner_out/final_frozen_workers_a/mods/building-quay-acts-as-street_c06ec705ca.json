@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "891943cca142b43028b75780dc46563e3a478fda85cd736d2b224b52efd34bd5",
+  "mod_id": "LePheel_Quay_to_Street",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "building-quay-acts-as-street",
+  "removed_entries": {},
+  "source_name": "Quay acts as Street",
+  "version": "1.0.1"
+}

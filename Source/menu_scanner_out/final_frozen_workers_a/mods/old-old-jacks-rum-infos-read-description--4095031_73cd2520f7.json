@@ -1,0 +1,21 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": null,
+  "mod_id": "Old_Jacks_Rum",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_inactive_duplicate",
+  "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit old-old-jacks-rum-infos-read-description",
+  "regions": {},
+  "relpath": "old-old-jacks-rum-infos-read-description--4095031",
+  "removed_entries": {},
+  "source_name": "Old Jacks Rum",
+  "version": "1.1"
+}

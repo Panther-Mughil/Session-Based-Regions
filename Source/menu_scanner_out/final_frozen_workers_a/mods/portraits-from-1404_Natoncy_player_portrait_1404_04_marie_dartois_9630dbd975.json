@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "ea878cbb6e93c76703d1d12c93ee1f57aab7ef1f4478b52609202854c9249de4",
+  "mod_id": "natoncy_player_portrait_1404_04_marie_dartois",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "portraits-from-1404/Natoncy_player_portrait_1404_04_marie_dartois",
+  "removed_entries": {},
+  "source_name": "Player Portrait 1404: Marie d'Artois",
+  "version": "1.0.0"
+}

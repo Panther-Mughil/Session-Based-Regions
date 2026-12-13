@@ -1,0 +1,21 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": null,
+  "mod_id": "shared_spice_mill_kurila",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_inactive_duplicate",
+  "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit the-low-cost-mods-2-a-world-of-flavours/shared_spice_mill_kurila",
+  "regions": {},
+  "relpath": "extended-enbesa-kurila/shared_spice_mill_kurila",
+  "removed_entries": {},
+  "source_name": "Spice Mill (Kurila)",
+  "version": "1.1"
+}

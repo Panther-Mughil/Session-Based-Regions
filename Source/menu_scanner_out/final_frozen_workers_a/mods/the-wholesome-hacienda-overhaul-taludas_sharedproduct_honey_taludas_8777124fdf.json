@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "81ee736793a1486c349d67549da756fe6a32668a2edc8e1a52da7326e81e8d13",
+  "mod_id": "Taludas_sharedproduct_honey",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "the-wholesome-hacienda-overhaul-taludas/sharedproduct_honey_taludas",
+  "removed_entries": {},
+  "source_name": "sharedproduct_honey (Taludas)",
+  "version": "1.1"
+}

@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "ee52e04bea6337ffef566136f2f8fa25e33308f82f65f2fa0ad148f92f53ba48",
+  "mod_id": "AI Recolour",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "ai-recolour",
+  "removed_entries": {},
+  "source_name": "AI Recolour",
+  "version": "1"
+}

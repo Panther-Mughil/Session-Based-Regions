@@ -1,0 +1,304 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [
+        "1500302134",
+        "1500302135",
+        "1500302136",
+        "1500302137",
+        "1500302148",
+        "1500302149",
+        "1500302153",
+        "1500302154"
+      ],
+      "condition": "!#cloth_works_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "wool_mill_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302136",
+        "1500302137",
+        "1500302153",
+        "1500302154"
+      ],
+      "condition": "!#cloth_works_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 3,
+      "path": "/Values/ItemEffectTargetPool/EffectTargetGUIDs",
+      "type": "add",
+      "unit_id": "wool_mill_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302134",
+        "1500302135"
+      ],
+      "condition": "!#cloth_works_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 3,
+      "path": "/Values/ItemEffectTargetPool/EffectTargetGUIDs",
+      "type": "add",
+      "unit_id": "wool_mill_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302140",
+        "1500302141"
+      ],
+      "condition": "!#cloth_works_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "wool_mill_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302141"
+      ],
+      "condition": "!#cloth_works_kurila #shared-pools-and-definitions",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 3,
+      "path": "/Values/ItemEffectTargetPool/EffectTargetGUIDs",
+      "type": "add",
+      "unit_id": "wool_mill_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302140"
+      ],
+      "condition": "!#cloth_works_kurila #shared-pools-and-definitions",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 3,
+      "path": "/Values/ItemEffectTargetPool/EffectTargetGUIDs",
+      "type": "add",
+      "unit_id": "wool_mill_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302142"
+      ],
+      "condition": "!#cloth_works_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "wool_mill_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302142"
+      ],
+      "condition": "!#cloth_works_kurila #shared-pools-and-definitions",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 3,
+      "path": "/Values/ItemEffectTargetPool/EffectTargetGUIDs",
+      "type": "add",
+      "unit_id": "wool_mill_kurila"
+    },
+    {
+      "affected_guids": [
+        "1010343",
+        "1500302123",
+        "1500302124",
+        "1500302158",
+        "1500302159"
+      ],
+      "condition": "!#cloth_works_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "wool_mill_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302125",
+        "1500302126",
+        "1500302127",
+        "1500302128",
+        "1500302129",
+        "1500302152"
+      ],
+      "condition": "!#cloth_works_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "wool_mill_kurila"
+    }
+  ],
+  "content_hash": "a39cefc5a72db14ac78f496911ecceba5f2cc68a3f23a4c77afdf763b42eeae3",
+  "mod_id": "wool_mill_kurila",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1500302134",
+        "1500302135",
+        "1500302136",
+        "1500302137",
+        "1500302148",
+        "1500302149",
+        "1500302153",
+        "1500302154"
+      ],
+      "condition": "!#cloth_works_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "wool_mill_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302136",
+        "1500302137",
+        "1500302153",
+        "1500302154"
+      ],
+      "condition": "!#cloth_works_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 3,
+      "path": "/Values/ItemEffectTargetPool/EffectTargetGUIDs",
+      "type": "add",
+      "unit_id": "wool_mill_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302134",
+        "1500302135"
+      ],
+      "condition": "!#cloth_works_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 3,
+      "path": "/Values/ItemEffectTargetPool/EffectTargetGUIDs",
+      "type": "add",
+      "unit_id": "wool_mill_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302140",
+        "1500302141"
+      ],
+      "condition": "!#cloth_works_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "wool_mill_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302141"
+      ],
+      "condition": "!#cloth_works_kurila #shared-pools-and-definitions",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 3,
+      "path": "/Values/ItemEffectTargetPool/EffectTargetGUIDs",
+      "type": "add",
+      "unit_id": "wool_mill_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302140"
+      ],
+      "condition": "!#cloth_works_kurila #shared-pools-and-definitions",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 3,
+      "path": "/Values/ItemEffectTargetPool/EffectTargetGUIDs",
+      "type": "add",
+      "unit_id": "wool_mill_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302142"
+      ],
+      "condition": "!#cloth_works_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "wool_mill_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302142"
+      ],
+      "condition": "!#cloth_works_kurila #shared-pools-and-definitions",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 3,
+      "path": "/Values/ItemEffectTargetPool/EffectTargetGUIDs",
+      "type": "add",
+      "unit_id": "wool_mill_kurila"
+    },
+    {
+      "affected_guids": [
+        "1010343",
+        "1500302123",
+        "1500302124",
+        "1500302158",
+        "1500302159"
+      ],
+      "condition": "!#cloth_works_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "wool_mill_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302125",
+        "1500302126",
+        "1500302127",
+        "1500302128",
+        "1500302129",
+        "1500302152"
+      ],
+      "condition": "!#cloth_works_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "wool_mill_kurila"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "merchants/wool_mill_kurila",
+  "removed_entries": {},
+  "source_name": "wool_mill_kurila",
+  "version": "0"
+}

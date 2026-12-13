@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "226a6e32bedbc23cc5fa7c733b3c4f8ca80f5238cc5193b9d77f42f619af8155",
+  "mod_id": "khobs_scrap_trading_pirates",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "scrap-trading/scrap_trading_by_pirates",
+  "removed_entries": {},
+  "source_name": "Scrap Trading by Pirates",
+  "version": "1.0"
+}

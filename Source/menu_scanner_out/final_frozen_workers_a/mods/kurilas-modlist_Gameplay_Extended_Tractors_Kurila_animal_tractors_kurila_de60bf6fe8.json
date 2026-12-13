@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "576c0cb5b405c69f321358c71bfb6dc40dec071965061a6478d5b8d58d7749de",
+  "mod_id": "animal_tractors_kurila",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "kurilas-modlist/[Gameplay] Extended Tractors (Kurila)/animal_tractors_kurila",
+  "removed_entries": {},
+  "source_name": "Animal Tractors (Kurila)",
+  "version": "1.7"
+}

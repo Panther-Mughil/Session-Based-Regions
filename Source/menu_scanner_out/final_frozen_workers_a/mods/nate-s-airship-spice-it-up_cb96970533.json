@@ -1,0 +1,34 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "76fe7821b8163a02de6ca99146be3cb309a3a22ab8ad71967eebbbece48ca8df",
+  "mod_id": "Spice_Airship",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "901999",
+        "1440136001"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_Airship"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "nate-s-airship-spice-it-up",
+  "removed_entries": {},
+  "source_name": "Nate's Airship",
+  "version": "1.1.2"
+}
