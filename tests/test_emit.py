@@ -643,7 +643,7 @@ class EmitTest(unittest.TestCase):
         self.assertIn("local function population_count(level)", apply)
         self.assertIn("catchup=", apply)
         self.assertIn("catchup_src=", apply)
-        self.assertIn("ts.Unlock.SetUnlockNet, row.item", apply)
+        self.assertIn("unlock_if_locked(row.item)", apply)
         # Every candidate getter is pcall-wrapped and the order is explicit.
         for candidate in ('"area"', '"areapop"', '"areamanager"',
                           '"globalarea"', '"economy"', '"selection"'):
@@ -655,7 +655,7 @@ class EmitTest(unittest.TestCase):
         normal = apply.split('if mode == "normal" then', 1)[1].split(
             "\nelse\n", 1)[0]
         self.assertIn("catchup_src", normal)
-        self.assertIn("SetUnlockNet, row.item", normal)
+        self.assertIn("unlock_if_locked(row.item)", normal)
         creative = apply.split('if mode == "normal" then', 1)[1].split(
             "\nelse\n", 1)[1]
         self.assertNotIn("catchup_src = cached.source", creative)
@@ -692,7 +692,7 @@ class EmitTest(unittest.TestCase):
         # Normal mode unlocks it directly, the same path as forced content.
         normal = apply.split('if mode == "normal" then', 1)[1].split(
             "\nelse\n", 1)[0]
-        self.assertIn("pcall(ts.Unlock.SetUnlockNet, always_items[i])", normal)
+        self.assertIn("unlock_if_locked(always_items[i])", normal)
         # The apply log reports the three counts separately.
         self.assertIn('"always=" .. tostring(always_count)', apply)
         self.assertIn('"forced=" .. tostring(forced_count)', apply)
@@ -831,7 +831,7 @@ class EmitTest(unittest.TestCase):
             apply)
         # The creative branch still force-unlocks every session item and the
         # hide-set relock still runs last, so a creative re-fire re-applies.
-        self.assertIn("pcall(ts.Unlock.SetUnlockNet, items[i])", apply)
+        self.assertIn("unlock_if_locked(items[i])", apply)
         self.assertIn("-- Relock the hide set last, as today.", apply)
 
     def test_apply_marker_signature_covers_session_count_and_mode(self):
@@ -977,7 +977,7 @@ class EmitTest(unittest.TestCase):
         self.assertIn("items[#items + 1] = progression_items[i]", creative)
         self.assertIn("items[#items + 1] = always_items[i]", creative)
         self.assertIn("items[#items + 1] = forced_items[i]", creative)
-        self.assertIn("pcall(ts.Unlock.SetUnlockNet, items[i])", creative)
+        self.assertIn("unlock_if_locked(items[i])", creative)
         # The log reports true/false/unknown, not the internal mode word.
         self.assertIn('"creative=" .. creative_log', apply)
         self.assertIn("creative_log = tostring(creative)", apply)
@@ -1122,7 +1122,8 @@ class EmitTest(unittest.TestCase):
         restore = self.plan().outputs["data/script/sbr_restore.lua"]
         # Trigger collection is guarded, so the chain's own trigger is never
         # collected or registered for the player.
-        self.assertIn("if not never[ITEMS[i]] then", restore)
+        self.assertIn("if not never[ITEMS[i]] and locked_now[ITEMS[i]] then",
+                      restore)
         self.assertIn(
             "        local ok, t = pcall("
             "ts.ToolOneDataHelper.GetUnlockTriggerForAsset, ITEMS[i])", restore)
@@ -1153,8 +1154,8 @@ class EmitTest(unittest.TestCase):
             "-- Never-unlock items stay locked", 1)[0]
         self.assertIn(
             "        if ok then okc = okc + 1 else note_fail(g, err) end", loop)
-        self.assertIn("pcall(ts.Unlock.SetUnlockNet, g)", loop)
-        self.assertNotIn("pcall(ts.Unlock.SetUnlockNet, ITEMS[i])", loop)
+        self.assertIn("unlock_if_locked(g)", loop)
+        self.assertNotIn("unlock_if_locked(ITEMS[i])", loop)
         self.assertIn(
             "pcall(ts.Unlock.SetRelockNet, NEVER_UNLOCK[i])", creative)
         self.assertIn(

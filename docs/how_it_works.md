@@ -16,7 +16,7 @@ Each participant's snapshot key hashes the participant ID, a random save ID, gam
 
 During the Enclave stay, SBR records hide-set items it observes unlocked as `earned_inside` before relocking them. On departure it restores those items alongside the entry snapshot. Items SBR unlocked itself are excluded, as are `NEVER_UNLOCK` and Enclave content items.
 
-The first apply pass also writes a bounded, read-only API inventory to `logs/sbr_ts_dump.txt`; the named save/session getters are probed separately. The probe does not call other APIs.
+The first apply pass also writes a bounded, read-only API inventory to `logs/sbr_ts_dump.txt`; the named save/session getters are probed separately. Probe calls are protected and run after snapshot capture and relocking, so optional diagnostics cannot block core session work. Restore runs once per arrival, only sends unlock writes for items currently locked, and writes a bounded watch log (maximum 2 MB).
 
 SBR-21 re-hides a watch list of host menu entries that vanilla triggers can unlock or unhide after session entry. The list is generated from the host hide set and vanilla trigger data. Lua checks the list periodically (at most every 10 seconds between full relock passes) and relocks only entries that have become visible, with changes recorded in the SBR log.
 

@@ -133,7 +133,7 @@ class SnapshotTest(unittest.TestCase):
             "snapshot_archive_stale(participant_key(), snap_token)")
         self.assertLess(
             guard_at,
-            self.restore.index("SetUnlockNet, ALWAYS_UNLOCKED[i]"))
+            self.restore.index("unlock_if_locked(ALWAYS_UNLOCKED[i])"))
         self.assertLess(
             guard_at,
             self.restore.index("SetRelockNet, NEVER_UNLOCK[i]"))
@@ -198,6 +198,186 @@ class SnapshotTest(unittest.TestCase):
         for name, text in self.scripts.items():
             self.assertIn("watch_transfering_tag()", text, name)
             self.assertIn("transfering=", text, name)
+
+    def test_probes_guarded_and_after_core(self):
+        # Addendum §7: every diagnostic call site inside pcall, done
+        # flags set before the call, probes after capture+relock.
+        apply = self.apply
+        self.assertIn("pcall(ts_dump_probe)", apply)
+        self.assertIn("math.min(#keys, 64)", apply)
+        self.assertNotIn('table.concat(keys, ",", 1, 64)', apply)
+        # Dump runs after the snapshot write and the hide relock.
+        self.assertLess(apply.index("snapshot_write(participant_key()"),
+                        apply.index("pcall(ts_dump_probe)"))
+        self.assertLess(apply.index("pcall(watch_apply, sid_num, mode)"),
+                        apply.index("pcall(ts_dump_probe)"))
+        # Watch writes in apply/restore helpers are pcall'd.
+        for name, text in self.scripts.items():
+            self.assertNotIn("\n        watch_write(ctx,", text, name)
+            self.assertNotIn("\n        watch_write(ctx, \"restore:settle\"",
+                             text, name)
+
+    @unittest.skipUnless(shutil.which("lua"), "requires Lua")
+    def test_probe_error_apply_still_captures(self):
+        # Addendum: a raising dump getter (table with 3 keys, userdata)
+        # must not stop apply: capture, relock and the sbr_apply log
+        # line all still happen.
+        with tempfile.TemporaryDirectory(
+                dir=str(WORKSPACE_ROOT / "Scratch")) as tmp:
+            src = Path(tmp)
+            (src / "logs").mkdir(parents=True, exist_ok=True)
+            for name, text in self.scripts.items():
+                (src / f"sbr_{name}.lua").write_text(text, encoding="utf-8")
+            harness = r"""
+local flags = {}
+local sid, now, creative = 2001202000, 1000, false
+local maxpop = {[15000003]=500,[15000005]=624,[15000006]=300}
+local env = {
+    io=io, os={time=function() return now end, date=function() return "mock" end,
+        remove=os.remove, rename=os.rename, execute=os.execute},
+    session={getSessionGUID=function() return sid end},
+    ts={Participants={GetGetCurrentParticipantID=function() return 0 end},
+        GameSetup={GetIsCreativeMode=function() return creative end,
+                   GetRandomSeed=function() return 111 end,
+                   GetCompanyName=function() return "AlphaCo" end},
+        Economy={GetMaxReachedPopulationCount=function(g) return maxpop[g] or 0 end,
+                 GetPopulationCount=function(g) return 60 end},
+        ToolOneDataHelper={GetUnlockTriggerForAsset=function(g) return 0 end},
+        Conditions={RegisterTriggerForCurrentParticipant=function() end},
+        GetSavegame=function() return {a=1,b=2,c=3} end,
+        GetSavegameFetcher=function() error("boom") end,
+        GetSessionTransfer=function() return io.stdout end,
+        SessionTransfer={GetIsTransfering=function() return false end},
+        Unlock={SetUnlockNet=function(g) flags[g]=true end,
+                SetRelockNet=function(g) flags[g]=false end,
+                GetIsUnlocked=function(g) return flags[g] end}}}
+setmetatable(env,{__index=_G})
+local ROOT = ROOT_LUA
+local function run(script,t)
+    now=t
+    assert(loadfile(ROOT.."/sbr_"..script..".lua","t",env))()
+end
+flags[101274]=true flags[101275]=true flags[101257]=true flags[101258]=true
+sid=180025 run("apply",998)
+flags[101274]=true flags[101275]=true flags[101257]=true flags[101258]=true
+sid=2001202000 run("apply",1000)
+assert(flags[101274]==false, "entry relocked despite probe error")
+local p=io.popen('ls logs/sbr_snapshot_0_*.txt 2>/dev/null')
+local first=nil for line in p:lines() do if not line:find("index",1,true) then first=line end end p:close()
+assert(first, "snapshot captured despite probe error")
+local lg=""
+local f=io.open("logs/sbr.log","r") if f then lg=f:read("*a") f:close() end
+assert(lg:find("branch=apply",1,true), "sbr_apply log line written")
+local dump=""
+local df=io.open("logs/sbr_ts_dump.txt","r") if df then dump=df:read("*a") df:close() end
+assert(dump:find("call ts.GetSavegame%(%)",1,false), "dump ran")
+print("PROBE-ERROR PASS")
+""".replace("ROOT_LUA", repr(str(src)))
+            result = subprocess.run(
+                ["lua", "-"], input=harness, text=True,
+                capture_output=True, timeout=30, cwd=str(src))
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn("PROBE-ERROR PASS", result.stdout)
+
+    @unittest.skipUnless(shutil.which("lua"), "requires Lua")
+    def test_getter_failure_still_writes_marker(self):
+        # Hotfix §3.1: company/seed getters fail -> note=, failed stays
+        # 0, and the run-once restore marker is still written.
+        with tempfile.TemporaryDirectory(
+                dir=str(WORKSPACE_ROOT / "Scratch")) as tmp:
+            src = Path(tmp)
+            (src / "logs").mkdir(parents=True, exist_ok=True)
+            for name, text in self.scripts.items():
+                (src / f"sbr_{name}.lua").write_text(text, encoding="utf-8")
+            harness = r"""
+local flags = {}
+local sid, now, creative = 180025, 2000, false
+local env = {
+    io=io, os={time=function() return now end, date=function() return "mock" end,
+        remove=os.remove, rename=os.rename, execute=os.execute},
+    session={getSessionGUID=function() return sid end},
+    ts={Participants={GetGetCurrentParticipantID=function() return 0 end},
+        GameSetup={GetIsCreativeMode=function() return creative end,
+                   GetRandomSeed=function() error("no seed") end,
+                   GetCompanyName=function() error("no company") end},
+        Economy={GetMaxReachedPopulationCount=function() return 624 end,
+                 GetPopulationCount=function() return 60 end},
+        ToolOneDataHelper={GetUnlockTriggerForAsset=function() return 0 end},
+        Conditions={RegisterTriggerForCurrentParticipant=function() end},
+        Unlock={SetUnlockNet=function(g) flags[g]=true end,
+                SetRelockNet=function(g) flags[g]=false end,
+                GetIsUnlocked=function(g) return flags[g] end}}}
+setmetatable(env,{__index=_G})
+local ROOT = ROOT_LUA
+local function run(script,t)
+    now=t
+    assert(loadfile(ROOT.."/sbr_"..script..".lua","t",env))()
+end
+run("restore",2000)
+local f=io.open("logs/sbr_restore.restore","r")
+assert(f, "marker written despite getter failures")
+f:close()
+local lg=""
+local lf=io.open("logs/sbr.log","r") if lf then lg=lf:read("*a") lf:close() end
+assert(lg:find("failed=0",1,true), "failed stays 0: "..lg:sub(1,300))
+assert(lg:find("note=snapshot:fingerprint_company:unavailable",1,true),
+    "probe failure logged as note=")
+-- Second arrival pass: marker valid -> silent return, no re-run.
+run("restore",2060)
+print("MARKER PASS")
+""".replace("ROOT_LUA", repr(str(src)))
+            result = subprocess.run(
+                ["lua", "-"], input=harness, text=True,
+                capture_output=True, timeout=30, cwd=str(src))
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn("MARKER PASS", result.stdout)
+
+    @unittest.skipUnless(shutil.which("lua"), "requires Lua")
+    def test_watch_log_size_cap(self):
+        # Hotfix §3.4: the watch log never exceeds 2 MB.
+        with tempfile.TemporaryDirectory(
+                dir=str(WORKSPACE_ROOT / "Scratch")) as tmp:
+            src = Path(tmp)
+            (src / "logs").mkdir(parents=True, exist_ok=True)
+            for name, text in self.scripts.items():
+                (src / f"sbr_{name}.lua").write_text(text, encoding="utf-8")
+            harness = r"""
+local flags = {}
+local sid, now, creative = 2001202000, 1000, false
+local env = {
+    io=io, os={time=function() return now end, date=function() return "mock" end,
+        remove=os.remove, rename=os.rename, execute=os.execute},
+    session={getSessionGUID=function() return sid end},
+    ts={Participants={GetGetCurrentParticipantID=function() return 0 end},
+        GameSetup={GetIsCreativeMode=function() return creative end},
+        Economy={GetMaxReachedPopulationCount=function() return 0 end,
+                 GetPopulationCount=function() return 0 end},
+        ToolOneDataHelper={GetUnlockTriggerForAsset=function() return 0 end},
+        Conditions={RegisterTriggerForCurrentParticipant=function() end},
+        Unlock={SetUnlockNet=function(g) flags[g]=true end,
+                SetRelockNet=function(g) flags[g]=false end,
+                GetIsUnlocked=function(g) return flags[g] end}}}
+setmetatable(env,{__index=_G})
+local ROOT = ROOT_LUA
+local function run(script,t)
+    now=t
+    assert(loadfile(ROOT.."/sbr_"..script..".lua","t",env))()
+end
+-- Seed an over-cap watch log, then drive several apply passes.
+local f=assert(io.open("logs/sbr_watch.log","w"))
+f:write(string.rep("x", 2100000))
+f:close()
+for t=1000,1060,10 do run("apply",t) end
+local g=assert(io.open("logs/sbr_watch.log","r"))
+local data=g:read("*a") g:close()
+assert(#data <= 2097152, "watch log capped at 2 MB, got "..#data)
+print("WATCH-CAP PASS")
+""".replace("ROOT_LUA", repr(str(src)))
+            result = subprocess.run(
+                ["lua", "-"], input=harness, text=True,
+                capture_output=True, timeout=30, cwd=str(src))
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn("WATCH-CAP PASS", result.stdout)
 
     def test_snapshot_log_uses_present_flag_not_cleared_table(self):
         # The verify pass clears `snap` once every recorded GUID reads
@@ -461,7 +641,7 @@ local stale_path2=seed_stale(999002)
 -- Departure with sentinels unlocked (hide set not applied): stale.
 -- Clear the restore marker first (new departure), as the game does.
 os.remove("logs/sbr_restore.restore")
-flags[101257]=true flags[101258]=true
+flags[101257]=true flags[101258]=true flags[101274]=true
 sid=180025
 run("restore",3100)
 local stale2=""

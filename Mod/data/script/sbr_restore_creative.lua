@@ -331,9 +331,31 @@ local APPLY_MARKER = "logs/sbr_apply.restore"
 -- up): snapshot_read runs before the log block, and Lua locals must be
 -- declared before use in the chunk. The log block no longer defines them.
 local fails = {}
+local notes = {}
 
 local function note_fail(guid, err)
     fails[#fails + 1] = { guid, err }
+end
+
+-- Optional-probe findings (hotfix 153000): fingerprint parts, the
+-- travelling signal, the API dump. Logged as note=, NEVER fail=, and
+-- they never block the run-once restore marker.
+local function note_probe(guid, err)
+    notes[#notes + 1] = { guid, err }
+end
+
+-- Read-before-write unlock (hotfix §3.2): never SetUnlockNet an item
+-- that already reads unlocked -- that is what fires the duplicate
+-- "new building unlocked" notifications and the lag. Returns true when
+-- the item is unlocked at return (already was, or was just granted);
+-- false only on a failed read/write, which the caller fails as before.
+local function unlock_if_locked(g)
+    local ok, v = pcall(function() return ts.Unlock.GetIsUnlocked(g) end)
+    if ok and (v == true or v == 1) then return true end
+    if not ok then return false, v end
+    local wok, werr = pcall(ts.Unlock.SetUnlockNet, g)
+    if wok then return true end
+    return false, werr
 end
 
 -- Participant identity: the game company this client belongs to. A marker
@@ -474,10 +496,10 @@ local function snapshot_fingerprint()
     -- only apply's capture mints (saveid_ensure before capture).
     local seed, company = snapshot_seed_part(), snapshot_company_part()
     if seed == "na" then
-        note_fail("snapshot", "fingerprint_seed:unavailable")
+        note_probe("snapshot", "fingerprint_seed:unavailable")
     end
     if company == "na" then
-        note_fail("snapshot", "fingerprint_company:unavailable")
+        note_probe("snapshot", "fingerprint_company:unavailable")
     end
     local id = saveid_memory
     if id == nil then
@@ -874,6 +896,15 @@ local function gate_log(sid, branch, via, marker, items, okc, extra)
             break
         end
         parts[#parts + 1] = "fail=" .. tostring(fails[i][1]) .. ":" .. log_clean(fails[i][2])
+    end
+    -- Optional-probe findings ride as note= (hotfix): visible, never
+    -- counted in failed=, never blocking the marker.
+    for i = 1, #notes do
+        if i > 5 then
+            parts[#parts + 1] = "..."
+            break
+        end
+        parts[#parts + 1] = "note=" .. tostring(notes[i][1]) .. ":" .. log_clean(notes[i][2])
     end
     local line = table.concat(parts, " | ")
     log_rotate()
@@ -1362,16 +1393,19 @@ local function watch_write(ctx, phase, extra, plan, lookups)
             .. " | max=" .. watch_value(pcall(watch_peak, row[1]))
             .. " | current=" .. watch_value(pcall(watch_current, row[1]))
     end
-    -- SBR-3/SBR-4 probes: reads only (GetIsUnlocked). Ornament rows use
-    -- the ornament= key, pool rows the pool= key, so tomorrow's grep
-    -- splits the two questions cleanly. No write API is ever called.
-    for _, row in ipairs(watch_ornaments) do
-        local u = watch_value(pcall(watch_unlock, row[1]))
-        rows[#rows+1] = "ornament=" .. watch_label(row) .. " | unlocked=" .. u
-    end
-    for _, row in ipairs(watch_pool) do
-        local u = watch_value(pcall(watch_unlock, row[1]))
-        rows[#rows+1] = "pool=" .. watch_label(row) .. " | unlocked=" .. u
+    -- SBR-3/SBR-4 probes: reads only (GetIsUnlocked), at most once per
+    -- arrival (hotfix §3.4): only the first block of this visit carries
+    -- them; later blocks in the same visit skip the rows entirely.
+    if not ctx.probed then
+        ctx.probed = true
+        for _, row in ipairs(watch_ornaments) do
+            local u = watch_value(pcall(watch_unlock, row[1]))
+            rows[#rows+1] = "ornament=" .. watch_label(row) .. " | unlocked=" .. u
+        end
+        for _, row in ipairs(watch_pool) do
+            local u = watch_value(pcall(watch_unlock, row[1]))
+            rows[#rows+1] = "pool=" .. watch_label(row) .. " | unlocked=" .. u
+        end
     end
     local function body(prefix)
         return prefix .. " | " .. table.concat(rows, "\n" .. prefix .. " | ") .. "\n"
@@ -1383,19 +1417,42 @@ local function watch_write(ctx, phase, extra, plan, lookups)
     local header = phase .. " | at=" .. tostring(log_now() or ctx.now) .. " | " .. ctx.key
         .. " | utc=" .. log_stamp() .. (extra or "") .. "\n"
     local block = header .. body(phase)
-    -- Watch log keeps up to 2 MB before rotating (the main log still rotates
-    -- at LOGLIMIT): watch blocks are the sustained diagnostics, not the
-    -- one-line gate log, so they need the larger window.
+    -- Watch rotation that really caps (hotfix §3.4): the old check
+    -- read seek("end") on a file opened "r" -- when that returned nil
+    -- the rename never ran and the log grew to 8.6 MB. Now: size by
+    -- reading, rotate BEFORE append when size+block would pass 2 MB,
+    -- and if the rename refuses (backup exists), drop the backup and
+    -- retry; if still refused, truncate the live file instead of
+    -- growing past the cap.
     do
+        local size = 0
         local ok, f = pcall(function() return io.open(watch_file, "r") end)
         if ok and f then
-            local sok, size = pcall(function() return f:seek("end") end)
+            local rok, data = pcall(function() return f:read("*a") end)
             pcall(function() f:close() end)
-            if sok and type(size) == "number" and size >= 2097152 then
-                pcall(function()
+            if rok and type(data) == "string" then size = #data end
+        end
+        if size + #block > 2097152 then
+            local rotated = false
+            local rok = pcall(function()
+                local r, e = os.rename(watch_file, watch_backup)
+                if not r then error(tostring(e or "rename failed")) end
+                rotated = true
+            end)
+            if not rok or not rotated then
+                pcall(function() os.remove(watch_backup) end)
+                local rok2 = pcall(function()
                     local r, e = os.rename(watch_file, watch_backup)
                     if not r then error(tostring(e or "rename failed")) end
+                    rotated = true
                 end)
+                if not rok2 or not rotated then
+                    -- Last resort: truncate so the cap holds.
+                    pcall(function()
+                        local out = io.open(watch_file, "w")
+                        if out then out:close() end
+                    end)
+                end
             end
         end
     end
@@ -1463,7 +1520,7 @@ local function dump_getter(label, fn)
         end)
         if kok then
             table.sort(keys)
-            line = line .. " | keys=" .. table.concat(keys, ",", 1, 64)
+            line = line .. " | keys=" .. table.concat(keys, ",", 1, math.min(#keys, 64))
         end
     end
     return line
@@ -1547,7 +1604,7 @@ local function watch_restore(mode, items, never, content)
         local plan = {items={}, never=never, content={}}
         for _, g in ipairs(items) do plan.items[g] = true end
         for _, g in ipairs(content) do plan.content[g] = true end
-        watch_write(ctx, "restore:pre", extra, function(g, good, trigger)
+        pcall(watch_write, ctx, "restore:pre", extra, function(g, good, trigger)
             return watch_route(plan, mode, g, good, trigger)
         end)
     end
@@ -1557,8 +1614,8 @@ local function watch_restore(mode, items, never, content)
     -- on every 2 s reset; the watch copy mirrors that one observation.
     if ok and (flag == true or flag == 1) then
         if ctx.settle_seen ~= true then
-            watch_write(ctx, "restore:settle", extra .. " | source=flag")
-            ctx.settle_seen = true
+            ctx.settle_seen = true -- set before the call (addendum §7.2)
+            pcall(watch_write, ctx, "restore:settle", extra .. " | source=flag")
         end
         ctx.pending = false
     end
@@ -1570,8 +1627,8 @@ local function watch_repeat(ctx)
     -- logs once, then the arrival is settled. The 10 s gate is belt and the
     -- settle_seen flag is braces.
     if ctx and ctx.pending and ctx.settle_seen ~= true and watch_due(ctx, "restore:settle") then
-        watch_write(ctx, "restore:settle", " | source=first-marker-repeat")
-        ctx.settle_seen = true
+        ctx.settle_seen = true -- set before the call (addendum §7.2)
+        pcall(watch_write, ctx, "restore:settle", " | source=first-marker-repeat")
     end
     if ctx then ctx.pending = false end
 end
@@ -1583,10 +1640,10 @@ local SIG = marker_sig_of(#ITEMS)
 local never = {}
 for i = 1, #NEVER_UNLOCK do never[NEVER_UNLOCK[i]] = true end
 local _, watch_ctx = pcall(watch_restore, "creative", ITEMS, never, CONTENT_ITEMS)
-local transfering_tag = watch_transfering_tag()
+local transfering_tag = "transfering=deferred" -- read after the core pass
 
 for i = 1, #ALWAYS_UNLOCKED do
-    local ok, err = pcall(ts.Unlock.SetUnlockNet, ALWAYS_UNLOCKED[i])
+    local ok, err = unlock_if_locked(ALWAYS_UNLOCKED[i])
     if not ok then note_fail(ALWAYS_UNLOCKED[i], "keep_unlocked:" .. tostring(err)) end
 end
 
@@ -1629,7 +1686,7 @@ for i = 1, #ITEMS do
         -- locked for the player and relocked after the pass.
         never_skipped = never_skipped + 1
     else
-        local ok, err = pcall(ts.Unlock.SetUnlockNet, g)
+        local ok, err = unlock_if_locked(g)
         if ok then okc = okc + 1 else note_fail(g, err) end
     end
 end
@@ -1656,6 +1713,9 @@ if okc + never_skipped == #ITEMS and #fails == 0 then
     local now = marker_now()
     if now then marker_write(MARKER, SIG, now) end
 end
+
+-- Diagnostics last (addendum §7.3): travelling read after the core pass.
+transfering_tag = watch_transfering_tag()
 
 gate_log(sid, "creative", via_for(sid_num), "absent", #ITEMS, okc, {
     "skipped=" .. tostring(never_skipped),
