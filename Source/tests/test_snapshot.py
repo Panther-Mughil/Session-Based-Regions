@@ -1199,6 +1199,324 @@ print("REHIDE PASS")
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertIn("REHIDE PASS", result.stdout)
 
+    # ------------------------------------------------ brief 2026-12-14T234500 --
+
+    def test_portable_replace_and_housekeeping_notes(self):
+        # Brief fix 1 + fix 2 (static): one portable_replace local owns
+        # every rename; the stem sites call it; no housekeeping failure
+        # is a note_fail anymore (snapshot/archive/index/tries/log/
+        # marker-file). Core unlock/relock/API failures still note_fail.
+        for name, text in self.scripts.items():
+            self.assertEqual(text.count("local function portable_replace"), 1, name)
+            self.assertIn("if r then return true end", text, name)
+            self.assertIn("local rok = os.remove(dst)", text, name)
+            for stem in ("snapshot_write:", "snapshot_pending:",
+                         "snapshot_tries:", "snapshot_archive:",
+                         "snapshot_earned:", "snapshot_remove:",
+                         "snapshot_cap:", "snapshot_index:",
+                         "marker_write:", "marker_remove:"):
+                self.assertNotIn('note_fail(path, "%s' % stem, text, (name, stem))
+                self.assertNotIn('note_fail(oldest.path, "%s' % stem,
+                                 text, (name, stem))
+            for stem in ("snapshot_pending:", "snapshot_tries:",
+                         "snapshot_archive:", "snapshot_index:"):
+                # Index rides SNAPSHOT_INDEX, the rest ride `path`.
+                if stem == "snapshot_index:":
+                    self.assertIn(
+                        'note_probe(SNAPSHOT_INDEX, "snapshot_index:',
+                        text, (name, stem))
+                else:
+                    self.assertIn('note_probe(path, "%s' % stem,
+                                  text, (name, stem))
+            self.assertNotIn('note_fail(g, "no progression trigger")', text, name) \
+                if name == "restore" else None
+            # No direct os.rename outside portable_replace itself.
+            body = text.replace(
+                "local r = os.rename(src, dst)", "local r = RENAME_SRC")
+            body = body.replace(
+                "local r2 = os.rename(src, dst)", "local r2 = RENAME_SRC2")
+            self.assertNotIn("os.rename(", body, name)
+            # HARD RULE text travels with the latch.
+            self.assertIn("HARD RULE", text, name)
+            self.assertIn("depends ONLY on the unlock and relock", text, name)
+        # Apply keeps its core no-trigger failure; restore does not own it.
+        self.assertIn('note_fail(g, "no progression trigger")', self.apply)
+        # Archive removes the old .stale.txt before renaming onto it.
+        for name, text in self.scripts.items():
+            self.assertIn("os.remove(stale)", text, name)
+            self.assertLess(text.index("os.remove(stale)"),
+                            text.index("portable_replace(path, stale)"), name)
+
+    def test_verify_ordering_and_burst_guard(self):
+        # Brief fix 3 (static): verify precedes every relock of that
+        # entry; the mid-trip guard and the 10 s stamp gate the bursts.
+        apply = self.apply
+        verify_at = apply.index("snapshot_verify_pass(")
+        self.assertLess(verify_at, apply.index("rehide_pass(hide_items)"))
+        self.assertLess(verify_at, apply.index("SetRelockNet, hide_items[i]"))
+        self.assertIn("_vmid_trip", apply)
+        self.assertIn("logs/sbr_verify.stamp", apply)
+        self.assertIn("_vdone", apply)
+        restore = self.restore
+        self.assertLess(restore.index("snapshot_verify_pass("),
+                        restore.index("SetRelockNet, NEVER_UNLOCK[i]"))
+        self.assertLess(restore.index("snapshot_verify_pass("),
+                        restore.index("SetRelockNet, CONTENT_ITEMS[i]"))
+        self.assertIn("verify_done_this_tick", restore)
+        self.assertIn("logs/sbr_verify.stamp", restore)
+
+    @unittest.skipUnless(shutil.which("lua"), "requires Lua")
+    def test_windows_rename_snapshot_twice_archive_idle(self):
+        # Brief fix 4 leg (real IO under Windows rename semantics):
+        # two consecutive snapshot writes over an existing file, an
+        # archive over an existing .stale.txt, then a 10-minute idle
+        # stay in the New World -> exactly one restore and zero
+        # repeated unlocks. Windows rename is the DEFAULT here: the
+        # harness os.rename wrapper fails whenever the target exists.
+        with tempfile.TemporaryDirectory(
+                dir=str(WORKSPACE_ROOT / "Scratch")) as tmp:
+            src = Path(tmp)
+            (src / "logs").mkdir(parents=True, exist_ok=True)
+            for name, text in self.scripts.items():
+                (src / f"sbr_{name}.lua").write_text(text, encoding="utf-8")
+            harness = r"""
+local flags = {}
+local sid, now, creative = 2001202000, 1000, false
+math.randomseed(4242) -- deterministic save-ID draw (no wall-clock fallback)
+local maxpop = {[15000003]=500,[15000005]=624,[15000006]=300}
+-- Windows rename semantics (brief fix 4, DEFAULT): os.rename fails
+-- when the target exists. This wrapper is the only rename the scripts
+-- see in this leg; Linux-only proof is banned from now on.
+local function windows_rename(a, b)
+    local f = io.open(b, "r")
+    if f then f:close() return nil, "File exists", 17 end
+    return os.rename(a, b)
+end
+local unlock_calls = 0
+local env = {
+    io=io, os={time=function() return now end, date=function() return "mock" end,
+        remove=os.remove, rename=windows_rename, execute=os.execute},
+    session={getSessionGUID=function() return sid end},
+    ts={Participants={GetGetCurrentParticipantID=function() return 0 end},
+        GameSetup={GetIsCreativeMode=function() return creative end,
+                   GetRandomSeed=function() return 111 end,
+                   GetCompanyName=function() return "AlphaCo" end},
+        Economy={GetMaxReachedPopulationCount=function(g) return maxpop[g] or 0 end,
+                 GetPopulationCount=function(g) return 60 end},
+        ToolOneDataHelper={GetUnlockTriggerForAsset=function(g)
+            if g==101274 then return 130240 end
+            if g==101275 then return 130239 end
+            return 0 end},
+        Conditions={RegisterTriggerForCurrentParticipant=function() end},
+        Unlock={SetUnlockNet=function(g) unlock_calls = unlock_calls + 1 flags[g]=true end,
+                SetRelockNet=function(g) flags[g]=false end,
+                GetIsUnlocked=function(g) return flags[g] end}}}
+setmetatable(env,{__index=_G})
+local ROOT = ROOT_LUA
+local function run(script,t)
+    now=t
+    assert(loadfile(ROOT.."/sbr_"..script..".lua","t",env))()
+end
+local function read_file(p)
+    local f=io.open(p,"r") if not f then return nil end
+    local d=f:read("*a") f:close() return d
+end
+local function snap_path()
+    local p=io.popen('ls logs/sbr_snapshot_0_*.txt 2>/dev/null')
+    if not p then return nil end
+    local first=nil
+    for line in p:lines() do
+        if not line:find("index",1,true) and not line:find("%.stale",1,false)
+                and not line:find("%.tmp",1,false) then
+            if not first then first=line end
+        end
+    end
+    p:close()
+    return first
+end
+local function warm()
+    flags[101274]=true flags[101275]=true flags[1742100244]=true
+    flags[101258]=true flags[500908]=true flags[101257]=true
+end
+-- Entry 1: snapshot write #1 (no prior file -> plain rename succeeds).
+warm()
+sid=180025 run("apply",998)
+warm()
+sid=2001202000 run("apply",1000)
+local p1 = assert(snap_path(), "snapshot write 1 landed")
+local body1 = assert(read_file(p1), "snapshot 1 readable")
+assert(flags[101274]==false, "entry 1 relocked")
+-- Snapshot write #2 over the existing file (Windows rename must not
+-- fail the write: portable replace removes the target, renames again).
+-- Depart and re-enter: the second entry capture overwrites p1.
+sid=180025
+flags[101257]=false flags[101258]=false
+run("restore",1100)
+assert(flags[101274]==true and flags[1742100244]==true, "restore 1 handed back")
+warm()
+sid=180025 run("apply",1900)
+warm()
+sid=2001202000 run("apply",1950)
+local p2 = assert(snap_path(), "snapshot write 2 landed over existing file")
+local body2 = assert(read_file(p2), "snapshot 2 readable")
+assert(body2:find("^v1|",1,false), "snapshot 2 header intact")
+assert(flags[101274]==false, "entry 2 relocked")
+-- No temp litter from either write.
+local litter = read_file("logs") -- dir read is nil; use ls below
+local lp = io.popen('ls logs/*.tmp 2>/dev/null')
+local ntmp = 0
+if lp then for _ in lp:lines() do ntmp = ntmp + 1 end lp:close() end
+assert(ntmp == 0, "no .tmp litter after portable writes, got "..ntmp)
+-- Archive over an existing .stale.txt (brief fix 1): seed a stale
+-- sentinel file, then a restore-stale pass archives the live file
+-- onto it. The remove-then-rename must land the new archive.
+local stale_existing = p2:gsub("%.txt$", ".stale.txt")
+do
+    local sf = assert(io.open(stale_existing, "w"))
+    sf:write("OLD-STALE-SEED\n") sf:close()
+end
+warm()
+sid=180025
+flags[101257]=true flags[101258]=true flags[101274]=true
+run("restore",2100)
+local stale_after = read_file(stale_existing) or ""
+assert(stale_after ~= "" and stale_after ~= "OLD-STALE-SEED\n",
+    "archive replaced the old .stale.txt")
+assert(stale_after:find("v1|",1,false) or stale_after:find("999",1,true)
+    or stale_after:find("101274",1,true),
+    "archived body is the live snapshot, not the seed: "..stale_after:sub(1,80))
+-- Owner path + 10-minute idle (brief fix 4): depart to the New World
+-- once more (exactly one restore), then idle 600 s of 2 s passes.
+-- The marker must latch (housekeeping is note= only) so the idle
+-- passes do zero repeated unlocks and write no new restore lines.
+warm()
+sid=180025 run("apply",2900)
+warm()
+sid=2001202000 run("apply",2950)
+assert(flags[101274]==false, "owner-path entry relocked")
+sid=180025
+flags[101257]=false flags[101258]=false
+local unlocks_before = unlock_calls
+run("restore",3000)
+assert(flags[101274]==true and flags[101275]==true
+       and flags[1742100244]==true, "owner path: items back after departure")
+local unlocks_one = unlock_calls - unlocks_before
+local log_after_one = read_file("logs/sbr.log") or ""
+local function count_branch(log, branch)
+    local n = 0
+    for _ in log:gmatch("branch="..branch.." |") do n = n + 1 end
+    return n
+end
+local restores_one = count_branch(log_after_one, "restore")
+assert(unlocks_one > 0, "exactly one working restore ran")
+-- Idle: 300 passes x 2 s = 10 minutes in the New World.
+for t = 3002, 3600, 2 do run("restore", t) end
+local log_idle = read_file("logs/sbr.log") or ""
+assert(count_branch(log_idle, "restore") == restores_one,
+    "idle produced exactly one restore (got "..count_branch(log_idle,"restore")
+    .." want "..restores_one..")")
+local repeated = unlock_calls - unlocks_before - unlocks_one
+assert(repeated == 0, "zero repeated unlocks during idle, got "..repeated)
+assert(flags[101274]==true, "items stay back through the idle")
+print("WINDOWS-RENAME PASS unlocks_one="..unlocks_one.." restores="..restores_one)
+""".replace("ROOT_LUA", repr(str(src)))
+            result = subprocess.run(
+                ["lua", "-"], input=harness, text=True,
+                capture_output=True, timeout=60, cwd=str(src))
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn("WINDOWS-RENAME PASS", result.stdout)
+
+    @unittest.skipUnless(shutil.which("lua"), "requires Lua")
+    def test_marker_latch_depends_only_on_unlock_and_relock(self):
+        # HARD RULE test (brief fix 2): housekeeping failures (forced
+        # snapshot-write failure + getter failures) never hold the
+        # marker: failed= stays 0, failures are note=, and the marker
+        # latches. A genuine relock API failure DOES hold it (control).
+        with tempfile.TemporaryDirectory(
+                dir=str(WORKSPACE_ROOT / "Scratch")) as tmp:
+            src = Path(tmp)
+            (src / "logs").mkdir(parents=True, exist_ok=True)
+            for name, text in self.scripts.items():
+                (src / f"sbr_{name}.lua").write_text(text, encoding="utf-8")
+            harness = r"""
+local flags = {}
+local sid, now, creative = 180025, 2000, false
+local relock_broken = false
+local env = {
+    io=io, os={time=function() return now end, date=function() return "mock" end,
+        remove=os.remove, rename=os.rename, execute=os.execute},
+    session={getSessionGUID=function() return sid end},
+    ts={Participants={GetGetCurrentParticipantID=function() return 0 end},
+        GameSetup={GetIsCreativeMode=function() return creative end,
+                   GetRandomSeed=function() error("no seed") end,
+                   GetCompanyName=function() error("no company") end},
+        Economy={GetMaxReachedPopulationCount=function() return 624 end,
+                 GetPopulationCount=function() return 60 end},
+        ToolOneDataHelper={GetUnlockTriggerForAsset=function() return 0 end},
+        Conditions={RegisterTriggerForCurrentParticipant=function() end},
+        Unlock={SetUnlockNet=function(g) flags[g]=true end,
+                SetRelockNet=function(g)
+                    if relock_broken then error("relock boom") end
+                    flags[g]=false end,
+                GetIsUnlocked=function(g) return flags[g] end}}}
+setmetatable(env,{__index=_G})
+local ROOT = ROOT_LUA
+local function run(script,t)
+    now=t
+    assert(loadfile(ROOT.."/sbr_"..script..".lua","t",env))()
+end
+local function read_file(p)
+    local f=io.open(p,"r") if not f then return nil end
+    local d=f:read("*a") f:close() return d
+end
+local function count_branch(log, branch)
+    local n = 0
+    for _ in log:gmatch("branch="..branch.." |") do n = n + 1 end
+    return n
+end
+-- Force every snapshot write to fail (housekeeping): any path ending
+-- in a snapshot token is unwritable (temp open fails -> write fails).
+-- The core pass must still latch: snapshot failures are note= only.
+local real_open = io.open
+local function guarded_open(p, m)
+    if type(p) == "string" and p:find("sbr_snapshot_", 1, true)
+            and not p:find("index", 1, true) then
+        return nil, "snapshot write denied (test)"
+    end
+    return real_open(p, m)
+end
+env.io = setmetatable({open=guarded_open, popen=io.popen}, {__index=io})
+run("restore",2000)
+local f = io.open("logs/sbr_restore.restore","r")
+assert(f, "marker latched despite housekeeping snapshot failures")
+f:close()
+local lg = read_file("logs/sbr.log") or ""
+assert(lg:find("failed=0",1,true), "housekeeping never enters failed=: "..lg:sub(1,400))
+assert(lg:find("note=snapshot:fingerprint_company:unavailable",1,true),
+    "fingerprint failure is note=")
+assert(not lg:find("fail=snapshot:fingerprint_company",1,true),
+    "no fingerprint fail= anywhere: "..lg:sub(1,400))
+assert(not lg:find("fail=logs/sbr_snapshot",1,true),
+    "no snapshot fail= anywhere: "..lg:sub(1,400))
+-- Control: a REAL relock API failure still holds the latch.
+env.io = setmetatable({open=real_open, popen=io.popen}, {__index=io})
+os.remove("logs/sbr_restore.restore")
+relock_broken = true
+run("restore",2100)
+relock_broken = false
+local f2 = io.open("logs/sbr_restore.restore","r")
+local lg2 = read_file("logs/sbr.log") or ""
+assert(not f2, "genuine relock failure holds the marker (control)")
+if f2 then f2:close() end
+assert(lg2:find("failed=",1,true), "control pass logged its failure count")
+print("MARKER-LATCH PASS")
+""".replace("ROOT_LUA", repr(str(src)))
+            result = subprocess.run(
+                ["lua", "-"], input=harness, text=True,
+                capture_output=True, timeout=30, cwd=str(src))
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn("MARKER-LATCH PASS", result.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -330,6 +330,14 @@ local APPLY_MARKER = "logs/sbr_apply.restore"
 -- note_fail/participant_key live here (the log block's copies were moved
 -- up): snapshot_read runs before the log block, and Lua locals must be
 -- declared before use in the chunk. The log block no longer defines them.
+-- HARD RULE (brief 2026-12-14T234500): the run-once marker latch
+-- depends ONLY on the unlock and relock API results (the core failures
+-- in `fails`). Snapshot, archive, index, cursor, tries, log-rotation,
+-- marker-file and fingerprint failures are HOUSEKEEPING: they are
+-- logged as note= via note_probe, NEVER as fail=, and they can never
+-- hold the marker back. Pinned by test_marker_latch_depends_only_on_
+-- unlock_and_relock and the windows-rename harness leg in
+-- tests/test_snapshot.py.
 local fails = {}
 local notes = {}
 
@@ -337,11 +345,38 @@ local function note_fail(guid, err)
     fails[#fails + 1] = { guid, err }
 end
 
--- Optional-probe findings (hotfix 153000): fingerprint parts, the
--- travelling signal, the API dump. Logged as note=, NEVER fail=, and
--- they never block the run-once restore marker.
+-- Housekeeping and optional-probe findings: fingerprint parts, the
+-- travelling signal, snapshot/archive/index/tries/log file failures.
+-- Logged as note=, NEVER fail=, and they never block the run-once
+-- restore marker (HARD RULE above).
 local function note_probe(guid, err)
     notes[#notes + 1] = { guid, err }
+end
+
+-- Portable replace rename (brief 2026-12-14T234500 fix 1): Windows
+-- os.rename refuses to overwrite an existing target ("File exists"),
+-- Linux overwrites. Try rename; if it fails and the target exists,
+-- remove the target and rename again. Always remove the temp on the
+-- caller's fallback path. Defined in the early helpers so the index
+-- writer (also early) and every LOG_LUA/WATCH caller share one local.
+-- For the archive the old .stale.txt is removed before the rename
+-- onto it (see snapshot_archive_stale / the corrupt-archive path).
+local function portable_replace(src, dst)
+    local r = os.rename(src, dst)
+    if r then return true end
+    local exists = false
+    pcall(function()
+        local f = io.open(dst, "r")
+        if f then exists = true pcall(function() f:close() end) end
+    end)
+    if exists then
+        local rok = os.remove(dst)
+        if rok then
+            local r2 = os.rename(src, dst)
+            if r2 then return true end
+        end
+    end
+    return false
 end
 
 -- Read-before-write unlock (hotfix §3.2): never SetUnlockNet an item
@@ -749,13 +784,24 @@ local function snapshot_index_add(key, token)
         end
     end
     kept[#kept + 1] = ikey .. "|" .. token .. "|" .. tostring(now)
-    pcall(function()
-        local out = io.open(SNAPSHOT_INDEX, "w")
-        if out then
-            out:write(table.concat(kept, "\n") .. "\n")
-            out:close()
-        end
+    -- Brief fix 1: index through the portable replace (temp + rename,
+    -- remove-target retry, direct write last resort). Housekeeping:
+    -- a failure here is note= only (HARD RULE), never fail=.
+    local body = table.concat(kept, "\n") .. "\n"
+    local tmp = SNAPSHOT_INDEX .. ".tmp"
+    local ok, err = pcall(function()
+        local out = io.open(tmp, "w")
+        if not out then error("cannot open index temp") end
+        out:write(body)
+        out:close()
+        if portable_replace(tmp, SNAPSHOT_INDEX) then return end
+        local direct = io.open(SNAPSHOT_INDEX, "w")
+        if not direct then error("cannot open index for write") end
+        direct:write(body)
+        direct:close()
+        pcall(function() os.remove(tmp) end)
     end)
+    if not ok then note_probe(SNAPSHOT_INDEX, "snapshot_index:" .. tostring(err)) end
 end
 
 -- (SNAPSHOT_LUA_HELPERS_LATE follows: cap, spliced after LOG_LUA so
@@ -903,7 +949,7 @@ local function marker_write(path, sig, at)
         out:write("v2|" .. tostring(sig) .. "|" .. tostring(at) .. "\n")
         out:close()
     end)
-    if not ok then note_fail(path, "marker_write:" .. tostring(err)) end
+    if not ok then note_probe(path, "marker_write:" .. tostring(err)) end
 end
 
 -- Removing a marker must never latch a restore off. If the file cannot be
@@ -917,7 +963,7 @@ local function marker_remove(path)
         if not rok then error(tostring(rerr or "remove failed")) end
     end)
     if ok then return end
-    note_fail(path, "marker_remove:" .. tostring(err))
+    note_probe(path, "marker_remove:" .. tostring(err))
     marker_write(path, "invalidated", 0)
 end
 
@@ -929,24 +975,9 @@ local function log_rotate(path, backup)
     local sok, size = pcall(function() return f:seek("end") end)
     pcall(function() f:close() end)
     if not (sok and type(size) == "number" and size >= LOGLIMIT) then return end
-    -- Rename first. A successful rename is what replaces the old backup, so a
-    -- failed rename can never leave the log path missing.
-    local rok = pcall(function()
-        local r, e = os.rename(LOGFILE, LOGBACKUP)
-        if not r then error(tostring(e or "rename failed")) end
-    end)
-    if rok then return end
-    -- A filesystem that refuses to overwrite the backup: drop it and retry.
-    local dropped = pcall(function()
-        local r, e = os.remove(LOGBACKUP)
-        if not r then error(tostring(e or "remove failed")) end
-    end)
-    if dropped then
-        pcall(function()
-            local r, e = os.rename(LOGFILE, LOGBACKUP)
-            if not r then error(tostring(e or "rename failed")) end
-        end)
-    end
+    -- Rename first (portable replace). A failed rotation never leaves
+    -- the log path missing: the live file stays put.
+    portable_replace(LOGFILE, LOGBACKUP)
 end
 
 -- Cursor: one "epoch|ident|session|branch|marker|failed=N" line per distinct
@@ -988,11 +1019,14 @@ local function log_state_write(at, key)
         if out then
             out:write(table.concat(kept, "\n") .. "\n")
             out:close()
-            local rok = os.rename(tmp, LOGCURSOR)
-            if not rok then
-                os.remove(LOGCURSOR)
-                local r2 = os.rename(tmp, LOGCURSOR)
-                if not r2 then os.remove(tmp) end
+            if not portable_replace(tmp, LOGCURSOR) then
+                -- Last resort: write the cursor directly (housekeeping).
+                local direct = io.open(LOGCURSOR, "w")
+                if direct then
+                    direct:write(table.concat(kept, "\n") .. "\n")
+                    direct:close()
+                end
+                pcall(function() os.remove(tmp) end)
             end
         end
     end)
@@ -1131,8 +1165,11 @@ end
 local SNAPSHOT_HEADER_PATTERN = "^v1|([^|\r\n]*)|([^|\r\n]*)|([^|\r\n]*)|(%-?%d+)|(%-?%d+)|([^|\r\n]*)%s*\n?"
 local SNAPSHOT_STALE_SUFFIX = ".stale"
 
--- Atomic snapshot write (fix #14): body to <path>.tmp, rename into
--- place. A crash mid-write leaves the old file intact; a torn temp is
+-- Atomic snapshot write (fix #14 + brief 2026-12-14T234500 fix 1):
+-- body to <path>.tmp, portable-replace into place (Windows rename
+-- refuses to overwrite: rename, else remove target + rename again,
+-- else write path directly as a last resort; always remove the temp).
+-- A crash mid-write leaves the old file intact; a torn temp is
 -- ignored. `body` is the full file text (header..checksum line).
 local function snapshot_write_atomic(path, body)
     if LOG_STATE.no_write then return false, "no_write_latched" end
@@ -1143,8 +1180,13 @@ local function snapshot_write_atomic(path, body)
         if not out then error("cannot open temp for write") end
         out:write(body)
         out:close()
-        local rok, rerr = os.rename(tmp, path)
-        if not rok then error(tostring(rerr or "rename failed")) end
+        if portable_replace(tmp, path) then return end
+        -- Last resort (brief fix 1): write path directly.
+        local direct = io.open(path, "w")
+        if not direct then error("cannot open path for write") end
+        direct:write(body)
+        direct:close()
+        pcall(function() os.remove(tmp) end)
     end)
     if not ok then
         pcall(function() os.remove(tmp) end)
@@ -1234,7 +1276,12 @@ local function snapshot_read(key, token)
         note_probe(path, "snapshot_corrupt:" .. corrupt)
         pcall(function()
             local stale = path:gsub("%.txt$", SNAPSHOT_STALE_SUFFIX .. ".txt")
-            if stale ~= path then os.rename(path, stale) end
+            if stale ~= path then
+                -- Archive (brief fix 1): remove the old .stale.txt
+                -- before renaming onto it (Windows rename refuses).
+                pcall(function() os.remove(stale) end)
+                portable_replace(path, stale)
+            end
         end)
         return nil
     end
@@ -1256,10 +1303,13 @@ local function snapshot_archive_stale(key, token)
     local ok, err = pcall(function()
         local stale = path:gsub("%.txt$", SNAPSHOT_STALE_SUFFIX .. ".txt")
         if stale == path then error("stale path unchanged") end
-        local rok, rerr = os.rename(path, stale)
-        if not rok then error(tostring(rerr or "rename failed")) end
+        -- Brief fix 1: remove the old .stale.txt before renaming onto
+        -- it (Windows os.rename refuses to overwrite), then the
+        -- portable replace (second rename attempt after remove).
+        pcall(function() os.remove(stale) end)
+        if not portable_replace(path, stale) then error("rename failed") end
     end)
-    if not ok then note_fail(path, "snapshot_archive:" .. tostring(err)) end
+    if not ok then note_probe(path, "snapshot_archive:" .. tostring(err)) end
 end
 
 local function snapshot_header_line(key, reg, sess, at, count, token)
@@ -1294,7 +1344,7 @@ local function snapshot_write(key, sess, guids)
     local body = snapshot_body(key, REGISTRY_HASH, sess, now, token, 0,
         snapshot_fp_levels(), guids, nil, false)
     local ok, err = snapshot_write_atomic(path, body)
-    if not ok then note_fail(path, "snapshot_write:" .. tostring(err)) end
+    if not ok then note_probe(path, "snapshot_write:" .. tostring(err)) end
     if ok then
         snapshot_index_add(key, token)
         -- snapshot_enforce_cap is defined in the late helpers (after
@@ -1312,7 +1362,7 @@ local function snapshot_remove(key, token)
         if not rok then error(tostring(rerr or "remove failed")) end
     end)
     if ok then return end
-    note_fail(path, "snapshot_remove:" .. tostring(err))
+    note_probe(path, "snapshot_remove:" .. tostring(err))
     -- Invalidate in place so a stale file never replays twice.
     pcall(function()
         local out = io.open(write_path(path), "w")
@@ -1336,7 +1386,7 @@ local function snapshot_set_pending(key, pending)
         snap.fingerprint, snap.tries or 0, snap.fp or {}, snap.guids,
         snap.earned, pending)
     local ok, err = snapshot_write_atomic(path, body)
-    if not ok then note_fail(path, "snapshot_pending:" .. tostring(err)) end
+    if not ok then note_probe(path, "snapshot_pending:" .. tostring(err)) end
 end
 
 local function snapshot_write_tries(key, tries)
@@ -1352,7 +1402,7 @@ local function snapshot_write_tries(key, tries)
         snap.fingerprint, tries, snap.fp or {}, snap.guids, snap.earned,
         snap.pending)
     local ok, err = snapshot_write_atomic(path, body)
-    if not ok then note_fail(path, "snapshot_tries:" .. tostring(err)) end
+    if not ok then note_probe(path, "snapshot_tries:" .. tostring(err)) end
 end
 
 local function snapshot_append_earned(key, guids)
@@ -1384,7 +1434,7 @@ local function snapshot_append_earned(key, guids)
         snap.fingerprint, snap.tries or 0, snap.fp or {}, snap.guids,
         merged, snap.pending)
     local ok, err = snapshot_write_atomic(path, body)
-    if not ok then note_fail(path, "snapshot_earned:" .. tostring(err)) end
+    if not ok then note_probe(path, "snapshot_earned:" .. tostring(err)) end
 end
 
 local function snapshot_guids(items)
@@ -1559,7 +1609,7 @@ local function snapshot_enforce_cap(key)
             if not rok then error(tostring(rerr or "remove failed")) end
         end)
         if not ok then
-            note_fail(oldest.path, "snapshot_cap:" .. tostring(err))
+            note_probe(oldest.path, "snapshot_cap:" .. tostring(err))
             break
         end
     end
@@ -1803,26 +1853,13 @@ local function watch_write(ctx, phase, extra, plan, lookups)
             if rok and type(data) == "string" then size = #data end
         end
         if size + #block > 2097152 then
-            local rotated = false
-            local rok = pcall(function()
-                local r, e = os.rename(watch_file, watch_backup)
-                if not r then error(tostring(e or "rename failed")) end
-                rotated = true
-            end)
-            if not rok or not rotated then
-                pcall(function() os.remove(watch_backup) end)
-                local rok2 = pcall(function()
-                    local r, e = os.rename(watch_file, watch_backup)
-                    if not r then error(tostring(e or "rename failed")) end
-                    rotated = true
+            -- Brief fix 1: portable replace (Windows rename refuses).
+            if not portable_replace(watch_file, watch_backup) then
+                -- Last resort: truncate so the cap holds.
+                pcall(function()
+                    local out = io.open(watch_file, "w")
+                    if out then out:close() end
                 end)
-                if not rok2 or not rotated then
-                    -- Last resort: truncate so the cap holds.
-                    pcall(function()
-                        local out = io.open(watch_file, "w")
-                        if out then out:close() end
-                    end)
-                end
             end
         end
     end

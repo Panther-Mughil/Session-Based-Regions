@@ -228,6 +228,14 @@ SNAPSHOT_LUA_HELPERS = r'''-- Save fingerprint: participant + seed + company nam
 -- note_fail/participant_key live here (the log block's copies were moved
 -- up): snapshot_read runs before the log block, and Lua locals must be
 -- declared before use in the chunk. The log block no longer defines them.
+-- HARD RULE (brief 2026-12-14T234500): the run-once marker latch
+-- depends ONLY on the unlock and relock API results (the core failures
+-- in `fails`). Snapshot, archive, index, cursor, tries, log-rotation,
+-- marker-file and fingerprint failures are HOUSEKEEPING: they are
+-- logged as note= via note_probe, NEVER as fail=, and they can never
+-- hold the marker back. Pinned by test_marker_latch_depends_only_on_
+-- unlock_and_relock and the windows-rename harness leg in
+-- tests/test_snapshot.py.
 local fails = {}
 local notes = {}
 
@@ -235,11 +243,38 @@ local function note_fail(guid, err)
     fails[#fails + 1] = { guid, err }
 end
 
--- Optional-probe findings (hotfix 153000): fingerprint parts, the
--- travelling signal, the API dump. Logged as note=, NEVER fail=, and
--- they never block the run-once restore marker.
+-- Housekeeping and optional-probe findings: fingerprint parts, the
+-- travelling signal, snapshot/archive/index/tries/log file failures.
+-- Logged as note=, NEVER fail=, and they never block the run-once
+-- restore marker (HARD RULE above).
 local function note_probe(guid, err)
     notes[#notes + 1] = { guid, err }
+end
+
+-- Portable replace rename (brief 2026-12-14T234500 fix 1): Windows
+-- os.rename refuses to overwrite an existing target ("File exists"),
+-- Linux overwrites. Try rename; if it fails and the target exists,
+-- remove the target and rename again. Always remove the temp on the
+-- caller's fallback path. Defined in the early helpers so the index
+-- writer (also early) and every LOG_LUA/WATCH caller share one local.
+-- For the archive the old .stale.txt is removed before the rename
+-- onto it (see snapshot_archive_stale / the corrupt-archive path).
+local function portable_replace(src, dst)
+    local r = os.rename(src, dst)
+    if r then return true end
+    local exists = false
+    pcall(function()
+        local f = io.open(dst, "r")
+        if f then exists = true pcall(function() f:close() end) end
+    end)
+    if exists then
+        local rok = os.remove(dst)
+        if rok then
+            local r2 = os.rename(src, dst)
+            if r2 then return true end
+        end
+    end
+    return false
 end
 
 -- Read-before-write unlock (hotfix §3.2): never SetUnlockNet an item
@@ -647,13 +682,24 @@ local function snapshot_index_add(key, token)
         end
     end
     kept[#kept + 1] = ikey .. "|" .. token .. "|" .. tostring(now)
-    pcall(function()
-        local out = io.open(SNAPSHOT_INDEX, "w")
-        if out then
-            out:write(table.concat(kept, "\n") .. "\n")
-            out:close()
-        end
+    -- Brief fix 1: index through the portable replace (temp + rename,
+    -- remove-target retry, direct write last resort). Housekeeping:
+    -- a failure here is note= only (HARD RULE), never fail=.
+    local body = table.concat(kept, "\n") .. "\n"
+    local tmp = SNAPSHOT_INDEX .. ".tmp"
+    local ok, err = pcall(function()
+        local out = io.open(tmp, "w")
+        if not out then error("cannot open index temp") end
+        out:write(body)
+        out:close()
+        if portable_replace(tmp, SNAPSHOT_INDEX) then return end
+        local direct = io.open(SNAPSHOT_INDEX, "w")
+        if not direct then error("cannot open index for write") end
+        direct:write(body)
+        direct:close()
+        pcall(function() os.remove(tmp) end)
     end)
+    if not ok then note_probe(SNAPSHOT_INDEX, "snapshot_index:" .. tostring(err)) end
 end
 
 -- (SNAPSHOT_LUA_HELPERS_LATE follows: cap, spliced after LOG_LUA so
@@ -711,7 +757,7 @@ local function snapshot_enforce_cap(key)
             if not rok then error(tostring(rerr or "remove failed")) end
         end)
         if not ok then
-            note_fail(oldest.path, "snapshot_cap:" .. tostring(err))
+            note_probe(oldest.path, "snapshot_cap:" .. tostring(err))
             break
         end
     end
@@ -942,7 +988,7 @@ local function marker_write(path, sig, at)
         out:write("v2|" .. tostring(sig) .. "|" .. tostring(at) .. "\n")
         out:close()
     end)
-    if not ok then note_fail(path, "marker_write:" .. tostring(err)) end
+    if not ok then note_probe(path, "marker_write:" .. tostring(err)) end
 end
 
 -- Removing a marker must never latch a restore off. If the file cannot be
@@ -956,7 +1002,7 @@ local function marker_remove(path)
         if not rok then error(tostring(rerr or "remove failed")) end
     end)
     if ok then return end
-    note_fail(path, "marker_remove:" .. tostring(err))
+    note_probe(path, "marker_remove:" .. tostring(err))
     marker_write(path, "invalidated", 0)
 end
 
@@ -968,24 +1014,9 @@ local function log_rotate(path, backup)
     local sok, size = pcall(function() return f:seek("end") end)
     pcall(function() f:close() end)
     if not (sok and type(size) == "number" and size >= LOGLIMIT) then return end
-    -- Rename first. A successful rename is what replaces the old backup, so a
-    -- failed rename can never leave the log path missing.
-    local rok = pcall(function()
-        local r, e = os.rename(LOGFILE, LOGBACKUP)
-        if not r then error(tostring(e or "rename failed")) end
-    end)
-    if rok then return end
-    -- A filesystem that refuses to overwrite the backup: drop it and retry.
-    local dropped = pcall(function()
-        local r, e = os.remove(LOGBACKUP)
-        if not r then error(tostring(e or "remove failed")) end
-    end)
-    if dropped then
-        pcall(function()
-            local r, e = os.rename(LOGFILE, LOGBACKUP)
-            if not r then error(tostring(e or "rename failed")) end
-        end)
-    end
+    -- Rename first (portable replace). A failed rotation never leaves
+    -- the log path missing: the live file stays put.
+    portable_replace(LOGFILE, LOGBACKUP)
 end
 
 -- Cursor: one "epoch|ident|session|branch|marker|failed=N" line per distinct
@@ -1027,11 +1058,14 @@ local function log_state_write(at, key)
         if out then
             out:write(table.concat(kept, "\n") .. "\n")
             out:close()
-            local rok = os.rename(tmp, LOGCURSOR)
-            if not rok then
-                os.remove(LOGCURSOR)
-                local r2 = os.rename(tmp, LOGCURSOR)
-                if not r2 then os.remove(tmp) end
+            if not portable_replace(tmp, LOGCURSOR) then
+                -- Last resort: write the cursor directly (housekeeping).
+                local direct = io.open(LOGCURSOR, "w")
+                if direct then
+                    direct:write(table.concat(kept, "\n") .. "\n")
+                    direct:close()
+                end
+                pcall(function() os.remove(tmp) end)
             end
         end
     end)
@@ -1170,8 +1204,11 @@ end
 local SNAPSHOT_HEADER_PATTERN = "__SNAPSHOT_PATTERN__"
 local SNAPSHOT_STALE_SUFFIX = ".stale"
 
--- Atomic snapshot write (fix #14): body to <path>.tmp, rename into
--- place. A crash mid-write leaves the old file intact; a torn temp is
+-- Atomic snapshot write (fix #14 + brief 2026-12-14T234500 fix 1):
+-- body to <path>.tmp, portable-replace into place (Windows rename
+-- refuses to overwrite: rename, else remove target + rename again,
+-- else write path directly as a last resort; always remove the temp).
+-- A crash mid-write leaves the old file intact; a torn temp is
 -- ignored. `body` is the full file text (header..checksum line).
 local function snapshot_write_atomic(path, body)
     if LOG_STATE.no_write then return false, "no_write_latched" end
@@ -1182,8 +1219,13 @@ local function snapshot_write_atomic(path, body)
         if not out then error("cannot open temp for write") end
         out:write(body)
         out:close()
-        local rok, rerr = os.rename(tmp, path)
-        if not rok then error(tostring(rerr or "rename failed")) end
+        if portable_replace(tmp, path) then return end
+        -- Last resort (brief fix 1): write path directly.
+        local direct = io.open(path, "w")
+        if not direct then error("cannot open path for write") end
+        direct:write(body)
+        direct:close()
+        pcall(function() os.remove(tmp) end)
     end)
     if not ok then
         pcall(function() os.remove(tmp) end)
@@ -1273,7 +1315,12 @@ local function snapshot_read(key, token)
         note_probe(path, "snapshot_corrupt:" .. corrupt)
         pcall(function()
             local stale = path:gsub("%.txt$", SNAPSHOT_STALE_SUFFIX .. ".txt")
-            if stale ~= path then os.rename(path, stale) end
+            if stale ~= path then
+                -- Archive (brief fix 1): remove the old .stale.txt
+                -- before renaming onto it (Windows rename refuses).
+                pcall(function() os.remove(stale) end)
+                portable_replace(path, stale)
+            end
         end)
         return nil
     end
@@ -1295,10 +1342,13 @@ local function snapshot_archive_stale(key, token)
     local ok, err = pcall(function()
         local stale = path:gsub("%.txt$", SNAPSHOT_STALE_SUFFIX .. ".txt")
         if stale == path then error("stale path unchanged") end
-        local rok, rerr = os.rename(path, stale)
-        if not rok then error(tostring(rerr or "rename failed")) end
+        -- Brief fix 1: remove the old .stale.txt before renaming onto
+        -- it (Windows os.rename refuses to overwrite), then the
+        -- portable replace (second rename attempt after remove).
+        pcall(function() os.remove(stale) end)
+        if not portable_replace(path, stale) then error("rename failed") end
     end)
-    if not ok then note_fail(path, "snapshot_archive:" .. tostring(err)) end
+    if not ok then note_probe(path, "snapshot_archive:" .. tostring(err)) end
 end
 
 local function snapshot_header_line(key, reg, sess, at, count, token)
@@ -1333,7 +1383,7 @@ local function snapshot_write(key, sess, guids)
     local body = snapshot_body(key, REGISTRY_HASH, sess, now, token, 0,
         snapshot_fp_levels(), guids, nil, false)
     local ok, err = snapshot_write_atomic(path, body)
-    if not ok then note_fail(path, "snapshot_write:" .. tostring(err)) end
+    if not ok then note_probe(path, "snapshot_write:" .. tostring(err)) end
     if ok then
         snapshot_index_add(key, token)
         -- snapshot_enforce_cap is defined in the late helpers (after
@@ -1351,7 +1401,7 @@ local function snapshot_remove(key, token)
         if not rok then error(tostring(rerr or "remove failed")) end
     end)
     if ok then return end
-    note_fail(path, "snapshot_remove:" .. tostring(err))
+    note_probe(path, "snapshot_remove:" .. tostring(err))
     -- Invalidate in place so a stale file never replays twice.
     pcall(function()
         local out = io.open(write_path(path), "w")
@@ -1375,7 +1425,7 @@ local function snapshot_set_pending(key, pending)
         snap.fingerprint, snap.tries or 0, snap.fp or {}, snap.guids,
         snap.earned, pending)
     local ok, err = snapshot_write_atomic(path, body)
-    if not ok then note_fail(path, "snapshot_pending:" .. tostring(err)) end
+    if not ok then note_probe(path, "snapshot_pending:" .. tostring(err)) end
 end
 
 local function snapshot_write_tries(key, tries)
@@ -1391,7 +1441,7 @@ local function snapshot_write_tries(key, tries)
         snap.fingerprint, tries, snap.fp or {}, snap.guids, snap.earned,
         snap.pending)
     local ok, err = snapshot_write_atomic(path, body)
-    if not ok then note_fail(path, "snapshot_tries:" .. tostring(err)) end
+    if not ok then note_probe(path, "snapshot_tries:" .. tostring(err)) end
 end
 
 local function snapshot_append_earned(key, guids)
@@ -1423,7 +1473,7 @@ local function snapshot_append_earned(key, guids)
         snap.fingerprint, snap.tries or 0, snap.fp or {}, snap.guids,
         merged, snap.pending)
     local ok, err = snapshot_write_atomic(path, body)
-    if not ok then note_fail(path, "snapshot_earned:" .. tostring(err)) end
+    if not ok then note_probe(path, "snapshot_earned:" .. tostring(err)) end
 end
 
 local function snapshot_guids(items)
@@ -1811,26 +1861,13 @@ local function watch_write(ctx, phase, extra, plan, lookups)
             if rok and type(data) == "string" then size = #data end
         end
         if size + #block > 2097152 then
-            local rotated = false
-            local rok = pcall(function()
-                local r, e = os.rename(watch_file, watch_backup)
-                if not r then error(tostring(e or "rename failed")) end
-                rotated = true
-            end)
-            if not rok or not rotated then
-                pcall(function() os.remove(watch_backup) end)
-                local rok2 = pcall(function()
-                    local r, e = os.rename(watch_file, watch_backup)
-                    if not r then error(tostring(e or "rename failed")) end
-                    rotated = true
+            -- Brief fix 1: portable replace (Windows rename refuses).
+            if not portable_replace(watch_file, watch_backup) then
+                -- Last resort: truncate so the cap holds.
+                pcall(function()
+                    local out = io.open(watch_file, "w")
+                    if out then out:close() end
                 end)
-                if not rok2 or not rotated then
-                    -- Last resort: truncate so the cap holds.
-                    pcall(function()
-                        local out = io.open(watch_file, "w")
-                        if out then out:close() end
-                    end)
-                end
             end
         end
     end
@@ -2323,11 +2360,67 @@ end
 -- save's file still exists and was NOT just consumed above, verify it
 -- now (this arrival is a later pass). A file this pass just replayed
 -- is verified next arrival instead -- never in the writing pass.
+-- Brief fix 3 (verify ordering): this runs BEFORE any relock of this
+-- pass, so its reads see host state, never an Enclave after the hide
+-- set. The host-arrival pass is a later pass by construction. The
+-- burst guard below (one verify per arrival) plus the 60 s gate_log
+-- dedupe on the identical line (failed= is part of the key) stop the
+-- same-second multi-pass bursts; the count also rides in the line.
 local verify_n, verify_missing, verify_names = 0, 0, {}
-if not snap and not snap_stale and not snap_shrunk then
+local verify_stamp = write_path("logs/sbr_verify.stamp")
+local verify_now = marker_now() or 0
+local verify_done_this_tick = false
+do
+    local vf = io_open_any(verify_stamp, "r")
+    if vf then
+        local vok, vdata = pcall(function() return vf:read("*a") end)
+        pcall(function() vf:close() end)
+        if vok and type(vdata) == "string" then
+            local vlast = tonumber(vdata:match("^%s*(%-?%d+)"))
+            if vlast and verify_now - vlast >= 0 and verify_now - vlast < 10 then
+                verify_done_this_tick = true
+            end
+        end
+    end
+end
+local function verify_stamp_write()
+    if LOG_STATE.no_write then return end
+    pcall(function()
+        local out = io.open(verify_stamp, "w")
+        if out then out:write(tostring(verify_now) .. "\n") out:close() end
+    end)
+end
+-- Host-arrival verification of a PENDING snapshot (brief fix 3): the
+-- previous pass replayed it and set pending=1. Read every written GUID
+-- back NOW, before any relock of this pass (host state only). All
+-- verified -> the verify pass deleted the file: latch the marker and
+-- return silently (that restore already completed last pass; idle
+-- re-fires then take the marker-valid path with zero unlocks). Still
+-- missing -> the verify pass already retried them; do not replay
+-- again this pass (snap_consumed), pending stays, marker stays open.
+local snap_consumed = false
+-- The pending branch ignores the stamp: host arrival is the trigger,
+-- and a verify pass here either latches (quiet return) or deletes
+-- nothing. The stamp still bounds the leftover/apply verify bursts.
+if snap and snap.pending and not snap_stale and not snap_shrunk
+        and not registry_changed then
+    local _vskip = function(g) return never[g] or CONTENT_LOOKUP[g] end
+    verify_n, verify_missing, verify_names = snapshot_verify_pass(
+        participant_key(), _vskip)
+    verify_stamp_write()
+    if verify_missing == 0 then
+        local _now = marker_now()
+        if _now then marker_write(MARKER, SIG, _now) end
+        pcall(watch_repeat, watch_ctx)
+        return
+    end
+    snap_consumed = true
+elseif not snap and not snap_stale and not snap_shrunk
+        and not verify_done_this_tick then
     local _vskip = function(g) return never[g] end
     verify_n, verify_missing, verify_names = snapshot_verify_pass(
         participant_key(), _vskip)
+    verify_stamp_write()
 end
 local recorded_n = 0
 local unlocked_n = 0
@@ -2338,7 +2431,7 @@ for i = 1, #CONTENT_ITEMS do content_lookup[CONTENT_ITEMS[i]] = true end
 local snap_lookup = {}
 local items_now = {}
 for i = 1, #ITEMS do items_now[ITEMS[i]] = true end
-if snap then
+if snap and not snap_consumed then
     for i = 1, #snap.guids do
         -- Fix #6: on a changed build, replay only GUIDs the current
         -- ITEMS still knows; the rest are dropped, never granted.
@@ -2528,16 +2621,35 @@ pcall(watch_write, watch_ctx, "restore:post", nil, nil, watch_pairs)
 -- pass has verified every written GUID back unlocked -- never in the
 -- writing pass. A save taken now keeps pending=1 and the marker stays
 -- absent, so the next arrival retries instead of losing the unlock.
+-- Brief fix 2 (HARD RULE): a pending-write file failure is
+-- housekeeping (note=, see snapshot_set_pending) and never holds the
+-- latch: should the file write fail, pending_now still gates this
+-- pass (this pass wrote the unlocks), but no housekeeping failure
+-- counts toward #fails. A later host-arrival verify confirms and the
+-- marker latches there; nothing re-runs unlocked in the meantime
+-- because the snapshot replay is read-before-write.
 local pending_now = false
 if snap_present and (recorded_n > 0 or verify_missing > 0) then
-    snapshot_set_pending(participant_key(), true)
+    -- Already pending from last pass and only re-verified this pass:
+    -- the file already carries pending=1 (verify wrote tries only);
+    -- rewriting it back here would re-mark every idle pass. Only the
+    -- writing pass (recorded work) re-marks.
+    if not snap_consumed then snapshot_set_pending(participant_key(), true) end
     pending_now = true
 end
+-- (snap_consumed gates the replay lookup build above: a pass that
+-- only verified-and-retried missing GUIDs never replays this pass --
+-- the retries already issued; the next host-arrival pass verifies
+-- and latches. No duplicate unlock, no restore log spam beyond the
+-- deduped line carrying verified=/missing=.)
 -- The marker is written only when every item succeeded AND no write
 -- is pending: a failure is retried on the next visit instead of being
 -- latched. It carries the signature and os.time so a survivor of a
 -- failed removal expires (MARKER_AGE) and a change in the item list
--- invalidates it.
+-- invalidates it. HARD RULE (brief fix 2): #fails now holds CORE
+-- failures only (unlock/relock/registry/trigger API); every
+-- housekeeping failure is note=. Pinned by
+-- test_marker_latch_depends_only_on_unlock_and_relock.
 if okc + never_skipped == #ITEMS and #fails == 0 and not pending_now then
     local now = marker_now()
     if now then marker_write(MARKER, SIG, now) end
@@ -3018,18 +3130,24 @@ end
 
 -- Next-pass verification (cleanup §2), BEFORE the rehide relock: a
 -- snapshot left by the last departure is read back on this apply pass
--- (which runs anyway). Running it before the relock means its reads
--- see the pre-relock state -- exactly what the entry read saw -- and
--- its retries are then hidden by the relock below as designed. All
--- true -> deleted (never later called stale). Only when no fresh
--- capture happens this pass (a capture just wrote the file).
+-- (which runs anyway). Running it before ANY relock of this entry
+-- means its reads see host/pre-relock state -- exactly what the entry
+-- read saw -- and its retries are then hidden by the relock below as
+-- designed. All true -> deleted (never later called stale). Only when
+-- no fresh capture happens this pass (a capture just wrote the file).
+-- Brief fix 3 (verify ordering + bursts): no verify pass may read
+-- inside an Enclave after the relock. Verify runs on host arrival
+-- (the restore arrival above, also before any relock), or here in
+-- apply before any relock of that entry. The _vmid_trip guard keeps a
+-- mid-trip record (Marudia -> Iximil in the same trip) untouched:
+-- verify only when back in the snapshot's own session or outside
+-- every Enclave. One verify per 10 s stamp (the rehide cadence shape)
+-- plus the 60 s gate_log dedupe on the identical line stop the
+-- same-second multi-pass bursts: the second entry/timer pass inside
+-- the window skips the read entirely.
 local verify_n, verify_missing, verify_names = 0, 0, {}
 if mode == "normal" and not apply_already then
     local _vstate, _vsnap = snapshot_state()
-    -- Mid-trip guard: never verify (and delete) a snapshot whose own
-    -- Enclave we have simply moved between (Marudia -> Iximil keeps
-    -- the trip's record). Verify only when we are back in the
-    -- snapshot's session or outside every Enclave.
     local _vmid_trip = false
     if _vsnap and _vsnap.session then
         local _ss = tonumber(_vsnap.session)
@@ -3037,10 +3155,32 @@ if mode == "normal" and not apply_already then
             _vmid_trip = true
         end
     end
-    if _vstate == "exists" and not _vmid_trip then
+    local _vstamp = write_path("logs/sbr_verify.stamp")
+    local _vnow = marker_now() or 0
+    local _vdone = false
+    do
+        local vf = io_open_any(_vstamp, "r")
+        if vf then
+            local vok, vdata = pcall(function() return vf:read("*a") end)
+            pcall(function() vf:close() end)
+            if vok and type(vdata) == "string" then
+                local vlast = tonumber(vdata:match("^%s*(%-?%d+)"))
+                if vlast and _vnow - vlast >= 0 and _vnow - vlast < 10 then
+                    _vdone = true
+                end
+            end
+        end
+    end
+    if _vstate == "exists" and not _vmid_trip and not _vdone then
         local _vskip = function(g) return NEVER_UNLOCK_LOOKUP[g] end
         verify_n, verify_missing, verify_names = snapshot_verify_pass(
             participant_key(), _vskip)
+        if not LOG_STATE.no_write then
+            pcall(function()
+                local out = io.open(_vstamp, "w")
+                if out then out:write(tostring(_vnow) .. "\n") out:close() end
+            end)
+        end
     end
 end
 
@@ -3402,9 +3542,13 @@ transfering_tag = watch_transfering_tag()
 
 -- Write the marker only in normal mode, and only when every item is resolved:
 -- unlocked (okc) or deliberately left locked because it has no trigger
--- (no_trigger). Any other failure leaves #fails above no_trigger, and a level
--- no population source answered for leaves apply_state.cmiss above zero; either
--- way a partial apply is retried on the next fire instead of being latched.
+-- (no_trigger). Any other CORE failure leaves #fails above no_trigger, and a
+-- level no population source answered for leaves apply_state.cmiss above zero;
+-- either way a partial apply is retried on the next fire instead of being
+-- latched. HARD RULE (brief fix 2): #fails holds CORE unlock/relock/registry
+-- failures only; snapshot/archive/index/tries/log/marker-file/fingerprint
+-- housekeeping is note= and can never hold this latch. Pinned by
+-- test_marker_latch_depends_only_on_unlock_and_relock.
 -- Creative and unknown modes never write it, because their apply must run
 -- again on every re-fire.
 if mode == "normal" and apply_state.cmiss == 0
