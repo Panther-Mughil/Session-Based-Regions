@@ -806,13 +806,29 @@ class EmitTest(unittest.TestCase):
         # Apply log lines: main line + rehide (only when non-zero) +
         # two verify lines (cleanup §2, only when a leftover verifies).
         # The marker only after every item is resolved.
-        self.assertEqual(apply.count('gate_log(sid, "apply"'), 4)
+        self.assertEqual(apply.count('gate_log, sid, "apply"'), 4)
         self.assertIn('"rehide=" .. tostring(rehide_n)', apply)
         self.assertIn(
             'if mode == "normal" and apply_state.cmiss == 0\n'
             "        and okc + no_trigger == total and #fails == no_trigger then",
             apply)
         self.assertIn("marker_write(APPLY_MARKER, sig, now)", apply)
+
+    def test_no_holed_table_constructors_in_log_extras(self):
+        # Brief 230000: a nil inside a table constructor crashes
+        # table.concat in gate_log on the success path. Scan every
+        # emitted script for `or nil` inside a {|...|} constructor
+        # passed to a log call; the folder-state `or nil` assignment
+        # (not a constructor) is the one allowed shape.
+        for name in ("sbr_apply.lua", "sbr_restore.lua",
+                     "sbr_restore_creative.lua"):
+            text = self.plan().outputs["data/script/" + name]
+            self.assertNotIn(") or nil,", text, name)
+            self.assertNotIn(") or nil\n", text.replace(
+                "or nil\n        end\n", ""), name)
+            # gate_log itself must skip nils defensively.
+            self.assertIn("clean_extra", text, name)
+            self.assertIn("pcall(gate_log", text, name)
 
     def test_apply_marker_is_guarded_by_normal_mode(self):
         apply = self.plan().outputs["data/script/sbr_apply.lua"]
@@ -923,8 +939,8 @@ class EmitTest(unittest.TestCase):
         # a steady session). The pass that actually does work must still log.
         emission = self.plan()
         work_log = {
-            "sbr_restore.lua": 'gate_log(sid, "restore", via_for(sid_num)',
-            "sbr_restore_creative.lua": 'gate_log(sid, "creative", via_for(sid_num)',
+            "sbr_restore.lua": 'gate_log, sid, "restore", via_for(sid_num)',
+            "sbr_restore_creative.lua": 'gate_log, sid, "creative", via_for(sid_num)',
         }
         marker = "if marker_valid(MARKER, SIG, MARKER_AGE) then"
         for name, expected in work_log.items():
@@ -996,9 +1012,9 @@ class EmitTest(unittest.TestCase):
         self.assertIn("[2001204000] = 965,", apply)
         self.assertIn("[2001204000] = 36,", apply)
         self.assertIn("[2001204000] = 14,", apply)
-        self.assertIn('gate_log(sid, "BAD-FRAGMENT", "selfcheck"', apply)
+        self.assertIn('gate_log, sid, "BAD-FRAGMENT", "selfcheck"', apply)
         # The check runs before the marker check and before any unlock call.
-        bad = apply.index('gate_log(sid, "BAD-FRAGMENT"')
+        bad = apply.index('gate_log, sid, "BAD-FRAGMENT"')
         self.assertLess(bad, apply.index(
             'if mode == "normal" and marker_valid('
             "APPLY_MARKER, sig, MARKER_AGE) then return end"))

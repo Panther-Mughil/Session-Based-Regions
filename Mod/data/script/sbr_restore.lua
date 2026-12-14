@@ -1326,6 +1326,16 @@ end
 local function gate_log(sid, branch, via, marker, items, okc, extra)
     if LOG_STATE.no_write then return end
     if log_disabled() then return end
+    -- Defensive: skip nils in every list (a holed extra must never crash
+    -- the success line -- table.concat raises on a nil element).
+    local clean_extra = nil
+    if extra then
+        clean_extra = {}
+        for i = 1, #extra do
+            if extra[i] ~= nil then clean_extra[#clean_extra + 1] = tostring(extra[i]) end
+        end
+    end
+    extra = clean_extra
     -- The failed count is part of the key: a successful hide must never mask a
     -- failed one with the same key. With no clock, dedupe is skipped entirely.
     local extra_key = ""
@@ -1353,21 +1363,29 @@ local function gate_log(sid, branch, via, marker, items, okc, extra)
             parts[#parts + 1] = extra[i]
         end
     end
+    local shown = 0
     for i = 1, #fails do
-        if i > 5 then
-            parts[#parts + 1] = "..."
-            break
+        if fails[i] and fails[i][1] ~= nil then
+            shown = shown + 1
+            if shown > 5 then
+                parts[#parts + 1] = "..."
+                break
+            end
+            parts[#parts + 1] = "fail=" .. tostring(fails[i][1]) .. ":" .. log_clean(fails[i][2])
         end
-        parts[#parts + 1] = "fail=" .. tostring(fails[i][1]) .. ":" .. log_clean(fails[i][2])
     end
     -- Optional-probe findings ride as note= (hotfix): visible, never
     -- counted in failed=, never blocking the marker.
+    shown = 0
     for i = 1, #notes do
-        if i > 5 then
-            parts[#parts + 1] = "..."
-            break
+        if notes[i] and notes[i][1] ~= nil then
+            shown = shown + 1
+            if shown > 5 then
+                parts[#parts + 1] = "..."
+                break
+            end
+            parts[#parts + 1] = "note=" .. tostring(notes[i][1]) .. ":" .. log_clean(notes[i][2])
         end
-        parts[#parts + 1] = "note=" .. tostring(notes[i][1]) .. ":" .. log_clean(notes[i][2])
     end
     local line = table.concat(parts, " | ")
     log_rotate()
@@ -2424,7 +2442,7 @@ if hide_items then
     local marker_before = marker_exists(MARKER)
     marker_remove(MARKER)
     marker_remove(MARKER_CREATIVE)
-    gate_log(sid, "hide", "hide", marker_before and "present" or "absent", #hide_items, okc)
+    pcall(gate_log, sid, "hide", "hide", marker_before and "present" or "absent", #hide_items, okc)
     return
 end
 
@@ -2711,7 +2729,10 @@ end
 -- Diagnostics last (addendum §7.3): travelling read after the core pass.
 transfering_tag = watch_transfering_tag()
 
-gate_log(sid, "restore", via_for(sid_num), "absent", #ITEMS, okc, {
+-- Extra list built by append (no holes): the missing_guids entry is
+-- added only when something is missing. A nil inside a constructor
+-- crashed table.concat in gate_log on every missing=0 restore.
+local restore_extra = {
     "snapshot=" .. (snap_shrunk and "foreign" or (snap_stale and "stale"
         or (snap_present and "present" or "none"))),
     "recorded=" .. tostring(recorded_n),
@@ -2723,6 +2744,11 @@ gate_log(sid, "restore", via_for(sid_num), "absent", #ITEMS, okc, {
     "skipped=" .. tostring(never_skipped),
     "verified=" .. tostring(verify_n),
     "missing=" .. tostring(verify_missing),
-    (verify_missing > 0) and ("missing_guids=" .. table.concat(verify_names, ",")) or nil,
-    transfering_tag,
-})
+}
+if verify_missing > 0 then
+    restore_extra[#restore_extra + 1] =
+        "missing_guids=" .. table.concat(verify_names, ",")
+end
+restore_extra[#restore_extra + 1] = transfering_tag
+pcall(gate_log, sid, "restore", via_for(sid_num), "absent", #ITEMS, okc,
+    restore_extra)

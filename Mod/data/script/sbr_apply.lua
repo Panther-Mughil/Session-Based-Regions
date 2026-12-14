@@ -1473,6 +1473,16 @@ end
 local function gate_log(sid, branch, via, marker, items, okc, extra)
     if LOG_STATE.no_write then return end
     if log_disabled() then return end
+    -- Defensive: skip nils in every list (a holed extra must never crash
+    -- the success line -- table.concat raises on a nil element).
+    local clean_extra = nil
+    if extra then
+        clean_extra = {}
+        for i = 1, #extra do
+            if extra[i] ~= nil then clean_extra[#clean_extra + 1] = tostring(extra[i]) end
+        end
+    end
+    extra = clean_extra
     -- The failed count is part of the key: a successful hide must never mask a
     -- failed one with the same key. With no clock, dedupe is skipped entirely.
     local extra_key = ""
@@ -1500,21 +1510,29 @@ local function gate_log(sid, branch, via, marker, items, okc, extra)
             parts[#parts + 1] = extra[i]
         end
     end
+    local shown = 0
     for i = 1, #fails do
-        if i > 5 then
-            parts[#parts + 1] = "..."
-            break
+        if fails[i] and fails[i][1] ~= nil then
+            shown = shown + 1
+            if shown > 5 then
+                parts[#parts + 1] = "..."
+                break
+            end
+            parts[#parts + 1] = "fail=" .. tostring(fails[i][1]) .. ":" .. log_clean(fails[i][2])
         end
-        parts[#parts + 1] = "fail=" .. tostring(fails[i][1]) .. ":" .. log_clean(fails[i][2])
     end
     -- Optional-probe findings ride as note= (hotfix): visible, never
     -- counted in failed=, never blocking the marker.
+    shown = 0
     for i = 1, #notes do
-        if i > 5 then
-            parts[#parts + 1] = "..."
-            break
+        if notes[i] and notes[i][1] ~= nil then
+            shown = shown + 1
+            if shown > 5 then
+                parts[#parts + 1] = "..."
+                break
+            end
+            parts[#parts + 1] = "note=" .. tostring(notes[i][1]) .. ":" .. log_clean(notes[i][2])
         end
-        parts[#parts + 1] = "note=" .. tostring(notes[i][1]) .. ":" .. log_clean(notes[i][2])
     end
     local line = table.concat(parts, " | ")
     log_rotate()
@@ -2633,7 +2651,7 @@ local expected_always = EXPECTED_ALWAYS[sid_num]
 if (min_hide and hide_count < min_hide)
         or (expected_prog and progression_count < expected_prog)
         or (expected_always and always_count < expected_always) then
-    gate_log(sid, "BAD-FRAGMENT", "selfcheck", "none", total, 0, {
+    pcall(gate_log, sid, "BAD-FRAGMENT", "selfcheck", "none", total, 0, {
         "hide=" .. tostring(hide_count) .. ":" .. tostring(min_hide or "?"),
         "progression=" .. tostring(progression_count) .. ":"
             .. tostring(expected_prog or "?"),
@@ -2758,7 +2776,7 @@ local rehide_n = 0
 if mode == "normal" and hide_items then
     rehide_n = rehide_pass(hide_items)
     if rehide_n > 0 then
-        gate_log(sid, "apply", "rehide", "absent", total, rehide_n, {
+        pcall(gate_log, sid, "apply", "rehide", "absent", total, rehide_n, {
             "rehide=" .. tostring(rehide_n),
         })
     end
@@ -3096,13 +3114,13 @@ end
 -- Diagnostics, after capture and relock (addendum §7.3): dump, watch
 -- post-block, travelling read. Each pcall'd; dump sets its flag first.
 if verify_missing > 0 then
-    gate_log(sid, "apply", "verify", "absent", total, verify_n, {
+    pcall(gate_log, sid, "apply", "verify", "absent", total, verify_n, {
         "verified=" .. tostring(verify_n),
         "missing=" .. tostring(verify_missing),
         "missing_guids=" .. table.concat(verify_names, ","),
     })
 elseif verify_n > 0 then
-    gate_log(sid, "apply", "verify", "absent", total, verify_n, {
+    pcall(gate_log, sid, "apply", "verify", "absent", total, verify_n, {
         "verified=" .. tostring(verify_n),
     })
 end
@@ -3123,7 +3141,7 @@ if mode == "normal" and apply_state.cmiss == 0
     if now then marker_write(APPLY_MARKER, sig, now) end
 end
 
-gate_log(sid, "apply", "apply", marker_before and "present" or "absent", total, okc, {
+pcall(gate_log, sid, "apply", "apply", marker_before and "present" or "absent", total, okc, {
     "snapshot=" .. tostring(apply_state.sact),
     "snapshot_count=" .. tostring(apply_state.scount),
     "saveid=" .. saveid_hex(),
