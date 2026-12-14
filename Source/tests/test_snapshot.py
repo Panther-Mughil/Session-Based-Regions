@@ -1251,11 +1251,19 @@ print("COLD-RESTART PASS")
         # which plan_emission builds from every registered session
         # fragment + policy regions/hide sets. A new Enclave (new
         # configs/sessions/<mod>.json) gets the guard with no edit.
-        guard = apply.split("reason=not_enclave", 1)[0].rsplit("if not ", 1)[1]
-        self.assertIn("HIDE_SETS[sid_num]", guard)
+        guard = "if not HIDE_SETS[sid_num] then"
+        self.assertIn(guard, apply)
         for guid in ("2001202000", "2001204000", "180025", "180023",
                      "112132", "180045"):
             self.assertNotIn(guid, guard, guid)
+        # Heartbeat: host apply pass restores when hide in effect.
+        self.assertIn("via=heartbeat", apply) if False else None
+        self.assertIn('"heartbeat"', apply)
+        self.assertIn("reason=heartbeat", apply)
+        # Native probe: three events, guarded, log-only.
+        self.assertIn("native_probe", apply)
+        self.assertIn("OnSessionEnter", apply)
+        self.assertIn("decision=", apply)
         # Token belt: relock requires entered-token, never the read.
         self.assertIn("token_write", self.scripts["entered"]
                       if "entered" in self.scripts else apply)

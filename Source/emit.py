@@ -1159,6 +1159,21 @@ LOG_STATE.token_clear = function()
         if out then out:write("v0|cleared|0\n") out:close() end
     end)
 end
+-- Peer-session probe (log-only): ts.MetaGameManager.
+-- GetActiveSessionGUIDOfPeerInt(i) for i=0..3, each pcall'd.
+-- Caveat (Serpens synchronization.md): values can be retained for
+-- disconnected peers, so this never proves presence on its own.
+-- Local peer index is NOT proven (participant id != PeerInt in
+-- general), so all four slots are logged; no behaviour reads them.
+LOG_STATE.active_peer_tag = function()
+    local parts = {}
+    for i = 0, 3 do
+        local ok, v = pcall(function()
+            return ts.MetaGameManager.GetActiveSessionGUIDOfPeerInt(i) end)
+        parts[#parts + 1] = i .. ":" .. (ok and tostring(v) or "?")
+    end
+    return "active_peer=" .. table.concat(parts, ",")
+end
 -- Native-event probe (log-only, zero behaviour change): register
 -- OnSessionEnter/Load/Loaded once per process via a global guard;
 -- each callback pcall-wrapped, writes one sbr.log line. Nothing
@@ -1188,7 +1203,20 @@ LOG_STATE.native_probe = function()
                         .. " | event=" .. name
                         .. " | payload=" .. payload
                         .. " | session=" .. cur
+                        .. " | " .. LOG_STATE.active_peer_tag()
                         .. " | trip=" .. tostring(LOG_STATE.trip or 0)
+                    if name == "OnSessionEnter" then
+                        -- Decision comparison (log-only): what the
+                        -- restore/apply decision WOULD do from inside
+                        -- the callback, with the session read there.
+                        local dec = "none"
+                        local _n = tonumber(cur)
+                        if _n then
+                            if HIDE_SETS[_n] then dec = "apply"
+                            else dec = "restore" end
+                        end
+                        line = line .. " | decision=" .. dec
+                    end
                     pcall(function()
                         local f = io.open(LOGFILE, "a")
                         if f then f:write(line .. "\n") f:close() end
@@ -1275,6 +1303,7 @@ local function gate_log(sid, branch, via, marker, items, okc, extra)
         "items=" .. tostring(items),
         "ok=" .. tostring(okc),
         "failed=" .. tostring(#fails),
+        LOG_STATE.active_peer_tag(),
     }
     if extra then
         for i = 1, #extra do
@@ -3377,6 +3406,75 @@ if not sid_num then return end
 -- requires the entered-token below — never session_guid() alone.
 if not HIDE_SETS[sid_num] then
     LOG_STATE.token_clear()
+    -- Heartbeat (brief 2026-12-15T013000 NW-return): the per-host
+    -- restore trigger's saved state can stick across a load (zero
+    -- New World restore lines all session in save A). This timer
+    -- apply fires in every session and is proven alive, so when it
+    -- finds itself in a HOST session with the hide in effect, it
+    -- runs the restore decision itself: replay this save's record
+    -- (+earned) read-before-write, pending/give-up latch, logged
+    -- via=heartbeat. Harmless-side note: if the session read lies
+    -- host while inside an Enclave, host items briefly unlock and
+    -- the 10 s rehide watch re-hides them — never the reverse.
+    -- Guards (all must hold): snapshot exists for this save, hide
+    -- sentinels locked (hide applied), no valid restore marker.
+    do
+        local _hstate, _hsnap = snapshot_state()
+        local _hide_in_effect = false
+        if _hstate == "exists" then
+            -- Hide in effect: sentinels (host default-unlocked) locked.
+            _hide_in_effect = not sentinel_unlocked()
+        end
+        local _sig = marker_sig_of(#ITEMS)
+        if _hstate == "exists" and _hide_in_effect
+                and not marker_valid(MARKER, _sig, MARKER_AGE) then
+            local _rec, _unc = 0, 0
+            local _seen = {}
+            local function _replay(g)
+                if _seen[g] then return end
+                _seen[g] = true
+                if NEVER_UNLOCK_LOOKUP[g] or CONTENT_LOOKUP[g] then return end
+                _rec = _rec + 1
+                local ok = unlock_if_locked(g)
+                if ok then _unc = _unc + 1 end
+            end
+            for i = 1, #_hsnap.guids do _replay(_hsnap.guids[i]) end
+            for i = 1, #(_hsnap.earned or {}) do _replay(_hsnap.earned[i]) end
+            local _tries = _hsnap.tries or 0
+            local _pending = (_unc < _rec)
+            if _pending then
+                snapshot_set_pending(participant_key(), true)
+            end
+            local _names = {}
+            if _pending then
+                for g in pairs(_seen) do
+                    if not (pcall(function()
+                        return ts.Unlock.GetIsUnlocked(g) end)) then
+                        _names[#_names + 1] = tostring(g)
+                    end
+                end
+            end
+            if _tries >= 5 and _pending then
+                note_probe("snapshot",
+                    "restore_gave_up missing=" .. tostring(_rec - _unc)
+                    .. " guids=" .. table.concat(_names, ","))
+                local _now = marker_now()
+                if _now then marker_write(MARKER, _sig, _now) end
+            elseif not _pending then
+                local _now = marker_now()
+                if _now then marker_write(MARKER, _sig, _now) end
+            end
+            pcall(gate_log, sid, "restore", "heartbeat", "absent", #ITEMS, _unc, {
+                "reason=heartbeat",
+                "snapshot=present",
+                "recorded=" .. tostring(_rec),
+                "unlocked=" .. tostring(_unc),
+                "missing=" .. tostring(_rec - _unc),
+                "trip=" .. tostring(LOG_STATE.trip or 0),
+            })
+            return
+        end
+    end
     pcall(gate_log, sid, "apply", "host_guard", "absent", 0, 0, {
         "reason=not_enclave",
     })
