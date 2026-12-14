@@ -162,9 +162,11 @@ def parse_thresholds(value: str) -> list[dict]:
 def make_fragment(fields: dict[str, str], region: str, categories: str,
                   buildings: str, content: str, thresholds: str) -> dict:
     rows = parse_thresholds(thresholds)
+    session_guid = parse_guids(fields["Session GUID"])
     return {
         "mod_id": fields["Mod ID"], "mod_name": fields["Mod name"],
-        "session_name": fields["Session name"], "session_guid": fields["Session GUID"],
+        "session_name": fields["Session name"],
+        "session_guid": session_guid[0] if len(session_guid) == 1 else fields["Session GUID"],
         "guid_range": {"start": fields["GUID band start"], "end": fields["GUID band end"]},
         "region": region, "script_prefix": fields["Script prefix"],
         "categories": parse_guids(categories), "items": parse_guids(buildings),

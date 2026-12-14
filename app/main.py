@@ -59,26 +59,28 @@ class App(QMainWindow):
         form.setVerticalSpacing(12)
         for label in labels:
             help_text = core.FIELD_HELP[label]
+            example = self._field_example(label)
+            tooltip = f"{help_text}\nExample: {example}" if example else help_text
             if label == "Host region":
                 widget = QComboBox()
                 widget.addItems(["Colony01", "Moderate", "Arctic", "Africa", "Mod2", "Mod3"])
-                widget.setToolTip(help_text)
+                widget.setToolTip(tooltip)
                 self.region = widget
             elif label in ("Categories (GUIDs)", "Buildings (GUIDs)", "Content items (GUIDs)",
                            "Unlock thresholds (item level count, one per line)"):
                 widget = QPlainTextEdit()
                 widget.setMinimumHeight(140)
-                widget.setToolTip(help_text)
+                widget.setToolTip(tooltip)
                 self.texts[label] = widget
             else:
                 initial = {"Mod ID": "example_enclave", "Mod name": "Example Enclave",
                            "Session name": "Example Enclave", "Script prefix": "example"}.get(label, "")
                 widget = QLineEdit(initial)
                 widget.setMinimumWidth(440)
-                widget.setToolTip(help_text)
+                widget.setToolTip(tooltip)
                 self.fields[label] = widget
             field_label = QLabel(label)
-            field_label.setToolTip(help_text)
+            field_label.setToolTip(tooltip)
             form.addRow(field_label, widget)
             error = QLabel("")
             error.setStyleSheet("color: #b00020")
@@ -86,6 +88,23 @@ class App(QMainWindow):
             self.errors[label] = error
             form.addRow("", error)
         tabs.addTab(page, title)
+
+    def _field_example(self, label: str) -> str:
+        fragment = core.load_example_fragment()
+        if label == "Session GUID":
+            return core.asset_label(fragment["session_guid"], self.names)
+        if label == "GUID band start":
+            return f"apply trigger GUID band start ({fragment['guid_range']['start']})"
+        if label == "GUID band end":
+            return f"apply trigger GUID band end ({fragment['guid_range']['end']})"
+        samples = {
+            "Categories (GUIDs)": core.named_guid_lines(fragment["categories"][:2], self.names),
+            "Buildings (GUIDs)": core.named_guid_lines(fragment["items"][:2], self.names),
+            "Content items (GUIDs)": core.named_guid_lines(fragment["content_items"][:2], self.names),
+            "Unlock thresholds (item level count, one per line)":
+                core.format_threshold_lines(fragment["progression_thresholds"][:1], self.names),
+        }
+        return samples.get(label, "")
 
     def show_example(self):
         dialog = QDialog(self)
@@ -97,13 +116,13 @@ class App(QMainWindow):
         layout.addWidget(explanation)
         actions = QHBoxLayout()
         load = QPushButton("Load Marudia example")
-        load.clicked.connect(lambda: (self.fill_marudia(), dialog.accept()))
+        load.clicked.connect(self.fill_marudia)
+        load.clicked.connect(dialog.accept)
         actions.addWidget(load)
         close = QPushButton("Close")
         close.clicked.connect(dialog.reject)
         actions.addWidget(close)
         layout.addLayout(actions)
-        self.example_dialog = dialog
         dialog.exec()
 
     def fill_marudia(self):
@@ -115,7 +134,9 @@ class App(QMainWindow):
             value = fragment
             for part in key.split("."):
                 value = value[part]
-            self.fields[label].setText(str(value))
+            self.fields[label].setText(
+                core.asset_label(value, self.names) if label == "Session GUID" else str(value)
+            )
         self.region.setCurrentText(fragment["region"])
         self.texts["Categories (GUIDs)"].setPlainText(core.named_guid_lines(fragment["categories"], self.names))
         self.texts["Buildings (GUIDs)"].setPlainText(core.named_guid_lines(fragment["items"], self.names))

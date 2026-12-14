@@ -95,6 +95,8 @@ def test_window_loads_marudia_generates_and_closes(tmp_path, monkeypatch):
         assert (output / "Mod/data/script/sbr_apply.lua").is_file()
         assert window.status.text().startswith("Validated and generated mod:")
         window.close()
+        app.processEvents()
+        app.quit()
     except RuntimeError as error:
         pytest.skip(str(error))
 
@@ -118,6 +120,12 @@ def test_named_guid_and_threshold_inputs_round_trip():
         "Sandhai (2001202102)", "Sandhai (2001202102) | Uzhavar (15000001) | 50",
     )
     assert rows["progression_thresholds"][0]["item"] == "2001202102"
+    assert make_fragment(
+        {"Mod ID": "x", "Mod name": "X", "Session name": "Marudia",
+         "Session GUID": "Marudia (2001202000)", "GUID band start": "2",
+         "GUID band end": "3", "Script prefix": "x"},
+        "Colony01", "", "", "", "",
+    )["session_guid"] == "2001202000"
 
 
 def test_validation_messages_name_known_assets_and_label_unknowns():
