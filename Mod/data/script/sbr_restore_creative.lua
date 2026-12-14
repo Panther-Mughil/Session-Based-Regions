@@ -1081,9 +1081,34 @@ local function session_name(num)
     return tostring(num) .. "(unregistered)"
 end
 
+-- Per-save trip counter (brief 2026-12-15T003000 req 8): one count
+-- per save, incremented on every Enclave entry in apply and carried
+-- into the departure line in restore. Stored in LOG_STATE (no new
+-- main-chunk local: sbr_apply.lua is at the 200-local limit).
+LOG_STATE.trip = LOG_STATE.trip or 0
 local function gate_log(sid, branch, via, marker, items, okc, extra)
     if LOG_STATE.no_write then return end
     if log_disabled() then return end
+    -- Req 8: every Enclave entry (branch=apply) and every host
+    -- departure (branch=restore/creative) writes exactly one line,
+    -- never deduped across trips. The cursor key (below) carries
+    -- trip=<n>, so a new trip never collides with a prior trip's
+    -- identical line; repeats within the same trip still dedupe
+    -- for LOGWINDOW seconds (the 2 s re-fire flood stays bounded).
+    local _trip = LOG_STATE.trip or 0
+    if _trip == 0 then
+        -- Restore runs in a separate chunk: recover the counter
+        -- apply persisted in the pulse file ("now|trip").
+        local _pf = io_open_any(write_path("logs/sbr_apply.pulse"), "r")
+        if _pf then
+            local _pok, _pdata = pcall(function() return _pf:read("*a") end)
+            pcall(function() _pf:close() end)
+            if _pok and type(_pdata) == "string" then
+                local _pt = tonumber(_pdata:match("|(%-?%d+)%s*$"))
+                if _pt then _trip = _pt LOG_STATE.trip = _pt end
+            end
+        end
+    end
     -- Defensive: skip nils in every list (a holed extra must never crash
     -- the success line -- table.concat raises on a nil element).
     local clean_extra = nil
@@ -1099,7 +1124,8 @@ local function gate_log(sid, branch, via, marker, items, okc, extra)
     local extra_key = ""
     if extra then extra_key = "|" .. table.concat(extra, "|") end
     local key = IDENT .. "|" .. tostring(sid) .. "|" .. tostring(branch)
-        .. "|" .. tostring(marker) .. "|failed=" .. tostring(#fails) .. extra_key
+        .. "|" .. tostring(marker) .. "|trip=" .. tostring(_trip)
+        .. "|failed=" .. tostring(#fails) .. extra_key
     local now = log_now()
     if now then
         local at = log_state_read(key)
@@ -1111,6 +1137,7 @@ local function gate_log(sid, branch, via, marker, items, okc, extra)
         "session=" .. session_name(sid),
         "branch=" .. tostring(branch),
         "via=" .. tostring(via),
+        "trip=" .. tostring(_trip),
         "marker=" .. tostring(marker),
         "items=" .. tostring(items),
         "ok=" .. tostring(okc),

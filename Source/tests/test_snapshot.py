@@ -1146,6 +1146,26 @@ print("COLD-RESTART PASS")
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertIn("COLD-RESTART PASS", result.stdout)
 
+    def test_departure_invariant_no_present_zero_missing(self):
+        # Brief req 4: no departure ends snapshot=present with
+        # unlocked=0 and missing>0. Static pins for the machinery:
+        # new departures always replay (no snap_consumed on the
+        # not-same-departure path), the give-up latch bounds any
+        # residual loop, and own-file replace never gates on foreign.
+        restore = self.restore
+        apply = self.apply
+        self.assertIn("restore_gave_up missing=", restore)
+        self.assertIn("restore_invariant_broken", restore)
+        # Foreign check must not gate own-file stale-replace.
+        self.assertNotIn("and not snapshot_foreign_exists(participant_key()) then\n        snapshot_archive_stale", apply)
+        self.assertIn("if state == \"exists\" and snap_sentinels_unlocked then", apply)
+        # trip= on every gate_log line + cursor key (no cross-trip dedupe).
+        self.assertIn('"trip=" .. tostring(_trip)', restore)
+        self.assertIn("|trip=", restore)
+        # Verify-only suppression is same-departure only.
+        body = restore.split("local _same_departure = sentinel_unlocked()", 1)[1]
+        self.assertIn("verify_retry_only_no_delete", body)
+
     def test_key_derivation_pinned_to_participant_and_saveid(self):
         # Owner ruling 2026-12-15: the token key is participant +
         # save-ID ONLY. Pin the derivation so no future edit quietly

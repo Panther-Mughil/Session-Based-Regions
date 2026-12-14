@@ -772,6 +772,10 @@ local APPLY_MARKER = "logs/sbr_apply.restore"
 -- the 2 s re-fire of one session; the trade-off is one idempotent re-apply
 -- and one log line after any pause longer than 5 s. Path is resolved after
 -- the log block below (write_path lives in the helpers spliced there).
+-- The pulse file also carries the trip counter (req 8): "now|trip".
+-- Restore (a separate chunk) reads it back, so trip=<n> agrees on
+-- the entry and departure lines of the same trip and increments
+-- per entry, per save, surviving chunk reloads within a process.
 local PULSE_GAP = 5
 
 -- Save fingerprint: participant + seed + company name, hashed to a short
@@ -1532,9 +1536,34 @@ local function session_name(num)
     return tostring(num) .. "(unregistered)"
 end
 
+-- Per-save trip counter (brief 2026-12-15T003000 req 8): one count
+-- per save, incremented on every Enclave entry in apply and carried
+-- into the departure line in restore. Stored in LOG_STATE (no new
+-- main-chunk local: sbr_apply.lua is at the 200-local limit).
+LOG_STATE.trip = LOG_STATE.trip or 0
 local function gate_log(sid, branch, via, marker, items, okc, extra)
     if LOG_STATE.no_write then return end
     if log_disabled() then return end
+    -- Req 8: every Enclave entry (branch=apply) and every host
+    -- departure (branch=restore/creative) writes exactly one line,
+    -- never deduped across trips. The cursor key (below) carries
+    -- trip=<n>, so a new trip never collides with a prior trip's
+    -- identical line; repeats within the same trip still dedupe
+    -- for LOGWINDOW seconds (the 2 s re-fire flood stays bounded).
+    local _trip = LOG_STATE.trip or 0
+    if _trip == 0 then
+        -- Restore runs in a separate chunk: recover the counter
+        -- apply persisted in the pulse file ("now|trip").
+        local _pf = io_open_any(write_path("logs/sbr_apply.pulse"), "r")
+        if _pf then
+            local _pok, _pdata = pcall(function() return _pf:read("*a") end)
+            pcall(function() _pf:close() end)
+            if _pok and type(_pdata) == "string" then
+                local _pt = tonumber(_pdata:match("|(%-?%d+)%s*$"))
+                if _pt then _trip = _pt LOG_STATE.trip = _pt end
+            end
+        end
+    end
     -- Defensive: skip nils in every list (a holed extra must never crash
     -- the success line -- table.concat raises on a nil element).
     local clean_extra = nil
@@ -1550,7 +1579,8 @@ local function gate_log(sid, branch, via, marker, items, okc, extra)
     local extra_key = ""
     if extra then extra_key = "|" .. table.concat(extra, "|") end
     local key = IDENT .. "|" .. tostring(sid) .. "|" .. tostring(branch)
-        .. "|" .. tostring(marker) .. "|failed=" .. tostring(#fails) .. extra_key
+        .. "|" .. tostring(marker) .. "|trip=" .. tostring(_trip)
+        .. "|failed=" .. tostring(#fails) .. extra_key
     local now = log_now()
     if now then
         local at = log_state_read(key)
@@ -1562,6 +1592,7 @@ local function gate_log(sid, branch, via, marker, items, okc, extra)
         "session=" .. session_name(sid),
         "branch=" .. tostring(branch),
         "via=" .. tostring(via),
+        "trip=" .. tostring(_trip),
         "marker=" .. tostring(marker),
         "items=" .. tostring(items),
         "ok=" .. tostring(okc),
@@ -2684,7 +2715,11 @@ local function pulse_new_process()
         local rok, data = pcall(function() return f:read("*a") end)
         pcall(function() f:close() end)
         if rok and type(data) == "string" then
-            last = tonumber(data:match("^%s*(%-?%d+)%s*$"))
+            last = tonumber(data:match("^%s*(%-?%d+)"))
+            local _ptrip = tonumber(data:match("|(%-?%d+)%s*$"))
+            if _ptrip and (LOG_STATE.trip or 0) < _ptrip then
+                LOG_STATE.trip = _ptrip
+            end
         end
     end
     local fresh = (last == nil) or (now < last) or ((now - last) > PULSE_GAP)
@@ -2692,7 +2727,7 @@ local function pulse_new_process()
     pcall(function()
         local out = io.open(PULSE, "w")
         if out then
-            out:write(tostring(now) .. "\n")
+            out:write(tostring(now) .. "|" .. tostring(LOG_STATE.trip or 0) .. "\n")
             out:close()
         end
     end)
@@ -2790,6 +2825,26 @@ if pulse_new then marker_remove(APPLY_MARKER) end
 -- below, so a probe error can never block the core. Each is pcall'd
 -- and its done-flags are set before the call.
 local _, watch_entry = pcall(watch_apply, sid_num, mode)
+-- Trip counter (req 8): AFTER the watch hook and the stale-clear,
+-- no valid apply marker means a new Enclave entry — count it
+-- (re-fires do not recount), then REWRITE the pulse with the new
+-- count. Stored in LOG_STATE (no new main-chunk local: apply is at
+-- the 200-local limit). Restore reads the same counter.
+if not (mode == "normal" and marker_valid(APPLY_MARKER, sig, MARKER_AGE)) then
+    LOG_STATE.trip = (LOG_STATE.trip or 0) + 1
+    if not LOG_STATE.no_write then
+        local _tnow = marker_now()
+        if _tnow then
+            pcall(function()
+                local out = io.open(PULSE, "w")
+                if out then
+                    out:write(tostring(_tnow) .. "|" .. tostring(LOG_STATE.trip or 0) .. "\n")
+                    out:close()
+                end
+            end)
+        end
+    end
+end
 local transfering_tag = "transfering=deferred"
 
 -- SBR-21 re-hide, BEFORE the marker return: on every apply pass inside
@@ -3178,8 +3233,11 @@ apply_state.scount = 0
 apply_state.sforeign = false
 if mode == "normal" then
     local state = snapshot_state()
-    if state == "exists" and snap_sentinels_unlocked
-            and not snapshot_foreign_exists(participant_key()) then
+    -- Req 1 (second-trip loss): this save's OWN stale file replaces
+    -- regardless of any other save's file. The foreign check guards
+    -- only the foreign file (kept untouched below); it never gates
+    -- this save's own replace/recapture.
+    if state == "exists" and snap_sentinels_unlocked then
         snapshot_archive_stale(participant_key(), snapshot_fingerprint())
         state = "none"
         apply_state.sact = "replaced_stale"
