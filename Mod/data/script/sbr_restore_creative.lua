@@ -733,9 +733,9 @@ local function snapshot_fp_shrunk(recorded, current)
     -- file belongs to a different save (max-ever only grows within one).
     -- Cold-restart guard (brief 2026-12-15T010000): a level that reads
     -- 0 or is absent on a just-loaded pass is NOT trusted as "shrank"
-    -- when the file's token already matches this save (saveid/seed/
-    -- company all feed the token; a different save cannot collide
-    -- into it). The caller defers on shrink (never consumes the
+    -- when the file's token already matches this save: saveid, seed
+    -- and company all feed the token; a different save cannot collide
+    -- into it. The caller defers on shrink (never consuming the
     -- departure as snapshot=none while this save's file exists) and
     -- logs snapshot_rejected:<reason> for every rejection.
     for lvl, cnt in pairs(recorded) do
@@ -1086,6 +1086,100 @@ end
 -- into the departure line in restore. Stored in LOG_STATE (no new
 -- main-chunk local: sbr_apply.lua is at the 200-local limit).
 LOG_STATE.trip = LOG_STATE.trip or 0
+-- Entered-token helpers (shared apply+restore; on LOG_STATE so no
+-- new main-chunk locals). State file, rewritten never appended:
+-- "entered|<enclave>|<trip>" or "v0|cleared|0".
+LOG_STATE.entered_path = write_path("logs/sbr_entered.txt")
+LOG_STATE.session_confirm = LOG_STATE.session_confirm or {}
+LOG_STATE.token_read = function()
+    local f = io_open_any(LOG_STATE.entered_path, "r")
+    if not f then return nil end
+    local ok, data = pcall(function() return f:read("*a") end)
+    pcall(function() f:close() end)
+    if not (ok and type(data) == "string") then return nil end
+    local sess, trip = data:match("^entered|(%d+)|(%d+)")
+    if not sess then return nil end
+    return tonumber(sess), tonumber(trip)
+end
+LOG_STATE.token_write = function(sess)
+    if LOG_STATE.no_write then return end
+    pcall(function()
+        local out = io.open(LOG_STATE.entered_path, "w")
+        if out then
+            out:write("entered|" .. tostring(sess) .. "|"
+                .. tostring(LOG_STATE.trip or 0) .. "\n")
+            out:close()
+        end
+    end)
+end
+LOG_STATE.token_clear = function()
+    LOG_STATE.session_confirm = {}
+    if LOG_STATE.no_write then return end
+    pcall(function()
+        local out = io.open(LOG_STATE.entered_path, "w")
+        if out then out:write("v0|cleared|0\n") out:close() end
+    end)
+end
+-- Native-event probe (log-only, zero behaviour change): register
+-- OnSessionEnter/Load/Loaded once per process via a global guard;
+-- each callback pcall-wrapped, writes one sbr.log line. Nothing
+-- escapes (an escaping callback error can crash silently).
+LOG_STATE.native_probe = function()
+    pcall(function()
+        _G.__sbr_native_probe = _G.__sbr_native_probe or {}
+        local P = _G.__sbr_native_probe
+        if P.registered then return end
+        if not (event and event.OnSessionEnter and event.OnSessionLoad
+                and event.OnSessionLoaded) then return end
+        local function mk(name)
+            return function(a1)
+                local ok, err = pcall(function()
+                    local payload = "none"
+                    if type(a1) == "number" then
+                        payload = tostring(a1)
+                    elseif type(a1) == "table" then
+                        payload = tostring(a1.sessionGUID or "table")
+                    end
+                    local cur = "?"
+                    local _ok, _v = pcall(function()
+                        return session.getSessionGUID() end)
+                    if _ok and _v ~= nil then cur = tostring(_v) end
+                    local line = log_stamp() .. " | " .. IDENT
+                        .. " | branch=native_probe"
+                        .. " | event=" .. name
+                        .. " | payload=" .. payload
+                        .. " | session=" .. cur
+                        .. " | trip=" .. tostring(LOG_STATE.trip or 0)
+                    pcall(function()
+                        local f = io.open(LOGFILE, "a")
+                        if f then f:write(line .. "\n") f:close() end
+                    end)
+                end)
+                if not ok then
+                    pcall(function()
+                        local f = io.open(LOGFILE, "a")
+                        if f then
+                            f:write(log_stamp() .. " | " .. IDENT
+                                .. " | branch=native_probe_error"
+                                .. " | event=" .. name
+                                .. " | err=" .. log_clean(tostring(err)) .. "\n")
+                            f:close()
+                        end
+                    end)
+                end
+            end
+        end
+        P.callbacks = {
+            enter = mk("OnSessionEnter"),
+            load = mk("OnSessionLoad"),
+            loaded = mk("OnSessionLoaded"),
+        }
+        table.insert(event.OnSessionEnter, P.callbacks.enter)
+        table.insert(event.OnSessionLoad, P.callbacks.load)
+        table.insert(event.OnSessionLoaded, P.callbacks.loaded)
+        P.registered = true
+    end)
+end
 local function gate_log(sid, branch, via, marker, items, okc, extra)
     if LOG_STATE.no_write then return end
     if log_disabled() then return end
@@ -1104,7 +1198,7 @@ local function gate_log(sid, branch, via, marker, items, okc, extra)
             local _pok, _pdata = pcall(function() return _pf:read("*a") end)
             pcall(function() _pf:close() end)
             if _pok and type(_pdata) == "string" then
-                local _pt = tonumber(_pdata:match("|(%-?%d+)%s*$"))
+                local _pt = tonumber(((_pdata:match("|%-?%d+") or ""):gsub("%D","")))
                 if _pt then _trip = _pt LOG_STATE.trip = _pt end
             end
         end
@@ -1648,6 +1742,7 @@ local function startup_log()
 end
 
 startup_log()
+LOG_STATE.native_probe()
 local function snapshot_enforce_cap(key)
     -- Fix #5: evict by LAST-TOUCHED time (index stamp), never by mere
     -- header age, and never evict a file whose session is still an
@@ -2216,13 +2311,16 @@ end
 -- restore-marker early return, so a departure always clears it even when the
 -- restore marker is still valid.
 marker_remove(APPLY_MARKER)
+LOG_STATE.token_clear()
 
 -- Creative restore is one-shot per visit too. Without this guard the module's
--- trigger re-arms every 2 s and re-issues every direct unlock forever. A
--- no-work re-fire returns silently; the pass that does work finds no marker and
--- logs branch=creative below.
+-- trigger re-arms every 2 s and re-issues every direct unlock forever.
 if marker_valid(MARKER, SIG, MARKER_AGE) then
     pcall(watch_repeat, watch_ctx)
+    pcall(gate_log, sid, "creative", via_for(sid_num), "present", #ITEMS, 0, {
+        "reason=marker_valid",
+        transfering_tag,
+    })
     return
 end
 

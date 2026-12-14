@@ -1867,6 +1867,17 @@
                                 <Values>
                                     <Action />
                                     <ActionExecuteScript>
+                                        <ScriptFileName>data/script/sbr_entered.lua</ScriptFileName>
+                                    </ActionExecuteScript>
+                                </Values>
+                            </TriggerAction>
+                        </Item>
+                        <Item>
+                            <TriggerAction>
+                                <Template>ActionExecuteScript</Template>
+                                <Values>
+                                    <Action />
+                                    <ActionExecuteScript>
                                         <ScriptFileName>data/script/sbr_apply.lua</ScriptFileName>
                                     </ActionExecuteScript>
                                 </Values>
@@ -1915,6 +1926,17 @@
                         </Values>
                     </TriggerCondition>
                     <TriggerActions>
+                        <Item>
+                            <TriggerAction>
+                                <Template>ActionExecuteScript</Template>
+                                <Values>
+                                    <Action />
+                                    <ActionExecuteScript>
+                                        <ScriptFileName>data/script/sbr_entered.lua</ScriptFileName>
+                                    </ActionExecuteScript>
+                                </Values>
+                            </TriggerAction>
+                        </Item>
                         <Item>
                             <TriggerAction>
                                 <Template>ActionExecuteScript</Template>
@@ -1975,6 +1997,17 @@
                                 <Values>
                                     <Action />
                                     <ActionExecuteScript>
+                                        <ScriptFileName>data/script/sbr_entered.lua</ScriptFileName>
+                                    </ActionExecuteScript>
+                                </Values>
+                            </TriggerAction>
+                        </Item>
+                        <Item>
+                            <TriggerAction>
+                                <Template>ActionExecuteScript</Template>
+                                <Values>
+                                    <Action />
+                                    <ActionExecuteScript>
                                         <ScriptFileName>data/script/sbr_apply.lua</ScriptFileName>
                                     </ActionExecuteScript>
                                 </Values>
@@ -2023,6 +2056,17 @@
                         </Values>
                     </TriggerCondition>
                     <TriggerActions>
+                        <Item>
+                            <TriggerAction>
+                                <Template>ActionExecuteScript</Template>
+                                <Values>
+                                    <Action />
+                                    <ActionExecuteScript>
+                                        <ScriptFileName>data/script/sbr_entered.lua</ScriptFileName>
+                                    </ActionExecuteScript>
+                                </Values>
+                            </TriggerAction>
+                        </Item>
                         <Item>
                             <TriggerAction>
                                 <Template>ActionExecuteScript</Template>

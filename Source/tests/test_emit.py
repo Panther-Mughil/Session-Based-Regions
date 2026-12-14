@@ -83,9 +83,9 @@ class EmitTest(unittest.TestCase):
         self.assertNotIn("9990000", xml)
         # Two real sessions: Marudia and Iximil.
         self.assertEqual(len(self.real), 2)
-        # modinfo, dependency-guids, assets.xml, the three shared scripts
-        # and the eleven texts.
-        self.assertEqual(len(emission.outputs), 17)
+        # modinfo, dependency-guids, assets.xml, three shared scripts
+        # + entered minter + the eleven texts.
+        self.assertEqual(len(emission.outputs), 18)
 
     def test_dependency_guids_lists_registered_sessions(self):
         # SBR-10: the gate reads dependency-guids.json beside the mod
@@ -250,7 +250,7 @@ class EmitTest(unittest.TestCase):
         emitted = {
             path for path in emission.outputs if path.startswith("data/script/")
         }
-        self.assertEqual(len(emitted), 3)
+        self.assertEqual(len(emitted), 4)
         self.assertEqual(emitted, referenced)
 
     def test_written_files_exist_and_parse(self):
@@ -368,6 +368,8 @@ class EmitTest(unittest.TestCase):
         self.assertEqual(items, {int(g) for g in union - placeholder_owned})
 
     def test_only_the_three_generic_scripts_are_emitted(self):
+        # Three generic scripts + the entered-token minter (013000:
+        # run only from ActiveSession-gated entry/hide triggers).
         emission = self.plan()
         scripts = sorted(
             path.rsplit("/", 1)[-1]
@@ -375,7 +377,8 @@ class EmitTest(unittest.TestCase):
         )
         self.assertEqual(
             scripts,
-            ["sbr_apply.lua", "sbr_restore.lua", "sbr_restore_creative.lua"])
+            ["sbr_apply.lua", "sbr_entered.lua", "sbr_restore.lua",
+             "sbr_restore_creative.lua"])
         for path in emission.outputs:
             self.assertNotIn("_hide.lua", path)
         # No session name or prefix leaks into a shared file name.
@@ -399,6 +402,7 @@ class EmitTest(unittest.TestCase):
         # The shared scripts are still emitted and still referenced.
         self.assertEqual(
             scripts, {"data/script/sbr_apply.lua",
+                      "data/script/sbr_entered.lua",
                       "data/script/sbr_restore.lua",
                       "data/script/sbr_restore_creative.lua"})
 
@@ -434,9 +438,10 @@ class EmitTest(unittest.TestCase):
             # sbr_apply 3-4 s later, two whole apply passes inside that second).
             # sbr_apply unlocks the session's own content and then relocks the
             # hide set, so running it here puts the unlock on the arrival frame.
+            _scripts = [n.text.strip() for n in op.iter("ScriptFileName")]
             self.assertEqual(
-                op.findtext(".//ActionExecuteScript/ScriptFileName"),
-                "data/script/sbr_apply.lua")
+                _scripts,
+                ["data/script/sbr_entered.lua", "data/script/sbr_apply.lua"])
             self.assertEqual(
                 op.findtext(".//ResetTrigger/Values/Trigger/TriggerCondition/"
                             "Values/ConditionTimer/TimeLimit"),
@@ -478,12 +483,12 @@ class EmitTest(unittest.TestCase):
         ]
         self.assertEqual(len(apply_ops), len(self.real))
         for op in apply_ops:
-            self.assertEqual(
-                op.findtext(".//ActionExecuteScript/ScriptFileName"),
-                "data/script/sbr_apply.lua")
-            # The primary condition is a 2 s timer, so a direct load gets an
-            # elapsed-time callback without a session transition. The script
-            # gates the work on the active session.
+            _scripts = [n.text.strip() for n in op.iter("ScriptFileName")]
+            self.assertEqual(_scripts, ["data/script/sbr_apply.lua"])
+            # Primary stays a 2 s timer (direct-load callback, ruling 7).
+            # A Parallel SubTrigger ActiveSession would only run
+            # ALONGSIDE the parent, never gate it — decoration removed;
+            # the entered-token belt in Lua carries the fix.
             self.assertEqual(
                 op.findtext(".//TriggerCondition/Template"),
                 "ConditionTimer")
@@ -518,9 +523,10 @@ class EmitTest(unittest.TestCase):
                 op.findtext(".//ConditionActiveSession/ActiveSession"),
                 str(session.session_guid))
             self.assertIsNone(op.find(".//SessionBlacklist"))
+            _scripts = [n.text.strip() for n in op.iter("ScriptFileName")]
             self.assertEqual(
-                op.findtext(".//ActionExecuteScript/ScriptFileName"),
-                "data/script/sbr_apply.lua")
+                _scripts,
+                ["data/script/sbr_entered.lua", "data/script/sbr_apply.lua"])
             self.assertEqual(
                 op.findtext(".//ResetTrigger/Values/Trigger/TriggerCondition/"
                             "Values/ConditionTimer/TimeLimit"),
@@ -803,10 +809,9 @@ class EmitTest(unittest.TestCase):
             "gate_log",
             apply[apply.index(check):apply.index(
                 "for i = 1, #ALWAYS_UNLOCKED do")])
-        # Apply log lines: main line + rehide (only when non-zero) +
-        # two verify lines (cleanup §2, only when a leftover verifies).
-        # The marker only after every item is resolved.
-        self.assertEqual(apply.count('gate_log, sid, "apply"'), 4)
+        # Apply log lines: main + rehide + two verify + host_guard +
+        # session_unconfirmed belt (013000). Marker only when resolved.
+        self.assertEqual(apply.count('gate_log, sid, "apply"'), 6)
         self.assertIn('"rehide=" .. tostring(rehide_n)', apply)
         self.assertIn(
             'if mode == "normal" and apply_state.cmiss == 0\n'
@@ -848,7 +853,7 @@ class EmitTest(unittest.TestCase):
         # The creative branch still force-unlocks every session item and the
         # hide-set relock still runs last, so a creative re-fire re-applies.
         self.assertIn("unlock_if_locked(items[i])", apply)
-        self.assertIn("-- Relock the hide set last, as today.", apply)
+        self.assertIn("-- Relock the hide set last", apply)
 
     def test_apply_marker_signature_covers_session_count_and_mode(self):
         apply = self.plan().outputs["data/script/sbr_apply.lua"]
@@ -915,11 +920,16 @@ class EmitTest(unittest.TestCase):
             text = emission.outputs[f"data/script/{name}"]
             self.assertIn(
                 'local APPLY_MARKER = "logs/sbr_apply.restore"', text, name)
-            # Exactly one clear, below the hide branch: the 2 s hide re-fire
-            # inside the session must not invalidate the apply marker, or the
-            # apply script redoes its full pass every tick.
-            self.assertEqual(
-                text.count("marker_remove(APPLY_MARKER)"), 1, name)
+            # Exactly one clear SITE below the hide branch (the second
+            # textual hit is the req-2 comment in restore; count code
+            # lines only): the 2 s hide re-fire inside the session must
+            # not invalidate the apply marker.
+            code_removes = [ln for ln in text.splitlines()
+                            if ln.strip().startswith("marker_remove(APPLY_MARKER)")]
+            self.assertEqual(len(code_removes), 1, name)
+            if name == "sbr_restore.lua":
+                # Req 2 net: marker-valid fall-through checks apply liveness.
+                self.assertIn("LOG_STATE.apply_live", text, name)
             remove_at = text.index("marker_remove(APPLY_MARKER)")
             hide_at = text.index("if hide_items then")
             marker_check_at = text.index(
@@ -933,10 +943,10 @@ class EmitTest(unittest.TestCase):
     # -- settled/no-work re-fire is silent ------------------------------------
 
     def test_settled_no_work_path_is_silent(self):
-        # When a valid restore marker exists the script returns early: the
-        # re-fire takes no action. It must not log (it used to emit a
-        # branch=settle line once per 60 s dedupe window while the player sat in
-        # a steady session). The pass that actually does work must still log.
+        # Superseded by brief 2026-12-15T013000 req 3: the early
+        # return now logs ONE line per trip (reason=marker_valid,
+        # trip-keyed dedupe), so the invisible-host bug can never
+        # hide in silence again. No branch=settle line remains.
         emission = self.plan()
         work_log = {
             "sbr_restore.lua": 'gate_log, sid, "restore", via_for(sid_num)',
@@ -947,8 +957,7 @@ class EmitTest(unittest.TestCase):
             text = emission.outputs[f"data/script/{name}"]
             self.assertNotIn('gate_log(sid, "settle"', text, name)
             self.assertIn(marker, text, name)
-            block = text.split(marker, 1)[1].split("return", 1)[0]
-            self.assertNotIn("gate_log", block, name)
+            self.assertIn("reason=marker_valid", text, name)
             # The work path still logs, so only the no-op line was removed.
             self.assertIn(expected, text, name)
 

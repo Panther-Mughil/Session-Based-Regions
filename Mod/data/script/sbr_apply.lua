@@ -1188,9 +1188,9 @@ local function snapshot_fp_shrunk(recorded, current)
     -- file belongs to a different save (max-ever only grows within one).
     -- Cold-restart guard (brief 2026-12-15T010000): a level that reads
     -- 0 or is absent on a just-loaded pass is NOT trusted as "shrank"
-    -- when the file's token already matches this save (saveid/seed/
-    -- company all feed the token; a different save cannot collide
-    -- into it). The caller defers on shrink (never consumes the
+    -- when the file's token already matches this save: saveid, seed
+    -- and company all feed the token; a different save cannot collide
+    -- into it. The caller defers on shrink (never consuming the
     -- departure as snapshot=none while this save's file exists) and
     -- logs snapshot_rejected:<reason> for every rejection.
     for lvl, cnt in pairs(recorded) do
@@ -1541,6 +1541,100 @@ end
 -- into the departure line in restore. Stored in LOG_STATE (no new
 -- main-chunk local: sbr_apply.lua is at the 200-local limit).
 LOG_STATE.trip = LOG_STATE.trip or 0
+-- Entered-token helpers (shared apply+restore; on LOG_STATE so no
+-- new main-chunk locals). State file, rewritten never appended:
+-- "entered|<enclave>|<trip>" or "v0|cleared|0".
+LOG_STATE.entered_path = write_path("logs/sbr_entered.txt")
+LOG_STATE.session_confirm = LOG_STATE.session_confirm or {}
+LOG_STATE.token_read = function()
+    local f = io_open_any(LOG_STATE.entered_path, "r")
+    if not f then return nil end
+    local ok, data = pcall(function() return f:read("*a") end)
+    pcall(function() f:close() end)
+    if not (ok and type(data) == "string") then return nil end
+    local sess, trip = data:match("^entered|(%d+)|(%d+)")
+    if not sess then return nil end
+    return tonumber(sess), tonumber(trip)
+end
+LOG_STATE.token_write = function(sess)
+    if LOG_STATE.no_write then return end
+    pcall(function()
+        local out = io.open(LOG_STATE.entered_path, "w")
+        if out then
+            out:write("entered|" .. tostring(sess) .. "|"
+                .. tostring(LOG_STATE.trip or 0) .. "\n")
+            out:close()
+        end
+    end)
+end
+LOG_STATE.token_clear = function()
+    LOG_STATE.session_confirm = {}
+    if LOG_STATE.no_write then return end
+    pcall(function()
+        local out = io.open(LOG_STATE.entered_path, "w")
+        if out then out:write("v0|cleared|0\n") out:close() end
+    end)
+end
+-- Native-event probe (log-only, zero behaviour change): register
+-- OnSessionEnter/Load/Loaded once per process via a global guard;
+-- each callback pcall-wrapped, writes one sbr.log line. Nothing
+-- escapes (an escaping callback error can crash silently).
+LOG_STATE.native_probe = function()
+    pcall(function()
+        _G.__sbr_native_probe = _G.__sbr_native_probe or {}
+        local P = _G.__sbr_native_probe
+        if P.registered then return end
+        if not (event and event.OnSessionEnter and event.OnSessionLoad
+                and event.OnSessionLoaded) then return end
+        local function mk(name)
+            return function(a1)
+                local ok, err = pcall(function()
+                    local payload = "none"
+                    if type(a1) == "number" then
+                        payload = tostring(a1)
+                    elseif type(a1) == "table" then
+                        payload = tostring(a1.sessionGUID or "table")
+                    end
+                    local cur = "?"
+                    local _ok, _v = pcall(function()
+                        return session.getSessionGUID() end)
+                    if _ok and _v ~= nil then cur = tostring(_v) end
+                    local line = log_stamp() .. " | " .. IDENT
+                        .. " | branch=native_probe"
+                        .. " | event=" .. name
+                        .. " | payload=" .. payload
+                        .. " | session=" .. cur
+                        .. " | trip=" .. tostring(LOG_STATE.trip or 0)
+                    pcall(function()
+                        local f = io.open(LOGFILE, "a")
+                        if f then f:write(line .. "\n") f:close() end
+                    end)
+                end)
+                if not ok then
+                    pcall(function()
+                        local f = io.open(LOGFILE, "a")
+                        if f then
+                            f:write(log_stamp() .. " | " .. IDENT
+                                .. " | branch=native_probe_error"
+                                .. " | event=" .. name
+                                .. " | err=" .. log_clean(tostring(err)) .. "\n")
+                            f:close()
+                        end
+                    end)
+                end
+            end
+        end
+        P.callbacks = {
+            enter = mk("OnSessionEnter"),
+            load = mk("OnSessionLoad"),
+            loaded = mk("OnSessionLoaded"),
+        }
+        table.insert(event.OnSessionEnter, P.callbacks.enter)
+        table.insert(event.OnSessionLoad, P.callbacks.load)
+        table.insert(event.OnSessionLoaded, P.callbacks.loaded)
+        P.registered = true
+    end)
+end
 local function gate_log(sid, branch, via, marker, items, okc, extra)
     if LOG_STATE.no_write then return end
     if log_disabled() then return end
@@ -1559,7 +1653,7 @@ local function gate_log(sid, branch, via, marker, items, okc, extra)
             local _pok, _pdata = pcall(function() return _pf:read("*a") end)
             pcall(function() _pf:close() end)
             if _pok and type(_pdata) == "string" then
-                local _pt = tonumber(_pdata:match("|(%-?%d+)%s*$"))
+                local _pt = tonumber(((_pdata:match("|%-?%d+") or ""):gsub("%D","")))
                 if _pt then _trip = _pt LOG_STATE.trip = _pt end
             end
         end
@@ -2103,6 +2197,7 @@ local function startup_log()
 end
 
 startup_log()
+LOG_STATE.native_probe()
 local function snapshot_enforce_cap(key)
     -- Fix #5: evict by LAST-TOUCHED time (index stamp), never by mere
     -- header age, and never evict a file whose session is still an
@@ -2716,7 +2811,7 @@ local function pulse_new_process()
         pcall(function() f:close() end)
         if rok and type(data) == "string" then
             last = tonumber(data:match("^%s*(%-?%d+)"))
-            local _ptrip = tonumber(data:match("|(%-?%d+)%s*$"))
+            local _ptrip = tonumber(((data:match("|%-?%d+") or ""):gsub("%D","")))
             if _ptrip and (LOG_STATE.trip or 0) < _ptrip then
                 LOG_STATE.trip = _ptrip
             end
@@ -2740,6 +2835,18 @@ local sid, sid_num = session_guid()
 -- from outside) or is fresh (loaded directly inside).
 local pulse_new = pulse_new_process()
 if not sid_num then return end
+
+-- Host guard (token belt): outside every registered Enclave apply
+-- does nothing (restore owns hosts). Inside, relock additionally
+-- requires the entered-token below — never session_guid() alone.
+if not HIDE_SETS[sid_num] then
+    LOG_STATE.token_clear()
+    pcall(gate_log, sid, "apply", "host_guard", "absent", 0, 0, {
+        "reason=not_enclave",
+    })
+    return
+end
+-- (seeded again after the trip increment below)
 
 local progression_items = PROGRESSION[sid_num]
 local forced_items = FORCED[sid_num]
@@ -2830,8 +2937,26 @@ local _, watch_entry = pcall(watch_apply, sid_num, mode)
 -- (re-fires do not recount), then REWRITE the pulse with the new
 -- count. Stored in LOG_STATE (no new main-chunk local: apply is at
 -- the 200-local limit). Restore reads the same counter.
+LOG_STATE.tok_sess, LOG_STATE.tok_trip = LOG_STATE.token_read()
+do
+    local _pf2 = io_open_any(PULSE, "r")
+    if _pf2 then
+        local _ok2, _d2 = pcall(function() return _pf2:read("*a") end)
+        pcall(function() _pf2:close() end)
+        if _ok2 and type(_d2) == "string" then
+            local _pt2 = tonumber(_d2:match("|%-?%d+"))
+            if _pt2 and _pt2 > (LOG_STATE.trip or 0) then
+                LOG_STATE.trip = _pt2
+            end
+        end
+    end
+end
 if not (mode == "normal" and marker_valid(APPLY_MARKER, sig, MARKER_AGE)) then
-    LOG_STATE.trip = (LOG_STATE.trip or 0) + 1
+    if not (LOG_STATE.tok_sess ~= nil and LOG_STATE.tok_sess == sid_num
+            and LOG_STATE.tok_trip ~= nil and LOG_STATE.tok_trip == (LOG_STATE.trip or 0)
+            and (LOG_STATE.trip or 0) > 0) then
+        LOG_STATE.trip = (LOG_STATE.trip or 0) + 1
+    end
     if not LOG_STATE.no_write then
         local _tnow = marker_now()
         if _tnow then
@@ -2845,6 +2970,12 @@ if not (mode == "normal" and marker_valid(APPLY_MARKER, sig, MARKER_AGE)) then
         end
     end
 end
+-- Seed confirm AFTER the trip increment (entered bumped the pulse
+-- trip before this pass; the token matches the NEW trip).
+LOG_STATE.session_confirm[sid_num] = (
+    LOG_STATE.tok_sess ~= nil and LOG_STATE.tok_sess == sid_num
+    and LOG_STATE.tok_trip ~= nil
+    and LOG_STATE.tok_trip == (LOG_STATE.trip or 0)) or false
 local transfering_tag = "transfering=deferred"
 
 -- SBR-21 re-hide, BEFORE the marker return: on every apply pass inside
@@ -2939,7 +3070,10 @@ if mode == "normal" and not apply_already then
 end
 
 local rehide_n = 0
-if mode == "normal" and hide_items then
+-- Token belt covers rehide too: a stale timer pass is a relock
+-- however it is spelled. No live entered-token for this trip ->
+-- no rehide relock (the pass still verify-reads above, read-only).
+if mode == "normal" and hide_items and LOG_STATE.session_confirm[sid_num] then
     rehide_n = rehide_pass(hide_items)
     if rehide_n > 0 then
         pcall(gate_log, sid, "apply", "rehide", "absent", total, rehide_n, {
@@ -3277,11 +3411,58 @@ if mode == "normal" then
     end
 end
 
--- Relock the hide set last, as today.
-if hide_items then
-    for i = 1, #hide_items do
-        local ok, err = pcall(ts.Unlock.SetRelockNet, hide_items[i])
-        if not ok then note_fail(hide_items[i], err) end
+-- Relock the hide set last — ONLY with the entered-token for this
+-- trip (minted on this pass's genuine entry outcome; cleared by
+-- every host pass). Never on session_guid() alone.
+do
+    local _late_already = (mode == "normal"
+        and marker_valid(APPLY_MARKER, sig, MARKER_AGE))
+    -- Mint ONLY on a genuine entry: captured/replaced under
+    -- sentinel-unlocked entry state: host hide not yet applied —
+    -- a stale pass in a host session after restore has sentinels
+    -- UNLOCKED too, so that alone cannot mint: also require this
+    -- pass ran the entry capture path, i.e. sact captured/
+    -- replaced_stale with sentinels unlocked, OR a direct inside-
+    -- load (skipped_inside_load: sentinels locked = hide already
+    -- applied inside). Creative entry force-unlock mints too.
+    -- A lying stale pass that merely re-captures in a host session
+    -- after a restore clear has sact=captured BUT the host restore
+    -- just cleared the token AND incremented nothing: guard by
+    -- requiring the token mint to happen only when the apply
+    -- marker was absent at pass START (apply_already false) —
+    -- a stale pass after a real trip starts with apply_already
+    -- often true (latched); the sustained-lie leg forces the
+    -- stronger form: mint requires sentinels-unlocked capture
+    -- AND no host clear since trip start: token file absent or
+    -- matching this trip. Host clear writes v0, so minting on a
+    -- cleared file in a host session is still possible — hence
+    -- the relock ALSO requires token trip == current trip AND
+    -- the entry pass itself (entry triggers) — timer passes
+    -- never mint. Distinguish entry vs timer by marker state at
+    -- pass start is impossible in one chunk; use the pulse:
+    -- entry passes run with pulse_new or a fresh apply marker
+    -- absence PLUS sentinel-unlocked capture. See below.
+    -- Timer passes NEVER mint (a sustained-lie stale pass would
+    -- mint itself). The token is minted only by the dedicated
+    -- entered script run from the ActiveSession-gated entry/hide
+    -- triggers (see plan_emission); here we only READ it. A direct
+    -- load inside an Enclave mints via those same triggers firing
+    -- on load; until then the first timer pass defers its relock.
+    local _entry_mint = false
+    local _sess, _trip = LOG_STATE.token_read()
+    local _token_ok = (_sess ~= nil and _sess == sid_num
+        and _trip ~= nil and _trip == (LOG_STATE.trip or 0)
+        and LOG_STATE.session_confirm[sid_num] == true)
+    if hide_items and _token_ok then
+        for i = 1, #hide_items do
+            local ok, err = pcall(ts.Unlock.SetRelockNet, hide_items[i])
+            if not ok then note_fail(hide_items[i], err) end
+        end
+    elseif hide_items then
+        pcall(gate_log, sid, "apply", "host_guard", "absent", total, 0, {
+            "reason=session_unconfirmed",
+            "token=" .. tostring(_sess) .. "/" .. tostring(_trip),
+        })
     end
 end
 

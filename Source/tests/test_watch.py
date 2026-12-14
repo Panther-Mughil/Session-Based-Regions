@@ -20,7 +20,7 @@ class WatchTest(unittest.TestCase):
         plan = emit.plan_emission(registry, generate.build_policy(registry))
         cls.scripts = {
             name: plan.outputs[f"data/script/sbr_{name}.lua"]
-            for name in ("apply", "restore", "restore_creative")
+            for name in ("apply", "restore", "restore_creative", "entered")
         }
 
     def test_watch_has_no_game_write_api(self):
@@ -56,7 +56,9 @@ class WatchTest(unittest.TestCase):
             "restore_creative": ["SetUnlockNet, SAVEID_FLAGS[i]", keep, hide,
                                  *finish],
         }
-        for name, text in self.scripts.items():
+        # Entered minter excluded: it has no game writes by construction.
+        _main = {k: v for k, v in self.scripts.items() if k != "entered"}
+        for name, text in _main.items():
             # Hotfix pin (honest form): direct SetUnlockNet writes live
             # only in the helpers (unlock_if_locked's g, the save-ID
             # mint's SAVEID_FLAGS[i] + SAVEID_CHECK) and restore's fix #11
@@ -105,6 +107,8 @@ class WatchTest(unittest.TestCase):
             15000001: "Workers", 112643: "Technicians",
         }
         for name, text in self.scripts.items():
+            if name == "entered":
+                continue
             self.assertIn("logs/sbr_watch.log", text)
             self.assertIn("watch1", text)
             for guid, label in watches.items():
@@ -160,6 +164,13 @@ local env = {
 setmetatable(env,{__index=_G})
 local function run(script,t)
     now=t
+    if script=="apply" and scripts.entered then
+        local _ef = io.open("logs/sbr_entered.txt","r")
+        local _live = false
+        if _ef then local _d=_ef:read("*a") _ef:close()
+            _live = _d ~= nil and _d:find("^entered|",1,false) ~= nil end
+        if not _live then pcall(load(scripts.entered,"entered","t",env)) end
+    end
     assert(load(scripts[script],script,"t",env))()
 end
 local function count(phase,n)
