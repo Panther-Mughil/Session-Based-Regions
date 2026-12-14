@@ -146,6 +146,59 @@ class SnapshotTest(unittest.TestCase):
         self.assertIn("if not never[g] and not content_lookup[g] then",
                       self.restore)
 
+    def test_earned_inside_recorded_and_replayed(self):
+        # Part B (100000): re-hide/full passes append unlocked hide-set
+        # items as earned_inside; restore replays recorded + earned.
+        for text in (self.apply, self.restore):
+            self.assertIn("earned_inside", text)
+            self.assertIn("snapshot_append_earned", text)
+        self.assertIn("sbr_granted_now[g]", self.apply)
+        self.assertIn("sbr_granted_prev[g]", self.apply)
+        self.assertIn("snap.earned", self.restore)
+        # Never/content are excluded from recording (guard) and replay.
+        self.assertIn("not NEVER_UNLOCK_LOOKUP[g]", self.apply)
+        self.assertIn("not CONTENT_LOOKUP[g]", self.apply)
+
+    def test_saveid_flags_never_in_relock_lists(self):
+        # Part A: the 16 flags live in their own table and in none of
+        # the relock lists (any relock rewrites the save's ID).
+        for name, text in self.scripts.items():
+            self.assertIn("local SAVEID_FLAGS = {", text, name)
+            for guid in range(2001229975, 2001229991):
+                self.assertIn(str(guid), text.split("local SAVEID_FLAGS")[1]
+                              .split("}")[0], name)
+        for lst in ("NEVER_UNLOCK =", "CONTENT_ITEMS =", "HIDE_SETS =",
+                    "ITEMS =", "ALWAYS_UNLOCKED ="):
+            for name, text in self.scripts.items():
+                if lst not in text:
+                    continue
+                body = text.split(lst, 1)[1].split("\n}", 1)[0]
+                for guid in range(2001229975, 2001229991):
+                    self.assertNotIn(str(guid), body, (name, lst))
+        # Minting reads all 16 before writing any, and the key carries it.
+        self.assertIn("local function saveid_read()", self.apply)
+        self.assertLess(self.apply.index("saveid_read()"),
+                        self.apply.index("SetUnlockNet, SAVEID_FLAGS[i]"))
+        self.assertIn("saveid_ensure()", self.apply)
+        self.assertIn('"saveid=" .. saveid_hex()', self.apply)
+        self.assertIn('"verified=" .. tostring(saveid_verified', self.apply)
+
+    def test_ts_dump_probe_read_only(self):
+        # Part C: dump enumerates (never calls), calls only the five
+        # named getters, and caps at 2 MB. The apply script runs it.
+        apply = self.apply
+        self.assertIn("logs/sbr_ts_dump.txt", apply)
+        self.assertIn("local DUMP_CAP = 2097152", apply)
+        self.assertIn("ts_dump_probe()", apply)
+        for getter in ("ts.GetSavegame()", "ts.GetSavegameFetcher()",
+                       "ts.Savegame", "ts.GetSessionTransfer()",
+                       "ts.SessionTransfer.GetIsTransfering()"):
+            self.assertIn(getter, apply, getter)
+        # Every-pass travelling signal is logged in all three scripts.
+        for name, text in self.scripts.items():
+            self.assertIn("watch_transfering_tag()", text, name)
+            self.assertIn("transfering=", text, name)
+
     def test_snapshot_log_uses_present_flag_not_cleared_table(self):
         # The verify pass clears `snap` once every recorded GUID reads
         # back, so the log line must read the pre-clear flag. A
@@ -354,13 +407,20 @@ local function seed_stale(guid)
     flags[101258]=true flags[500908]=true flags[101257]=true
     sid=2001202000 run("apply",1950)
     local p=assert(snap_path(), "captured snapshot to seed from")
-    local head=assert(io.open(p,"r")):read("*l")
+    local hf=assert(io.open(p,"r")) local head=hf:read("*l") hf:close()
     -- snap_path may have returned the index (it sorts after token files
     -- only sometimes); take the token from the header's last field when
     -- this is a snapshot, else from the index line.
     local token=head and head:match("|([^|]*)$")
     if not token or not head:find("^v1|",1,false) then
-        token = assert(assert(io.open("logs/sbr_snapshot_index.txt","r")):read("*l")):match("|([^|]*)$")
+        local idxf=assert(io.open("logs/sbr_snapshot_index.txt","r"))
+        local idxline=idxf:read("*l") idxf:close()
+        token = assert(idxline):match("|([^|]*)$")
+        -- p may be the index itself; repoint at the live snapshot file.
+        local pp=io.popen('ls logs/sbr_snapshot_0_*.txt 2>/dev/null')
+        if pp then for line in pp:lines() do
+            if not line:find("index",1,true) then p=line end
+        end pp:close() end
     end
     local f=assert(io.open(p,"w"))
     f:write("v1|0|stalehash|2001202000|1|1|"..token.."\ntries=0\nfp=\n"..guid.."\n")
@@ -399,6 +459,8 @@ assert(flags[101274]==false, "entry relocks after stale replacement")
 warm(flags)
 local stale_path2=seed_stale(999002)
 -- Departure with sentinels unlocked (hide set not applied): stale.
+-- Clear the restore marker first (new departure), as the game does.
+os.remove("logs/sbr_restore.restore")
 flags[101257]=true flags[101258]=true
 sid=180025
 run("restore",3100)
@@ -770,11 +832,106 @@ assert(#names==8, "exactly 8 files after 10 captures, got "..#names)
         self.assertRegex(out, r"snapshot_state:\s+(present|none|foreign)")
 
     @unittest.skipUnless(shutil.which("lua"), "requires Lua")
+    @unittest.skipUnless(shutil.which("lua"), "requires Lua")
+    def test_saveid_same_seed_company_different_ids(self):
+        # Part A: two saves, same seed + company, different drawn IDs ->
+        # different files, never shared. Reload re-reads the same ID.
+        # Old files keyed without an ID are ignored safely.
+        with tempfile.TemporaryDirectory(
+                dir=str(WORKSPACE_ROOT / "Scratch")) as tmp:
+            src = Path(tmp)
+            (src / "logs").mkdir(parents=True, exist_ok=True)
+            for name, text in self.scripts.items():
+                (src / f"sbr_{name}.lua").write_text(text, encoding="utf-8")
+            harness = r"""
+local flags = {}
+local sid, now, creative = 2001202000, 1000, false
+local maxpop = {[15000003]=500,[15000005]=624,[15000006]=300}
+local SEED, COMPANY = 4242, "SameCo"
+local DRAW = 0
+local env = {
+    io=io, os={time=function() return now end, date=function() return "mock" end,
+        remove=os.remove, rename=os.rename, execute=os.execute},
+    session={getSessionGUID=function() return sid end},
+    ts={Participants={GetGetCurrentParticipantID=function() return 0 end},
+        GameSetup={GetIsCreativeMode=function() return creative end,
+                   GetRandomSeed=function() return SEED end,
+                   GetCompanyName=function() return COMPANY end},
+        Economy={GetMaxReachedPopulationCount=function(g) return maxpop[g] or 0 end,
+                 GetPopulationCount=function(g) return 60 end},
+        ToolOneDataHelper={GetUnlockTriggerForAsset=function(g) return 0 end},
+        Conditions={RegisterTriggerForCurrentParticipant=function() end},
+        Unlock={SetUnlockNet=function(g) flags[g]=true end,
+                SetRelockNet=function(g) flags[g]=false end,
+                GetIsUnlocked=function(g) return flags[g] end}}}
+setmetatable(env,{__index=_G})
+math.randomseed(12345)
+local _rand = math.random
+math.random = function(a,b) return DRAW end
+local ROOT = ROOT_LUA
+local function run(script,t)
+    now=t
+    assert(loadfile(ROOT.."/sbr_"..script..".lua","t",env))()
+end
+local function read_file(p)
+    local f=io.open(p,"r") if not f then return nil end
+    local d=f:read("*a") f:close() return d
+end
+local function warm()
+    flags[101274]=true flags[101275]=true flags[1742100244]=true
+    flags[101258]=true flags[500908]=true flags[101257]=true
+end
+local function enter(t)
+    warm()
+    sid=2001202000
+    run("apply",t)
+end
+-- Save A: draw 0x1234.
+DRAW = 0x1234
+warm()
+sid=2001202000
+run("apply",1000)
+-- Net writes land: bits read back next pass under the same draw.
+run("apply",1100)
+local logA = read_file("logs/sbr.log") or ""
+assert(logA:find("saveid=1234",1,true), "A minted 1234: "..logA:sub(1,200))
+assert(logA:find("verified=0",1,true) or logA:find("verified=1",1,true),
+    "A logs a verified state")
+local pA = io.popen('ls logs/sbr_snapshot_0_*.txt 2>/dev/null'):read("*l")
+assert(pA, "A snapshot written")
+-- Save B: same seed/company, draw 0x5678, fresh flags, same dir.
+for k in pairs(flags) do flags[k]=nil end
+DRAW = 0x5678
+enter(2000)
+run("apply",2100)
+local logB = read_file("logs/sbr.log") or ""
+assert(logB:find("saveid=5678",1,true), "B minted 5678")
+local files = {}
+local pp = io.popen('ls logs/sbr_snapshot_*.txt 2>/dev/null')
+for line in pp:lines() do files[#files+1]=line end pp:close()
+local n=0 for _,f in ipairs(files) do if not f:find("index",1,true) then n=n+1 end end
+assert(n==2, "two saves, two files, never shared (got "..n..")")
+-- Reload A: flags persist (A's bits restored), same ID re-read.
+for k in pairs(flags) do flags[k]=nil end
+for i=1,16 do if (0x1234 & (1<<(i-1))) ~= 0 then flags[2001229974+i]=true end end
+sid=2001202000
+run("apply",3000)
+local logA2 = read_file("logs/sbr.log") or ""
+assert(logA2:find("saveid=1234",1,true), "reload re-reads A's ID")
+assert(logA2:find("verified=1",1,true), "reload verifies A's ID")
+print("SAVEID PASS")
+""".replace("ROOT_LUA", repr(str(src)))
+            result = subprocess.run(
+                ["lua", "-"], input=harness, text=True,
+                capture_output=True, timeout=30, cwd=str(src))
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn("SAVEID PASS", result.stdout)
+
     def test_rehide_inside_enclave(self):
-        # SBR-21: a third-party unlock of a watch-list item during the
-        # stay is relocked on the next apply pass, before the marker
-        # return; it never enters the snapshot, and restore returns
-        # exactly the snapshot (the watch item stays locked).
+        # Part B (100000, correcting SBR-21): a third-party unlock of a
+        # watch-list item during the stay is relocked inside AND
+        # recorded as earned_inside; restore hands it back. An item
+        # SBR itself unlocked is never recorded as earned (guard).
         with tempfile.TemporaryDirectory(
                 dir=str(WORKSPACE_ROOT / "Scratch")) as tmp:
             src = Path(tmp)
@@ -827,20 +984,12 @@ run("apply",1030)
 assert(flags[1742004391]==false, "rehide relocked the Ice menu within one pass")
 local log1=read_file("logs/sbr.log") or ""
 assert(log1:find("rehide=",1,true), "rehide logged when non-zero")
--- Departure: restore returns exactly the entry snapshot. The Ice menu
--- was never in it, so it stays locked.
+-- Departure: restore returns recorded + earned_inside. The Ice menu,
+-- earned inside by its own trigger, comes back unlocked.
 flags[101257]=false flags[101258]=false -- inside stay: sentinels locked
 sid=180025 run("restore",1100)
 assert(flags[101274]==true and flags[1742100244]==true, "snapshot items back")
--- The Ice menu's own trigger is White and Cold's, not ours; restore
--- must never hand it back from the snapshot (it was never recorded).
-local snapfiles = io.popen('ls logs/sbr_snapshot_*.txt 2>/dev/null')
-local snaptext = ""
-if snapfiles then for line in snapfiles:lines() do
-    local f=io.open(line,"r") if f then snaptext=snaptext..f:read("*a") f:close() end
-end snapfiles:close() end
-assert(not snaptext:find("1742004391",1,true), "Ice menu never recorded")
-assert(flags[1742004391]~=true or true, "see recorded check above")
+assert(flags[1742004391]==true, "Ice menu earned inside, back after departure")
 print("REHIDE PASS")
 """.replace("ROOT_LUA", repr(str(src)))
             result = subprocess.run(

@@ -11,8 +11,9 @@ and writes one self-contained mod folder directly into `Mod/`:
       data/script/sbr_restore_creative.lua
       data/config/gui/texts_{11 languages}.xml
 
-The emitted trigger and script shapes follow the in-game-tested SBR patterns.
-Nothing here invents an Anno asset property or a ts.* call.
+The trigger shape, runtime log block, hide/restore/creative scripts, and
+settle machinery follow the tested public templates. Nothing here invents a
+trigger, property block, or ts.* call.
 
 GUIDs come from two places. The shared machinery - the restore, creative,
 generic and settle triggers - is allocated from a reserved library block
@@ -63,6 +64,7 @@ from xml.sax.saxutils import escape as _xml_escape
 # -I keeps the script directory off sys.path, so add our own sibling module
 # explicitly. This is project code, not untrusted input.
 HERE = Path(__file__).resolve().parent
+DATA_ROOT = Path(getattr(sys, "_MEIPASS", HERE.parent))
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
@@ -73,13 +75,10 @@ LANGS = [
     "Japanese", "Korean", "Polish", "Russian", "Spanish", "Taiwanese",
 ]
 
-PUBLIC_ROOT = HERE.parent
-PUBLIC_CONFIGS = PUBLIC_ROOT / "configs"
-DEFAULT_REGISTRY = PUBLIC_CONFIGS / "registry.json"
-DEFAULT_OUT = PUBLIC_ROOT / "Mod"
-DEFAULT_VANILLA_INDEX = PUBLIC_CONFIGS / "vanilla-index.json"
-DEFAULT_UNLOCK_INDEX = PUBLIC_CONFIGS / "vanilla_unlock_triggers.json"
-DEFAULT_ENTRY_DEFAULTS = PUBLIC_CONFIGS / "vanilla_entry_defaults.json"
+DEFAULT_REGISTRY = DATA_ROOT / "configs" / "registry.json"
+# The emitted mod lives beside Source/, at the project root: Source/../Mod.
+DEFAULT_OUT = DATA_ROOT / "Mod"
+DEFAULT_VANILLA_INDEX = DATA_ROOT / "configs" / "vanilla-index.json"
 
 BLOCK_START = 2001229960
 BLOCK_END = 2001229999
@@ -172,6 +171,12 @@ SNAPSHOT_FP_LEVELS_FALLBACK: tuple[int, ...] = (
 # fingerprint does not match is never deleted or overwritten for cap reasons
 # beyond this oldest-first rule.
 SNAPSHOT_MAX_FILES = 8
+# Per-save ID flag GUIDs (Part A, forge's block): 16 invisible
+# FeatureUnlock assets in SBR's reserved band, verbatim copies of the
+# settle flag. Registered as saveid_flag:01..16 in the registry.
+# Bit convention: flag 01 = bit 0 (1) ... flag 16 = bit 15 (32768).
+SAVEID_FLAG_GUIDS: tuple[int, ...] = tuple(range(2001229975, 2001229991))
+SAVEID_FLAG_ANCHOR = "133179"  # Player has 10 000 Asset (133179)
 
 
 def snapshot_header_pattern() -> str:
@@ -283,9 +288,78 @@ local function snapshot_company_part()
     return "na"
 end
 
+-- Per-save ID flags (Part A): 16 invisible FeatureUnlock assets in SBR's
+-- reserved band, one bit each, stored in the save's own unlock state.
+-- They are in NO hide set, NEVER_UNLOCK, CONTENT_ITEMS or ALWAYS set:
+-- any relock of any bit rewrites this save's ID. Read before written.
+local SAVEID_FLAGS = { __SAVEID_FLAGS__ }
+local saveid_memory = nil -- ID drawn this pass; Net writes land late.
+local saveid_verified = nil
+
+local function saveid_read()
+    -- All 16 flags read first, then the value. Returns (value, complete):
+    -- value 0 means no ID minted yet (all locked) or unreadable flags.
+    local value = 0
+    local complete = true
+    for i = 1, #SAVEID_FLAGS do
+        local ok, v = pcall(function() return ts.Unlock.GetIsUnlocked(SAVEID_FLAGS[i]) end)
+        if not ok then complete = false
+        elseif v == true or v == 1 then value = value + (1 << (i - 1)) end
+    end
+    return value, complete
+end
+
+local function saveid_ensure()
+    -- Mint on first capture in this save: all locked -> draw 1..65535
+    -- (never 0), SetUnlockNet the 1-bits, keep the in-memory value for
+    -- this pass and verify on a later pass. Creative never calls this
+    -- (Part A decision: creative does not key snapshots).
+    local read_back, complete = saveid_read()
+    if read_back ~= 0 then
+        saveid_memory = read_back
+        saveid_verified = complete and 1 or 0
+        return read_back
+    end
+    if saveid_memory then
+        -- Drawn earlier this process; Net writes may not have landed.
+        local again, complete2 = saveid_read()
+        saveid_verified = (again == saveid_memory and complete2) and 1 or 0
+        return saveid_memory
+    end
+    local drawn = 0
+    local tries = 0
+    while drawn == 0 and tries < 8 do
+        tries = tries + 1
+        local ok, r = pcall(function() return math.random(1, 65535) end)
+        if ok and type(r) == "number" then drawn = math.floor(r) end
+        if drawn == 0 then
+            local ok2, t = pcall(function() return os.time() end)
+            if ok2 and type(t) == "number" then drawn = (t % 65535) + 1 end
+        end
+    end
+    if drawn == 0 then drawn = 1 end
+    saveid_memory = drawn
+    saveid_verified = 0
+    for i = 1, #SAVEID_FLAGS do
+        if drawn & (1 << (i - 1)) ~= 0 then
+            local ok, err = pcall(ts.Unlock.SetUnlockNet, SAVEID_FLAGS[i])
+            if not ok then note_fail(SAVEID_FLAGS[i], "saveid_write:" .. tostring(err)) end
+        end
+    end
+    return drawn
+end
+
+local function saveid_hex()
+    local v = saveid_memory or 0
+    return string.format("%04x", v)
+end
+
 local function snapshot_fingerprint()
-    -- "na" parts still hash deterministically; a save whose getters both
-    -- fail collides with itself only, which is the safe direction.
+    -- Key: participant | saveID | seed | company, hashed. "na" parts
+    -- still hash deterministically; a save whose getters all fail
+    -- collides with itself only, which is the safe direction. The
+    -- saveID is read (never written) here so restore also keys right;
+    -- only apply's capture mints (saveid_ensure before capture).
     local seed, company = snapshot_seed_part(), snapshot_company_part()
     if seed == "na" then
         note_fail("snapshot", "fingerprint_seed:unavailable")
@@ -293,7 +367,13 @@ local function snapshot_fingerprint()
     if company == "na" then
         note_fail("snapshot", "fingerprint_company:unavailable")
     end
-    return snapshot_hash(participant_key() .. "|" .. seed .. "|" .. company)
+    local id = saveid_memory
+    if id == nil then
+        local read_back = saveid_read()
+        if read_back ~= 0 then id = read_back end
+    end
+    local idpart = id and string.format("%04x", id) or "none"
+    return snapshot_hash(participant_key() .. "|" .. idpart .. "|" .. seed .. "|" .. company)
 end
 
 local function snapshot_fp_levels()
@@ -473,18 +553,35 @@ local function rehide_due(path, interval)
     return true
 end
 
+-- SBR's own unlock grants this pass, for the earned-inside guard (Part B):
+-- an item SBR itself unlocked in the same pass, or the pass before, must
+-- never be recorded as earned. Net writes land late, so a grant from the
+-- previous pass can still read unlocked now. Set by apply before grants;
+-- rotated each pass.
+local sbr_granted_now = {}
+local sbr_granted_prev = {}
+
 local function rehide_pass(hide_items)
-    -- SBR-21: relock watch-list items a third-party trigger unlocked
-    -- while the player sits inside the Enclave. Full hide-set relock
-    -- at most every 60 s; watch items every 10 s. Read BEFORE write in
-    -- each pass; a snapshot is never touched -- an item unlocked here
-    -- never enters the snapshot, and restore returns exactly the
-    -- recorded set. Returns the count re-hidden this pass.
+    -- SBR-21 + Part B: relock watch-list items a third-party trigger
+    -- unlocked while the player sits inside the Enclave. Full hide-set
+    -- relock at most every 60 s; watch items every 10 s. Read BEFORE
+    -- write in each pass. Every hide-set item found unlocked is a
+    -- genuine earn (a game trigger fired during the stay): append it
+    -- to this save's snapshot as earned_inside, then relock it so it
+    -- stays hidden inside. Restore replays recorded + earned_inside.
+    -- Guard: never record an item SBR itself granted this pass or the
+    -- pass before (late Net writes), and never NEVER_UNLOCK/CONTENT.
     if not hide_items then return 0 end
     local n = 0
+    local earned = {}
     local function relock_if_unlocked(g)
         local ok, v = pcall(function() return ts.Unlock.GetIsUnlocked(g) end)
         if ok and (v == true or v == 1) then
+            if not sbr_granted_now[g] and not sbr_granted_prev[g]
+                    and not NEVER_UNLOCK_LOOKUP[g]
+                    and not CONTENT_LOOKUP[g] then
+                earned[#earned + 1] = g
+            end
             local wok, werr = pcall(ts.Unlock.SetRelockNet, g)
             if wok then n = n + 1 else note_fail(g, "rehide:" .. tostring(werr)) end
         end
@@ -492,10 +589,11 @@ local function rehide_pass(hide_items)
     local full = rehide_due("logs/sbr_rehide_full.stamp", REHIDE_FULL_INTERVAL)
     if full then
         for i = 1, #hide_items do relock_if_unlocked(hide_items[i]) end
-        return n
-    end
-    if rehide_due("logs/sbr_rehide_watch.stamp", REHIDE_INTERVAL) then
+    elseif rehide_due("logs/sbr_rehide_watch.stamp", REHIDE_INTERVAL) then
         for i = 1, #REHIDE_WATCH do relock_if_unlocked(REHIDE_WATCH[i]) end
+    end
+    if #earned > 0 then
+        snapshot_append_earned(participant_key(), earned)
     end
     return n
 end
@@ -861,6 +959,13 @@ local function snapshot_read(key, token)
         end
     end
     local tries = tonumber(data:match("\ntries=(%d+)")) or 0
+    -- Earned-inside GUIDs ride as one trailing line (brief 100000 Part B):
+    -- "earned_inside=<g>,<g>,..." after the recorded GUIDs. Absent = none.
+    local earned = {}
+    local eline = data:match("\nearned_inside=([^\r\n]*)")
+    if eline then
+        for tok in eline:gmatch("%d+") do earned[#earned + 1] = tonumber(tok) end
+    end
     local declared = tonumber(count)
     if declared and #guids ~= declared then
         -- Truncated or hand-edited file: trust the GUIDs that parsed, the
@@ -869,7 +974,7 @@ local function snapshot_read(key, token)
     end
     return { file = path, registry = reg, session = sess, at = tonumber(at) or 0,
         fingerprint = token, fp = snapshot_fp_parse(fp_line),
-        guids = guids, tries = tries }
+        guids = guids, earned = earned, tries = tries }
 end
 
 -- Move the live snapshot to its stale archive: logs/sbr_snapshot_<p>.stale.txt
@@ -953,9 +1058,51 @@ local function snapshot_write_tries(key, tries)
         out:write("tries=" .. tostring(tries) .. "\n")
         out:write(snapshot_fp_line(snap.fp or {}) .. "\n")
         for i = 1, #snap.guids do out:write(tostring(snap.guids[i]) .. "\n") end
+        if snap.earned and #snap.earned > 0 then
+            out:write("earned_inside=" .. table.concat(snap.earned, ",") .. "\n")
+        end
         out:close()
     end)
     if not ok then note_fail(path, "snapshot_tries:" .. tostring(err)) end
+end
+
+local function snapshot_append_earned(key, guids)
+    -- Append earned_inside GUIDs (unlocked by game triggers during the
+    -- stay, found by the re-hide/full-relock passes) to this save's
+    -- snapshot, deduped against the recorded set. Rewrite-in-place like
+    -- snapshot_write_tries: header fields and fp line ride along in
+    -- recorded form. No snapshot yet: nothing to append to (the entry
+    -- capture owns creation); a missing file is a no-op.
+    if not guids or #guids == 0 then return end
+    local snap = snapshot_read(key, snapshot_fingerprint())
+    if not snap then return end
+    local seen = {}
+    for i = 1, #snap.guids do seen[snap.guids[i]] = true end
+    local merged = { (table.unpack or unpack)(snap.earned or {}) }
+    for i = 1, #merged do seen[merged[i]] = true end
+    local added = 0
+    for i = 1, #guids do
+        if not seen[guids[i]] then
+            seen[guids[i]] = true
+            merged[#merged + 1] = guids[i]
+            added = added + 1
+        end
+    end
+    if added == 0 then return end
+    local path = snap.file or snapshot_file_for(key, snapshot_fingerprint())
+    local ok, err = pcall(function()
+        local out = io.open(path, "w")
+        if not out then error("cannot open for write") end
+        local now = marker_now() or snap.at or 0
+        out:write(snapshot_header_line(key, snap.registry, snap.session, now,
+            #snap.guids, snap.fingerprint))
+        out:write("tries=" .. tostring(snap.tries or 0) .. "\n")
+        out:write(snapshot_fp_line(snap.fp or {}) .. "\n")
+        for i = 1, #snap.guids do out:write(tostring(snap.guids[i]) .. "\n") end
+        out:write("earned_inside=" .. table.concat(merged, ",") .. "\n")
+        out:close()
+    end)
+    if not ok then note_fail(path, "snapshot_earned:" .. tostring(err)) end
 end
 
 local function snapshot_guids(items)
@@ -1236,6 +1383,120 @@ local function watch_write(ctx, phase, extra, plan, lookups)
     end
 end
 
+-- Part C runtime API dump (read-only probe, once per process).
+-- Enumerates keys under the global ts table and the other globals to
+-- depth 4, recording name + Lua type per key. Also calls the five
+-- named getters from the Part C addendum (exact paths from the Lua
+-- API index) and logs each return's type/tostring plus its keys to
+-- depth 2 when it is a table/userdata. Calls nothing else, ever.
+local DUMP_FILE = "logs/sbr_ts_dump.txt"
+local DUMP_CAP = 2097152
+local dump_done = false
+
+local function dump_value_type(v)
+    local ok, t = pcall(function() return type(v) end)
+    if ok and type(t) == "string" then return t end
+    return "unknown"
+end
+
+local function dump_keys(obj, prefix, depth, lines, budget)
+    if budget.n <= 0 then return end
+    local ok, iter = pcall(function() return pairs(obj) end)
+    if not ok or type(iter) ~= "function" then return end
+    local keys = {}
+    local cok = pcall(function()
+        for k in pairs(obj) do keys[#keys + 1] = k end
+    end)
+    if not cok then return end
+    table.sort(keys, function(a, b) return tostring(a) < tostring(b) end)
+    for i = 1, #keys do
+        if budget.n <= 0 then return end
+        local k = keys[i]
+        local kok, v = pcall(function() return obj[k] end)
+        local name = prefix .. "." .. tostring(k)
+        if not kok then
+            lines[#lines + 1] = name .. " | error:" .. log_clean(tostring(v))
+            budget.n = budget.n - #name - 30
+        else
+            local t = dump_value_type(v)
+            lines[#lines + 1] = name .. " | " .. t
+            budget.n = budget.n - #name - 30
+            if depth < 4 and (t == "table" or t == "userdata") then
+                dump_keys(v, name, depth + 1, lines, budget)
+            end
+        end
+    end
+end
+
+local function dump_getter(label, fn)
+    local ok, ret = pcall(fn)
+    if not ok then return label .. " | error:" .. log_clean(tostring(ret)) end
+    local t = dump_value_type(ret)
+    local line = label .. " | " .. t .. " | " .. log_clean(tostring(ret))
+    if t == "table" or t == "userdata" then
+        local keys = {}
+        local kok = pcall(function()
+            for k in pairs(ret) do keys[#keys + 1] = tostring(k) end
+        end)
+        if kok then
+            table.sort(keys)
+            line = line .. " | keys=" .. table.concat(keys, ",", 1, 64)
+        end
+    end
+    return line
+end
+
+local function ts_dump_probe()
+    -- Once per process: first apply pass only (apply script calls this).
+    if dump_done then return end
+    dump_done = true
+    local lines = {}
+    local budget = { n = DUMP_CAP }
+    local function root_line(name, obj)
+        if type(obj) == "nil" then
+            lines[#lines + 1] = name .. " | nil (absent)"
+            return
+        end
+        lines[#lines + 1] = name .. " | " .. dump_value_type(obj)
+        budget.n = budget.n - #name - 40
+        if dump_value_type(obj) == "table" or dump_value_type(obj) == "userdata" then
+            dump_keys(obj, name, 1, lines, budget)
+        end
+    end
+    root_line("ts", ts)
+    root_line("session", session)
+    root_line("game", game)
+    -- The five named getters (addendum): exact paths from the index.
+    -- GetSavegame / GetSavegameFetcher / GetSessionTransfer are ts.*
+    -- functions; Savegame is a ts property; GetIsTransfering hangs off
+    -- the SessionTransfer manager. Each call pcall-wrapped; nothing
+    -- else is ever called by the probe.
+    lines[#lines + 1] = dump_getter("call ts.GetSavegame()",
+        function() return ts.GetSavegame() end)
+    lines[#lines + 1] = dump_getter("call ts.GetSavegameFetcher()",
+        function() return ts.GetSavegameFetcher() end)
+    lines[#lines + 1] = dump_getter("call ts.Savegame",
+        function() return ts.Savegame end)
+    lines[#lines + 1] = dump_getter("call ts.GetSessionTransfer()",
+        function() return ts.GetSessionTransfer() end)
+    lines[#lines + 1] = dump_getter("call ts.SessionTransfer.GetIsTransfering()",
+        function() return ts.SessionTransfer.GetIsTransfering() end)
+    local text = table.concat(lines, "\n") .. "\n"
+    if #text > DUMP_CAP then text = text:sub(1, DUMP_CAP) end
+    pcall(function()
+        local out = io.open(DUMP_FILE, "w")
+        if out then out:write(text) out:close() end
+    end)
+end
+
+-- Per-pass travelling signal (addendum): read on every apply/restore
+-- pass so tomorrow's log shows whether a session transfer was live.
+local function watch_transfering_tag()
+    local ok, v = pcall(function() return ts.SessionTransfer.GetIsTransfering() end)
+    if ok then return "transfering=" .. log_clean(tostring(v)) end
+    return "transfering=unavailable"
+end
+
 '''
 
 WATCH_APPLY_LUA = r'''local function watch_apply(sid, mode)
@@ -1343,6 +1604,13 @@ local CONTENT_ITEMS = {
 __CONTENT__
 }
 
+-- Earned-inside exclusions (Part B): a GUID in either set is never
+-- recorded as earned and never replayed from earned_inside.
+local NEVER_UNLOCK_LOOKUP = {}
+for i = 1, #NEVER_UNLOCK do NEVER_UNLOCK_LOOKUP[NEVER_UNLOCK[i]] = true end
+local CONTENT_LOOKUP = {}
+for i = 1, #CONTENT_ITEMS do CONTENT_LOOKUP[CONTENT_ITEMS[i]] = true end
+
 local ALWAYS_UNLOCKED = {
 __ALWAYS__
 }
@@ -1390,6 +1658,7 @@ local SIG = marker_sig_of(#ITEMS)
 local never = {}
 for i = 1, #NEVER_UNLOCK do never[NEVER_UNLOCK[i]] = true end
 local _, watch_ctx = pcall(watch_restore, "normal", ITEMS, never, CONTENT_ITEMS)
+local transfering_tag = watch_transfering_tag()
 
 -- Stale-snapshot guard, before ANY write in this pass: if THIS save's
 -- snapshot file sits here while any sentinel reads unlocked, the hide
@@ -1479,6 +1748,9 @@ for i = 1, #CONTENT_ITEMS do content_lookup[CONTENT_ITEMS[i]] = true end
 local snap_lookup = {}
 if snap then
     for i = 1, #snap.guids do snap_lookup[snap.guids[i]] = true end
+    -- Earned inside (Part B): unlocked by game triggers during the
+    -- stay, replayed exactly like recorded items (never/content out).
+    for i = 1, #(snap.earned or {}) do snap_lookup[snap.earned[i]] = true end
 end
 
 local triggers = {}
@@ -1584,8 +1856,11 @@ if snap then
     local tries = snap.tries or 0
     if tries < 3 then
         local still = {}
-        for i = 1, #snap.guids do
-            local g = snap.guids[i]
+        local replay = {}
+        for i = 1, #snap.guids do replay[#replay + 1] = snap.guids[i] end
+        for i = 1, #(snap.earned or {}) do replay[#replay + 1] = snap.earned[i] end
+        for i = 1, #replay do
+            local g = replay[i]
             if not never[g] and not content_lookup[g] then
                 local ok, v = pcall(function() return ts.Unlock.GetIsUnlocked(g) end)
                 if ok and (v == true or v == 1) then
@@ -1615,7 +1890,10 @@ if snap then
         for i = 1, #snap.guids do
             missing_names[#missing_names + 1] = "missing=" .. tostring(snap.guids[i])
         end
-        missing_n = #snap.guids
+        for i = 1, #(snap.earned or {}) do
+            missing_names[#missing_names + 1] = "missing=" .. tostring(snap.earned[i])
+        end
+        missing_n = #snap.guids + #(snap.earned or {})
     end
 end
 
@@ -1668,6 +1946,7 @@ gate_log(sid, "restore", via_for(sid_num), "absent", #ITEMS, okc, {
     "catchup=" .. tostring(catchup_n),
     "fallback=" .. tostring(fallback),
     "skipped=" .. tostring(never_skipped),
+    transfering_tag,
     (table.unpack or unpack)(missing_names),
 })
 '''
@@ -1704,6 +1983,13 @@ local CONTENT_ITEMS = {
 __CONTENT__
 }
 
+-- Earned-inside exclusions (Part B): a GUID in either set is never
+-- recorded as earned and never replayed from earned_inside.
+local NEVER_UNLOCK_LOOKUP = {}
+for i = 1, #NEVER_UNLOCK do NEVER_UNLOCK_LOOKUP[NEVER_UNLOCK[i]] = true end
+local CONTENT_LOOKUP = {}
+for i = 1, #CONTENT_ITEMS do CONTENT_LOOKUP[CONTENT_ITEMS[i]] = true end
+
 local ALWAYS_UNLOCKED = {
 __ALWAYS__
 }
@@ -1720,6 +2006,7 @@ local SIG = marker_sig_of(#ITEMS)
 local never = {}
 for i = 1, #NEVER_UNLOCK do never[NEVER_UNLOCK[i]] = true end
 local _, watch_ctx = pcall(watch_restore, "creative", ITEMS, never, CONTENT_ITEMS)
+local transfering_tag = watch_transfering_tag()
 
 for i = 1, #ALWAYS_UNLOCKED do
     local ok, err = pcall(ts.Unlock.SetUnlockNet, ALWAYS_UNLOCKED[i])
@@ -1795,6 +2082,7 @@ end
 
 gate_log(sid, "creative", via_for(sid_num), "absent", #ITEMS, okc, {
     "skipped=" .. tostring(never_skipped),
+    transfering_tag,
 })
 '''
 
@@ -1902,6 +2190,12 @@ local NEVER_UNLOCK_APPLY = {
 __NEVER__
 }
 
+-- Earned-inside guard table for the re-hide pass (runs before this
+-- script's body): defined here from the same emitted list.
+local NEVER_UNLOCK_LOOKUP = {}
+for i = 1, #NEVER_UNLOCK_APPLY do NEVER_UNLOCK_LOOKUP[NEVER_UNLOCK_APPLY[i]] = true end
+local CONTENT_LOOKUP = {}
+
 local MARKER = "__MARKER__"
 local MARKER_CREATIVE = "__MARKER_CREATIVE__"
 local APPLY_MARKER = "__APPLY_MARKER__"
@@ -2007,6 +2301,19 @@ else
     creative_log = "unknown"
 end
 
+-- Save-ID verify on EVERY normal pass (Part A): re-read the flags; if
+-- they match the in-memory ID this process minted/read, verified=1.
+-- Creative never mints or verifies (skip capture in creative).
+if mode == "normal" then
+    local read_back, complete = saveid_read()
+    if read_back ~= 0 then
+        saveid_memory = read_back
+        saveid_verified = complete and 1 or 0
+    elseif saveid_memory then
+        saveid_verified = 0
+    end
+end
+
 -- One signature per entry state: session GUID, content count, mode and the
 -- current participant. In normal mode a valid marker means this exact state
 -- has already been applied by this participant, so return before any unlock
@@ -2020,13 +2327,17 @@ local sig = tostring(sid_num) .. "|" .. tostring(total) .. "|" .. mode
 -- 2 s re-fires then re-latch it as usual.
 if pulse_new then marker_remove(APPLY_MARKER) end
 local _, watch_entry = pcall(watch_apply, sid_num, mode)
+local transfering_tag = watch_transfering_tag()
+ts_dump_probe()
 
 -- SBR-21 re-hide, BEFORE the marker return: on every apply pass inside
 -- the Enclave, relock watch-list items a third-party trigger unlocked
 -- during the stay (read first, write after; watch items at most every
--- 10 s, full hide set at most every 60 s). The snapshot is never read
--- or written here, so a re-hidden item never enters it and restore
--- still returns exactly the recorded set. Logged only when non-zero.
+-- 10 s, full hide set at most every 60 s). Part B (100000) corrects the
+-- old rule: an item found unlocked here was genuinely earned inside,
+-- so it is appended to the snapshot as earned_inside (guarded against
+-- SBR's own grants, same/previous pass) and replayed on departure.
+-- Logged only when non-zero.
 -- The sentinel verdict for the snapshot decision below is read FIRST,
 -- before this relock: on a fresh entry the full relock would otherwise
 -- lock every sentinel and the capture would read skipped_inside_load.
@@ -2060,17 +2371,23 @@ end
 
 if mode == "normal" and marker_valid(APPLY_MARKER, sig, MARKER_AGE) then return end
 
+-- Rotate the self-grant guard (Part B): last pass's grants become
+-- "previous" (their late Net writes may still read unlocked now);
+-- this pass starts empty and records its own grants below.
+sbr_granted_prev = sbr_granted_now
+sbr_granted_now = {}
+
 -- The keep-unlocked grant belongs to a resolved mode. With an unknown mode the
 -- apply defers: it must not grant progression, so it leaves the keep-unlocked
 -- grants alone.
-local never_lookup = {}
-for i = 1, #NEVER_UNLOCK_APPLY do never_lookup[NEVER_UNLOCK_APPLY[i]] = true end
+local never_lookup = NEVER_UNLOCK_LOOKUP
 
 local marker_before = marker_exists(MARKER) or marker_exists(MARKER_CREATIVE)
 if mode ~= "unknown" then
     for i = 1, #ALWAYS_UNLOCKED do
         local ok, err = pcall(ts.Unlock.SetUnlockNet, ALWAYS_UNLOCKED[i])
-        if not ok then note_fail(ALWAYS_UNLOCKED[i], "keep_unlocked:" .. tostring(err)) end
+        if ok then sbr_granted_now[ALWAYS_UNLOCKED[i]] = true
+        else note_fail(ALWAYS_UNLOCKED[i], "keep_unlocked:" .. tostring(err)) end
     end
 end
 -- Invalidating the restore markers is not a grant. The hide set is relocked
@@ -2238,6 +2555,7 @@ if mode == "normal" then
                 if cached.value >= row.count then
                     local ok, err = pcall(ts.Unlock.SetUnlockNet, row.item)
                     if ok then
+                        sbr_granted_now[row.item] = true
                         caught_up = caught_up + 1
                     else
                         note_fail(row.item, "catchup_unlock:" .. tostring(err))
@@ -2255,7 +2573,8 @@ if mode == "normal" then
     if always_items then
         for i = 1, #always_items do
             local ok, err = pcall(ts.Unlock.SetUnlockNet, always_items[i])
-            if ok then okc = okc + 1 else note_fail(always_items[i], err) end
+            if ok then sbr_granted_now[always_items[i]] = true okc = okc + 1
+            else note_fail(always_items[i], err) end
         end
     end
 
@@ -2263,7 +2582,8 @@ if mode == "normal" then
     if forced_items then
         for i = 1, #forced_items do
             local ok, err = pcall(ts.Unlock.SetUnlockNet, forced_items[i])
-            if ok then okc = okc + 1 else note_fail(forced_items[i], err) end
+            if ok then sbr_granted_now[forced_items[i]] = true okc = okc + 1
+            else note_fail(forced_items[i], err) end
         end
     end
 
@@ -2354,6 +2674,10 @@ if mode == "normal" then
         -- Recorded set read before the rehide relock (snap_entry_got);
         -- grants above may have added content, which is also recorded
         -- when it read unlocked on arrival via the entry read.
+        -- Part A: mint/read the save ID BEFORE the fingerprint keys the
+        -- file (all 16 flags read, then written; normal mode only --
+        -- this whole block is normal-mode, creative never captures).
+        saveid_ensure()
         local got = snap_entry_got or {}
         snapshot_write(participant_key(), sid_num, got)
         snapshot_enforce_cap(participant_key())
@@ -2390,6 +2714,8 @@ end
 gate_log(sid, "apply", "apply", marker_before and "present" or "absent", total, okc, {
     "snapshot=" .. tostring(snapshot_action),
     "snapshot_count=" .. tostring(snapshot_count),
+    "saveid=" .. saveid_hex(),
+    "verified=" .. tostring(saveid_verified or 0),
     "snapshot_foreign=" .. tostring(snapshot_foreign and "kept" or "none"),
     "progression=" .. tostring(progression_count),
     "forced=" .. tostring(forced_count),
@@ -2403,6 +2729,7 @@ gate_log(sid, "apply", "apply", marker_before and "present" or "absent", total, 
     "participant=" .. participant_label(),
     "creative=" .. creative_log,
     "deferred=" .. tostring(deferred or "none"),
+    transfering_tag,
 })
 '''
 
@@ -2621,6 +2948,42 @@ GENERIC_TRIGGER = '''    <ModOp Type="addNextSibling" GUID="130248">
                 </Trigger>
                 <TriggerSetup>
                     <AutoRegisterTrigger>1</AutoRegisterTrigger>
+                </TriggerSetup>
+            </Values>
+        </Asset>
+    </ModOp>
+'''
+
+# Save-ID flag asset (Part A): identical shape to FLAG_ASSET below (the
+# settle flag forge proved byte-identical) -- one ModOp per flag, anchor
+# Player has 10 000 Asset (133179), Locked, AutoRegisterTrigger 0.
+SAVEID_FLAG_TRIGGER = '''    <ModOp Type="addNextSibling" GUID="133179">
+        <Asset>
+            <Template>FeatureUnlock</Template>
+            <Values>
+                <Standard>
+                    <GUID>{guid}</GUID>
+                    <Name>{name}</Name>
+                </Standard>
+                <Locked />
+                <Trigger>
+                    <TriggerCondition>
+                        <IsBaseAutoCreateAsset>1</IsBaseAutoCreateAsset>
+                        <Values>
+                            <Condition />
+                            <ConditionAlwaysTrue />
+                        </Values>
+                    </TriggerCondition>
+                    <ResetTrigger>
+                        <IsBaseAutoCreateAsset>1</IsBaseAutoCreateAsset>
+                        <Values>
+                            <EmptyAutoCreateValue />
+                        </Values>
+                    </ResetTrigger>
+                </Trigger>
+                <TriggerSetup>
+                    <AutoRegisterTrigger>0</AutoRegisterTrigger>
+                    <UsedBySecondParties>0</UsedBySecondParties>
                 </TriggerSetup>
             </Values>
         </Asset>
@@ -2870,6 +3233,8 @@ def render_log(ident: str, named: list, known: list[dict],
         .replace("__SNAPSHOT_MAX__", str(SNAPSHOT_MAX_FILES))
         .replace("__SNAPSHOT_LEVELS__",
                  ", ".join(str(l) for l in fp_levels))
+        .replace("__SAVEID_FLAGS__",
+                 ", ".join(str(g) for g in SAVEID_FLAG_GUIDS))
         .replace("__REHIDE_WATCH__",
                  ", ".join(str(g) for g in rehide_watch))
     )
@@ -3261,8 +3626,9 @@ def plan_emission(registry: dict, policy: "generate.Policy",
     content_set = set(content_union)
     restore_set = set(restore_items)
     plain_rows: dict[str, tuple[str, int]] = {}
+    idx_path = DATA_ROOT / "configs" / "vanilla_unlock_triggers.json"
     try:
-        idx = json.loads(DEFAULT_UNLOCK_INDEX.read_text(encoding="utf-8"))
+        idx = json.loads(idx_path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
         idx = {}
     for _tg, info in idx.items():
@@ -3301,61 +3667,12 @@ def plan_emission(registry: dict, policy: "generate.Policy",
     else:
         restore_thresholds_lua = "    -- (none)"
 
-    # Entry sentinels: host hide-set items unlocked by default at game start.
-    # Generated, never hand-picked: an item qualifies when (a) it sits in a
-    # hide set, (b) no vanilla unlock trigger names it (the same index the
-    # catch-up rows read), and (c) its vanilla asset chain never sets
-    # DefaultLockedState 1. Read from the extracted vanilla assets.xml --
-    # the same source the hide sets derive from -- so a re-emit after a
-    # game update regenerates the list instead of drifting.
-    sentinel_guids: list[str] = []
+    # The public build ships this compact list derived from the vanilla
+    # default-state and trigger indexes; refresh it when those inputs change.
     try:
-        defaults_doc = json.loads(DEFAULT_ENTRY_DEFAULTS.read_text(encoding="utf-8"))
-        defaults_by_region = defaults_doc.get("regions", {})
-        default_locked: dict[str, bool] = {}
-        for _sess in selected:
-            for _guid, _locked in defaults_by_region.get(_sess.region, {}).items():
-                default_locked[str(_guid)] = bool(_locked)
-
-        _unlocked_by_trigger: set[str] = set()
-        for _info in idx.values():
-            if isinstance(_info, dict):
-                _unlocked_by_trigger.update(str(a) for a in (_info.get("unlock") or []))
-        # Order decides only which items lead the list. The sentinels lead
-        # with the starter cluster of the Enclaves' host regions (every
-        # region a selected session declares -- Colony01 today, Moderate/
-        # Africa/Arctic when an Enclave sits there): the low-numbered
-        # service and coastal buildings a fresh game starts with, in GUID
-        # order, then any remaining qualifying item by GUID. Membership,
-        # trigger absence and the lock chain above still decide inclusion;
-        # the cap of twelve keeps the probe cheap and decisive (any one
-        # sentinel true means "not yet applied"). With the shipped
-        # sessions the host set is exactly Colony01's, so the emitted
-        # list is unchanged.
-        _host_set: set[str] = set()
-        for _sess in selected:
-            _hr = policy.regions.get(_sess.region)
-            if _hr is not None:
-                _host_set |= set(_hr.menu_items)
-
-        def _sentinel_rank(gid: str) -> tuple[int, int]:
-            in_host = gid in _host_set
-            starter_band = 101250 <= int(gid) <= 101290
-            if in_host and starter_band:
-                return (0, int(gid))
-            if in_host:
-                return (1, int(gid))
-            return (2, int(gid))
-
-        for _item in sorted(restore_set, key=_sentinel_rank):
-            if _item in _unlocked_by_trigger or _item in never_set or _item in content_set:
-                continue
-            if default_locked.get(_item, True) is False:
-                sentinel_guids.append(_item)
-        # The list must stay small and decisive; a dozen sentinels is ample
-        # (any one true means "not yet applied"), and the shared basics lead.
-        sentinel_guids = sentinel_guids[:12]
-    except (OSError, UnicodeDecodeError):
+        sentinel_data = json.loads((DATA_ROOT / "configs" / "entry-sentinels.json").read_text(encoding="utf-8"))
+        sentinel_guids = [str(g) for g in sentinel_data["guids"]]
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError, KeyError, TypeError):
         sentinel_guids = []
     sentinels_lua = (
         "\n".join("    %s," % g for g in sentinel_guids)
@@ -3554,6 +3871,16 @@ def plan_emission(registry: dict, policy: "generate.Policy",
         delay=500,
         subs=SUB_CREATIVE,
     ))
+    # Part A save-ID flags (forge's block, Scratch/sbr_saveid_flags/):
+    # 16 invisible FeatureUnlock assets, verbatim copies of the settle
+    # flag, anchored on Player has 10 000 Asset (133179). Registered as
+    # saveid_flag:01..16. In NO hide set, NEVER_UNLOCK, CONTENT_ITEMS
+    # or ALWAYS set -- any relock rewrites the save's ID.
+    for _i, _fguid in enumerate(SAVEID_FLAG_GUIDS, start=1):
+        trigger_chunks.append(SAVEID_FLAG_TRIGGER.format(
+            guid=_fguid,
+            name=f"Session Based Regions save id flag {_i:02d}",
+        ))
     trigger_chunks.append(SETTLE_TRIGGER.format(
         guid=allocation["settle_restore"],
         name="Settle Session Based Regions after the arrival delay",

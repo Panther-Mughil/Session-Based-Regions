@@ -149,9 +149,10 @@ class EmitTest(unittest.TestCase):
         emission = self.plan()
         root = ET.fromstring(emission.outputs["data/config/export/main/asset/assets.xml"])
         self.assertEqual(root.tag, "ModOps")
-        # 15 common triggers, plus one apply, one hide and one entry apply
-        # trigger for each real session.
-        self.assertEqual(len(root.findall("ModOp")), 15 + 3 * len(self.real))
+        # 15 common triggers, plus 16 save-ID flags (Part A), plus one
+        # apply, one hide and one entry apply trigger per real session.
+        self.assertEqual(len(root.findall("ModOp")),
+                         15 + 16 + 3 * len(self.real))
 
     def test_every_emitted_guid_is_allocated_once(self):
         emission = self.plan()
@@ -162,17 +163,18 @@ class EmitTest(unittest.TestCase):
             guid = (standard.findtext("GUID") or "").strip()
             if guid:
                 guids.append(guid)
-        self.assertEqual(len(guids), 15 + 3 * len(self.real))
-        self.assertEqual(len(set(guids)), 15 + 3 * len(self.real))
-        # 15 machinery triggers are contiguous in SBR's block; each real
-        # session's apply, hide and entry apply triggers come from that
-        # session's own band.
+        self.assertEqual(len(guids), 15 + 16 + 3 * len(self.real))
+        self.assertEqual(len(set(guids)), 15 + 16 + 3 * len(self.real))
+        # 15 machinery triggers are contiguous in SBR's block, followed
+        # by the 16 save-ID flags (Part A); each real session's apply,
+        # hide and entry apply triggers come from that session's band.
         session_guids = {
             MARUDIA_APPLY_GUID, MARUDIA_HIDE_GUID, MARUDIA_ENTRY_APPLY_GUID,
             IXIMIL_APPLY_GUID, IXIMIL_HIDE_GUID, IXIMIL_ENTRY_APPLY_GUID}
         self.assertEqual(
             sorted(int(g) for g in guids if int(g) not in session_guids),
-            list(range(BLOCK_START, BLOCK_START + 15)),
+            list(range(BLOCK_START, BLOCK_START + 15))
+            + list(range(2001229975, 2001229991)),
         )
         for guid in (MARUDIA_APPLY_GUID, MARUDIA_HIDE_GUID,
                      MARUDIA_ENTRY_APPLY_GUID, IXIMIL_APPLY_GUID,
