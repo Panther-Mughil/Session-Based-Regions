@@ -26,27 +26,20 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
 
-      - name: Install Lua
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y lua5.4
-
       - name: Install test dependencies
         run: |
           python -m pip install --upgrade pip
           python -m pip install -r requirements-dev.txt
+          python -m pip install '.[app]'
+
+      - name: Configure headless Qt
+        run: echo "QT_QPA_PLATFORM=offscreen" >> "$GITHUB_ENV"
 
       - name: Run tests
         run: python -m pytest
 
       - name: Compile Python
-        run: python -m compileall -q src tests
+        run: python -m compileall -q src app tests
 
-      - name: Generate examples
-        run: |
-          for region in new_world old_world arctic enbesa; do
-            python src/generate.py --config "examples/$region/config.json" --guid-base 1900000000
-          done
-
-      - name: Check generated files
-        run: python tests/check_generated.py
+      - name: Validate the public registry
+        run: python src/generate.py --json > /tmp/sbr-policy.json

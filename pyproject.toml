@@ -1,12 +1,14 @@
 [project]
 name = "anno-session-regions"
-version = "0.1.0a6"
+version = "0.1.0-beta.8"
 description = "A session-scoped construction menu gate for Anno 1800, with a mod scanner and a guide."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "Panther Mughil" }]
 keywords = ["anno 1800", "modding", "construction menu", "session"]
+[project.optional-dependencies]
+app = ["PySide6"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

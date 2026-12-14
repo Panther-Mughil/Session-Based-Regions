@@ -3,7 +3,7 @@
   "library": {
     "mod_id": "session_based_regions",
     "display_name": "Session Based Regions",
-    "version": "0.1.0-beta.8",
+    "version": "0.1.0",
     "description": "Shared registry and offline policy for session-based-region mods."
   },
   "menu_asset": {
