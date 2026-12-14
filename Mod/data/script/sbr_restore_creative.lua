@@ -715,12 +715,24 @@ end
 local function snapshot_fp_shrunk(recorded, current)
     -- True when any current max-ever count is lower than recorded: the
     -- file belongs to a different save (max-ever only grows within one).
+    -- Cold-restart guard (brief 2026-12-15T010000): a level that reads
+    -- 0 or is absent on a just-loaded pass is NOT trusted as "shrank"
+    -- when the file's token already matches this save (saveid/seed/
+    -- company all feed the token; a different save cannot collide
+    -- into it). The caller defers on shrink (never consumes the
+    -- departure as snapshot=none while this save's file exists) and
+    -- logs snapshot_rejected:<reason> for every rejection.
     for lvl, cnt in pairs(recorded) do
         local now = current[lvl]
         if now ~= nil and now < cnt then return true end
     end
     return false
 end
+
+-- Cold-restart deferral verdict lives in RESTORE_LUA only (its sole
+-- caller): sbr_apply.lua is at Lua's 200-main-local limit, and one
+-- more top-level helper there breaks chunk load. See
+-- snapshot_defer_verdict in the restore body.
 
 local function snapshot_file_for(key, token)
     return LOG_STATE.dir .. "/sbr_snapshot_" .. tostring(key) .. "_" .. tostring(token) .. ".txt"

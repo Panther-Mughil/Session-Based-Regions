@@ -1019,12 +1019,24 @@ end
 local function snapshot_fp_shrunk(recorded, current)
     -- True when any current max-ever count is lower than recorded: the
     -- file belongs to a different save (max-ever only grows within one).
+    -- Cold-restart guard (brief 2026-12-15T010000): a level that reads
+    -- 0 or is absent on a just-loaded pass is NOT trusted as "shrank"
+    -- when the file's token already matches this save (saveid/seed/
+    -- company all feed the token; a different save cannot collide
+    -- into it). The caller defers on shrink (never consumes the
+    -- departure as snapshot=none while this save's file exists) and
+    -- logs snapshot_rejected:<reason> for every rejection.
     for lvl, cnt in pairs(recorded) do
         local now = current[lvl]
         if now ~= nil and now < cnt then return true end
     end
     return false
 end
+
+-- Cold-restart deferral verdict lives in RESTORE_LUA only (its sole
+-- caller): sbr_apply.lua is at Lua's 200-main-local limit, and one
+-- more top-level helper there breaks chunk load. See
+-- snapshot_defer_verdict in the restore body.
 
 local function snapshot_file_for(key, token)
     return LOG_STATE.dir .. "/sbr_snapshot_" .. tostring(key) .. "_" .. tostring(token) .. ".txt"
@@ -2508,6 +2520,28 @@ end
 -- not fired yet. With no snapshot, the old behaviour plus the max-ever
 -- catch-up below applies. Success counters feed the new log keys; the
 -- flat ok= count is kept only for the marker latch test.
+-- Cold-restart deferral verdict (brief fix 2; restore-only helper —
+-- sbr_apply.lua is at Lua's 200-main-local limit and cannot take
+-- another top-level helper): "ok" replay as designed; "defer" an
+-- identity input this pass cannot trust yet (a recorded max-ever
+-- level reads 0/absent, or the economy has not answered): take NO
+-- fallback and NO replay this pass, the file stays; "foreign"
+-- genuinely shrank with loaded values: another save's record.
+local function snapshot_defer_verdict(dsnap, current)
+    if not dsnap or not dsnap.fp then return "ok" end
+    local any_answered = false
+    for _lvl in pairs(current or {}) do any_answered = true break end
+    if not any_answered then return "defer" end
+    for lvl, cnt in pairs(dsnap.fp) do
+        local now = current[lvl]
+        if now == nil or now == 0 then
+            if cnt and cnt > 0 then return "defer" end
+        end
+    end
+    if snapshot_fp_shrunk(dsnap.fp, current) then return "foreign" end
+    return "ok"
+end
+
 -- The stale guard above already archived this save's aborted file
 -- before any write; snap_stale forces the fallback path here. The
 -- max-ever shrink check (§5 step 3) runs next: a current count lower
@@ -2516,9 +2550,22 @@ end
 local snap_state, snap = snapshot_state()
 if snap_stale then snap_state, snap = "none", nil end
 local snap_shrunk = false
-if snap and snap.fp and snapshot_fp_shrunk(snap.fp, snapshot_fp_levels()) then
-    snap_shrunk = true
-    snap_state, snap = "none", nil
+local snap_deferred = false
+if snap then
+    -- Brief fix 2/3 (cold restart): the token already matched this
+    -- save (same saveid/seed/company). A shrink verdict on unloaded
+    -- values (0/absent) must DEFER, never consume the departure as
+    -- snapshot=none while this save's file exists. A genuine shrink
+    -- on loaded values is still foreign. Every rejection logs why.
+    local _verdict = snapshot_defer_verdict(snap, snapshot_fp_levels())
+    if _verdict == "defer" then
+        snap_deferred = true
+        note_probe("snapshot", "snapshot_rejected:cold_restart_unloaded_deferred")
+    elseif _verdict == "foreign" then
+        snap_shrunk = true
+        snap_state, snap = "none", nil
+        note_probe("snapshot", "snapshot_rejected:maxever_shrunk")
+    end
 end
 -- Fix #6 (registry/build change mid-trip, owner's case): compare the
 -- header registry hash before using the file. Fingerprint already
@@ -2534,6 +2581,7 @@ if snap then
         note_probe("snapshot", "registry_changed")
     elseif verdict == "foreign" then
         snap_state, snap = "none", nil
+        note_probe("snapshot", "snapshot_rejected:registry_foreign")
     end
 end
 -- A foreign fingerprint held by this save's own token happens only on a
@@ -2628,6 +2676,27 @@ local function verify_retry_only_no_delete(key, skip)
     return verified, #still, names
 end
 local snap_consumed = false
+-- Brief fix 2 (cold restart deferral): this pass cannot trust the
+-- identity values yet (max-ever levels read 0/absent, or the economy
+-- has not answered). Take NO fallback and NO replay this pass; the
+-- marker stays absent so the 2 s re-fire retries once loaded. The
+-- file is never archived, consumed or fallen-back past while this
+-- save's own token exists. Logged every pass (deduped 60 s).
+if snap_deferred then
+    local _extra = {
+        "snapshot=deferred",
+        "recorded=0",
+        "unlocked=0",
+        "catchup=0",
+        "fallback=0",
+        "skipped=0",
+        "verified=0",
+        "missing=0",
+    }
+    _extra[#_extra + 1] = transfering_tag
+    pcall(gate_log, sid, "restore", via_for(sid_num), "absent", #ITEMS, 0, _extra)
+    return
+end
 -- The pending branch ignores the stamp: host arrival is the trigger,
 -- and a verify pass here either latches (quiet return) or deletes
 -- nothing. The stamp still bounds the leftover/apply verify bursts.

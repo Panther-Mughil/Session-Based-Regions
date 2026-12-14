@@ -1031,6 +1031,117 @@ assert(#names>=8, "active saves kept, got "..#names)
         self.assertRegex(out, r"snapshot_state:\s+(present|none|foreign)")
 
     @unittest.skipUnless(shutil.which("lua"), "requires Lua")
+    def test_cold_restart_fresh_process_defers_then_restores(self):
+        # Brief 2026-12-15T010000 fix 5 (fails before, passes after):
+        # capture inside Marudia, then a FRESH Lua process (new env,
+        # no in-memory cache, save-ID flags re-read from game state)
+        # whose first restore pass sees max-ever 0 (economy not yet
+        # loaded in the cold process). Before the fix that pass took
+        # snapshot=none/fallback=1 and the items were lost; after,
+        # it defers with snapshot=deferred, and the next pass (values
+        # loaded) restores the recorded set. The real file is replayed.
+        with tempfile.TemporaryDirectory(
+                dir=str(WORKSPACE_ROOT / "Scratch")) as tmp:
+            src = Path(tmp)
+            (src / "logs").mkdir(parents=True, exist_ok=True)
+            for name, text in self.scripts.items():
+                (src / f"sbr_{name}.lua").write_text(text, encoding="utf-8")
+            harness = r"""
+local flags = {}
+local sid, now, creative = 2001202000, 1000, false
+math.randomseed(4242)
+local maxpop = {[15000003]=500,[15000005]=624,[15000006]=300}
+-- Windows rename semantics (DEFAULT): rename fails if target exists.
+local function windows_rename(a, b)
+    local f = io.open(b, "r")
+    if f then f:close() return nil, "File exists", 17 end
+    return os.rename(a, b)
+end
+local function make_env()
+    local env = {
+        io=io, os={time=function() return now end, date=function() return "mock" end,
+            remove=os.remove, rename=windows_rename, execute=os.execute},
+        session={getSessionGUID=function() return sid end},
+        ts={Participants={GetGetCurrentParticipantID=function() return 0 end},
+            GameSetup={GetIsCreativeMode=function() return creative end,
+                       GetRandomSeed=function() return 111 end,
+                       GetCompanyName=function() return "AlphaCo" end},
+            Economy={GetMaxReachedPopulationCount=function(g) return maxpop[g] or 0 end,
+                     GetPopulationCount=function(g) return 60 end},
+            ToolOneDataHelper={GetUnlockTriggerForAsset=function(g) return 0 end},
+            Conditions={RegisterTriggerForCurrentParticipant=function() end},
+            Unlock={SetUnlockNet=function(g) flags[g]=true end,
+                    SetRelockNet=function(g) flags[g]=false end,
+                    GetIsUnlocked=function(g) return flags[g] end}}}
+    return setmetatable(env,{__index=_G})
+end
+local ROOT = ROOT_LUA
+local env = make_env()
+local function run(script,t, e)
+    now=t
+    assert(loadfile(ROOT.."/sbr_"..script..".lua","t", e or env))()
+end
+local function read_file(p)
+    local f=io.open(p,"r") if not f then return nil end
+    local d=f:read("*a") f:close() return d
+end
+local function snap_path()
+    local p=io.popen('ls logs/sbr_snapshot_0_*.txt 2>/dev/null')
+    if not p then return nil end
+    local first=nil
+    for line in p:lines() do
+        if not line:find("index",1,true) and not line:find("%.stale",1,false)
+                and not line:find("%.tmp",1,false) then
+            if not first then first=line end
+        end
+    end
+    p:close()
+    return first
+end
+local function warm()
+    flags[101274]=true flags[101275]=true flags[1742100244]=true
+    flags[101258]=true flags[500908]=true flags[101257]=true
+end
+-- Process 1: enter Marudia (capture at fp=624/300/500), quit inside.
+warm()
+sid=2001202000 run("apply",1000)
+local p1 = assert(snap_path(), "captured snapshot")
+assert(read_file(p1), "snapshot readable")
+assert(flags[101274]==false, "entry relocked")
+-- COLD RESTART: fresh env (every Lua global/cache reset: new fails/
+-- notes tables, no saveid_memory, no chunk reuse). The save-ID flag
+-- bits persist in `flags` (the game's own state), as in game. First
+-- restore pass: economy unloaded -> max-ever reads 0 below counts.
+env = make_env()
+maxpop = {[15000003]=0,[15000005]=0,[15000006]=0}
+flags[101257]=false flags[101258]=false flags[101274]=false
+flags[101275]=false flags[1742100244]=false flags[500908]=false
+sid=180025
+run("restore",1100, env)
+local lg1 = read_file("logs/sbr.log") or ""
+assert(lg1:find("snapshot=deferred",1,true),
+    "cold first pass defers, never snapshot=none: "..lg1:sub(1,600))
+assert(lg1:find("note=snapshot:snapshot_rejected:cold_restart_unloaded_deferred",1,true),
+    "rejection reason logged")
+assert(io.open(p1,"r"), "own file survives the cold first pass")
+assert(flags[101274]~=true, "no premature replay on unloaded values")
+-- Economy loaded: values now match the recorded fp. Same cold
+-- process, later pass: the save's own file wins.
+maxpop = {[15000003]=500,[15000005]=624,[15000006]=300}
+run("restore",1200, env)
+local lg2 = read_file("logs/sbr.log") or ""
+assert(flags[101274]==true and flags[101275]==true and flags[1742100244]==true,
+    "recorded items restored after load")
+assert(lg2:find("snapshot=present",1,true), "restored from own snapshot")
+print("COLD-RESTART PASS")
+""".replace("ROOT_LUA", repr(str(src)))
+            result = subprocess.run(
+                ["lua", "-"], input=harness, text=True,
+                capture_output=True, timeout=60, cwd=str(src))
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn("COLD-RESTART PASS", result.stdout)
+
+    @unittest.skipUnless(shutil.which("lua"), "requires Lua")
     @unittest.skipUnless(shutil.which("lua"), "requires Lua")
     def test_saveid_same_seed_company_different_ids(self):
         # Part A: two saves, same seed + company, different drawn IDs ->
