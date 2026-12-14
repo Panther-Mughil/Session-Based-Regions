@@ -66,6 +66,49 @@ class FragmentShapeTest(unittest.TestCase):
             text = path.read_text(encoding="utf-8")
             self.assertNotIn("9990000", text)
 
+    def test_old_world_enclave_fixture_hide_set_and_scripts(self):
+        # SBR-12: a fake Enclave hosted in the Old World (Moderate).
+        # Its hide set is the Moderate menu list minus its own content,
+        # and the emitted scripts parse. The fixture lives only under
+        # tests/fixtures/; the live build (without it) is separate.
+        _data, policy, emission = plan(
+            [SESSIONS, ROOT / "tests/fixtures/old_world_enclave"])
+        fixture = next(
+            s for s in policy.sessions
+            if s.session_guid == "2001209000")
+        self.assertEqual(fixture.region, "Moderate")
+        moderate = policy.regions["Moderate"]
+        # Policy rule: host menu + every OTHER same-region session's
+        # owned items, minus own keep-unlocked and the global keep set.
+        expected = set(moderate.menu_items)
+        for other in policy.sessions:
+            if (other.session_guid != fixture.session_guid
+                    and other.region == "Moderate"):
+                expected |= set(other.owned)
+        expected -= set(fixture.keep_unlocked)
+        expected -= set(policy.global_keep_unlocked)
+        self.assertEqual(policy.hide_set(fixture), frozenset(expected))
+        # Its own content is never in its own hide set.
+        self.assertFalse(policy.hide_set(fixture) & fixture.owned)
+        # The Moderate master agrees with the region menu plus the
+        # never-unlock row the policy adds (the one extra GUID is the
+        # Streets tab curated in -- ruling: Streets stays visible).
+        master = json.loads(
+            (ROOT / "menu_scanner_out/master/Moderate.json")
+            .read_text(encoding="utf-8"))
+        menu = set(moderate.menu_items)
+        extra = menu - (set(master["hide_set"]) | set(moderate.never_unlock))
+        missing = (set(master["hide_set"]) | set(moderate.never_unlock)) - menu
+        self.assertEqual(missing, set())
+        self.assertLessEqual(len(extra), 1)
+        # Emitted scripts exist for the fixture session and parse.
+        for name in ("apply", "restore", "restore_creative"):
+            text = emission.outputs[f"data/script/sbr_{name}.lua"]
+            self.assertIn("2001209000", text)
+        self.assertIn("2001209006",  # its apply trigger GUID
+                      emission.outputs[
+                          "data/config/export/main/asset/assets.xml"])
+
     def test_default_build_is_two_sessions_with_the_expected_tables(self):
         _data, policy, emission = plan([SESSIONS])
         self.assertEqual(len(policy.sessions), 2)

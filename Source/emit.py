@@ -3323,15 +3323,21 @@ def plan_emission(registry: dict, policy: "generate.Policy",
             if isinstance(_info, dict):
                 _unlocked_by_trigger.update(str(a) for a in (_info.get("unlock") or []))
         # Order decides only which items lead the list. The sentinels lead
-        # with the starter cluster of the Enclaves' host region (Colony01,
-        # where both registered Enclaves sit): the low-numbered Colony01
+        # with the starter cluster of the Enclaves' host regions (every
+        # region a selected session declares -- Colony01 today, Moderate/
+        # Africa/Arctic when an Enclave sits there): the low-numbered
         # service and coastal buildings a fresh game starts with, in GUID
         # order, then any remaining qualifying item by GUID. Membership,
         # trigger absence and the lock chain above still decide inclusion;
         # the cap of twelve keeps the probe cheap and decisive (any one
-        # sentinel true means "not yet applied").
-        _host_region = policy.regions.get("Colony01")
-        _host_set = set(_host_region.menu_items) if _host_region else set()
+        # sentinel true means "not yet applied"). With the shipped
+        # sessions the host set is exactly Colony01's, so the emitted
+        # list is unchanged.
+        _host_set: set[str] = set()
+        for _sess in selected:
+            _hr = policy.regions.get(_sess.region)
+            if _hr is not None:
+                _host_set |= set(_hr.menu_items)
 
         def _sentinel_rank(gid: str) -> tuple[int, int]:
             in_host = gid in _host_set
