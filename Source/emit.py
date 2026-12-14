@@ -3651,6 +3651,26 @@ def plan_emission(registry: dict, policy: "generate.Policy",
     }
     outputs["modinfo.json"] = json.dumps(modinfo, indent=2) + "\n"
 
+    # ------------------------------------------------- dependency-guids --
+    # Gate allow-list (SBR-10): the lint's check 5 resolves <ActiveSession>
+    # references only against vanilla, this mod, and GUIDs named in a
+    # `dependency-guids.json` beside the mod root (anno_lint.py LOCAL_
+    # DEPENDENCIES). The registered Enclave sessions live in their
+    # consumer mods, so this file names exactly those session GUIDs --
+    # generated from `selected` here, so it tracks the fragments and can
+    # never drift or hand-wave an unresolved reference. Conditions stay;
+    # only the gate's resolution widens. Placeholder sessions are never
+    # emitted, so they are never listed.
+    dep_guids = {
+        session.session_guid: {"name": session.session_name}
+        for session in selected
+        if not session.placeholder
+    }
+    outputs["dependency-guids.json"] = (
+        json.dumps({"guids": dep_guids}, indent=2, sort_keys=True)
+        + "\n"
+    )
+
     # --------------------------------------------------------------- texts --
     # The mod name and description, in all 11 languages. Only these two strings
     # are localised; the emitted triggers keep their internal <Name>. The

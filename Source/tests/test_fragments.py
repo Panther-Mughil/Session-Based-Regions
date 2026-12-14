@@ -73,7 +73,7 @@ class FragmentShapeTest(unittest.TestCase):
             s for s in policy.sessions if s.session_guid == "2001202000")
         iximil = next(
             s for s in policy.sessions if s.session_guid == "2001204000")
-        self.assertEqual(len(emission.outputs), 16)
+        self.assertEqual(len(emission.outputs), 17)
         xml = emission.outputs["data/config/export/main/asset/assets.xml"]
         root = ET.fromstring(xml)
         guids = {

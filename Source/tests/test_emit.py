@@ -83,8 +83,23 @@ class EmitTest(unittest.TestCase):
         self.assertNotIn("9990000", xml)
         # Two real sessions: Marudia and Iximil.
         self.assertEqual(len(self.real), 2)
-        # modinfo, assets.xml, the three shared scripts and the eleven texts.
-        self.assertEqual(len(emission.outputs), 16)
+        # modinfo, dependency-guids, assets.xml, the three shared scripts
+        # and the eleven texts.
+        self.assertEqual(len(emission.outputs), 17)
+
+    def test_dependency_guids_lists_registered_sessions(self):
+        # SBR-10: the gate reads dependency-guids.json beside the mod
+        # root to resolve <ActiveSession> GUIDs owned by consumer mods.
+        # It must name exactly the emitted real sessions, generated from
+        # the fragments -- never a hand-kept list, never a placeholder.
+        emission = self.plan()
+        raw = json.loads(emission.outputs["dependency-guids.json"])
+        self.assertEqual(sorted(raw["guids"]),
+                         sorted(s.session_guid for s in self.real))
+        for guid, info in raw["guids"].items():
+            self.assertIn(guid, emission.outputs[
+                "data/config/export/main/asset/assets.xml"])
+            self.assertTrue(info.get("name"))
 
     def test_eleven_texts_files_carry_name_and_description(self):
         emission = self.plan()
