@@ -999,6 +999,11 @@ local function warm()
 end
 for n=1,10 do
     SEED, COMPANY = 1000+n, "CapCo"..n
+    -- Distinct saves under the new key = distinct save-ID bits.
+    for k in pairs(flags) do if k >= 2001229975 and k <= 2001229991 then flags[k]=nil end end
+    local bid = 0x3000 + n*257
+    for i=1,16 do if (bid & (1 << (i-1))) ~= 0 then flags[2001229974+i]=true end end
+    flags[2001229991]=true
     warm()
     sid=2001202000
     run("apply", 5000+n*100)
@@ -1140,6 +1145,132 @@ print("COLD-RESTART PASS")
                 capture_output=True, timeout=60, cwd=str(src))
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertIn("COLD-RESTART PASS", result.stdout)
+
+    def test_key_derivation_pinned_to_participant_and_saveid(self):
+        # Owner ruling 2026-12-15: the token key is participant +
+        # save-ID ONLY. Pin the derivation so no future edit quietly
+        # puts a process-dependent value (seed/company) back in.
+        for name, text in self.scripts.items():
+            body = text.split("local function snapshot_fingerprint()", 1)[1]
+            body = body.split("local function snapshot_fp_levels", 1)[0]
+            self.assertIn("participant_key()", body, name)
+            self.assertIn("idpart", body, name)
+            self.assertNotIn("seed", body.split("return snapshot_hash", 1)[1]
+                             .split("\n", 1)[0], name)
+            self.assertNotIn("company", body.split("return snapshot_hash", 1)[1]
+                             .split("\n", 1)[0], name)
+            self.assertIn("LOG_STATE.token_note", text, name)
+            self.assertIn("token_inputs:", text, name)
+            self.assertIn("snapshot_rejected:token_mismatch", text, name)
+            self.assertNotIn("snapshot_adopted", text, name)
+        # Every script loads (main-local limit) under lua5.4 loadfile.
+        import subprocess as _sp
+        for name, text in self.scripts.items():
+            with tempfile.TemporaryDirectory(dir=str(WORKSPACE_ROOT / "Scratch")) as tmp:
+                p = Path(tmp) / f"sbr_{name}.lua"
+                p.write_text(text, encoding="utf-8")
+                r = _sp.run(["lua5.4", "-e",
+                             f'local f,e=loadfile("{p}"); '
+                             f'if not f then print(e) os.exit(1) end'],
+                            capture_output=True, text=True, timeout=20)
+                self.assertEqual(r.returncode, 0, (name, r.stdout, r.stderr))
+
+    @unittest.skipUnless(shutil.which("lua"), "requires Lua")
+    def test_cold_restart_seed_change_still_restores(self):
+        # Brief fix 4: the per-process seed CHANGES between capture
+        # and restore (fresh process). Before the re-key, the token
+        # mismatched and the file was lost; after, participant+saveid
+        # alone key it, so the changed seed is irrelevant.
+        with tempfile.TemporaryDirectory(
+                dir=str(WORKSPACE_ROOT / "Scratch")) as tmp:
+            src = Path(tmp)
+            (src / "logs").mkdir(parents=True, exist_ok=True)
+            for name, text in self.scripts.items():
+                (src / f"sbr_{name}.lua").write_text(text, encoding="utf-8")
+            harness = r"""
+local flags = {}
+local sid, now, creative = 2001202000, 1000, false
+local SEED = 111
+math.randomseed(4242)
+local maxpop = {[15000003]=500,[15000005]=624,[15000006]=300}
+local function windows_rename(a, b)
+    local f = io.open(b, "r")
+    if f then f:close() return nil, "File exists", 17 end
+    return os.rename(a, b)
+end
+local function make_env()
+    local env = {
+        io=io, os={time=function() return now end, date=function() return "mock" end,
+            remove=os.remove, rename=windows_rename, execute=os.execute},
+        session={getSessionGUID=function() return sid end},
+        ts={Participants={GetGetCurrentParticipantID=function() return 0 end},
+            GameSetup={GetIsCreativeMode=function() return creative end,
+                       GetRandomSeed=function() return SEED end,
+                       GetCompanyName=function() return "AlphaCo" end},
+            Economy={GetMaxReachedPopulationCount=function(g) return maxpop[g] or 0 end,
+                     GetPopulationCount=function(g) return 60 end},
+            ToolOneDataHelper={GetUnlockTriggerForAsset=function(g) return 0 end},
+            Conditions={RegisterTriggerForCurrentParticipant=function() end},
+            Unlock={SetUnlockNet=function(g) flags[g]=true end,
+                    SetRelockNet=function(g) flags[g]=false end,
+                    GetIsUnlocked=function(g) return flags[g] end}}}
+    return setmetatable(env,{__index=_G})
+end
+local ROOT = ROOT_LUA
+local env = make_env()
+local function run(script,t, e)
+    now=t
+    assert(loadfile(ROOT.."/sbr_"..script..".lua","t", e or env))()
+end
+local function read_file(p)
+    local f=io.open(p,"r") if not f then return nil end
+    local d=f:read("*a") f:close() return d
+end
+local function snap_path()
+    local p=io.popen('ls logs/sbr_snapshot_0_*.txt 2>/dev/null')
+    if not p then return nil end
+    local first=nil
+    for line in p:lines() do
+        if not line:find("index",1,true) and not line:find("%.stale",1,false)
+                and not line:find("%.tmp",1,false) then
+            if not first then first=line end
+        end
+    end
+    p:close()
+    return first
+end
+warm_flags = function()
+    flags[101274]=true flags[101275]=true flags[1742100244]=true
+    flags[101258]=true flags[500908]=true flags[101257]=true
+end
+warm_flags()
+SEED = 111
+sid=2001202000 run("apply",1000)
+local p1 = assert(snap_path(), "captured")
+assert(flags[101274]==false, "entry relocked")
+-- Fresh process: new env, NEW per-process seed. Save-ID bits persist
+-- in flags (the save's own state). Restore must still find the file.
+env = make_env()
+SEED = 987654
+flags[101257]=false flags[101258]=false flags[101274]=false
+flags[101275]=false flags[1742100244]=false flags[500908]=false
+sid=180025
+run("restore",1100, env)
+local lg = read_file("logs/sbr.log") or ""
+assert(lg:find("token_inputs:lookup",1,true), "lookup inputs logged: "..lg:sub(1,800))
+assert(lg:find("token_inputs:capture",1,true), "capture inputs logged")
+assert(flags[101274]==true and flags[101275]==true and flags[1742100244]==true,
+    "restored despite per-process seed change")
+assert(lg:find("snapshot=present",1,true), "own snapshot replayed")
+assert(not lg:find("snapshot_rejected:token_mismatch",1,true),
+    "no token mismatch after re-key")
+print("SEED-CHANGE PASS")
+""".replace("ROOT_LUA", repr(str(src)))
+            result = subprocess.run(
+                ["lua", "-"], input=harness, text=True,
+                capture_output=True, timeout=60, cwd=str(src))
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn("SEED-CHANGE PASS", result.stdout)
 
     @unittest.skipUnless(shutil.which("lua"), "requires Lua")
     @unittest.skipUnless(shutil.which("lua"), "requires Lua")

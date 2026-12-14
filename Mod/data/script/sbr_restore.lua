@@ -954,29 +954,45 @@ local function saveid_hex()
     return string.format("%04x", v)
 end
 
+-- Token inputs, logged in short form on capture and on lookup so a
+-- mismatch answers itself from the log (brief 2026-12-15T010000 fix 1):
+-- seed and company hashes (8 hex) ride as note=token_inputs:... —
+-- never the raw values. The seed getter is per-process in game (the
+-- cold-restart loss: same saveid c3ec, different token), so neither
+-- value may enter the key (fix 2 below). Stored as a LOG_STATE field
+-- because sbr_apply.lua is at Lua's 200-main-local limit: a new
+-- top-level local there breaks chunk load (caught by the simulator).
+do
+    LOG_STATE.token_note = function(where)
+        local seed = snapshot_seed_part()
+        local company = snapshot_company_part()
+        if seed == "na" then note_probe("snapshot", "fingerprint_seed:unavailable") end
+        if company == "na" then note_probe("snapshot", "fingerprint_company:unavailable") end
+        note_probe("snapshot", "token_inputs:"
+            .. tostring(where)
+            .. " seed=" .. snapshot_hash(seed):sub(1, 8)
+            .. " company=" .. snapshot_hash(company):sub(1, 8))
+    end
+end
+
 local function snapshot_fingerprint()
-    -- Key: participant | saveID | seed | company, hashed. "na" parts
-    -- still hash deterministically; a save whose getters all fail
-    -- collides with itself only, which is the safe direction. The
-    -- saveID is read (never written) here so restore also keys right;
-    -- only apply's capture mints (saveid_ensure before capture).
-    local seed, company = snapshot_seed_part(), snapshot_company_part()
-    if seed == "na" then
-        note_probe("snapshot", "fingerprint_seed:unavailable")
-    end
-    if company == "na" then
-        note_probe("snapshot", "fingerprint_company:unavailable")
-    end
+    -- Key: participant | saveID ONLY (brief fix 2). Seed and company
+    -- are per-process/getter-dependent and proved unstable across a
+    -- cold restart (owner file 24897f73 never matched the fresh
+    -- process token despite saveid=c3ec matching): nothing
+    -- process-dependent may enter the key. The saveID is read
+    -- (never written) here so restore also keys right; only apply's
+    -- capture mints (saveid_ensure before capture). A half-written
+    -- ID keys as "none" (its own file, never another save's).
     local id = saveid_memory
     if id == nil then
         -- Fix #9: adopt a read-back ID only when the checksum confirms
-        -- it; a half-written ID keys as "none" (its own file, never
-        -- another save's).
+        -- it; a half-written ID keys as "none".
         local read_back, _complete, confirmed = saveid_read()
         if read_back ~= 0 and confirmed then id = read_back end
     end
     local idpart = id and string.format("%04x", id) or "none"
-    return snapshot_hash(participant_key() .. "|" .. idpart .. "|" .. seed .. "|" .. company)
+    return snapshot_hash(participant_key() .. "|" .. idpart)
 end
 
 local function snapshot_fp_levels()
@@ -1521,6 +1537,9 @@ local function snapshot_read(key, token)
     -- `token` selects this save's file. With no token (legacy callers and
     -- the tries rewrite of an already-located file) the bare name is
     -- tried; a fingerprinted file is found through its header field.
+    -- A file for this participant that does not match the current
+    -- token is NEVER adopted (owner ruling 2026-12-15: old-token
+    -- files stay untouched); it is logged as token_mismatch instead.
     local path = token and snapshot_file_for(key, token) or snapshot_file(key)
     if not marker_exists(path) and token then
         -- Fall back to scanning this participant's files for the header
@@ -1532,7 +1551,17 @@ local function snapshot_read(key, token)
             if last == tostring(token) then path = entry.path break end
         end
     end
-    if not marker_exists(path) then return nil end
+    if not marker_exists(path) then
+        if token then
+            local _any = snapshot_list(key)
+            if #_any > 0 then
+                note_probe("snapshot",
+                    "snapshot_rejected:token_mismatch file=" .. tostring(_any[1].token or "?")
+                    .. " now=" .. tostring(token))
+            end
+        end
+        return nil
+    end
     local f, actual = io_open_any(path, "r")
     if not f then return nil end
     path = actual
@@ -1543,7 +1572,10 @@ local function snapshot_read(key, token)
     if not part or part ~= tostring(key) then return nil end
     if token and token ~= "" and tostring(token) ~= snapshot_fingerprint() then
         -- Another save's file that happens to share this path: never
-        -- use it, never delete it. (Path and token normally agree.)
+        -- use it, never delete it; log the mismatch.
+        note_probe("snapshot",
+            "snapshot_rejected:token_mismatch file=" .. tostring(token)
+            .. " now=" .. tostring(snapshot_fingerprint()))
         return nil
     end
     local lines = {}
@@ -1654,6 +1686,7 @@ local function snapshot_body(key, reg, sess, at, token, tries, fp, guids, earned
 end
 
 local function snapshot_write(key, sess, guids)
+    LOG_STATE.token_note("capture")
     local token = snapshot_fingerprint()
     local path = snapshot_file_for(key, token)
     local now = marker_now() or 0
@@ -1826,6 +1859,7 @@ local function snapshot_state()
     -- cheap probe that decides capture vs skip. Another save's file is
     -- invisible here (different name, different token) and untouched.
     local key = participant_key()
+    LOG_STATE.token_note("lookup")
     local token = snapshot_fingerprint()
     local snap = snapshot_read(key, token)
     if snap then return "exists", snap end
