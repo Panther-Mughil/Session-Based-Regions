@@ -29,7 +29,7 @@ FIELD_HELP = {
     "Session name": "The display name shown for the custom game session.",
     "Session GUID": "The unique game asset number for your custom session.",
     "Host region": "The vanilla or modded region whose construction menu this Enclave uses.",
-    "GUID band start": "First number in the unused GUID range owned by your mod.",
+    "GUID band start": "First number in the unused GUID range assigned to your mod.",
     "GUID band end": "Last number in that range. SBR allocates the apply trigger from it.",
     "Script prefix": "Short identifier used in generated script names and logs.",
     "Categories (GUIDs)": "One category per line as Name (GUID). Unknown names use unnamed asset (GUID).",
@@ -39,44 +39,42 @@ FIELD_HELP = {
     "Unlock thresholds (item level count, one per line)": (
         "One row per unlock: Item (GUID) | Population tier (GUID) | count."
     ),
-    "Session additions (GUIDs)": "Extra Enclave-owned entries added to its host session.",
+    "Session additions (GUIDs)": "Extra entries added to this Enclave's host session.",
     "Always on entry (GUIDs)": "Content SBR should unlock immediately when this Enclave opens.",
     "Tier goods (GUIDs)": "Goods unlocked by their population tier; SBR must not force-unlock them.",
     "Keep unlocked (GUIDs)": "Host menu entries that should remain visible inside this Enclave.",
-    "Reviewer note": "Optional context for the owner reviewing your session fragment pull request.",
 }
 FIELD_TOOLTIPS = {
     "Mod ID": "A stable identifier for your consumer mod. Use letters, digits, and underscores only. This becomes the session-fragment filename, for example land_of_harvests.json.",
-    "Mod name": "The consumer mod's display name. This identifies who owns the session definition.",
+    "Mod name": "The consumer mod's display name. This identifies the mod that provides the session definition.",
     "Session name": "The display name for the custom session asset that players will see.",
     "Session GUID": "The unique GUID of your custom session asset. Enter a decimal GUID or a named value like Marudia (2001202000). Do not reuse a GUID from another mod.",
     "Host region": "Choose the existing region whose construction menu this Enclave uses. The region key must match one of the supported registry regions.",
-    "GUID band start": "First GUID in the unused range owned by your consumer mod. SBR allocates this session's apply trigger from the range; do not use SBR's reserved machinery band.",
-    "GUID band end": "Last GUID in your mod-owned apply-trigger range. Keep the whole range unused by other assets and large enough for SBR's allocation.",
+    "GUID band start": "First GUID in the unused range assigned to your consumer mod. SBR allocates this session's apply trigger from the range; do not use SBR's reserved machinery band.",
+    "GUID band end": "Last GUID in your mod's apply-trigger range. Keep the whole range unused by other assets and large enough for SBR's allocation.",
     "Script prefix": "Short letters-and-numbers label used in generated Lua script names and diagnostic logs.",
-    "Categories (GUIDs)": "List the Enclave-owned construction category tabs. Use one decimal GUID per line; names are for readability and are removed when the JSON is saved.",
-    "Buildings (GUIDs)": "List menu leaves or building entries owned by this Enclave. These GUIDs describe menu ownership; runtime products and supporting assets belong in Content items.",
+    "Categories (GUIDs)": "List the construction category tabs belonging to this Enclave. Use one decimal GUID per line; names are for readability and are removed when the JSON is saved.",
+    "Buildings (GUIDs)": "List menu leaves or building entries belonging to this Enclave. These GUIDs describe menu membership; runtime products and supporting assets belong in Content items.",
     "Content items (GUIDs)": "List every runtime asset SBR must isolate with the session, including products or supporting assets that are not direct menu entries.",
     "Progression items (GUIDs)": "List every item unlocked by this Enclave's own progression triggers. Each threshold row must reference an item in this list; items may have their own trigger without a catch-up threshold.",
     "Unlock thresholds (item level count, one per line)": "Each row defines one progression unlock: item GUID, population-tier GUID, and required population count. The item must also appear in Progression items and Content items.",
-    "Session additions (GUIDs)": "Additional session-owned menu entries that are not in Categories or Buildings. Most Enclaves can leave this empty.",
+    "Session additions (GUIDs)": "Additional session menu entries that are not in Categories or Buildings. Most Enclaves can leave this empty.",
     "Always on entry (GUIDs)": "Content items that should be available as soon as the player enters. They must also be in Content items and cannot be progression items or tier goods.",
     "Tier goods (GUIDs)": "Products made available by the game's population-tier goods rules. List them here and in Content items; SBR will not force-unlock them.",
     "Keep unlocked (GUIDs)": "Host menu entries intentionally left visible while this Enclave is active. Leave empty unless you have verified a specific host item should remain available.",
-    "Reviewer note": "Optional plain-language context for the owner reviewing your pull request. It is included in the session JSON and does not alter generation.",
-    "Session additions (GUIDs)": "Additional assets this Enclave adds to the custom session itself, beyond its categories and menu items. Most submissions leave this empty unless the session setup explicitly needs extra GUIDs.",
+    "Session additions (GUIDs)": "Additional assets added to the custom session itself, beyond its categories and menu items. Most submissions leave this empty unless the session setup explicitly needs extra GUIDs.",
 }
 EXAMPLE_INFO = """An Enclave is a custom game session hosted inside an existing region. It keeps its own buildings and unlock progression while SBR hides the host region's construction menu.
 
 Mod ID and Mod name identify the consumer mod. Session name and Session GUID identify your custom session asset. Host region selects the menu this session inherits.
 
-The GUID band is an unused range owned by your own mod. SBR allocates this Enclave's apply trigger from that range; do not use SBR's reserved machinery range.
+The GUID band is an unused range assigned to your mod. SBR allocates this Enclave's apply trigger from that range; do not use SBR's reserved machinery range.
 
 Categories and Buildings describe the entries your session adds to its menu. Content items includes every runtime asset the session owns. Write each entry as Name (GUID); unknown entries can use unnamed asset (GUID).
 
 Progression items lists every asset unlocked by the consumer mod's own progression triggers. Each threshold row names one of those items, a population tier, and the required population count. Entry items and tier goods have separate lists because SBR handles them differently.
 
-Save submission JSON validates and writes only your session fragment. Submit it under configs/sessions/<mod_id>.json in a pull request; the owner reviews and merges it before the live SBR mod changes. The optional local build creates a separate mod folder for your own testing."""
+Save submission JSON validates and writes only your session fragment. Submit it under configs/sessions/<mod_id>.json in a pull request; it joins the shared SBR data after the change is merged. The optional local build creates a separate mod folder for your own testing."""
 
 
 class BuildError(ValueError):
@@ -190,7 +188,7 @@ def make_fragment(fields: dict[str, str], region: str, categories: str,
                   buildings: str, content: str, thresholds: str,
                   progression_items: str = "",
                   session_additions: str = "", always_on_entry: str = "",
-                  tier_goods: str = "", keep_unlocked: str = "", note: str = "") -> dict:
+                  tier_goods: str = "", keep_unlocked: str = "") -> dict:
     rows = parse_thresholds(thresholds)
     session_guid = parse_guids(fields["Session GUID"])
     return {
@@ -209,7 +207,6 @@ def make_fragment(fields: dict[str, str], region: str, categories: str,
         "tier_goods": parse_guids(tier_goods),
         "keep_unlocked": parse_guids(keep_unlocked),
         "placeholder": False,
-        "note": note.strip(),
     }
 
 

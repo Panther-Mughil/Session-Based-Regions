@@ -43,10 +43,10 @@ def test_existing_output_is_never_overwritten(tmp_path):
     output = tmp_path / "occupied"
     output.mkdir()
     marker = output / "keep.txt"
-    marker.write_text("owner data")
+    marker.write_text("preserve this data")
     with pytest.raises(FileExistsError):
         build_project(example(), output)
-    assert marker.read_text() == "owner data"
+    assert marker.read_text() == "preserve this data"
 
 
 def test_unsafe_mod_id_is_rejected_before_writing(tmp_path):
@@ -69,8 +69,9 @@ def test_core_parses_guid_lists_and_threshold_rows():
 
 def test_window_loads_marudia_generates_and_closes(tmp_path, monkeypatch):
     try:
-        from PySide6.QtCore import QTimer
-        from PySide6.QtWidgets import QApplication, QFileDialog, QMessageBox, QPushButton
+        from PySide6.QtCore import QPoint, QTimer
+        from PySide6.QtTest import QTest
+        from PySide6.QtWidgets import QApplication, QFileDialog, QMessageBox, QPushButton, QToolButton, QToolTip
         from app.main import App
     except ImportError:
         pytest.skip("PySide6 is not installed")
@@ -88,17 +89,26 @@ def test_window_loads_marudia_generates_and_closes(tmp_path, monkeypatch):
         monkeypatch.setattr(QMessageBox, "critical", lambda *_args: None)
         window.show()
         app.processEvents()
+        help_button = next(button for button in window.findChildren(QToolButton)
+                           if button.accessibleName() == "Help for Mod ID")
+        QTest.mouseMove(help_button, QPoint(5, 5), delay=30)
+        QTest.qWait(50)
+        assert QToolTip.isVisible()
+        assert "stable identifier" in QToolTip.text()
+        QToolTip.hideText()
         QTimer.singleShot(0, lambda: next(button for button in window.findChildren(QPushButton)
              if button.text() == "Load Marudia example").click())
         next(button for button in window.findChildren(QPushButton)
-             if button.text() == "Guide & example").click()
+             if button.text() == "Guide").click()
         next(button for button in window.findChildren(QPushButton)
-             if button.text().startswith("Validate and save submission JSON")).click()
+             if button.text() == "Generate JSON").click()
         app.processEvents()
-        assert json.loads(submission.read_text(encoding="utf-8"))["mod_id"] == "land_of_harvests"
+        submitted = json.loads(submission.read_text(encoding="utf-8"))
+        assert submitted["mod_id"] == "land_of_harvests"
+        assert "note" not in submitted
         assert not (tmp_path / "land_of_harvests").exists()
         next(button for button in window.findChildren(QPushButton)
-             if button.text().startswith("Build local test mod")).click()
+             if button.text() == "Build Local Mod").click()
         output = tmp_path / window.fields["Mod ID"].text()
         assert (output / "Mod/data/script/sbr_apply.lua").is_file()
         assert window.status.text().startswith("Local test mod created:")
@@ -161,7 +171,7 @@ def test_submission_validation_fails_before_creating_file(tmp_path):
 
 def test_submission_refuses_to_overwrite_existing_json(tmp_path):
     output = tmp_path / "existing.json"
-    output.write_text("owner data")
+    output.write_text("preserve this data")
     with pytest.raises(FileExistsError):
         write_submission_json(example(), output)
-    assert output.read_text() == "owner data"
+    assert output.read_text() == "preserve this data"

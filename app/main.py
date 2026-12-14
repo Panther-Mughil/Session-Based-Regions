@@ -6,11 +6,11 @@ import sys
 from pathlib import Path
 
 try:
-    from PySide6.QtCore import QTimer
+    from PySide6.QtGui import QCursor
     from PySide6.QtWidgets import (
         QApplication, QComboBox, QDialog, QFileDialog, QFrame, QGridLayout, QHBoxLayout,
         QLabel, QLineEdit, QMainWindow, QMessageBox, QPushButton, QPlainTextEdit,
-        QScrollArea, QTabWidget, QToolButton, QVBoxLayout, QWidget,
+        QScrollArea, QTabWidget, QToolButton, QToolTip, QVBoxLayout, QWidget,
     )
 except ImportError as error:
     raise SystemExit("Install the optional app extra: pip install .[app]") from error
@@ -54,6 +54,17 @@ QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }
 """
 
 
+class HelpButton(QToolButton):
+    def enterEvent(self, event):
+        if self.toolTip():
+            QToolTip.showText(QCursor.pos(), self.toolTip(), self)
+        super().enterEvent(event)
+
+    def leaveEvent(self, event):
+        QToolTip.hideText()
+        super().leaveEvent(event)
+
+
 class App(QMainWindow):
     def __init__(self):
         super().__init__()
@@ -76,11 +87,11 @@ class App(QMainWindow):
         app_title = QLabel("Enclave Submission Builder")
         app_title.setObjectName("pageTitle")
         heading.addWidget(app_title)
-        subtitle = QLabel("Prepare a session JSON for owner review. Building a local test mod is optional.")
+        subtitle = QLabel("Prepare a session JSON for a pull request. Building a local test mod is optional.")
         subtitle.setObjectName("fieldHelp")
         heading.addWidget(subtitle)
         header_layout.addLayout(heading, 1)
-        guide = QPushButton("Guide & example")
+        guide = QPushButton("Guide")
         guide.setObjectName("secondaryButton")
         guide.clicked.connect(self.show_example)
         header_layout.addWidget(guide)
@@ -105,37 +116,18 @@ class App(QMainWindow):
         title = QLabel("Prepare your submission")
         title.setObjectName("pageTitle")
         layout.addWidget(title)
-        intro = QLabel("Save one session fragment JSON to attach to a pull request. It does not change the live SBR mod; the owner reviews and merges submissions.")
+        intro = QLabel("Save one session-fragment JSON for a pull request. This does not change the shared SBR data; changes take effect after merge.")
         intro.setWordWrap(True)
         layout.addWidget(intro)
-        note_card = QFrame()
-        note_card.setObjectName("fieldCard")
-        note_layout = QVBoxLayout(note_card)
-        note_layout.setContentsMargins(14, 12, 14, 12)
-        note_header = QHBoxLayout()
-        note_label = QLabel("Reviewer note (optional)")
-        note_header.addWidget(note_label)
-        note_help = QToolButton()
-        note_help.setObjectName("helpButton")
-        note_help.setText("?")
-        note_help.setToolTip(core.FIELD_TOOLTIPS["Reviewer note"])
-        note_header.addWidget(note_help)
-        note_header.addStretch(1)
-        note_layout.addLayout(note_header)
-        self.note = QPlainTextEdit()
-        self.note.setMaximumHeight(88)
-        self.note.setPlaceholderText("Context for the owner reviewing this session fragment")
-        note_layout.addWidget(self.note)
-        layout.addWidget(note_card)
         self.status = QLabel("Enter your Enclave details or load the worked example.")
         self.status.setObjectName("statusCard")
         self.status.setWordWrap(True)
         layout.addWidget(self.status)
-        submit = QPushButton("Validate and save submission JSON…")
-        submit.setToolTip("Validate the session fragment and save only a .json file for an owner-reviewed pull request.")
+        submit = QPushButton("Generate JSON")
+        submit.setToolTip("Validate and save only the session-fragment JSON file.")
         submit.clicked.connect(self.choose_submission)
         layout.addWidget(submit)
-        local = QPushButton("Build local test mod…")
+        local = QPushButton("Build Local Mod")
         local.setObjectName("secondaryButton")
         local.setToolTip("Optional: create a separate local mod folder for your own testing. This is not the public submission.")
         local.clicked.connect(self.choose_local_output)
@@ -172,7 +164,7 @@ class App(QMainWindow):
             field_label = QLabel(label)
             field_header = QHBoxLayout()
             field_header.addWidget(field_label)
-            help_button = QToolButton()
+            help_button = HelpButton()
             help_button.setObjectName("helpButton")
             help_button.setText("?")
             help_button.setAccessibleName(f"Help for {label}")
@@ -288,7 +280,6 @@ class App(QMainWindow):
         self.texts["Keep unlocked (GUIDs)"].setPlainText(core.named_guid_lines(fragment.get("keep_unlocked", []), self.names))
         threshold = "Unlock thresholds (item level count, one per line)"
         self.texts[threshold].setPlainText(core.format_threshold_lines(fragment["progression_thresholds"], self.names))
-        self.note.clear()
         self.tabs.setCurrentIndex(0)
 
     def fragment(self) -> dict:
@@ -304,7 +295,6 @@ class App(QMainWindow):
             self.texts["Always on entry (GUIDs)"].toPlainText(),
             self.texts["Tier goods (GUIDs)"].toPlainText(),
             self.texts["Keep unlocked (GUIDs)"].toPlainText(),
-            self.note.toPlainText(),
         )
 
     def choose_submission(self):
@@ -327,7 +317,7 @@ class App(QMainWindow):
                 self, "Submission file saved",
                 f"Saved only this session fragment:\n{saved}\n\n"
                 f"Submit it in a pull request as configs/sessions/{fragment['mod_id']}.json. "
-                "This file is the only public submission. The owner reviews and merges it before the live SBR mod changes.",
+                "This is the only public submission. The shared SBR data changes after the pull request is merged.",
             )
         except (KeyError, ValueError, OSError) as error:
             self._show_error(error)

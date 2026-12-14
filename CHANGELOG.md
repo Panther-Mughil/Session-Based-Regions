@@ -7,7 +7,7 @@ All notable changes to this project are listed here. The format follows [Keep a 
 ### Added
 
 - Synced the finalized XML/Lua emitter, snapshot and re-hide tests, and generated SBR mod with the public tool.
-- The app offers an owner-reviewed session JSON submission and a separate optional local test-mod build.
+- The app offers a session JSON submission and a separate optional local mod build.
 - Add the PySide6 Enclave Builder UI, cross-platform packaging workflow, and app guide.
 - Sync per-save identity flags, earned-inside restoration, and the bounded runtime API probe.
 - Add complete fragment fields, field-specific (?) help, and a JSON-only submission flow.
@@ -16,14 +16,14 @@ All notable changes to this project are listed here. The format follows [Keep a 
 
 - Documented the per-save snapshot fingerprint, max-ever population check, eight-file cap, and SBR-21 watch-list re-hide.
 - Document save ID isolation and restoration of unlocks earned inside an Enclave.
-- Clarify that the owner reviews and merges submitted fragments before SBR's live mod changes.
+- Clarify that submitted fragments do not change shared SBR data until merged.
 
 ## [0.1.0-beta.8] - 2026-12-14
 
 ### Added
 
 - Enclave session fragments, the shared registry/region data layout, and frozen build-only master lists for four vanilla regions plus Mod2 and Mod3.
-- A menu-only scanner, a PySide6 desktop builder with a standard-library core, and beginner documentation for fragments, GUID ownership, hide sets, restore snapshots, and limits.
+- A menu-only scanner, a PySide6 desktop builder with a standard-library core, and beginner documentation for fragments, GUID allocation, hide sets, restore snapshots, and limits.
 - Entry snapshot restore behavior has offline Lua coverage; in-game confirmation remains pending.
 
 ### Changed

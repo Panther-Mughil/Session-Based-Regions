@@ -4,13 +4,13 @@ Session Based Regions (SBR) is a shared library for modders who add a playable *
 
 ## Worked example: Marudia in the New World
 
-Marudia is a Tamil Nadu inspired Enclave inside the New World. Its session fragment declares its host key (`Colony01`), the buildings and categories it owns, its modder-owned GUID band, and the population thresholds for its progression. The registry combines that fragment with the region's menu list. When a player enters Marudia, SBR's hide set contains the New World menu and other Enclaves' menu content. Marudia's own content stays available. On leaving, SBR restores the host menu.
+Marudia is a Tamil Nadu inspired Enclave inside the New World. Its session fragment declares its host key (`Colony01`), the buildings and categories it adds, its assigned GUID band, and the population thresholds for its progression. The registry combines that fragment with the region's menu list. When a player enters Marudia, SBR's hide set contains the New World menu and other Enclaves' menu content. Marudia's own content stays available. On leaving, SBR restores the host menu.
 
 The public `configs/sessions/land_of_harvests.json` and `configs/sessions/iximil.json` files are complete examples. They are reference data only; a new Enclave should start with its own fragment and GUID band.
 
 ## Build an Enclave
 
-Use the desktop app or follow [the step-by-step guide](docs/step-by-step.md). The optional PySide6 app prepares a validated session JSON for an owner-reviewed pull request; only the owner merges changes into the live SBR registry. Its separate local-build action is for consumer modders who want to test a generated mod themselves. See the [app guide](docs/app.md). Install the extra with:
+Use the desktop app or follow [the step-by-step guide](docs/step-by-step.md). The optional PySide6 app prepares a validated session JSON for a pull request; changes enter the shared SBR data after merge. Its separate local-build action creates a mod folder for testing. See the [app guide](docs/app.md). Install the extra with:
 
 ```sh
 python -m pip install '.[app]'
