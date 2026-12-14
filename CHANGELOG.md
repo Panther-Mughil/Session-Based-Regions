@@ -4,6 +4,20 @@ All notable changes to this project are listed here. The format follows [Keep a 
 
 ## [Unreleased]
 
+## [0.1.0-beta.8] - 2026-12-14
+
+### Added
+
+- Enclave session fragments, the shared registry/region data layout, and frozen build-only master lists for four vanilla regions plus Mod2 and Mod3.
+- A menu-only scanner, a PySide6 desktop builder with a standard-library core, and beginner documentation for fragments, GUID ownership, hide sets, restore snapshots, and limits.
+- The entry snapshot restore section is documented as pending in-game confirmation.
+
+### Changed
+
+- The public source of truth is now fragments plus registry data; the older alpha guide and app examples are preserved under `archive/2026-12-14/`.
+- The optional GUI dependency is declared as `.[app]`.
+- XML/Lua emitter sync remains pending the private Lua-final signal.
+
 ## [0.1.0-alpha.7] - 2026-11-20
 
 ### Added
