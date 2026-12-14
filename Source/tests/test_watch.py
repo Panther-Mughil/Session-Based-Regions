@@ -40,10 +40,11 @@ class WatchTest(unittest.TestCase):
         # Restore gained the entry-snapshot unlock, the max-ever catch-up, the
         # deferred verify retry and the settle-flag relock, all before the
         # never/content relocks (finish[0] is that first direct unlock, now
-        # the snapshot path). Apply's writes are unchanged: the snapshot
-        # capture is reads only and sits before the hide relock.
+        # the snapshot path). Apply gained the SBR-21 rehide relock (one
+        # SetRelockNet, g) BEFORE the marker return and the keep grant;
+        # the snapshot capture is reads only and sits before the hide relock.
         expected = {
-            "apply": [keep, register, "SetUnlockNet, row.item",
+            "apply": ["SetRelockNet, g", keep, register, "SetUnlockNet, row.item",
                       "SetUnlockNet, always_items[i]", "SetUnlockNet, forced_items[i]",
                       "SetUnlockNet, items[i]", hide],
             "restore": [keep, hide, register, "SetUnlockNet, g", "SetUnlockNet, g",
@@ -103,12 +104,14 @@ local function open(p,m)
         write=function(_,s) files[p]=(files[p] or "")..s end}
 end
 local env = {
-    io={open=open}, os={time=function() return now end, date=function() return "mock" end,
+    io={open=open, popen=function(cmd) return nil end}, os={time=function() return now end, date=function() return "mock" end,
         remove=function(p) files[p]=nil return true end,
         rename=function(p,q) files[q],files[p]=files[p],nil return true end},
     session={getSessionGUID=function() return sid end},
     ts={Participants={GetGetCurrentParticipantID=function() return 0 end},
-        GameSetup={GetIsCreativeMode=function() return creative end},
+        GameSetup={GetIsCreativeMode=function() return creative end,
+                   GetRandomSeed=function() return 111 end,
+                   GetCompanyName=function() return "WatchCo" end},
         Economy={GetMaxReachedPopulationCount=function() return 0 end,
                  GetPopulationCount=function() return 0 end},
         ToolOneDataHelper={GetUnlockTriggerForAsset=function(g)

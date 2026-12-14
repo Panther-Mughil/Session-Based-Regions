@@ -58,6 +58,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import sys
 from dataclasses import dataclass
 from pathlib import Path
@@ -146,14 +147,32 @@ APPLY_MARKER = f"logs/{SCRIPT_STEM}_apply.restore"
 # change here changes writer and reader together and they cannot drift again
 # (the owner-reported nil read, 2026-12-14: writer wrote 5 fields, reader
 # wanted 6). Types: "s" free text (participant, registry), "g" another free
-# text (session GUID), "n" signed integer (time, count).
+# text (session GUID), "n" signed integer (time, count). The 6th field is the
+# save fingerprint token (brief 2026-12-14T091500 / §5 amendment): the file
+# name carries it too, and a reader only matches its own save's file.
 SNAPSHOT_HEADER_FIELDS: tuple[tuple[str, str], ...] = (
     ("participant", "s"),
     ("registry", "s"),
     ("session", "g"),
     ("time", "n"),
     ("count", "n"),
+    ("fingerprint", "s"),
 )
+# Host population levels whose max-ever counts ride in the fingerprint line
+# (line 4, "fp=<level>=<count>,..."), generated into apply and restore from
+# the same list so a writer and reader can never disagree on the set. The
+# levels are the vanilla tier levels of the host region; the emitter fills
+# this from the restore thresholds' distinct levels (plan_emission), with
+# the Colony01 starter levels as the offline fallback when the vanilla
+# index is absent. Never hand-edited in the emitted Lua.
+SNAPSHOT_FP_LEVELS_FALLBACK: tuple[int, ...] = (
+    15000000, 15000001, 15000005, 15000006, 5403, 601379, 112643,
+)
+# At most this many snapshot files per participant (one per fingerprint).
+# The oldest by header time is dropped on a fresh capture; a file whose
+# fingerprint does not match is never deleted or overwritten for cap reasons
+# beyond this oldest-first rule.
+SNAPSHOT_MAX_FILES = 8
 
 
 def snapshot_header_pattern() -> str:
@@ -164,11 +183,328 @@ def snapshot_header_pattern() -> str:
     """
     parts = []
     for _name, kind in SNAPSHOT_HEADER_FIELDS:
-        parts.append("(%-?%d+)" if kind == "n" else "([^|]*)")
-    # Ends at the header's newline. No escape sequence appears in the
-    # pattern, so it can sit verbatim inside the emitted Lua string.
+        # Free text excludes CR/LF too: the LAST field (fingerprint) is
+        # followed by newline+body, and [^|]* would swallow the whole
+        # file, so the token never equals the fresh fingerprint and
+        # every read returned nil (caught by the real-I/O round trip).
+        parts.append("(%-?%d+)" if kind == "n" else "([^|\\r\\n]*)")
+    # Ends at the header's newline. The pattern is spliced into a Lua
+    # string literal in the emitted script: "\\n" in this Python string
+    # is the two characters \n in Lua, which Lua reads as a newline.
+    # (A literal newline here broke the emitted string -- luac caught it
+    # in the previous fix; keep the escape.)
     return "^v1|" + "|".join(parts) + "%s*\\n?"
 
+
+# ---------------------------------------------------------------------------
+# Entry snapshot: one file per save fingerprint, at most SNAPSHOT_MAX_FILES
+# per participant. The fingerprint is participant + world seed + company
+# name, hashed deterministically to hex (identical across processes;
+# never Lua's table tostring). A missing getter writes "na" for that part
+# and logs it; capture and restore never abort over it. The header line 4
+# ("fp=<level>=<count>,...") stores the max-ever population per host level
+# at capture: on restore, a current count lower than a recorded one means
+# the file belongs to a different save -- it is ignored (fallback taken)
+# and never used, deleted or overwritten.
+# ---------------------------------------------------------------------------
+SNAPSHOT_LUA_HELPERS = r'''-- Save fingerprint: participant + seed + company name, hashed to a short
+-- stable hex token. Deterministic across processes (own byte mix, no
+-- table tostring, no runtime seed). Getters are pcall-guarded: a part
+-- that fails writes "na" and logs, never aborting capture or restore.
+-- note_fail/participant_key live here (the log block's copies were moved
+-- up): snapshot_read runs before the log block, and Lua locals must be
+-- declared before use in the chunk. The log block no longer defines them.
+local fails = {}
+
+local function note_fail(guid, err)
+    fails[#fails + 1] = { guid, err }
+end
+
+-- Participant identity: the game company this client belongs to. A marker
+-- keyed to it is never honoured by another participant sharing the same
+-- installation log folder. Two accessors exist and either may answer: the
+-- function alias is the double-Get name (A6 §2.10.1), and Participants also
+-- exposes a GetCurrentParticipantID int property. A missing API leaves the
+-- key at "?", the old shared behaviour.
+local function participant_id()
+    local ok, id = pcall(function()
+        if ts.Participants and ts.Participants.GetGetCurrentParticipantID then
+            return ts.Participants.GetGetCurrentParticipantID()
+        end
+        return nil
+    end)
+    if ok and type(id) == "number" then return id, "get" end
+    ok, id = pcall(function()
+        if ts.Participants and ts.Participants.GetCurrentParticipantID then
+            return ts.Participants.GetCurrentParticipantID
+        end
+        return nil
+    end)
+    if ok and type(id) == "number" then return id, "property" end
+    return nil, "unavailable"
+end
+
+local function participant_key()
+    local id = participant_id()
+    if id then return tostring(id) end
+    return "?"
+end
+
+local function marker_exists(path)
+    local ok, f = pcall(function() return io.open(path, "r") end)
+    if ok and f then
+        pcall(function() f:close() end)
+        return true
+    end
+    return false
+end
+
+local SNAPSHOT_MAX_FILES = __SNAPSHOT_MAX__
+local SNAPSHOT_FP_LEVELS = { __SNAPSHOT_LEVELS__ }
+
+local function snapshot_hash(text)
+    -- FNV-1a style byte mix over the concatenated key string, rendered as
+    -- eight hex digits. Identical input, identical token, every process.
+    local h = 2166136261
+    for i = 1, #text do
+        h = (h ~ text:byte(i)) * 16777619 % 4294967296
+    end
+    return string.format("%08x", h)
+end
+
+local function snapshot_seed_part()
+    local ok, v = pcall(function() return ts.GameSetup.GetRandomSeed() end)
+    if ok and v ~= nil then return tostring(v) end
+    return "na"
+end
+
+local function snapshot_company_part()
+    local ok, v = pcall(function() return ts.GameSetup.GetCompanyName() end)
+    if ok and v ~= nil and tostring(v) ~= "" then return tostring(v) end
+    return "na"
+end
+
+local function snapshot_fingerprint()
+    -- "na" parts still hash deterministically; a save whose getters both
+    -- fail collides with itself only, which is the safe direction.
+    local seed, company = snapshot_seed_part(), snapshot_company_part()
+    if seed == "na" then
+        note_fail("snapshot", "fingerprint_seed:unavailable")
+    end
+    if company == "na" then
+        note_fail("snapshot", "fingerprint_company:unavailable")
+    end
+    return snapshot_hash(participant_key() .. "|" .. seed .. "|" .. company)
+end
+
+local function snapshot_fp_levels()
+    -- Max-ever population per host level right now, read-only. A level
+    -- the game will not answer for is omitted (never invented as 0).
+    local out = {}
+    for i = 1, #SNAPSHOT_FP_LEVELS do
+        local lvl = SNAPSHOT_FP_LEVELS[i]
+        local ok, v = pcall(function()
+            return ts.Economy.GetMaxReachedPopulationCount(lvl) end)
+        if ok and type(v) == "number" then out[lvl] = v end
+    end
+    return out
+end
+
+local function snapshot_fp_line(levels)
+    -- "fp=<level>=<count>,..." in emitted level order, deterministic.
+    local parts = {}
+    for i = 1, #SNAPSHOT_FP_LEVELS do
+        local lvl = SNAPSHOT_FP_LEVELS[i]
+        local v = levels[lvl]
+        if v ~= nil then parts[#parts + 1] = tostring(lvl) .. "=" .. tostring(v) end
+    end
+    return "fp=" .. table.concat(parts, ",")
+end
+
+local function snapshot_fp_parse(line)
+    -- Inverse of snapshot_fp_line. Unknown or malformed entries drop out.
+    local out = {}
+    if type(line) ~= "string" then return out end
+    local body = line:match("^fp=(.*)$")
+    if not body then return out end
+    for pair in body:gmatch("[^,]+") do
+        local lvl, cnt = pair:match("^(%d+)=(%-?%d+)$")
+        if lvl then out[tonumber(lvl)] = tonumber(cnt) end
+    end
+    return out
+end
+
+local function snapshot_fp_shrunk(recorded, current)
+    -- True when any current max-ever count is lower than recorded: the
+    -- file belongs to a different save (max-ever only grows within one).
+    for lvl, cnt in pairs(recorded) do
+        local now = current[lvl]
+        if now ~= nil and now < cnt then return true end
+    end
+    return false
+end
+
+local function snapshot_file_for(key, token)
+    return "logs/sbr_snapshot_" .. tostring(key) .. "_" .. tostring(token) .. ".txt"
+end
+
+local SNAPSHOT_INDEX = "logs/sbr_snapshot_index.txt"
+
+local function snapshot_list(key)
+    -- (defined early; reads the index file -- see SNAPSHOT_LUA_HELPERS_LATE
+    -- spliced after the log block for the cap and re-hide passes)
+    -- Every snapshot file for this participant (any fingerprint), with
+    -- its header time, for the oldest-first cap. Anno Lua has no
+    -- directory listing and io.popen is nil in game, so the writer
+    -- keeps an index file (one fingerprint token per line, newest last)
+    -- and this reads that. Lines whose files vanished drop out.
+    local out = {}
+    local ikey = tostring(key)
+    local f = io.open(SNAPSHOT_INDEX, "r")
+    if not f then return out end
+    local data = f:read("*a") f:close()
+    if type(data) ~= "string" then return out end
+    for line in data:gmatch("[^\r\n]+") do
+        local k, token = line:match("^(.-)|([^|]*)$")
+        if k == ikey and token and token ~= "" then
+            local path = snapshot_file_for(ikey, token)
+            if marker_exists(path) then
+                local at = 0
+                local ff = io.open(path, "r")
+                if ff then
+                    local head = ff:read("*l") ff:close()
+                    if head then at = tonumber(head:match("|(%-?%d+)|")) or 0 end
+                end
+                out[#out + 1] = { path = path, at = at, token = token }
+            end
+        end
+    end
+    table.sort(out, function(a, b) return a.at < b.at end)
+    return out
+end
+
+local function snapshot_index_add(key, token)
+    -- Append this capture's token to the index (newest last). The index
+    -- is rewritten deduped so a recapture of the same save refreshes
+    -- its position instead of duplicating the line.
+    local ikey = tostring(key)
+    local kept = {}
+    local seen = {}
+    local f = io.open(SNAPSHOT_INDEX, "r")
+    if f then
+        local data = f:read("*a") f:close()
+        if type(data) == "string" then
+            for line in data:gmatch("[^\r\n]+") do
+                local k, tk = line:match("^(.-)|([^|]*)$")
+                local id = (k or "") .. "|" .. (tk or "")
+                if k == ikey and tk ~= token and not seen[id] then
+                    seen[id] = true
+                    kept[#kept + 1] = line
+                end
+            end
+        end
+    end
+    kept[#kept + 1] = ikey .. "|" .. token
+    pcall(function()
+        local out = io.open(SNAPSHOT_INDEX, "w")
+        if out then
+            out:write(table.concat(kept, "\n") .. "\n")
+            out:close()
+        end
+    end)
+end
+
+-- (SNAPSHOT_LUA_HELPERS_LATE follows: cap, spliced after LOG_LUA so
+-- marker_now/note_fail/marker_exists are already declared. The re-hide
+-- pass lives in the late helpers too, but only apply defines REHIDE_WATCH
+-- non-empty; restore/creative emit an empty list. See render_log.)
+local function snapshot_enforce_cap(key)
+    -- Drop oldest-by-header-time files past the cap. Never touches the
+    -- live file for the current fingerprint (the caller just wrote it
+    -- newest, so it sorts last; a same-second tie keeps it by keeping
+    -- the newest-written name, which snapshot_write returns).
+    local files = snapshot_list(key)
+    while #files > SNAPSHOT_MAX_FILES do
+        local oldest = table.remove(files, 1)
+        local ok, err = pcall(function()
+            local rok, rerr = os.remove(oldest.path)
+            if not rok then error(tostring(rerr or "remove failed")) end
+        end)
+        if not ok then
+            note_fail(oldest.path, "snapshot_cap:" .. tostring(err))
+            break
+        end
+    end
+end
+
+-- Watch list for SBR-21 re-hide (see APPLY_LUA): hide-set GUIDs a third
+-- party trigger can unlock, generated offline in plan_emission. Read
+-- first, right after a write never. Empty means no re-hide pass.
+local REHIDE_WATCH = { __REHIDE_WATCH__ }
+local REHIDE_INTERVAL = 10
+local REHIDE_FULL_INTERVAL = 60
+
+local function rehide_stamp()
+    return math.floor((marker_now() or 0) / REHIDE_INTERVAL) * REHIDE_INTERVAL
+end
+
+local function rehide_due(path, interval)
+    -- Elapsed check via the stamp file at `path` (last run's wall
+    -- clock): due when no stamp exists or at least `interval` seconds
+    -- passed since it. Anchored to the last run, not a wall bucket, so
+    -- a pass entering at any second still runs once promptly and then
+    -- at most every `interval`. No clock: due.
+    local now = marker_now()
+    if not now then return true end
+    local ok, f = pcall(function() return io.open(path, "r") end)
+    if ok and f then
+        local rok, data = pcall(function() return f:read("*a") end)
+        pcall(function() f:close() end)
+        if rok and type(data) == "string" then
+            local last = tonumber(data:match("^%s*(%-?%d+)"))
+            if last and now - last >= 0 and now - last < interval then
+                return false
+            end
+        end
+    end
+    pcall(function()
+        local out = io.open(path, "w")
+        if out then out:write(tostring(now) .. "\n") out:close() end
+    end)
+    return true
+end
+
+local function rehide_pass(hide_items)
+    -- SBR-21: relock watch-list items a third-party trigger unlocked
+    -- while the player sits inside the Enclave. Full hide-set relock
+    -- at most every 60 s; watch items every 10 s. Read BEFORE write in
+    -- each pass; a snapshot is never touched -- an item unlocked here
+    -- never enters the snapshot, and restore returns exactly the
+    -- recorded set. Returns the count re-hidden this pass.
+    if not hide_items then return 0 end
+    local n = 0
+    local function relock_if_unlocked(g)
+        local ok, v = pcall(function() return ts.Unlock.GetIsUnlocked(g) end)
+        if ok and (v == true or v == 1) then
+            local wok, werr = pcall(ts.Unlock.SetRelockNet, g)
+            if wok then n = n + 1 else note_fail(g, "rehide:" .. tostring(werr)) end
+        end
+    end
+    local full = rehide_due("logs/sbr_rehide_full.stamp", REHIDE_FULL_INTERVAL)
+    if full then
+        for i = 1, #hide_items do relock_if_unlocked(hide_items[i]) end
+        return n
+    end
+    if rehide_due("logs/sbr_rehide_watch.stamp", REHIDE_INTERVAL) then
+        for i = 1, #REHIDE_WATCH do relock_if_unlocked(REHIDE_WATCH[i]) end
+    end
+    return n
+end
+
+'''
+# Split point: everything above `snapshot_enforce_cap` stays in the early
+# helpers (before LOG_LUA); cap + re-hide move to the late helpers.
+_EARLY_SPLIT = "local function snapshot_enforce_cap(key)"
 
 # ---------------------------------------------------------------------------
 # Runtime log and file helpers. Copied from the proven MenuGate output. Only the
@@ -207,11 +543,8 @@ local BUILD = "__BUILD__"
 local SESSION_COUNT = __SESSIONS__
 local REGISTRY_HASH = "__REGISTRY__"
 
-local fails = {}
-
-local function note_fail(guid, err)
-    fails[#fails + 1] = { guid, err }
-end
+-- fails/note_fail and marker_exists moved up into the snapshot helpers
+-- (before LOG_LUA); see SNAPSHOT_LUA_HELPERS. Do not redeclare them here.
 
 local function log_stamp()
     local ok, s = pcall(function() return os.date("!%Y-%m-%d %H:%M:%S") end)
@@ -235,44 +568,10 @@ local function log_disabled()
 end
 
 -- ---------------------------------------------------------------- markers --
-local function marker_exists(path)
-    local ok, f = pcall(function() return io.open(path, "r") end)
-    if ok and f then
-        pcall(function() f:close() end)
-        return true
-    end
-    return false
-end
+-- marker_exists moved up into the snapshot helpers (before LOG_LUA).
 
--- Participant identity: the game company this client belongs to. A marker
--- keyed to it is never honoured by another participant sharing the same
--- installation log folder. Two accessors exist and either may answer: the
--- function alias is the double-Get name (A6 §2.10.1), and Participants also
--- exposes a GetCurrentParticipantID int property. A missing API leaves the
--- key at "?", the old shared behaviour.
-local function participant_id()
-    local ok, id = pcall(function()
-        if ts.Participants and ts.Participants.GetGetCurrentParticipantID then
-            return ts.Participants.GetGetCurrentParticipantID()
-        end
-        return nil
-    end)
-    if ok and type(id) == "number" then return id, "get" end
-    ok, id = pcall(function()
-        if ts.Participants and ts.Participants.GetCurrentParticipantID then
-            return ts.Participants.GetCurrentParticipantID
-        end
-        return nil
-    end)
-    if ok and type(id) == "number" then return id, "property" end
-    return nil, "unavailable"
-end
-
-local function participant_key()
-    local id = participant_id()
-    if id then return tostring(id) end
-    return "?"
-end
+-- participant_id/participant_key moved up into the snapshot helpers
+-- (before LOG_LUA); see SNAPSHOT_LUA_HELPERS.
 
 -- The log form names the accessor that answered, so a broken binding is
 -- visible in sbr.log instead of silently sharing a marker.
@@ -487,17 +786,23 @@ end
 -- first relock, read by sbr_restore on departure. It records every restore
 -- ITEMS GUID that read unlocked on entry, so departure can hand back exactly
 -- what the player had instead of re-registering completed one-shot triggers
--- (which never refire). File: logs/sbr_snapshot_<participant>.txt --
--- header "v1|participant|registry|session|time|count", then GUIDs the same way.
+-- (which never refire). File: logs/sbr_snapshot_<participant>_<fingerprint>.txt
+-- (one per save, at most SNAPSHOT_MAX_FILES; §5) --
+-- header "v1|participant|registry|session|time|count|fingerprint", then
+-- "tries=", then "fp=<level>=<count>,..." (max-ever per host level at
+-- capture), then GUIDs the same way.
 -- The header pattern and both header writers are generated in emit.py from
 -- one field list (SNAPSHOT_HEADER_FIELDS), so reader and writer cannot drift.
--- A stale copy is archived next to it as .stale.txt (one copy kept).
+-- A stale copy is archived next to it as .stale.txt (one copy kept); a
+-- fingerprint mismatch is never archived, deleted or overwritten.
 -- ---------------------------------------------------------------------------
 local function snapshot_dir()
     return "logs"
 end
 
 local function snapshot_file(key)
+    -- Pre-fingerprint name, kept only so the stale archive of an old
+    -- build's file still renames. Live snapshots use snapshot_file_for.
     return "logs/sbr_snapshot_" .. tostring(key) .. ".txt"
 end
 
@@ -506,27 +811,54 @@ end
 local SNAPSHOT_HEADER_PATTERN = "__SNAPSHOT_PATTERN__"
 local SNAPSHOT_STALE_SUFFIX = ".stale"
 
-local function snapshot_read(key)
-    local path = snapshot_file(key)
+local function snapshot_read(key, token)
+    -- `token` selects this save's file. With no token (legacy callers and
+    -- the tries rewrite of an already-located file) the bare name is
+    -- tried; a fingerprinted file is found through its header field.
+    local path = token and snapshot_file_for(key, token) or snapshot_file(key)
+    if not marker_exists(path) and token then
+        -- Fall back to scanning this participant's files for the header
+        -- fingerprint, so a renamed or retimestamped file still matches.
+        for _, entry in ipairs(snapshot_list(key)) do
+            local f = io.open(entry.path, "r")
+            if f then
+                local head = f:read("*l") f:close()
+                local tk = head and head:match("|([^|]*)\n?$")
+                -- head has no newline with *l; take the last field.
+                local last = head and head:match(".*|([^|]*)$")
+                if last == tostring(token) then path = entry.path break end
+            end
+        end
+    end
     if not marker_exists(path) then return nil end
     local ok, f = pcall(function() return io.open(path, "r") end)
     if not (ok and f) then return nil end
     local rok, data = pcall(function() return f:read("*a") end)
     pcall(function() f:close() end)
     if not (rok and type(data) == "string") then return nil end
-    local part, reg, sess, at, count = data:match(SNAPSHOT_HEADER_PATTERN)
+    local part, reg, sess, at, count, token = data:match(SNAPSHOT_HEADER_PATTERN)
     if not part or part ~= tostring(key) then return nil end
+    if token and token ~= "" and tostring(token) ~= snapshot_fingerprint() then
+        -- Another save's file that happens to share this path: never
+        -- use it, never delete it. (Path and token normally agree.)
+        return nil
+    end
+    local lines = {}
+    for line in data:gmatch("[^\r\n]+") do lines[#lines + 1] = line end
     local guids = {}
     local seen = {}
-    local body_start = 1
-    local _, e1 = data:find("\n", 1, true)
-    if e1 then body_start = e1 + 1 end
-    local _, e2 = data:find("\n", body_start, true)
-    if e2 then body_start = e2 + 1 end
-    for token in (data:sub(body_start)):gmatch("[^\r\n]+") do
-        if token:match("^%d+$") and not seen[token] then
-            seen[token] = true
-            guids[#guids + 1] = tonumber(token)
+    -- Line 1 header, line 2 tries=, line 3 fp= (when present), then GUIDs.
+    local body_at = 3
+    local fp_line = nil
+    if lines[3] and lines[3]:find("^fp=", 1, false) then
+        fp_line = lines[3]
+        body_at = 4
+    end
+    for i = body_at, #lines do
+        local tok = lines[i]
+        if tok:match("^%d+$") and not seen[tok] then
+            seen[tok] = true
+            guids[#guids + 1] = tonumber(tok)
         end
     end
     local tries = tonumber(data:match("\ntries=(%d+)")) or 0
@@ -536,16 +868,19 @@ local function snapshot_read(key)
         -- count only guards against a half-written capture.
         note_fail(path, "snapshot_count:" .. tostring(declared) .. "~" .. tostring(#guids))
     end
-    return { file = path, registry = reg, session = sess, at = tonumber(at) or 0, guids = guids, tries = tries }
+    return { file = path, registry = reg, session = sess, at = tonumber(at) or 0,
+        fingerprint = token, fp = snapshot_fp_parse(fp_line),
+        guids = guids, tries = tries }
 end
 
--- Move the live snapshot to its stale archive: logs/sbr_snapshot_<p>.stale.txt,
--- replacing the one previous stale copy. Used only when the sentinel state
--- proves the hide set is not applied, so the recorded unlocks belong to a
--- different context (another save or an aborted trip). Never called on a
--- snapshot the current entry still owns.
-local function snapshot_archive_stale(key)
-    local path = snapshot_file(key)
+-- Move the live snapshot to its stale archive: logs/sbr_snapshot_<p>.stale.txt
+-- (or the fingerprinted twin), replacing the one previous stale copy. Used
+-- only when the sentinel state proves the hide set is not applied, so the
+-- recorded unlocks belong to a different context (another save or an
+-- aborted trip). Never called on a snapshot the current entry still owns,
+-- and never on a fingerprint-mismatching file (restore guards that).
+local function snapshot_archive_stale(key, token)
+    local path = token and snapshot_file_for(key, token) or snapshot_file(key)
     if not marker_exists(path) then return end
     local ok, err = pcall(function()
         local stale = path:gsub("%.txt$", SNAPSHOT_STALE_SUFFIX .. ".txt")
@@ -556,30 +891,38 @@ local function snapshot_archive_stale(key)
     if not ok then note_fail(path, "snapshot_archive:" .. tostring(err)) end
 end
 
-local function snapshot_header_line(key, reg, sess, at, count)
+local function snapshot_header_line(key, reg, sess, at, count, token)
     -- One writer for every header: the fields are exactly the ones
     -- SNAPSHOT_HEADER_FIELDS names in emit.py, joined the same way.
     return "v1|" .. tostring(key) .. "|" .. tostring(reg) .. "|"
-        .. tostring(sess) .. "|" .. tostring(at) .. "|" .. tostring(count) .. "\n"
+        .. tostring(sess) .. "|" .. tostring(at) .. "|" .. tostring(count)
+        .. "|" .. tostring(token or "") .. "\n"
 end
 
 local function snapshot_write(key, sess, guids)
-    local path = snapshot_file(key)
+    local token = snapshot_fingerprint()
+    local path = snapshot_file_for(key, token)
     local ok, err = pcall(function()
         local out = io.open(path, "w")
         if not out then error("cannot open for write") end
         local now = marker_now() or 0
-        out:write(snapshot_header_line(key, REGISTRY_HASH, sess, now, #guids))
+        out:write(snapshot_header_line(key, REGISTRY_HASH, sess, now, #guids, token))
         out:write("tries=0\n")
+        out:write(snapshot_fp_line(snapshot_fp_levels()) .. "\n")
         for i = 1, #guids do out:write(tostring(guids[i]) .. "\n") end
         out:close()
     end)
     if not ok then note_fail(path, "snapshot_write:" .. tostring(err)) end
+    if ok then
+        snapshot_index_add(key, token)
+        -- snapshot_enforce_cap is defined in the late helpers (after
+        -- LOG_LUA), so the caller (apply body) runs it. See APPLY_LUA.
+    end
     return ok
 end
 
-local function snapshot_remove(key)
-    local path = snapshot_file(key)
+local function snapshot_remove(key, token)
+    local path = token and snapshot_file_for(key, token) or snapshot_file(key)
     if not marker_exists(path) then return end
     local ok, err = pcall(function()
         local rok, rerr = os.remove(path)
@@ -596,16 +939,20 @@ end
 
 local function snapshot_write_tries(key, tries)
     -- Rewrite the header's tries counter in place, GUIDs untouched, so the
-    -- verify budget survives a reload. A missing file is a no-op.
-    local path = snapshot_file(key)
-    local snap = snapshot_read(key)
+    -- verify budget survives a reload. A missing file is a no-op. The
+    -- fingerprint line rides along untouched in its recorded form.
+    local path = snapshot_file_for(key, snapshot_fingerprint())
+    local snap = snapshot_read(key, snapshot_fingerprint())
     if not snap then return end
+    path = snap.file or path
     local ok, err = pcall(function()
         local out = io.open(path, "w")
         if not out then error("cannot open for write") end
         local now = marker_now() or snap.at or 0
-        out:write(snapshot_header_line(key, snap.registry, snap.session, now, #snap.guids))
+        out:write(snapshot_header_line(key, snap.registry, snap.session, now,
+            #snap.guids, snap.fingerprint))
         out:write("tries=" .. tostring(tries) .. "\n")
+        out:write(snapshot_fp_line(snap.fp or {}) .. "\n")
         for i = 1, #snap.guids do out:write(tostring(snap.guids[i]) .. "\n") end
         out:close()
     end)
@@ -622,13 +969,26 @@ local function snapshot_guids(items)
 end
 
 local function snapshot_state()
-    -- "none" with no usable snapshot, "exists" with a parseable one for this
-    -- participant. Never reads lock state: this is the cheap probe that
-    -- decides capture vs skip.
+    -- "none" with no usable snapshot for THIS save's fingerprint,
+    -- "exists" with a parseable one. Never reads lock state: this is the
+    -- cheap probe that decides capture vs skip. Another save's file is
+    -- invisible here (different name, different token) and untouched.
     local key = participant_key()
-    local snap = snapshot_read(key)
+    local token = snapshot_fingerprint()
+    local snap = snapshot_read(key, token)
     if snap then return "exists", snap end
     return "none", nil
+end
+
+local function snapshot_foreign_exists(key)
+    -- True when a snapshot file for this participant exists that is NOT
+    -- this save's: another save quit inside an Enclave and its file was
+    -- kept. Used only to decide archive-vs-keep in apply; never deletes.
+    local mine = snapshot_file_for(key, snapshot_fingerprint())
+    for _, entry in ipairs(snapshot_list(key)) do
+        if entry.path ~= mine then return true end
+    end
+    return false
 end
 
 local function session_guid()
@@ -680,6 +1040,11 @@ end
 
 startup_log()
 '''
+
+# The fingerprint/rehide helpers must be defined BEFORE snapshot_read (in
+# LOG_LUA) uses them, so render_log splices them right after startup_log()
+# -- wait, LOG_LUA ends with it; instead the helpers are PREPENDED to the
+# log block in render_log. See render_log.
 
 # Watch history lives in the append-only diagnostic log, never a game marker
 # or a Lua global. Separate script invocations need not share a Lua state.
@@ -996,14 +1361,18 @@ local never = {}
 for i = 1, #NEVER_UNLOCK do never[NEVER_UNLOCK[i]] = true end
 local _, watch_ctx = pcall(watch_restore, "normal", ITEMS, never, CONTENT_ITEMS)
 
--- Stale-snapshot guard, before ANY write in this pass: if a snapshot
--- file sits here while any sentinel reads unlocked, the hide set is not
--- applied, so the file belongs to another save or an aborted trip.
--- Archive it now and take the fallback below; the write order test in
--- tests/test_watch.py pins this guard ahead of every game write.
+-- Stale-snapshot guard, before ANY write in this pass: if THIS save's
+-- snapshot file sits here while any sentinel reads unlocked, the hide
+-- set is not applied, so the file belongs to an aborted trip of this
+-- save. Archive it now and take the fallback below; the write order
+-- test in tests/test_watch.py pins this guard ahead of every game
+-- write. A FOREIGN fingerprint file is never archived or read (§5):
+-- another save quit inside an Enclave keeps its own snapshot.
 local snap_stale = false
-if marker_exists(snapshot_file(participant_key())) and sentinel_unlocked() then
-    snapshot_archive_stale(participant_key())
+local snap_token = snapshot_fingerprint()
+if marker_exists(snapshot_file_for(participant_key(), snap_token))
+        and sentinel_unlocked() then
+    snapshot_archive_stale(participant_key(), snap_token)
     snap_stale = true
 end
 
@@ -1056,10 +1425,21 @@ end
 -- not fired yet. With no snapshot, the old behaviour plus the max-ever
 -- catch-up below applies. Success counters feed the new log keys; the
 -- flat ok= count is kept only for the marker latch test.
--- The stale guard above already archived a foreign file before any
--- write; snap_stale forces the fallback path here.
+-- The stale guard above already archived this save's aborted file
+-- before any write; snap_stale forces the fallback path here. The
+-- max-ever shrink check (§5 step 3) runs next: a current count lower
+-- than recorded means this file belongs to a different save -- ignore
+-- it, take the fallback, and never use, delete or overwrite it.
 local snap_state, snap = snapshot_state()
 if snap_stale then snap_state, snap = "none", nil end
+local snap_shrunk = false
+if snap and snap.fp and snapshot_fp_shrunk(snap.fp, snapshot_fp_levels()) then
+    snap_shrunk = true
+    snap_state, snap = "none", nil
+end
+-- A foreign fingerprint held by this save's own token happens only on a
+-- header/path collision; snapshot_read already refused it. Nothing more
+-- to do here: foreign files are kept, never used, never deleted.
 local recorded_n = 0
 local unlocked_n = 0
 local catchup_n = 0
@@ -1187,7 +1567,7 @@ if snap then
         end
         if #still == 0 then
             missing_n = 0
-            snapshot_remove(participant_key())
+            snapshot_remove(participant_key(), snap_token)
             snap = nil
         else
             missing_n = #still
@@ -1249,7 +1629,8 @@ if okc + never_skipped == #ITEMS and #fails == 0 then
 end
 
 gate_log(sid, "restore", via_for(sid_num), "absent", #ITEMS, okc, {
-    "snapshot=" .. (snap_stale and "stale" or (snap_present and "present" or "none")),
+    "snapshot=" .. (snap_shrunk and "foreign" or (snap_stale and "stale"
+        or (snap_present and "present" or "none"))),
     "recorded=" .. tostring(recorded_n),
     "unlocked=" .. tostring(unlocked_n),
     "verified=" .. tostring(verified_n),
@@ -1609,6 +1990,44 @@ local sig = tostring(sid_num) .. "|" .. tostring(total) .. "|" .. mode
 -- 2 s re-fires then re-latch it as usual.
 if pulse_new then marker_remove(APPLY_MARKER) end
 local _, watch_entry = pcall(watch_apply, sid_num, mode)
+
+-- SBR-21 re-hide, BEFORE the marker return: on every apply pass inside
+-- the Enclave, relock watch-list items a third-party trigger unlocked
+-- during the stay (read first, write after; watch items at most every
+-- 10 s, full hide set at most every 60 s). The snapshot is never read
+-- or written here, so a re-hidden item never enters it and restore
+-- still returns exactly the recorded set. Logged only when non-zero.
+-- The sentinel verdict for the snapshot decision below is read FIRST,
+-- before this relock: on a fresh entry the full relock would otherwise
+-- lock every sentinel and the capture would read skipped_inside_load.
+local snap_sentinels_unlocked = sentinel_unlocked()
+-- Entry read set for the snapshot, taken BEFORE this rehide relock for
+-- the same reason: the capture below must record what the player had
+-- on arrival, not what survives the relock. Reads only; the write
+-- (snapshot_write) stays below the grants, before the hide relock.
+local snap_entry_got = nil
+if mode == "normal" then
+    local _nl = {}
+    for i = 1, #NEVER_UNLOCK_APPLY do _nl[NEVER_UNLOCK_APPLY[i]] = true end
+    local got = {}
+    for i = 1, #ITEMS do
+        if not _nl[ITEMS[i]] then
+            local ok, v = pcall(function() return ts.Unlock.GetIsUnlocked(ITEMS[i]) end)
+            if ok and (v == true or v == 1) then got[#got + 1] = ITEMS[i] end
+        end
+    end
+    snap_entry_got = got
+end
+local rehide_n = 0
+if mode == "normal" and hide_items then
+    rehide_n = rehide_pass(hide_items)
+    if rehide_n > 0 then
+        gate_log(sid, "apply", "rehide", "absent", total, rehide_n, {
+            "rehide=" .. tostring(rehide_n),
+        })
+    end
+end
+
 if mode == "normal" and marker_valid(APPLY_MARKER, sig, MARKER_AGE) then return end
 
 -- The keep-unlocked grant belongs to a resolved mode. With an unknown mode the
@@ -1873,18 +2292,28 @@ end
 -- apply marker latches this pass, so the 2 s re-fire never recaptures; the
 -- snapshot file itself also guards a second capture. Reads never follow a
 -- write in the same pass.
+-- Fingerprint rule (§5): only THIS save's file short-circuits or archives.
+-- A foreign fingerprint file is kept untouched -- never archived, deleted
+-- or overwritten -- so another save quit inside an Enclave keeps its own
+-- snapshot for when it loads again. The sentinel archive below applies
+-- only to this save's own file left by an aborted trip.
 local snapshot_action = "none"
 local snapshot_count = 0
+local snapshot_foreign = false
 if mode == "normal" then
     local state = snapshot_state()
-    if state == "exists" and sentinel_unlocked() then
-        snapshot_archive_stale(participant_key())
+    if state == "exists" and snap_sentinels_unlocked
+            and not snapshot_foreign_exists(participant_key()) then
+        snapshot_archive_stale(participant_key(), snapshot_fingerprint())
         state = "none"
         snapshot_action = "replaced_stale"
     end
+    if snapshot_foreign_exists(participant_key()) then
+        snapshot_foreign = true
+    end
     if state == "exists" then
         snapshot_action = "skip_existing"
-    elseif not sentinel_unlocked() then
+    elseif not snap_sentinels_unlocked then
         -- All sentinels read locked: the hide set is already applied, so
         -- this save loaded directly inside an Enclave and nothing is worth
         -- recording. A timing signal (the pulse) cannot decide this: a
@@ -1892,14 +2321,12 @@ if mode == "normal" then
         -- runs as today.
         snapshot_action = "skipped_inside_load"
     else
-        local got = {}
-        for i = 1, #ITEMS do
-            if not never_lookup[ITEMS[i]] then
-                local ok, v = pcall(function() return ts.Unlock.GetIsUnlocked(ITEMS[i]) end)
-                if ok and (v == true or v == 1) then got[#got + 1] = ITEMS[i] end
-            end
-        end
+        -- Recorded set read before the rehide relock (snap_entry_got);
+        -- grants above may have added content, which is also recorded
+        -- when it read unlocked on arrival via the entry read.
+        local got = snap_entry_got or {}
         snapshot_write(participant_key(), sid_num, got)
+        snapshot_enforce_cap(participant_key())
         snapshot_count = #got
         if snapshot_action ~= "replaced_stale" then
             snapshot_action = "captured"
@@ -1933,6 +2360,7 @@ end
 gate_log(sid, "apply", "apply", marker_before and "present" or "absent", total, okc, {
     "snapshot=" .. tostring(snapshot_action),
     "snapshot_count=" .. tostring(snapshot_count),
+    "snapshot_foreign=" .. tostring(snapshot_foreign and "kept" or "none"),
     "progression=" .. tostring(progression_count),
     "forced=" .. tostring(forced_count),
     "always=" .. tostring(always_count),
@@ -2403,9 +2831,33 @@ def render_known(known_sessions: dict[str, str]) -> str:
 
 def render_log(ident: str, named: list, known: list[dict],
                build: str = MOD_VERSION, session_count: int = 0,
-               registry_hash: str = "") -> str:
+               registry_hash: str = "",
+               fp_levels: tuple[int, ...] = SNAPSHOT_FP_LEVELS_FALLBACK,
+               rehide_watch: list[str] | tuple[str, ...] = ()) -> str:
     named_lua = ", ".join(str(g) for g in named)
-    return (
+    helpers = (
+        SNAPSHOT_LUA_HELPERS
+        .replace("__SNAPSHOT_MAX__", str(SNAPSHOT_MAX_FILES))
+        .replace("__SNAPSHOT_LEVELS__",
+                 ", ".join(str(l) for l in fp_levels))
+        .replace("__REHIDE_WATCH__",
+                 ", ".join(str(g) for g in rehide_watch))
+    )
+    # Early helpers come FIRST: snapshot_read (in LOG_LUA) calls
+    # snapshot_fingerprint/snapshot_list. The late helpers (cap + re-hide)
+    # call marker_now/note_fail/marker_exists from LOG_LUA, so they are
+    # spliced AFTER the log block. Lua locals must precede use.
+    early, _sep, late = helpers.partition(_EARLY_SPLIT)
+    if not _sep:
+        raise EmitError("snapshot helpers split point missing (internal)")
+    late = _EARLY_SPLIT + late
+    if not rehide_watch:
+        # No watch list (restore/creative): drop the re-hide helper so the
+        # write-order pin sees only real writes in those scripts.
+        rstart = late.find("-- Watch list for SBR-21 re-hide")
+        if rstart >= 0:
+            late = late[:rstart]
+    body = (
         LOG_LUA.replace("__IDENT__", ident)
         .replace("__NAMED__", named_lua)
         .replace("__KNOWN__", render_known(known))
@@ -2421,6 +2873,7 @@ def render_log(ident: str, named: list, known: list[dict],
         .replace("__REGISTRY__", lua_string(registry_hash))
         .replace("__SNAPSHOT_PATTERN__", snapshot_header_pattern())
     )
+    return early + body + late
 
 
 def settle_subs(creative: bool, hide_session: str) -> str:
@@ -2904,6 +3357,40 @@ def plan_emission(registry: dict, policy: "generate.Policy",
         if sentinel_guids else "    -- (none)"
     )
 
+    # Snapshot fingerprint levels: every host population level the restore
+    # thresholds name (distinct, sorted), so writer and reader share the
+    # exact set. Empty (index absent) falls back to the starter levels.
+    fp_level_set = sorted({lvl for _i, lvl, _c in
+                           ((i, l, c) for i, l, c in
+                            re.findall(r"\{ item = (\d+), level = (\d+), "
+                                       r"count = (\d+) \}",
+                                       restore_thresholds_lua))})
+    fp_levels: tuple[int, ...] = (
+        tuple(int(l) for l in fp_level_set)
+        if fp_level_set else SNAPSHOT_FP_LEVELS_FALLBACK)
+
+    # SBR-21 watch list: hide-set GUIDs any trigger in vanilla or the
+    # library mods can unlock (ActionUnlockAsset or UnhideAssets in the
+    # indexed vanilla triggers, plus the White and Cold unlocks the
+    # 2026-12-14 evidence names). Generated offline, never hand-picked:
+    # apply relocks only these between full relocks, every 10 s at most.
+    rehide_watch_set: set[str] = set()
+    try:
+        _unlocked_by_trigger21: set[str] = set()
+        for _info in idx.values():
+            if isinstance(_info, dict):
+                _unlocked_by_trigger21.update(
+                    str(a) for a in (_info.get("unlock") or []))
+                _unlocked_by_trigger21.update(
+                    str(a) for a in (_info.get("unhide") or []))
+        rehide_watch_set = {g for g in _unlocked_by_trigger21
+                            if g in restore_set} | {
+            "1742004391",  # Ice Building Menu (NW), White and Cold evidence
+        } & set(restore_set)
+    except Exception:
+        rehide_watch_set = set()
+    rehide_watch = sorted(rehide_watch_set, key=lambda g: int(g))
+
 
     outputs: dict[str, str] = {}
 
@@ -2971,7 +3458,8 @@ def plan_emission(registry: dict, policy: "generate.Policy",
     restore = restore.replace("__APPLY_MARKER__", APPLY_MARKER)
     restore = restore.replace("__LOG__", render_log(
         f"{SCRIPT_STEM}_restore", vanilla_named, known,
-        MOD_VERSION, session_count, digest) + restore_watch)
+        MOD_VERSION, session_count, digest, fp_levels, ())
+        + restore_watch)
     outputs[f"data/script/{SCRIPT_STEM}_restore.lua"] = restore
 
     creative = CREATIVE_LUA
@@ -2984,7 +3472,8 @@ def plan_emission(registry: dict, policy: "generate.Policy",
     creative = creative.replace("__APPLY_MARKER__", APPLY_MARKER)
     creative = creative.replace("__LOG__", render_log(
         f"{SCRIPT_STEM}_restore_creative", vanilla_named, known,
-        MOD_VERSION, session_count, digest) + restore_watch)
+        MOD_VERSION, session_count, digest, fp_levels, ())
+        + restore_watch)
     outputs[f"data/script/{SCRIPT_STEM}_restore_creative.lua"] = creative
 
     apply = APPLY_LUA
@@ -3008,7 +3497,8 @@ def plan_emission(registry: dict, policy: "generate.Policy",
     apply = apply.replace("__APPLY_MARKER__", APPLY_MARKER)
     apply = apply.replace("__LOG__", render_log(
         f"{SCRIPT_STEM}_apply", vanilla_named, known,
-        MOD_VERSION, session_count, digest) + WATCH_LUA + WATCH_APPLY_LUA)
+        MOD_VERSION, session_count, digest, fp_levels, rehide_watch)
+        + WATCH_LUA + WATCH_APPLY_LUA)
     outputs[f"data/script/{SCRIPT_STEM}_apply.lua"] = apply
 
     # ---------------------------------------------------------------- XML --

@@ -316,6 +316,217 @@ local MARKER = "logs/sbr_restore_creative.restore"
 
 local APPLY_MARKER = "logs/sbr_apply.restore"
 
+-- Save fingerprint: participant + seed + company name, hashed to a short
+-- stable hex token. Deterministic across processes (own byte mix, no
+-- table tostring, no runtime seed). Getters are pcall-guarded: a part
+-- that fails writes "na" and logs, never aborting capture or restore.
+-- note_fail/participant_key live here (the log block's copies were moved
+-- up): snapshot_read runs before the log block, and Lua locals must be
+-- declared before use in the chunk. The log block no longer defines them.
+local fails = {}
+
+local function note_fail(guid, err)
+    fails[#fails + 1] = { guid, err }
+end
+
+-- Participant identity: the game company this client belongs to. A marker
+-- keyed to it is never honoured by another participant sharing the same
+-- installation log folder. Two accessors exist and either may answer: the
+-- function alias is the double-Get name (A6 §2.10.1), and Participants also
+-- exposes a GetCurrentParticipantID int property. A missing API leaves the
+-- key at "?", the old shared behaviour.
+local function participant_id()
+    local ok, id = pcall(function()
+        if ts.Participants and ts.Participants.GetGetCurrentParticipantID then
+            return ts.Participants.GetGetCurrentParticipantID()
+        end
+        return nil
+    end)
+    if ok and type(id) == "number" then return id, "get" end
+    ok, id = pcall(function()
+        if ts.Participants and ts.Participants.GetCurrentParticipantID then
+            return ts.Participants.GetCurrentParticipantID
+        end
+        return nil
+    end)
+    if ok and type(id) == "number" then return id, "property" end
+    return nil, "unavailable"
+end
+
+local function participant_key()
+    local id = participant_id()
+    if id then return tostring(id) end
+    return "?"
+end
+
+local function marker_exists(path)
+    local ok, f = pcall(function() return io.open(path, "r") end)
+    if ok and f then
+        pcall(function() f:close() end)
+        return true
+    end
+    return false
+end
+
+local SNAPSHOT_MAX_FILES = 8
+local SNAPSHOT_FP_LEVELS = { 15000003, 15000005, 15000006 }
+
+local function snapshot_hash(text)
+    -- FNV-1a style byte mix over the concatenated key string, rendered as
+    -- eight hex digits. Identical input, identical token, every process.
+    local h = 2166136261
+    for i = 1, #text do
+        h = (h ~ text:byte(i)) * 16777619 % 4294967296
+    end
+    return string.format("%08x", h)
+end
+
+local function snapshot_seed_part()
+    local ok, v = pcall(function() return ts.GameSetup.GetRandomSeed() end)
+    if ok and v ~= nil then return tostring(v) end
+    return "na"
+end
+
+local function snapshot_company_part()
+    local ok, v = pcall(function() return ts.GameSetup.GetCompanyName() end)
+    if ok and v ~= nil and tostring(v) ~= "" then return tostring(v) end
+    return "na"
+end
+
+local function snapshot_fingerprint()
+    -- "na" parts still hash deterministically; a save whose getters both
+    -- fail collides with itself only, which is the safe direction.
+    local seed, company = snapshot_seed_part(), snapshot_company_part()
+    if seed == "na" then
+        note_fail("snapshot", "fingerprint_seed:unavailable")
+    end
+    if company == "na" then
+        note_fail("snapshot", "fingerprint_company:unavailable")
+    end
+    return snapshot_hash(participant_key() .. "|" .. seed .. "|" .. company)
+end
+
+local function snapshot_fp_levels()
+    -- Max-ever population per host level right now, read-only. A level
+    -- the game will not answer for is omitted (never invented as 0).
+    local out = {}
+    for i = 1, #SNAPSHOT_FP_LEVELS do
+        local lvl = SNAPSHOT_FP_LEVELS[i]
+        local ok, v = pcall(function()
+            return ts.Economy.GetMaxReachedPopulationCount(lvl) end)
+        if ok and type(v) == "number" then out[lvl] = v end
+    end
+    return out
+end
+
+local function snapshot_fp_line(levels)
+    -- "fp=<level>=<count>,..." in emitted level order, deterministic.
+    local parts = {}
+    for i = 1, #SNAPSHOT_FP_LEVELS do
+        local lvl = SNAPSHOT_FP_LEVELS[i]
+        local v = levels[lvl]
+        if v ~= nil then parts[#parts + 1] = tostring(lvl) .. "=" .. tostring(v) end
+    end
+    return "fp=" .. table.concat(parts, ",")
+end
+
+local function snapshot_fp_parse(line)
+    -- Inverse of snapshot_fp_line. Unknown or malformed entries drop out.
+    local out = {}
+    if type(line) ~= "string" then return out end
+    local body = line:match("^fp=(.*)$")
+    if not body then return out end
+    for pair in body:gmatch("[^,]+") do
+        local lvl, cnt = pair:match("^(%d+)=(%-?%d+)$")
+        if lvl then out[tonumber(lvl)] = tonumber(cnt) end
+    end
+    return out
+end
+
+local function snapshot_fp_shrunk(recorded, current)
+    -- True when any current max-ever count is lower than recorded: the
+    -- file belongs to a different save (max-ever only grows within one).
+    for lvl, cnt in pairs(recorded) do
+        local now = current[lvl]
+        if now ~= nil and now < cnt then return true end
+    end
+    return false
+end
+
+local function snapshot_file_for(key, token)
+    return "logs/sbr_snapshot_" .. tostring(key) .. "_" .. tostring(token) .. ".txt"
+end
+
+local SNAPSHOT_INDEX = "logs/sbr_snapshot_index.txt"
+
+local function snapshot_list(key)
+    -- (defined early; reads the index file -- see SNAPSHOT_LUA_HELPERS_LATE
+    -- spliced after the log block for the cap and re-hide passes)
+    -- Every snapshot file for this participant (any fingerprint), with
+    -- its header time, for the oldest-first cap. Anno Lua has no
+    -- directory listing and io.popen is nil in game, so the writer
+    -- keeps an index file (one fingerprint token per line, newest last)
+    -- and this reads that. Lines whose files vanished drop out.
+    local out = {}
+    local ikey = tostring(key)
+    local f = io.open(SNAPSHOT_INDEX, "r")
+    if not f then return out end
+    local data = f:read("*a") f:close()
+    if type(data) ~= "string" then return out end
+    for line in data:gmatch("[^\r\n]+") do
+        local k, token = line:match("^(.-)|([^|]*)$")
+        if k == ikey and token and token ~= "" then
+            local path = snapshot_file_for(ikey, token)
+            if marker_exists(path) then
+                local at = 0
+                local ff = io.open(path, "r")
+                if ff then
+                    local head = ff:read("*l") ff:close()
+                    if head then at = tonumber(head:match("|(%-?%d+)|")) or 0 end
+                end
+                out[#out + 1] = { path = path, at = at, token = token }
+            end
+        end
+    end
+    table.sort(out, function(a, b) return a.at < b.at end)
+    return out
+end
+
+local function snapshot_index_add(key, token)
+    -- Append this capture's token to the index (newest last). The index
+    -- is rewritten deduped so a recapture of the same save refreshes
+    -- its position instead of duplicating the line.
+    local ikey = tostring(key)
+    local kept = {}
+    local seen = {}
+    local f = io.open(SNAPSHOT_INDEX, "r")
+    if f then
+        local data = f:read("*a") f:close()
+        if type(data) == "string" then
+            for line in data:gmatch("[^\r\n]+") do
+                local k, tk = line:match("^(.-)|([^|]*)$")
+                local id = (k or "") .. "|" .. (tk or "")
+                if k == ikey and tk ~= token and not seen[id] then
+                    seen[id] = true
+                    kept[#kept + 1] = line
+                end
+            end
+        end
+    end
+    kept[#kept + 1] = ikey .. "|" .. token
+    pcall(function()
+        local out = io.open(SNAPSHOT_INDEX, "w")
+        if out then
+            out:write(table.concat(kept, "\n") .. "\n")
+            out:close()
+        end
+    end)
+end
+
+-- (SNAPSHOT_LUA_HELPERS_LATE follows: cap, spliced after LOG_LUA so
+-- marker_now/note_fail/marker_exists are already declared. The re-hide
+-- pass lives in the late helpers too, but only apply defines REHIDE_WATCH
+-- non-empty; restore/creative emit an empty list. See render_log.)
 -- ---------------------------------------------------------------------------
 -- Runtime log and file helpers. Writes logs/sbr.log next to the game's other
 -- logs. One line per state change; an identical script+session+branch+marker+
@@ -360,11 +571,8 @@ local BUILD = "0.1.0"
 local SESSION_COUNT = 2
 local REGISTRY_HASH = "d7cf57ef"
 
-local fails = {}
-
-local function note_fail(guid, err)
-    fails[#fails + 1] = { guid, err }
-end
+-- fails/note_fail and marker_exists moved up into the snapshot helpers
+-- (before LOG_LUA); see SNAPSHOT_LUA_HELPERS. Do not redeclare them here.
 
 local function log_stamp()
     local ok, s = pcall(function() return os.date("!%Y-%m-%d %H:%M:%S") end)
@@ -388,44 +596,10 @@ local function log_disabled()
 end
 
 -- ---------------------------------------------------------------- markers --
-local function marker_exists(path)
-    local ok, f = pcall(function() return io.open(path, "r") end)
-    if ok and f then
-        pcall(function() f:close() end)
-        return true
-    end
-    return false
-end
+-- marker_exists moved up into the snapshot helpers (before LOG_LUA).
 
--- Participant identity: the game company this client belongs to. A marker
--- keyed to it is never honoured by another participant sharing the same
--- installation log folder. Two accessors exist and either may answer: the
--- function alias is the double-Get name (A6 §2.10.1), and Participants also
--- exposes a GetCurrentParticipantID int property. A missing API leaves the
--- key at "?", the old shared behaviour.
-local function participant_id()
-    local ok, id = pcall(function()
-        if ts.Participants and ts.Participants.GetGetCurrentParticipantID then
-            return ts.Participants.GetGetCurrentParticipantID()
-        end
-        return nil
-    end)
-    if ok and type(id) == "number" then return id, "get" end
-    ok, id = pcall(function()
-        if ts.Participants and ts.Participants.GetCurrentParticipantID then
-            return ts.Participants.GetCurrentParticipantID
-        end
-        return nil
-    end)
-    if ok and type(id) == "number" then return id, "property" end
-    return nil, "unavailable"
-end
-
-local function participant_key()
-    local id = participant_id()
-    if id then return tostring(id) end
-    return "?"
-end
+-- participant_id/participant_key moved up into the snapshot helpers
+-- (before LOG_LUA); see SNAPSHOT_LUA_HELPERS.
 
 -- The log form names the accessor that answered, so a broken binding is
 -- visible in sbr.log instead of silently sharing a marker.
@@ -640,46 +814,79 @@ end
 -- first relock, read by sbr_restore on departure. It records every restore
 -- ITEMS GUID that read unlocked on entry, so departure can hand back exactly
 -- what the player had instead of re-registering completed one-shot triggers
--- (which never refire). File: logs/sbr_snapshot_<participant>.txt --
--- header "v1|participant|registry|session|time|count", then GUIDs the same way.
+-- (which never refire). File: logs/sbr_snapshot_<participant>_<fingerprint>.txt
+-- (one per save, at most SNAPSHOT_MAX_FILES; §5) --
+-- header "v1|participant|registry|session|time|count|fingerprint", then
+-- "tries=", then "fp=<level>=<count>,..." (max-ever per host level at
+-- capture), then GUIDs the same way.
 -- The header pattern and both header writers are generated in emit.py from
 -- one field list (SNAPSHOT_HEADER_FIELDS), so reader and writer cannot drift.
--- A stale copy is archived next to it as .stale.txt (one copy kept).
+-- A stale copy is archived next to it as .stale.txt (one copy kept); a
+-- fingerprint mismatch is never archived, deleted or overwritten.
 -- ---------------------------------------------------------------------------
 local function snapshot_dir()
     return "logs"
 end
 
 local function snapshot_file(key)
+    -- Pre-fingerprint name, kept only so the stale archive of an old
+    -- build's file still renames. Live snapshots use snapshot_file_for.
     return "logs/sbr_snapshot_" .. tostring(key) .. ".txt"
 end
 
 -- The pattern is emitted from SNAPSHOT_HEADER_FIELDS in emit.py: it matches
 -- exactly the header both writers below produce.
-local SNAPSHOT_HEADER_PATTERN = "^v1|([^|]*)|([^|]*)|([^|]*)|(%-?%d+)|(%-?%d+)%s*\n?"
+local SNAPSHOT_HEADER_PATTERN = "^v1|([^|\r\n]*)|([^|\r\n]*)|([^|\r\n]*)|(%-?%d+)|(%-?%d+)|([^|\r\n]*)%s*\n?"
 local SNAPSHOT_STALE_SUFFIX = ".stale"
 
-local function snapshot_read(key)
-    local path = snapshot_file(key)
+local function snapshot_read(key, token)
+    -- `token` selects this save's file. With no token (legacy callers and
+    -- the tries rewrite of an already-located file) the bare name is
+    -- tried; a fingerprinted file is found through its header field.
+    local path = token and snapshot_file_for(key, token) or snapshot_file(key)
+    if not marker_exists(path) and token then
+        -- Fall back to scanning this participant's files for the header
+        -- fingerprint, so a renamed or retimestamped file still matches.
+        for _, entry in ipairs(snapshot_list(key)) do
+            local f = io.open(entry.path, "r")
+            if f then
+                local head = f:read("*l") f:close()
+                local tk = head and head:match("|([^|]*)\n?$")
+                -- head has no newline with *l; take the last field.
+                local last = head and head:match(".*|([^|]*)$")
+                if last == tostring(token) then path = entry.path break end
+            end
+        end
+    end
     if not marker_exists(path) then return nil end
     local ok, f = pcall(function() return io.open(path, "r") end)
     if not (ok and f) then return nil end
     local rok, data = pcall(function() return f:read("*a") end)
     pcall(function() f:close() end)
     if not (rok and type(data) == "string") then return nil end
-    local part, reg, sess, at, count = data:match(SNAPSHOT_HEADER_PATTERN)
+    local part, reg, sess, at, count, token = data:match(SNAPSHOT_HEADER_PATTERN)
     if not part or part ~= tostring(key) then return nil end
+    if token and token ~= "" and tostring(token) ~= snapshot_fingerprint() then
+        -- Another save's file that happens to share this path: never
+        -- use it, never delete it. (Path and token normally agree.)
+        return nil
+    end
+    local lines = {}
+    for line in data:gmatch("[^\r\n]+") do lines[#lines + 1] = line end
     local guids = {}
     local seen = {}
-    local body_start = 1
-    local _, e1 = data:find("\n", 1, true)
-    if e1 then body_start = e1 + 1 end
-    local _, e2 = data:find("\n", body_start, true)
-    if e2 then body_start = e2 + 1 end
-    for token in (data:sub(body_start)):gmatch("[^\r\n]+") do
-        if token:match("^%d+$") and not seen[token] then
-            seen[token] = true
-            guids[#guids + 1] = tonumber(token)
+    -- Line 1 header, line 2 tries=, line 3 fp= (when present), then GUIDs.
+    local body_at = 3
+    local fp_line = nil
+    if lines[3] and lines[3]:find("^fp=", 1, false) then
+        fp_line = lines[3]
+        body_at = 4
+    end
+    for i = body_at, #lines do
+        local tok = lines[i]
+        if tok:match("^%d+$") and not seen[tok] then
+            seen[tok] = true
+            guids[#guids + 1] = tonumber(tok)
         end
     end
     local tries = tonumber(data:match("\ntries=(%d+)")) or 0
@@ -689,16 +896,19 @@ local function snapshot_read(key)
         -- count only guards against a half-written capture.
         note_fail(path, "snapshot_count:" .. tostring(declared) .. "~" .. tostring(#guids))
     end
-    return { file = path, registry = reg, session = sess, at = tonumber(at) or 0, guids = guids, tries = tries }
+    return { file = path, registry = reg, session = sess, at = tonumber(at) or 0,
+        fingerprint = token, fp = snapshot_fp_parse(fp_line),
+        guids = guids, tries = tries }
 end
 
--- Move the live snapshot to its stale archive: logs/sbr_snapshot_<p>.stale.txt,
--- replacing the one previous stale copy. Used only when the sentinel state
--- proves the hide set is not applied, so the recorded unlocks belong to a
--- different context (another save or an aborted trip). Never called on a
--- snapshot the current entry still owns.
-local function snapshot_archive_stale(key)
-    local path = snapshot_file(key)
+-- Move the live snapshot to its stale archive: logs/sbr_snapshot_<p>.stale.txt
+-- (or the fingerprinted twin), replacing the one previous stale copy. Used
+-- only when the sentinel state proves the hide set is not applied, so the
+-- recorded unlocks belong to a different context (another save or an
+-- aborted trip). Never called on a snapshot the current entry still owns,
+-- and never on a fingerprint-mismatching file (restore guards that).
+local function snapshot_archive_stale(key, token)
+    local path = token and snapshot_file_for(key, token) or snapshot_file(key)
     if not marker_exists(path) then return end
     local ok, err = pcall(function()
         local stale = path:gsub("%.txt$", SNAPSHOT_STALE_SUFFIX .. ".txt")
@@ -709,30 +919,38 @@ local function snapshot_archive_stale(key)
     if not ok then note_fail(path, "snapshot_archive:" .. tostring(err)) end
 end
 
-local function snapshot_header_line(key, reg, sess, at, count)
+local function snapshot_header_line(key, reg, sess, at, count, token)
     -- One writer for every header: the fields are exactly the ones
     -- SNAPSHOT_HEADER_FIELDS names in emit.py, joined the same way.
     return "v1|" .. tostring(key) .. "|" .. tostring(reg) .. "|"
-        .. tostring(sess) .. "|" .. tostring(at) .. "|" .. tostring(count) .. "\n"
+        .. tostring(sess) .. "|" .. tostring(at) .. "|" .. tostring(count)
+        .. "|" .. tostring(token or "") .. "\n"
 end
 
 local function snapshot_write(key, sess, guids)
-    local path = snapshot_file(key)
+    local token = snapshot_fingerprint()
+    local path = snapshot_file_for(key, token)
     local ok, err = pcall(function()
         local out = io.open(path, "w")
         if not out then error("cannot open for write") end
         local now = marker_now() or 0
-        out:write(snapshot_header_line(key, REGISTRY_HASH, sess, now, #guids))
+        out:write(snapshot_header_line(key, REGISTRY_HASH, sess, now, #guids, token))
         out:write("tries=0\n")
+        out:write(snapshot_fp_line(snapshot_fp_levels()) .. "\n")
         for i = 1, #guids do out:write(tostring(guids[i]) .. "\n") end
         out:close()
     end)
     if not ok then note_fail(path, "snapshot_write:" .. tostring(err)) end
+    if ok then
+        snapshot_index_add(key, token)
+        -- snapshot_enforce_cap is defined in the late helpers (after
+        -- LOG_LUA), so the caller (apply body) runs it. See APPLY_LUA.
+    end
     return ok
 end
 
-local function snapshot_remove(key)
-    local path = snapshot_file(key)
+local function snapshot_remove(key, token)
+    local path = token and snapshot_file_for(key, token) or snapshot_file(key)
     if not marker_exists(path) then return end
     local ok, err = pcall(function()
         local rok, rerr = os.remove(path)
@@ -749,16 +967,20 @@ end
 
 local function snapshot_write_tries(key, tries)
     -- Rewrite the header's tries counter in place, GUIDs untouched, so the
-    -- verify budget survives a reload. A missing file is a no-op.
-    local path = snapshot_file(key)
-    local snap = snapshot_read(key)
+    -- verify budget survives a reload. A missing file is a no-op. The
+    -- fingerprint line rides along untouched in its recorded form.
+    local path = snapshot_file_for(key, snapshot_fingerprint())
+    local snap = snapshot_read(key, snapshot_fingerprint())
     if not snap then return end
+    path = snap.file or path
     local ok, err = pcall(function()
         local out = io.open(path, "w")
         if not out then error("cannot open for write") end
         local now = marker_now() or snap.at or 0
-        out:write(snapshot_header_line(key, snap.registry, snap.session, now, #snap.guids))
+        out:write(snapshot_header_line(key, snap.registry, snap.session, now,
+            #snap.guids, snap.fingerprint))
         out:write("tries=" .. tostring(tries) .. "\n")
+        out:write(snapshot_fp_line(snap.fp or {}) .. "\n")
         for i = 1, #snap.guids do out:write(tostring(snap.guids[i]) .. "\n") end
         out:close()
     end)
@@ -775,13 +997,26 @@ local function snapshot_guids(items)
 end
 
 local function snapshot_state()
-    -- "none" with no usable snapshot, "exists" with a parseable one for this
-    -- participant. Never reads lock state: this is the cheap probe that
-    -- decides capture vs skip.
+    -- "none" with no usable snapshot for THIS save's fingerprint,
+    -- "exists" with a parseable one. Never reads lock state: this is the
+    -- cheap probe that decides capture vs skip. Another save's file is
+    -- invisible here (different name, different token) and untouched.
     local key = participant_key()
-    local snap = snapshot_read(key)
+    local token = snapshot_fingerprint()
+    local snap = snapshot_read(key, token)
     if snap then return "exists", snap end
     return "none", nil
+end
+
+local function snapshot_foreign_exists(key)
+    -- True when a snapshot file for this participant exists that is NOT
+    -- this save's: another save quit inside an Enclave and its file was
+    -- kept. Used only to decide archive-vs-keep in apply; never deletes.
+    local mine = snapshot_file_for(key, snapshot_fingerprint())
+    for _, entry in ipairs(snapshot_list(key)) do
+        if entry.path ~= mine then return true end
+    end
+    return false
 end
 
 local function session_guid()
@@ -832,6 +1067,25 @@ local function startup_log()
 end
 
 startup_log()
+local function snapshot_enforce_cap(key)
+    -- Drop oldest-by-header-time files past the cap. Never touches the
+    -- live file for the current fingerprint (the caller just wrote it
+    -- newest, so it sorts last; a same-second tie keeps it by keeping
+    -- the newest-written name, which snapshot_write returns).
+    local files = snapshot_list(key)
+    while #files > SNAPSHOT_MAX_FILES do
+        local oldest = table.remove(files, 1)
+        local ok, err = pcall(function()
+            local rok, rerr = os.remove(oldest.path)
+            if not rok then error(tostring(rerr or "remove failed")) end
+        end)
+        if not ok then
+            note_fail(oldest.path, "snapshot_cap:" .. tostring(err))
+            break
+        end
+    end
+end
+
 -- watch1 begin
 local watch_file = "logs/sbr_watch.log"
 local watch_backup = "logs/sbr_watch.prev.log"

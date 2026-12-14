@@ -786,9 +786,12 @@ class EmitTest(unittest.TestCase):
             "gate_log",
             apply[apply.index(check):apply.index(
                 "for i = 1, #ALWAYS_UNLOCKED do")])
-        # Exactly one apply log line, and the marker only after every item is
-        # resolved (unlocked or deliberately left locked with no trigger).
-        self.assertEqual(apply.count('gate_log(sid, "apply"'), 1)
+        # Exactly one apply log line (plus the SBR-21 rehide line, which
+        # fires only when it relocked something), and the marker only
+        # after every item is resolved (unlocked or deliberately left
+        # locked with no trigger).
+        self.assertEqual(apply.count('gate_log(sid, "apply"'), 2)
+        self.assertIn('"rehide=" .. tostring(rehide_n)', apply)
         self.assertIn(
             'if mode == "normal" and catchup_missing == 0\n'
             "        and okc + no_trigger == total and #fails == no_trigger then",
