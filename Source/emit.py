@@ -788,11 +788,31 @@ local function rehide_pass(hide_items)
             if wok then n = n + 1 else note_fail(g, "rehide:" .. tostring(werr)) end
         end
     end
+    -- Fix #13 (leak window): a detected third-party unlock on the
+    -- 10 s watch pass relocks that item AND runs the full hide-set
+    -- pass at once, instead of waiting for the 60 s cadence. The
+    -- periodic cadence is unchanged otherwise. The full pass re-stamps
+    -- via rehide_due below so the next 60 s slot still bounds cost.
+    local function full_pass()
+        for i = 1, #hide_items do relock_if_unlocked(hide_items[i]) end
+        local _stamp = write_path("logs/sbr_rehide_full.stamp")
+        if not LOG_STATE.no_write then
+            local _now = marker_now()
+            if _now then
+                pcall(function()
+                    local out = io.open(_stamp, "w")
+                    if out then out:write(tostring(_now) .. "\n") out:close() end
+                end)
+            end
+        end
+    end
     local full = rehide_due(write_path("logs/sbr_rehide_full.stamp"), REHIDE_FULL_INTERVAL)
     if full then
-        for i = 1, #hide_items do relock_if_unlocked(hide_items[i]) end
+        full_pass()
     elseif rehide_due(write_path("logs/sbr_rehide_watch.stamp"), REHIDE_INTERVAL) then
+        local before = n
         for i = 1, #REHIDE_WATCH do relock_if_unlocked(REHIDE_WATCH[i]) end
+        if n > before then full_pass() end
     end
     if #earned > 0 then
         snapshot_append_earned(participant_key(), earned)
@@ -1601,10 +1621,23 @@ end
 
 -- The most recent blocks also supply the visit boundary and cooldowns.
 -- Read the previous generation only across a recent rotation.
+-- Fix #12: tail read only. The context scan needs the visit boundary,
+-- the cooldown stamps and the last inside/post sample -- all in the
+-- last ~64 KB. Rotation keeps ≤2 MB; reading the whole file every
+-- 2 s pass was the idle New World cost. seek-based tail, pcall'd.
+local WATCH_TAIL = 65536
 local function watch_read(path)
     local f = io_open_any(path, "r")
     if not f then return "" end
-    local ok, data = pcall(function() return f:read("*a") end)
+    local ok, data = pcall(function()
+        local sok, size = pcall(function() return f:seek("end") end)
+        if sok and type(size) == "number" and size > WATCH_TAIL then
+            f:seek("set", size - WATCH_TAIL)
+        else
+            f:seek("set", 0)
+        end
+        return f:read("*a")
+    end)
     f:close()
     if not ok or type(data) ~= "string" then return "" end
     return (data:gsub("\r\n", "\n"))
@@ -1635,7 +1668,8 @@ local function watch_context(sid, mode)
             end
             if label == key then
                 ctx.seen[phase] = tonumber(at)
-                if phase == "inside" or phase == "apply:post" then
+                if phase == "inside" or phase == "apply:post"
+                        or phase == "restore:pre" then
                     ctx.sample = j + 1
                     ctx.prefix = phase
                 end
@@ -1683,6 +1717,9 @@ local function watch_write(ctx, phase, extra, plan, lookups)
     -- SBR-3/SBR-4 probes: reads only (GetIsUnlocked), at most once per
     -- arrival (hotfix §3.4): only the first block of this visit carries
     -- them; later blocks in the same visit skip the rows entirely.
+    -- Fix #12: probe rows are excluded from the restore:pre hash below
+    -- (a fresh chunk re-probes every pass, which would flip the hash).
+    local probe_start = #rows + 1
     if not ctx.probed then
         ctx.probed = true
         for _, row in ipairs(watch_ornaments) do
@@ -1697,9 +1734,44 @@ local function watch_write(ctx, phase, extra, plan, lookups)
     local function body(prefix)
         return prefix .. " | " .. table.concat(rows, "\n" .. prefix .. " | ") .. "\n"
     end
+    -- Fix #12: write only on change. `inside` compares its sample text;
+    -- `restore:pre` (the idle New World flood) compares a hash of the
+    -- freshly read rows against the hash recorded when this visit last
+    -- wrote restore:pre, so an unchanged idle pass writes nothing.
     if phase == "inside" and ctx.sample then
         local previous = body(ctx.prefix)
         if ctx.data:sub(ctx.sample, ctx.sample + #previous - 1) == previous then return end
+    end
+    if phase == "restore:pre" or phase == "restore:post"
+            or phase == "restore:settle" then
+        -- Rows-hash suppression (fix #12): hash only the item/level
+        -- rows (before the probe rows), compared against the stamp.
+        -- restore:post is the every-pass writer once pre is quiet, so
+        -- it gets the same change-only rule under its own stamp.
+        local core = {}
+        for i = 1, probe_start - 1 do core[#core + 1] = rows[i] end
+        local sig_text = phase .. " | " .. table.concat(core, "\n" .. phase .. " | ") .. "\n"
+        local function rows_hash(text)
+            local h = 2166136261
+            for i = 1, #text do h = (h ~ text:byte(i)) * 16777619 % 4294967296 end
+            return string.format("%08x", h)
+        end
+        local sig = rows_hash(sig_text)
+        local state_path = write_path(watch_file .. "." .. phase .. ".hash")
+        local prev = nil
+        local pf = io_open_any(state_path, "r")
+        if pf then
+            local ok, data = pcall(function() return pf:read("*a") end)
+            pcall(function() pf:close() end)
+            if ok and type(data) == "string" then prev = data:match("^%s*([0-9a-f]+)") end
+        end
+        if prev == sig then return end
+        if not LOG_STATE.no_write then
+            pcall(function()
+                local out = io.open(state_path, "w")
+                if out then out:write(sig .. "\n") out:close() end
+            end)
+        end
     end
     local header = phase .. " | at=" .. tostring(log_now() or ctx.now) .. " | " .. ctx.key
         .. " | utc=" .. log_stamp() .. (extra or "") .. "\n"
@@ -2104,6 +2176,20 @@ local SIG = marker_sig_of(#ITEMS)
 -- Lookup so an ITEMS entry in NEVER_UNLOCK is skipped without a second table.
 local never = {}
 for i = 1, #NEVER_UNLOCK do never[NEVER_UNLOCK[i]] = true end
+-- Fix #16 (world map): the world map is not a region. Its session GUID
+-- is World map (180039) -- the vanilla pseudo-session the map screen
+-- activates between regions (KNOWN_SESSION_NAMES above). The generic
+-- restore half fires on any non-anchor session, map included; on the
+-- map there is nothing to restore, and a restore pass there only
+-- churns writes. Detection is exact GUID equality on the session the
+-- game itself reports through session.getSessionGUID(): the map
+-- reports 180039, no real region does, and the value comes from the
+-- same call every other branch here keys on. Skip before any write;
+-- a real arrival still restores normally from its own session GUID.
+do
+    local _sid, _sid_num = session_guid()
+    if _sid_num == 180039 then return end
+end
 local _, watch_ctx = pcall(watch_restore, "normal", ITEMS, never, CONTENT_ITEMS)
 local transfering_tag = "transfering=deferred" -- read after the core pass
 
@@ -2513,6 +2599,11 @@ local SIG = marker_sig_of(#ITEMS)
 -- Lookup so an ITEMS entry in NEVER_UNLOCK is skipped without a second table.
 local never = {}
 for i = 1, #NEVER_UNLOCK do never[NEVER_UNLOCK[i]] = true end
+-- Fix #16 (world map): same exact-GUID skip as the normal restore.
+do
+    local _sid, _sid_num = session_guid()
+    if _sid_num == 180039 then return end
+end
 local _, watch_ctx = pcall(watch_restore, "creative", ITEMS, never, CONTENT_ITEMS)
 local transfering_tag = "transfering=deferred" -- read after the core pass
 
