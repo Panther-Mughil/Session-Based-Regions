@@ -1,28 +1,30 @@
-# Desktop app guide
+# Enclave Builder desktop app
 
-## Install and start
+The optional PySide6 app creates a consumer project from an Enclave session fragment.
 
-The app uses PySide6, declared as an optional extra:
+## Run from source
+
+Install Python 3.10 or newer, then from the repository folder:
 
 ```sh
-python -m pip install '.[app]'
+python -m pip install -e ".[app]"
 python -m app.main
 ```
 
-The app core uses only the Python standard library. The GUI is a thin PySide6 layer.
+On Windows, use the same commands in PowerShell with `py -m pip` and `py -m app.main`.
+The app is offline after installation. “Validate and generate” writes a new folder under
+the output directory you choose; it will not overwrite an existing folder.
 
-## Fields
+## Build a one-folder app
 
-- **Mod ID**: lowercase or underscore identifier for your mod.
-- **Mod name / Session name**: display names.
-- **Session GUID**: GUID of your custom session asset.
-- **GUID band start / end**: unused band owned by your Enclave mod; SBR allocates the apply trigger from it.
-- **Script prefix**: short underscore-safe identifier.
-- **Host region**: one of `Colony01`, `Moderate`, `Arctic`, `Africa`, `Mod2`, or `Mod3`.
-- **Categories** and **Buildings**: whitespace or comma-separated GUIDs.
-- **Content items**: all owned runtime GUIDs.
-- **Unlock thresholds**: one row per line as `item_guid level_guid count`.
+Install the optional dependency and PyInstaller, then run:
 
-Click **Load Marudia example** to see a populated New World example. It loads the public `land_of_harvests.json` fragment. Replace its names and GUID band before using it as a new project.
+```sh
+python -m pip install -e ".[app]" pyinstaller
+python packaging/build_app.py
+```
 
-Click **Validate and generate**, choose a parent folder, and the app writes `<mod_id>/configs/sessions/<mod_id>.json`, `<mod_id>/generated/policy.json`, and `<mod_id>/Mod/` containing the installable XML, localized text, and Lua files. Generator and emitter errors appear in the app.
+The output is `dist/EnclaveBuilder/` on Linux and Windows. Run `EnclaveBuilder` (Linux)
+or `EnclaveBuilder.exe` (Windows) inside that folder. The GitHub Actions workflow builds
+both platforms on pushes to `main` and uploads workflow artifacts; it does not publish
+GitHub releases. macOS is not built by CI.

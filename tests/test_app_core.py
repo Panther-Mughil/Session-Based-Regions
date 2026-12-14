@@ -7,7 +7,9 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from app.core import build_project, make_fragment, parse_guids
+from app.core import (asset_label, build_asset_name_table, build_project,
+                      format_threshold_lines, load_asset_names, load_example_fragment,
+                      make_fragment, named_validation_message, parse_guids)
 
 
 def example():
@@ -66,6 +68,7 @@ def test_core_parses_guid_lists_and_threshold_rows():
 
 def test_window_loads_marudia_generates_and_closes(tmp_path, monkeypatch):
     try:
+        from PySide6.QtCore import QTimer
         from PySide6.QtWidgets import QApplication, QFileDialog, QMessageBox, QPushButton
         from app.main import App
     except ImportError:
@@ -81,8 +84,10 @@ def test_window_loads_marudia_generates_and_closes(tmp_path, monkeypatch):
         monkeypatch.setattr(QMessageBox, "critical", lambda *_args: None)
         window.show()
         app.processEvents()
+        QTimer.singleShot(0, lambda: next(button for button in window.findChildren(QPushButton)
+             if button.text() == "Load Marudia example").click())
         next(button for button in window.findChildren(QPushButton)
-             if button.text() == "Load Marudia example").click()
+             if button.text() == "Show example").click()
         next(button for button in window.findChildren(QPushButton)
              if button.text() == "Validate and generate").click()
         app.processEvents()
@@ -92,3 +97,31 @@ def test_window_loads_marudia_generates_and_closes(tmp_path, monkeypatch):
         window.close()
     except RuntimeError as error:
         pytest.skip(str(error))
+
+
+def test_asset_names_and_example_are_shipped_and_named():
+    names = load_asset_names()
+    assert names == build_asset_name_table()
+    fragment = load_example_fragment()
+    assert asset_label("2001202000", names) == "Marudia (2001202000)"
+    assert "Sandhai" in " ".join(asset_label(item, names) for item in fragment["items"])
+    assert format_threshold_lines(fragment["progression_thresholds"], names).find(" (") > 0
+    assert asset_label("987654321", names) == "unnamed asset (987654321)"
+
+
+def test_named_guid_and_threshold_inputs_round_trip():
+    assert parse_guids("Sandhai (2001202102)\nunnamed asset (987654321)") == ["2001202102", "987654321"]
+    rows = make_fragment(
+        {"Mod ID": "x", "Mod name": "X", "Session name": "X", "Session GUID": "1",
+         "GUID band start": "2", "GUID band end": "3", "Script prefix": "x"},
+        "Colony01", "Marudia Materials (2001202001)", "Sandhai (2001202102)",
+        "Sandhai (2001202102)", "Sandhai (2001202102) | Uzhavar (15000001) | 50",
+    )
+    assert rows["progression_thresholds"][0]["item"] == "2001202102"
+
+
+def test_validation_messages_name_known_assets_and_label_unknowns():
+    names = load_asset_names()
+    message = named_validation_message("progression_items: 2001202102 and 987654321", names)
+    assert "Sandhai (2001202102)" in message
+    assert "unnamed asset (987654321)" in message
