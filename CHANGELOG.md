@@ -7,14 +7,16 @@ All notable changes to this project are listed here. The format follows [Keep a 
 ### Added
 
 - Synced the finalized XML/Lua emitter, snapshot and re-hide tests, and generated SBR mod with the public tool.
-- The app now emits an installable mod alongside the policy report; offline coverage includes Old World, Enbesa, and Arctic hosts.
+- The app offers an owner-reviewed session JSON submission and a separate optional local test-mod build.
 - Add the PySide6 Enclave Builder UI, cross-platform packaging workflow, and app guide.
 - Sync per-save identity flags, earned-inside restoration, and the bounded runtime API probe.
+- Add complete fragment fields, field-specific (?) help, and a JSON-only submission flow.
 
 ### Changed
 
 - Documented the per-save snapshot fingerprint, max-ever population check, eight-file cap, and SBR-21 watch-list re-hide.
 - Document save ID isolation and restoration of unlocks earned inside an Enclave.
+- Clarify that the owner reviews and merges submitted fragments before SBR's live mod changes.
 
 ## [0.1.0-beta.8] - 2026-12-14
 

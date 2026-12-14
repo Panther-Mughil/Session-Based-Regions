@@ -9,7 +9,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from app.core import (asset_label, build_asset_name_table, build_project,
                       format_threshold_lines, load_asset_names, load_example_fragment,
-                      make_fragment, named_validation_message, parse_guids)
+                      make_fragment, named_validation_message, parse_guids,
+                      write_submission_json)
 
 
 def example():
@@ -80,6 +81,9 @@ def test_window_loads_marudia_generates_and_closes(tmp_path, monkeypatch):
         window = App()
         monkeypatch.setattr(QFileDialog, "getExistingDirectory",
                             lambda *_args: str(tmp_path))
+        submission = tmp_path / "submitted.json"
+        monkeypatch.setattr(QFileDialog, "getSaveFileName",
+                            lambda *_args, **_kwargs: (str(submission), "JSON files (*.json)"))
         monkeypatch.setattr(QMessageBox, "information", lambda *_args: None)
         monkeypatch.setattr(QMessageBox, "critical", lambda *_args: None)
         window.show()
@@ -87,13 +91,17 @@ def test_window_loads_marudia_generates_and_closes(tmp_path, monkeypatch):
         QTimer.singleShot(0, lambda: next(button for button in window.findChildren(QPushButton)
              if button.text() == "Load Marudia example").click())
         next(button for button in window.findChildren(QPushButton)
-             if button.text() == "Show example").click()
+             if button.text() == "Guide & example").click()
         next(button for button in window.findChildren(QPushButton)
-             if button.text() == "Validate and generate").click()
+             if button.text().startswith("Validate and save submission JSON")).click()
         app.processEvents()
+        assert json.loads(submission.read_text(encoding="utf-8"))["mod_id"] == "land_of_harvests"
+        assert not (tmp_path / "land_of_harvests").exists()
+        next(button for button in window.findChildren(QPushButton)
+             if button.text().startswith("Build local test mod")).click()
         output = tmp_path / window.fields["Mod ID"].text()
         assert (output / "Mod/data/script/sbr_apply.lua").is_file()
-        assert window.status.text().startswith("Validated and generated mod:")
+        assert window.status.text().startswith("Local test mod created:")
         window.close()
         app.processEvents()
         app.quit()
@@ -133,3 +141,27 @@ def test_validation_messages_name_known_assets_and_label_unknowns():
     message = named_validation_message("progression_items: 2001202102 and 987654321", names)
     assert "Sandhai (2001202102)" in message
     assert "unnamed asset (987654321)" in message
+
+
+def test_submission_writes_only_validated_session_json(tmp_path):
+    fragment = example()
+    output = write_submission_json(fragment, tmp_path / "submission")
+    assert output.name == "submission.json"
+    assert json.loads(output.read_text(encoding="utf-8")) == fragment
+    assert list(tmp_path.iterdir()) == [output]
+
+
+def test_submission_validation_fails_before_creating_file(tmp_path):
+    bad = example()
+    bad["region"] = "No_Such_Region"
+    with pytest.raises(ValueError, match="No_Such_Region"):
+        write_submission_json(bad, tmp_path / "bad.json")
+    assert list(tmp_path.iterdir()) == []
+
+
+def test_submission_refuses_to_overwrite_existing_json(tmp_path):
+    output = tmp_path / "existing.json"
+    output.write_text("owner data")
+    with pytest.raises(FileExistsError):
+        write_submission_json(example(), output)
+    assert output.read_text() == "owner data"

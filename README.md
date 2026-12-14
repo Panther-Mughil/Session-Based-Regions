@@ -10,14 +10,14 @@ The public `configs/sessions/land_of_harvests.json` and `configs/sessions/iximil
 
 ## Build an Enclave
 
-Use the desktop app or follow [the step-by-step guide](docs/step-by-step.md). The app is an optional PySide6 extra:
+Use the desktop app or follow [the step-by-step guide](docs/step-by-step.md). The optional PySide6 app prepares a validated session JSON for an owner-reviewed pull request; only the owner merges changes into the live SBR registry. Its separate local-build action is for consumer modders who want to test a generated mod themselves. See the [app guide](docs/app.md). Install the extra with:
 
 ```sh
 python -m pip install '.[app]'
 python -m app.main
 ```
 
-The app writes a session fragment, policy report, and complete emitted mod into the chosen output folder. The public emitter is synchronized with the finalized private SBR build. For the fragment format and safe GUID allocation, see [configuration](docs/configuration.md).
+The submission action writes only the session-fragment JSON. It does not update the public SBR mod. For the fragment format and safe GUID allocation, see [configuration](docs/configuration.md).
 
 ## How the menu list works
 

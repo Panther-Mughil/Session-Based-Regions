@@ -35,9 +35,36 @@ FIELD_HELP = {
     "Categories (GUIDs)": "One category per line as Name (GUID). Unknown names use unnamed asset (GUID).",
     "Buildings (GUIDs)": "One menu building or chain per line as Name (GUID).",
     "Content items (GUIDs)": "Every runtime asset this Enclave owns, written as Name (GUID).",
+    "Progression items (GUIDs)": "Items unlocked by the Enclave's own progression triggers.",
     "Unlock thresholds (item level count, one per line)": (
         "One row per unlock: Item (GUID) | Population tier (GUID) | count."
     ),
+    "Session additions (GUIDs)": "Extra Enclave-owned entries added to its host session.",
+    "Always on entry (GUIDs)": "Content SBR should unlock immediately when this Enclave opens.",
+    "Tier goods (GUIDs)": "Goods unlocked by their population tier; SBR must not force-unlock them.",
+    "Keep unlocked (GUIDs)": "Host menu entries that should remain visible inside this Enclave.",
+    "Reviewer note": "Optional context for the owner reviewing your session fragment pull request.",
+}
+FIELD_TOOLTIPS = {
+    "Mod ID": "A stable identifier for your consumer mod. Use letters, digits, and underscores only. This becomes the session-fragment filename, for example land_of_harvests.json.",
+    "Mod name": "The consumer mod's display name. This identifies who owns the session definition.",
+    "Session name": "The display name for the custom session asset that players will see.",
+    "Session GUID": "The unique GUID of your custom session asset. Enter a decimal GUID or a named value like Marudia (2001202000). Do not reuse a GUID from another mod.",
+    "Host region": "Choose the existing region whose construction menu this Enclave uses. The region key must match one of the supported registry regions.",
+    "GUID band start": "First GUID in the unused range owned by your consumer mod. SBR allocates this session's apply trigger from the range; do not use SBR's reserved machinery band.",
+    "GUID band end": "Last GUID in your mod-owned apply-trigger range. Keep the whole range unused by other assets and large enough for SBR's allocation.",
+    "Script prefix": "Short letters-and-numbers label used in generated Lua script names and diagnostic logs.",
+    "Categories (GUIDs)": "List the Enclave-owned construction category tabs. Use one decimal GUID per line; names are for readability and are removed when the JSON is saved.",
+    "Buildings (GUIDs)": "List menu leaves or building entries owned by this Enclave. These GUIDs describe menu ownership; runtime products and supporting assets belong in Content items.",
+    "Content items (GUIDs)": "List every runtime asset SBR must isolate with the session, including products or supporting assets that are not direct menu entries.",
+    "Progression items (GUIDs)": "List every item unlocked by this Enclave's own progression triggers. Each threshold row must reference an item in this list; items may have their own trigger without a catch-up threshold.",
+    "Unlock thresholds (item level count, one per line)": "Each row defines one progression unlock: item GUID, population-tier GUID, and required population count. The item must also appear in Progression items and Content items.",
+    "Session additions (GUIDs)": "Additional session-owned menu entries that are not in Categories or Buildings. Most Enclaves can leave this empty.",
+    "Always on entry (GUIDs)": "Content items that should be available as soon as the player enters. They must also be in Content items and cannot be progression items or tier goods.",
+    "Tier goods (GUIDs)": "Products made available by the game's population-tier goods rules. List them here and in Content items; SBR will not force-unlock them.",
+    "Keep unlocked (GUIDs)": "Host menu entries intentionally left visible while this Enclave is active. Leave empty unless you have verified a specific host item should remain available.",
+    "Reviewer note": "Optional plain-language context for the owner reviewing your pull request. It is included in the session JSON and does not alter generation.",
+    "Session additions (GUIDs)": "Additional assets this Enclave adds to the custom session itself, beyond its categories and menu items. Most submissions leave this empty unless the session setup explicitly needs extra GUIDs.",
 }
 EXAMPLE_INFO = """An Enclave is a custom game session hosted inside an existing region. It keeps its own buildings and unlock progression while SBR hides the host region's construction menu.
 
@@ -47,9 +74,9 @@ The GUID band is an unused range owned by your own mod. SBR allocates this Encla
 
 Categories and Buildings describe the entries your session adds to its menu. Content items includes every runtime asset the session owns. Write each entry as Name (GUID); unknown entries can use unnamed asset (GUID).
 
-Each unlock threshold names an item, a population tier, and the population count required to unlock it. The item must also appear in Content items.
+Progression items lists every asset unlocked by the consumer mod's own progression triggers. Each threshold row names one of those items, a population tier, and the required population count. Entry items and tier goods have separate lists because SBR handles them differently.
 
-Validate and generate writes your session fragment, a policy report, and an installable Mod folder with XML, localized text, and Lua scripts."""
+Save submission JSON validates and writes only your session fragment. Submit it under configs/sessions/<mod_id>.json in a pull request; the owner reviews and merges it before the live SBR mod changes. The optional local build creates a separate mod folder for your own testing."""
 
 
 class BuildError(ValueError):
@@ -160,7 +187,10 @@ def parse_thresholds(value: str) -> list[dict]:
 
 
 def make_fragment(fields: dict[str, str], region: str, categories: str,
-                  buildings: str, content: str, thresholds: str) -> dict:
+                  buildings: str, content: str, thresholds: str,
+                  progression_items: str = "",
+                  session_additions: str = "", always_on_entry: str = "",
+                  tier_goods: str = "", keep_unlocked: str = "", note: str = "") -> dict:
     rows = parse_thresholds(thresholds)
     session_guid = parse_guids(fields["Session GUID"])
     return {
@@ -170,9 +200,16 @@ def make_fragment(fields: dict[str, str], region: str, categories: str,
         "guid_range": {"start": fields["GUID band start"], "end": fields["GUID band end"]},
         "region": region, "script_prefix": fields["Script prefix"],
         "categories": parse_guids(categories), "items": parse_guids(buildings),
+        "session_additions": parse_guids(session_additions),
         "content_items": parse_guids(content),
-        "progression_items": [row["item"] for row in rows],
+        "progression_items": parse_guids(progression_items) if progression_items.strip()
+        else [row["item"] for row in rows],
         "progression_thresholds": rows,
+        "always_on_entry": parse_guids(always_on_entry),
+        "tier_goods": parse_guids(tier_goods),
+        "keep_unlocked": parse_guids(keep_unlocked),
+        "placeholder": False,
+        "note": note.strip(),
     }
 
 
@@ -182,6 +219,10 @@ def validation_field(message: str) -> str | None:
         "session_guid": "Session GUID", "region": "Host region", "guid_range": "GUID band start",
         "script_prefix": "Script prefix", "categories": "Categories (GUIDs)",
         "items": "Buildings (GUIDs)", "content_items": "Content items (GUIDs)",
+        "progression_items": "Progression items (GUIDs)",
+        "session_additions": "Session additions (GUIDs)",
+        "always_on_entry": "Always on entry (GUIDs)", "tier_goods": "Tier goods (GUIDs)",
+        "keep_unlocked": "Keep unlocked (GUIDs)",
         "progression_items": "Unlock thresholds (item level count, one per line)",
         "progression_thresholds": "Unlock thresholds (item level count, one per line)",
     }
@@ -208,55 +249,94 @@ def default_output_directory() -> Path:
     return documents / "Anno 1800 mods"
 
 
+def default_submission_file(mod_id: str) -> Path:
+    documents = Path.home() / "Documents"
+    base = documents if documents.is_dir() else Path.home()
+    return base / f"{mod_id or 'session_fragment'}.json"
+
+
+def _stage_fragment(fragment: dict, stage: Path) -> tuple[Path, str]:
+    mod_id = fragment.get("mod_id", "") if isinstance(fragment, dict) else ""
+    if not re.fullmatch(r"[A-Za-z0-9_]+", str(mod_id)):
+        raise BuildError("mod_id must contain only letters, digits, and underscores.", "Mod ID")
+    config = stage / "configs"
+    config.mkdir()
+    for name in ("registry.json", "vanilla-index.json", "vanilla_entry_defaults.json",
+                 "vanilla_unlock_triggers.json", "entry-sentinels.json", "asset_names.json"):
+        shutil.copy2(ROOT / "configs" / name, config / name)
+    for name in ("regions", "mods"):
+        shutil.copytree(ROOT / "configs" / name, config / name)
+    sessions = config / "sessions"
+    shutil.copytree(ROOT / "configs" / "sessions", sessions)
+    (sessions / f"{mod_id}.json").write_text(
+        json.dumps(fragment, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
+    return config / "registry.json", str(mod_id)
+
+
+def _validate_staged(registry_path: Path, names: dict[str, str]):
+    try:
+        registry = generate.load_registry_data(registry_path)
+        policy = generate.build_policy(registry, source=str(registry_path))
+        emission = emit.plan_emission(
+            registry, policy,
+            vanilla_guids=emit.load_vanilla_guids(registry_path.parent / "vanilla-index.json"),
+        )
+        return policy, emission
+    except generate.PolicyError as error:
+        message = named_validation_message(str(error), names)
+        raise BuildError(message, validation_field(str(error))) from error
+    except emit.EmitError as error:
+        message = named_validation_message(str(error), names)
+        raise BuildError(message, "GUID band start") from error
+
+
+def validate_fragment(fragment: dict) -> None:
+    """Validate a submission fragment without writing generated mod files."""
+    names = load_asset_names()
+    with tempfile.TemporaryDirectory(prefix="sbr_validate_") as temp:
+        registry_path, _ = _stage_fragment(fragment, Path(temp))
+        _validate_staged(registry_path, names)
+
+
+def write_submission_json(fragment: dict, destination: str | Path) -> Path:
+    """Validate and save only a session-fragment JSON, refusing overwrite."""
+    destination = Path(destination)
+    if destination.is_symlink():
+        raise BuildError("Submission file must not be a symlink.", "Generate")
+    if not destination.suffix:
+        destination = destination.with_suffix(".json")
+    if destination.suffix.lower() != ".json":
+        raise BuildError("Choose a .json file for the session submission.", "Generate")
+    validate_fragment(fragment)
+    with destination.open("x", encoding="utf-8", newline="\n") as output:
+        json.dump(fragment, output, indent=2, ensure_ascii=False)
+        output.write("\n")
+    return destination
+
+
 def build_project(fragment: dict, output: str | Path) -> Path:
-    """Validate and write a self-contained consumer project into a new folder."""
+    """Validate and write a self-contained consumer project for local testing."""
     output = Path(output)
     if output.is_symlink():
         raise BuildError("Output folder must not be a symlink.", "Generate")
     output = output.resolve()
+    if output.exists():
+        raise FileExistsError(f"Output folder already exists: {output}")
     mod_id = fragment.get("mod_id", "") if isinstance(fragment, dict) else ""
     if not re.fullmatch(r"[A-Za-z0-9_]+", str(mod_id)):
         raise BuildError("mod_id must contain only letters, digits, and underscores.", "Mod ID")
-    if output.exists():
-        raise FileExistsError(f"Output folder already exists: {output}")
     names = load_asset_names()
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix=f".{mod_id}_", dir=output.parent) as temp:
         stage = Path(temp)
-        config = stage / "configs"
-        config.mkdir()
-        for name in ("registry.json", "vanilla-index.json", "vanilla_entry_defaults.json",
-                     "vanilla_unlock_triggers.json", "entry-sentinels.json", "asset_names.json"):
-            shutil.copy2(ROOT / "configs" / name, config / name)
-        for name in ("regions", "mods"):
-            shutil.copytree(ROOT / "configs" / name, config / name)
-        sessions = config / "sessions"
-        sessions.mkdir()
-        (sessions / f"{mod_id}.json").write_text(
-            json.dumps(fragment, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+        registry_path, _ = _stage_fragment(fragment, stage)
+        policy, emission = _validate_staged(registry_path, names)
+        generated = stage / "generated"
+        generated.mkdir()
+        (generated / "policy.json").write_text(
+            json.dumps(policy.emission_plan(), indent=2) + "\n", encoding="utf-8"
         )
-        registry_path = config / "registry.json"
-        try:
-            registry = generate.load_registry_data(registry_path)
-            policy = generate.build_policy(registry, source=str(registry_path))
-            generated = stage / "generated"
-            generated.mkdir()
-            (generated / "policy.json").write_text(
-                json.dumps(policy.emission_plan(), indent=2) + "\n",
-                encoding="utf-8",
-            )
-            emit.DEFAULT_UNLOCK_INDEX = config / "vanilla_unlock_triggers.json"
-            emit.DEFAULT_ENTRY_DEFAULTS = config / "vanilla_entry_defaults.json"
-            emission = emit.plan_emission(
-                registry, policy,
-                vanilla_guids=emit.load_vanilla_guids(config / "vanilla-index.json"),
-            )
-            emit.write_outputs(stage / "Mod", emission.outputs)
-        except generate.PolicyError as error:
-            message = named_validation_message(str(error), names)
-            raise BuildError(message, validation_field(str(error))) from error
-        except emit.EmitError as error:
-            message = named_validation_message(str(error), names)
-            raise BuildError(message, "GUID band start") from error
+        emit.write_outputs(stage / "Mod", emission.outputs)
         stage.rename(output)
     return output
