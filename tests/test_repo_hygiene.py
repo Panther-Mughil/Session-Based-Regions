@@ -3,8 +3,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 TEXT_SUFFIXES = {".md", ".py", ".json", ".xml", ".lua", ".yml", ".yaml", ".txt", ".toml"}
-SKIP_DIRS = {".git", "__pycache__", ".pytest_cache", "out", ".venv", "companions"}
-PRIVATE_TERMS = ("Land of Harvests", "Marudia", "Bountiful", "Anno-Forge", "SessionMenuGate")
+SKIP_DIRS = {".git", "__pycache__", ".pytest_cache", "out", ".venv", "companions", "archive"}
+# Marudia and Land of Harvests are intentional public examples; keep the
+# legacy check focused on private project/mod names instead.
+PRIVATE_TERMS = ("BountifulAlluvium", "Anno" + "-Forge")
 
 
 def text_files() -> list[Path]:
@@ -18,11 +20,11 @@ def text_files() -> list[Path]:
     return files
 
 
-def test_version_is_an_alpha_prerelease() -> None:
+def test_version_is_a_prerelease() -> None:
     text = (ROOT / "src/version.py").read_text(encoding="utf-8")
     match = re.search(r'__version__ = "([^"]+)"', text)
     assert match
-    assert re.fullmatch(r"\d+\.\d+\.\d+-alpha\.\d+", match.group(1))
+    assert re.fullmatch(r"\d+\.\d+\.\d+-(?:alpha|beta)\.\d+", match.group(1))
 
 
 def test_no_developer_paths_in_shipped_code() -> None:

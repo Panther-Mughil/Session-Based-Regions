@@ -253,7 +253,7 @@ def build(scan_out: Path, out_dir: Path, vanilla_xml: Path, mod_library: Path,
             "category_paths": [[{"GUID": "25000193", "name": names.get("25000193", "")},
                                 {"GUID": street_guid, "name": names.get(street_guid, "Streets")}]],
             "source": ["Streets_Unified"],
-            "source_detail": "Projects/Session Based Regions/Mod/[Component] Streets Unified/data/config/export/main/asset/assets.xml:37-49,139-144",
+            "source_detail": "Streets_Unified/data/config/export/main/asset/assets.xml:37-49,139-144",
             "conditional": [], "tab": names.get("25000193", ""),
         })
 
@@ -269,7 +269,7 @@ def build(scan_out: Path, out_dir: Path, vanilla_xml: Path, mod_library: Path,
                 "template": meta.get(guid, {}).get("template", "ProductionChain"),
                 "kind": "leaf", "mode": "build", "category_paths": [],
                 "source": ["curated"],
-                "source_detail": "Projects/Session Based Regions/Source/configs/regions/Colony01.json:curated",
+                "source_detail": "configs/regions/Colony01.json:curated",
                 "membership": "curated_hide_extra_not_in_scanned_menu_graph",
                 "conditional": [], "tab": "",
             })

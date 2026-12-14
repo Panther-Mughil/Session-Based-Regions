@@ -1744,7 +1744,7 @@ def import_registry(
         if not entry["note"].strip():
             entry["note"] = (
                 "Complete: the full vanilla membership, imported from "
-                f"Projects/Public/Anno_Session_Regions/presets/items/"
+                f"presets/items/"
                 f"{preset.file_name} "
                 f"({len(preset.base_items)} locked items: tabs + leaves + containers)."
             )

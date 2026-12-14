@@ -7,7 +7,7 @@ since.
 It looks in the places the loader scans:
   * <game install>/mods
   * Documents/Anno 1800/mods inside the Wine or Windows user folder
-  * C:/users/Public/mod.io/4169/mods
+  * %PUBLIC%/mod.io/4169/mods
 
 Pass --game-dir on Linux, because the install can live on any mount. The
 Documents and mod.io folders are found automatically inside common Wine and
@@ -98,7 +98,8 @@ def documents_roots() -> list[Path]:
 def modio_roots() -> list[Path]:
     candidates: list[Path] = []
     if os.name == "nt":
-        candidates.append(Path(f"C:/users/Public/mod.io/{MODIO_APP_ID}/mods"))
+        public = Path(os.environ.get("PUBLIC", Path.home().parent / "Public"))
+        candidates.append(public / "mod.io" / MODIO_APP_ID / "mods")
     for drive_c in wine_drive_c_roots():
         candidates.append(drive_c / f"users/Public/mod.io/{MODIO_APP_ID}/mods")
     return [path for path in candidates if path.is_dir()]
@@ -112,9 +113,10 @@ def install_roots(game_dir: str | None) -> list[Path]:
     if env:
         candidates.append(Path(env) / "mods")
     if os.name == "nt":
+        program_files_default = Path.home().anchor
         for base in (
-            Path(os.environ.get("PROGRAMFILES(X86)", "C:/Program Files (x86)")) / "Ubisoft/Ubisoft Game Launcher/games/Anno 1800/mods",
-            Path(os.environ.get("PROGRAMFILES", "C:/Program Files")) / "Steam/steamapps/common/Anno 1800/mods",
+            Path(os.environ.get("PROGRAMFILES(X86)", program_files_default + "Program Files (x86)")) / "Ubisoft/Ubisoft Game Launcher/games/Anno 1800/mods",
+            Path(os.environ.get("PROGRAMFILES", program_files_default + "Program Files")) / "Steam/steamapps/common/Anno 1800/mods",
         ):
             candidates.append(base)
     return [path for path in candidates if path.is_dir()]

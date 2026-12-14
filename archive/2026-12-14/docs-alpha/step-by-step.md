@@ -162,12 +162,12 @@ If you use other mods, the gate needs to know what they add to the host tier tab
 
 ```bat
 python src\scan_mods.py --preset new_world ^
-  --game-dir "C:\Program Files (x86)\Ubisoft\Ubisoft Game Launcher\games\Anno 1800" ^
-  --assets "C:\path\to\assets.xml" ^
+  --game-dir "%ANNO_GAME_DIR%" ^
+  --assets "%ANNO_ASSETS_XML%" ^
   --out compat.json
 ```
 
-The scanner finds `%USERPROFILE%\Documents\Anno 1800\mods` and `C:\Users\Public\mod.io\4169\mods` automatically. Pass `--game-dir` if your install is somewhere else.
+The scanner finds `%USERPROFILE%\Documents\Anno 1800\mods` and `%PUBLIC%\mod.io\4169\mods` automatically. Pass `--game-dir` if your install is somewhere else.
 
 ### Linux
 

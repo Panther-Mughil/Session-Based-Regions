@@ -10,7 +10,7 @@ The loader scans three mod folders:
 
 1. `<game install>/mods`
 2. `Documents/Anno 1800/mods` inside the Windows or Wine user folder
-3. `C:/users/Public/mod.io/4169/mods`
+3. `%PUBLIC%/mod.io/4169/mods`
 
 On Linux, pass `--game-dir` because the install can be on any mount. The scanner checks common Wine, Steam, and Lutris prefixes for the Documents and mod.io folders. Use `--print-roots` to see what it found.
 

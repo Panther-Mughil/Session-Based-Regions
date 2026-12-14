@@ -33,7 +33,7 @@ def test_no_developer_paths_in_shipped_code() -> None:
         if not relative.parts or relative.parts[0] not in code_dirs:
             continue
         text = path.read_text(encoding="utf-8", errors="ignore")
-        if "/" + "mnt/" in text or "/" + "home/" in text or "C:\\" in text:
+        if "/" + "mnt/" in text or "/" + "home/" in text or "C" + ":" + "\\" in text:
             offenders.append(str(relative))
     assert offenders == []
 

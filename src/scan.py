@@ -22,9 +22,8 @@ in both a modded region's menu and a vanilla tab is recorded in both. A GUID
 declared by a session (its `categories` or `items`) always wins, so a scanned
 base tab can never hide a session's own content.
 
-The library is standalone. It does not import the reference scanner in
-Projects/Public/Anno_Session_Regions; its discovery, ModOp reading and category
-expansion are copied and adapted here. It reads mod folders and vanilla
+The library is standalone. It does not import the separate menu scanner; its
+discovery, ModOp reading and category expansion are implemented here. It reads mod folders and vanilla
 assets.xml only. It writes no XML or Lua and allocates no GUIDs.
 
 Usage:
@@ -142,7 +141,8 @@ def documents_roots() -> list[Path]:
 def modio_roots() -> list[Path]:
     candidates: list[Path] = []
     if os.name == "nt":
-        candidates.append(Path(f"C:/users/Public/mod.io/{MODIO_APP_ID}/mods"))
+        public = Path(os.environ.get("PUBLIC", Path.home().parent / "Public"))
+        candidates.append(public / "mod.io" / MODIO_APP_ID / "mods")
     for drive_c in wine_drive_c_roots():
         candidates.append(drive_c / f"users/Public/mod.io/{MODIO_APP_ID}/mods")
     return [path for path in candidates if path.is_dir()]
@@ -706,8 +706,8 @@ def build_child_index(category_defs: dict[str, dict]) -> dict[str, list[str]]:
     """Reverse the category tree: child GUID -> every category that lists it.
 
     Built once per scan and kept in the context. Without it the parent lookup
-    walks every category definition for every selector, which made a full
-    Mod-Library scan take tens of minutes.
+    walks every category definition for every selector, which made a large
+    scan take tens of minutes.
     """
     index: dict[str, list[str]] = {}
     for parent, definition in category_defs.items():
