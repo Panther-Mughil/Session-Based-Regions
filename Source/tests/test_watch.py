@@ -58,12 +58,17 @@ class WatchTest(unittest.TestCase):
         }
         for name, text in self.scripts.items():
             # Hotfix pin (honest form): direct SetUnlockNet writes live
-            # only in the two helpers (unlock_if_locked's g, and the
-            # save-ID mint's SAVEID_FLAGS[i]); every other grant goes
-            # through unlock_if_locked (read-before-write).
+            # only in the helpers (unlock_if_locked's g, the save-ID
+            # mint's SAVEID_FLAGS[i] + SAVEID_CHECK) and restore's fix #11
+            # fallback (a second g, write-only after locked_now already
+            # read it locked this pass); every other grant goes through
+            # unlock_if_locked (read-before-write).
             direct = re.findall(
                 r"ts\.Unlock\.SetUnlockNet,\s*([^\n)]+)", text)
-            self.assertEqual(direct, ["g", "SAVEID_FLAGS[i]", "SAVEID_CHECK"], name)
+            wanted = ["g", "SAVEID_FLAGS[i]", "SAVEID_CHECK"]
+            if name == "restore":
+                wanted = wanted + ["g"]
+            self.assertEqual(direct, wanted, name)
             seq = []
             for m in re.finditer(
                     r"unlock_if_locked\(([^)]*)\)|ts\.\w+[.:]"

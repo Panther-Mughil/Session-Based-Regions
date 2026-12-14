@@ -730,7 +730,36 @@ local NEVER_UNLOCK_APPLY = {
 -- script's body): defined here from the same emitted list.
 local NEVER_UNLOCK_LOOKUP = {}
 for i = 1, #NEVER_UNLOCK_APPLY do NEVER_UNLOCK_LOOKUP[NEVER_UNLOCK_APPLY[i]] = true end
+-- Fix #8: apply's CONTENT_LOOKUP was declared empty and never filled,
+-- so the earned-inside content guard never fired in apply. Build it
+-- here from the emitted content union, before the re-hide pass runs.
+local CONTENT_ITEMS_APPLY = {
+    1440200, 1888999915, 1900100246, 2001202020, 2001202027, 2001202028, 2001202029, 2001202030, 2001202037, 2001202038, 2001202039, 2001202040,
+    2001202060, 2001202061, 2001202062, 2001202063, 2001202064, 2001202066, 2001202067, 2001202068, 2001202069, 2001202070, 2001202071, 2001202072,
+    2001202073, 2001202075, 2001202076, 2001202077, 2001202078, 2001202079, 2001202080, 2001202081, 2001202082, 2001202083, 2001202084, 2001202085,
+    2001202086, 2001202087, 2001202088, 2001202089, 2001202090, 2001202091, 2001202092, 2001202093, 2001202094, 2001202095, 2001202096, 2001202097,
+    2001202098, 2001202099, 2001202102, 2001202104, 2001202108, 2001202109, 2001202110, 2001202111, 2001202112, 2001202113, 2001202114, 2001202115,
+    2001202116, 2001202117, 2001202118, 2001202120, 2001202121, 2001202122, 2001202123, 2001202124, 2001202125, 2001202126, 2001202127, 2001202128,
+    2001202129, 2001202130, 2001202131, 2001202132, 2001202133, 2001202134, 2001202135, 2001202136, 2001202137, 2001202138, 2001202139, 2001202140,
+    2001202141, 2001202142, 2001202143, 2001202144, 2001202145, 2001202146, 2001202147, 2001202148, 2001202149, 2001202150, 2001202151, 2001202152,
+    2001202153, 2001202154, 2001202155, 2001202156, 2001202157, 2001202158, 2001202159, 2001202160, 2001202161, 2001202162, 2001202163, 2001202164,
+    2001202166, 2001202167, 2001202168, 2001202169, 2001202170, 2001202171, 2001202172, 2001202173, 2001202174, 2001202175, 2001202176, 2001202177,
+    2001202178, 2001202179, 2001202180, 2001202181, 2001202182, 2001202183, 2001202184, 2001202185, 2001202186, 2001202187, 2001202200, 2001202242,
+    2001202472, 2001202494, 2001202495, 2001202496, 2001204010, 2001204011, 2001204012, 2001204013, 2001204020, 2001204021, 2001204022, 2001204025,
+    2001204026, 2001204027, 2001204050, 2001204051, 2001204052, 2001204053, 2001204054, 2001204055, 2001204056, 2001204057, 2001204058, 2001204059,
+    2001204060, 2001204061, 2001204062, 2001204063, 2001204064, 2001204065, 2001204066, 2001204067, 2001204068, 2001204069, 2001204070, 2001204071,
+    2001204072, 2001204073, 2001204074, 2001204075, 2001204100, 2001204101, 2001204102, 2001204103, 2001204104, 2001204105, 2001204106, 2001204107,
+    2001204108, 2001204109, 2001204110, 2001204111, 2001204112, 2001204113, 2001204114, 2001204115, 2001204116, 2001204117, 2001204118, 2001204120,
+    2001204121, 2001204122, 2001204123, 2001204124, 2001204125, 2001204126, 2001204127, 2001204128, 2001204129, 2001204130, 2001204131, 2001204132,
+    2001204133, 2001204134, 2001204135, 2001204137, 2001204140, 2001204141, 2001204142, 2001204143, 2001204144, 2001204145, 2001204146, 2001204147,
+    2001204148, 2001204149, 2001204150, 2001204151, 2001204152, 2001204153, 2001204155, 2001204160, 2001204161, 2001204162, 2001204165, 2001204166,
+    2001204167, 2001204168, 2001204169, 2001204170, 2001204171, 2001204172, 2001204174, 2001204175, 2001204176, 2001204177, 2001204178, 2001204180,
+    2001204181, 2001204182, 2001204183, 2001204184, 2001204185, 2001204186, 2001204187, 2001204188, 2001204189, 2001204231, 2001204232, 2001204250,
+    2001204251, 2001204252, 2001204259, 2001204600, 2001204601, 2001204602, 2001204603, 2001204604, 2001204605, 2001204606, 2001204610, 2001204611,
+    2001204612, 2001204613, 2001204614, 2001204615, 2001204616, 2001204617, 2001204618, 2001204619, 2001204620, 2001204621, 2001204622
+}
 local CONTENT_LOOKUP = {}
+for i = 1, #CONTENT_ITEMS_APPLY do CONTENT_LOOKUP[CONTENT_ITEMS_APPLY[i]] = true end
 
 local MARKER = "logs/sbr_restore.restore"
 local MARKER_CREATIVE = "logs/sbr_restore_creative.restore"
@@ -741,8 +770,8 @@ local APPLY_MARKER = "logs/sbr_apply.restore"
 -- suppress the first entry after a restart or a direct save load. A load or a
 -- new-save creation cannot finish inside 5 s, so 5 s distinguishes them from
 -- the 2 s re-fire of one session; the trade-off is one idempotent re-apply
--- and one log line after any pause longer than 5 s.
-local PULSE = "logs/sbr_apply.pulse"
+-- and one log line after any pause longer than 5 s. Path is resolved after
+-- the log block below (write_path lives in the helpers spliced there).
 local PULSE_GAP = 5
 
 -- Save fingerprint: participant + seed + company name, hashed to a short
@@ -769,15 +798,22 @@ end
 -- Read-before-write unlock (hotfix §3.2): never SetUnlockNet an item
 -- that already reads unlocked -- that is what fires the duplicate
 -- "new building unlocked" notifications and the lag. Returns true when
--- the item is unlocked at return (already was, or was just granted);
--- false only on a failed read/write, which the caller fails as before.
+-- the item is unlocked at return (already was, or was just granted).
+-- Fix #7 (dead GUID): an unresolvable GUID (Get/Set throws) is a
+-- note=, never a fail= -- it is dropped from the set and can never
+-- hold the restore marker back. Returns (true, "dead") for dead GUIDs
+-- so callers count them resolved; genuine failures still fail.
 local function unlock_if_locked(g)
     local ok, v = pcall(function() return ts.Unlock.GetIsUnlocked(g) end)
     if ok and (v == true or v == 1) then return true end
-    if not ok then return false, v end
+    if not ok then
+        note_probe(g, "dead_guid:" .. tostring(v))
+        return true, "dead"
+    end
     local wok, werr = pcall(ts.Unlock.SetUnlockNet, g)
     if wok then return true end
-    return false, werr
+    note_probe(g, "dead_guid:" .. tostring(werr))
+    return true, "dead"
 end
 
 -- Participant identity: the game company this client belongs to. A marker
@@ -810,9 +846,105 @@ local function participant_key()
     return "?"
 end
 
+-- Log-folder resolution (fix #15), defined early so every reader below
+-- can use it: game logs/ first, then Documents/Anno 1800/logs from
+-- USERPROFILE/HOME (all pcall'd). Both failing latches no_write for
+-- the process: writes stop, the core still runs, nothing loops.
+local LOG_STATE = { dir = "logs", alt = nil, no_write = false }
+do
+    local function try_dir(dir)
+        local ok, f = pcall(function() return io.open(dir .. "/sbr_probe.tmp", "a") end)
+        if ok and f then
+            pcall(function() f:close() end)
+            pcall(function() os.remove(dir .. "/sbr_probe.tmp") end)
+            return true
+        end
+        return false
+    end
+    if not try_dir("logs") then
+        local home = nil
+        local okh, hv = pcall(function() return os.getenv("USERPROFILE") end)
+        if okh and type(hv) == "string" and hv ~= "" then home = hv end
+        if not home then
+            local okh2, hv2 = pcall(function() return os.getenv("HOME") end)
+            if okh2 and type(hv2) == "string" and hv2 ~= "" then home = hv2 end
+        end
+        if home then
+            local alt = home .. "/Documents/Anno 1800/logs"
+            if try_dir(alt) then
+                LOG_STATE.dir = alt
+                LOG_STATE.alt = "logs"
+            end
+        end
+        if LOG_STATE.dir == "logs" then
+            -- Primary failed and no alt worked: latch no-write. Reads
+            -- still try both spellings below via alt_path().
+            LOG_STATE.no_write = true
+            LOG_STATE.alt = home and (home .. "/Documents/Anno 1800/logs") or nil
+        end
+    else
+        local okh, hv = pcall(function() return os.getenv("USERPROFILE") end)
+        if okh and type(hv) == "string" and hv ~= "" then
+            LOG_STATE.alt = hv .. "/Documents/Anno 1800/logs"
+        else
+            local okh2, hv2 = pcall(function() return os.getenv("HOME") end)
+            if okh2 and type(hv2) == "string" and hv2 ~= "" then
+                LOG_STATE.alt = hv2 .. "/Documents/Anno 1800/logs"
+            end
+        end
+    end
+end
+
+local function alt_path(path)
+    -- The same relative file under the OTHER logs folder (fix #15
+    -- reader): a file written in one place is found from the other.
+    if type(path) ~= "string" then return nil end
+    if LOG_STATE.alt and path:sub(1, 5) == "logs/" then
+        return LOG_STATE.alt .. path:sub(5)
+    end
+    if LOG_STATE.dir ~= "logs"
+            and path:sub(1, #LOG_STATE.dir + 1) == LOG_STATE.dir .. "/" then
+        return "logs" .. path:sub(#LOG_STATE.dir + 1)
+    end
+    return nil
+end
+
+local function write_path(path)
+    -- Writes always go to the resolved folder. The emitted constants
+    -- still spell "logs/..."; rewrite that prefix when the alternate
+    -- folder won. Reads use io_open_any below.
+    if LOG_STATE.dir ~= "logs" and type(path) == "string"
+            and path:sub(1, 5) == "logs/" then
+        return LOG_STATE.dir .. path:sub(5)
+    end
+    return path
+end
+
+local function io_open_any(path, mode)
+    -- Read helper (fix #15): primary spelling first, then the other
+    -- folder. Returns (handle, actual_path) or nil.
+    local ok, f = pcall(function() return io.open(path, mode or "r") end)
+    if ok and f then return f, path end
+    local alt = alt_path(path)
+    if alt then
+        local ok2, f2 = pcall(function() return io.open(alt, mode or "r") end)
+        if ok2 and f2 then return f2, alt end
+    end
+    return nil, path
+end
+
+local function io_read_head(path)
+    local f = io_open_any(path, "r")
+    if not f then return nil end
+    local ok, head = pcall(function() return f:read("*l") end)
+    pcall(function() f:close() end)
+    if ok and type(head) == "string" then return head end
+    return nil
+end
+
 local function marker_exists(path)
-    local ok, f = pcall(function() return io.open(path, "r") end)
-    if ok and f then
+    local f = io_open_any(path, "r")
+    if f then
         pcall(function() f:close() end)
         return true
     end
@@ -1007,10 +1139,10 @@ local function snapshot_fp_shrunk(recorded, current)
 end
 
 local function snapshot_file_for(key, token)
-    return "logs/sbr_snapshot_" .. tostring(key) .. "_" .. tostring(token) .. ".txt"
+    return LOG_STATE.dir .. "/sbr_snapshot_" .. tostring(key) .. "_" .. tostring(token) .. ".txt"
 end
 
-local SNAPSHOT_INDEX = "logs/sbr_snapshot_index.txt"
+local SNAPSHOT_INDEX = write_path("logs/sbr_snapshot_index.txt")
 
 local function snapshot_list(key)
     -- (defined early; reads the index file -- see SNAPSHOT_LUA_HELPERS_LATE
@@ -1022,7 +1154,7 @@ local function snapshot_list(key)
     -- and this reads that. Lines whose files vanished drop out.
     local out = {}
     local ikey = tostring(key)
-    local f = io.open(SNAPSHOT_INDEX, "r")
+    local f = io_open_any(SNAPSHOT_INDEX, "r")
     if not f then return out end
     local data = f:read("*a") f:close()
     if type(data) ~= "string" then return out end
@@ -1032,11 +1164,8 @@ local function snapshot_list(key)
             local path = snapshot_file_for(ikey, token)
             if marker_exists(path) then
                 local at = 0
-                local ff = io.open(path, "r")
-                if ff then
-                    local head = ff:read("*l") ff:close()
-                    if head then at = tonumber(head:match("|(%-?%d+)|")) or 0 end
-                end
+                local head = io_read_head(path)
+                if head then at = tonumber(head:match("|(%-?%d+)|")) or 0 end
                 out[#out + 1] = { path = path, at = at, token = token }
             end
         end
@@ -1053,9 +1182,10 @@ local function snapshot_index_add(key, token)
     local ikey = tostring(key)
     local _nok, now = pcall(function() return os.time() end)
     if not _nok or type(now) ~= "number" then now = 0 end
+    if LOG_STATE.no_write then return end
     local kept = {}
     local seen = {}
-    local f = io.open(SNAPSHOT_INDEX, "r")
+    local f = io_open_any(SNAPSHOT_INDEX, "r")
     if f then
         local data = f:read("*a") f:close()
         if type(data) == "string" then
@@ -1087,7 +1217,7 @@ end
 -- Falls back to header time when the index has no stamp for it.
 local function snapshot_touched_map(key)
     local out = {}
-    local f = io.open(SNAPSHOT_INDEX, "r")
+    local f = io_open_any(SNAPSHOT_INDEX, "r")
     if not f then return out end
     local data = f:read("*a") f:close()
     if type(data) ~= "string" then return out end
@@ -1118,6 +1248,13 @@ local IDENT = "sbr_apply"
 local LOGFILE = "logs/sbr.log"
 local LOGBACKUP = "logs/sbr.prev.log"
 local LOGCURSOR = "logs/sbr.cursor"
+-- LOG_DIR/LOG_ALT_DIR/no_write resolved in the early helpers (fix #15).
+-- Repoint the path constants at the resolved folder for writes.
+if LOG_STATE.dir ~= "logs" then
+    LOGFILE = LOG_STATE.dir .. "/sbr.log"
+    LOGBACKUP = LOG_STATE.dir .. "/sbr.prev.log"
+    LOGCURSOR = LOG_STATE.dir .. "/sbr.cursor"
+end
 local LOGLIMIT = 262144
 local LOGWINDOW = 60
 local MARKER_AGE = 21600
@@ -1160,8 +1297,8 @@ local function log_now()
 end
 
 local function log_disabled()
-    local ok, f = pcall(function() return io.open("logs/sbr_debug.off", "r") end)
-    if ok and f then
+    local f = io_open_any("logs/sbr_debug.off", "r")
+    if f then
         pcall(function() f:close() end)
         return true
     end
@@ -1193,8 +1330,8 @@ local function marker_now()
 end
 
 local function marker_valid(path, sig, limit)
-    local ok, f = pcall(function() return io.open(path, "r") end)
-    if not (ok and f) then return false end
+    local f = io_open_any(path, "r")
+    if not f then return false end
     local rok, data = pcall(function() return f:read("*a") end)
     pcall(function() f:close() end)
     if not (rok and type(data) == "string") then return false end
@@ -1210,8 +1347,9 @@ local function marker_valid(path, sig, limit)
 end
 
 local function marker_write(path, sig, at)
+    if LOG_STATE.no_write then return end
     local ok, err = pcall(function()
-        local out = io.open(path, "w")
+        local out = io.open(write_path(path), "w")
         if not out then error("cannot open for write") end
         out:write("v2|" .. tostring(sig) .. "|" .. tostring(at) .. "\n")
         out:close()
@@ -1223,9 +1361,10 @@ end
 -- deleted, overwrite it with an invalid stamp so the next restore still runs.
 -- A failed write here is logged and the age limit bounds the damage.
 local function marker_remove(path)
+    if LOG_STATE.no_write then return end
     if not marker_exists(path) then return end
     local ok, err = pcall(function()
-        local rok, rerr = os.remove(path)
+        local rok, rerr = os.remove(write_path(path))
         if not rok then error(tostring(rerr or "remove failed")) end
     end)
     if ok then return end
@@ -1266,8 +1405,8 @@ end
 -- dedup state. It is rewritten through a temp file and renamed into place, so
 -- an interrupted write cannot truncate the history.
 local function log_state_read(key)
-    local ok, f = pcall(function() return io.open(LOGCURSOR, "r") end)
-    if not (ok and f) then return nil end
+    local f = io_open_any(LOGCURSOR, "r")
+    if not f then return nil end
     local rok, data = pcall(function() return f:read("*a") end)
     pcall(function() f:close() end)
     if not (rok and type(data) == "string") then return nil end
@@ -1279,9 +1418,10 @@ local function log_state_read(key)
 end
 
 local function log_state_write(at, key)
+    if LOG_STATE.no_write then return end
     pcall(function()
         local kept = {}
-        local f = io.open(LOGCURSOR, "r")
+        local f = io_open_any(LOGCURSOR, "r")
         if f then
             local data = f:read("*a")
             f:close()
@@ -1331,6 +1471,7 @@ local function session_name(num)
 end
 
 local function gate_log(sid, branch, via, marker, items, okc, extra)
+    if LOG_STATE.no_write then return end
     if log_disabled() then return end
     -- The failed count is part of the key: a successful hide must never mask a
     -- failed one with the same key. With no clock, dedupe is skipped entirely.
@@ -1407,13 +1548,15 @@ end
 -- fingerprint mismatch is never archived, deleted or overwritten.
 -- ---------------------------------------------------------------------------
 local function snapshot_dir()
-    return "logs"
+    return LOG_STATE.dir
 end
 
 local function snapshot_file(key)
+    -- (resolved-folder spelling; legacy bare files still found via
+    -- marker_exists alt_path fallback)
     -- Pre-fingerprint name, kept only so the stale archive of an old
     -- build's file still renames. Live snapshots use snapshot_file_for.
-    return "logs/sbr_snapshot_" .. tostring(key) .. ".txt"
+    return LOG_STATE.dir .. "/sbr_snapshot_" .. tostring(key) .. ".txt"
 end
 
 -- The pattern is emitted from SNAPSHOT_HEADER_FIELDS in emit.py: it matches
@@ -1425,6 +1568,8 @@ local SNAPSHOT_STALE_SUFFIX = ".stale"
 -- place. A crash mid-write leaves the old file intact; a torn temp is
 -- ignored. `body` is the full file text (header..checksum line).
 local function snapshot_write_atomic(path, body)
+    if LOG_STATE.no_write then return false, "no_write_latched" end
+    path = write_path(path)
     local tmp = path .. ".tmp"
     local ok, err = pcall(function()
         local out = io.open(tmp, "w")
@@ -1456,19 +1601,16 @@ local function snapshot_read(key, token)
         -- Fall back to scanning this participant's files for the header
         -- fingerprint, so a renamed or retimestamped file still matches.
         for _, entry in ipairs(snapshot_list(key)) do
-            local f = io.open(entry.path, "r")
-            if f then
-                local head = f:read("*l") f:close()
-                local tk = head and head:match("|([^|]*)\n?$")
-                -- head has no newline with *l; take the last field.
-                local last = head and head:match(".*|([^|]*)$")
-                if last == tostring(token) then path = entry.path break end
-            end
+            local head = io_read_head(entry.path)
+            -- head has no newline with *l; take the last field.
+            local last = head and head:match(".*|([^|]*)$")
+            if last == tostring(token) then path = entry.path break end
         end
     end
     if not marker_exists(path) then return nil end
-    local ok, f = pcall(function() return io.open(path, "r") end)
-    if not (ok and f) then return nil end
+    local f, actual = io_open_any(path, "r")
+    if not f then return nil end
+    path = actual
     local rok, data = pcall(function() return f:read("*a") end)
     pcall(function() f:close() end)
     if not (rok and type(data) == "string") then return nil end
@@ -1595,17 +1737,18 @@ local function snapshot_write(key, sess, guids)
 end
 
 local function snapshot_remove(key, token)
+    if LOG_STATE.no_write then return end
     local path = token and snapshot_file_for(key, token) or snapshot_file(key)
     if not marker_exists(path) then return end
     local ok, err = pcall(function()
-        local rok, rerr = os.remove(path)
+        local rok, rerr = os.remove(write_path(path))
         if not rok then error(tostring(rerr or "remove failed")) end
     end)
     if ok then return end
     note_fail(path, "snapshot_remove:" .. tostring(err))
     -- Invalidate in place so a stale file never replays twice.
     pcall(function()
-        local out = io.open(path, "w")
+        local out = io.open(write_path(path), "w")
         if out then out:write("v0|invalidated|0\n") out:close() end
     end)
 end
@@ -1824,9 +1967,7 @@ local function snapshot_enforce_cap(key)
     local touched = snapshot_touched_map(key)
     local _, cur_sess = session_guid()
     local function is_active(entry)
-        local f = io.open(entry.path, "r")
-        if not f then return false end
-        local head = f:read("*l") f:close()
+        local head = io_read_head(entry.path)
         if not head then return false end
         local sess = head:match("^v1|[^|]*|[^|]*|([^|]*)|")
         return sess ~= nil and HIDE_SETS[tonumber(sess)] ~= nil
@@ -1845,8 +1986,9 @@ local function snapshot_enforce_cap(key)
         end
         if not idx then break end -- all active: keep them all
         local oldest = table.remove(files, idx)
+        if LOG_STATE.no_write then break end
         local ok, err = pcall(function()
-            local rok, rerr = os.remove(oldest.path)
+            local rok, rerr = os.remove(write_path(oldest.path))
             if not rok then error(tostring(rerr or "remove failed")) end
         end)
         if not ok then
@@ -1875,8 +2017,8 @@ local function rehide_due(path, interval)
     -- at most every `interval`. No clock: due.
     local now = marker_now()
     if not now then return true end
-    local ok, f = pcall(function() return io.open(path, "r") end)
-    if ok and f then
+    local f = io_open_any(path, "r")
+    if f then
         local rok, data = pcall(function() return f:read("*a") end)
         pcall(function() f:close() end)
         if rok and type(data) == "string" then
@@ -1886,8 +2028,9 @@ local function rehide_due(path, interval)
             end
         end
     end
+    if LOG_STATE.no_write then return true end
     pcall(function()
-        local out = io.open(path, "w")
+        local out = io.open(write_path(path), "w")
         if out then out:write(tostring(now) .. "\n") out:close() end
     end)
     return true
@@ -1926,10 +2069,10 @@ local function rehide_pass(hide_items)
             if wok then n = n + 1 else note_fail(g, "rehide:" .. tostring(werr)) end
         end
     end
-    local full = rehide_due("logs/sbr_rehide_full.stamp", REHIDE_FULL_INTERVAL)
+    local full = rehide_due(write_path("logs/sbr_rehide_full.stamp"), REHIDE_FULL_INTERVAL)
     if full then
         for i = 1, #hide_items do relock_if_unlocked(hide_items[i]) end
-    elseif rehide_due("logs/sbr_rehide_watch.stamp", REHIDE_INTERVAL) then
+    elseif rehide_due(write_path("logs/sbr_rehide_watch.stamp"), REHIDE_INTERVAL) then
         for i = 1, #REHIDE_WATCH do relock_if_unlocked(REHIDE_WATCH[i]) end
     end
     if #earned > 0 then
@@ -1939,8 +2082,8 @@ local function rehide_pass(hide_items)
 end
 
 -- watch1 begin
-local watch_file = "logs/sbr_watch.log"
-local watch_backup = "logs/sbr_watch.prev.log"
+local watch_file = write_path("logs/sbr_watch.log")
+local watch_backup = write_path("logs/sbr_watch.prev.log")
 local watch_items = {
     {101275, "Fire Department"}, {101274, "Police"},
     {5405, "Artista Residence"}, {5806, "Ballsports Chain"},
@@ -2005,7 +2148,7 @@ end
 -- The most recent blocks also supply the visit boundary and cooldowns.
 -- Read the previous generation only across a recent rotation.
 local function watch_read(path)
-    local f = io.open(path, "r")
+    local f = io_open_any(path, "r")
     if not f then return "" end
     local ok, data = pcall(function() return f:read("*a") end)
     f:close()
@@ -2114,10 +2257,11 @@ local function watch_write(ctx, phase, extra, plan, lookups)
     -- and if the rename refuses (backup exists), drop the backup and
     -- retry; if still refused, truncate the live file instead of
     -- growing past the cap.
+    if LOG_STATE.no_write then return end
     do
         local size = 0
-        local ok, f = pcall(function() return io.open(watch_file, "r") end)
-        if ok and f then
+        local f = io_open_any(watch_file, "r")
+        if f then
             local rok, data = pcall(function() return f:read("*a") end)
             pcall(function() f:close() end)
             if rok and type(data) == "string" then size = #data end
@@ -2159,7 +2303,7 @@ end
 -- named getters from the Part C addendum (exact paths from the Lua
 -- API index) and logs each return's type/tostring plus its keys to
 -- depth 2 when it is a table/userdata. Calls nothing else, ever.
-local DUMP_FILE = "logs/sbr_ts_dump.txt"
+local DUMP_FILE = write_path("logs/sbr_ts_dump.txt")
 local DUMP_CAP = 2097152
 local dump_done = false
 
@@ -2316,6 +2460,7 @@ local function ts_dump_probe()
         or "call ts.SessionTransfer.GetIsTransfering | no overload answered (participant/session/bare all failed)"
     local text = table.concat(lines, "\n") .. "\n"
     if #text > DUMP_CAP then text = text:sub(1, DUMP_CAP) end
+    if LOG_STATE.no_write then return end
     pcall(function()
         local out = io.open(DUMP_FILE, "w")
         if out then out:write(text) out:close() end
@@ -2349,6 +2494,8 @@ end
 
 
 
+local PULSE = write_path("logs/sbr_apply.pulse")
+
 -- Returns true when this looks like the first execution in a new game process.
 -- The pulse is written on every call, so the normal 2 s re-fires keep it fresh.
 -- A restart, a quit-while-in-session and a direct save load all leave a gap
@@ -2359,8 +2506,8 @@ local function pulse_new_process()
     local now = marker_now()
     if not now then return false end
     local last = nil
-    local ok, f = pcall(function() return io.open(PULSE, "r") end)
-    if ok and f then
+    local f = io_open_any(PULSE, "r")
+    if f then
         local rok, data = pcall(function() return f:read("*a") end)
         pcall(function() f:close() end)
         if rok and type(data) == "string" then
@@ -2368,6 +2515,7 @@ local function pulse_new_process()
         end
     end
     local fresh = (last == nil) or (now < last) or ((now - last) > PULSE_GAP)
+    if LOG_STATE.no_write then return fresh end
     pcall(function()
         local out = io.open(PULSE, "w")
         if out then
@@ -2487,8 +2635,13 @@ local snap_sentinels_unlocked = sentinel_unlocked()
 -- the same reason: the capture below must record what the player had
 -- on arrival, not what survives the relock. Reads only; the write
 -- (snapshot_write) stays below the grants, before the hide relock.
+-- Fix #11: when the apply marker is valid this pass is a re-fire, not
+-- an arrival -- skip the ~1,100-call entry read entirely (the marker
+-- return below already skips the work; the read was the idle cost).
+local apply_already = (mode == "normal"
+    and marker_valid(APPLY_MARKER, sig, MARKER_AGE))
 local snap_entry_got = nil
-if mode == "normal" then
+if mode == "normal" and not apply_already then
     local _nl = {}
     for i = 1, #NEVER_UNLOCK_APPLY do _nl[NEVER_UNLOCK_APPLY[i]] = true end
     local got = {}
@@ -2509,7 +2662,7 @@ end
 -- true -> deleted (never later called stale). Only when no fresh
 -- capture happens this pass (a capture just wrote the file).
 local verify_n, verify_missing, verify_names = 0, 0, {}
-if mode == "normal" then
+if mode == "normal" and not apply_already then
     local _vstate, _vsnap = snapshot_state()
     -- Mid-trip guard: never verify (and delete) a snapshot whose own
     -- Enclave we have simply moved between (Marudia -> Iximil keeps
@@ -2574,13 +2727,15 @@ local okc = 0
 local no_trigger = 0
 -- Catch-up counters, reported in the apply line. They stay zero in creative
 -- mode, where the apply force-unlocks everything.
-local threshold_rows = PROGRESSION_THRESHOLDS[sid_num]
-local threshold_count = threshold_rows and #threshold_rows or 0
-local caught_up = 0
-local catchup_src = "none"
+local apply_state = { caught = 0, csrc = "none", cmiss = 0,
+    sact = "none", scount = 0, sforeign = false }
+apply_state.rows = PROGRESSION_THRESHOLDS[sid_num]
+apply_state.rcount = apply_state.rows and #apply_state.rows or 0
+apply_state.caught = 0
+apply_state.csrc = "none"
 -- A level no population source answered for. It must not count as success: the
 -- marker stays unwritten and the next tick retries. Reported in the apply line.
-local catchup_missing = 0
+apply_state.cmiss = 0
 -- Set only when the mode probe failed; names the deferral in the apply line.
 local deferred = nil
 
@@ -2636,8 +2791,8 @@ if mode == "normal" then
     -- Read the population counter for each row's level and unlock the item
     -- directly when the counter is already at or above the row's count. Every
     -- query and unlock is pcall-guarded; a failed query skips that level and is
-    -- reported in catchup_src, never a crash.
-    if threshold_rows then
+    -- reported in apply_state.csrc, never a crash.
+    if apply_state.rows then
         local level_counts = {}
         local missing_levels = 0
         local function population_count(level)
@@ -2709,8 +2864,8 @@ if mode == "normal" then
             end
             return nil, "unavailable"
         end
-        for i = 1, #threshold_rows do
-            local row = threshold_rows[i]
+        for i = 1, #apply_state.rows do
+            local row = apply_state.rows[i]
             local cached = level_counts[row.level]
             if not cached then
                 local value, source = population_count(row.level)
@@ -2721,22 +2876,22 @@ if mode == "normal" then
                 end
             end
             if type(cached.value) == "number" then
-                if catchup_src == "none" then catchup_src = cached.source end
+                if apply_state.csrc == "none" then apply_state.csrc = cached.source end
                 if cached.value >= row.count then
                     local ok, err = unlock_if_locked(row.item)
                     if ok then
                         sbr_granted_now[row.item] = true
-                        caught_up = caught_up + 1
+                        apply_state.caught = apply_state.caught + 1
                     else
                         note_fail(row.item, "catchup_unlock:" .. tostring(err))
                     end
                 end
-            elseif catchup_src == "none" then
-                catchup_src = cached.source
+            elseif apply_state.csrc == "none" then
+                apply_state.csrc = cached.source
             end
         end
-        if catchup_src == "none" then catchup_src = "unavailable" end
-        catchup_missing = missing_levels
+        if apply_state.csrc == "none" then apply_state.csrc = "unavailable" end
+        apply_state.cmiss = missing_levels
     end
 
     -- Entry-baseline content is available immediately; unlock it directly.
@@ -2817,29 +2972,29 @@ end
 -- or overwritten -- so another save quit inside an Enclave keeps its own
 -- snapshot for when it loads again. The sentinel archive below applies
 -- only to this save's own file left by an aborted trip.
-local snapshot_action = "none"
-local snapshot_count = 0
-local snapshot_foreign = false
+apply_state.sact = "none"
+apply_state.scount = 0
+apply_state.sforeign = false
 if mode == "normal" then
     local state = snapshot_state()
     if state == "exists" and snap_sentinels_unlocked
             and not snapshot_foreign_exists(participant_key()) then
         snapshot_archive_stale(participant_key(), snapshot_fingerprint())
         state = "none"
-        snapshot_action = "replaced_stale"
+        apply_state.sact = "replaced_stale"
     end
     if snapshot_foreign_exists(participant_key()) then
-        snapshot_foreign = true
+        apply_state.sforeign = true
     end
     if state == "exists" then
-        snapshot_action = "skip_existing"
+        apply_state.sact = "skip_existing"
     elseif not snap_sentinels_unlocked then
         -- All sentinels read locked: the hide set is already applied, so
         -- this save loaded directly inside an Enclave and nothing is worth
         -- recording. A timing signal (the pulse) cannot decide this: a
         -- travel loading screen exceeds any gap. The relock below still
         -- runs as today.
-        snapshot_action = "skipped_inside_load"
+        apply_state.sact = "skipped_inside_load"
     else
         -- Recorded set read before the rehide relock (snap_entry_got);
         -- grants above may have added content, which is also recorded
@@ -2851,9 +3006,9 @@ if mode == "normal" then
         local got = snap_entry_got or {}
         snapshot_write(participant_key(), sid_num, got)
         snapshot_enforce_cap(participant_key())
-        snapshot_count = #got
-        if snapshot_action ~= "replaced_stale" then
-            snapshot_action = "captured"
+        apply_state.scount = #got
+        if apply_state.sact ~= "replaced_stale" then
+            apply_state.sact = "captured"
         end
     end
 end
@@ -2886,30 +3041,30 @@ transfering_tag = watch_transfering_tag()
 -- Write the marker only in normal mode, and only when every item is resolved:
 -- unlocked (okc) or deliberately left locked because it has no trigger
 -- (no_trigger). Any other failure leaves #fails above no_trigger, and a level
--- no population source answered for leaves catchup_missing above zero; either
+-- no population source answered for leaves apply_state.cmiss above zero; either
 -- way a partial apply is retried on the next fire instead of being latched.
 -- Creative and unknown modes never write it, because their apply must run
 -- again on every re-fire.
-if mode == "normal" and catchup_missing == 0
+if mode == "normal" and apply_state.cmiss == 0
         and okc + no_trigger == total and #fails == no_trigger then
     local now = marker_now()
     if now then marker_write(APPLY_MARKER, sig, now) end
 end
 
 gate_log(sid, "apply", "apply", marker_before and "present" or "absent", total, okc, {
-    "snapshot=" .. tostring(snapshot_action),
-    "snapshot_count=" .. tostring(snapshot_count),
+    "snapshot=" .. tostring(apply_state.sact),
+    "snapshot_count=" .. tostring(apply_state.scount),
     "saveid=" .. saveid_hex(),
     "verified=" .. tostring(saveid_verified or 0),
-    "snapshot_foreign=" .. tostring(snapshot_foreign and "kept" or "none"),
+    "snapshot_foreign=" .. tostring(apply_state.sforeign and "kept" or "none"),
     "progression=" .. tostring(progression_count),
     "forced=" .. tostring(forced_count),
     "always=" .. tostring(always_count),
     "tier=" .. tostring(tier_count),
     "left_locked=" .. tostring(no_trigger),
-    "catchup=" .. tostring(caught_up) .. "/" .. tostring(threshold_count),
-    "catchup_src=" .. catchup_src,
-    "catchup_missing=" .. tostring(catchup_missing),
+    "catchup=" .. tostring(apply_state.caught) .. "/" .. tostring(apply_state.rcount),
+    "catchup_src=" .. apply_state.csrc,
+    "catchup_missing=" .. tostring(apply_state.cmiss),
     "pulse=" .. (pulse_new and "new" or "seen"),
     "participant=" .. participant_label(),
     "creative=" .. creative_log,

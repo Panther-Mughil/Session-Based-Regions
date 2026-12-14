@@ -69,7 +69,7 @@ class SnapshotTest(unittest.TestCase):
     def test_no_capture_when_snapshot_exists(self):
         # skip_existing path: an existing snapshot with sentinels locked
         # (Enclave-to-Enclave or a re-fire) short-circuits capture.
-        self.assertIn('snapshot_action = "skip_existing"', self.apply)
+        self.assertIn('apply_state.sact = "skip_existing"', self.apply)
         self.assertIn('state == "exists"', self.apply)
         self.assertIn('snapshot_archive_stale(participant_key(), snapshot_fingerprint())',
                       self.apply)
@@ -77,7 +77,7 @@ class SnapshotTest(unittest.TestCase):
     def test_no_capture_on_inside_load(self):
         # The gate is a state check (sentinels), never timing: the pulse no
         # longer decides the capture branch.
-        self.assertIn('snapshot_action = "skipped_inside_load"', self.apply)
+        self.assertIn('apply_state.sact = "skipped_inside_load"', self.apply)
         # The sentinel verdict is read once, before the rehide relock.
         self.assertIn("local snap_sentinels_unlocked = sentinel_unlocked()",
                       self.apply)
@@ -125,7 +125,7 @@ class SnapshotTest(unittest.TestCase):
         # then replaced; with sentinels locked it is kept (skip_existing).
         # Restore: the sentinel read and archive precede every write of
         # the pass; the log line carries snapshot=stale.
-        self.assertIn('snapshot_action = "replaced_stale"', self.apply)
+        self.assertIn('apply_state.sact = "replaced_stale"', self.apply)
         self.assertIn("state == \"exists\" and snap_sentinels_unlocked", self.apply)
         self.assertIn("local SENTINELS = {", self.restore)
         self.assertIn("local function sentinel_unlocked()", self.restore)

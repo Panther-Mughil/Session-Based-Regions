@@ -655,15 +655,15 @@ class EmitTest(unittest.TestCase):
         # The catch-up must sit inside the normal branch, never the creative one.
         normal = apply.split('if mode == "normal" then', 1)[1].split(
             "\nelse\n", 1)[0]
-        self.assertIn("catchup_src", normal)
+        self.assertIn("apply_state.csrc", normal)
         self.assertIn("unlock_if_locked(row.item)", normal)
         creative = apply.split('if mode == "normal" then', 1)[1].split(
             "\nelse\n", 1)[1]
-        self.assertNotIn("catchup_src = cached.source", creative)
+        self.assertNotIn("apply_state.csrc = cached.source", creative)
 
     def test_apply_clears_a_stale_marker_on_a_new_process(self):
         apply = self.plan().outputs["data/script/sbr_apply.lua"]
-        self.assertIn('local PULSE = "logs/sbr_apply.pulse"', apply)
+        self.assertIn('local PULSE = write_path("logs/sbr_apply.pulse")', apply)
         # 5 s: a save load or new-save creation cannot finish sooner, while the
         # normal 2 s re-fire stays inside the window.
         self.assertIn("local PULSE_GAP = 5", apply)
@@ -809,7 +809,7 @@ class EmitTest(unittest.TestCase):
         self.assertEqual(apply.count('gate_log(sid, "apply"'), 4)
         self.assertIn('"rehide=" .. tostring(rehide_n)', apply)
         self.assertIn(
-            'if mode == "normal" and catchup_missing == 0\n'
+            'if mode == "normal" and apply_state.cmiss == 0\n'
             "        and okc + no_trigger == total and #fails == no_trigger then",
             apply)
         self.assertIn("marker_write(APPLY_MARKER, sig, now)", apply)
@@ -821,7 +821,7 @@ class EmitTest(unittest.TestCase):
             'if mode == "normal" and marker_valid(APPLY_MARKER, sig, MARKER_AGE) then return end',
             apply)
         self.assertIn(
-            'if mode == "normal" and catchup_missing == 0\n'
+            'if mode == "normal" and apply_state.cmiss == 0\n'
             "        and okc + no_trigger == total and #fails == no_trigger then",
             apply)
         # There is no unguarded early return: creative re-applies on every 2 s
@@ -879,8 +879,8 @@ class EmitTest(unittest.TestCase):
         # A level no source answered for blocks the marker and is logged (audit
         # finding: a failed read must not count as success).
         self.assertIn("missing_levels = missing_levels + 1", apply)
-        self.assertIn("catchup_missing = missing_levels", apply)
-        self.assertIn('"catchup_missing=" .. tostring(catchup_missing)', apply)
+        self.assertIn("apply_state.cmiss = missing_levels", apply)
+        self.assertIn('"catchup_missing=" .. tostring(apply_state.cmiss)', apply)
 
     def test_unknown_mode_defers_grants_and_does_not_latch(self):
         apply = self.plan().outputs["data/script/sbr_apply.lua"]
@@ -891,7 +891,7 @@ class EmitTest(unittest.TestCase):
         self.assertNotIn("ALWAYS_UNLOCKED", unknown)
         self.assertIn('"deferred=" .. tostring(deferred or "none")', apply)
         # No marker is written outside normal mode, so the next tick retries.
-        self.assertIn('if mode == "normal" and catchup_missing == 0', apply)
+        self.assertIn('if mode == "normal" and apply_state.cmiss == 0', apply)
 
     def test_restore_scripts_clear_the_apply_marker_only_on_departure(self):
         emission = self.plan()
@@ -1120,13 +1120,16 @@ class EmitTest(unittest.TestCase):
 
     def test_restore_skips_the_burrito_trigger_and_relocks_it(self):
         restore = self.plan().outputs["data/script/sbr_restore.lua"]
-        # Trigger collection is guarded, so the chain's own trigger is never
-        # collected or registered for the player.
-        self.assertIn("if not never[ITEMS[i]] and locked_now[ITEMS[i]] then",
-                      restore)
+        # Trigger collection (fix #11 single pre-pass) is guarded, so the
+        # chain's own trigger is never collected or registered for the
+        # player: never/content items are skipped before any read.
+        self.assertIn("if never[g] or content_lookup[g] then", restore)
         self.assertIn(
-            "        local ok, t = pcall("
-            "ts.ToolOneDataHelper.GetUnlockTriggerForAsset, ITEMS[i])", restore)
+            "    if not never[g] and ok and not (v == true or v == 1) then",
+            restore)
+        self.assertIn(
+            "        local tok, t = pcall("
+            "ts.ToolOneDataHelper.GetUnlockTriggerForAsset, g)", restore)
         # The action pass skips the item entirely rather than force-unlocking
         # it when it has no trigger.
         self.assertIn("    if never[g] then", restore)
