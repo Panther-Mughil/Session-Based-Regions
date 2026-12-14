@@ -1,0 +1,13 @@
+{
+  "mod_id": "arctic_fish_smokery_kurila",
+  "source_name": "Arctic Fish Smokery (Kurila)",
+  "version": "1.0.6",
+  "regions": {
+    "Arctic": [
+      "1500302891"
+    ]
+  },
+  "provenance": {
+    "1500302891": "data/config/export/main/asset/assets.xml"
+  }
+}

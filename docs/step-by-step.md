@@ -17,7 +17,7 @@ python -m app.main
 
 Choose a host region, enter your mod and session names, session GUID, script prefix, and your unused GUID band. Add category and building GUIDs, content GUIDs, and threshold rows as `item_guid level_guid count`. Every GUID must be a decimal string; each threshold item must also appear in `content_items`.
 
-Choose an output folder. The app writes your session fragment, validates it with the policy generator, and saves `generated/policy.json`. The current public sync does not yet emit the XML/Lua game mod; that follows the final Lua sync.
+Choose an output folder. The app writes your session fragment, validates it with the policy generator, saves `generated/policy.json`, and emits the complete game mod under `Mod/`.
 
 ## Use the Marudia example
 
@@ -25,4 +25,4 @@ Click **Load Marudia example** to populate the form from the public example frag
 
 ## After generation
 
-Review the fragment and the policy report. Confirm the host region, item ownership, hide-set size, and that your trigger band does not overlap another mod's assets. The generated policy is not proof of in-game behavior. Test a fresh save and a round trip through the Enclave after XML/Lua emission is available.
+Review the fragment, policy report, and emitted mod. Confirm the host region, item ownership, hide-set size, and that your trigger band does not overlap another mod's assets. Generated output is not proof of in-game behavior. Test a fresh save and a round trip through the Enclave in game.

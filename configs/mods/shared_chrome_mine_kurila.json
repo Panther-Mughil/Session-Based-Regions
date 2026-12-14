@@ -1,0 +1,13 @@
+{
+  "mod_id": "shared_chrome_mine_kurila",
+  "source_name": "Chrome Mine (Kurila)",
+  "version": "1.2.3",
+  "regions": {
+    "Arctic": [
+      "1500302280"
+    ]
+  },
+  "provenance": {
+    "1500302280": "data/config/export/main/asset/assets.xml"
+  }
+}

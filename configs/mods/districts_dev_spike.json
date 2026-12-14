@@ -1,0 +1,13 @@
+{
+  "mod_id": "districts_dev_spike",
+  "source_name": "Districts Dev Spike",
+  "version": "0.0.36",
+  "regions": {
+    "Moderate": [
+      "2001000001"
+    ]
+  },
+  "provenance": {
+    "2001000001": "data/config/export/main/asset/assets.xml"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "mod_id": "city_hall",
+  "source_name": "City Hall",
+  "version": "1.1",
+  "regions": {
+    "Colony01": [
+      "1453239050"
+    ],
+    "Moderate": [
+      "1453239050"
+    ]
+  },
+  "provenance": {
+    "1453239050": "data/config/export/main/asset/assets.xml"
+  }
+}

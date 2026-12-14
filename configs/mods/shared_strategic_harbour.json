@@ -1,0 +1,13 @@
+{
+  "mod_id": "shared_strategic_harbour",
+  "source_name": "Strategic Harbour",
+  "version": "0.5",
+  "regions": {
+    "Africa": [
+      "1742004454"
+    ]
+  },
+  "provenance": {
+    "1742004454": "data/config/export/main/asset/assets.xml"
+  }
+}

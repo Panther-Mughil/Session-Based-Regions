@@ -1,0 +1,29 @@
+{
+  "mod_id": "Mayan_Treasures",
+  "source_name": "Mayan Treasures (Tisogno)",
+  "version": "4.7.0",
+  "regions": {
+    "Africa": [
+      "1957006320"
+    ],
+    "Arctic": [
+      "1957006340"
+    ],
+    "Colony01": [
+      "1957006500"
+    ],
+    "Moderate": [
+      "1957006011",
+      "1957006177",
+      "1957006300"
+    ]
+  },
+  "provenance": {
+    "1957006011": "data/config/export/main/asset/mayatreasures_silver.include.xml",
+    "1957006177": "data/config/export/main/asset/mayatreasures_metallurgy.include.xml",
+    "1957006300": "data/config/export/main/asset/mayatreasures_xtended.include.xml",
+    "1957006320": "data/config/export/main/asset/mayatreasures_xtended.include.xml",
+    "1957006340": "data/config/export/main/asset/mayatreasures_xtended.include.xml",
+    "1957006500": "data/config/export/main/asset/mayatreasures_maya.include.xml"
+  }
+}

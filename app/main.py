@@ -95,7 +95,7 @@ class App(QMainWindow):
         try:
             destination = Path(parent) / self.fields["Mod ID"].text().strip()
             build_project(self.fragment(), destination)
-            self.status.setText(f"Validated and generated policy: {destination}")
+            self.status.setText(f"Validated and generated mod: {destination}")
             QMessageBox.information(self, "Project created", str(destination))
         except (KeyError, ValueError, OSError) as error:
             self.status.setText(str(error))

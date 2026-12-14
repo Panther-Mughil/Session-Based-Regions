@@ -1,0 +1,29 @@
+{
+  "mod_id": "Spice_Palace",
+  "source_name": "Ornamental Palace",
+  "version": "1.1.2",
+  "regions": {
+    "Moderate": [
+      "99334134",
+      "99334135",
+      "99334136",
+      "99334137",
+      "99334138",
+      "99334139",
+      "99334140",
+      "99334142",
+      "1440137020"
+    ]
+  },
+  "provenance": {
+    "99334134": "data/config/export/main/asset/assets.xml",
+    "99334135": "data/config/export/main/asset/assets.xml",
+    "99334136": "data/config/export/main/asset/assets.xml",
+    "99334137": "data/config/export/main/asset/assets.xml",
+    "99334138": "data/config/export/main/asset/assets.xml",
+    "99334139": "data/config/export/main/asset/assets.xml",
+    "99334140": "data/config/export/main/asset/assets.xml",
+    "99334142": "data/config/export/main/asset/assets.xml",
+    "1440137020": "data/config/export/main/asset/assets.xml"
+  }
+}

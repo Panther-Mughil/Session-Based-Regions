@@ -1,0 +1,13 @@
+{
+  "mod_id": "Desalination",
+  "source_name": "Enbesa desalination plant",
+  "version": "1.0.4",
+  "regions": {
+    "Africa": [
+      "2041010052"
+    ]
+  },
+  "provenance": {
+    "2041010052": "data/config/export/main/asset/assets.xml"
+  }
+}

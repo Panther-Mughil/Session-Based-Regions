@@ -57,8 +57,11 @@ def build_project(fragment: dict, output: str | Path) -> Path:
         stage = Path(temp)
         config = stage / "configs"
         config.mkdir()
-        shutil.copy2(ROOT / "configs" / "registry.json", config / "registry.json")
-        shutil.copytree(ROOT / "configs" / "regions", config / "regions")
+        for name in ("registry.json", "vanilla-index.json",
+                     "vanilla_entry_defaults.json", "vanilla_unlock_triggers.json"):
+            shutil.copy2(ROOT / "configs" / name, config / name)
+        for name in ("regions", "mods"):
+            shutil.copytree(ROOT / "configs" / name, config / name)
         sessions = config / "sessions"
         sessions.mkdir()
         (sessions / f"{mod_id}.json").write_text(
@@ -74,5 +77,15 @@ def build_project(fragment: dict, output: str | Path) -> Path:
         generated = stage / "generated"
         generated.mkdir()
         (generated / "policy.json").write_text(result.stdout, encoding="utf-8")
+        emitted = subprocess.run(
+            [sys.executable, "-I", str(ROOT / "src" / "emit.py"),
+             "--registry", str(config / "registry.json"),
+             "--out", str(stage / "Mod"),
+             "--vanilla-index", str(config / "vanilla-index.json"),
+             "--no-write-registry"],
+            capture_output=True, text=True, check=False,
+        )
+        if emitted.returncode:
+            raise ValueError(emitted.stderr.strip() or "Mod emission failed")
         stage.rename(output)
     return output

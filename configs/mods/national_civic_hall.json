@@ -1,0 +1,13 @@
+{
+  "mod_id": "national_civic_hall",
+  "source_name": "National Civic Hall",
+  "version": "1.0",
+  "regions": {
+    "Moderate": [
+      "600037110"
+    ]
+  },
+  "provenance": {
+    "600037110": "data/config/export/main/asset/assets.xml"
+  }
+}

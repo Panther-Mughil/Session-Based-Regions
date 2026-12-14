@@ -1,0 +1,13 @@
+{
+  "mod_id": "City_Cobbler_aw",
+  "source_name": "building-city-cobbler-willy",
+  "version": "2.0",
+  "regions": {
+    "Moderate": [
+      "2122390044"
+    ]
+  },
+  "provenance": {
+    "2122390044": "data/config/export/main/asset/assets.xml"
+  }
+}

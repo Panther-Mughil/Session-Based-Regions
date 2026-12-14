@@ -1,0 +1,27 @@
+{
+  "mod_id": "Local_Department_for_Arctic_Enbesa_Horai",
+  "source_name": "Local Department for Arctic Enbesa Horai",
+  "version": "1.4",
+  "regions": {
+    "Africa": [
+      "1919811000",
+      "1919811001"
+    ],
+    "Arctic": [
+      "1919811002",
+      "1919811003"
+    ],
+    "Mod2": [
+      "1919811004",
+      "1919811005"
+    ]
+  },
+  "provenance": {
+    "1919811000": "data/include/local_department.xml",
+    "1919811001": "data/include/local_department.xml",
+    "1919811002": "data/include/local_department.xml",
+    "1919811003": "data/include/local_department.xml",
+    "1919811004": "data/include/compatible_mods.xml",
+    "1919811005": "data/include/compatible_mods.xml"
+  }
+}

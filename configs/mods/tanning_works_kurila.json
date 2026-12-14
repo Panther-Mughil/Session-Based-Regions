@@ -1,0 +1,21 @@
+{
+  "mod_id": "tanning_works_kurila",
+  "source_name": "Tanning Works (Kurila)",
+  "version": "2.3.1",
+  "regions": {
+    "Moderate": [
+      "1010267",
+      "1404423016",
+      "1500302158",
+      "1500302279",
+      "1500302790"
+    ]
+  },
+  "provenance": {
+    "1010267": "data/config/export/main/asset/assets.xml",
+    "1404423016": "data/config/export/main/asset/assets.xml",
+    "1500302158": "data/config/export/main/asset/assets.xml",
+    "1500302279": "data/config/export/main/asset/assets.xml",
+    "1500302790": "data/config/export/main/asset/assets.xml"
+  }
+}

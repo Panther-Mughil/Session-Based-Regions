@@ -1,0 +1,13 @@
+{
+  "mod_id": "IndustrializedLowTierProductionFishery",
+  "source_name": "Large Fishery (Kurila)",
+  "version": "1.7",
+  "regions": {
+    "Moderate": [
+      "1404423000"
+    ]
+  },
+  "provenance": {
+    "1404423000": "data/config/export/main/asset/assets.xml"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "mod_id": "early_game_kurila",
+  "source_name": "Early Game (Kurila)",
+  "version": "1.5.2",
+  "regions": {
+    "Colony01": [
+      "101270"
+    ]
+  },
+  "provenance": {
+    "101270": "data/config/export/main/asset/assets.xml"
+  }
+}

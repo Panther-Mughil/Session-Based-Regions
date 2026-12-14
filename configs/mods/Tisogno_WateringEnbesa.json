@@ -1,0 +1,19 @@
+{
+  "mod_id": "Tisogno_WateringEnbesa",
+  "source_name": "Watering Enbesa (Tisogno)",
+  "version": "1.10.1",
+  "regions": {
+    "Africa": [
+      "1957005200",
+      "1957005204",
+      "1957005205",
+      "1957005261"
+    ]
+  },
+  "provenance": {
+    "1957005200": "data/config/export/main/asset/wm_buildings.include.xml",
+    "1957005204": "data/config/export/main/asset/wm_buildings.include.xml",
+    "1957005205": "data/config/export/main/asset/wm_buildings.include.xml",
+    "1957005261": "data/config/export/main/asset/wm_buildings.include.xml"
+  }
+}

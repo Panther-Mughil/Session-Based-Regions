@@ -1,0 +1,31 @@
+{
+  "mod_id": "khobs_nw_downtown",
+  "source_name": "New World Downtown (Khobs)",
+  "version": "1.0.4",
+  "regions": {
+    "Colony01": [
+      "2143505311",
+      "2143505313",
+      "2143505316",
+      "2143505318",
+      "2143505323",
+      "2143505328",
+      "2143505333",
+      "2143505334",
+      "2143505335",
+      "2143505344"
+    ]
+  },
+  "provenance": {
+    "2143505311": "data/config/export/main/asset/assets.xml",
+    "2143505313": "data/config/export/main/asset/assets.xml",
+    "2143505316": "data/config/export/main/asset/assets.xml",
+    "2143505318": "data/config/export/main/asset/assets.xml",
+    "2143505323": "data/config/export/main/asset/assets.xml",
+    "2143505328": "data/config/export/main/asset/assets.xml",
+    "2143505333": "data/config/export/main/asset/assets.xml",
+    "2143505334": "data/config/export/main/asset/assets.xml",
+    "2143505335": "data/config/export/main/asset/assets.xml",
+    "2143505344": "data/config/export/main/asset/assets.xml"
+  }
+}

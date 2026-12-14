@@ -1,0 +1,21 @@
+{
+  "mod_id": "MP_Fertilizer_OW_Enbesa",
+  "source_name": "Extended Fertiliser Works (Kurila)",
+  "version": "2.1.1",
+  "regions": {
+    "Africa": [
+      "1554900091"
+    ],
+    "Mod2": [
+      "1500302686"
+    ],
+    "Moderate": [
+      "1554900089"
+    ]
+  },
+  "provenance": {
+    "1500302686": "data/config/export/main/asset/assets.xml",
+    "1554900089": "data/config/export/main/asset/assets.xml",
+    "1554900091": "data/config/export/main/asset/assets.xml"
+  }
+}

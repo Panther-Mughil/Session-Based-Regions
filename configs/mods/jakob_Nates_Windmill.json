@@ -1,0 +1,13 @@
+{
+  "mod_id": "jakob_Nates_Windmill",
+  "source_name": "Nate's Windmill (Jakob)",
+  "version": "2.0.1",
+  "regions": {
+    "Moderate": [
+      "1500010001"
+    ]
+  },
+  "provenance": {
+    "1500010001": "data/config/export/main/asset/assets.xml"
+  }
+}

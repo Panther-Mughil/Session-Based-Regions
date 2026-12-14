@@ -1,0 +1,31 @@
+{
+  "mod_id": "canary_second_session",
+  "mod_name": "Canary Second Session",
+  "session_guid": "2001229000",
+  "session_name": "Canary",
+  "guid_range": {
+    "start": "2001229001",
+    "end": "2001229009"
+  },
+  "region": "Colony01",
+  "script_prefix": "canary",
+  "categories": [
+    "2001229010"
+  ],
+  "items": [
+    "2001229011",
+    "2001229012"
+  ],
+  "keep_unlocked": [],
+  "placeholder": false,
+  "note": "Offline canary fixture: a second real-shaped session in Colony01. It lives under tests/fixtures/, is never merged into the shipped build, and proves that a good fragment emits alongside Land of Harvests and that a bad fragment fails only itself. It cannot run in game; a real in-game canary needs a second consumer mod.",
+  "session_additions": [],
+  "content_items": [
+    "2001229020",
+    "2001229021"
+  ],
+  "progression_items": [
+    "2001229020"
+  ],
+  "always_on_entry": []
+}

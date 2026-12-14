@@ -1,0 +1,13 @@
+{
+  "mod_id": "jakob_industrial_cities",
+  "source_name": "Jakob's Industrial Cities",
+  "version": "4.4.4",
+  "regions": {
+    "Moderate": [
+      "1500010816"
+    ]
+  },
+  "provenance": {
+    "1500010816": "data/config/export/main/asset/menu.include.xml"
+  }
+}

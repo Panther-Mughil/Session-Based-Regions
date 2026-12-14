@@ -1,0 +1,19 @@
+{
+  "mod_id": "Mugges_Missing_Ornaments",
+  "source_name": "Mugges_Missing_Ornaments",
+  "version": "1.1",
+  "regions": {
+    "Moderate": [
+      "1337509045",
+      "1337509145",
+      "1337509146",
+      "1337509147"
+    ]
+  },
+  "provenance": {
+    "1337509045": "data/config/export/main/asset/workers_pond_residences_functional.include.xml",
+    "1337509145": "data/config/export/main/asset/workers_pond_residences_functional.include.xml",
+    "1337509146": "data/config/export/main/asset/workers_pond_residences_functional.include.xml",
+    "1337509147": "data/config/export/main/asset/workers_pond_residences_functional.include.xml"
+  }
+}

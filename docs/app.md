@@ -25,4 +25,4 @@ The app core uses only the Python standard library. The GUI is a thin PySide6 la
 
 Click **Load Marudia example** to see a populated New World example. It loads the public `land_of_harvests.json` fragment. Replace its names and GUID band before using it as a new project.
 
-Click **Validate and generate**, choose a parent folder, and the app writes `<mod_id>/configs/sessions/<mod_id>.json` plus `<mod_id>/generated/policy.json`. Generator validation errors appear in the app and name the invalid field. The current public sync does not yet emit the game mod's XML and Lua files; that step waits on the final Lua sync.
+Click **Validate and generate**, choose a parent folder, and the app writes `<mod_id>/configs/sessions/<mod_id>.json`, `<mod_id>/generated/policy.json`, and `<mod_id>/Mod/` containing the installable XML, localized text, and Lua files. Generator and emitter errors appear in the app.

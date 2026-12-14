@@ -1,0 +1,45 @@
+{
+  "mod_id": "Different_powerplants",
+  "source_name": "Different powerplants",
+  "version": "2.2.8",
+  "regions": {
+    "Africa": [
+      "2141010130",
+      "2141010132",
+      "2141010133"
+    ],
+    "Arctic": [
+      "2141010136",
+      "2141010140"
+    ],
+    "Colony01": [
+      "2141010111",
+      "2141010114",
+      "2141010121",
+      "2141010125",
+      "2141010127"
+    ],
+    "Moderate": [
+      "2141010110",
+      "2141010118",
+      "2141010119",
+      "2141010124"
+    ]
+  },
+  "provenance": {
+    "2141010110": "data/config/export/main/asset/construction.include.xml",
+    "2141010111": "data/config/export/main/asset/construction.include.xml",
+    "2141010114": "data/config/export/main/asset/construction.include.xml",
+    "2141010118": "data/config/export/main/asset/construction.include.xml",
+    "2141010119": "data/config/export/main/asset/Wasserkraftwerk_AW.include.xml",
+    "2141010121": "data/config/export/main/asset/construction.include.xml",
+    "2141010124": "data/config/export/main/asset/construction.include.xml",
+    "2141010125": "data/config/export/main/asset/construction.include.xml",
+    "2141010127": "data/config/export/main/asset/construction.include.xml",
+    "2141010130": "data/config/export/main/asset/construction.include.xml",
+    "2141010132": "data/config/export/main/asset/construction.include.xml",
+    "2141010133": "data/config/export/main/asset/construction.include.xml",
+    "2141010136": "data/config/export/main/asset/construction.include.xml",
+    "2141010140": "data/config/export/main/asset/construction.include.xml"
+  }
+}

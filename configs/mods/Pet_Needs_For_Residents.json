@@ -1,0 +1,13 @@
+{
+  "mod_id": "Pet_Needs_For_Residents",
+  "source_name": "Pet Needs For Residents",
+  "version": "1.5",
+  "regions": {
+    "Africa": [
+      "2023052510"
+    ]
+  },
+  "provenance": {
+    "2023052510": "data/config/export/main/asset/assets.xml"
+  }
+}

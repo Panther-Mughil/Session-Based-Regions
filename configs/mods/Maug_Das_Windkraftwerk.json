@@ -1,0 +1,25 @@
+{
+  "mod_id": "Maug_Das_Windkraftwerk",
+  "source_name": "[Maug] Das Windkraftwerk",
+  "version": "0",
+  "regions": {
+    "Africa": [
+      "13100522"
+    ],
+    "Arctic": [
+      "13100525"
+    ],
+    "Colony01": [
+      "13100521"
+    ],
+    "Moderate": [
+      "13100520"
+    ]
+  },
+  "provenance": {
+    "13100520": "data/config/export/main/asset/assets.xml",
+    "13100521": "data/config/export/main/asset/assets.xml",
+    "13100522": "data/config/export/main/asset/assets.xml",
+    "13100525": "data/config/export/main/asset/assets.xml"
+  }
+}

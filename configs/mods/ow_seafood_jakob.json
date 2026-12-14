@@ -1,0 +1,15 @@
+{
+  "mod_id": "ow_seafood_jakob",
+  "source_name": "OW Seafood (Jakob)",
+  "version": "1.0.2",
+  "regions": {
+    "Moderate": [
+      "1500010114",
+      "1500011554"
+    ]
+  },
+  "provenance": {
+    "1500010114": "data/config/export/main/asset/assets.xml",
+    "1500011554": "data/config/export/main/asset/assets.xml"
+  }
+}

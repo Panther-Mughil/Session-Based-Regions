@@ -1,0 +1,13 @@
+{
+  "mod_id": "Tisogno_GarbageCollection",
+  "source_name": "Garbage Collection (Tisogno)",
+  "version": "2.11.0",
+  "regions": {
+    "Moderate": [
+      "1957008011"
+    ]
+  },
+  "provenance": {
+    "1957008011": "data/config/export/main/asset/gc_buildings.include.xml"
+  }
+}

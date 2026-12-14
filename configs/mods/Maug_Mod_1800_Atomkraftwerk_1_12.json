@@ -1,0 +1,17 @@
+{
+  "mod_id": "Maug_Mod_1800_Atomkraftwerk_1_12",
+  "source_name": "Maug_Mod_1800_Atomkraftwerk_1.12",
+  "version": "0",
+  "regions": {
+    "Colony01": [
+      "1310511"
+    ],
+    "Moderate": [
+      "1310506"
+    ]
+  },
+  "provenance": {
+    "1310506": "data/config/export/main/asset/assets.xml",
+    "1310511": "data/config/export/main/asset/assets.xml"
+  }
+}

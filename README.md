@@ -17,13 +17,13 @@ python -m pip install '.[app]'
 python -m app.main
 ```
 
-The app writes a session fragment and runs the policy generator into the chosen output folder. The current public sync includes the policy generator; generated XML and Lua emission will be added after the private Lua sync is declared final. For the fragment format and safe GUID allocation, see [configuration](docs/configuration.md).
+The app writes a session fragment, policy report, and complete emitted mod into the chosen output folder. The public emitter is synchronized with the finalized private SBR build. For the fragment format and safe GUID allocation, see [configuration](docs/configuration.md).
 
 ## How the menu list works
 
 The menu-only scanner reads frozen scan output and produces master lists for the four vanilla region menus and the Mod2/Mod3 menus. SBR ships those lists as data in `menu_scanner_out/master/`. Only build-mode leaves and categories enter the hide set; ornaments are never hidden. The Streets tab and Settings-Building (`Settings-Building (1500005200)`) stay visible everywhere. The host list is then reduced by the Enclave's own content and the global keep-visible list. See [how it works](docs/how_it_works.md).
 
-An Old World Enclave uses the Old World master list (`Moderate.json`): select host key `Moderate` in the fragment, then use the same ownership and GUID rules as any other Enclave. The master list exists; an in-game Old World check is still needed.
+Old World (`Moderate`), Enbesa (`Africa`), and Arctic (`Arctic`) are supported host keys alongside New World (`Colony01`). Their vanilla host restore scripts are generated and covered by offline tests; see [the region guide](docs/regions.md). In-game checks are still needed.
 
 ## Requirements and limits
 
@@ -31,7 +31,7 @@ An Old World Enclave uses the Old World master list (`Moderate.json`): select ho
 - An existing custom session, its GUID, and an unused GUID band from that session mod's own range.
 - Preview-only items may remain hidden after a round trip; the game exposes no known Lua call to restore preview state separately.
 - Split co-op with players in different regions is unsupported because the lock state is shared.
-- The entry snapshot restore design is **pending in-game confirmation**.
+- The entry snapshot behavior and periodic watch-list re-hide are covered by offline Lua tests; in-game confirmation remains pending.
 
 ## Project map
 
@@ -39,10 +39,13 @@ An Old World Enclave uses the Old World master list (`Moderate.json`): select ho
 |---|---|
 | `configs/registry.json` | Shared library settings and its reserved machinery GUID block. |
 | `configs/regions/` | Region menu metadata and build-mode base lists. |
+| `configs/mods/` | Frozen per-mod menu contributions used by the emitter. |
 | `configs/sessions/` | One complete JSON fragment per example Enclave. |
 | `src/generate.py` | Fragment validation and hide-set policy generator. |
+| `src/emit.py` | XML, localized text, and Lua mod emitter. |
 | `src/menu_scanner/` | Menu-only scanner and master-list writer. |
 | `menu_scanner_out/master/` | Frozen region master lists shipped as data. |
+| `configs/vanilla_*.json`, `configs/vanilla_entry_defaults.json` | Frozen vanilla indexes used by the emitter. |
 | `app/` | PySide6 interface and standard-library core. |
 | `docs/` | Modder walkthrough and technical references. |
 

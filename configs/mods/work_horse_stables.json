@@ -1,0 +1,29 @@
+{
+  "mod_id": "work_horse_stables",
+  "source_name": "Work Horse Stables",
+  "version": "1.6",
+  "regions": {
+    "Africa": [
+      "1742006018"
+    ],
+    "Colony01": [
+      "1742006017"
+    ],
+    "Mod2": [
+      "1742006026"
+    ],
+    "Mod3": [
+      "1742006027"
+    ],
+    "Moderate": [
+      "1742006006"
+    ]
+  },
+  "provenance": {
+    "1742006006": "data/config/export/main/asset/assets.xml",
+    "1742006017": "data/config/export/main/asset/assets.xml",
+    "1742006018": "data/config/export/main/asset/assets.xml",
+    "1742006026": "data/config/export/main/asset/assets.xml",
+    "1742006027": "data/config/export/main/asset/assets.xml"
+  }
+}

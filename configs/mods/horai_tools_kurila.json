@@ -1,0 +1,13 @@
+{
+  "mod_id": "horai_tools_kurila",
+  "source_name": "Horai Tools (Kurila)",
+  "version": "1.2.1",
+  "regions": {
+    "Mod2": [
+      "1500303215"
+    ]
+  },
+  "provenance": {
+    "1500303215": "data/config/export/main/asset/assets.xml"
+  }
+}

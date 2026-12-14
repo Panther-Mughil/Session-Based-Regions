@@ -1,0 +1,13 @@
+{
+  "mod_id": "nw_food_works_kurila",
+  "source_name": "New World Food Works (Kurila)",
+  "version": "1.1.2",
+  "regions": {
+    "Colony01": [
+      "1500302491"
+    ]
+  },
+  "provenance": {
+    "1500302491": "data/config/export/main/asset/assets.xml"
+  }
+}

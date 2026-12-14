@@ -1,0 +1,13 @@
+{
+  "mod_id": "PamboS_ConcreteStreet",
+  "source_name": "Concrete Street - Tier 3 Road",
+  "version": "1.0.0",
+  "regions": {
+    "Moderate": [
+      "2001010100"
+    ]
+  },
+  "provenance": {
+    "2001010100": "data/config/export/main/asset/assets.xml"
+  }
+}

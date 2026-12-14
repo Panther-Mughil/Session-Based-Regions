@@ -1,0 +1,13 @@
+{
+  "mod_id": "Early_Research_more_Serp",
+  "source_name": "Early Research Balanced (Serp)",
+  "version": "1.102",
+  "regions": {
+    "Moderate": [
+      "1500000050"
+    ]
+  },
+  "provenance": {
+    "1500000050": "data/config/export/main/asset/assets.xml"
+  }
+}

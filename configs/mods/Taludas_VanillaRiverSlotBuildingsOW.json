@@ -1,0 +1,33 @@
+{
+  "mod_id": "Taludas_VanillaRiverSlotBuildingsOW",
+  "source_name": "Taludas' Collection - Vanilla Riverslot Buildings OW",
+  "version": "1.4.1",
+  "regions": {
+    "Moderate": [
+      "1999002372",
+      "1999002380",
+      "1999002381",
+      "1999003206",
+      "1999003210",
+      "1999003211",
+      "1999003219",
+      "1999003232",
+      "1999005262",
+      "1999010367",
+      "1999010371"
+    ]
+  },
+  "provenance": {
+    "1999002372": "data/config/export/main/asset/assets.xml",
+    "1999002380": "data/config/export/main/asset/assets.xml",
+    "1999002381": "data/config/export/main/asset/assets.xml",
+    "1999003206": "data/config/export/main/asset/assets.xml",
+    "1999003210": "data/config/export/main/asset/assets.xml",
+    "1999003211": "data/config/export/main/asset/assets.xml",
+    "1999003219": "data/config/export/main/asset/assets.xml",
+    "1999003232": "data/config/export/main/asset/assets.xml",
+    "1999005262": "data/config/export/main/asset/assets.xml",
+    "1999010367": "data/config/export/main/asset/assets.xml",
+    "1999010371": "data/config/export/main/asset/assets.xml"
+  }
+}

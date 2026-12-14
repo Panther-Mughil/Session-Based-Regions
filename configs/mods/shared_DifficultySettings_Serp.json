@@ -1,0 +1,22 @@
+{
+  "mod_id": "shared_DifficultySettings_Serp",
+  "source_name": "shared_DifficultySettings_Serp",
+  "version": "1.0",
+  "regions": {
+    "Africa": [
+      "1500005200"
+    ],
+    "Arctic": [
+      "1500005200"
+    ],
+    "Colony01": [
+      "1500005200"
+    ],
+    "Moderate": [
+      "1500005200"
+    ]
+  },
+  "provenance": {
+    "1500005200": "data/config/export/main/asset/assets.xml"
+  }
+}

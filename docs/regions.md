@@ -8,6 +8,8 @@ SBR ships build-mode master lists for the four vanilla region menus and the Mod2
 | `Colony01` | `Colony01.json` | New World hosts |
 | `Arctic` | `Arctic.json` | Arctic hosts |
 | `Africa` | `Africa.json` | Enbesa hosts |
+
+The finalized SBR restore scripts cover Old World (`Moderate`, vanilla session `180023`), New World (`Colony01`, `180025`), Enbesa (`Africa`, `112132`), and Arctic (`Arctic`, `180045`). Offline fixtures test Old World policy and emitted restore handling for all three non-New-World hosts. These tests do not replace in-game checks.
 | `Mod2` | `Mod2.json` | Mod-defined host menu |
 | `Mod3` | `Mod3.json` | Mod-defined host menu |
 

@@ -1,0 +1,49 @@
+{
+  "mod_id": "Maug_Mod_1800_Zusatzliche_Produktionsgebaude_1_4",
+  "source_name": "Maug_Mod_1800_Zusatzliche_Produktionsgebaude_1.4",
+  "version": "0",
+  "regions": {
+    "Colony01": [
+      "1310410",
+      "1310411",
+      "1310412",
+      "1310413",
+      "1310414",
+      "1310415",
+      "2031004018",
+      "2031004020",
+      "2031004022",
+      "2031004024",
+      "2031004026",
+      "2031004030",
+      "2031004031"
+    ],
+    "Moderate": [
+      "1310400",
+      "1310401",
+      "1310402",
+      "1310416",
+      "2031004028"
+    ]
+  },
+  "provenance": {
+    "1310400": "data/config/export/main/asset/assets.xml",
+    "1310401": "data/config/export/main/asset/assets.xml",
+    "1310402": "data/config/export/main/asset/assets.xml",
+    "1310410": "data/config/export/main/asset/assets.xml",
+    "1310411": "data/config/export/main/asset/assets.xml",
+    "1310412": "data/config/export/main/asset/assets.xml",
+    "1310413": "data/config/export/main/asset/assets.xml",
+    "1310414": "data/config/export/main/asset/assets.xml",
+    "1310415": "data/config/export/main/asset/assets.xml",
+    "1310416": "data/config/export/main/asset/assets.xml",
+    "2031004018": "data/config/export/main/asset/assets.xml",
+    "2031004020": "data/config/export/main/asset/assets.xml",
+    "2031004022": "data/config/export/main/asset/assets.xml",
+    "2031004024": "data/config/export/main/asset/assets.xml",
+    "2031004026": "data/config/export/main/asset/assets.xml",
+    "2031004028": "data/config/export/main/asset/assets.xml",
+    "2031004030": "data/config/export/main/asset/assets.xml",
+    "2031004031": "data/config/export/main/asset/assets.xml"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "mod_id": "JDG_02_build_on_the_water",
+  "source_name": "Build on the Water",
+  "version": "2.0",
+  "regions": {
+    "Africa": [
+      "2077022001",
+      "2077022011"
+    ],
+    "Arctic": [
+      "2077023001",
+      "2077023011"
+    ],
+    "Colony01": [
+      "2077021001",
+      "2077021011"
+    ],
+    "Moderate": [
+      "2077020001",
+      "2077020003",
+      "2077020011"
+    ]
+  },
+  "provenance": {
+    "2077020001": "data/config/export/main/asset/assets.xml",
+    "2077020003": "data/config/export/main/asset/assets.xml",
+    "2077020011": "data/config/export/main/asset/assets.xml",
+    "2077021001": "data/config/export/main/asset/assets.xml",
+    "2077021011": "data/config/export/main/asset/assets.xml",
+    "2077022001": "data/config/export/main/asset/assets.xml",
+    "2077022011": "data/config/export/main/asset/assets.xml",
+    "2077023001": "data/config/export/main/asset/assets.xml",
+    "2077023011": "data/config/export/main/asset/assets.xml"
+  }
+}

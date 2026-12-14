@@ -1,0 +1,13 @@
+{
+  "mod_id": "Gas_Fuel_OW_Mortimer",
+  "source_name": "Gas Fuel Station OW",
+  "version": "1.2.0",
+  "regions": {
+    "Moderate": [
+      "1400000215"
+    ]
+  },
+  "provenance": {
+    "1400000215": "data/config/export/main/asset/assets.xml"
+  }
+}

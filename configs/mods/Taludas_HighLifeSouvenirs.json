@@ -1,0 +1,28 @@
+{
+  "mod_id": "Taludas_HighLifeSouvenirs",
+  "source_name": "High Life Souvenirs (Taludas)",
+  "version": "1.0.4",
+  "regions": {
+    "Colony01": [
+      "1999000059",
+      "1999002257",
+      "1999002259",
+      "1999002260",
+      "1999002262"
+    ],
+    "Moderate": [
+      "1999000059",
+      "1999002257",
+      "1999002259",
+      "1999002260",
+      "1999002262"
+    ]
+  },
+  "provenance": {
+    "1999000059": "data/config/export/main/asset/lowlifesouvenirs.include.xml",
+    "1999002257": "data/config/export/main/asset/highlifesouvenirs.include.xml",
+    "1999002259": "data/config/export/main/asset/highlifesouvenirs.include.xml",
+    "1999002260": "data/config/export/main/asset/highlifesouvenirs.include.xml",
+    "1999002262": "data/config/export/main/asset/highlifesouvenirs.include.xml"
+  }
+}

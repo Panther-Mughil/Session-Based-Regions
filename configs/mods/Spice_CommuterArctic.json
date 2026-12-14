@@ -1,0 +1,13 @@
+{
+  "mod_id": "Spice_CommuterArctic",
+  "source_name": "Commuter pier for the Arctic",
+  "version": "1.1.2",
+  "regions": {
+    "Arctic": [
+      "8857105"
+    ]
+  },
+  "provenance": {
+    "8857105": "data/config/export/main/asset/assets.xml"
+  }
+}

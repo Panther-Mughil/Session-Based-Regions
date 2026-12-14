@@ -18,6 +18,8 @@ def test_fragment_is_written_and_generator_matches_cli(tmp_path):
     output = build_project(example(), tmp_path / "out")
     fragment = output / "configs/sessions/land_of_harvests.json"
     assert json.loads(fragment.read_text()) == example()
+    assert (output / "Mod/data/script/sbr_apply.lua").is_file()
+    assert len(list((output / "Mod").rglob("*.*"))) == 17
     plan = (output / "generated/policy.json").read_text()
     cli = subprocess.run(
         [sys.executable, "-I", str(ROOT / "src/generate.py"),
@@ -62,22 +64,31 @@ def test_core_parses_guid_lists_and_threshold_rows():
     assert fragment["progression_thresholds"] == [{"item": "300", "level": "400", "count": 50}]
 
 
-def test_window_starts_and_closes_when_display_exists(tmp_path):
+def test_window_loads_marudia_generates_and_closes(tmp_path, monkeypatch):
     try:
-        from PySide6.QtWidgets import QApplication
+        from PySide6.QtWidgets import QApplication, QFileDialog, QMessageBox, QPushButton
         from app.main import App
     except ImportError:
         pytest.skip("PySide6 is not installed")
     import os
     os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
-    from app.core import build_project
     try:
         app = QApplication.instance() or QApplication([])
         window = App()
-        window.fill_marudia()
-        build_project(window.fragment(), tmp_path / "smoke")
+        monkeypatch.setattr(QFileDialog, "getExistingDirectory",
+                            lambda *_args: str(tmp_path))
+        monkeypatch.setattr(QMessageBox, "information", lambda *_args: None)
+        monkeypatch.setattr(QMessageBox, "critical", lambda *_args: None)
         window.show()
         app.processEvents()
+        next(button for button in window.findChildren(QPushButton)
+             if button.text() == "Load Marudia example").click()
+        next(button for button in window.findChildren(QPushButton)
+             if button.text() == "Validate and generate").click()
+        app.processEvents()
+        output = tmp_path / window.fields["Mod ID"].text()
+        assert (output / "Mod/data/script/sbr_apply.lua").is_file()
+        assert window.status.text().startswith("Validated and generated mod:")
         window.close()
     except RuntimeError as error:
         pytest.skip(str(error))

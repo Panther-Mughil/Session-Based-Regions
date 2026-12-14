@@ -1,0 +1,13 @@
+{
+  "mod_id": "sandwich_recipes_kurila",
+  "source_name": "Sandwiches (Kurila)",
+  "version": "2.2.1",
+  "regions": {
+    "Moderate": [
+      "1500301271"
+    ]
+  },
+  "provenance": {
+    "1500301271": "data/config/export/main/asset/assets.xml"
+  }
+}

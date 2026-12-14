@@ -1,0 +1,22 @@
+{
+  "mod_id": "DiplomacyExpansionSabotage_Serp",
+  "source_name": "Diplomacy Expansion & Sabotage",
+  "version": "1.014",
+  "regions": {
+    "Africa": [
+      "1500006071"
+    ],
+    "Arctic": [
+      "1500006071"
+    ],
+    "Colony01": [
+      "1500006071"
+    ],
+    "Moderate": [
+      "1500006071"
+    ]
+  },
+  "provenance": {
+    "1500006071": "data/config/export/main/asset/assets.xml"
+  }
+}

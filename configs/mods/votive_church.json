@@ -1,0 +1,16 @@
+{
+  "mod_id": "votive_church",
+  "source_name": "Votive Church",
+  "version": "1.2",
+  "regions": {
+    "Africa": [
+      "1453238000"
+    ],
+    "Moderate": [
+      "1453238000"
+    ]
+  },
+  "provenance": {
+    "1453238000": "data/config/export/main/asset/assets.xml"
+  }
+}

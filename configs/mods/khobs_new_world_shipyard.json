@@ -1,0 +1,13 @@
+{
+  "mod_id": "khobs_new_world_shipyard",
+  "source_name": "New World Steam Shipyard",
+  "version": "1.0",
+  "regions": {
+    "Colony01": [
+      "2143505003"
+    ]
+  },
+  "provenance": {
+    "2143505003": "data/config/export/main/asset/assets.xml"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "mod_id": "Sabotage_Serp",
+  "source_name": "Sabotage (Serp)",
+  "version": "1.004",
+  "regions": {
+    "Africa": [
+      "1500001192"
+    ],
+    "Arctic": [
+      "1500001192"
+    ],
+    "Colony01": [
+      "1500001192"
+    ],
+    "Moderate": [
+      "1500001192"
+    ]
+  },
+  "provenance": {
+    "1500001192": "data/config/export/main/asset/Buildings.include.xml"
+  }
+}

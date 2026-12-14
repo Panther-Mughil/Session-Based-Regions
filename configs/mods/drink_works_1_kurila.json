@@ -1,0 +1,23 @@
+{
+  "mod_id": "drink_works_1_kurila",
+  "source_name": "Drink Works 1 (Kurila)",
+  "version": "2.2.7",
+  "regions": {
+    "Colony01": [
+      "1500301089",
+      "1500301095"
+    ],
+    "Moderate": [
+      "1500301081",
+      "1500301084",
+      "1500301109"
+    ]
+  },
+  "provenance": {
+    "1500301081": "data/config/export/main/asset/assets.xml",
+    "1500301084": "data/config/export/main/asset/assets.xml",
+    "1500301089": "data/config/export/main/asset/assets.xml",
+    "1500301095": "data/config/export/main/asset/assets.xml",
+    "1500301109": "data/config/export/main/asset/assets.xml"
+  }
+}
