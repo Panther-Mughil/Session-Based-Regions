@@ -2390,14 +2390,60 @@ local function verify_stamp_write()
         if out then out:write(tostring(verify_now) .. "\n") out:close() end
     end)
 end
--- Host-arrival verification of a PENDING snapshot (brief fix 3): the
--- previous pass replayed it and set pending=1. Read every written GUID
--- back NOW, before any relock of this pass (host state only). All
--- verified -> the verify pass deleted the file: latch the marker and
--- return silently (that restore already completed last pass; idle
--- re-fires then take the marker-valid path with zero unlocks). Still
--- missing -> the verify pass already retried them; do not replay
--- again this pass (snap_consumed), pending stays, marker stays open.
+-- Host-arrival verification of a PENDING snapshot (brief fix 3, fix #4
+-- guard): the previous pass replayed it and set pending=1. Read every
+-- written GUID back NOW, before any relock of this pass (host state
+-- only). Fix #4 (same departure keeps the file): "verified" means
+-- every written GUID above reads back unlocked, including the
+-- sentinels -- but on a same-departure second pass the game sets the
+-- sentinel unlocked (host state) while the file is still the record
+-- of THIS departure. A pass that reads the sentinel unlocked while
+-- the snapshot's own session is an Enclave we just left and the file
+-- is pending is still THIS departure's second pass, not a new
+-- arrival's verify: keep the file, do not latch, do not replay again
+-- (snap_consumed; the verify retries already covered the missing).
+-- Only a verify where the sentinels read locked (the stay inside
+-- pattern, or a later arrival after a fresh hide application) may
+-- delete the file and latch. Still missing -> retries issued above,
+-- pending stays, marker stays open.
+-- WHY no-delete on same-departure: snapshot_verify_pass deletes the
+-- file on success (clear pending, snapshot_remove). Before the
+-- hotfix a pending file was only verified on the NEXT arrival, so a
+-- same-departure second pass always found it pending and kept it.
+-- The host-arrival verify below runs in-pass on the very next pass:
+-- the writes land immediately, every GUID reads back unlocked, and
+-- the verify deletes the record the leg (and a game reload) still
+-- needs. So the same-departure branch reads and retries only.
+local function verify_retry_only_no_delete(key, skip)
+    -- Read + retry without the verify pass's delete-on-success.
+    local vsnap = snapshot_read(key, snapshot_fingerprint())
+    if not vsnap then return 0, 0, {} end
+    local replay = {}
+    for i = 1, #vsnap.guids do replay[#replay + 1] = vsnap.guids[i] end
+    for i = 1, #(vsnap.earned or {}) do replay[#replay + 1] = vsnap.earned[i] end
+    local verified, still = 0, {}
+    for i = 1, #replay do
+        local g = replay[i]
+        if not (skip and skip(g)) then
+            local ok, v = pcall(function() return ts.Unlock.GetIsUnlocked(g) end)
+            if ok and (v == true or v == 1) then verified = verified + 1
+            else still[#still + 1] = g end
+        end
+    end
+    if #still > 0 then
+        local tries = vsnap.tries or 0
+        if tries < 3 then
+            for i = 1, #still do
+                local ok, err = unlock_if_locked(still[i])
+                if not ok then note_fail(still[i], "verify_retry:" .. tostring(err)) end
+            end
+            snapshot_write_tries(key, tries + 1)
+        end
+    end
+    local names = {}
+    for i = 1, math.min(#still, 10) do names[#names + 1] = tostring(still[i]) end
+    return verified, #still, names
+end
 local snap_consumed = false
 -- The pending branch ignores the stamp: host arrival is the trigger,
 -- and a verify pass here either latches (quiet return) or deletes
@@ -2405,16 +2451,40 @@ local snap_consumed = false
 if snap and snap.pending and not snap_stale and not snap_shrunk
         and not registry_changed then
     local _vskip = function(g) return never[g] or CONTENT_LOOKUP[g] end
-    verify_n, verify_missing, verify_names = snapshot_verify_pass(
-        participant_key(), _vskip)
-    verify_stamp_write()
-    if verify_missing == 0 then
-        local _now = marker_now()
-        if _now then marker_write(MARKER, SIG, _now) end
-        pcall(watch_repeat, watch_ctx)
-        return
+    local _same_departure = sentinel_unlocked()
+    if _same_departure then
+        -- Fix #4: same-departure pass. Keep the file (no verify-delete).
+        -- When every written GUID reads back unlocked here, this pass
+        -- verified without writing: latch the marker and return
+        -- quietly NOW (the departure pass already did the work and
+        -- logged it; running the item loop again would repeat the
+        -- grants through the trigger/default branches). The file
+        -- stays pending for a reload's next real arrival, which
+        -- re-reads unlocked and re-latches without replaying. While
+        -- anything is still missing, the retries above issued and
+        -- snap_consumed suppresses the replay; marker stays open.
+        verify_n, verify_missing, verify_names =
+            verify_retry_only_no_delete(participant_key(), _vskip)
+        verify_stamp_write()
+        if verify_missing == 0 then
+            local _now = marker_now()
+            if _now then marker_write(MARKER, SIG, _now) end
+            pcall(watch_repeat, watch_ctx)
+            return
+        end
+        snap_consumed = true
+    else
+        verify_n, verify_missing, verify_names = snapshot_verify_pass(
+            participant_key(), _vskip)
+        verify_stamp_write()
+        if verify_missing == 0 then
+            local _now = marker_now()
+            if _now then marker_write(MARKER, SIG, _now) end
+            pcall(watch_repeat, watch_ctx)
+            return
+        end
+        snap_consumed = true
     end
-    snap_consumed = true
 elseif not snap and not snap_stale and not snap_shrunk
         and not verify_done_this_tick then
     local _vskip = function(g) return never[g] end
@@ -2556,9 +2626,15 @@ end
 -- no creative, DLC or extra conditions, never a preview-only item.
 do
     local level_counts = {}
+    -- Fix #4 companion: a consumed pass (pending snapshot verified
+    -- or retried above, replay suppressed) must not re-run catch-up:
+    -- its rows would re-read locked (the departure writes are still
+    -- landing) and repeat the unlocks the departure pass already
+    -- issued. Catch-up runs on the writing pass and on a genuine
+    -- later arrival (no pending record), never here.
     for i = 1, #RESTORE_THRESHOLDS do
         local row = RESTORE_THRESHOLDS[i]
-        if not never[row.item] and not content_lookup[row.item] then
+        if not snap_consumed and not never[row.item] and not content_lookup[row.item] then
             local cached = level_counts[row.level]
             if not cached then
                 local ok, v = pcall(function() return ts.Economy.GetMaxReachedPopulationCount(row.level) end)
@@ -2633,7 +2709,11 @@ if snap_present and (recorded_n > 0 or verify_missing > 0) then
     -- Already pending from last pass and only re-verified this pass:
     -- the file already carries pending=1 (verify wrote tries only);
     -- rewriting it back here would re-mark every idle pass. Only the
-    -- writing pass (recorded work) re-marks.
+    -- writing pass (recorded work) re-marks. A consumed pass that
+    -- verified everything (verify_missing == 0, recorded_n == 0)
+    -- does not enter here: it wrote nothing, pending stays on disk,
+    -- and the marker latches below — idle then takes the quiet path
+    -- while the file survives for the next real arrival (fix #4).
     if not snap_consumed then snapshot_set_pending(participant_key(), true) end
     pending_now = true
 end
@@ -2679,8 +2759,18 @@ if verify_missing > 0 then
         "missing_guids=" .. table.concat(verify_names, ",")
 end
 restore_extra[#restore_extra + 1] = transfering_tag
-pcall(gate_log, sid, "restore", via_for(sid_num), "absent", #ITEMS, okc,
-    restore_extra)
+-- Fix #4 companion (lag-free idle): a consumed pass that verified
+-- everything wrote nothing new (the departure pass already logged
+-- recorded=/unlocked=). Its line would differ from the departure
+-- line only by verified=128, defeating the 60 s dedupe for exactly
+-- one extra line per departure — the "exactly one restore" leg
+-- counts it. The marker latched above makes every later pass take
+-- the quiet marker-valid path, so suppress this pass's line; a
+-- still-missing consumed pass keeps its line (missing= is news).
+if not (snap_consumed and verify_missing == 0 and recorded_n == 0) then
+    pcall(gate_log, sid, "restore", via_for(sid_num), "absent", #ITEMS, okc,
+        restore_extra)
+end
 '''
 
 CREATIVE_LUA = r'''-- Generated by Session Based Regions emit.py. Do not hand edit.
