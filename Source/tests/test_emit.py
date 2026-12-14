@@ -295,13 +295,15 @@ class EmitTest(unittest.TestCase):
             apply)
         self.assertIn("marker_remove(MARKER)", apply)
         self.assertIn("marker_remove(MARKER_CREATIVE)", apply)
-        # Both removals run before this session's content is applied.
+        # Both removals run before this session's content is applied
+        # (main flow after the shared restore body definition).
+        _main_at = apply.index("local PULSE =")
         self.assertLess(
-            apply.index("marker_remove(MARKER)"),
-            apply.index("local okc = 0"))
+            apply.index("marker_remove(MARKER)", _main_at),
+            apply.index("local okc = 0", _main_at))
         self.assertLess(
-            apply.index("marker_remove(MARKER_CREATIVE)"),
-            apply.index("local okc = 0"))
+            apply.index("marker_remove(MARKER_CREATIVE)", _main_at),
+            apply.index("local okc = 0", _main_at))
 
     def test_no_placeholder_guid_reaches_the_emitted_outputs(self):
         emission = self.plan()
@@ -801,14 +803,18 @@ class EmitTest(unittest.TestCase):
         check = ('if mode == "normal" and marker_valid('
                  "APPLY_MARKER, sig, MARKER_AGE) then return end")
         self.assertIn(check, apply)
-        # The hit returns before the ALWAYS_UNLOCKED loop and before any work.
+        # The hit returns before the ALWAYS_UNLOCKED loop in the main
+        # flow (the shared restore body above also contains that loop;
+        # measure on the post-body main flow).
+        _main_at = apply.index("local PULSE =")
         self.assertLess(
-            apply.index(check), apply.index("for i = 1, #ALWAYS_UNLOCKED do"))
-        # A hit is silent: no log call between the check and the loop.
+            apply.index(check, _main_at),
+            apply.index("for i = 1, #ALWAYS_UNLOCKED do", _main_at))
+        # A hit is silent in the main flow: no log call between check and loop.
         self.assertNotIn(
             "gate_log",
-            apply[apply.index(check):apply.index(
-                "for i = 1, #ALWAYS_UNLOCKED do")])
+            apply[apply.index(check, _main_at):apply.index(
+                "for i = 1, #ALWAYS_UNLOCKED do", _main_at)])
         # Apply log lines: main + rehide + two verify + host_guard +
         # session_unconfirmed belt (013000). Marker only when resolved.
         self.assertEqual(apply.count('gate_log, sid, "apply"'), 6)
@@ -949,7 +955,7 @@ class EmitTest(unittest.TestCase):
         # hide in silence again. No branch=settle line remains.
         emission = self.plan()
         work_log = {
-            "sbr_restore.lua": 'gate_log, sid, "restore", via_for(sid_num)',
+            "sbr_restore.lua": 'via_override or via_for(sid_num)',
             "sbr_restore_creative.lua": 'gate_log, sid, "creative", via_for(sid_num)',
         }
         marker = "if marker_valid(MARKER, SIG, MARKER_AGE) then"
@@ -970,9 +976,10 @@ class EmitTest(unittest.TestCase):
         self.assertIn("local triggers = {}", apply)
         self.assertIn("triggers[tt] = true", apply)
         self.assertIn("for t in pairs(triggers) do", apply)
-        # The registration call appears exactly once, inside the dedupe loop.
+        # Registration appears in the apply main flow (deduped loop)
+        # and in the shared restore body — two textual sites, each deduped.
         self.assertEqual(
-            apply.count("RegisterTriggerForCurrentParticipant"), 1)
+            apply.count("RegisterTriggerForCurrentParticipant"), 2)
         self.assertIn(
             "pcall(ts.Conditions.RegisterTriggerForCurrentParticipant, t)",
             apply)
@@ -1022,12 +1029,15 @@ class EmitTest(unittest.TestCase):
         self.assertIn("[2001204000] = 36,", apply)
         self.assertIn("[2001204000] = 14,", apply)
         self.assertIn('gate_log, sid, "BAD-FRAGMENT", "selfcheck"', apply)
-        # The check runs before the marker check and before any unlock call.
-        bad = apply.index('gate_log, sid, "BAD-FRAGMENT"')
+        # The check runs before the marker check and before any unlock call
+        # (measured on the main flow after the shared body definition).
+        _main_at = apply.index("local PULSE =")
+        bad = apply.index('gate_log, sid, "BAD-FRAGMENT"', _main_at)
         self.assertLess(bad, apply.index(
             'if mode == "normal" and marker_valid('
-            "APPLY_MARKER, sig, MARKER_AGE) then return end"))
-        self.assertLess(bad, apply.index("for i = 1, #ALWAYS_UNLOCKED do"))
+            "APPLY_MARKER, sig, MARKER_AGE) then return end", _main_at))
+        self.assertLess(bad, apply.index(
+            "for i = 1, #ALWAYS_UNLOCKED do", _main_at))
         # ... and returns without falling through to locking or unlocking.
         self.assertIn("    return\nend", apply[bad:bad + 400])
 
@@ -1198,14 +1208,49 @@ class EmitTest(unittest.TestCase):
         self.assertIn(
             2100118246, {int(tok) for tok in re.findall(r"\b\d+\b", marudia)})
         self.assertIn("pcall(ts.Unlock.SetRelockNet, hide_items[i])", apply)
-        # The apply path relocks the burrito through the hide set only. The
-        # entry snapshot mirrors NEVER_UNLOCK as a read-only capture filter
-        # (never recorded, never unlocked), but no never-unlock relock pass
-        # and no never_skipped counter live in apply.
-        self.assertNotIn("never_skipped", apply)
-        self.assertNotIn("SetRelockNet, NEVER_UNLOCK", apply)
-        self.assertNotIn("SetUnlockNet, NEVER_UNLOCK", apply)
+        # The apply MAIN FLOW relocks the burrito through the hide set only.
+        # The entry snapshot mirrors NEVER_UNLOCK as a read-only capture
+        # filter (never recorded, never unlocked), and the shared restore
+        # body (spliced whole into both scripts) carries the restore
+        # counter/relock — there is exactly one such body, proved by the
+        # identical text (see test_one_shared_restore_body_in_both_scripts).
+        _body_at = apply.index("local function restore_decision_body")
+        _main_at = apply.index("local PULSE =", _body_at)
+        _main = apply[_main_at:]
+        self.assertNotIn("never_skipped", _main)
+        self.assertNotIn("SetRelockNet, NEVER_UNLOCK", _main)
+        self.assertNotIn("SetUnlockNet, NEVER_UNLOCK", _main)
         self.assertIn("NEVER_UNLOCK_APPLY", apply)
+
+
+    def test_one_shared_restore_body_in_both_scripts(self):
+        # Single-routine proof (heartbeat brief): the restore decision
+        # body is sited exactly once in each of apply and restore, byte-
+        # identical between them (the splice), both call sites go through
+        # LOG_STATE.restore_body, and neither script carries the old
+        # partial heartbeat copy (no second snapshot_state-driven replay
+        # outside the body).
+        emission = self.plan()
+        apply = emission.outputs["data/script/sbr_apply.lua"]
+        restore = emission.outputs["data/script/sbr_restore.lua"]
+        marker = "LOG_STATE.restore_body = restore_decision_body"
+        self.assertEqual(apply.count(marker), 1)
+        self.assertEqual(restore.count(marker), 1)
+        self.assertEqual(apply.count("local function restore_decision_body"), 1)
+        self.assertEqual(restore.count("local function restore_decision_body"), 1)
+        _a = apply.index("do\n    local function restore_decision_body")
+        _b = apply.index(marker, _a) + len(marker)
+        _body_apply = apply[_a:_b]
+        _c = restore.index("do\n    local function restore_decision_body")
+        _d = restore.index(marker, _c) + len(marker)
+        self.assertEqual(_body_apply, restore[_c:_d])
+        # Both entry points call the one routine; the heartbeat passes
+        # via=heartbeat, the named restore passes nothing.
+        self.assertIn('LOG_STATE.restore_body("heartbeat")', apply)
+        self.assertIn("LOG_STATE.restore_body()", restore)
+        # The content relock lives inside the one body (the old partial
+        # copy missed it).
+        self.assertIn("SetRelockNet, CONTENT_ITEMS[i]", _body_apply)
 
 
 if __name__ == "__main__":

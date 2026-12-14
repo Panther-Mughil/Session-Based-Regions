@@ -2656,14 +2656,6 @@ do
     end
 end
 
-for i = 1, #ALWAYS_UNLOCKED do
-    local ok, err = unlock_if_locked(ALWAYS_UNLOCKED[i])
-    if not ok then note_fail(ALWAYS_UNLOCKED[i], "keep_unlocked:" .. tostring(err)) end
-end
-
--- The client that runs ActionExecuteScript answers for its own session. If the
--- API is unavailable this stays nil and the script takes the restore path; the
--- hide trigger still re-locks the session every 2 s.
 local sid, sid_num = session_guid()
 local hide_items = sid_num and HIDE_SETS[sid_num]
 
@@ -2679,6 +2671,26 @@ if hide_items then
     pcall(gate_log, sid, "hide", "hide", marker_before and "present" or "absent", #hide_items, okc)
     return
 end
+
+do
+    local function restore_decision_body(via_override)
+    local watch_ctx = watch_ctx
+    local watch_pairs = watch_pairs or {}
+    local transfering_tag = transfering_tag or "transfering=deferred"
+    local RESTORE_THRESHOLDS = RESTORE_THRESHOLDS or LOG_STATE.thresholds or {}
+    local SETTLE_FLAG = SETTLE_FLAG or LOG_STATE.settle_flag
+    local SIG = SIG or marker_sig_of(#ITEMS)
+    local never = never or NEVER_UNLOCK_LOOKUP
+    local CONTENT_ITEMS = CONTENT_ITEMS or CONTENT_ITEMS_APPLY
+    local NEVER_UNLOCK = NEVER_UNLOCK or NEVER_UNLOCK_APPLY
+for i = 1, #ALWAYS_UNLOCKED do
+    local ok, err = unlock_if_locked(ALWAYS_UNLOCKED[i])
+    if not ok then note_fail(ALWAYS_UNLOCKED[i], "keep_unlocked:" .. tostring(err)) end
+end
+
+-- The client that runs ActionExecuteScript answers for its own session. If the
+-- API is unavailable this stays nil and the script takes the restore path; the
+-- hide trigger still re-locks the session every 2 s.
 
 -- Only a run that leaves the session invalidates the apply marker. The hide
 -- branch above returns first, so the 2 s hide re-fire inside the session can
@@ -2697,7 +2709,7 @@ if marker_valid(MARKER, SIG, MARKER_AGE) then
     else
         pcall(watch_repeat, watch_ctx)
         -- Req 3: one logged line per trip for this early return.
-        pcall(gate_log, sid, "restore", via_for(sid_num), "present", #ITEMS, 0, {
+        pcall(gate_log, sid, "restore", via_override or via_for(sid_num), "present", #ITEMS, 0, {
             "reason=marker_valid",
             "snapshot=none",
             transfering_tag,
@@ -2886,7 +2898,7 @@ if snap_deferred then
         "missing=0",
     }
     _extra[#_extra + 1] = transfering_tag
-    pcall(gate_log, sid, "restore", via_for(sid_num), "absent", #ITEMS, 0, _extra)
+    pcall(gate_log, sid, "restore", via_override or via_for(sid_num), "absent", #ITEMS, 0, _extra)
     return
 end
 -- The pending branch ignores the stamp: host arrival is the trigger,
@@ -3234,6 +3246,9 @@ if verify_missing > 0 then
     restore_extra[#restore_extra + 1] =
         "missing_guids=" .. table.concat(verify_names, ",")
 end
+if via_override == "heartbeat" then
+    restore_extra[#restore_extra + 1] = "reason=heartbeat"
+end
 restore_extra[#restore_extra + 1] = transfering_tag
 -- Fix #4 companion (lag-free idle): a consumed pass that verified
 -- everything wrote nothing new (the departure pass already logged
@@ -3244,6 +3259,13 @@ restore_extra[#restore_extra + 1] = transfering_tag
 -- the quiet marker-valid path, so suppress this pass's line; a
 -- still-missing consumed pass keeps its line (missing= is news).
 if not (snap_consumed and verify_missing == 0 and recorded_n == 0) then
-    pcall(gate_log, sid, "restore", via_for(sid_num), "absent", #ITEMS, okc,
+    pcall(gate_log, sid, "restore", via_override or via_for(sid_num), "absent", #ITEMS, okc,
         restore_extra)
 end
+end
+LOG_STATE.restore_body = restore_decision_body
+end
+
+
+LOG_STATE.restore_body()
+

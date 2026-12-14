@@ -45,8 +45,13 @@ class WatchTest(unittest.TestCase):
         # and the Part A save-ID mint (SetUnlockNet, SAVEID_FLAGS[i])
         # before the keep grant; capture reads sit before the hide relock.
         expected = {
+            # Apply carries the shared restore body (hb heartbeat): its
+            # relock tail (NEVER/CONTENT) is the one restore routine, and
+            # the main-flow hide relock closes the sequence.
             "apply": ["SetUnlockNet, SAVEID_FLAGS[i]", "SetRelockNet, g", keep,
                       register, "unlock_if_locked, row.item",
+                      "SetRelockNet, NEVER_UNLOCK[i]",
+                      "SetRelockNet, CONTENT_ITEMS[i]",
                       "unlock_if_locked, always_items[i]", "unlock_if_locked, forced_items[i]",
                       "unlock_if_locked, items[i]", hide],
             "restore": ["SetUnlockNet, SAVEID_FLAGS[i]", keep, hide, register,
@@ -68,7 +73,8 @@ class WatchTest(unittest.TestCase):
             direct = re.findall(
                 r"ts\.Unlock\.SetUnlockNet,\s*([^\n)]+)", text)
             wanted = ["g", "SAVEID_FLAGS[i]", "SAVEID_CHECK"]
-            if name == "restore":
+            # Restore body (shared with apply heartbeat): fix #11 second g.
+            if name in ("restore", "apply"):
                 wanted = wanted + ["g"]
             self.assertEqual(direct, wanted, name)
             seq = []
