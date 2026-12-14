@@ -1,0 +1,14 @@
+<ModOps>
+  <ModOp Type="addNextSibling" GUID="700">
+    <Asset>
+      <Template>ConstructionCategory</Template>
+      <Values>
+        <Standard><GUID>722</GUID><Name>Inserted Category</Name></Standard>
+        <ConstructionCategory><BuildingList><Item><Building>731</Building></Item></BuildingList></ConstructionCategory>
+      </Values>
+    </Asset>
+  </ModOp>
+  <ModOp Type="add" GUID="700" Path="Values/ConstructionCategory/BuildingList">
+    <Item><Building>722</Building></Item>
+  </ModOp>
+</ModOps>

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "mod_id": "My_Session_Gate_OldWorld",
+  "mod_name": "My Session Gate (Old World)",
+  "creator": "Your name",
+  "version": "0.1.0",
+  "description": "Hides the Old World tier tabs inside my custom session.",
+  "category": "Gameplay",
+  "region": "old_world",
+  "hide_session": {
+    "guid": 900000002,
+    "name": "My Custom Session"
+  },
+  "trigger_guid_base": null,
+  "script_prefix": "my_gate",
+  "marker_dir": "logs",
+  "streets_unified": {
+    "required": true
+  },
+  "modules": [
+    {
+      "key": "core",
+      "name": "Base game",
+      "enabled": true,
+      "items_file": "../../presets/items/old_world_core.json"
+    }
+  ]
+}

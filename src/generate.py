@@ -1,1724 +1,1942 @@
-"""Build a session menu gate from a config file and a region preset.
+"""Session Based Regions - offline policy generator (dry run only).
 
-The generated mod has four parts:
-  * modinfo.json, with the Streets Unified dependency
-  * data/config/export/main/asset/assets.xml, the session triggers
-  * data/script/<prefix>_<module>_{hide,show,creative}.lua, the lock lists
-  * runtime logs under logs/<prefix>.log, written by every generated script
+Reads the base registry and its per-region and per-mod data files, validates
+them, and computes the hide set for every registered session:
 
-The engine matches the hardened private generator:
-  * hide: ConditionActiveSession on the hidden session, ResetTrigger 2000 ms;
-  * restore: one trigger per named show session, a generic trigger conditioned
-    on the hidden session with SessionBlacklist 1, and a settle trigger that
-    consumes a locked FeatureUnlock flag after a 500 ms arrival cue;
-  * creative variants of the named, generic and settle triggers;
-  * v2 restore markers with a signature and a 6 h age limit;
-  * a rotated runtime log with per-key dedupe and every io/os call in pcall.
+    menu_items(R) = base_items(R) + curated(R) + every mod's regions[R]
+    own_items(S)  = categories + items + scanned session_additions(S)
 
-Each module is independent. The core module covers the base game, and every
-compatibility module covers one group of installed mods, so a problem in one
-module cannot break the other modules.
+    hide_set(S) = menu_items(R) + every other session's own items in R
+                  - keep_unlocked(S) - global_keep_unlocked
+
+where R is the session's region menu key. The data files are the source:
+
+  * configs/regions/<key>.json - one hand-maintained file per region:
+    base_items, curated, never_unlock, the region metadata and its vanilla
+    sessions. `menu_items` is DERIVED here, never stored.
+  * configs/mods/<mod_id>.json - scanner output, one file per source mod:
+    its per-region scanned additions and the GUID - source path provenance.
+    Session-owned items never appear; they live in configs/sessions/*.json.
+
+The base registry holds only shared data: schema_version, library, menu_asset,
+global_keep_unlocked, guid_library and notes.
+
+This job writes no XML, no Lua and allocates no GUIDs. The policy object it
+builds is the single input a later job will hand to an emitter; see
+Policy.emission_plan(), emit_assets_xml() and emit_lua().
 
 Usage:
-  python src/generate.py --config examples/new_world/config.json
-  python src/generate.py --config examples/new_world/config.json \
-      --compat compat.json --out out/new_world
+  python3 -I generate.py --dry-run
+  python3 -I generate.py --registry configs/registry.json --json
+  python3 -I generate.py --import-presets
+
+--import-presets reads the four curated per-region presets and writes their
+tabs + leaves + containers into each region file's `base_items`. It is
+idempotent and preserves curated, never_unlock, the owner note, the vanilla
+sessions and every session fragment byte for byte.
+
+Exit codes: 0 success, 2 a registry or argument error (message on stderr).
 """
 
 from __future__ import annotations
 
 import argparse
-import hashlib
+import copy
 import json
 import re
 import sys
+from dataclasses import dataclass
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-
-from common import (  # noqa: E402
-    ToolError,
-    as_guid,
-    fail,
-    guid_list,
-    info,
-    load_preset,
-    load_sessions,
-    preset_street_guids,
-    read_item_file,
-    read_json,
-    warn,
-)
-from version import __version__  # noqa: E402
-
-TOOLKIT_NAME = "Anno Session Regions"
-DEFAULT_INCLUDE = ["leaves", "containers", "tabs"]
-LANGUAGES = (
-    "Chinese",
-    "English",
-    "French",
-    "German",
-    "Italian",
-    "Japanese",
-    "Korean",
-    "Polish",
-    "Russian",
-    "Spanish",
-    "Taiwanese",
-)
-
-
-def localized(value: str) -> dict:
-    """All 11 modinfo language keys, with the English value filled in."""
-    return {language: (value if language == "English" else None) for language in LANGUAGES}
-
-
-# Runtime log and marker block, prepended to every generated script. It is NOT
-# passed through str.format: braces are literal Lua. Placeholders are plain
-# replaces. This block is byte-for-byte the hardened engine.
-#
-# Rules it implements:
-#   - one line per state change: an identical ident+session+branch+marker+failed
-#     repeat inside LOGWINDOW seconds is skipped (the hide trigger re-fires
-#     every 2 s). With no clock, dedupe is skipped entirely rather than storing
-#     a zero timestamp;
-#   - bounded: logs/<name>.log rotates to logs/<name>.prev.log at LIMIT bytes,
-#     one backup kept; the backup is only replaced by a successful rename;
-#   - fail-safe: every file call runs inside pcall(function() ... end), so a
-#     missing io/os table cannot break the gate; logs/menugate_debug.off
-#     disables the log entirely;
-#   - restore markers are stamped "v2|<signature>|<os.time>". A marker counts
-#     only when its signature (script ident + item count) matches and it is
-#     younger than MARKER_AGE seconds, so one that survives a failed removal
-#     expires instead of latching a restore off forever.
-LOG_LUA = """-- ---------------------------------------------------------------------------
--- Runtime log and file helpers. Writes logs/menugate.log next to the game's
--- other logs. One line per state change; an identical script+session+branch+
--- marker+failed repeat inside 60 s is skipped, so the 2 s re-fire does not
--- spam. Rotates to logs/menugate.prev.log at 256 KB and keeps one backup.
--- Every file call runs inside pcall(function() ... end), so a missing io or os
--- table cannot break the gate. Create logs/menugate_debug.off to silence it.
---
--- Restore markers are stamped "v2|<signature>|<os.time>". A marker only counts
--- when the signature (script ident + item count) matches and it is younger
--- than MARKER_AGE seconds. Empty, garbled, foreign and stale markers are
--- treated as absent, so a marker that survives a failed removal expires
--- instead of latching a restore off forever.
--- ---------------------------------------------------------------------------
-local IDENT = "__IDENT__"
-local LOGFILE = "__LOGFILE__"
-local LOGBACKUP = "__LOGBACKUP__"
-local LOGCURSOR = "__LOGCURSOR__"
-local LOGLIMIT = __LIMIT__
-local LOGWINDOW = __WINDOW__
-local MARKER_AGE = __MARKERAGE__
-local NAMED_SESSIONS = { __NAMED__ }
-local KNOWN_SESSIONS = {
-__KNOWN__
+SCHEMA_VERSION = 1
+# The four region keys the game ships. They are always required, and they are
+# the only keys that may be declared `kind: vanilla`. Any other key is a modded
+# region and must say which mod defines its construction menu.
+VANILLA_REGION_KEYS = ("Moderate", "Colony01", "Arctic", "Africa")
+# Region asset (the `<Region>` asset behind each construction-menu key), as the
+# owner confirmed from the archives. A vanilla region declares this value; it is
+# descriptive policy data here, not an override.
+VANILLA_REGION_ASSETS = {
+    "Moderate": "5000000",
+    "Colony01": "5000001",
+    "Africa": "114327",
+    "Arctic": "160001",
 }
+REGION_KINDS = ("vanilla", "modded")
+# The vanilla sessions are stored per region, but the emitter allocates its
+# restore triggers in this stable order. Keeping it here means the emitted
+# bytes do not move when a region file is reorganised.
+VANILLA_SESSION_ORDER = ("180023", "180025", "112132", "180045", "110934")
+DEFAULT_REGISTRY = Path(__file__).resolve().parent.parent / "configs" / "registry.json"
+# A session descriptor lives in its own fragment, not in the base registry.
+# The default folder sits beside the registry it feeds.
+DEFAULT_SESSIONS_DIR_NAME = "sessions"
+# Region metadata and the scanner's per-mod attribution sit beside the
+# registry too. One file per region, one file per source mod.
+DEFAULT_REGIONS_DIR_NAME = "regions"
+DEFAULT_MODS_DIR_NAME = "mods"
+# Every field a session fragment may declare. A fragment is the modder-facing
+# unit: one JSON object holding one session descriptor, with no Lua, no trigger
+# and no guid_library. Anything outside this set is a typo the build must name.
+SESSION_FIELDS = (
+    "mod_id",
+    "mod_name",
+    "session_guid",
+    "session_name",
+    "region",
+    "script_prefix",
+    "guid_range",
+    "categories",
+    "items",
+    "session_additions",
+    "content_items",
+    "progression_items",
+    "progression_thresholds",
+    "always_on_entry",
+    "tier_goods",
+    "keep_unlocked",
+    "placeholder",
+    "note",
+)
+SESSION_REQUIRED_FIELDS = ("mod_id", "session_guid", "region", "script_prefix")
+SESSION_GUID_LIST_FIELDS = (
+    "categories",
+    "items",
+    "session_additions",
+    "content_items",
+    "progression_items",
+    "always_on_entry",
+    "tier_goods",
+    "keep_unlocked",
+)
+DEFAULT_PRESETS_DIR = Path(__file__).resolve().parent.parent / "presets" / "items"
+# The four curated presets this importer reads. The region key comes from each
+# file's own region_node, so the file order here is not a region mapping.
+PRESET_FILES = (
+    "old_world_core.json",
+    "new_world_core.json",
+    "arctic_core.json",
+    "enbesa_core.json",
+)
 
-local fails = {}
 
-local function note_fail(guid, err)
-    fails[#fails + 1] = { guid, err }
-end
+class PolicyError(Exception):
+    """A registry or argument problem the owner can fix."""
 
-local function log_stamp()
-    local ok, s = pcall(function() return os.date("!%Y-%m-%d %H:%M:%S") end)
-    if ok and type(s) == "string" and s ~= "" then return s end
-    return "0000-00-00 00:00:00"
-end
 
-local function log_now()
-    local ok, t = pcall(function() return os.time() end)
-    if ok and type(t) == "number" then return t end
-    return nil
-end
+@dataclass(frozen=True)
+class Region:
+    key: str
+    menu_key: str
+    display_name: str
+    kind: str
+    region_asset: str
+    source_mod: str | None
+    menu_items: frozenset[str]
+    # Menu items the restore must never unlock for the player. They stay in the
+    # menu and the hide set; the runtime relocks the current participant only,
+    # so an AI participant keeps its own unlocked state.
+    never_unlock: frozenset[str]
+    menu_items_complete: bool
+    note: str = ""
 
-local function log_disabled()
-    local ok, f = pcall(function() return io.open("logs/menugate_debug.off", "r") end)
-    if ok and f then
-        pcall(function() f:close() end)
-        return true
-    end
-    return false
-end
 
--- ---------------------------------------------------------------- markers --
-local function marker_exists(path)
-    local ok, f = pcall(function() return io.open(path, "r") end)
-    if ok and f then
-        pcall(function() f:close() end)
-        return true
-    end
-    return false
-end
+@dataclass(frozen=True)
+class ThresholdRow:
+    """One progression catch-up row: an item, the population level it reads and
+    the count at which the item is earned. The consumer mod owns these numbers;
+    SBR never hard-codes a threshold."""
 
-local function marker_sig_of(count)
-    return IDENT .. "|" .. tostring(count)
-end
+    item: str
+    level: str
+    count: int
 
-local function marker_now()
-    local ok, t = pcall(function() return os.time() end)
-    if ok and type(t) == "number" then return t end
-    return nil
-end
 
-local function marker_valid(path, sig, limit)
-    local ok, f = pcall(function() return io.open(path, "r") end)
-    if not (ok and f) then return false end
-    local rok, data = pcall(function() return f:read("*a") end)
-    pcall(function() f:close() end)
-    if not (rok and type(data) == "string") then return false end
-    local msig, at = data:match("^v2|(.*)|(%-?%d+)%s*$")
-    if not msig or msig ~= sig then return false end
-    local n = tonumber(at)
-    if not n or n <= 0 then return false end
-    local now = marker_now()
-    if not now then return false end
-    local age = now - n
-    if age < 0 or age > limit then return false end
-    return true
-end
+@dataclass(frozen=True)
+class Session:
+    mod_id: str
+    mod_name: str
+    session_guid: str
+    session_name: str
+    region: str
+    script_prefix: str
+    categories: frozenset[str]
+    items: frozenset[str]
+    session_additions: frozenset[str]
+    content_items: frozenset[str]
+    progression_items: frozenset[str]
+    always_on_entry: frozenset[str]
+    # Goods whose availability follows the population tier that names them in
+    # its unlock-goods list, the way vanilla goods work. SBR never unlocks
+    # them on entry in normal mode: tier membership in a *UnlockGoods /
+    # *ConsumerGoods list, resolved through the keyword filter, is what makes
+    # a good selectable. A tier good stays in content_items, so the restore
+    # still relocks it outside the session and another session still hides it.
+    # Creative mode grants it like everything else. Empty when a session
+    # declares no tier goods.
+    tier_goods: frozenset[str] = frozenset()
+    keep_unlocked: frozenset[str] = frozenset()
+    placeholder: bool = False
+    note: str = ""
+    # Slice of the session mod's own GUID band that the emitter may allocate
+    # this session's runtime trigger from. None means the session declares no
+    # band; the emitter refuses to emit an apply trigger for it.
+    guid_range: tuple[int, int] | None = None
+    # Optional catch-up rows. Each row says: when population level `level` is at
+    # least `count`, the apply may unlock `item` directly. This restores an
+    # already-earned item that a one-shot trigger does not replay after a
+    # session round trip. Empty for a session that declares no thresholds.
+    progression_thresholds: tuple[ThresholdRow, ...] = ()
 
-local function marker_write(path, sig, at)
-    local ok, err = pcall(function()
-        local out = io.open(path, "w")
-        if not out then error("cannot open for write") end
-        out:write("v2|" .. tostring(sig) .. "|" .. tostring(at) .. "\\n")
-        out:close()
-    end)
-    if not ok then note_fail(path, "marker_write:" .. tostring(err)) end
-end
+    @property
+    def own_items(self) -> frozenset[str]:
+        """Everything this session owns in the construction menu: declared
+        tabs, declared items and anything scan.py attributed to one of its
+        tabs. Content items are deliberately kept out of this set so the menu
+        ownership count stays honest."""
+        return self.categories | self.items | self.session_additions
 
--- Removing a marker must never latch a restore off. If the file cannot be
--- deleted, overwrite it with an invalid stamp so the next restore still runs.
--- A failed write here is logged and the age limit bounds the damage.
-local function marker_remove(path)
-    if not marker_exists(path) then return end
-    local ok, err = pcall(function()
-        local rok, rerr = os.remove(path)
-        if not rok then error(tostring(rerr or "remove failed")) end
-    end)
-    if ok then return end
-    note_fail(path, "marker_remove:" .. tostring(err))
-    marker_write(path, "invalidated", 0)
-end
+    @property
+    def own_content(self) -> frozenset[str]:
+        """The session's own non-menu content (products, residences, modules,
+        chains) that SBR unlocks inside the session and relocks elsewhere."""
+        return self.content_items
 
--- -------------------------------------------------------------------- log --
-local function log_rotate()
-    local ok, f = pcall(function() return io.open(LOGFILE, "r") end)
-    if not (ok and f) then return end
-    local sok, size = pcall(function() return f:seek("end") end)
-    pcall(function() f:close() end)
-    if not (sok and type(size) == "number" and size >= LOGLIMIT) then return end
-    -- Rename first. A successful rename is what replaces the old backup, so a
-    -- failed rename can never leave the log path missing.
-    local rok = pcall(function()
-        local r, e = os.rename(LOGFILE, LOGBACKUP)
-        if not r then error(tostring(e or "rename failed")) end
-    end)
-    if rok then return end
-    -- A filesystem that refuses to overwrite the backup: drop it and retry.
-    local dropped = pcall(function()
-        local r, e = os.remove(LOGBACKUP)
-        if not r then error(tostring(e or "remove failed")) end
-    end)
-    if dropped then
-        pcall(function()
-            local r, e = os.rename(LOGFILE, LOGBACKUP)
-            if not r then error(tostring(e or "rename failed")) end
-        end)
-    end
-end
+    @property
+    def forced_content(self) -> frozenset[str]:
+        """Content SBR unlocks directly because no unlock trigger owns it.
 
--- Cursor: one "epoch|ident|session|branch|marker|failed=N" line per distinct
--- key, so two modules alternating every 2 s do not overwrite each other's
--- dedup state. It is rewritten through a temp file and renamed into place, so
--- an interrupted write cannot truncate the history.
-local function log_state_read(key)
-    local ok, f = pcall(function() return io.open(LOGCURSOR, "r") end)
-    if not (ok and f) then return nil end
-    local rok, data = pcall(function() return f:read("*a") end)
-    pcall(function() f:close() end)
-    if not (rok and type(data) == "string") then return nil end
-    for line in data:gmatch("[^\\r\\n]+") do
-        local at, k = line:match("^(%-?%d+)|(.*)$")
-        if k == key then return tonumber(at) end
-    end
-    return nil
-end
+        This is content_items minus progression_items minus always_on_entry
+        minus tier_goods. The sets are pairwise disjoint and their union is
+        content_items. Tier goods are never force-unlocked: the tier whose
+        goods list names a good gates it, exactly as in vanilla."""
+        return (
+            self.content_items
+            - self.progression_items
+            - self.always_on_entry
+            - self.tier_goods
+        )
 
-local function log_state_write(at, key)
-    pcall(function()
-        local kept = {}
-        local f = io.open(LOGCURSOR, "r")
-        if f then
-            local data = f:read("*a")
-            f:close()
-            if type(data) == "string" then
-                for line in data:gmatch("[^\\r\\n]+") do
-                    local k = line:match("^%-?%d+|(.*)$")
-                    if k ~= key then kept[#kept + 1] = line end
-                end
-            end
-        end
-        kept[#kept + 1] = tostring(at or 0) .. "|" .. key
-        while #kept > 48 do table.remove(kept, 1) end
-        local tmp = LOGCURSOR .. ".tmp"
-        local out = io.open(tmp, "w")
-        if out then
-            out:write(table.concat(kept, "\\n") .. "\\n")
-            out:close()
-            local rok = os.rename(tmp, LOGCURSOR)
-            if not rok then
-                os.remove(LOGCURSOR)
-                local r2 = os.rename(tmp, LOGCURSOR)
-                if not r2 then os.remove(tmp) end
-            end
-        end
-    end)
-end
+    @property
+    def owned(self) -> frozenset[str]:
+        """Everything the session owns: its menu tabs/items plus its content
+        items. This is the set another session in the same region must hide."""
+        return self.own_items | self.content_items
 
-local function log_clean(value)
-    local s = tostring(value or "")
-    s = s:gsub("[%c]", " ")
-    s = s:gsub("|", "/")
-    if #s > 120 then s = s:sub(1, 120) end
-    return s
-end
 
--- Display label for a session GUID. Named sessions come from the config's
--- known_sessions list; this affects LOG TEXT ONLY. It never changes branch,
--- via, marker, item actions, dedupe or rotation, and an unlisted GUID still
--- restores exactly as before.
-local function session_label(sid)
-    local n = tonumber(sid)
-    if not n then return tostring(sid) end
-    local known = KNOWN_SESSIONS[n]
-    if known then return tostring(sid) .. "(" .. known.name .. ")" end
-    return tostring(sid) .. "(unknown)"
-end
+@dataclass(frozen=True)
+class Policy:
+    source: str
+    schema_version: int
+    library_mod_id: str
+    library_version: str
+    global_keep_unlocked: frozenset[str]
+    regions: dict[str, Region]
+    sessions: tuple[Session, ...]
+    vanilla_sessions: tuple[dict[str, str], ...]
+    # Build-time advisory findings, printed by the dry-run report. A GUID that
+    # two mods contribute to the SAME region is a fatal PolicyError instead;
+    # a GUID that legitimately appears in several regions is only a warning.
+    warnings: tuple[str, ...] = ()
 
-local function region_label(sid)
-    local n = tonumber(sid)
-    if not n then return nil end
-    local known = KNOWN_SESSIONS[n]
-    if known and known.region then
-        return tostring(known.region) .. "(" .. known.region_name .. ")"
-    end
-    return nil
-end
+    def hide_set(self, session: Session) -> frozenset[str]:
+        """The GUIDs session locks while the player is inside it.
 
-local function gate_log(sid, branch, via, marker, items, okc)
-    if log_disabled() then return end
-    -- The failed count is part of the key: a successful hide must never mask a
-    -- failed one with the same key. With no clock, dedupe is skipped entirely.
-    local key = IDENT .. "|" .. tostring(sid) .. "|" .. tostring(branch)
-        .. "|" .. tostring(marker) .. "|failed=" .. tostring(#fails)
-    local now = log_now()
-    if now then
-        local at = log_state_read(key)
-        if at and (now - at) < LOGWINDOW then return end
-    end
-    local parts = {
-        log_stamp(),
-        IDENT,
-        "session=" .. session_label(sid),
-        "branch=" .. tostring(branch),
-        "via=" .. tostring(via),
-        "marker=" .. tostring(marker),
-        "items=" .. tostring(items),
-        "ok=" .. tostring(okc),
-        "failed=" .. tostring(#fails),
+        Another session's content items are part of what this session hides,
+        so inside session Z another session's products and buildings are
+        relocked by Z's own hide set. The session's own content is never in
+        its own hide set: SBR's apply path unlocks it.
+        """
+        members: set[str] = set(self.regions[session.region].menu_items)
+        for other in self.sessions:
+            if (
+                other.session_guid != session.session_guid
+                and other.region == session.region
+            ):
+                members |= other.owned
+        members -= session.keep_unlocked
+        members -= self.global_keep_unlocked
+        return frozenset(members)
+
+    def hide_sets(self) -> dict[str, frozenset[str]]:
+        """Hide set per session GUID, in registry order."""
+        return {session.session_guid: self.hide_set(session) for session in self.sessions}
+
+    def emission_plan(self) -> dict:
+        """Everything a later XML/Lua emitter needs, as plain JSON data."""
+        sessions = []
+        for session in self.sessions:
+            hide_set = self.hide_set(session)
+            sessions.append(
+                {
+                    "mod_id": session.mod_id,
+                    "mod_name": session.mod_name,
+                    "session_guid": session.session_guid,
+                    "session_name": session.session_name,
+                    "region": session.region,
+                    "script_prefix": session.script_prefix,
+                    "placeholder": session.placeholder,
+                    "categories": guid_sort(session.categories),
+                    "items": guid_sort(session.items),
+                    "session_additions": guid_sort(session.session_additions),
+                    "content_items": guid_sort(session.content_items),
+                    "progression_items": guid_sort(session.progression_items),
+                    "progression_thresholds": [
+                        {"item": row.item, "level": row.level, "count": row.count}
+                        for row in sorted(
+                            session.progression_thresholds,
+                            key=lambda row: int(row.item),
+                        )
+                    ],
+                    "always_on_entry": guid_sort(session.always_on_entry),
+                    "tier_goods": guid_sort(session.tier_goods),
+                    "forced_content": guid_sort(session.forced_content),
+                    "own_items": guid_sort(session.own_items),
+                    "own_content": guid_sort(session.own_content),
+                    "keep_unlocked": guid_sort(
+                        session.keep_unlocked | self.global_keep_unlocked
+                    ),
+                    "hide_set": guid_sort(hide_set),
+                    "hide_set_size": len(hide_set),
+                }
+            )
+        return {
+            "schema_version": self.schema_version,
+            "source": Path(self.source).name,
+            "library": {
+                "mod_id": self.library_mod_id,
+                "version": self.library_version,
+            },
+            "menu_asset": {
+                "guid": "25000035",
+                "name": "ConstructionMenu",
+                "region_keys": [region.menu_key for region in self.regions.values()],
+            },
+            "regions": {
+                key: {
+                    "menu_key": region.menu_key,
+                    "display_name": region.display_name,
+                    "kind": region.kind,
+                    "region_asset": region.region_asset,
+                    "source_mod": region.source_mod,
+                    "menu_items": guid_sort(region.menu_items),
+                    "never_unlock": guid_sort(region.never_unlock),
+                    "menu_items_complete": region.menu_items_complete,
+                }
+                for key, region in self.regions.items()
+            },
+            "sessions": sessions,
+            "restore": restore_plan(self),
+        }
+
+
+@dataclass(frozen=True)
+class PresetItems:
+    """One curated preset: its region key, source file and full base list."""
+
+    region: str
+    file_name: str
+    base_items: frozenset[str]
+
+
+def guid_sort(values: object) -> list[str]:
+    """Numeric GUID order, so the report is stable and readable."""
+    return sorted(values, key=lambda guid: (int(guid), guid))
+
+
+def restore_plan(policy: Policy) -> dict:
+    """The restore hook. Deliberately not implemented in this job.
+
+    When the active session is vanilla or unknown, a later emitter must replay
+    the game's own unlock rules instead of leaving everything locked. The data
+    that path needs is here; the path itself is future work.
+    """
+    return {
+        "implemented": False,
+        "hook": (
+            "On a vanilla or unknown session, replay the game's own unlock rules. "
+            "Not part of this job."
+        ),
+        "vanilla_sessions": [dict(entry) for entry in policy.vanilla_sessions],
     }
-    local region = region_label(sid)
-    if region then
-        table.insert(parts, 4, "region=" .. region)
-    end
-    for i = 1, #fails do
-        if i > 5 then
-            parts[#parts + 1] = "..."
-            break
-        end
-        parts[#parts + 1] = "fail=" .. tostring(fails[i][1]) .. ":" .. log_clean(fails[i][2])
-    end
-    local line = table.concat(parts, " | ")
-    log_rotate()
-    local wrote = false
-    pcall(function()
-        local f = io.open(LOGFILE, "a")
-        if f then
-            f:write(line .. "\\n")
-            f:close()
-            wrote = true
-        end
-    end)
-    -- Only remember the line once it was actually appended, so a failed append
-    -- cannot suppress the next report.
-    if wrote and now then log_state_write(now, key) end
-end
-
-local function session_guid()
-    local active = nil
-    pcall(function() active = session.getSessionGUID() end)
-    local n = tonumber(active)
-    if n then return tostring(n), n end
-    return "unknown", nil
-end
-
-local function via_for(sid_num)
-    for i = 1, #NAMED_SESSIONS do
-        if sid_num == NAMED_SESSIONS[i] then return "named" end
-    end
-    return "generic"
-end
-"""
 
 
-def lua_string(text: object) -> str:
-    return str(text).replace("\\", "\\\\").replace('"', '\\"')
+def emit_assets_xml(policy: Policy) -> str:
+    """Later job: emit the trigger XML from policy.emission_plan()."""
+    raise NotImplementedError(
+        "This job computes policy only. A later job emits XML from "
+        "policy.emission_plan()."
+    )
 
 
-def render_known(known_sessions: list[dict]) -> str:
-    """Lua entries for the display-name map. Log text only, never behaviour."""
-    lines = []
-    for entry in known_sessions:
-        fields = ['name = "%s"' % lua_string(entry["name"])]
+def emit_lua(policy: Policy) -> dict[str, str]:
+    """Later job: emit each session's Lua from policy.emission_plan()."""
+    raise NotImplementedError(
+        "This job computes policy only. A later job emits Lua from "
+        "policy.emission_plan()."
+    )
+
+
+def _as_guid(value: object, label: str) -> str:
+    text = str(value).strip()
+    if not re.fullmatch(r"[0-9]+", text):
+        raise PolicyError(f"{label} must be a decimal GUID, got {value!r}")
+    return str(int(text))
+
+
+def _guid_list(value: object, label: str) -> tuple[str, ...]:
+    if value is None:
+        return ()
+    if not isinstance(value, list):
+        raise PolicyError(f"{label} must be a list of GUIDs")
+    result: list[str] = []
+    seen: set[str] = set()
+    for raw in value:
+        guid = _as_guid(raw, label)
+        if guid in seen:
+            raise PolicyError(f"{label} lists {guid} twice")
+        seen.add(guid)
+        result.append(guid)
+    return tuple(result)
+
+
+def _as_identifier(value: object, label: str) -> str:
+    text = str(value).strip()
+    if not text:
+        raise PolicyError(f"{label} must not be empty")
+    if "-" in text:
+        raise PolicyError(f"{label} must use underscores, not dashes: {text!r}")
+    if re.search(r"\s", text):
+        raise PolicyError(f"{label} must not contain whitespace: {text!r}")
+    return text
+
+
+def _as_bool(value: object, label: str) -> bool:
+    if not isinstance(value, bool):
+        raise PolicyError(f"{label} must be true or false")
+    return value
+
+
+def _require_object(value: object, label: str) -> dict:
+    if not isinstance(value, dict):
+        raise PolicyError(f"{label} must be an object")
+    return value
+
+
+_THRESHOLD_FIELDS = ("item", "level", "count")
+
+
+def _threshold_rows(value: object, label: str,
+                    progression_items: object = None
+                    ) -> tuple[ThresholdRow, ...]:
+    """Validate a `progression_thresholds` list.
+
+    Each row is an object with exactly `item`, `level` and `count`. `item` must
+    be one of the session's `progression_items`: a threshold on an item SBR does
+    not gate is a mistake. The consumer mod owns the population level GUID and
+    the count; SBR only carries them into the generated Lua.
+    """
+    if value is None:
+        return ()
+    if not isinstance(value, list):
+        raise PolicyError(f"{label} must be a list of threshold rows")
+    rows: list[ThresholdRow] = []
+    seen: set[str] = set()
+    for index, raw in enumerate(value):
+        row_label = f"{label}[{index}]"
+        if not isinstance(raw, dict):
+            raise PolicyError(
+                f"{row_label} must be an object with "
+                + ", ".join(_THRESHOLD_FIELDS)
+            )
+        unknown = sorted(set(raw) - set(_THRESHOLD_FIELDS))
+        if unknown:
+            raise PolicyError(
+                f"{row_label} has unknown field(s) {unknown}; allowed: "
+                + ", ".join(_THRESHOLD_FIELDS)
+            )
+        for field in _THRESHOLD_FIELDS:
+            if field not in raw:
+                raise PolicyError(f"{row_label}.{field} is required")
+        item = _as_guid(raw["item"], f"{row_label}.item")
+        level = _as_guid(raw["level"], f"{row_label}.level")
+        count = raw["count"]
+        if isinstance(count, bool) or not isinstance(count, int) or count <= 0:
+            raise PolicyError(
+                f"{row_label}.count must be a positive integer, got {count!r}"
+            )
+        if item in seen:
+            raise PolicyError(f"{label} lists item {item} twice")
+        seen.add(item)
+        if progression_items is not None and item not in progression_items:
+            raise PolicyError(
+                f"{row_label}.item {item} is not in progression_items; a "
+                "threshold row must gate a progression item"
+            )
+        rows.append(ThresholdRow(item=item, level=level, count=count))
+    return tuple(rows)
+
+
+def build_policy(data: object, source: str = "<memory>") -> Policy:
+    """Validate a registry object and build its policy."""
+    registry = _require_object(data, "registry")
+
+    schema_version = registry.get("schema_version")
+    if schema_version != SCHEMA_VERSION:
+        raise PolicyError(
+            f"schema_version {schema_version!r} is not supported; "
+            f"this generator understands {SCHEMA_VERSION}"
+        )
+
+    library = _require_object(registry.get("library"), "library")
+    library_mod_id = _as_identifier(library.get("mod_id"), "library.mod_id")
+    library_version = str(library.get("version", "0.1.0")).strip()
+    if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", library_version):
+        raise PolicyError("library.version must be three numbers, e.g. 0.1.0")
+
+    global_keep_unlocked = frozenset(
+        _guid_list(registry.get("global_keep_unlocked", []), "global_keep_unlocked")
+    )
+
+    regions_data = _require_object(registry.get("regions"), "regions")
+    if not regions_data:
+        raise PolicyError("regions must not be empty")
+
+    # The registry declares the region list. There is no hardcoded tuple of
+    # accepted keys: a key is known when it appears here, and the four vanilla
+    # keys are the one fixed requirement.
+    menu_asset = _require_object(registry.get("menu_asset"), "menu_asset")
+    raw_keys = menu_asset.get("region_keys")
+    if not isinstance(raw_keys, list) or not raw_keys:
+        raise PolicyError(
+            "menu_asset.region_keys must be a non-empty list naming every "
+            "construction-menu region this registry covers"
+        )
+    declared_keys: list[str] = []
+    seen_keys: set[str] = set()
+    for index, raw in enumerate(raw_keys):
+        key = _as_identifier(raw, f"menu_asset.region_keys[{index}]")
+        if key in seen_keys:
+            raise PolicyError(
+                f"menu key {key!r} is declared twice in menu_asset.region_keys; "
+                "each region may appear once"
+            )
+        seen_keys.add(key)
+        declared_keys.append(key)
+
+    missing_vanilla = [key for key in VANILLA_REGION_KEYS if key not in seen_keys]
+    if missing_vanilla:
+        raise PolicyError(
+            "menu_asset.region_keys must declare the four vanilla regions "
+            f"{list(VANILLA_REGION_KEYS)}; missing {missing_vanilla}"
+        )
+    unknown = [key for key in regions_data if key not in seen_keys]
+    if unknown:
+        raise PolicyError(
+            f"region(s) {unknown} are not declared in menu_asset.region_keys; "
+            "declare the key there or remove the region"
+        )
+    undeclared_entries = [key for key in declared_keys if key not in regions_data]
+    if undeclared_entries:
+        raise PolicyError(
+            f"menu_asset.region_keys declares {undeclared_entries} but regions "
+            "has no entry for them"
+        )
+
+    regions: dict[str, Region] = {}
+    for key in declared_keys:
+        raw = regions_data[key]
+        entry = _require_object(raw, f"regions.{key}")
+        menu_key = _as_identifier(
+            entry.get("menu_key", key), f"regions.{key}.menu_key"
+        )
+        if menu_key != key:
+            raise PolicyError(
+                f"regions.{key}.menu_key is {menu_key!r}; the region key and its "
+                "menu key must be the same so a duplicate menu key cannot hide"
+            )
+
+        kind = str(entry.get("kind", "vanilla")).strip()
+        if kind not in REGION_KINDS:
+            raise PolicyError(
+                f"regions.{key}.kind must be one of {list(REGION_KINDS)}, "
+                f"got {kind!r}"
+            )
+
+        source_mod_raw = entry.get("source_mod")
+        if kind == "vanilla":
+            if key not in VANILLA_REGION_KEYS:
+                raise PolicyError(
+                    f"regions.{key}.kind is vanilla, but {key!r} is not one of "
+                    f"the game's region keys {list(VANILLA_REGION_KEYS)}; a "
+                    "modded region must declare kind: modded and its source_mod"
+                )
+            expected_asset = VANILLA_REGION_ASSETS[key]
+            region_asset = _as_guid(
+                entry.get("region_asset", expected_asset),
+                f"regions.{key}.region_asset",
+            )
+            if region_asset != expected_asset:
+                raise PolicyError(
+                    f"regions.{key}.region_asset is {region_asset}, but the "
+                    f"vanilla {key} menu belongs to region asset {expected_asset}"
+                )
+            if source_mod_raw not in (None, ""):
+                raise PolicyError(
+                    f"regions.{key}.source_mod must be absent for a vanilla "
+                    "region; nothing defines its menu but the game"
+                )
+            source_mod = None
+        else:
+            if key in VANILLA_REGION_KEYS:
+                raise PolicyError(
+                    f"regions.{key}.kind is modded, but {key!r} is a vanilla "
+                    "region key; only a new key such as Mod2 may be modded"
+                )
+            if source_mod_raw is None or str(source_mod_raw).strip() == "":
+                raise PolicyError(
+                    f"regions.{key}.source_mod is required for a modded region: "
+                    "name the mod that adds RegionMenu/"
+                    f"{key}"
+                )
+            source_mod = _as_identifier(
+                source_mod_raw, f"regions.{key}.source_mod"
+            )
+            region_asset = _as_guid(
+                entry.get("region_asset"), f"regions.{key}.region_asset"
+            )
+
+        display_name = str(entry.get("display_name", key)).strip() or key
+        # One merged list per region. _guid_list rejects a GUID listed twice
+        # inside this list, so a region cannot enumerate one item twice. A GUID
+        # may still appear in several regions: a mod can insert the same
+        # building into two menus, so cross-region repeats are legitimate.
+        menu_items = frozenset(
+            _guid_list(entry.get("menu_items", []), f"regions.{key}.menu_items")
+        )
+        never_unlock = frozenset(
+            _guid_list(
+                entry.get("never_unlock", []), f"regions.{key}.never_unlock"
+            )
+        )
+        outside_menu = never_unlock - menu_items
+        if outside_menu:
+            raise PolicyError(
+                f"regions.{key}.never_unlock lists {guid_sort(outside_menu)}, "
+                "which is not in that region's menu_items; a never-unlocked "
+                "item must be a menu entry the restore would otherwise unlock"
+            )
+        regions[key] = Region(
+            key=key,
+            menu_key=menu_key,
+            display_name=display_name,
+            kind=kind,
+            region_asset=region_asset,
+            source_mod=source_mod,
+            menu_items=menu_items,
+            never_unlock=never_unlock,
+            menu_items_complete=_as_bool(
+                entry.get("menu_items_complete", True),
+                f"regions.{key}.menu_items_complete",
+            ),
+            note=str(entry.get("note", "")),
+        )
+
+    sessions_data = registry.get("sessions")
+    if not isinstance(sessions_data, list) or not sessions_data:
+        raise PolicyError("sessions must be a non-empty list")
+
+    sessions: list[Session] = []
+    seen_guids: set[str] = set()
+    seen_prefixes: set[str] = set()
+    for index, raw in enumerate(sessions_data):
+        label = f"sessions[{index}]"
+        entry = _require_object(raw, label)
+        session_guid = _as_guid(entry.get("session_guid"), f"{label}.session_guid")
+        if session_guid in seen_guids:
+            raise PolicyError(
+                f"session GUID {session_guid} is registered twice; "
+                "each session must have its own GUID"
+            )
+        seen_guids.add(session_guid)
+
+        script_prefix = _as_identifier(
+            entry.get("script_prefix"), f"{label}.script_prefix"
+        )
+        if script_prefix in seen_prefixes:
+            raise PolicyError(
+                f"script_prefix {script_prefix!r} is registered twice; script "
+                "and marker names would collide"
+            )
+        seen_prefixes.add(script_prefix)
+
+        region = str(entry.get("region", "")).strip()
+        if region not in regions:
+            raise PolicyError(
+                f"{label}.region {region!r} is not declared in regions; "
+                f"declare it or use one of {list(regions)}"
+            )
+
+        categories = frozenset(
+            _guid_list(entry.get("categories", []), f"{label}.categories")
+        )
+        items = frozenset(_guid_list(entry.get("items", []), f"{label}.items"))
+        session_additions = frozenset(
+            _guid_list(
+                entry.get("session_additions", []), f"{label}.session_additions"
+            )
+        )
+        content_items = frozenset(
+            _guid_list(entry.get("content_items", []), f"{label}.content_items")
+        )
+        progression_items = frozenset(
+            _guid_list(
+                entry.get("progression_items", []),
+                f"{label}.progression_items",
+            )
+        )
+        # Items available the moment the player enters, with no trigger and no
+        # timer. SBR unlocks them directly, like forced content, but they are
+        # declared explicitly rather than left as an implicit subtraction.
+        always_on_entry = frozenset(
+            _guid_list(
+                entry.get("always_on_entry", []),
+                f"{label}.always_on_entry",
+            )
+        )
+        # Goods gated by population-tier membership rather than by an unlock
+        # trigger or an entry grant. They stay in content_items so the
+        # restore relocks them outside the session; SBR simply never unlocks
+        # them on entry in normal mode.
+        tier_goods = frozenset(
+            _guid_list(
+                entry.get("tier_goods", []),
+                f"{label}.tier_goods",
+            )
+        )
+        # Optional catch-up rows. Validated after progression_items so an item
+        # outside the progression set is named as the mistake it is.
+        progression_thresholds = _threshold_rows(
+            entry.get("progression_thresholds"),
+            f"{label}.progression_thresholds",
+            progression_items,
+        )
+        # A progression item is content by definition: the apply path replays
+        # its unlock trigger, and the restore path relocks it through the
+        # content union. A progression item outside content_items would never
+        # be relocked on departure.
+        outside = progression_items - content_items
+        if outside:
+            raise PolicyError(
+                f"{label}.progression_items must be a subset of "
+                f"content_items; not in content_items: {guid_sort(outside)}"
+            )
+        # Entry-baseline content is unlocked by SBR itself, so it must also be
+        # in content_items: that union is what the restore relocks on
+        # departure.
+        always_outside = always_on_entry - content_items
+        if always_outside:
+            raise PolicyError(
+                f"{label}.always_on_entry must be a subset of "
+                f"content_items; not in content_items: {guid_sort(always_outside)}"
+            )
+        # A GUID cannot be both threshold-gated and unconditional. The apply
+        # path would otherwise replay a trigger and force-unlock it.
+        always_overlap = always_on_entry & progression_items
+        if always_overlap:
+            raise PolicyError(
+                f"{label}.always_on_entry must be disjoint from "
+                f"progression_items; listed in both: {guid_sort(always_overlap)}"
+            )
+        # A tier good is content by definition: the restore relocks it outside
+        # the session through the content union, and another session hides it
+        # through the same union. It cannot also be entry-baseline or
+        # threshold-gated: those paths unlock it directly, which is exactly
+        # the entry grant a tier good must not get.
+        tier_outside = tier_goods - content_items
+        if tier_outside:
+            raise PolicyError(
+                f"{label}.tier_goods must be a subset of "
+                f"content_items; not in content_items: {guid_sort(tier_outside)}"
+            )
+        tier_overlap = tier_goods & progression_items
+        if tier_overlap:
+            raise PolicyError(
+                f"{label}.tier_goods must be disjoint from "
+                f"progression_items; listed in both: {guid_sort(tier_overlap)}"
+            )
+        tier_always_overlap = tier_goods & always_on_entry
+        if tier_always_overlap:
+            raise PolicyError(
+                f"{label}.tier_goods must be disjoint from "
+                f"always_on_entry; listed in both: "
+                f"{guid_sort(tier_always_overlap)}"
+            )
+        overlap = categories & items
+        if overlap:
+            raise PolicyError(
+                f"{label} lists {guid_sort(overlap)} as both a category and an "
+                "item; list each GUID in one role only"
+            )
+        declared = categories | items
+        repeated = declared & session_additions
+        if repeated:
+            raise PolicyError(
+                f"{label} lists {guid_sort(repeated)} in both its declared items "
+                "and session_additions; scan.py writes only additions that are "
+                "not already declared"
+            )
+        if not categories and not items and not session_additions and not content_items:
+            raise PolicyError(
+                f"{label} owns nothing: give it categories, items, scanned "
+                "session_additions or content_items"
+            )
+
+        guid_range_raw = entry.get("guid_range")
+        guid_range: tuple[int, int] | None = None
+        if guid_range_raw is not None:
+            range_label = f"{label}.guid_range"
+            range_obj = _require_object(guid_range_raw, range_label)
+            range_start = int(
+                _as_guid(range_obj.get("start"), f"{range_label}.start")
+            )
+            range_end = int(
+                _as_guid(range_obj.get("end"), f"{range_label}.end")
+            )
+            if range_start > range_end:
+                raise PolicyError(
+                    f"{range_label} start {range_start} is greater than end "
+                    f"{range_end}"
+                )
+            if range_start <= int(session_guid) <= range_end:
+                raise PolicyError(
+                    f"{range_label} {range_start}-{range_end} contains the "
+                    f"session's own GUID {session_guid}; the range must hold "
+                    "only GUIDs the session mod has not used yet"
+                )
+            guid_range = (range_start, range_end)
+
+        session = Session(
+            mod_id=_as_identifier(entry.get("mod_id"), f"{label}.mod_id"),
+            mod_name=str(entry.get("mod_name", entry.get("mod_id", ""))).strip(),
+            session_guid=session_guid,
+            session_name=str(
+                entry.get("session_name", entry.get("session_guid", ""))
+            ).strip(),
+            region=region,
+            script_prefix=script_prefix,
+            categories=categories,
+            items=items,
+            session_additions=session_additions,
+            content_items=content_items,
+            progression_items=progression_items,
+            always_on_entry=always_on_entry,
+            tier_goods=tier_goods,
+            keep_unlocked=frozenset(
+                _guid_list(entry.get("keep_unlocked", []), f"{label}.keep_unlocked")
+            ),
+            placeholder=_as_bool(entry.get("placeholder", False), f"{label}.placeholder"),
+            note=str(entry.get("note", "")),
+            guid_range=guid_range,
+            progression_thresholds=progression_thresholds,
+        )
+        sessions.append(session)
+
+    # Ownership is by tab: within one region, no two sessions may own the same
+    # GUID, and no session may own a GUID that the region's base list already
+    # contains (that would make the base list hide the session's own content).
+    by_region: dict[str, list[Session]] = {}
+    for session in sessions:
+        by_region.setdefault(session.region, []).append(session)
+    for region_key, members in by_region.items():
+        for first in range(len(members)):
+            for second in range(first + 1, len(members)):
+                shared = members[first].owned & members[second].owned
+                if shared:
+                    raise PolicyError(
+                        f"{members[first].session_name} ({members[first].session_guid}) "
+                        f"and {members[second].session_name} "
+                        f"({members[second].session_guid}) both own "
+                        f"{guid_sort(shared)} in {region_key}; ownership is by tab, "
+                        "so their tabs and content must not overlap"
+                    )
+        menu_items = regions[region_key].menu_items
+        for session in members:
+            clash = session.owned & menu_items
+            if clash:
+                raise PolicyError(
+                    f"{session.session_name} ({session.session_guid}) owns "
+                    f"{guid_sort(clash)}, which is also in {region_key} "
+                    "menu_items; a session must not hide its own content. "
+                    "scan.py reconciles scanned ownership to the session, so "
+                    "this is usually a hand-edited registry."
+                )
+
+    vanilla_raw = registry.get("vanilla_sessions", [])
+    if not isinstance(vanilla_raw, list):
+        raise PolicyError("vanilla_sessions must be a list")
+    vanilla_sessions: list[dict[str, str]] = []
+    seen_vanilla: set[str] = set()
+    for index, raw in enumerate(vanilla_raw):
+        entry = _require_object(raw, f"vanilla_sessions[{index}]")
+        guid = _as_guid(entry.get("guid"), f"vanilla_sessions[{index}].guid")
+        if guid in seen_vanilla:
+            raise PolicyError(f"vanilla_sessions lists {guid} twice")
+        seen_vanilla.add(guid)
+        record = {"guid": guid, "name": str(entry.get("name", guid))}
         if entry.get("region") is not None:
-            fields.append("region = %d" % int(entry["region"]))
-            fields.append('region_name = "%s"' % lua_string(entry.get("region_name", "")))
-        lines.append("    [%d] = { %s }," % (int(entry["guid"]), ", ".join(fields)))
+            region = str(entry["region"])
+            if region not in regions:
+                raise PolicyError(
+                    f"vanilla_sessions[{index}].region {region!r} is not a "
+                    "declared construction-menu region"
+                )
+            if regions[region].kind != "vanilla":
+                raise PolicyError(
+                    f"vanilla_sessions[{index}].region {region!r} is a modded "
+                    "region; a vanilla session belongs to a vanilla region"
+                )
+            record["region"] = region
+        vanilla_sessions.append(record)
+
+    return Policy(
+        source=source,
+        schema_version=SCHEMA_VERSION,
+        library_mod_id=library_mod_id,
+        library_version=library_version,
+        global_keep_unlocked=global_keep_unlocked,
+        regions=regions,
+        sessions=tuple(sessions),
+        vanilla_sessions=tuple(vanilla_sessions),
+        warnings=tuple(registry.get("warnings", []) or []),
+    )
+
+
+def read_registry_file(path: str | Path) -> dict:
+    """Read a registry JSON file as an object. No fragment merge yet."""
+    registry_path = Path(path)
+    try:
+        text = registry_path.read_text(encoding="utf-8")
+    except OSError as error:
+        raise PolicyError(f"cannot read registry {registry_path}: {error}")
+    try:
+        data = json.loads(text)
+    except json.JSONDecodeError as error:
+        raise PolicyError(f"registry {registry_path} is not valid JSON: {error}")
+    return _require_object(data, "registry")
+
+
+def default_sessions_dirs(registry_path: str | Path) -> list[Path]:
+    """The fragment folder beside a registry: `<registry dir>/sessions`."""
+    return [Path(registry_path).parent / DEFAULT_SESSIONS_DIR_NAME]
+
+
+def _session_dirs(value: object) -> list[Path]:
+    """Normalise one path or a list of paths into a list of directories."""
+    if value is None:
+        return []
+    if isinstance(value, (str, Path)):
+        return [Path(value)]
+    return [Path(item) for item in value]  # type: ignore[arg-type]
+
+
+def _fragment_errors(entry: object, source: str,
+                     regions: dict | None = None) -> list[str]:
+    """Every problem with one session fragment, as `file: field: message`.
+
+    This runs before the merge, so a bad fragment is named by its own file and
+    can never quietly enlarge or shrink another session's hide set. It reports
+    every problem it finds, not just the first, so one submission can be fixed
+    in one pass.
+    """
+    if not isinstance(entry, dict):
+        return [f"{source}: a session fragment must be a JSON object"]
+
+    errors: list[str] = []
+
+    def add(field: str, message: str) -> None:
+        errors.append(f"{source}: {field}: {message}")
+
+    for field in sorted(set(entry) - set(SESSION_FIELDS)):
+        add(
+            field,
+            "unknown field; a session fragment may declare only "
+            + ", ".join(SESSION_FIELDS),
+        )
+
+    for field in SESSION_REQUIRED_FIELDS:
+        value = entry.get(field)
+        if value is None or str(value).strip() == "":
+            add(field, "is required")
+
+    def identifier(field: str) -> None:
+        raw = entry.get(field)
+        if raw is None:
+            return
+        text = str(raw).strip()
+        if not text:
+            add(field, "must not be empty")
+        elif "-" in text:
+            add(field, "must use underscores, not dashes")
+        elif re.search(r"\s", text):
+            add(field, "must not contain whitespace")
+
+    identifier("mod_id")
+    identifier("script_prefix")
+
+    def guid(field: str, required: bool = False) -> str | None:
+        if field not in entry:
+            if required:
+                add(field, "is required")
+            return None
+        raw = entry[field]
+        text = str(raw).strip()
+        if not re.fullmatch(r"[0-9]+", text):
+            add(field, f"must be a decimal GUID, got {raw!r}")
+            return None
+        return str(int(text))
+
+    session_guid = guid("session_guid", required=True)
+
+    for field in SESSION_GUID_LIST_FIELDS:
+        if field not in entry:
+            continue
+        raw_list = entry[field]
+        if not isinstance(raw_list, list):
+            add(field, "must be a list of GUIDs")
+            continue
+        seen: set[str] = set()
+        for index, item in enumerate(raw_list):
+            text = str(item).strip()
+            if not re.fullmatch(r"[0-9]+", text):
+                add(f"{field}[{index}]", f"must be a decimal GUID, got {item!r}")
+                continue
+            number = str(int(text))
+            if number in seen:
+                add(f"{field}[{index}]", f"lists {number} twice")
+            seen.add(number)
+
+    def values(field: str) -> set[str]:
+        raw_list = entry.get(field)
+        if not isinstance(raw_list, list):
+            return set()
+        result: set[str] = set()
+        for item in raw_list:
+            text = str(item).strip()
+            if re.fullmatch(r"[0-9]+", text):
+                result.add(str(int(text)))
+        return result
+
+    categories = values("categories")
+    items = values("items")
+    additions = values("session_additions")
+    content = values("content_items")
+    progression = values("progression_items")
+    always = values("always_on_entry")
+    tier_goods = values("tier_goods")
+
+    overlap = categories & items
+    if overlap:
+        add("items", f"lists {guid_sort(overlap)} also in categories; "
+            "a GUID has one role only")
+    repeated = (categories | items) & additions
+    if repeated:
+        add("session_additions", f"lists {guid_sort(repeated)} also declared "
+            "in categories or items")
+    outside = progression - content
+    if outside:
+        add("progression_items", "must be a subset of content_items; "
+            f"not in content_items: {guid_sort(outside)}")
+    always_outside = always - content
+    if always_outside:
+        add("always_on_entry", "must be a subset of content_items; "
+            f"not in content_items: {guid_sort(always_outside)}")
+    always_overlap = always & progression
+    if always_overlap:
+        add("always_on_entry", "must be disjoint from progression_items; "
+            f"listed in both: {guid_sort(always_overlap)}")
+    tier_outside = tier_goods - content
+    if tier_outside:
+        add("tier_goods", "must be a subset of content_items; "
+            f"not in content_items: {guid_sort(tier_outside)}")
+    tier_overlap = tier_goods & progression
+    if tier_overlap:
+        add("tier_goods", "must be disjoint from progression_items; "
+            f"listed in both: {guid_sort(tier_overlap)}")
+    tier_always_overlap = tier_goods & always
+    if tier_always_overlap:
+        add("tier_goods", "must be disjoint from always_on_entry; "
+            f"listed in both: {guid_sort(tier_always_overlap)}")
+    # Threshold rows are validated here too, before the merge, so a bad row is
+    # named by its own fragment and cannot affect another session's build.
+    try:
+        _threshold_rows(entry.get("progression_thresholds"),
+                        "progression_thresholds", progression)
+    except PolicyError as error:
+        errors.append(f"{source}: {error}")
+    if not categories and not items and not additions and not content:
+        add("content_items", "the session owns nothing; give it categories, "
+            "items, session_additions or content_items")
+
+    if "placeholder" in entry and not isinstance(entry["placeholder"], bool):
+        add("placeholder", "must be true or false")
+
+    region = str(entry.get("region", "")).strip()
+    if regions is not None and region and region not in regions:
+        add("region", f"{region!r} is not declared in the registry regions; "
+            f"use one of {list(regions)}")
+
+    raw_range = entry.get("guid_range")
+    if raw_range is None:
+        if not entry.get("placeholder", False):
+            add("guid_range", "is required for a real session; declare the "
+                "slice of your own GUID band SBR may allocate the apply "
+                "trigger from")
+    elif not isinstance(raw_range, dict):
+        add("guid_range", "must be an object with start and end")
+    else:
+        start_raw = raw_range.get("start")
+        end_raw = raw_range.get("end")
+        start_text = str(start_raw).strip()
+        end_text = str(end_raw).strip()
+        start: int | None = None
+        end: int | None = None
+        if not re.fullmatch(r"[0-9]+", start_text):
+            add("guid_range.start", f"must be a decimal GUID, got {start_raw!r}")
+        else:
+            start = int(start_text)
+        if not re.fullmatch(r"[0-9]+", end_text):
+            add("guid_range.end", f"must be a decimal GUID, got {end_raw!r}")
+        else:
+            end = int(end_text)
+        if start is not None and end is not None:
+            if start > end:
+                add("guid_range", f"start {start} is greater than end {end}")
+            if session_guid is not None and start <= int(session_guid) <= end:
+                add("guid_range", f"{start}-{end} contains the session's own "
+                    f"GUID {session_guid}; it must hold only unused GUIDs")
+
+    return errors
+
+
+def load_session_fragments(sessions_dir: object = None,
+                           regions: dict | None = None
+                           ) -> list[tuple[str, dict]]:
+    """Read every `*.json` fragment from one or more folders.
+
+    Each fragment is validated on its own first. Every error from every
+    fragment is collected into one `PolicyError`, each line naming the file
+    and the field, so a bad submission cannot pass unnoticed and the fix is a
+    single pass.
+    """
+    errors: list[str] = []
+    fragments: list[tuple[str, dict]] = []
+    for directory in _session_dirs(sessions_dir):
+        if not directory.is_dir():
+            continue
+        for path in sorted(directory.glob("*.json")):
+            source = str(path)
+            try:
+                text = path.read_text(encoding="utf-8")
+            except OSError as error:
+                errors.append(f"{source}: cannot read: {error}")
+                continue
+            try:
+                entry = json.loads(text)
+            except json.JSONDecodeError as error:
+                errors.append(f"{source}: not valid JSON: {error}")
+                continue
+            problems = _fragment_errors(entry, source, regions)
+            if problems:
+                errors.extend(problems)
+            else:
+                fragments.append((source, entry))
+    if errors:
+        raise PolicyError("\n".join(errors))
+    return fragments
+
+
+def merge_session_fragments(registry: object, sessions_dir: object = None,
+                            source: str = "<memory>",
+                            regions: dict | None = None) -> dict:
+    """Merge the base registry with every session fragment.
+
+    The base registry keeps no session descriptor: its `sessions` list is
+    empty. Every descriptor lives in `configs/sessions/*.json`, the only source
+    of truth. A legacy descriptor still present in the base list merges too.
+
+    Fragments are merged in sorted filename order, which keeps the output
+    deterministic. A duplicate `session_guid` or `script_prefix` is fatal and
+    names both files.
+    """
+    merged = copy.deepcopy(_require_object(registry, "registry"))
+    base_sessions = merged.get("sessions", [])
+    if not isinstance(base_sessions, list):
+        raise PolicyError("registry sessions must be a list")
+    origins: list[tuple[str, dict]] = [
+        (source, entry) for entry in base_sessions if isinstance(entry, dict)
+    ]
+    origins.extend(load_session_fragments(sessions_dir, regions))
+    if not origins:
+        raise PolicyError(
+            "no session descriptors: add configs/sessions/*.json."
+        )
+
+    seen_guids: dict[str, str] = {}
+    seen_prefixes: dict[str, str] = {}
+    errors: list[str] = []
+    for file_source, entry in origins:
+        guid = str(entry.get("session_guid", "")).strip()
+        prefix = str(entry.get("script_prefix", "")).strip()
+        if guid:
+            if guid in seen_guids:
+                errors.append(
+                    f"duplicate session_guid {guid}: {seen_guids[guid]} and "
+                    f"{file_source}"
+                )
+            else:
+                seen_guids[guid] = file_source
+        if prefix:
+            if prefix in seen_prefixes:
+                errors.append(
+                    f"duplicate script_prefix {prefix!r}: "
+                    f"{seen_prefixes[prefix]} and {file_source}"
+                )
+            else:
+                seen_prefixes[prefix] = file_source
+    if errors:
+        raise PolicyError("\n".join(errors))
+
+    merged["sessions"] = [entry for _, entry in origins]
+    return merged
+
+
+def load_registry_data(
+    path: str | Path,
+    sessions_dir: object = None,
+    regions_dir: object = None,
+    mods_dir: object = None,
+) -> dict:
+    """Read and merge a registry with its fragments, regions and mods files.
+
+    The base registry carries no regions. The metadata and the hand-maintained
+    base/curated lists live in `configs/regions/*.json`; the scanned per-mod
+    contributions live in `configs/mods/*.json`. The result carries the derived
+    `regions` (with `menu_items`) and the flattened `vanilla_sessions`, ready
+    for `build_policy`.
+    """
+    data = read_registry_file(path)
+    if sessions_dir is None:
+        sessions_dir = default_sessions_dirs(path)
+    if regions_dir is None:
+        regions_dir = default_regions_dirs(path)
+    if mods_dir is None:
+        mods_dir = default_mods_dirs(path)
+    region_entries = load_region_files(regions_dir)
+    merged = merge_session_fragments(
+        data, sessions_dir, source=str(path), regions=region_entries
+    )
+    return merge_region_sources(
+        merged, region_entries, load_mod_files(mods_dir), source=str(path)
+    )
+
+
+def load_registry(path: str | Path, sessions_dir: object = None) -> Policy:
+    """Read a registry, merge its data files, and build the policy."""
+    data = load_registry_data(path, sessions_dir)
+    return build_policy(data, source=str(path))
+
+
+def preset_base_items(preset: object, label: str) -> frozenset[str]:
+    """The full base list of a preset: its tabs, leaves and containers."""
+    entry = _require_object(preset, label)
+    members: set[str] = set()
+
+    tabs = entry.get("tabs", [])
+    if not isinstance(tabs, list):
+        raise PolicyError(f"{label}.tabs must be a list")
+    for index, tab in enumerate(tabs):
+        tab_entry = _require_object(tab, f"{label}.tabs[{index}]")
+        members.add(
+            _as_guid(tab_entry.get("guid"), f"{label}.tabs[{index}].guid")
+        )
+
+    for field in ("leaves", "containers"):
+        raw_list = entry.get(field, [])
+        if not isinstance(raw_list, list):
+            raise PolicyError(f"{label}.{field} must be a list")
+        for index, raw in enumerate(raw_list):
+            members.add(_as_guid(raw, f"{label}.{field}[{index}]"))
+
+    if not members:
+        raise PolicyError(f"{label} lists no items")
+    return frozenset(members)
+
+
+def load_presets(presets_dir: str | Path) -> dict[str, PresetItems]:
+    """Read the four curated presets, keyed by their construction-menu region."""
+    directory = Path(presets_dir)
+    presets: dict[str, PresetItems] = {}
+    for file_name in PRESET_FILES:
+        path = directory / file_name
+        try:
+            text = path.read_text(encoding="utf-8")
+        except OSError as error:
+            raise PolicyError(f"cannot read preset {path}: {error}")
+        try:
+            data = json.loads(text)
+        except json.JSONDecodeError as error:
+            raise PolicyError(f"preset {path} is not valid JSON: {error}")
+        entry = _require_object(data, file_name)
+        region = str(entry.get("region_node", "")).strip()
+        if region not in VANILLA_REGION_KEYS:
+            raise PolicyError(
+                f"{file_name}.region_node {region!r} is not a vanilla "
+                f"construction-menu region key; use one of "
+                f"{list(VANILLA_REGION_KEYS)}"
+            )
+        if region in presets:
+            raise PolicyError(
+                f"{file_name} and {presets[region].file_name} both map to {region}"
+            )
+        items = preset_base_items(entry, file_name)
+        totals = entry.get("totals")
+        if isinstance(totals, dict) and "locked_items" in totals:
+            declared = totals["locked_items"]
+            if declared != len(items):
+                raise PolicyError(
+                    f"{file_name} declares {declared} locked_items but its tabs, "
+                    f"leaves and containers union to {len(items)}"
+                )
+        presets[region] = PresetItems(
+            region=region, file_name=file_name, base_items=items
+        )
+    return presets
+
+
+REGION_FILE_FIELDS = (
+    "menu_key",
+    "kind",
+    "region_asset",
+    "source_mod",
+    "display_name",
+    "base_items",
+    "curated",
+    "never_unlock",
+    "menu_items_complete",
+    "note",
+    "vanilla_sessions",
+)
+MOD_FILE_FIELDS = ("mod_id", "source_name", "version", "regions", "provenance")
+
+
+def _dir_list(value: object) -> list[Path]:
+    if value is None:
+        return []
+    if isinstance(value, (list, tuple)):
+        return [Path(item) for item in value]
+    return [Path(value)]
+
+
+def default_regions_dirs(registry_path: str | Path) -> list[Path]:
+    """The per-region data folder beside a registry: `<dir>/regions`."""
+    return [Path(registry_path).parent / DEFAULT_REGIONS_DIR_NAME]
+
+
+def default_mods_dirs(registry_path: str | Path) -> list[Path]:
+    """The scanner-output folder beside a registry: `<dir>/mods`."""
+    return [Path(registry_path).parent / DEFAULT_MODS_DIR_NAME]
+
+
+def _region_guid_list(raw: object, label: str, errors: list[str]) -> list[str]:
+    """Validate one region-file GUID list; reject invalid and duplicate GUIDs."""
+    if raw is None:
+        return []
+    if not isinstance(raw, list):
+        errors.append(f"{label}: must be a list of GUIDs")
+        return []
+    seen: set[str] = set()
+    out: list[str] = []
+    for index, item in enumerate(raw):
+        text = str(item).strip()
+        if not re.fullmatch(r"[0-9]+", text):
+            errors.append(f"{label}[{index}]: must be a decimal GUID, got {item!r}")
+            continue
+        guid = str(int(text))
+        if guid in seen:
+            errors.append(f"{label}[{index}]: lists {guid} twice")
+            continue
+        seen.add(guid)
+        out.append(guid)
+    return guid_sort(out)
+
+
+def load_region_files(regions_dir: object) -> dict[str, dict]:
+    """Read `configs/regions/<key>.json`, keyed by the declared menu key.
+
+    One file per region. Every file is validated on its own; all errors are
+    collected so one submission can be fixed in one pass. A duplicate menu key
+    is fatal and names both files. The returned entry carries an internal
+    `_source` path that the merge never writes.
+    """
+    errors: list[str] = []
+    entries: dict[str, dict] = {}
+    origins: dict[str, str] = {}
+    for folder in _dir_list(regions_dir):
+        if not folder.is_dir():
+            continue
+        for path in sorted(folder.glob("*.json")):
+            source = str(path)
+            try:
+                data = json.loads(path.read_text(encoding="utf-8"))
+            except OSError as error:
+                errors.append(f"{source}: cannot read: {error}")
+                continue
+            except json.JSONDecodeError as error:
+                errors.append(f"{source}: not valid JSON: {error}")
+                continue
+            if not isinstance(data, dict):
+                errors.append(f"{source}: a region file must be a JSON object")
+                continue
+            for field in sorted(set(data) - set(REGION_FILE_FIELDS)):
+                errors.append(
+                    f"{source}: {field}: unknown field; a region file may "
+                    "declare only " + ", ".join(REGION_FILE_FIELDS)
+                )
+            menu_key = str(data.get("menu_key") or path.stem).strip()
+            if not re.fullmatch(r"[A-Za-z0-9_]+", menu_key):
+                errors.append(
+                    f"{source}: menu_key: must be an identifier, got {menu_key!r}"
+                )
+                continue
+            if menu_key in origins:
+                errors.append(
+                    f"duplicate region menu_key {menu_key}: "
+                    f"{origins[menu_key]} and {source}"
+                )
+                continue
+            vanilla_raw = data.get("vanilla_sessions", [])
+            vanilla: list[dict[str, str]] = []
+            if not isinstance(vanilla_raw, list):
+                errors.append(f"{source}: vanilla_sessions: must be a list")
+            else:
+                for index, item in enumerate(vanilla_raw):
+                    if not isinstance(item, dict):
+                        errors.append(
+                            f"{source}: vanilla_sessions[{index}]: must be an object"
+                        )
+                        continue
+                    raw_guid = str(item.get("guid", "")).strip()
+                    if not re.fullmatch(r"[0-9]+", raw_guid):
+                        errors.append(
+                            f"{source}: vanilla_sessions[{index}].guid: must be a "
+                            f"decimal GUID, got {item.get('guid')!r}"
+                        )
+                        continue
+                    vanilla.append(
+                        {
+                            "guid": str(int(raw_guid)),
+                            "name": str(item.get("name", raw_guid)),
+                        }
+                    )
+            source_mod = data.get("source_mod")
+            entry = {
+                "menu_key": menu_key,
+                "kind": str(data.get("kind", "vanilla")),
+                "region_asset": str(data.get("region_asset", "")),
+                "source_mod": (
+                    str(source_mod).strip() if source_mod not in (None, "") else None
+                ),
+                "display_name": str(data.get("display_name", menu_key)),
+                "base_items": _region_guid_list(
+                    data.get("base_items", []), f"{source}: base_items", errors
+                ),
+                "curated": _region_guid_list(
+                    data.get("curated", []), f"{source}: curated", errors
+                ),
+                "never_unlock": _region_guid_list(
+                    data.get("never_unlock", []), f"{source}: never_unlock", errors
+                ),
+                "menu_items_complete": bool(data.get("menu_items_complete", True)),
+                "note": str(data.get("note", "")),
+                "vanilla_sessions": vanilla,
+                "_source": source,
+            }
+            entries[menu_key] = entry
+            origins[menu_key] = source
+    if errors:
+        raise PolicyError("\n".join(errors))
+    return entries
+
+
+def load_mod_files(mods_dir: object) -> list[dict]:
+    """Read `configs/mods/<mod_id>.json` and validate each scanner file.
+
+    The region lists are normalised to numeric-sorted GUIDs. A duplicate
+    `mod_id` across two files is fatal and names both files.
+    """
+    errors: list[str] = []
+    mods: list[dict] = []
+    origins: dict[str, str] = {}
+    for folder in _dir_list(mods_dir):
+        if not folder.is_dir():
+            continue
+        for path in sorted(folder.glob("*.json")):
+            source = str(path)
+            try:
+                data = json.loads(path.read_text(encoding="utf-8"))
+            except OSError as error:
+                errors.append(f"{source}: cannot read: {error}")
+                continue
+            except json.JSONDecodeError as error:
+                errors.append(f"{source}: not valid JSON: {error}")
+                continue
+            if not isinstance(data, dict):
+                errors.append(f"{source}: a mod file must be a JSON object")
+                continue
+            for field in sorted(set(data) - set(MOD_FILE_FIELDS)):
+                errors.append(
+                    f"{source}: {field}: unknown field; a mod file may declare "
+                    "only " + ", ".join(MOD_FILE_FIELDS)
+                )
+            # A third-party ModID may legally contain dashes, so accept the
+            # mod's own identifier; only an empty or whitespace-bearing value
+            # is a mistake. Our own file name is sanitised separately.
+            mod_id = str(data.get("mod_id", "")).strip()
+            if not mod_id or re.search(r"\s", mod_id):
+                errors.append(
+                    f"{source}: mod_id: must be a non-empty identifier without "
+                    f"whitespace, got {mod_id!r}"
+                )
+                continue
+            if mod_id in origins:
+                errors.append(
+                    f"duplicate mod_id {mod_id}: {origins[mod_id]} and {source}"
+                )
+                continue
+            raw_regions = data.get("regions", {})
+            if not isinstance(raw_regions, dict):
+                errors.append(f"{source}: regions: must be an object")
+                raw_regions = {}
+            regions: dict[str, list[str]] = {}
+            for key, raw_list in raw_regions.items():
+                region_key = str(key).strip()
+                if not re.fullmatch(r"[A-Za-z0-9_]+", region_key):
+                    errors.append(
+                        f"{source}: regions.{key}: must be an identifier"
+                    )
+                    continue
+                regions[region_key] = _region_guid_list(
+                    raw_list, f"{source}: regions.{region_key}", errors
+                )
+            raw_provenance = data.get("provenance", {})
+            provenance: dict[str, str] = {}
+            if not isinstance(raw_provenance, dict):
+                errors.append(f"{source}: provenance: must be an object")
+            else:
+                for raw_guid, raw_path in raw_provenance.items():
+                    text = str(raw_guid).strip()
+                    if not re.fullmatch(r"[0-9]+", text):
+                        errors.append(
+                            f"{source}: provenance: {raw_guid!r} is not a GUID"
+                        )
+                        continue
+                    provenance[str(int(text))] = str(raw_path)
+            mods.append(
+                {
+                    "mod_id": mod_id,
+                    "version": str(data.get("version", "0")),
+                    "regions": regions,
+                    "provenance": provenance,
+                    "_source": source,
+                }
+            )
+            origins[mod_id] = source
+    if errors:
+        raise PolicyError("\n".join(errors))
+    return sorted(mods, key=lambda mod: mod["mod_id"])
+
+
+def merge_region_sources(
+    registry: object,
+    region_entries: dict[str, dict],
+    mod_files: list[dict],
+    source: str = "<memory>",
+) -> dict:
+    """Fold the region files and scanner output into the registry's regions.
+
+    `menu_items(R)` is derived, never stored on disk:
+
+        base_items(R) + curated(R) + every mod's regions[R]
+
+    minus the GUIDs a registered session in that region owns (its tabs, its
+    items and its scanned additions). A GUID listed by two mod files for the
+    same region is fatal and names both files. `vanilla_sessions` is flattened
+    from the region files and re-attached to its region key.
+    """
+    merged = copy.deepcopy(_require_object(registry, "registry"))
+    menu_asset = _require_object(merged.get("menu_asset"), "menu_asset")
+    raw_keys = menu_asset.get("region_keys")
+    if not isinstance(raw_keys, list) or not raw_keys:
+        raise PolicyError(
+            "menu_asset.region_keys must name every construction-menu region"
+        )
+    declared_keys: list[str] = []
+    for key in raw_keys:
+        region_key = str(key).strip()
+        if region_key not in declared_keys:
+            declared_keys.append(region_key)
+
+    missing = [key for key in declared_keys if key not in region_entries]
+    if missing:
+        raise PolicyError(
+            f"{source}: menu_asset.region_keys declares {missing} but "
+            "configs/regions has no file for them"
+        )
+    extra = [key for key in region_entries if key not in declared_keys]
+    if extra:
+        raise PolicyError(
+            f"{source}: configs/regions declares {extra} but "
+            "menu_asset.region_keys does not name them"
+        )
+
+    # A registered session owns its tabs, its items and the additions scanned
+    # inside them. Those GUIDs must never enter the region menu, so the merge
+    # subtracts them defensively even if a mod file listed one.
+    session_owned: dict[str, set[str]] = {}
+    for entry in merged.get("sessions", []) or []:
+        if not isinstance(entry, dict):
+            continue
+        region_key = str(entry.get("region", "")).strip()
+        owned = session_owned.setdefault(region_key, set())
+        for field in ("categories", "items", "session_additions"):
+            for raw in entry.get(field, []) or []:
+                text = str(raw).strip()
+                if re.fullmatch(r"[0-9]+", text):
+                    owned.add(str(int(text)))
+
+    contributions: dict[str, dict[str, str]] = {
+        key: {} for key in declared_keys
+    }
+    contributors: dict[tuple[str, str], str] = {}
+    for mod in mod_files:
+        for region_key, guids in mod["regions"].items():
+            if region_key not in contributions:
+                raise PolicyError(
+                    f"{mod['_source']}: regions.{region_key}: not a declared "
+                    f"construction-menu region {declared_keys}"
+                )
+            for guid in guids:
+                previous = contributors.get((region_key, guid))
+                if previous is not None:
+                    raise PolicyError(
+                        f"duplicate item {guid} in region {region_key}: "
+                        f"{previous} and {mod['_source']}"
+                    )
+                contributors[(region_key, guid)] = mod["_source"]
+                contributions[region_key][guid] = mod["mod_id"]
+
+    # Advisory build-time check: one scanned GUID in more than one region. A
+    # GUID may legitimately belong to several regions (its tab is inserted into
+    # each), so this is a warning, not a failure. Two mods claiming the same
+    # GUID in the SAME region is the genuine collision, and the loop above
+    # already makes that fatal.
+    guid_regions: dict[str, dict[str, str]] = {}
+    for mod in mod_files:
+        for region_key, guids in mod["regions"].items():
+            for guid in guids:
+                guid_regions.setdefault(guid, {})[region_key] = mod["mod_id"]
+    shared_guids = [
+        guid for guid in guid_sort(guid_regions)
+        if len(guid_regions[guid]) > 1
+    ]
+    warnings: list[str] = []
+    if shared_guids:
+        examples = []
+        for guid in shared_guids[:12]:
+            where = ", ".join(
+                f"{key}:{guid_regions[guid][key]}" for key in declared_keys
+                if key in guid_regions[guid]
+            )
+            examples.append(f"{guid} ({where})")
+        more = "" if len(shared_guids) <= 12 else f"; and {len(shared_guids) - 12} more"
+        warnings.append(
+            f"{len(shared_guids)} scanned GUIDs appear in more than one region "
+            f"(advisory): " + "; ".join(examples) + more
+        )
+    merged["warnings"] = warnings
+
+    built_regions: dict[str, dict] = {}
+    vanilla_sessions: list[dict[str, str]] = []
+    for key in declared_keys:
+        region = region_entries[key]
+        base = set(region["base_items"])
+        curated = set(region["curated"])
+        scanned = set(contributions[key]) - session_owned.get(key, set())
+        menu_items = guid_sort(base | curated | scanned)
+        built_regions[key] = {
+            "menu_key": region["menu_key"],
+            "kind": region["kind"],
+            "region_asset": region["region_asset"],
+            "source_mod": region["source_mod"],
+            "display_name": region["display_name"],
+            "menu_items": menu_items,
+            "never_unlock": list(region["never_unlock"]),
+            "menu_items_complete": bool(region["menu_items_complete"]),
+            "note": region["note"],
+        }
+        for entry in region["vanilla_sessions"]:
+            vanilla_sessions.append(
+                {
+                    "guid": entry["guid"],
+                    "name": entry["name"],
+                    "region": key,
+                }
+            )
+
+    order = {guid: index for index, guid in enumerate(VANILLA_SESSION_ORDER)}
+    vanilla_sessions.sort(
+        key=lambda entry: (order.get(entry["guid"], len(order)), entry["guid"])
+    )
+    merged["regions"] = built_regions
+    merged["vanilla_sessions"] = vanilla_sessions
+    return merged
+
+
+def _render_region_file(entry: dict) -> str:
+    """Serialise one region file in its canonical field order."""
+    data = {key: entry[key] for key in REGION_FILE_FIELDS}
+    return json.dumps(data, indent=2, ensure_ascii=False) + "\n"
+
+
+def import_registry(
+    registry_path: str | Path,
+    presets_dir: str | Path,
+    regions_dir: object = None,
+    mods_dir: object = None,
+) -> tuple[dict[str, str], dict[str, PresetItems]]:
+    """Write the four preset unions into each region file's `base_items`.
+
+    The region file is the source of truth. `base_items` and
+    `menu_items_complete` are recomputed; `curated`, `never_unlock`, the owner
+    note and the vanilla sessions are copied through unchanged. A note is
+    filled only when it is empty, so an owner-written explanation survives a
+    re-import. The merged build is validated before any file is returned.
+    """
+    path = Path(registry_path)
+    if regions_dir is None:
+        regions_dir = default_regions_dirs(path)
+    if mods_dir is None:
+        mods_dir = default_mods_dirs(path)
+    registry = read_registry_file(path)
+    region_entries = load_region_files(regions_dir)
+    presets = load_presets(presets_dir)
+    missing = [region for region in presets if region not in region_entries]
+    if missing:
+        raise PolicyError(
+            f"{path}: configs/regions has no file for preset region(s) {missing}"
+        )
+
+    for region_key, preset in presets.items():
+        entry = region_entries[region_key]
+        entry["base_items"] = guid_sort(preset.base_items)
+        entry["menu_items_complete"] = True
+        if not entry["note"].strip():
+            entry["note"] = (
+                "Complete: the full vanilla membership, imported from "
+                f"Projects/Public/Anno_Session_Regions/presets/items/"
+                f"{preset.file_name} "
+                f"({len(preset.base_items)} locked items: tabs + leaves + containers)."
+            )
+
+    # Validate the edited build before returning a byte to write. The base
+    # registry carries no regions; the files and the scanner output do.
+    merged = merge_session_fragments(
+        registry, default_sessions_dirs(path), source=str(path),
+        regions=region_entries,
+    )
+    merged = merge_region_sources(
+        merged, region_entries, load_mod_files(mods_dir), source=str(path)
+    )
+    build_policy(merged, source=str(path))
+
+    rendered: dict[str, str] = {}
+    for entry in region_entries.values():
+        rendered[entry["_source"]] = _render_region_file(entry)
+    return rendered, presets
+
+
+def run_import(args: argparse.Namespace) -> int:
+    """--import-presets: rewrite each region file's base_items, report changes."""
+    registry_path = Path(args.registry)
+    rendered, presets = import_registry(registry_path, args.presets_dir)
+    changed = 0
+    for raw_path, text in sorted(rendered.items()):
+        path = Path(raw_path)
+        try:
+            previous = path.read_text(encoding="utf-8")
+        except OSError:
+            previous = None
+        if previous == text:
+            continue
+        path.write_text(text, encoding="utf-8")
+        print(f"wrote region {path}")
+        changed += 1
+    if not changed:
+        print("region files are already up to date; nothing written")
+    for key in VANILLA_REGION_KEYS:
+        preset = presets.get(key)
+        if preset is not None:
+            print(
+                f"  {key}: {len(preset.base_items)} base items from "
+                f"{preset.file_name}; menu_items derived"
+            )
+    return 0
+
+
+def _format_guids(values: object, width: int = 96, indent: str = "    ") -> str:
+    ordered = guid_sort(values)
+    if not ordered:
+        return indent + "(empty)"
+    lines: list[str] = []
+    line = indent
+    for guid in ordered:
+        token = guid + ", "
+        if line.strip() and len(line) + len(token) > width:
+            lines.append(line.rstrip())
+            line = indent
+        line += token
+    if line.strip():
+        lines.append(line.rstrip().rstrip(","))
     return "\n".join(lines)
 
 
-def render_log(
-    ident: str,
-    named: list[str],
-    known: list[dict],
-    log_file: str,
-    log_backup: str,
-    log_cursor: str,
-    limit: int,
-    window: int,
-    marker_age: int,
-) -> str:
-    """Fill the logging prelude. Plain replaces: the block keeps literal braces."""
-    named_lua = ", ".join(str(guid) for guid in named)
-    return (
-        LOG_LUA.replace("__IDENT__", ident)
-        .replace("__NAMED__", named_lua)
-        .replace("__KNOWN__", render_known(known))
-        .replace("__LOGFILE__", log_file)
-        .replace("__LOGBACKUP__", log_backup)
-        .replace("__LOGCURSOR__", log_cursor)
-        .replace("__LIMIT__", str(limit))
-        .replace("__WINDOW__", str(window))
-        .replace("__MARKERAGE__", str(marker_age))
+def render_report(policy: Policy) -> str:
+    """Human-readable dry run: per session, count and sorted hide set."""
+    out: list[str] = []
+    out.append("Session Based Regions - dry run")
+    out.append(f"registry: {policy.source}")
+    out.append(
+        f"library: {policy.library_mod_id} {policy.library_version} "
+        f"(schema {policy.schema_version})"
     )
-
-
-HIDE_LUA = """-- Generated by Anno Session Regions {toolkit_version}. Do not hand edit.
--- Module: {module_name}
--- Locks {count} assets while the active session is {session_name} ({session_guid}).
--- Restore is handled by the session-entry script in every other session.
--- Writes one runtime log line per state change (log block below).
-
-local ITEMS = {{
-{items}
-}}
-
-local ALWAYS_UNLOCKED = {{
-{always}
-}}
-
-local MARKER = "{marker}"
-local MARKER_CREATIVE = "{marker_creative}"
-
-{log}
-
-for i = 1, #ALWAYS_UNLOCKED do
-    local ok, err = pcall(ts.Unlock.SetUnlockNet, ALWAYS_UNLOCKED[i])
-    if not ok then note_fail(ALWAYS_UNLOCKED[i], "keep_unlocked:" .. tostring(err)) end
-end
-
-local sid = session_guid()
-local marker_before = marker_exists(MARKER)
-
-local okc = 0
-for i = 1, #ITEMS do
-    local ok, err = pcall(ts.Unlock.SetRelockNet, ITEMS[i])
-    if ok then okc = okc + 1 else note_fail(ITEMS[i], err) end
-end
-
--- Re-arm both one-shot restores for the next session change. A removal that
--- fails is logged and leaves an invalid marker, never a valid one.
-marker_remove(MARKER)
-marker_remove(MARKER_CREATIVE)
-
-gate_log(sid, "hide", "hide", marker_before and "present" or "absent", #ITEMS, okc)
-"""
-
-SHOW_LUA = """-- Generated by Anno Session Regions {toolkit_version}. Do not hand edit.
--- Module: {module_name}
--- Runs on every session entry. Reads the active session GUID and decides:
---   inside {session_name} ({session_guid}) -> relock {count} assets (hide);
---   any other session                      -> restore progression.
--- Restoring re-registers the game's own unlock triggers so progression decides
--- what is available. Assets without a trigger are unlocked directly.
--- Writes one runtime log line per state change (log block below).
-
-local HIDE_SESSION = {session_guid}
-
-local ITEMS = {{
-{items}
-}}
-
-local ALWAYS_UNLOCKED = {{
-{always}
-}}
-
-local MARKER = "{marker}"
-local MARKER_CREATIVE = "{marker_creative}"
-
-{log}
-
-local SIG = marker_sig_of(#ITEMS)
-
-for i = 1, #ALWAYS_UNLOCKED do
-    local ok, err = pcall(ts.Unlock.SetUnlockNet, ALWAYS_UNLOCKED[i])
-    if not ok then note_fail(ALWAYS_UNLOCKED[i], "keep_unlocked:" .. tostring(err)) end
-end
-
--- The client that runs ActionExecuteScript answers for its own session. If the
--- API is unavailable this stays nil and the script takes the restore path; the
--- hide trigger still re-locks {session_name} every 2 s.
-local sid, sid_num = session_guid()
-
-if sid_num == HIDE_SESSION then
-    local okc = 0
-    for i = 1, #ITEMS do
-        local ok, err = pcall(ts.Unlock.SetRelockNet, ITEMS[i])
-        if ok then okc = okc + 1 else note_fail(ITEMS[i], err) end
-    end
-    local marker_before = marker_exists(MARKER)
-    marker_remove(MARKER)
-    marker_remove(MARKER_CREATIVE)
-    gate_log(sid, "hide", "hide", marker_before and "present" or "absent", #ITEMS, okc)
-    return
-end
-
-if marker_valid(MARKER, SIG, MARKER_AGE) then
-    -- A repeat after a successful restore: the settle/arrival re-run or a
-    -- trigger re-arm. Neither is distinguishable without a script parameter,
-    -- so both log as branch=settle. No item action is taken on this path.
-    gate_log(sid, "settle", "settle", "present", #ITEMS, 0)
-    return
-end
-
-local triggers = {{}}
-for i = 1, #ITEMS do
-    local ok, t = pcall(ts.ToolOneDataHelper.GetUnlockTriggerForAsset, ITEMS[i])
-    if ok and t and tonumber(t) and tonumber(t) ~= 0 then
-        triggers[tonumber(t)] = true
-    end
-end
-
-local reg_ok, reg_err = {{}}, {{}}
-for t in pairs(triggers) do
-    local ok, err = pcall(ts.Conditions.RegisterTriggerForCurrentParticipant, t)
-    reg_ok[t] = ok
-    if not ok then reg_err[t] = err end
-end
-
-local okc = 0
-for i = 1, #ITEMS do
-    local g = ITEMS[i]
-    local qok, t = pcall(ts.ToolOneDataHelper.GetUnlockTriggerForAsset, g)
-    if not qok then
-        -- An exception is NOT "no progression trigger". Never fall through to a
-        -- direct unlock after a failed lookup: that grants an unearned item.
-        note_fail(g, "lookup:" .. tostring(t))
-    elseif t and tonumber(t) and tonumber(t) ~= 0 then
-        local tt = tonumber(t)
-        -- Success is counted only for a trigger this run actually registered.
-        -- A trigger first seen on this second lookup was never registered.
-        if reg_ok[tt] == true then
-            okc = okc + 1
-        else
-            note_fail(g, reg_err[tt] or "trigger not registered")
-        end
-    else
-        local ok, err = pcall(ts.Unlock.SetUnlockNet, g)
-        if ok then okc = okc + 1 else note_fail(g, err) end
-    end
-end
-
--- The marker is written only when every item succeeded: a failure is retried
--- on the next visit instead of being latched. It carries the signature and
--- os.time so a survivor of a failed removal expires (MARKER_AGE) and a change
--- in the item list invalidates it.
-if okc == #ITEMS and #fails == 0 then
-    local now = marker_now()
-    if now then marker_write(MARKER, SIG, now) end
-end
-
-gate_log(sid, "restore", via_for(sid_num), "absent", #ITEMS, okc)
-"""
-
-CREATIVE_LUA = """-- Generated by Anno Session Regions {toolkit_version}. Do not hand edit.
--- Module: {module_name}
--- Runs on every session entry in creative mode. Reads the active session GUID
--- and decides: inside {session_name} ({session_guid}) -> relock {count} assets;
--- any other session -> unlock every item directly, because creative has no
--- progression triggers. One-shot per visit: the creative marker stops the 2 s
--- re-arm from re-issuing the unlocks. Writes one log line per state change.
-
-local HIDE_SESSION = {session_guid}
-
-local ITEMS = {{
-{items}
-}}
-
-local ALWAYS_UNLOCKED = {{
-{always}
-}}
-
-local MARKER = "{marker_creative}"
-
-{log}
-
-local SIG = marker_sig_of(#ITEMS)
-
-for i = 1, #ALWAYS_UNLOCKED do
-    local ok, err = pcall(ts.Unlock.SetUnlockNet, ALWAYS_UNLOCKED[i])
-    if not ok then note_fail(ALWAYS_UNLOCKED[i], "keep_unlocked:" .. tostring(err)) end
-end
-
-local sid, sid_num = session_guid()
-
-if sid_num == HIDE_SESSION then
-    local okc = 0
-    for i = 1, #ITEMS do
-        local ok, err = pcall(ts.Unlock.SetRelockNet, ITEMS[i])
-        if ok then okc = okc + 1 else note_fail(ITEMS[i], err) end
-    end
-    marker_remove(MARKER)
-    gate_log(sid, "hide", "hide", "none", #ITEMS, okc)
-    return
-end
-
--- Creative restore is one-shot per visit too. Without this guard the module's
--- trigger re-arms every 2 s and re-issues every direct unlock forever.
-if marker_valid(MARKER, SIG, MARKER_AGE) then
-    gate_log(sid, "settle", "settle", "present", #ITEMS, 0)
-    return
-end
-
-local okc = 0
-for i = 1, #ITEMS do
-    local ok, err = pcall(ts.Unlock.SetUnlockNet, ITEMS[i])
-    if ok then okc = okc + 1 else note_fail(ITEMS[i], err) end
-end
-
--- Written only when every item succeeded, so a partial restore is retried.
-if okc == #ITEMS and #fails == 0 then
-    local now = marker_now()
-    if now then marker_write(MARKER, SIG, now) end
-end
-
-gate_log(sid, "creative", via_for(sid_num), "absent", #ITEMS, okc)
-"""
-
-HIDE_TRIGGER = """    <ModOp Type="addNextSibling" GUID="130248">
-        <Asset>
-            <Template>Trigger</Template>
-            <Values>
-                <Standard>
-                    <GUID>{guid}</GUID>
-                    <Name>{name}</Name>
-                </Standard>
-                <Trigger>
-                    <TriggerCondition>
-                        <Template>ConditionActiveSession</Template>
-                        <Values>
-                            <Condition />
-                            <ConditionActiveSession>
-                                <ActiveSession>{session}</ActiveSession>
-                            </ConditionActiveSession>
-                        </Values>
-                    </TriggerCondition>
-                    <TriggerActions>
-                        <Item>
-                            <TriggerAction>
-                                <Template>ActionExecuteScript</Template>
-                                <Values>
-                                    <Action />
-                                    <ActionExecuteScript>
-                                        <ScriptFileName>data/script/{script}</ScriptFileName>
-                                    </ActionExecuteScript>
-                                </Values>
-                            </TriggerAction>
-                        </Item>
-                    </TriggerActions>{subs}
-                    <ResetTrigger>
-                        <Template>AutoCreateTrigger</Template>
-                        <Values>
-                            <Trigger>
-                                <TriggerCondition>
-                                    <Template>ConditionTimer</Template>
-                                    <Values>
-                                        <Condition />
-                                        <ConditionTimer>
-                                            <TimeLimit>2000</TimeLimit>
-                                        </ConditionTimer>
-                                    </Values>
-                                </TriggerCondition>
-                            </Trigger>
-                        </Values>
-                    </ResetTrigger>
-                </Trigger>
-                <TriggerSetup>
-                    <AutoRegisterTrigger>1</AutoRegisterTrigger>
-                </TriggerSetup>
-            </Values>
-        </Asset>
-    </ModOp>
-"""
-
-# The generic restore path. One trigger per module per mode, conditioned on
-# "active session is NOT the hide session" with the vanilla SessionBlacklist
-# flag (vanilla uses this shape, e.g. ActiveSession 180039 with
-# SessionBlacklist 1).
-#
-# The script is the same restore script the named-session triggers run, so the
-# restore marker keeps both paths idempotent. ActionDelayedActions re-runs the
-# same script after the delay, in whatever session is active then (the
-# arrival-last cue). The ResetTrigger timer re-arms the state trigger; the
-# marker makes every re-run a no-op, so the cue cannot loop.
-GENERIC_TRIGGER = """    <ModOp Type="addNextSibling" GUID="130248">
-        <Asset>
-            <Template>Trigger</Template>
-            <Values>
-                <Standard>
-                    <GUID>{guid}</GUID>
-                    <Name>{name}</Name>
-                </Standard>
-                <Trigger>
-                    <TriggerCondition>
-                        <Template>ConditionActiveSession</Template>
-                        <Values>
-                            <Condition />
-                            <ConditionActiveSession>
-                                <ActiveSession>{hide_session}</ActiveSession>
-                                <SessionBlacklist>1</SessionBlacklist>
-                            </ConditionActiveSession>
-                        </Values>
-                    </TriggerCondition>
-                    <TriggerActions>
-                        <Item>
-                            <TriggerAction>
-                                <Template>ActionExecuteScript</Template>
-                                <Values>
-                                    <Action />
-                                    <ActionExecuteScript>
-                                        <ScriptFileName>data/script/{script}</ScriptFileName>
-                                    </ActionExecuteScript>
-                                </Values>
-                            </TriggerAction>
-                        </Item>
-                        <Item>
-                            <TriggerAction>
-                                <Template>ActionDelayedActions</Template>
-                                <Values>
-                                    <Action />
-                                    <ActionDelayedActions>
-                                        <ExecutionDelay>{delay}</ExecutionDelay>
-                                        <DelayedActions>
-                                            <IsBaseAutoCreateAsset>1</IsBaseAutoCreateAsset>
-                                            <Values>
-                                                <ActionList>
-                                                    <Actions>
-                                                        <Item>
-                                                            <Action>
-                                                                <Template>ActionUnlockAsset</Template>
-                                                                <Values>
-                                                                    <Action />
-                                                                    <ActionUnlockAsset>
-                                                                        <UnlockAssets>
-                                                                            <Item>
-                                                                                <Asset>{settle_flag}</Asset>
-                                                                            </Item>
-                                                                        </UnlockAssets>
-                                                                    </ActionUnlockAsset>
-                                                                </Values>
-                                                            </Action>
-                                                        </Item>
-                                                    </Actions>
-                                                </ActionList>
-                                            </Values>
-                                        </DelayedActions>
-                                    </ActionDelayedActions>
-                                </Values>
-                            </TriggerAction>
-                        </Item>
-                    </TriggerActions>{subs}
-                    <ResetTrigger>
-                        <Template>AutoCreateTrigger</Template>
-                        <Values>
-                            <Trigger>
-                                <TriggerCondition>
-                                    <Template>ConditionTimer</Template>
-                                    <Values>
-                                        <Condition />
-                                        <ConditionTimer>
-                                            <TimeLimit>2000</TimeLimit>
-                                        </ConditionTimer>
-                                    </Values>
-                                </TriggerCondition>
-                            </Trigger>
-                        </Values>
-                    </ResetTrigger>
-                </Trigger>
-                <TriggerSetup>
-                    <AutoRegisterTrigger>1</AutoRegisterTrigger>
-                </TriggerSetup>
-            </Values>
-        </Asset>
-    </ModOp>
-"""
-
-# A locked flag, copied from the shared semi-region menu's FeatureUnlock flag
-# (anchored on vanilla 133179 = "Player has 10 000 Asset", a FeatureUnlock).
-# The delayed action unlocks it; the settle trigger consumes it.
-FLAG_ASSET = """    <ModOp Type="addNextSibling" GUID="133179">
-        <Asset>
-            <Template>FeatureUnlock</Template>
-            <Values>
-                <Standard>
-                    <GUID>{guid}</GUID>
-                    <Name>{name}</Name>
-                </Standard>
-                <Locked />
-                <Trigger>
-                    <TriggerCondition>
-                        <IsBaseAutoCreateAsset>1</IsBaseAutoCreateAsset>
-                        <Values>
-                            <Condition />
-                            <ConditionAlwaysTrue />
-                        </Values>
-                    </TriggerCondition>
-                    <ResetTrigger>
-                        <IsBaseAutoCreateAsset>1</IsBaseAutoCreateAsset>
-                        <Values>
-                            <EmptyAutoCreateValue />
-                        </Values>
-                    </ResetTrigger>
-                </Trigger>
-                <TriggerSetup>
-                    <AutoRegisterTrigger>0</AutoRegisterTrigger>
-                    <UsedBySecondParties>0</UsedBySecondParties>
-                </TriggerSetup>
-            </Values>
-        </Asset>
-    </ModOp>
-"""
-
-# Fires once each time the delayed action unlocks the settle flag. It runs the
-# same restore script (in whatever session is active now, which is the
-# arrival-last cue) and locks the flag again, so the cue is one-shot and cannot
-# loop. The 100 ms timer only re-arms the condition.
-SETTLE_TRIGGER = """    <ModOp Type="addNextSibling" GUID="130248">
-        <Asset>
-            <Template>Trigger</Template>
-            <Values>
-                <Standard>
-                    <GUID>{guid}</GUID>
-                    <Name>{name}</Name>
-                </Standard>
-                <Trigger>
-                    <TriggerCondition>
-                        <Template>ConditionUnlocked</Template>
-                        <Values>
-                            <Condition />
-                            <ConditionUnlocked>
-                                <UnlockNeeded>{flag}</UnlockNeeded>
-                            </ConditionUnlocked>
-                        </Values>
-                    </TriggerCondition>
-                    <TriggerActions>
-                        <Item>
-                            <TriggerAction>
-                                <Template>ActionExecuteScript</Template>
-                                <Values>
-                                    <Action />
-                                    <ActionExecuteScript>
-                                        <ScriptFileName>data/script/{script}</ScriptFileName>
-                                    </ActionExecuteScript>
-                                </Values>
-                            </TriggerAction>
-                        </Item>
-                        <Item>
-                            <TriggerAction>
-                                <Template>ActionLockAsset</Template>
-                                <Values>
-                                    <Action />
-                                    <ActionLockAsset>
-                                        <LockAssets>
-                                            <Item>
-                                                <Asset>{flag}</Asset>
-                                            </Item>
-                                        </LockAssets>
-                                    </ActionLockAsset>
-                                </Values>
-                            </TriggerAction>
-                        </Item>
-                    </TriggerActions>{subs}
-                    <ResetTrigger>
-                        <Template>AutoCreateTrigger</Template>
-                        <Values>
-                            <Trigger>
-                                <TriggerCondition>
-                                    <Template>ConditionTimer</Template>
-                                    <Values>
-                                        <Condition />
-                                        <ConditionTimer>
-                                            <TimeLimit>100</TimeLimit>
-                                        </ConditionTimer>
-                                    </Values>
-                                </TriggerCondition>
-                            </Trigger>
-                        </Values>
-                    </ResetTrigger>
-                </Trigger>
-                <TriggerSetup>
-                    <AutoRegisterTrigger>1</AutoRegisterTrigger>
-                </TriggerSetup>
-            </Values>
-        </Asset>
-    </ModOp>
-"""
-
-SUB_WRAP_OPEN = """
-                    <SubTriggers>"""
-SUB_WRAP_CLOSE = """
-                    </SubTriggers>"""
-
-SUB_CREATIVE_ITEM = """
-                        <Item>
-                            <SubTrigger>
-                                <Template>AutoCreateTrigger</Template>
-                                <Values>
-                                    <Trigger>
-                                        <TriggerCondition>
-                                            <Template>ConditionIsCreativeMode</Template>
-                                            <Values>
-                                                <ConditionPropsNegatable />
-                                                <Condition />
-                                                <ConditionIsCreativeMode />
-                                            </Values>
-                                        </TriggerCondition>
-                                    </Trigger>
-                                </Values>
-                            </SubTrigger>
-                        </Item>"""
-
-SUB_NOT_CREATIVE_ITEM = """
-                        <Item>
-                            <SubTrigger>
-                                <Template>AutoCreateTrigger</Template>
-                                <Values>
-                                    <Trigger>
-                                        <TriggerCondition>
-                                            <Template>ConditionIsCreativeMode</Template>
-                                            <Values>
-                                                <ConditionPropsNegatable>
-                                                    <NegateCondition>1</NegateCondition>
-                                                </ConditionPropsNegatable>
-                                                <Condition />
-                                                <ConditionIsCreativeMode />
-                                            </Values>
-                                        </TriggerCondition>
-                                    </Trigger>
-                                </Values>
-                            </SubTrigger>
-                        </Item>"""
-
-# "The active session is NOT the hide session", with the vanilla SessionBlacklist
-# flag. The same condition the generic restore triggers use. A SubTrigger is an
-# additional condition on the parent trigger, so a settle trigger carrying this
-# can never run its script inside the hidden session.
-SUB_NOT_HIDE_SESSION_ITEM = """
-                        <Item>
-                            <SubTrigger>
-                                <Template>AutoCreateTrigger</Template>
-                                <Values>
-                                    <Trigger>
-                                        <TriggerCondition>
-                                            <Template>ConditionActiveSession</Template>
-                                            <Values>
-                                                <Condition />
-                                                <ConditionActiveSession>
-                                                    <ActiveSession>__HIDE__</ActiveSession>
-                                                    <SessionBlacklist>1</SessionBlacklist>
-                                                </ConditionActiveSession>
-                                            </Values>
-                                        </TriggerCondition>
-                                    </Trigger>
-                                </Values>
-                            </SubTrigger>
-                        </Item>"""
-
-SUB_CREATIVE = SUB_WRAP_OPEN + SUB_CREATIVE_ITEM + SUB_WRAP_CLOSE
-SUB_NOT_CREATIVE = SUB_WRAP_OPEN + SUB_NOT_CREATIVE_ITEM + SUB_WRAP_CLOSE
-
-
-def settle_subs(creative: bool, hide_session: str) -> str:
-    """Settle subtriggers: mode gate plus 'not in the hide session'."""
-    mode = SUB_CREATIVE_ITEM if creative else SUB_NOT_CREATIVE_ITEM
-    not_hide = SUB_NOT_HIDE_SESSION_ITEM.replace("__HIDE__", str(hide_session))
-    return SUB_WRAP_OPEN + mode + not_hide + SUB_WRAP_CLOSE
-
-
-def item_guids_from_file(path: Path, include: list[str]) -> list[str]:
-    data = read_item_file(path)
-    items: list[object] = []
-    for key in include:
-        if key == "tabs":
-            for tab in data.get("tabs", []):
-                items.append(tab.get("guid"))
-        else:
-            items.extend(data.get(key, []))
-    return guid_list(items, f"item GUID in {path}")
-
-
-def collect_module_items(module: dict, config_dir: Path, preset: dict, compat: dict | None) -> list[str]:
-    items: list[object] = []
-    items_file = module.get("items_file")
-    if items_file:
-        path = Path(items_file)
-        if not path.is_absolute():
-            path = config_dir / path
-        if not path.exists():
-            raise ToolError(f"items file not found: {path}")
-        items.extend(item_guids_from_file(path, module.get("include", DEFAULT_INCLUDE)))
-    items.extend(module.get("items", []))
-    if module.get("key") == "compat" and compat is not None:
-        for entry in compat.get("items", []):
-            items.append(entry.get("guid") if isinstance(entry, dict) else entry)
-
-    keep = set(guid_list(module.get("keep_unlocked", preset_street_guids(preset)), "keep_unlocked"))
-    exclude = set(guid_list(module.get("exclude", []), "exclude"))
-    seen: set[str] = set()
-    result: list[str] = []
-    for value in items:
-        guid = as_guid(value)
-        if guid in keep or guid in exclude or guid in seen:
-            continue
-        seen.add(guid)
-        result.append(guid)
-    # Preserve the item-file order: leaves, then nested submenus, then the tab
-    # categories, exactly as the extractor and the private engine order them.
-    return result
-
-
-def lua_values(values: list[str], per_line: int = 12) -> str:
-    lines = []
-    for start in range(0, len(values), per_line):
-        lines.append("    " + ", ".join(values[start : start + per_line]))
-    return ",\n".join(lines)
-
-
-def unique_guids(values: object, label: str) -> list[str]:
-    """GUIDs in input order, without duplicates."""
-    seen: set[str] = set()
-    result: list[str] = []
-    for guid in guid_list(values, label):
-        if guid not in seen:
-            seen.add(guid)
-            result.append(guid)
-    return result
-
-
-def resolve_show_sessions(config: dict, hide: dict) -> list[dict]:
-    hide_guid = as_guid(hide["guid"], "hide session GUID")
-    raw = config.get("show_sessions")
-    if raw is None:
-        sessions = [s for s in load_sessions() if as_guid(s["guid"]) != hide_guid]
-    else:
-        sessions = raw
-    result: list[dict] = []
-    seen: set[str] = set()
-    for session in sessions:
-        guid = as_guid(session["guid"], "show session GUID")
-        if guid == hide_guid:
-            raise ToolError("hide_session must not appear in show_sessions")
-        if guid in seen:
-            continue
-        seen.add(guid)
-        result.append({"guid": guid, "name": session.get("name", guid)})
-    if not result:
-        raise ToolError("no show sessions: the menu would never be restored")
-    return result
-
-
-def resolve_known_sessions(config: dict, hide: dict) -> list[dict]:
-    """Display names for the runtime log. This never creates a trigger.
-
-    The map only changes the text of a log line and the optional region label.
-    `known_sessions` may name modded sessions the preset list does not contain;
-    omitting it uses the vanilla session list plus the hide session.
-    """
-    raw = config.get("known_sessions")
-    if raw is None:
-        entries: list[object] = [{"guid": s["guid"], "name": s["name"]} for s in load_sessions()]
-        entries.append({"guid": hide["guid"], "name": hide.get("name", hide["guid"])})
-    elif isinstance(raw, list):
-        entries = raw
-    else:
-        raise ToolError("known_sessions must be a list of {guid, name} objects")
-
-    by_guid: dict[str, dict] = {}
-    order: list[str] = []
-    for entry in entries:
-        if not isinstance(entry, dict) or "guid" not in entry:
-            raise ToolError("known_sessions entries need a guid and a name")
-        guid = as_guid(entry["guid"], "known session GUID")
-        record = {"guid": int(guid), "name": str(entry.get("name", guid))}
-        if entry.get("region") is not None:
-            record["region"] = int(entry["region"])
-            record["region_name"] = str(entry.get("region_name", ""))
-        if guid not in by_guid:
-            order.append(guid)
-        # A later entry for the same GUID wins, so the hide session's name is
-        # used when it also appears in the vanilla list.
-        by_guid[guid] = record
-    return [by_guid[guid] for guid in order]
-
-
-def write_all(outputs: dict[Path, str]) -> None:
-    """Write every output to `<path>.tmp`, then rename them all into place.
-
-    Nothing is replaced until every output has been generated, so an
-    interrupted run cannot pair new scripts with the old XML, and a failure
-    while staging leaves the previous output untouched.
-    """
-    staged: list[tuple[Path, Path]] = []
-    try:
-        for path, text in outputs.items():
-            path = Path(path)
-            path.parent.mkdir(parents=True, exist_ok=True)
-            tmp = path.with_name(path.name + ".tmp")
-            with open(tmp, "w", encoding="utf-8", newline="\n") as handle:
-                handle.write(text)
-            staged.append((tmp, path))
-        for tmp, path in staged:
-            tmp.replace(path)
-    finally:
-        for tmp, _ in staged:
-            if tmp.exists():
-                try:
-                    tmp.unlink()
-                except OSError:
-                    pass
-
-
-def validate_config(config: dict) -> None:
-    for field in ("mod_id", "mod_name", "hide_session", "script_prefix", "modules"):
-        if field not in config:
-            raise ToolError(f"config is missing: {field}")
-    for field in (
-        "session_enter_delay_ms",
-        "marker_max_age_seconds",
-        "log_rotate_bytes",
-        "log_dedupe_seconds",
-    ):
-        if field in config:
-            try:
-                value = int(config[field])
-            except (TypeError, ValueError):
-                raise ToolError(f"{field} must be a number")
-            if field == "marker_max_age_seconds" and value <= 0:
-                raise ToolError(
-                    "marker_max_age_seconds must be positive: an unexpiring "
-                    "marker would latch a restore off after one failed removal."
-                )
-            if value < 0:
-                raise ToolError(f"{field} must not be negative")
-            config[field] = value
-    if not isinstance(config["hide_session"], dict) or "guid" not in config["hide_session"]:
-        raise ToolError("hide_session must be an object with a guid")
-    if "known_sessions" in config and not isinstance(config["known_sessions"], list):
-        raise ToolError("known_sessions must be a list")
-    if "trigger_guid_base" not in config or config["trigger_guid_base"] in (None, "", 0, "0"):
-        raise ToolError(
-            "trigger_guid_base is empty. Choose the first free GUID in your own "
-            "range and put it in the config, or pass --guid-base."
+    out.append("")
+    out.append(f"regions: {len(policy.regions)}  sessions: {len(policy.sessions)}")
+    for key, region in policy.regions.items():
+        state = "complete" if region.menu_items_complete else "SEED ONLY (incomplete)"
+        origin = (
+            f"source mod {region.source_mod}"
+            if region.source_mod
+            else f"region asset {region.region_asset}"
         )
-    try:
-        base = int(config["trigger_guid_base"])
-    except (TypeError, ValueError):
-        raise ToolError("trigger_guid_base must be a number")
-    if not 0 < base <= 2147483647:
-        raise ToolError("trigger_guid_base must be between 1 and 2147483647")
-    config["trigger_guid_base"] = base
-    if not re.fullmatch(r"\d+\.\d+\.\d+", str(config.get("version", "0.1.0"))):
-        warn("version is best written as three numbers, for example 1.0.0")
-    if config.get("schema_version", 1) != 1:
-        raise ToolError("this version of generate.py understands config schema_version 1")
-    if any(character.isspace() for character in str(config["mod_id"])):
-        warn("mod_id contains whitespace; the loader works best with a simple ID")
-    if not str(config["script_prefix"]).replace("_", "").isalnum():
-        warn("script_prefix is best kept to letters, numbers and underscores")
-    if not config["modules"]:
-        raise ToolError("config has no modules")
-    if int(config["trigger_guid_base"]) in (900000100, 900000500):
-        warn(
-            "trigger_guid_base is the example placeholder; choose a free band "
-            "in your own GUID range before publishing"
+        out.append(
+            f"  {key} [{region.kind}]: {region.display_name} ({origin}), "
+            f"{len(region.menu_items)} menu items, {state}"
         )
+    for key, region in policy.regions.items():
+        if not region.menu_items_complete:
+            out.append(
+                f"  WARNING: {key} menu_items is a seed; its menu is "
+                "under-hidden until scan.py --write fills from_scan or the "
+                "vanilla preset is imported."
+            )
+    for warning in policy.warnings:
+        out.append(f"  WARNING: {warning}")
+    out.append("")
 
-
-SLOT_NAMES = (
-    "hide",
-    "generic_restore",
-    "generic_restore_creative",
-    "settle_flag",
-    "settle_restore",
-    "settle_restore_creative",
-)
-
-
-def build(config: dict, config_path: Path, out_dir: Path, preset: dict, preset_path: Path, compat: dict | None, dry_run: bool) -> dict:
-    validate_config(config)
-    hide = config["hide_session"]
-    hide_guid = as_guid(hide["guid"], "hide session GUID")
-    hide_name = hide.get("name", hide_guid)
-    shows = resolve_show_sessions(config, hide)
-    named = [as_guid(session["guid"]) for session in shows]
-    script_prefix = config["script_prefix"]
-    marker_dir = config.get("marker_dir", "logs")
-    creative_enabled = bool(config.get("creative_restore", True))
-    triggers_enabled = bool(config.get("generate_triggers", True))
-    streets_config = config.get("streets_unified", {})
-    streets_required = bool(streets_config.get("required", True))
-    delay = int(config.get("session_enter_delay_ms", 500))
-    marker_age = int(config.get("marker_max_age_seconds", 21600))
-
-    # Runtime log settings. The log lives beside the marker: both are relative
-    # to the game's working directory.
-    log_file = config.get("log_file", f"{marker_dir}/{script_prefix}.log")
-    log_stem = log_file[:-4] if log_file.endswith(".log") else log_file
-    log_backup = config.get("log_backup", log_stem + ".prev.log")
-    log_cursor = config.get("log_cursor", log_stem + ".cursor")
-    log_limit = int(config.get("log_rotate_bytes", 262144))
-    log_window = int(config.get("log_dedupe_seconds", 60))
-    known = resolve_known_sessions(config, hide)
-
-    modules: list[dict] = []
-    seen_keys: set[str] = set()
-    for source in config["modules"]:
-        if not source.get("enabled", True):
-            continue
-        module = dict(source)
-        key = module["key"]
-        if key in seen_keys:
-            raise ToolError(f"duplicate module key {key!r}: script and marker names would collide")
-        seen_keys.add(key)
-        if key == "compat" and compat is not None:
-            module["items"] = module.get("items", [])
-        items = collect_module_items(module, config_path.parent, preset, compat)
-        if not items:
-            warn(f"module {key} has no items and was skipped")
-            continue
-        modules.append(
-            {
-                "key": key,
-                "name": module.get("name", key),
-                "items": items,
-                "keep_unlocked": unique_guids(
-                    module.get("keep_unlocked", preset_street_guids(preset)), "keep_unlocked"
-                ),
-                "creative": bool(module.get("creative_restore", creative_enabled)),
-                "guid_base": module.get("guid_base"),
-                "guids": module.get("guids", {}),
-            }
+    for session in policy.sessions:
+        hide_set = policy.hide_set(session)
+        tag = "  [PLACEHOLDER]" if session.placeholder else ""
+        out.append(
+            f"{session.session_name} ({session.session_guid}) - "
+            f"mod {session.mod_id}, region {session.region}{tag}"
         )
-    if not modules:
-        raise ToolError("no module produced any items; nothing to generate")
-
-    # GUID allocation is checked before a byte is written. Every allocated GUID
-    # must be unique across modules and pinned `guids` values; a module may pin
-    # its sequential base with `guid_base` so disabling an earlier module does
-    # not renumber it. Without a `guid_base` it continues from the previous
-    # module's cursor.
-    all_item_guids = {guid for module in modules for guid in module["items"]}
-    owners: dict[int, str] = {}
-
-    def claim(guid: int, owner: str) -> str:
-        if guid in owners:
-            raise ToolError(
-                f"GUID collision: {guid} is allocated for both {owners[guid]} and "
-                f"{owner}. Fix the `guid_base`/`guids` values. Nothing was written."
-            )
-        if str(guid) in all_item_guids:
-            raise ToolError(
-                f"trigger GUID {guid} is also an item GUID; move trigger_guid_base"
-            )
-        owners[guid] = owner
-        return str(guid)
-
-    cursor = int(config["trigger_guid_base"])
-    for module in modules:
-        explicit = module["guids"]
-        if not isinstance(explicit, dict):
-            raise ToolError(f"{module['key']}: guids must be an object")
-        unknown = sorted(set(explicit) - set(SLOT_NAMES))
-        if unknown:
-            raise ToolError(
-                f"{module['key']}: unknown `guids` slot(s) {unknown}; "
-                f"known slots: {list(SLOT_NAMES)}"
-            )
-        if module["guid_base"] is not None:
-            cursor = int(module["guid_base"])
-
-        def take_guid(slot: str | None, label: str) -> str:
-            nonlocal cursor
-            if slot is not None and slot in explicit:
-                guid = int(explicit[slot])
-            else:
-                guid = cursor
-                cursor += 1
-            return claim(guid, f"{module['key']}:{label}")
-
-        module["hide_guid"] = take_guid("hide", "hide")
-        module["show_guids"] = [take_guid(None, "show:" + s["name"]) for s in shows]
-        module["creative_guids"] = (
-            [take_guid(None, "creative_show:" + s["name"]) for s in shows]
-            if module["creative"]
-            else []
+        out.append(f"  script prefix: {session.script_prefix}")
+        out.append(
+            f"  own: {len(session.own_items)} GUIDs "
+            f"({len(session.categories)} categories + {len(session.items)} items "
+            f"+ {len(session.session_additions)} scanned additions)"
         )
-        module["generic_guid"] = take_guid("generic_restore", "generic_restore")
-        module["generic_creative_guid"] = (
-            take_guid("generic_restore_creative", "generic_restore_creative")
-            if module["creative"]
-            else None
+        out.append(
+            f"  keep unlocked: "
+            f"{len(session.keep_unlocked | policy.global_keep_unlocked)} GUIDs"
         )
-        module["settle_flag_guid"] = take_guid("settle_flag", "settle_flag")
-        module["settle_guid"] = take_guid("settle_restore", "settle_restore")
-        module["settle_creative_guid"] = (
-            take_guid("settle_restore_creative", "settle_restore_creative")
-            if module["creative"]
-            else None
+        out.append(f"  hide set: {len(hide_set)} GUIDs")
+        out.append(_format_guids(hide_set))
+        out.append("")
+
+    placeholders = [session for session in policy.sessions if session.placeholder]
+    if placeholders:
+        out.append(
+            "PLACEHOLDER sessions (replace before any generated output ships): "
+            f"{len(placeholders)}"
         )
-        module["trigger_guids"] = [module["hide_guid"]] + module["show_guids"] + module["creative_guids"]
-        module["trigger_guids"] += [module["generic_guid"], module["settle_flag_guid"], module["settle_guid"]]
-        if module["generic_creative_guid"]:
-            module["trigger_guids"].append(module["generic_creative_guid"])
-        if module["settle_creative_guid"]:
-            module["trigger_guids"].append(module["settle_creative_guid"])
-        module["trigger_count"] = len(module["trigger_guids"])
+        for session in placeholders:
+            out.append(f"  {session.session_name} ({session.session_guid})")
+        out.append("")
 
-    if cursor - 1 > 2147483647:
-        raise ToolError("the trigger GUID range exceeds the int32 limit; move trigger_guid_base lower")
-    trigger_guid_end = str(max(owners)) if owners else str(int(config["trigger_guid_base"]) - 1)
-
-    if dry_run:
-        return {
-            "out_dir": out_dir,
-            "modules": modules,
-            "shows": shows,
-            "trigger_guid_end": trigger_guid_end,
-            "triggers_enabled": triggers_enabled,
-        }
-
-    outputs: dict[Path, str] = {}
-
-    def emit(relative: Path, text: str) -> None:
-        path = out_dir / relative
-        if path in outputs:
-            raise ToolError(f"two outputs would write {path}; check the module keys")
-        outputs[path] = text
-
-    trigger_parts: list[str] = []
-    trigger_records: list[dict] = []
-
-    def record(
-        kind: str,
-        guid: str,
-        name: str,
-        script: str | None,
-        session: str | None,
-        session_name: str,
-        creative: bool,
-    ) -> None:
-        trigger_records.append(
-            {
-                "kind": kind,
-                "guid": guid,
-                "name": name,
-                "script": script,
-                "session": session,
-                "session_name": session_name,
-                "creative": creative,
-            }
-        )
-
-    for module in modules:
-        key = module["key"]
-        name = module["name"]
-        items_lua = lua_values(module["items"])
-        always_lua = lua_values(module["keep_unlocked"])
-        marker = f"{marker_dir}/{script_prefix}_{key}.restore"
-        marker_creative = f"{marker_dir}/{script_prefix}_{key}.restore_creative"
-        hide_script = f"{script_prefix}_{key}_hide.lua"
-        show_script = f"{script_prefix}_{key}_show.lua"
-        creative_script = f"{script_prefix}_{key}_creative.lua"
-
-        # With no creative restore there is no way back from a creative hide, so
-        # the hide itself is gated to non-creative.
-        if not module["creative"]:
-            warn(
-                f"{key}: creative_restore=false — the hide trigger is gated to "
-                f"non-creative, so a creative save cannot hide {name}. Enable "
-                f"creative_restore if it should be hidden in creative."
-            )
-        hide_subs = "" if module["creative"] else SUB_NOT_CREATIVE
-
-        base_context = {
-            "toolkit_version": __version__,
-            "module_name": name,
-            "count": str(len(module["items"])),
-            "session_name": hide_name,
-            "session_guid": hide_guid,
-            "items": items_lua,
-            "always": always_lua,
-            "marker": marker,
-            "marker_creative": marker_creative,
-        }
-
-        hide_context = dict(base_context)
-        hide_context["log"] = render_log(
-            f"{script_prefix}_{key}_hide", [], known, log_file, log_backup,
-            log_cursor, log_limit, log_window, marker_age,
-        )
-        emit(Path("data/script") / hide_script, HIDE_LUA.format(**hide_context))
-
-        show_context = dict(base_context)
-        show_context["log"] = render_log(
-            f"{script_prefix}_{key}_show", named, known, log_file, log_backup,
-            log_cursor, log_limit, log_window, marker_age,
-        )
-        emit(Path("data/script") / show_script, SHOW_LUA.format(**show_context))
-
-        if module["creative"]:
-            creative_context = dict(base_context)
-            creative_context["log"] = render_log(
-                f"{script_prefix}_{key}_creative", named, known, log_file, log_backup,
-                log_cursor, log_limit, log_window, marker_age,
-            )
-            emit(Path("data/script") / creative_script, CREATIVE_LUA.format(**creative_context))
-
-        hide_trigger_name = f"Hide {name} in {hide_name}"
-        trigger_parts.append(
-            HIDE_TRIGGER.format(
-                guid=module["hide_guid"],
-                name=hide_trigger_name,
-                session=hide_guid,
-                script=hide_script,
-                subs=hide_subs,
-            )
-        )
-        record("hide", module["hide_guid"], hide_trigger_name, hide_script, hide_guid, hide_name, False)
-
-        for session, guid in zip(shows, module["show_guids"]):
-            trigger_name = f"Restore {name} in {session['name']}"
-            trigger_parts.append(
-                HIDE_TRIGGER.format(
-                    guid=guid,
-                    name=trigger_name,
-                    session=as_guid(session["guid"]),
-                    script=show_script,
-                    subs=SUB_NOT_CREATIVE,
-                )
-            )
-            record("show", guid, trigger_name, show_script, as_guid(session["guid"]), session["name"], False)
-
-        if module["creative"]:
-            for session, guid in zip(shows, module["creative_guids"]):
-                trigger_name = f"Restore {name} in creative ({session['name']})"
-                trigger_parts.append(
-                    HIDE_TRIGGER.format(
-                        guid=guid,
-                        name=trigger_name,
-                        session=as_guid(session["guid"]),
-                        script=creative_script,
-                        subs=SUB_CREATIVE,
-                    )
-                )
-                record(
-                    "creative", guid, trigger_name, creative_script,
-                    as_guid(session["guid"]), session["name"], True,
-                )
-
-        flag_name = f"{name} settle flag"
-        trigger_parts.append(
-            FLAG_ASSET.format(guid=module["settle_flag_guid"], name=flag_name)
-        )
-        record("settle_flag", module["settle_flag_guid"], flag_name, None, None, "", False)
-
-        generic_name = f"Restore {name} in any other session"
-        trigger_parts.append(
-            GENERIC_TRIGGER.format(
-                guid=module["generic_guid"],
-                name=generic_name,
-                hide_session=hide_guid,
-                script=show_script,
-                settle_flag=module["settle_flag_guid"],
-                delay=delay,
-                subs=SUB_NOT_CREATIVE,
-            )
-        )
-        record("generic", module["generic_guid"], generic_name, show_script, hide_guid, hide_name, False)
-
-        if module["creative"]:
-            generic_creative_name = f"Restore {name} in any other session (creative)"
-            trigger_parts.append(
-                GENERIC_TRIGGER.format(
-                    guid=module["generic_creative_guid"],
-                    name=generic_creative_name,
-                    hide_session=hide_guid,
-                    script=creative_script,
-                    settle_flag=module["settle_flag_guid"],
-                    delay=delay,
-                    subs=SUB_CREATIVE,
-                )
-            )
-            record(
-                "generic_creative", module["generic_creative_guid"],
-                generic_creative_name, creative_script, hide_guid, hide_name, True,
-            )
-
-        settle_name = f"Settle {name} after the arrival delay"
-        trigger_parts.append(
-            SETTLE_TRIGGER.format(
-                guid=module["settle_guid"],
-                name=settle_name,
-                flag=module["settle_flag_guid"],
-                script=show_script,
-                subs=settle_subs(False, hide_guid),
-            )
-        )
-        record("settle", module["settle_guid"], settle_name, show_script, hide_guid, hide_name, False)
-
-        if module["creative"]:
-            settle_creative_name = f"Settle {name} after the arrival delay (creative)"
-            trigger_parts.append(
-                SETTLE_TRIGGER.format(
-                    guid=module["settle_creative_guid"],
-                    name=settle_creative_name,
-                    flag=module["settle_flag_guid"],
-                    script=creative_script,
-                    subs=settle_subs(True, hide_guid),
-                )
-            )
-            record(
-                "settle_creative", module["settle_creative_guid"],
-                settle_creative_name, creative_script, hide_guid, hide_name, True,
-            )
-
-    dependencies = ["Streets_Unified"] if streets_required else []
-    dependencies.extend(config.get("dependencies", []))
-    dependencies = list(dict.fromkeys(dependencies))
-    load_after = list(dict.fromkeys(dependencies + list(config.get("load_after", []))))
-    modinfo = {
-        "Version": str(config.get("version", "0.1.0")),
-        "ModID": config["mod_id"],
-        "Category": localized(config.get("category", "Gameplay")),
-        "ModName": localized(config["mod_name"]),
-        "Description": localized(config.get("description", "")),
-        "KnownIssues": config.get("known_issues", []),
-        "CreatorName": config.get("creator", ""),
-    }
-    if dependencies:
-        modinfo["ModDependencies"] = dependencies
-    if load_after:
-        modinfo["LoadAfterIds"] = load_after
-    outputs[out_dir / "modinfo.json"] = json.dumps(modinfo, indent=2, ensure_ascii=False) + "\n"
-
-    assets_header = (
-        "<ModOps>\n"
-        f"    <!-- Generated by {TOOLKIT_NAME} {__version__}. Do not edit by hand. -->\n"
-        f"    <!-- Region: {preset['display_name']} ({preset['region_node']}). "
-        f"Hide session: {hide_name} ({hide_guid}). -->\n"
+    restore = restore_plan(policy)
+    out.append(
+        "restore hook: not implemented "
+        f"(vanilla_sessions data: {len(restore['vanilla_sessions'])})"
     )
-    assets_path = out_dir / "data/config/export/main/asset/assets.xml"
-    manifest_json = out_dir / "menugate.triggers.json"
-    manifest_text = out_dir / "menugate.triggers.xml.txt"
-    if triggers_enabled:
-        outputs[assets_path] = assets_header + "".join(trigger_parts) + "</ModOps>\n"
-    else:
-        outputs[manifest_json] = (
-            json.dumps(
-                {
-                    "schema_version": 1,
-                    "generated_by": f"{TOOLKIT_NAME} {__version__}",
-                    "region": preset["key"],
-                    "region_node": preset["region_node"],
-                    "note": (
-                        "Triggers were skipped. Add these to your own assets.xml, or copy "
-                        "the snippet in menugate.triggers.xml.txt."
-                    ),
-                    "triggers": trigger_records,
-                },
-                indent=2,
-                ensure_ascii=False,
-            )
-            + "\n"
-        )
-        manual_header = (
-            "<ModOps>\n"
-            f"    <!-- Generated by {TOOLKIT_NAME} {__version__}. Triggers were skipped. -->\n"
-            f"    <!-- Region: {preset['display_name']} ({preset['region_node']}). "
-            f"Hide session: {hide_name} ({hide_guid}). -->\n"
-        )
-        outputs[manifest_text] = manual_header + "".join(trigger_parts) + "</ModOps>\n"
-
-    provenance = {
-        "schema_version": 1,
-        "toolkit": TOOLKIT_NAME,
-        "toolkit_version": __version__,
-        "region": preset["key"],
-        "region_node": preset["region_node"],
-        "preset": preset_path.name,
-        "hide_session": {"guid": hide_guid, "name": hide.get("name", "")},
-        "show_sessions": shows,
-        "streets_unified_required": streets_required,
-        "triggers_generated": triggers_enabled,
-        "trigger_count": len(trigger_records),
-        "trigger_records": trigger_records,
-        "modules": [
-            {
-                "key": module["key"],
-                "name": module["name"],
-                "items": len(module["items"]),
-                "hide_trigger": module["hide_guid"],
-                "show_triggers": module["show_guids"],
-                "creative_triggers": module["creative_guids"],
-                "generic_trigger": module["generic_guid"],
-                "generic_creative_trigger": module["generic_creative_guid"],
-                "settle_flag": module["settle_flag_guid"],
-                "settle_trigger": module["settle_guid"],
-                "settle_creative_trigger": module["settle_creative_guid"],
-                "trigger_count": module["trigger_count"],
-            }
-            for module in modules
-        ],
-        "trigger_guid_end": trigger_guid_end,
-        "config": config,
-    }
-    canonical = json.dumps(provenance, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
-    provenance["config_hash"] = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
-    outputs[out_dir / "menugate.config.json"] = json.dumps(provenance, indent=2, ensure_ascii=False) + "\n"
-
-    # Every output is fully generated before the first rename.
-    write_all(outputs)
-
-    # Remove the alternative mode's stale files only after the new outputs are
-    # in place, so an interrupted run never leaves a half-written folder.
-    stale = (manifest_json, manifest_text) if triggers_enabled else (assets_path,)
-    for path in stale:
-        if path.exists():
-            path.unlink()
-
-    return {
-        "out_dir": out_dir,
-        "modules": modules,
-        "shows": shows,
-        "trigger_guid_end": trigger_guid_end,
-        "triggers_enabled": triggers_enabled,
-    }
-
-
-def load_compat(path: Path | None) -> dict | None:
-    if path is None:
-        return None
-    data = read_json(path)
-    if not isinstance(data, dict):
-        raise ToolError(f"compat file is not an object: {path}")
-    if not isinstance(data.get("items", []), list):
-        raise ToolError(f"compat file has no items list: {path}")
-    return data
+    return "\n".join(out).rstrip() + "\n"
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--config", required=True, help="Path to the gate config JSON")
-    parser.add_argument("--preset", help="Region preset key or path (default: the config's region)")
-    parser.add_argument("--compat", help="Compatibility list from scan_mods.py")
-    parser.add_argument("--guid-base", help="First trigger GUID, overriding the config value")
-    parser.add_argument(
-        "--skip-triggers",
-        action="store_true",
-        help="Write the Lua and modinfo but not the trigger XML; write a manifest instead",
+    parser = argparse.ArgumentParser(
+        description=__doc__,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
     )
-    parser.add_argument("--out", help="Output folder (default: the config's output, or out/<mod_id>)")
-    parser.add_argument("--dry-run", action="store_true", help="Print the plan without writing files")
+    parser.add_argument(
+        "--registry",
+        default=str(DEFAULT_REGISTRY),
+        help=f"registry JSON (default: {DEFAULT_REGISTRY})",
+    )
+    parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="print the per-session hide sets (the default when --json is absent)",
+    )
+    parser.add_argument(
+        "--json",
+        action="store_true",
+        help="print the emission plan as JSON instead of the report",
+    )
+    parser.add_argument(
+        "--import-presets",
+        action="store_true",
+        help=(
+            "rewrite each region file's base_items from the four curated "
+            "presets (idempotent; mains stay hand-maintained)"
+        ),
+    )
+    parser.add_argument(
+        "--presets-dir",
+        default=str(DEFAULT_PRESETS_DIR),
+        help=f"preset directory (default: {DEFAULT_PRESETS_DIR})",
+    )
     return parser.parse_args(argv)
 
 
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
-    config_path = Path(args.config).resolve()
+    if args.import_presets:
+        try:
+            return run_import(args)
+        except PolicyError as error:
+            print(f"error: {error}", file=sys.stderr)
+            return 2
     try:
-        config = read_json(config_path)
-        if not isinstance(config, dict):
-            raise ToolError(f"config is not an object: {config_path}")
-        if args.guid_base is not None:
-            config["trigger_guid_base"] = args.guid_base
-        if args.skip_triggers:
-            config["generate_triggers"] = False
-        preset_name = args.preset or config.get("region")
-        if not preset_name:
-            raise ToolError("config has no region and --preset was not given")
-        preset, preset_path = load_preset(preset_name)
-        compat = load_compat(Path(args.compat) if args.compat else None)
-        if compat is not None and not any(module.get("key") == "compat" for module in config.get("modules", [])):
-            config.setdefault("modules", []).append(
-                {
-                    "key": "compat",
-                    "name": "Installed mods",
-                    "enabled": True,
-                    "items": [],
-                }
-            )
-        out_dir = Path(args.out) if args.out else config_path.parent / config.get("output", f"out/{config['mod_id']}")
-        result = build(config, config_path, out_dir.resolve(), preset, preset_path, compat, args.dry_run)
-    except FileNotFoundError as error:
-        fail(f"file not found: {error.filename}")
-    except ToolError as error:
-        fail(str(error))
+        policy = load_registry(args.registry)
+    except PolicyError as error:
+        print(f"error: {error}", file=sys.stderr)
+        return 2
 
-    info(f"region: {preset['display_name']} ({preset['region_node']})")
-    for module in result["modules"]:
-        info(
-            f"  {module['key']}: {len(module['items'])} items, "
-            f"hide {module['hide_guid']}, "
-            f"{len(module['show_guids'])} restore triggers"
-            + (f", {len(module['creative_guids'])} creative triggers" if module["creative"] else "")
-            + f", generic {module['generic_guid']}, settle {module['settle_guid']}"
-            + (f"/{module['settle_creative_guid']}" if module["creative"] else "")
-        )
-    info(f"trigger GUIDs allocated: {sum(m['trigger_count'] for m in result['modules'])}")
-    info(f"trigger GUIDs end at {result['trigger_guid_end']}")
-    if result.get("triggers_enabled", True):
-        info("triggers: written to assets.xml")
+    if args.json:
+        print(json.dumps(policy.emission_plan(), indent=2))
     else:
-        info("triggers: skipped; see menugate.triggers.json and menugate.triggers.xml.txt")
-    if args.dry_run:
-        info(f"dry run: would write {result['out_dir']}")
-    else:
-        info(f"wrote {result['out_dir']}")
+        print(render_report(policy), end="")
     return 0
 
 
