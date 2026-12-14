@@ -578,7 +578,7 @@ local function snapshot_list(key)
     local data = f:read("*a") f:close()
     if type(data) ~= "string" then return out end
     for line in data:gmatch("[^\r\n]+") do
-        local k, token = line:match("^(.-)|([^|]*)$")
+        local k, token = line:match("^(.-)|([^|]*)|?.*$")
         if k == ikey and token and token ~= "" then
             local path = snapshot_file_for(ikey, token)
             if marker_exists(path) then
@@ -597,10 +597,13 @@ local function snapshot_list(key)
 end
 
 local function snapshot_index_add(key, token)
-    -- Append this capture's token to the index (newest last). The index
-    -- is rewritten deduped so a recapture of the same save refreshes
-    -- its position instead of duplicating the line.
+    -- Append this capture's token to the index (newest last), stamped
+    -- with last-touched time (fix #5): lines are "key|token|touched".
+    -- Old two-field lines read touched=0. Deduped so a recapture of
+    -- the same save refreshes its position and timestamp.
     local ikey = tostring(key)
+    local _nok, now = pcall(function() return os.time() end)
+    if not _nok or type(now) ~= "number" then now = 0 end
     local kept = {}
     local seen = {}
     local f = io.open(SNAPSHOT_INDEX, "r")
@@ -608,7 +611,7 @@ local function snapshot_index_add(key, token)
         local data = f:read("*a") f:close()
         if type(data) == "string" then
             for line in data:gmatch("[^\r\n]+") do
-                local k, tk = line:match("^(.-)|([^|]*)$")
+                local k, tk = line:match("^(.-)|([^|]*)|?.*$")
                 local id = (k or "") .. "|" .. (tk or "")
                 if k == ikey and tk ~= token and not seen[id] then
                     seen[id] = true
@@ -617,7 +620,7 @@ local function snapshot_index_add(key, token)
             end
         end
     end
-    kept[#kept + 1] = ikey .. "|" .. token
+    kept[#kept + 1] = ikey .. "|" .. token .. "|" .. tostring(now)
     pcall(function()
         local out = io.open(SNAPSHOT_INDEX, "w")
         if out then
@@ -631,6 +634,23 @@ end
 -- marker_now/note_fail/marker_exists are already declared. The re-hide
 -- pass lives in the late helpers too, but only apply defines REHIDE_WATCH
 -- non-empty; restore/creative emit an empty list. See render_log.)
+-- Last-touched map from the index (fix #5): token -> touched time.
+-- Falls back to header time when the index has no stamp for it.
+local function snapshot_touched_map(key)
+    local out = {}
+    local f = io.open(SNAPSHOT_INDEX, "r")
+    if not f then return out end
+    local data = f:read("*a") f:close()
+    if type(data) ~= "string" then return out end
+    for line in data:gmatch("[^\r\n]+") do
+        local k, tk, touched = line:match("^(.-)|([^|]*)|(%-?%d+)$")
+        if k == tostring(key) and tk then
+            out[tk] = tonumber(touched) or 0
+        end
+    end
+    return out
+end
+
 -- ---------------------------------------------------------------------------
 -- Runtime log and file helpers. Writes logs/sbr.log next to the game's other
 -- logs. One line per state change; an identical script+session+branch+marker+
@@ -1003,6 +1023,7 @@ local function snapshot_read(key, token)
         end
     end
     local tries = tonumber(data:match("\ntries=(%d+)")) or 0
+    local pending = data:find("\npending=1", 1, true) ~= nil
     -- Earned-inside GUIDs ride as one trailing line (brief 100000 Part B):
     -- "earned_inside=<g>,<g>,..." after the recorded GUIDs. Absent = none.
     local earned = {}
@@ -1018,6 +1039,7 @@ local function snapshot_read(key, token)
     end
     return { file = path, registry = reg, session = sess, at = tonumber(at) or 0,
         fingerprint = token, fp = snapshot_fp_parse(fp_line),
+        pending = pending,
         guids = guids, earned = earned, tries = tries }
 end
 
@@ -1085,6 +1107,35 @@ local function snapshot_remove(key, token)
     end)
 end
 
+-- Pending-write latch (fix #3): after restore writes unlocks, the
+-- snapshot file gains "pending=1". The restore marker is written only
+-- on a LATER pass that reads every written GUID back unlocked (the
+-- verify pass). The flag lives in the file, so it survives a reload:
+-- a save taken while writes are in flight keeps pending=1, the marker
+-- stays absent, and the next arrival retries instead of latching a
+-- lost unlock for hours.
+local function snapshot_set_pending(key, pending)
+    local snap = snapshot_read(key, snapshot_fingerprint())
+    if not snap then return end
+    local path = snap.file or snapshot_file_for(key, snapshot_fingerprint())
+    local ok, err = pcall(function()
+        local out = io.open(path, "w")
+        if not out then error("cannot open for write") end
+        local now = marker_now() or snap.at or 0
+        out:write(snapshot_header_line(key, snap.registry, snap.session, now,
+            #snap.guids, snap.fingerprint))
+        out:write("tries=" .. tostring(snap.tries or 0) .. "\n")
+        out:write(snapshot_fp_line(snap.fp or {}) .. "\n")
+        for i = 1, #snap.guids do out:write(tostring(snap.guids[i]) .. "\n") end
+        if snap.earned and #snap.earned > 0 then
+            out:write("earned_inside=" .. table.concat(snap.earned, ",") .. "\n")
+        end
+        if pending then out:write("pending=1\n") end
+        out:close()
+    end)
+    if not ok then note_fail(path, "snapshot_pending:" .. tostring(err)) end
+end
+
 local function snapshot_write_tries(key, tries)
     -- Rewrite the header's tries counter in place, GUIDs untouched, so the
     -- verify budget survives a reload. A missing file is a no-op. The
@@ -1105,6 +1156,7 @@ local function snapshot_write_tries(key, tries)
         if snap.earned and #snap.earned > 0 then
             out:write("earned_inside=" .. table.concat(snap.earned, ",") .. "\n")
         end
+        if snap.pending then out:write("pending=1\n") end
         out:close()
     end)
     if not ok then note_fail(path, "snapshot_tries:" .. tostring(err)) end
@@ -1156,6 +1208,64 @@ local function snapshot_guids(items)
         if ok and (v == true or v == 1) then got[#got + 1] = items[i] end
     end
     return got
+end
+
+-- Next-pass verification (cleanup brief 170000 §2). Runs on the next
+-- apply, or the next restore arrival, whichever comes first -- never
+-- in the pass that wrote the unlocks. Reads recorded + earned_inside
+-- back: all true -> delete the file, return verified count. Else retry
+-- the missing (read-before-write) up to 3 arrivals, keep the file, and
+-- return (verified, missing_count, up to 10 names). Never/content are
+-- the caller's lookups, passed in as predicates via `skip(g)`.
+local function snapshot_verify_pass(key, skip)
+    local snap = snapshot_read(key, snapshot_fingerprint())
+    if not snap then return 0, 0, {} end
+    local replay = {}
+    for i = 1, #snap.guids do replay[#replay + 1] = snap.guids[i] end
+    for i = 1, #(snap.earned or {}) do replay[#replay + 1] = snap.earned[i] end
+    local verified, still = 0, {}
+    for i = 1, #replay do
+        local g = replay[i]
+        if not (skip and skip(g)) then
+            local ok, v = pcall(function() return ts.Unlock.GetIsUnlocked(g) end)
+            if ok and (v == true or v == 1) then verified = verified + 1
+            else still[#still + 1] = g end
+        end
+    end
+    if #still == 0 then
+        -- Fix #3: every written GUID reads back unlocked on this later
+        -- pass. Clear pending first (the file is rewritten), then the
+        -- caller may latch the restore marker; delete the snapshot.
+        snapshot_set_pending(key, false)
+        snapshot_remove(key, snap.fingerprint)
+        return verified, 0, {}
+    end
+    local tries = snap.tries or 0
+    if tries < 3 then
+        for i = 1, #still do
+            local ok, err = unlock_if_locked(still[i])
+            if not ok then note_fail(still[i], "verify_retry:" .. tostring(err)) end
+        end
+        snapshot_write_tries(key, tries + 1)
+    end
+    local names = {}
+    for i = 1, math.min(#still, 10) do names[#names + 1] = tostring(still[i]) end
+    return verified, #still, names
+end
+
+-- Registry-compare verdict for a read snapshot (edge #6):
+--   "current"  same build: replay as designed.
+--   "changed"  build changed but the save-ID fingerprint matched (the
+--              token already embeds participant|saveID|seed|company):
+--              still this save's record -- replay only GUIDs present
+--              in the current ITEMS, log note=registry_changed.
+--   "foreign"  the fingerprint itself mismatched (different save):
+--              snapshot_read already refused it (nil). Kept here for
+--              the session-field mismatch case below.
+local function snapshot_registry_verdict(snap)
+    if not snap then return "foreign" end
+    if snap.registry ~= REGISTRY_HASH then return "changed" end
+    return "current"
 end
 
 local function snapshot_state()
@@ -1230,13 +1340,35 @@ end
 
 startup_log()
 local function snapshot_enforce_cap(key)
-    -- Drop oldest-by-header-time files past the cap. Never touches the
-    -- live file for the current fingerprint (the caller just wrote it
-    -- newest, so it sorts last; a same-second tie keeps it by keeping
-    -- the newest-written name, which snapshot_write returns).
+    -- Fix #5: evict by LAST-TOUCHED time (index stamp), never by mere
+    -- header age, and never evict a file whose session is still an
+    -- Enclave (that save is inside a trip and will depart later).
+    -- The just-written live file sorts newest by construction.
     local files = snapshot_list(key)
+    local touched = snapshot_touched_map(key)
+    local _, cur_sess = session_guid()
+    local function is_active(entry)
+        local f = io.open(entry.path, "r")
+        if not f then return false end
+        local head = f:read("*l") f:close()
+        if not head then return false end
+        local sess = head:match("^v1|[^|]*|[^|]*|([^|]*)|")
+        return sess ~= nil and HIDE_SETS[tonumber(sess)] ~= nil
+            and tostring(cur_sess) == sess
+    end
+    table.sort(files, function(a, b)
+        local ta = touched[a.token] or a.at or 0
+        local tb = touched[b.token] or b.at or 0
+        return ta < tb
+    end)
     while #files > SNAPSHOT_MAX_FILES do
-        local oldest = table.remove(files, 1)
+        -- Find the oldest evictable (not active) entry.
+        local idx = nil
+        for i = 1, #files do
+            if not is_active(files[i]) then idx = i break end
+        end
+        if not idx then break end -- all active: keep them all
+        local oldest = table.remove(files, idx)
         local ok, err = pcall(function()
             local rok, rerr = os.remove(oldest.path)
             if not rok then error(tostring(rerr or "remove failed")) end
@@ -1479,8 +1611,49 @@ local function dump_value_type(v)
     return "unknown"
 end
 
+-- Userdata managers list nothing under pairs(); their methods hang off
+-- the metatable. Try __index (table of methods, or a function) and log
+-- __name when present. Read-only; every access pcall'd.
+local function dump_metatable(obj, prefix, lines, budget)
+    local ok, mt = pcall(function() return getmetatable(obj) end)
+    if not ok or type(mt) ~= "table" then return end
+    local nok, nm = pcall(function() return mt.__name end)
+    if nok and nm ~= nil then
+        lines[#lines + 1] = prefix .. ".__name | " .. log_clean(tostring(nm))
+        budget.n = budget.n - #prefix - 60
+    end
+    local iok, idx = pcall(function() return mt.__index end)
+    if not iok then return end
+    if type(idx) == "table" then
+        local keys = {}
+        local cok = pcall(function()
+            for k in pairs(idx) do keys[#keys + 1] = k end
+        end)
+        if cok then
+            table.sort(keys, function(a, b) return tostring(a) < tostring(b) end)
+            for i = 1, #keys do
+                if budget.n <= 0 then return end
+                local k = keys[i]
+                local vok, v = pcall(function() return idx[k] end)
+                local name = prefix .. "." .. tostring(k)
+                lines[#lines + 1] = name .. " | "
+                    .. (vok and dump_value_type(v) or "error")
+                budget.n = budget.n - #name - 30
+            end
+        end
+    elseif type(idx) == "function" then
+        lines[#lines + 1] = prefix .. ".__index | function (method dispatch)"
+        budget.n = budget.n - #prefix - 60
+    end
+end
+
 local function dump_keys(obj, prefix, depth, lines, budget)
     if budget.n <= 0 then return end
+    local t = dump_value_type(obj)
+    if t == "userdata" then
+        dump_metatable(obj, prefix, lines, budget)
+        return
+    end
     local ok, iter = pcall(function() return pairs(obj) end)
     if not ok or type(iter) ~= "function" then return end
     local keys = {}
@@ -1559,8 +1732,30 @@ local function ts_dump_probe()
         function() return ts.Savegame end)
     lines[#lines + 1] = dump_getter("call ts.GetSessionTransfer()",
         function() return ts.GetSessionTransfer() end)
-    lines[#lines + 1] = dump_getter("call ts.SessionTransfer.GetIsTransfering()",
+    -- GetIsTransfering needs an argument in game ("no matching overload
+    -- found" bare). Try participant, then session GUID, then bare --
+    -- each pcall'd; log which shape answered, or say plainly it didn't.
+    local transfer_line = nil
+    local function try_transfering(label, fn)
+        if transfer_line then return end
+        local ok, ret = pcall(fn)
+        if ok then
+            transfer_line = label .. " | " .. dump_value_type(ret)
+                .. " | " .. log_clean(tostring(ret))
+        end
+    end
+    try_transfering("call ts.SessionTransfer.GetIsTransfering(participant)",
+        function() return ts.SessionTransfer.GetIsTransfering(
+            ts.Participants.GetGetCurrentParticipantID()) end)
+    try_transfering("call ts.SessionTransfer.GetIsTransfering(session)",
+        function()
+            local _, sn = session_guid()
+            return ts.SessionTransfer.GetIsTransfering(sn)
+        end)
+    try_transfering("call ts.SessionTransfer.GetIsTransfering()",
         function() return ts.SessionTransfer.GetIsTransfering() end)
+    lines[#lines + 1] = transfer_line
+        or "call ts.SessionTransfer.GetIsTransfering | no overload answered (participant/session/bare all failed)"
     local text = table.concat(lines, "\n") .. "\n"
     if #text > DUMP_CAP then text = text:sub(1, DUMP_CAP) end
     pcall(function()

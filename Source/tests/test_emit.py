@@ -803,11 +803,10 @@ class EmitTest(unittest.TestCase):
             "gate_log",
             apply[apply.index(check):apply.index(
                 "for i = 1, #ALWAYS_UNLOCKED do")])
-        # Exactly one apply log line (plus the SBR-21 rehide line, which
-        # fires only when it relocked something), and the marker only
-        # after every item is resolved (unlocked or deliberately left
-        # locked with no trigger).
-        self.assertEqual(apply.count('gate_log(sid, "apply"'), 2)
+        # Apply log lines: main line + rehide (only when non-zero) +
+        # two verify lines (cleanup §2, only when a leftover verifies).
+        # The marker only after every item is resolved.
+        self.assertEqual(apply.count('gate_log(sid, "apply"'), 4)
         self.assertIn('"rehide=" .. tostring(rehide_n)', apply)
         self.assertIn(
             'if mode == "normal" and catchup_missing == 0\n'
@@ -1143,7 +1142,7 @@ class EmitTest(unittest.TestCase):
         # The marker still lets a fully successful restore settle; skipped
         # never-unlock entries are not counted as failures.
         self.assertIn(
-            "if okc + never_skipped == #ITEMS and #fails == 0 then", restore)
+            "if okc + never_skipped == #ITEMS and #fails == 0 and not pending_now then", restore)
 
     def test_creative_restore_does_not_unlock_the_burrito_chain(self):
         creative = self.plan().outputs["data/script/sbr_restore_creative.lua"]
