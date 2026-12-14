@@ -63,7 +63,7 @@ class WatchTest(unittest.TestCase):
             # through unlock_if_locked (read-before-write).
             direct = re.findall(
                 r"ts\.Unlock\.SetUnlockNet,\s*([^\n)]+)", text)
-            self.assertEqual(direct, ["g", "SAVEID_FLAGS[i]"], name)
+            self.assertEqual(direct, ["g", "SAVEID_FLAGS[i]", "SAVEID_CHECK"], name)
             seq = []
             for m in re.finditer(
                     r"unlock_if_locked\(([^)]*)\)|ts\.\w+[.:]"

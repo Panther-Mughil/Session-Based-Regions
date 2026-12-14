@@ -430,9 +430,16 @@ local SAVEID_FLAGS = { 2001229975, 2001229976, 2001229977, 2001229978, 200122997
 local saveid_memory = nil -- ID drawn this pass; Net writes land late.
 local saveid_verified = nil
 
+-- Checksum flag (fix #9): SAVEID_CHECK (2001229991) is set only after
+-- all 16 data writes of a mint complete. Bit convention: data flags
+-- 01..16 carry bits 0..15; the check flag is the written-marker/1-bit
+-- confirmation beside them, never part of the value.
+local SAVEID_CHECK = 2001229991
+
 local function saveid_read()
-    -- All 16 flags read first, then the value. Returns (value, complete):
-    -- value 0 means no ID minted yet (all locked) or unreadable flags.
+    -- All 16 flags read first, then the value. Returns (value, complete,
+    -- confirmed): confirmed means the checksum flag also reads unlocked,
+    -- i.e. the 16 bits are a whole written ID, not a half-write.
     local value = 0
     local complete = true
     for i = 1, #SAVEID_FLAGS do
@@ -440,25 +447,37 @@ local function saveid_read()
         if not ok then complete = false
         elseif v == true or v == 1 then value = value + (1 << (i - 1)) end
     end
-    return value, complete
+    local cok, cv = pcall(function() return ts.Unlock.GetIsUnlocked(SAVEID_CHECK) end)
+    local confirmed = cok and (cv == true or cv == 1)
+    return value, complete, confirmed
 end
 
 local function saveid_ensure()
     -- Mint on first capture in this save: all locked -> draw 1..65535
-    -- (never 0), SetUnlockNet the 1-bits, keep the in-memory value for
-    -- this pass and verify on a later pass. Creative never calls this
-    -- (Part A decision: creative does not key snapshots).
-    local read_back, complete = saveid_read()
-    if read_back ~= 0 then
+    -- (never 0), SetUnlockNet the 1-bits, then the checksum flag LAST,
+    -- keep the in-memory value for this pass and verify on a later
+    -- pass. Creative never calls this (Part A decision). Fix #9: an
+    -- ID is accepted only when the checksum confirms it; a half-written
+    -- ID (bits without checksum) is never adopted -- re-mint only when
+    -- a read-back confirms ALL 16 data flags locked.
+    local read_back, complete, confirmed = saveid_read()
+    if read_back ~= 0 and confirmed then
         saveid_memory = read_back
         saveid_verified = complete and 1 or 0
         return read_back
     end
     if saveid_memory then
         -- Drawn earlier this process; Net writes may not have landed.
-        local again, complete2 = saveid_read()
-        saveid_verified = (again == saveid_memory and complete2) and 1 or 0
+        local again, complete2, confirmed2 = saveid_read()
+        saveid_verified = (again == saveid_memory and complete2 and confirmed2) and 1 or 0
         return saveid_memory
+    end
+    if read_back ~= 0 and not confirmed then
+        -- Half-written from an interrupted mint: bits present, no
+        -- checksum. Never adopt; never re-mint over partial bits in
+        -- this pass (they may still be landing). Key on "none".
+        note_probe("saveid", "half_written_unconfirmed")
+        return nil
     end
     local drawn = 0
     local tries = 0
@@ -479,6 +498,11 @@ local function saveid_ensure()
             local ok, err = pcall(ts.Unlock.SetUnlockNet, SAVEID_FLAGS[i])
             if not ok then note_fail(SAVEID_FLAGS[i], "saveid_write:" .. tostring(err)) end
         end
+    end
+    -- Checksum LAST (fix #9): only a completed mint sets it.
+    do
+        local ok, err = pcall(ts.Unlock.SetUnlockNet, SAVEID_CHECK)
+        if not ok then note_fail(SAVEID_CHECK, "saveid_check_write:" .. tostring(err)) end
     end
     return drawn
 end
@@ -503,8 +527,11 @@ local function snapshot_fingerprint()
     end
     local id = saveid_memory
     if id == nil then
-        local read_back = saveid_read()
-        if read_back ~= 0 then id = read_back end
+        -- Fix #9: adopt a read-back ID only when the checksum confirms
+        -- it; a half-written ID keys as "none" (its own file, never
+        -- another save's).
+        local read_back, _complete, confirmed = saveid_read()
+        if read_back ~= 0 and confirmed then id = read_back end
     end
     local idpart = id and string.format("%04x", id) or "none"
     return snapshot_hash(participant_key() .. "|" .. idpart .. "|" .. seed .. "|" .. company)
@@ -693,7 +720,7 @@ local KNOWN_SESSIONS = {
 -- emit time; SESSION_COUNT is the number of real sessions in the build.
 local BUILD = "0.1.0"
 local SESSION_COUNT = 2
-local REGISTRY_HASH = "f57e3129"
+local REGISTRY_HASH = "37c9526c"
 
 -- fails/note_fail and marker_exists moved up into the snapshot helpers
 -- (before LOG_LUA); see SNAPSHOT_LUA_HELPERS. Do not redeclare them here.
@@ -972,6 +999,32 @@ end
 local SNAPSHOT_HEADER_PATTERN = "^v1|([^|\r\n]*)|([^|\r\n]*)|([^|\r\n]*)|(%-?%d+)|(%-?%d+)|([^|\r\n]*)%s*\n?"
 local SNAPSHOT_STALE_SUFFIX = ".stale"
 
+-- Atomic snapshot write (fix #14): body to <path>.tmp, rename into
+-- place. A crash mid-write leaves the old file intact; a torn temp is
+-- ignored. `body` is the full file text (header..checksum line).
+local function snapshot_write_atomic(path, body)
+    local tmp = path .. ".tmp"
+    local ok, err = pcall(function()
+        local out = io.open(tmp, "w")
+        if not out then error("cannot open temp for write") end
+        out:write(body)
+        out:close()
+        local rok, rerr = os.rename(tmp, path)
+        if not rok then error(tostring(rerr or "rename failed")) end
+    end)
+    if not ok then
+        pcall(function() os.remove(tmp) end)
+        return false, err
+    end
+    return true
+end
+
+-- Trailing checksum line (fix #14): "sum=<hash>\n" over everything
+-- before it. Hash reuse: the same FNV-1a mix as the fingerprint.
+local function snapshot_checksum(body)
+    return snapshot_hash(body)
+end
+
 local function snapshot_read(key, token)
     -- `token` selects this save's file. With no token (legacy callers and
     -- the tries rewrite of an already-located file) the bare name is
@@ -1031,11 +1084,28 @@ local function snapshot_read(key, token)
     if eline then
         for tok in eline:gmatch("%d+") do earned[#earned + 1] = tonumber(tok) end
     end
+    -- Fix #14 validation: count vs body, and the trailing checksum.
+    -- A damaged file is corrupt: note=snapshot_corrupt, archive it,
+    -- and the caller falls back (fallback= tells the truth).
     local declared = tonumber(count)
+    local corrupt = nil
     if declared and #guids ~= declared then
-        -- Truncated or hand-edited file: trust the GUIDs that parsed, the
-        -- count only guards against a half-written capture.
-        note_fail(path, "snapshot_count:" .. tostring(declared) .. "~" .. tostring(#guids))
+        corrupt = "count:" .. tostring(declared) .. "~" .. tostring(#guids)
+    end
+    local sumline = data:match("\nsum=([0-9a-f]+)%s*$")
+    if sumline then
+        local body = data:match("^(.*)\nsum=[0-9a-f]+%s*$")
+        if body and snapshot_checksum(body .. "\n") ~= sumline then
+            corrupt = corrupt or "checksum"
+        end
+    end
+    if corrupt then
+        note_probe(path, "snapshot_corrupt:" .. corrupt)
+        pcall(function()
+            local stale = path:gsub("%.txt$", SNAPSHOT_STALE_SUFFIX .. ".txt")
+            if stale ~= path then os.rename(path, stale) end
+        end)
+        return nil
     end
     return { file = path, registry = reg, session = sess, at = tonumber(at) or 0,
         fingerprint = token, fp = snapshot_fp_parse(fp_line),
@@ -1069,19 +1139,30 @@ local function snapshot_header_line(key, reg, sess, at, count, token)
         .. "|" .. tostring(token or "") .. "\n"
 end
 
+-- Body builder shared by every writer (fix #14): header, tries, fp,
+-- GUIDs, earned_inside, pending, then the trailing sum= checksum line.
+-- Writers go through snapshot_write_atomic (temp + rename).
+local function snapshot_body(key, reg, sess, at, token, tries, fp, guids, earned, pending)
+    local lines = {}
+    lines[#lines + 1] = snapshot_header_line(key, reg, sess, at, #guids, token):gsub("\n$", "")
+    lines[#lines + 1] = "tries=" .. tostring(tries or 0)
+    lines[#lines + 1] = snapshot_fp_line(fp or snapshot_fp_levels())
+    for i = 1, #guids do lines[#lines + 1] = tostring(guids[i]) end
+    if earned and #earned > 0 then
+        lines[#lines + 1] = "earned_inside=" .. table.concat(earned, ",")
+    end
+    if pending then lines[#lines + 1] = "pending=1" end
+    local body = table.concat(lines, "\n") .. "\n"
+    return body .. "sum=" .. snapshot_checksum(body) .. "\n"
+end
+
 local function snapshot_write(key, sess, guids)
     local token = snapshot_fingerprint()
     local path = snapshot_file_for(key, token)
-    local ok, err = pcall(function()
-        local out = io.open(path, "w")
-        if not out then error("cannot open for write") end
-        local now = marker_now() or 0
-        out:write(snapshot_header_line(key, REGISTRY_HASH, sess, now, #guids, token))
-        out:write("tries=0\n")
-        out:write(snapshot_fp_line(snapshot_fp_levels()) .. "\n")
-        for i = 1, #guids do out:write(tostring(guids[i]) .. "\n") end
-        out:close()
-    end)
+    local now = marker_now() or 0
+    local body = snapshot_body(key, REGISTRY_HASH, sess, now, token, 0,
+        snapshot_fp_levels(), guids, nil, false)
+    local ok, err = snapshot_write_atomic(path, body)
     if not ok then note_fail(path, "snapshot_write:" .. tostring(err)) end
     if ok then
         snapshot_index_add(key, token)
@@ -1118,21 +1199,11 @@ local function snapshot_set_pending(key, pending)
     local snap = snapshot_read(key, snapshot_fingerprint())
     if not snap then return end
     local path = snap.file or snapshot_file_for(key, snapshot_fingerprint())
-    local ok, err = pcall(function()
-        local out = io.open(path, "w")
-        if not out then error("cannot open for write") end
-        local now = marker_now() or snap.at or 0
-        out:write(snapshot_header_line(key, snap.registry, snap.session, now,
-            #snap.guids, snap.fingerprint))
-        out:write("tries=" .. tostring(snap.tries or 0) .. "\n")
-        out:write(snapshot_fp_line(snap.fp or {}) .. "\n")
-        for i = 1, #snap.guids do out:write(tostring(snap.guids[i]) .. "\n") end
-        if snap.earned and #snap.earned > 0 then
-            out:write("earned_inside=" .. table.concat(snap.earned, ",") .. "\n")
-        end
-        if pending then out:write("pending=1\n") end
-        out:close()
-    end)
+    local now = marker_now() or snap.at or 0
+    local body = snapshot_body(key, snap.registry, snap.session, now,
+        snap.fingerprint, snap.tries or 0, snap.fp or {}, snap.guids,
+        snap.earned, pending)
+    local ok, err = snapshot_write_atomic(path, body)
     if not ok then note_fail(path, "snapshot_pending:" .. tostring(err)) end
 end
 
@@ -1144,21 +1215,11 @@ local function snapshot_write_tries(key, tries)
     local snap = snapshot_read(key, snapshot_fingerprint())
     if not snap then return end
     path = snap.file or path
-    local ok, err = pcall(function()
-        local out = io.open(path, "w")
-        if not out then error("cannot open for write") end
-        local now = marker_now() or snap.at or 0
-        out:write(snapshot_header_line(key, snap.registry, snap.session, now,
-            #snap.guids, snap.fingerprint))
-        out:write("tries=" .. tostring(tries) .. "\n")
-        out:write(snapshot_fp_line(snap.fp or {}) .. "\n")
-        for i = 1, #snap.guids do out:write(tostring(snap.guids[i]) .. "\n") end
-        if snap.earned and #snap.earned > 0 then
-            out:write("earned_inside=" .. table.concat(snap.earned, ",") .. "\n")
-        end
-        if snap.pending then out:write("pending=1\n") end
-        out:close()
-    end)
+    local now = marker_now() or snap.at or 0
+    local body = snapshot_body(key, snap.registry, snap.session, now,
+        snap.fingerprint, tries, snap.fp or {}, snap.guids, snap.earned,
+        snap.pending)
+    local ok, err = snapshot_write_atomic(path, body)
     if not ok then note_fail(path, "snapshot_tries:" .. tostring(err)) end
 end
 
@@ -1186,18 +1247,11 @@ local function snapshot_append_earned(key, guids)
     end
     if added == 0 then return end
     local path = snap.file or snapshot_file_for(key, snapshot_fingerprint())
-    local ok, err = pcall(function()
-        local out = io.open(path, "w")
-        if not out then error("cannot open for write") end
-        local now = marker_now() or snap.at or 0
-        out:write(snapshot_header_line(key, snap.registry, snap.session, now,
-            #snap.guids, snap.fingerprint))
-        out:write("tries=" .. tostring(snap.tries or 0) .. "\n")
-        out:write(snapshot_fp_line(snap.fp or {}) .. "\n")
-        for i = 1, #snap.guids do out:write(tostring(snap.guids[i]) .. "\n") end
-        out:write("earned_inside=" .. table.concat(merged, ",") .. "\n")
-        out:close()
-    end)
+    local now = marker_now() or snap.at or 0
+    local body = snapshot_body(key, snap.registry, snap.session, now,
+        snap.fingerprint, snap.tries or 0, snap.fp or {}, snap.guids,
+        merged, snap.pending)
+    local ok, err = snapshot_write_atomic(path, body)
     if not ok then note_fail(path, "snapshot_earned:" .. tostring(err)) end
 end
 

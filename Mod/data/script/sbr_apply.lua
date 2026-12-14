@@ -375,6 +375,244 @@ local SENTINELS = {
     908,
 }
 
+-- Default-unlocked hide items (fix #18): the no-snapshot fallback may
+-- directly unlock ONLY these (class a1: no Locked, no unlock trigger).
+-- Everything else default-locked stays locked unless a snapshot or a
+-- catch-up row says it was earned. Generated in plan_emission.
+local DEFAULT_UNLOCKED = {
+    8855906,
+    8855907,
+    1337500770,
+    1337500778,
+    1337500780,
+    1337504897,
+    1337504913,
+    1337504929,
+    1337504973,
+    1337505062,
+    1337505067,
+    1358000003,
+    1358000075,
+    1358000095,
+    1400000061,
+    1400150216,
+    1400150223,
+    1400150224,
+    1400150225,
+    1400150226,
+    1400150227,
+    1400150229,
+    1400150232,
+    1400150235,
+    1400200002,
+    1400200003,
+    1400200008,
+    1400200009,
+    1400200016,
+    1400200017,
+    1400200172,
+    1400200176,
+    1400200179,
+    1500001002,
+    1500010703,
+    1500010704,
+    1500010705,
+    1500011043,
+    1500011044,
+    1500011232,
+    1500011233,
+    1500011236,
+    1500011238,
+    1500011250,
+    1500011380,
+    1500011381,
+    1500011382,
+    1500011567,
+    1500302373,
+    1500302682,
+    1555000164,
+    1742100244,
+    1742100362,
+    1742100363,
+    1742100364,
+    1742100365,
+    1742100366,
+    1742100367,
+    1742100449,
+    1742100524,
+    1742100549,
+    1742100602,
+    1742100603,
+    1742100695,
+    1742102002,
+    1742102056,
+    1742102080,
+    1742102082,
+    1742102084,
+    1742102086,
+    1742102088,
+    1742102101,
+    1742102103,
+    1742102105,
+    1742102107,
+    1742102116,
+    1742102126,
+    1888999396,
+    1888999440,
+    1888999442,
+    1888999471,
+    1888999479,
+    1888999496,
+    1888999499,
+    1888999504,
+    1888999822,
+    1957001165,
+    1957008402,
+    1957008412,
+    1957008421,
+    1957008432,
+    1957009017,
+    1999002110,
+    1999002112,
+    2000999602,
+    2001202020,
+    2001202027,
+    2001202028,
+    2001202029,
+    2001202030,
+    2001202037,
+    2001202038,
+    2001202039,
+    2001202040,
+    2001202060,
+    2001202061,
+    2001202062,
+    2001202063,
+    2001202064,
+    2001202066,
+    2001202067,
+    2001202068,
+    2001202069,
+    2001202070,
+    2001202071,
+    2001202072,
+    2001202073,
+    2001202075,
+    2001202076,
+    2001202077,
+    2001202078,
+    2001202079,
+    2001202080,
+    2001202081,
+    2001202082,
+    2001202083,
+    2001202084,
+    2001202085,
+    2001202087,
+    2001202088,
+    2001202089,
+    2001202090,
+    2001202091,
+    2001202092,
+    2001202093,
+    2001202094,
+    2001202095,
+    2001202096,
+    2001202097,
+    2001202098,
+    2001202099,
+    2001202108,
+    2001202109,
+    2001202110,
+    2001202111,
+    2001202112,
+    2001202113,
+    2001202114,
+    2001202115,
+    2001202116,
+    2001202117,
+    2001202118,
+    2001202120,
+    2001202121,
+    2001202122,
+    2001202123,
+    2001202124,
+    2001202125,
+    2001202126,
+    2001202127,
+    2001202128,
+    2001202129,
+    2001202130,
+    2001202131,
+    2001202132,
+    2001202133,
+    2001202134,
+    2001202137,
+    2001202138,
+    2001202139,
+    2001202140,
+    2001202141,
+    2001202152,
+    2001202153,
+    2001202154,
+    2001202155,
+    2001202171,
+    2001202179,
+    2001202181,
+    2001202200,
+    2001202242,
+    2001202472,
+    2001204010,
+    2001204011,
+    2001204012,
+    2001204013,
+    2001204025,
+    2001204026,
+    2001204027,
+    2001204050,
+    2001204051,
+    2001204052,
+    2001204053,
+    2001204054,
+    2001204055,
+    2001204056,
+    2001204057,
+    2001204058,
+    2001204059,
+    2001204060,
+    2001204061,
+    2001204062,
+    2001204063,
+    2001204064,
+    2001204065,
+    2001204066,
+    2001204067,
+    2001204068,
+    2001204069,
+    2001204070,
+    2001204071,
+    2001204072,
+    2001204073,
+    2001204074,
+    2001204075,
+    2001204160,
+    2001204161,
+    2001204162,
+    2001204172,
+    2001204250,
+    2001204251,
+    2001204252,
+    2001204259,
+    2001229951,
+    2031330155,
+    2143505313,
+    2143505316,
+    2143505318,
+    2143505328,
+}
+local default_unlocked_lookup = {}
+for i = 1, #DEFAULT_UNLOCKED do default_unlocked_lookup[DEFAULT_UNLOCKED[i]] = true end
+
 local function sentinel_unlocked()
     -- True when any default-unlocked sentinel still reads unlocked: the
     -- hide set has not been applied in this entry yet, so capture is safe.
@@ -614,9 +852,16 @@ local SAVEID_FLAGS = { 2001229975, 2001229976, 2001229977, 2001229978, 200122997
 local saveid_memory = nil -- ID drawn this pass; Net writes land late.
 local saveid_verified = nil
 
+-- Checksum flag (fix #9): SAVEID_CHECK (2001229991) is set only after
+-- all 16 data writes of a mint complete. Bit convention: data flags
+-- 01..16 carry bits 0..15; the check flag is the written-marker/1-bit
+-- confirmation beside them, never part of the value.
+local SAVEID_CHECK = 2001229991
+
 local function saveid_read()
-    -- All 16 flags read first, then the value. Returns (value, complete):
-    -- value 0 means no ID minted yet (all locked) or unreadable flags.
+    -- All 16 flags read first, then the value. Returns (value, complete,
+    -- confirmed): confirmed means the checksum flag also reads unlocked,
+    -- i.e. the 16 bits are a whole written ID, not a half-write.
     local value = 0
     local complete = true
     for i = 1, #SAVEID_FLAGS do
@@ -624,25 +869,37 @@ local function saveid_read()
         if not ok then complete = false
         elseif v == true or v == 1 then value = value + (1 << (i - 1)) end
     end
-    return value, complete
+    local cok, cv = pcall(function() return ts.Unlock.GetIsUnlocked(SAVEID_CHECK) end)
+    local confirmed = cok and (cv == true or cv == 1)
+    return value, complete, confirmed
 end
 
 local function saveid_ensure()
     -- Mint on first capture in this save: all locked -> draw 1..65535
-    -- (never 0), SetUnlockNet the 1-bits, keep the in-memory value for
-    -- this pass and verify on a later pass. Creative never calls this
-    -- (Part A decision: creative does not key snapshots).
-    local read_back, complete = saveid_read()
-    if read_back ~= 0 then
+    -- (never 0), SetUnlockNet the 1-bits, then the checksum flag LAST,
+    -- keep the in-memory value for this pass and verify on a later
+    -- pass. Creative never calls this (Part A decision). Fix #9: an
+    -- ID is accepted only when the checksum confirms it; a half-written
+    -- ID (bits without checksum) is never adopted -- re-mint only when
+    -- a read-back confirms ALL 16 data flags locked.
+    local read_back, complete, confirmed = saveid_read()
+    if read_back ~= 0 and confirmed then
         saveid_memory = read_back
         saveid_verified = complete and 1 or 0
         return read_back
     end
     if saveid_memory then
         -- Drawn earlier this process; Net writes may not have landed.
-        local again, complete2 = saveid_read()
-        saveid_verified = (again == saveid_memory and complete2) and 1 or 0
+        local again, complete2, confirmed2 = saveid_read()
+        saveid_verified = (again == saveid_memory and complete2 and confirmed2) and 1 or 0
         return saveid_memory
+    end
+    if read_back ~= 0 and not confirmed then
+        -- Half-written from an interrupted mint: bits present, no
+        -- checksum. Never adopt; never re-mint over partial bits in
+        -- this pass (they may still be landing). Key on "none".
+        note_probe("saveid", "half_written_unconfirmed")
+        return nil
     end
     local drawn = 0
     local tries = 0
@@ -663,6 +920,11 @@ local function saveid_ensure()
             local ok, err = pcall(ts.Unlock.SetUnlockNet, SAVEID_FLAGS[i])
             if not ok then note_fail(SAVEID_FLAGS[i], "saveid_write:" .. tostring(err)) end
         end
+    end
+    -- Checksum LAST (fix #9): only a completed mint sets it.
+    do
+        local ok, err = pcall(ts.Unlock.SetUnlockNet, SAVEID_CHECK)
+        if not ok then note_fail(SAVEID_CHECK, "saveid_check_write:" .. tostring(err)) end
     end
     return drawn
 end
@@ -687,8 +949,11 @@ local function snapshot_fingerprint()
     end
     local id = saveid_memory
     if id == nil then
-        local read_back = saveid_read()
-        if read_back ~= 0 then id = read_back end
+        -- Fix #9: adopt a read-back ID only when the checksum confirms
+        -- it; a half-written ID keys as "none" (its own file, never
+        -- another save's).
+        local read_back, _complete, confirmed = saveid_read()
+        if read_back ~= 0 and confirmed then id = read_back end
     end
     local idpart = id and string.format("%04x", id) or "none"
     return snapshot_hash(participant_key() .. "|" .. idpart .. "|" .. seed .. "|" .. company)
@@ -877,7 +1142,7 @@ local KNOWN_SESSIONS = {
 -- emit time; SESSION_COUNT is the number of real sessions in the build.
 local BUILD = "0.1.0"
 local SESSION_COUNT = 2
-local REGISTRY_HASH = "f57e3129"
+local REGISTRY_HASH = "37c9526c"
 
 -- fails/note_fail and marker_exists moved up into the snapshot helpers
 -- (before LOG_LUA); see SNAPSHOT_LUA_HELPERS. Do not redeclare them here.
@@ -1156,6 +1421,32 @@ end
 local SNAPSHOT_HEADER_PATTERN = "^v1|([^|\r\n]*)|([^|\r\n]*)|([^|\r\n]*)|(%-?%d+)|(%-?%d+)|([^|\r\n]*)%s*\n?"
 local SNAPSHOT_STALE_SUFFIX = ".stale"
 
+-- Atomic snapshot write (fix #14): body to <path>.tmp, rename into
+-- place. A crash mid-write leaves the old file intact; a torn temp is
+-- ignored. `body` is the full file text (header..checksum line).
+local function snapshot_write_atomic(path, body)
+    local tmp = path .. ".tmp"
+    local ok, err = pcall(function()
+        local out = io.open(tmp, "w")
+        if not out then error("cannot open temp for write") end
+        out:write(body)
+        out:close()
+        local rok, rerr = os.rename(tmp, path)
+        if not rok then error(tostring(rerr or "rename failed")) end
+    end)
+    if not ok then
+        pcall(function() os.remove(tmp) end)
+        return false, err
+    end
+    return true
+end
+
+-- Trailing checksum line (fix #14): "sum=<hash>\n" over everything
+-- before it. Hash reuse: the same FNV-1a mix as the fingerprint.
+local function snapshot_checksum(body)
+    return snapshot_hash(body)
+end
+
 local function snapshot_read(key, token)
     -- `token` selects this save's file. With no token (legacy callers and
     -- the tries rewrite of an already-located file) the bare name is
@@ -1215,11 +1506,28 @@ local function snapshot_read(key, token)
     if eline then
         for tok in eline:gmatch("%d+") do earned[#earned + 1] = tonumber(tok) end
     end
+    -- Fix #14 validation: count vs body, and the trailing checksum.
+    -- A damaged file is corrupt: note=snapshot_corrupt, archive it,
+    -- and the caller falls back (fallback= tells the truth).
     local declared = tonumber(count)
+    local corrupt = nil
     if declared and #guids ~= declared then
-        -- Truncated or hand-edited file: trust the GUIDs that parsed, the
-        -- count only guards against a half-written capture.
-        note_fail(path, "snapshot_count:" .. tostring(declared) .. "~" .. tostring(#guids))
+        corrupt = "count:" .. tostring(declared) .. "~" .. tostring(#guids)
+    end
+    local sumline = data:match("\nsum=([0-9a-f]+)%s*$")
+    if sumline then
+        local body = data:match("^(.*)\nsum=[0-9a-f]+%s*$")
+        if body and snapshot_checksum(body .. "\n") ~= sumline then
+            corrupt = corrupt or "checksum"
+        end
+    end
+    if corrupt then
+        note_probe(path, "snapshot_corrupt:" .. corrupt)
+        pcall(function()
+            local stale = path:gsub("%.txt$", SNAPSHOT_STALE_SUFFIX .. ".txt")
+            if stale ~= path then os.rename(path, stale) end
+        end)
+        return nil
     end
     return { file = path, registry = reg, session = sess, at = tonumber(at) or 0,
         fingerprint = token, fp = snapshot_fp_parse(fp_line),
@@ -1253,19 +1561,30 @@ local function snapshot_header_line(key, reg, sess, at, count, token)
         .. "|" .. tostring(token or "") .. "\n"
 end
 
+-- Body builder shared by every writer (fix #14): header, tries, fp,
+-- GUIDs, earned_inside, pending, then the trailing sum= checksum line.
+-- Writers go through snapshot_write_atomic (temp + rename).
+local function snapshot_body(key, reg, sess, at, token, tries, fp, guids, earned, pending)
+    local lines = {}
+    lines[#lines + 1] = snapshot_header_line(key, reg, sess, at, #guids, token):gsub("\n$", "")
+    lines[#lines + 1] = "tries=" .. tostring(tries or 0)
+    lines[#lines + 1] = snapshot_fp_line(fp or snapshot_fp_levels())
+    for i = 1, #guids do lines[#lines + 1] = tostring(guids[i]) end
+    if earned and #earned > 0 then
+        lines[#lines + 1] = "earned_inside=" .. table.concat(earned, ",")
+    end
+    if pending then lines[#lines + 1] = "pending=1" end
+    local body = table.concat(lines, "\n") .. "\n"
+    return body .. "sum=" .. snapshot_checksum(body) .. "\n"
+end
+
 local function snapshot_write(key, sess, guids)
     local token = snapshot_fingerprint()
     local path = snapshot_file_for(key, token)
-    local ok, err = pcall(function()
-        local out = io.open(path, "w")
-        if not out then error("cannot open for write") end
-        local now = marker_now() or 0
-        out:write(snapshot_header_line(key, REGISTRY_HASH, sess, now, #guids, token))
-        out:write("tries=0\n")
-        out:write(snapshot_fp_line(snapshot_fp_levels()) .. "\n")
-        for i = 1, #guids do out:write(tostring(guids[i]) .. "\n") end
-        out:close()
-    end)
+    local now = marker_now() or 0
+    local body = snapshot_body(key, REGISTRY_HASH, sess, now, token, 0,
+        snapshot_fp_levels(), guids, nil, false)
+    local ok, err = snapshot_write_atomic(path, body)
     if not ok then note_fail(path, "snapshot_write:" .. tostring(err)) end
     if ok then
         snapshot_index_add(key, token)
@@ -1302,21 +1621,11 @@ local function snapshot_set_pending(key, pending)
     local snap = snapshot_read(key, snapshot_fingerprint())
     if not snap then return end
     local path = snap.file or snapshot_file_for(key, snapshot_fingerprint())
-    local ok, err = pcall(function()
-        local out = io.open(path, "w")
-        if not out then error("cannot open for write") end
-        local now = marker_now() or snap.at or 0
-        out:write(snapshot_header_line(key, snap.registry, snap.session, now,
-            #snap.guids, snap.fingerprint))
-        out:write("tries=" .. tostring(snap.tries or 0) .. "\n")
-        out:write(snapshot_fp_line(snap.fp or {}) .. "\n")
-        for i = 1, #snap.guids do out:write(tostring(snap.guids[i]) .. "\n") end
-        if snap.earned and #snap.earned > 0 then
-            out:write("earned_inside=" .. table.concat(snap.earned, ",") .. "\n")
-        end
-        if pending then out:write("pending=1\n") end
-        out:close()
-    end)
+    local now = marker_now() or snap.at or 0
+    local body = snapshot_body(key, snap.registry, snap.session, now,
+        snap.fingerprint, snap.tries or 0, snap.fp or {}, snap.guids,
+        snap.earned, pending)
+    local ok, err = snapshot_write_atomic(path, body)
     if not ok then note_fail(path, "snapshot_pending:" .. tostring(err)) end
 end
 
@@ -1328,21 +1637,11 @@ local function snapshot_write_tries(key, tries)
     local snap = snapshot_read(key, snapshot_fingerprint())
     if not snap then return end
     path = snap.file or path
-    local ok, err = pcall(function()
-        local out = io.open(path, "w")
-        if not out then error("cannot open for write") end
-        local now = marker_now() or snap.at or 0
-        out:write(snapshot_header_line(key, snap.registry, snap.session, now,
-            #snap.guids, snap.fingerprint))
-        out:write("tries=" .. tostring(tries) .. "\n")
-        out:write(snapshot_fp_line(snap.fp or {}) .. "\n")
-        for i = 1, #snap.guids do out:write(tostring(snap.guids[i]) .. "\n") end
-        if snap.earned and #snap.earned > 0 then
-            out:write("earned_inside=" .. table.concat(snap.earned, ",") .. "\n")
-        end
-        if snap.pending then out:write("pending=1\n") end
-        out:close()
-    end)
+    local now = marker_now() or snap.at or 0
+    local body = snapshot_body(key, snap.registry, snap.session, now,
+        snap.fingerprint, tries, snap.fp or {}, snap.guids, snap.earned,
+        snap.pending)
+    local ok, err = snapshot_write_atomic(path, body)
     if not ok then note_fail(path, "snapshot_tries:" .. tostring(err)) end
 end
 
@@ -1370,18 +1669,11 @@ local function snapshot_append_earned(key, guids)
     end
     if added == 0 then return end
     local path = snap.file or snapshot_file_for(key, snapshot_fingerprint())
-    local ok, err = pcall(function()
-        local out = io.open(path, "w")
-        if not out then error("cannot open for write") end
-        local now = marker_now() or snap.at or 0
-        out:write(snapshot_header_line(key, snap.registry, snap.session, now,
-            #snap.guids, snap.fingerprint))
-        out:write("tries=" .. tostring(snap.tries or 0) .. "\n")
-        out:write(snapshot_fp_line(snap.fp or {}) .. "\n")
-        for i = 1, #snap.guids do out:write(tostring(snap.guids[i]) .. "\n") end
-        out:write("earned_inside=" .. table.concat(merged, ",") .. "\n")
-        out:close()
-    end)
+    local now = marker_now() or snap.at or 0
+    local body = snapshot_body(key, snap.registry, snap.session, now,
+        snap.fingerprint, snap.tries or 0, snap.fp or {}, snap.guids,
+        merged, snap.pending)
+    local ok, err = snapshot_write_atomic(path, body)
     if not ok then note_fail(path, "snapshot_earned:" .. tostring(err)) end
 end
 
@@ -2218,8 +2510,19 @@ end
 -- capture happens this pass (a capture just wrote the file).
 local verify_n, verify_missing, verify_names = 0, 0, {}
 if mode == "normal" then
-    local _vstate = snapshot_state()
-    if _vstate == "exists" then
+    local _vstate, _vsnap = snapshot_state()
+    -- Mid-trip guard: never verify (and delete) a snapshot whose own
+    -- Enclave we have simply moved between (Marudia -> Iximil keeps
+    -- the trip's record). Verify only when we are back in the
+    -- snapshot's session or outside every Enclave.
+    local _vmid_trip = false
+    if _vsnap and _vsnap.session then
+        local _ss = tonumber(_vsnap.session)
+        if _ss and HIDE_SETS[_ss] ~= nil and tostring(sid_num) ~= _vsnap.session then
+            _vmid_trip = true
+        end
+    end
+    if _vstate == "exists" and not _vmid_trip then
         local _vskip = function(g) return NEVER_UNLOCK_LOOKUP[g] end
         verify_n, verify_missing, verify_names = snapshot_verify_pass(
             participant_key(), _vskip)

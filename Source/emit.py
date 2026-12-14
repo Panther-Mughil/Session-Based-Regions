@@ -56,6 +56,7 @@ Exit codes: 0 success, 2 a registry, argument or GUID-range error (stderr).
 from __future__ import annotations
 
 import argparse
+import csv as _csv
 import hashlib
 import json
 import re
@@ -178,6 +179,13 @@ SNAPSHOT_MAX_FILES = 8
 # settle flag. Registered as saveid_flag:01..16 in the registry.
 # Bit convention: flag 01 = bit 0 (1) ... flag 16 = bit 15 (32768).
 SAVEID_FLAG_GUIDS: tuple[int, ...] = tuple(range(2001229975, 2001229991))
+# Checksum/written marker for the save ID (fix #9): one spare flag from
+# forge's reserve. Bit convention: the 16 data flags carry bits 0..15;
+# this flag is set ONLY after all 16 writes of a mint complete, so a
+# read-back with it set means the ID is whole. Unset = half-written or
+# absent: never adopted, re-mint only when a read-back confirms all
+# 16 data flags locked (see saveid_ensure).
+SAVEID_CHECK_GUID = 2001229991
 SAVEID_FLAG_ANCHOR = "133179"  # Player has 10 000 Asset (133179)
 
 
@@ -320,9 +328,16 @@ local SAVEID_FLAGS = { __SAVEID_FLAGS__ }
 local saveid_memory = nil -- ID drawn this pass; Net writes land late.
 local saveid_verified = nil
 
+-- Checksum flag (fix #9): SAVEID_CHECK (2001229991) is set only after
+-- all 16 data writes of a mint complete. Bit convention: data flags
+-- 01..16 carry bits 0..15; the check flag is the written-marker/1-bit
+-- confirmation beside them, never part of the value.
+local SAVEID_CHECK = __SAVEID_CHECK__
+
 local function saveid_read()
-    -- All 16 flags read first, then the value. Returns (value, complete):
-    -- value 0 means no ID minted yet (all locked) or unreadable flags.
+    -- All 16 flags read first, then the value. Returns (value, complete,
+    -- confirmed): confirmed means the checksum flag also reads unlocked,
+    -- i.e. the 16 bits are a whole written ID, not a half-write.
     local value = 0
     local complete = true
     for i = 1, #SAVEID_FLAGS do
@@ -330,25 +345,37 @@ local function saveid_read()
         if not ok then complete = false
         elseif v == true or v == 1 then value = value + (1 << (i - 1)) end
     end
-    return value, complete
+    local cok, cv = pcall(function() return ts.Unlock.GetIsUnlocked(SAVEID_CHECK) end)
+    local confirmed = cok and (cv == true or cv == 1)
+    return value, complete, confirmed
 end
 
 local function saveid_ensure()
     -- Mint on first capture in this save: all locked -> draw 1..65535
-    -- (never 0), SetUnlockNet the 1-bits, keep the in-memory value for
-    -- this pass and verify on a later pass. Creative never calls this
-    -- (Part A decision: creative does not key snapshots).
-    local read_back, complete = saveid_read()
-    if read_back ~= 0 then
+    -- (never 0), SetUnlockNet the 1-bits, then the checksum flag LAST,
+    -- keep the in-memory value for this pass and verify on a later
+    -- pass. Creative never calls this (Part A decision). Fix #9: an
+    -- ID is accepted only when the checksum confirms it; a half-written
+    -- ID (bits without checksum) is never adopted -- re-mint only when
+    -- a read-back confirms ALL 16 data flags locked.
+    local read_back, complete, confirmed = saveid_read()
+    if read_back ~= 0 and confirmed then
         saveid_memory = read_back
         saveid_verified = complete and 1 or 0
         return read_back
     end
     if saveid_memory then
         -- Drawn earlier this process; Net writes may not have landed.
-        local again, complete2 = saveid_read()
-        saveid_verified = (again == saveid_memory and complete2) and 1 or 0
+        local again, complete2, confirmed2 = saveid_read()
+        saveid_verified = (again == saveid_memory and complete2 and confirmed2) and 1 or 0
         return saveid_memory
+    end
+    if read_back ~= 0 and not confirmed then
+        -- Half-written from an interrupted mint: bits present, no
+        -- checksum. Never adopt; never re-mint over partial bits in
+        -- this pass (they may still be landing). Key on "none".
+        note_probe("saveid", "half_written_unconfirmed")
+        return nil
     end
     local drawn = 0
     local tries = 0
@@ -369,6 +396,11 @@ local function saveid_ensure()
             local ok, err = pcall(ts.Unlock.SetUnlockNet, SAVEID_FLAGS[i])
             if not ok then note_fail(SAVEID_FLAGS[i], "saveid_write:" .. tostring(err)) end
         end
+    end
+    -- Checksum LAST (fix #9): only a completed mint sets it.
+    do
+        local ok, err = pcall(ts.Unlock.SetUnlockNet, SAVEID_CHECK)
+        if not ok then note_fail(SAVEID_CHECK, "saveid_check_write:" .. tostring(err)) end
     end
     return drawn
 end
@@ -393,8 +425,11 @@ local function snapshot_fingerprint()
     end
     local id = saveid_memory
     if id == nil then
-        local read_back = saveid_read()
-        if read_back ~= 0 then id = read_back end
+        -- Fix #9: adopt a read-back ID only when the checksum confirms
+        -- it; a half-written ID keys as "none" (its own file, never
+        -- another save's).
+        local read_back, _complete, confirmed = saveid_read()
+        if read_back ~= 0 and confirmed then id = read_back end
     end
     local idpart = id and string.format("%04x", id) or "none"
     return snapshot_hash(participant_key() .. "|" .. idpart .. "|" .. seed .. "|" .. company)
@@ -983,6 +1018,32 @@ end
 local SNAPSHOT_HEADER_PATTERN = "__SNAPSHOT_PATTERN__"
 local SNAPSHOT_STALE_SUFFIX = ".stale"
 
+-- Atomic snapshot write (fix #14): body to <path>.tmp, rename into
+-- place. A crash mid-write leaves the old file intact; a torn temp is
+-- ignored. `body` is the full file text (header..checksum line).
+local function snapshot_write_atomic(path, body)
+    local tmp = path .. ".tmp"
+    local ok, err = pcall(function()
+        local out = io.open(tmp, "w")
+        if not out then error("cannot open temp for write") end
+        out:write(body)
+        out:close()
+        local rok, rerr = os.rename(tmp, path)
+        if not rok then error(tostring(rerr or "rename failed")) end
+    end)
+    if not ok then
+        pcall(function() os.remove(tmp) end)
+        return false, err
+    end
+    return true
+end
+
+-- Trailing checksum line (fix #14): "sum=<hash>\n" over everything
+-- before it. Hash reuse: the same FNV-1a mix as the fingerprint.
+local function snapshot_checksum(body)
+    return snapshot_hash(body)
+end
+
 local function snapshot_read(key, token)
     -- `token` selects this save's file. With no token (legacy callers and
     -- the tries rewrite of an already-located file) the bare name is
@@ -1042,11 +1103,28 @@ local function snapshot_read(key, token)
     if eline then
         for tok in eline:gmatch("%d+") do earned[#earned + 1] = tonumber(tok) end
     end
+    -- Fix #14 validation: count vs body, and the trailing checksum.
+    -- A damaged file is corrupt: note=snapshot_corrupt, archive it,
+    -- and the caller falls back (fallback= tells the truth).
     local declared = tonumber(count)
+    local corrupt = nil
     if declared and #guids ~= declared then
-        -- Truncated or hand-edited file: trust the GUIDs that parsed, the
-        -- count only guards against a half-written capture.
-        note_fail(path, "snapshot_count:" .. tostring(declared) .. "~" .. tostring(#guids))
+        corrupt = "count:" .. tostring(declared) .. "~" .. tostring(#guids)
+    end
+    local sumline = data:match("\nsum=([0-9a-f]+)%s*$")
+    if sumline then
+        local body = data:match("^(.*)\nsum=[0-9a-f]+%s*$")
+        if body and snapshot_checksum(body .. "\n") ~= sumline then
+            corrupt = corrupt or "checksum"
+        end
+    end
+    if corrupt then
+        note_probe(path, "snapshot_corrupt:" .. corrupt)
+        pcall(function()
+            local stale = path:gsub("%.txt$", SNAPSHOT_STALE_SUFFIX .. ".txt")
+            if stale ~= path then os.rename(path, stale) end
+        end)
+        return nil
     end
     return { file = path, registry = reg, session = sess, at = tonumber(at) or 0,
         fingerprint = token, fp = snapshot_fp_parse(fp_line),
@@ -1080,19 +1158,30 @@ local function snapshot_header_line(key, reg, sess, at, count, token)
         .. "|" .. tostring(token or "") .. "\n"
 end
 
+-- Body builder shared by every writer (fix #14): header, tries, fp,
+-- GUIDs, earned_inside, pending, then the trailing sum= checksum line.
+-- Writers go through snapshot_write_atomic (temp + rename).
+local function snapshot_body(key, reg, sess, at, token, tries, fp, guids, earned, pending)
+    local lines = {}
+    lines[#lines + 1] = snapshot_header_line(key, reg, sess, at, #guids, token):gsub("\n$", "")
+    lines[#lines + 1] = "tries=" .. tostring(tries or 0)
+    lines[#lines + 1] = snapshot_fp_line(fp or snapshot_fp_levels())
+    for i = 1, #guids do lines[#lines + 1] = tostring(guids[i]) end
+    if earned and #earned > 0 then
+        lines[#lines + 1] = "earned_inside=" .. table.concat(earned, ",")
+    end
+    if pending then lines[#lines + 1] = "pending=1" end
+    local body = table.concat(lines, "\n") .. "\n"
+    return body .. "sum=" .. snapshot_checksum(body) .. "\n"
+end
+
 local function snapshot_write(key, sess, guids)
     local token = snapshot_fingerprint()
     local path = snapshot_file_for(key, token)
-    local ok, err = pcall(function()
-        local out = io.open(path, "w")
-        if not out then error("cannot open for write") end
-        local now = marker_now() or 0
-        out:write(snapshot_header_line(key, REGISTRY_HASH, sess, now, #guids, token))
-        out:write("tries=0\n")
-        out:write(snapshot_fp_line(snapshot_fp_levels()) .. "\n")
-        for i = 1, #guids do out:write(tostring(guids[i]) .. "\n") end
-        out:close()
-    end)
+    local now = marker_now() or 0
+    local body = snapshot_body(key, REGISTRY_HASH, sess, now, token, 0,
+        snapshot_fp_levels(), guids, nil, false)
+    local ok, err = snapshot_write_atomic(path, body)
     if not ok then note_fail(path, "snapshot_write:" .. tostring(err)) end
     if ok then
         snapshot_index_add(key, token)
@@ -1129,21 +1218,11 @@ local function snapshot_set_pending(key, pending)
     local snap = snapshot_read(key, snapshot_fingerprint())
     if not snap then return end
     local path = snap.file or snapshot_file_for(key, snapshot_fingerprint())
-    local ok, err = pcall(function()
-        local out = io.open(path, "w")
-        if not out then error("cannot open for write") end
-        local now = marker_now() or snap.at or 0
-        out:write(snapshot_header_line(key, snap.registry, snap.session, now,
-            #snap.guids, snap.fingerprint))
-        out:write("tries=" .. tostring(snap.tries or 0) .. "\n")
-        out:write(snapshot_fp_line(snap.fp or {}) .. "\n")
-        for i = 1, #snap.guids do out:write(tostring(snap.guids[i]) .. "\n") end
-        if snap.earned and #snap.earned > 0 then
-            out:write("earned_inside=" .. table.concat(snap.earned, ",") .. "\n")
-        end
-        if pending then out:write("pending=1\n") end
-        out:close()
-    end)
+    local now = marker_now() or snap.at or 0
+    local body = snapshot_body(key, snap.registry, snap.session, now,
+        snap.fingerprint, snap.tries or 0, snap.fp or {}, snap.guids,
+        snap.earned, pending)
+    local ok, err = snapshot_write_atomic(path, body)
     if not ok then note_fail(path, "snapshot_pending:" .. tostring(err)) end
 end
 
@@ -1155,21 +1234,11 @@ local function snapshot_write_tries(key, tries)
     local snap = snapshot_read(key, snapshot_fingerprint())
     if not snap then return end
     path = snap.file or path
-    local ok, err = pcall(function()
-        local out = io.open(path, "w")
-        if not out then error("cannot open for write") end
-        local now = marker_now() or snap.at or 0
-        out:write(snapshot_header_line(key, snap.registry, snap.session, now,
-            #snap.guids, snap.fingerprint))
-        out:write("tries=" .. tostring(tries) .. "\n")
-        out:write(snapshot_fp_line(snap.fp or {}) .. "\n")
-        for i = 1, #snap.guids do out:write(tostring(snap.guids[i]) .. "\n") end
-        if snap.earned and #snap.earned > 0 then
-            out:write("earned_inside=" .. table.concat(snap.earned, ",") .. "\n")
-        end
-        if snap.pending then out:write("pending=1\n") end
-        out:close()
-    end)
+    local now = marker_now() or snap.at or 0
+    local body = snapshot_body(key, snap.registry, snap.session, now,
+        snap.fingerprint, tries, snap.fp or {}, snap.guids, snap.earned,
+        snap.pending)
+    local ok, err = snapshot_write_atomic(path, body)
     if not ok then note_fail(path, "snapshot_tries:" .. tostring(err)) end
 end
 
@@ -1197,18 +1266,11 @@ local function snapshot_append_earned(key, guids)
     end
     if added == 0 then return end
     local path = snap.file or snapshot_file_for(key, snapshot_fingerprint())
-    local ok, err = pcall(function()
-        local out = io.open(path, "w")
-        if not out then error("cannot open for write") end
-        local now = marker_now() or snap.at or 0
-        out:write(snapshot_header_line(key, snap.registry, snap.session, now,
-            #snap.guids, snap.fingerprint))
-        out:write("tries=" .. tostring(snap.tries or 0) .. "\n")
-        out:write(snapshot_fp_line(snap.fp or {}) .. "\n")
-        for i = 1, #snap.guids do out:write(tostring(snap.guids[i]) .. "\n") end
-        out:write("earned_inside=" .. table.concat(merged, ",") .. "\n")
-        out:close()
-    end)
+    local now = marker_now() or snap.at or 0
+    local body = snapshot_body(key, snap.registry, snap.session, now,
+        snap.fingerprint, snap.tries or 0, snap.fp or {}, snap.guids,
+        merged, snap.pending)
+    local ok, err = snapshot_write_atomic(path, body)
     if not ok then note_fail(path, "snapshot_earned:" .. tostring(err)) end
 end
 
@@ -1898,6 +1960,16 @@ local SENTINELS = {
 __SENTINELS__
 }
 
+-- Default-unlocked hide items (fix #18): the no-snapshot fallback may
+-- directly unlock ONLY these (class a1: no Locked, no unlock trigger).
+-- Everything else default-locked stays locked unless a snapshot or a
+-- catch-up row says it was earned. Generated in plan_emission.
+local DEFAULT_UNLOCKED = {
+__DEFAULT_UNLOCKED__
+}
+local default_unlocked_lookup = {}
+for i = 1, #DEFAULT_UNLOCKED do default_unlocked_lookup[DEFAULT_UNLOCKED[i]] = true end
+
 local function sentinel_unlocked()
     -- True when any default-unlocked sentinel still reads unlocked: the
     -- hide set has not been applied, so an entry here is a fresh arrival
@@ -2133,9 +2205,18 @@ for i = 1, #ITEMS do
             else
                 note_fail(g, reg_err[tt] or "trigger not registered")
             end
-        else
+        elseif default_unlocked_lookup[g] then
+            -- Fix #18: the no-snapshot fallback may directly unlock
+            -- only default-unlocked items (class a1). Default-locked
+            -- items (e.g. Hacienda (24768)) fall through to locked:
+            -- a snapshot or catch-up row must say they were earned.
             local ok, err = unlock_if_locked(g)
             if ok then okc = okc + 1 else note_fail(g, err) end
+        else
+            -- Default-locked, no snapshot record, no trigger, no
+            -- catch-up row: stays locked. Counted resolved so the
+            -- marker can still latch (nothing was granted wrongly).
+            okc = okc + 1
         end
     end
 end
@@ -2467,6 +2548,16 @@ local SENTINELS = {
 __SENTINELS__
 }
 
+-- Default-unlocked hide items (fix #18): the no-snapshot fallback may
+-- directly unlock ONLY these (class a1: no Locked, no unlock trigger).
+-- Everything else default-locked stays locked unless a snapshot or a
+-- catch-up row says it was earned. Generated in plan_emission.
+local DEFAULT_UNLOCKED = {
+__DEFAULT_UNLOCKED__
+}
+local default_unlocked_lookup = {}
+for i = 1, #DEFAULT_UNLOCKED do default_unlocked_lookup[DEFAULT_UNLOCKED[i]] = true end
+
 local function sentinel_unlocked()
     -- True when any default-unlocked sentinel still reads unlocked: the
     -- hide set has not been applied in this entry yet, so capture is safe.
@@ -2671,8 +2762,19 @@ end
 -- capture happens this pass (a capture just wrote the file).
 local verify_n, verify_missing, verify_names = 0, 0, {}
 if mode == "normal" then
-    local _vstate = snapshot_state()
-    if _vstate == "exists" then
+    local _vstate, _vsnap = snapshot_state()
+    -- Mid-trip guard: never verify (and delete) a snapshot whose own
+    -- Enclave we have simply moved between (Marudia -> Iximil keeps
+    -- the trip's record). Verify only when we are back in the
+    -- snapshot's session or outside every Enclave.
+    local _vmid_trip = false
+    if _vsnap and _vsnap.session then
+        local _ss = tonumber(_vsnap.session)
+        if _ss and HIDE_SETS[_ss] ~= nil and tostring(sid_num) ~= _vsnap.session then
+            _vmid_trip = true
+        end
+    end
+    if _vstate == "exists" and not _vmid_trip then
         local _vskip = function(g) return NEVER_UNLOCK_LOOKUP[g] end
         verify_n, verify_missing, verify_names = snapshot_verify_pass(
             participant_key(), _vskip)
@@ -3570,6 +3672,7 @@ def render_log(ident: str, named: list, known: list[dict],
                  ", ".join(str(l) for l in fp_levels))
         .replace("__SAVEID_FLAGS__",
                  ", ".join(str(g) for g in SAVEID_FLAG_GUIDS))
+        .replace("__SAVEID_CHECK__", str(SAVEID_CHECK_GUID))
         .replace("__REHIDE_WATCH__",
                  ", ".join(str(g) for g in rehide_watch))
     )
@@ -4093,6 +4196,31 @@ def plan_emission(registry: dict, policy: "generate.Policy",
         if sentinel_guids else "    -- (none)"
     )
 
+    # Default-unlocked table (fix #18, brief 210000 item 7): hide-set
+    # items unlocked by default in a fresh game -- class a1 in the
+    # rule-audit census (no Locked block, no unlock trigger), intersected
+    # with this build's restore union so a new mod flows in with the
+    # scanner. The no-snapshot fallback may directly unlock ONLY these;
+    # everything else default-locked (e.g. Hacienda (24768), class c)
+    # stays locked unless a snapshot or catch-up row says it was earned.
+    default_unlocked: list[str] = []
+    try:
+        _census = Path(
+            "/mnt/F/Anno-Modding/Scratch/sbr_rule_audit_2026_12_14/"
+            "laneA_census/census_items.csv")
+        _a1 = set()
+        for _row in _csv.DictReader(
+                _census.read_text(encoding="utf-8").splitlines()):
+            if _row.get("class") == "a1":
+                _a1.add(str(_row.get("guid", "")).strip())
+        default_unlocked = sorted(
+            (g for g in _a1 if g in restore_set), key=lambda g: int(g))
+    except (OSError, ValueError):
+        default_unlocked = []
+    default_unlocked_lua = (
+        "\n".join("    %s," % g for g in default_unlocked)
+        if default_unlocked else "    -- (none)")
+
     # Snapshot fingerprint levels: every host population level the restore
     # thresholds name (distinct, sorted), so writer and reader share the
     # exact set. Empty (index absent) falls back to the starter levels.
@@ -4189,6 +4317,7 @@ def plan_emission(registry: dict, policy: "generate.Policy",
     restore = restore.replace("__THRESHOLDS__", restore_thresholds_lua)
     restore = restore.replace("__SETTLE_FLAG__", str(allocation["settle_flag"]))
     restore = restore.replace("__SENTINELS__", sentinels_lua)
+    restore = restore.replace("__DEFAULT_UNLOCKED__", default_unlocked_lua)
     restore = restore.replace("__MARKER__", RESTORE_MARKER)
     restore = restore.replace("__MARKER_CREATIVE__", CREATIVE_MARKER)
     restore = restore.replace("__APPLY_MARKER__", APPLY_MARKER)
@@ -4228,6 +4357,7 @@ def plan_emission(registry: dict, policy: "generate.Policy",
     apply = apply.replace("__ITEMS__", lua_item_lines(restore_items))
     apply = apply.replace("__NEVER__", lua_item_lines(never_unlock))
     apply = apply.replace("__SENTINELS__", sentinels_lua)
+    apply = apply.replace("__DEFAULT_UNLOCKED__", default_unlocked_lua)
     apply = apply.replace("__MARKER__", RESTORE_MARKER)
     apply = apply.replace("__MARKER_CREATIVE__", CREATIVE_MARKER)
     apply = apply.replace("__APPLY_MARKER__", APPLY_MARKER)
@@ -4295,6 +4425,11 @@ def plan_emission(registry: dict, policy: "generate.Policy",
             guid=_fguid,
             name=f"Session Based Regions save id flag {_i:02d}",
         ))
+    # Checksum flag (fix #9): same FeatureUnlock shape, written last.
+    trigger_chunks.append(SAVEID_FLAG_TRIGGER.format(
+        guid=SAVEID_CHECK_GUID,
+        name="Session Based Regions save id check",
+    ))
     trigger_chunks.append(SETTLE_TRIGGER.format(
         guid=allocation["settle_restore"],
         name="Settle Session Based Regions after the arrival delay",

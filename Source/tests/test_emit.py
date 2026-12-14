@@ -153,7 +153,7 @@ class EmitTest(unittest.TestCase):
         # 15 common triggers, plus 16 save-ID flags (Part A), plus one
         # apply, one hide and one entry apply trigger per real session.
         self.assertEqual(len(root.findall("ModOp")),
-                         15 + 16 + 3 * len(self.real))
+                         15 + 17 + 3 * len(self.real))
 
     def test_every_emitted_guid_is_allocated_once(self):
         emission = self.plan()
@@ -164,8 +164,8 @@ class EmitTest(unittest.TestCase):
             guid = (standard.findtext("GUID") or "").strip()
             if guid:
                 guids.append(guid)
-        self.assertEqual(len(guids), 15 + 16 + 3 * len(self.real))
-        self.assertEqual(len(set(guids)), 15 + 16 + 3 * len(self.real))
+        self.assertEqual(len(guids), 15 + 17 + 3 * len(self.real))
+        self.assertEqual(len(set(guids)), 15 + 17 + 3 * len(self.real))
         # 15 machinery triggers are contiguous in SBR's block, followed
         # by the 16 save-ID flags (Part A); each real session's apply,
         # hide and entry apply triggers come from that session's band.
@@ -175,7 +175,7 @@ class EmitTest(unittest.TestCase):
         self.assertEqual(
             sorted(int(g) for g in guids if int(g) not in session_guids),
             list(range(BLOCK_START, BLOCK_START + 15))
-            + list(range(2001229975, 2001229991)),
+            + list(range(2001229975, 2001229992)),
         )
         for guid in (MARUDIA_APPLY_GUID, MARUDIA_HIDE_GUID,
                      MARUDIA_ENTRY_APPLY_GUID, IXIMIL_APPLY_GUID,

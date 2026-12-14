@@ -124,7 +124,7 @@ class FragmentShapeTest(unittest.TestCase):
             for node in root.iter("Standard")
         }
         # 15 machinery + 16 save-ID flags (Part A) + 3 triggers/session.
-        self.assertEqual(len(guids), 21 + 16)
+        self.assertEqual(len(guids), 21 + 17)
         for guid in ("2001202006", "2001202007", "2001202008",
                      "2001204900", "2001204901", "2001204902"):
             self.assertIn(guid, guids)
@@ -445,12 +445,12 @@ class CanaryTest(unittest.TestCase):
         # 15 machinery triggers + 16 save-ID flags (Part A), plus one
         # apply, one hide and one entry apply per real session.
         self.assertEqual(
-            len(root.findall("ModOp")), 15 + 16 + 3 * len(policy.sessions))
+            len(root.findall("ModOp")), 15 + 17 + 3 * len(policy.sessions))
         guids = {
             (node.findtext("GUID") or "").strip()
             for node in root.iter("Standard")
         }
-        self.assertEqual(len(guids), 15 + 16 + 3 * len(policy.sessions))
+        self.assertEqual(len(guids), 15 + 17 + 3 * len(policy.sessions))
         self.assertIn(emission.allocation["apply:2001229000"], guids)
         self.assertIn(emission.allocation["hide:2001229000"], guids)
         self.assertIn(emission.allocation["entry_apply:2001229000"], guids)
