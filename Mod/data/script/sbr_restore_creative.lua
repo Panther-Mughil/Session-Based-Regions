@@ -1104,6 +1104,26 @@ local watch_levels = {
     {601379, "Tourists"}, {15000000, "Farmers"}, {15000001, "Workers"},
     {112643, "Technicians"},
 }
+-- SBR-3 probe (read-only): do ornament tabs show inside an Enclave?
+-- Five plain ornament leaves from the Colony01 master scan, plus their
+-- category. Logged unlocked= on entry (apply:pre) and after the relock
+-- pass (apply:post/inside) inside Marudia; no write ever.
+local watch_ornaments = {
+    {7085, "Beach Ornament Shop 01"}, {7178, "Beach Ornament Shop 02"},
+    {7179, "Beach Ornament Dressing Room"}, {7180, "Beach Ornament Baywatch"},
+    {7181, "Beach Ornament Picknick Blanket 01"},
+    {500151, "SA Ornament Menu DLCs (category)"},
+}
+-- SBR-4 probe (read-only): does the pool relock fan out to members?
+-- The Ballsports pool that sits in the hide set, plus three members.
+-- The apply pass relocks the pool itself; these rows only READ state
+-- on entry and after that pass, so tomorrow's log answers it.
+local watch_pool = {
+    {5807, "AssetPool Ballsports (pool)"},
+    {5806, "Ballsports Chain (member)"},
+    {101276, "Obreros Residence (member)"},
+    {101284, "Ballsports Stadium (member)"},
+}
 
 local function watch_value(ok, value)
     if not ok then return "error:" .. log_clean(value) end
@@ -1210,6 +1230,17 @@ local function watch_write(ctx, phase, extra, plan, lookups)
         rows[#rows+1] = "level=" .. watch_label(row)
             .. " | max=" .. watch_value(pcall(watch_peak, row[1]))
             .. " | current=" .. watch_value(pcall(watch_current, row[1]))
+    end
+    -- SBR-3/SBR-4 probes: reads only (GetIsUnlocked). Ornament rows use
+    -- the ornament= key, pool rows the pool= key, so tomorrow's grep
+    -- splits the two questions cleanly. No write API is ever called.
+    for _, row in ipairs(watch_ornaments) do
+        local u = watch_value(pcall(watch_unlock, row[1]))
+        rows[#rows+1] = "ornament=" .. watch_label(row) .. " | unlocked=" .. u
+    end
+    for _, row in ipairs(watch_pool) do
+        local u = watch_value(pcall(watch_unlock, row[1]))
+        rows[#rows+1] = "pool=" .. watch_label(row) .. " | unlocked=" .. u
     end
     local function body(prefix)
         return prefix .. " | " .. table.concat(rows, "\n" .. prefix .. " | ") .. "\n"
