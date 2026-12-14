@@ -64,6 +64,23 @@
       "entry_apply:2001204000": "2001204902",
       "entry_apply:2001202000": "2001202008"
     },
-    "retired": {}
+    "retired": {
+      "saveid_flag:01": "2001229975",
+      "saveid_flag:02": "2001229976",
+      "saveid_flag:03": "2001229977",
+      "saveid_flag:04": "2001229978",
+      "saveid_flag:05": "2001229979",
+      "saveid_flag:06": "2001229980",
+      "saveid_flag:07": "2001229981",
+      "saveid_flag:08": "2001229982",
+      "saveid_flag:09": "2001229983",
+      "saveid_flag:10": "2001229984",
+      "saveid_flag:11": "2001229985",
+      "saveid_flag:12": "2001229986",
+      "saveid_flag:13": "2001229987",
+      "saveid_flag:14": "2001229988",
+      "saveid_flag:15": "2001229989",
+      "saveid_flag:16": "2001229990"
+    }
   }
 }

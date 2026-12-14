@@ -41,16 +41,20 @@ class WatchTest(unittest.TestCase):
         # deferred verify retry and the settle-flag relock, all before the
         # never/content relocks (finish[0] is that first direct unlock, now
         # the snapshot path). Apply gained the SBR-21 rehide relock (one
-        # SetRelockNet, g) BEFORE the marker return and the keep grant;
-        # the snapshot capture is reads only and sits before the hide relock.
+        # SetRelockNet, g) BEFORE the marker return and the keep grant,
+        # and the Part A save-ID mint (SetUnlockNet, SAVEID_FLAGS[i])
+        # before the keep grant; capture reads sit before the hide relock.
         expected = {
-            "apply": ["SetRelockNet, g", keep, register, "SetUnlockNet, row.item",
+            "apply": ["SetUnlockNet, SAVEID_FLAGS[i]", "SetRelockNet, g", keep,
+                      register, "SetUnlockNet, row.item",
                       "SetUnlockNet, always_items[i]", "SetUnlockNet, forced_items[i]",
                       "SetUnlockNet, items[i]", hide],
-            "restore": [keep, hide, register, "SetUnlockNet, g", "SetUnlockNet, g",
+            "restore": ["SetUnlockNet, SAVEID_FLAGS[i]", keep, hide, register,
+                        "SetUnlockNet, g", "SetUnlockNet, g",
                         "SetUnlockNet, row.item", "SetUnlockNet, g",
                         "SetRelockNet, SETTLE_FLAG", *finish[1:]],
-            "restore_creative": [keep, hide, *finish],
+            "restore_creative": ["SetUnlockNet, SAVEID_FLAGS[i]", keep, hide,
+                                 *finish],
         }
         for name, text in self.scripts.items():
             calls = re.findall(r"\bts\.\w+[.:]((?:Set|Register|Unregister|Execute)[^\n)]*)", text)

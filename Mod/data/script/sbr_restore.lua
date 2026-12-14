@@ -303,6 +303,13 @@ local CONTENT_ITEMS = {
     2001204612, 2001204613, 2001204614, 2001204615, 2001204616, 2001204617, 2001204618, 2001204619, 2001204620, 2001204621, 2001204622
 }
 
+-- Earned-inside exclusions (Part B): a GUID in either set is never
+-- recorded as earned and never replayed from earned_inside.
+local NEVER_UNLOCK_LOOKUP = {}
+for i = 1, #NEVER_UNLOCK do NEVER_UNLOCK_LOOKUP[NEVER_UNLOCK[i]] = true end
+local CONTENT_LOOKUP = {}
+for i = 1, #CONTENT_ITEMS do CONTENT_LOOKUP[CONTENT_ITEMS[i]] = true end
+
 local ALWAYS_UNLOCKED = {
     101308, 101309, 112113, 114523, 119029, 1000178, 1010035, 1500005200
 }
@@ -459,9 +466,78 @@ local function snapshot_company_part()
     return "na"
 end
 
+-- Per-save ID flags (Part A): 16 invisible FeatureUnlock assets in SBR's
+-- reserved band, one bit each, stored in the save's own unlock state.
+-- They are in NO hide set, NEVER_UNLOCK, CONTENT_ITEMS or ALWAYS set:
+-- any relock of any bit rewrites this save's ID. Read before written.
+local SAVEID_FLAGS = { 2001229975, 2001229976, 2001229977, 2001229978, 2001229979, 2001229980, 2001229981, 2001229982, 2001229983, 2001229984, 2001229985, 2001229986, 2001229987, 2001229988, 2001229989, 2001229990 }
+local saveid_memory = nil -- ID drawn this pass; Net writes land late.
+local saveid_verified = nil
+
+local function saveid_read()
+    -- All 16 flags read first, then the value. Returns (value, complete):
+    -- value 0 means no ID minted yet (all locked) or unreadable flags.
+    local value = 0
+    local complete = true
+    for i = 1, #SAVEID_FLAGS do
+        local ok, v = pcall(function() return ts.Unlock.GetIsUnlocked(SAVEID_FLAGS[i]) end)
+        if not ok then complete = false
+        elseif v == true or v == 1 then value = value + (1 << (i - 1)) end
+    end
+    return value, complete
+end
+
+local function saveid_ensure()
+    -- Mint on first capture in this save: all locked -> draw 1..65535
+    -- (never 0), SetUnlockNet the 1-bits, keep the in-memory value for
+    -- this pass and verify on a later pass. Creative never calls this
+    -- (Part A decision: creative does not key snapshots).
+    local read_back, complete = saveid_read()
+    if read_back ~= 0 then
+        saveid_memory = read_back
+        saveid_verified = complete and 1 or 0
+        return read_back
+    end
+    if saveid_memory then
+        -- Drawn earlier this process; Net writes may not have landed.
+        local again, complete2 = saveid_read()
+        saveid_verified = (again == saveid_memory and complete2) and 1 or 0
+        return saveid_memory
+    end
+    local drawn = 0
+    local tries = 0
+    while drawn == 0 and tries < 8 do
+        tries = tries + 1
+        local ok, r = pcall(function() return math.random(1, 65535) end)
+        if ok and type(r) == "number" then drawn = math.floor(r) end
+        if drawn == 0 then
+            local ok2, t = pcall(function() return os.time() end)
+            if ok2 and type(t) == "number" then drawn = (t % 65535) + 1 end
+        end
+    end
+    if drawn == 0 then drawn = 1 end
+    saveid_memory = drawn
+    saveid_verified = 0
+    for i = 1, #SAVEID_FLAGS do
+        if drawn & (1 << (i - 1)) ~= 0 then
+            local ok, err = pcall(ts.Unlock.SetUnlockNet, SAVEID_FLAGS[i])
+            if not ok then note_fail(SAVEID_FLAGS[i], "saveid_write:" .. tostring(err)) end
+        end
+    end
+    return drawn
+end
+
+local function saveid_hex()
+    local v = saveid_memory or 0
+    return string.format("%04x", v)
+end
+
 local function snapshot_fingerprint()
-    -- "na" parts still hash deterministically; a save whose getters both
-    -- fail collides with itself only, which is the safe direction.
+    -- Key: participant | saveID | seed | company, hashed. "na" parts
+    -- still hash deterministically; a save whose getters all fail
+    -- collides with itself only, which is the safe direction. The
+    -- saveID is read (never written) here so restore also keys right;
+    -- only apply's capture mints (saveid_ensure before capture).
     local seed, company = snapshot_seed_part(), snapshot_company_part()
     if seed == "na" then
         note_fail("snapshot", "fingerprint_seed:unavailable")
@@ -469,7 +545,13 @@ local function snapshot_fingerprint()
     if company == "na" then
         note_fail("snapshot", "fingerprint_company:unavailable")
     end
-    return snapshot_hash(participant_key() .. "|" .. seed .. "|" .. company)
+    local id = saveid_memory
+    if id == nil then
+        local read_back = saveid_read()
+        if read_back ~= 0 then id = read_back end
+    end
+    local idpart = id and string.format("%04x", id) or "none"
+    return snapshot_hash(participant_key() .. "|" .. idpart .. "|" .. seed .. "|" .. company)
 end
 
 local function snapshot_fp_levels()
@@ -635,7 +717,7 @@ local KNOWN_SESSIONS = {
 -- emit time; SESSION_COUNT is the number of real sessions in the build.
 local BUILD = "0.1.0"
 local SESSION_COUNT = 2
-local REGISTRY_HASH = "d7cf57ef"
+local REGISTRY_HASH = "f57e3129"
 
 -- fails/note_fail and marker_exists moved up into the snapshot helpers
 -- (before LOG_LUA); see SNAPSHOT_LUA_HELPERS. Do not redeclare them here.
@@ -956,6 +1038,13 @@ local function snapshot_read(key, token)
         end
     end
     local tries = tonumber(data:match("\ntries=(%d+)")) or 0
+    -- Earned-inside GUIDs ride as one trailing line (brief 100000 Part B):
+    -- "earned_inside=<g>,<g>,..." after the recorded GUIDs. Absent = none.
+    local earned = {}
+    local eline = data:match("\nearned_inside=([^\r\n]*)")
+    if eline then
+        for tok in eline:gmatch("%d+") do earned[#earned + 1] = tonumber(tok) end
+    end
     local declared = tonumber(count)
     if declared and #guids ~= declared then
         -- Truncated or hand-edited file: trust the GUIDs that parsed, the
@@ -964,7 +1053,7 @@ local function snapshot_read(key, token)
     end
     return { file = path, registry = reg, session = sess, at = tonumber(at) or 0,
         fingerprint = token, fp = snapshot_fp_parse(fp_line),
-        guids = guids, tries = tries }
+        guids = guids, earned = earned, tries = tries }
 end
 
 -- Move the live snapshot to its stale archive: logs/sbr_snapshot_<p>.stale.txt
@@ -1048,9 +1137,51 @@ local function snapshot_write_tries(key, tries)
         out:write("tries=" .. tostring(tries) .. "\n")
         out:write(snapshot_fp_line(snap.fp or {}) .. "\n")
         for i = 1, #snap.guids do out:write(tostring(snap.guids[i]) .. "\n") end
+        if snap.earned and #snap.earned > 0 then
+            out:write("earned_inside=" .. table.concat(snap.earned, ",") .. "\n")
+        end
         out:close()
     end)
     if not ok then note_fail(path, "snapshot_tries:" .. tostring(err)) end
+end
+
+local function snapshot_append_earned(key, guids)
+    -- Append earned_inside GUIDs (unlocked by game triggers during the
+    -- stay, found by the re-hide/full-relock passes) to this save's
+    -- snapshot, deduped against the recorded set. Rewrite-in-place like
+    -- snapshot_write_tries: header fields and fp line ride along in
+    -- recorded form. No snapshot yet: nothing to append to (the entry
+    -- capture owns creation); a missing file is a no-op.
+    if not guids or #guids == 0 then return end
+    local snap = snapshot_read(key, snapshot_fingerprint())
+    if not snap then return end
+    local seen = {}
+    for i = 1, #snap.guids do seen[snap.guids[i]] = true end
+    local merged = { (table.unpack or unpack)(snap.earned or {}) }
+    for i = 1, #merged do seen[merged[i]] = true end
+    local added = 0
+    for i = 1, #guids do
+        if not seen[guids[i]] then
+            seen[guids[i]] = true
+            merged[#merged + 1] = guids[i]
+            added = added + 1
+        end
+    end
+    if added == 0 then return end
+    local path = snap.file or snapshot_file_for(key, snapshot_fingerprint())
+    local ok, err = pcall(function()
+        local out = io.open(path, "w")
+        if not out then error("cannot open for write") end
+        local now = marker_now() or snap.at or 0
+        out:write(snapshot_header_line(key, snap.registry, snap.session, now,
+            #snap.guids, snap.fingerprint))
+        out:write("tries=" .. tostring(snap.tries or 0) .. "\n")
+        out:write(snapshot_fp_line(snap.fp or {}) .. "\n")
+        for i = 1, #snap.guids do out:write(tostring(snap.guids[i]) .. "\n") end
+        out:write("earned_inside=" .. table.concat(merged, ",") .. "\n")
+        out:close()
+    end)
+    if not ok then note_fail(path, "snapshot_earned:" .. tostring(err)) end
 end
 
 local function snapshot_guids(items)
@@ -1341,6 +1472,120 @@ local function watch_write(ctx, phase, extra, plan, lookups)
     end
 end
 
+-- Part C runtime API dump (read-only probe, once per process).
+-- Enumerates keys under the global ts table and the other globals to
+-- depth 4, recording name + Lua type per key. Also calls the five
+-- named getters from the Part C addendum (exact paths from the Lua
+-- API index) and logs each return's type/tostring plus its keys to
+-- depth 2 when it is a table/userdata. Calls nothing else, ever.
+local DUMP_FILE = "logs/sbr_ts_dump.txt"
+local DUMP_CAP = 2097152
+local dump_done = false
+
+local function dump_value_type(v)
+    local ok, t = pcall(function() return type(v) end)
+    if ok and type(t) == "string" then return t end
+    return "unknown"
+end
+
+local function dump_keys(obj, prefix, depth, lines, budget)
+    if budget.n <= 0 then return end
+    local ok, iter = pcall(function() return pairs(obj) end)
+    if not ok or type(iter) ~= "function" then return end
+    local keys = {}
+    local cok = pcall(function()
+        for k in pairs(obj) do keys[#keys + 1] = k end
+    end)
+    if not cok then return end
+    table.sort(keys, function(a, b) return tostring(a) < tostring(b) end)
+    for i = 1, #keys do
+        if budget.n <= 0 then return end
+        local k = keys[i]
+        local kok, v = pcall(function() return obj[k] end)
+        local name = prefix .. "." .. tostring(k)
+        if not kok then
+            lines[#lines + 1] = name .. " | error:" .. log_clean(tostring(v))
+            budget.n = budget.n - #name - 30
+        else
+            local t = dump_value_type(v)
+            lines[#lines + 1] = name .. " | " .. t
+            budget.n = budget.n - #name - 30
+            if depth < 4 and (t == "table" or t == "userdata") then
+                dump_keys(v, name, depth + 1, lines, budget)
+            end
+        end
+    end
+end
+
+local function dump_getter(label, fn)
+    local ok, ret = pcall(fn)
+    if not ok then return label .. " | error:" .. log_clean(tostring(ret)) end
+    local t = dump_value_type(ret)
+    local line = label .. " | " .. t .. " | " .. log_clean(tostring(ret))
+    if t == "table" or t == "userdata" then
+        local keys = {}
+        local kok = pcall(function()
+            for k in pairs(ret) do keys[#keys + 1] = tostring(k) end
+        end)
+        if kok then
+            table.sort(keys)
+            line = line .. " | keys=" .. table.concat(keys, ",", 1, 64)
+        end
+    end
+    return line
+end
+
+local function ts_dump_probe()
+    -- Once per process: first apply pass only (apply script calls this).
+    if dump_done then return end
+    dump_done = true
+    local lines = {}
+    local budget = { n = DUMP_CAP }
+    local function root_line(name, obj)
+        if type(obj) == "nil" then
+            lines[#lines + 1] = name .. " | nil (absent)"
+            return
+        end
+        lines[#lines + 1] = name .. " | " .. dump_value_type(obj)
+        budget.n = budget.n - #name - 40
+        if dump_value_type(obj) == "table" or dump_value_type(obj) == "userdata" then
+            dump_keys(obj, name, 1, lines, budget)
+        end
+    end
+    root_line("ts", ts)
+    root_line("session", session)
+    root_line("game", game)
+    -- The five named getters (addendum): exact paths from the index.
+    -- GetSavegame / GetSavegameFetcher / GetSessionTransfer are ts.*
+    -- functions; Savegame is a ts property; GetIsTransfering hangs off
+    -- the SessionTransfer manager. Each call pcall-wrapped; nothing
+    -- else is ever called by the probe.
+    lines[#lines + 1] = dump_getter("call ts.GetSavegame()",
+        function() return ts.GetSavegame() end)
+    lines[#lines + 1] = dump_getter("call ts.GetSavegameFetcher()",
+        function() return ts.GetSavegameFetcher() end)
+    lines[#lines + 1] = dump_getter("call ts.Savegame",
+        function() return ts.Savegame end)
+    lines[#lines + 1] = dump_getter("call ts.GetSessionTransfer()",
+        function() return ts.GetSessionTransfer() end)
+    lines[#lines + 1] = dump_getter("call ts.SessionTransfer.GetIsTransfering()",
+        function() return ts.SessionTransfer.GetIsTransfering() end)
+    local text = table.concat(lines, "\n") .. "\n"
+    if #text > DUMP_CAP then text = text:sub(1, DUMP_CAP) end
+    pcall(function()
+        local out = io.open(DUMP_FILE, "w")
+        if out then out:write(text) out:close() end
+    end)
+end
+
+-- Per-pass travelling signal (addendum): read on every apply/restore
+-- pass so tomorrow's log shows whether a session transfer was live.
+local function watch_transfering_tag()
+    local ok, v = pcall(function() return ts.SessionTransfer.GetIsTransfering() end)
+    if ok then return "transfering=" .. log_clean(tostring(v)) end
+    return "transfering=unavailable"
+end
+
 local watch_pairs = {}
 for _, row in ipairs(watch_items) do watch_pairs[row[1]] = {} end
 
@@ -1404,6 +1649,7 @@ local SIG = marker_sig_of(#ITEMS)
 local never = {}
 for i = 1, #NEVER_UNLOCK do never[NEVER_UNLOCK[i]] = true end
 local _, watch_ctx = pcall(watch_restore, "normal", ITEMS, never, CONTENT_ITEMS)
+local transfering_tag = watch_transfering_tag()
 
 -- Stale-snapshot guard, before ANY write in this pass: if THIS save's
 -- snapshot file sits here while any sentinel reads unlocked, the hide
@@ -1493,6 +1739,9 @@ for i = 1, #CONTENT_ITEMS do content_lookup[CONTENT_ITEMS[i]] = true end
 local snap_lookup = {}
 if snap then
     for i = 1, #snap.guids do snap_lookup[snap.guids[i]] = true end
+    -- Earned inside (Part B): unlocked by game triggers during the
+    -- stay, replayed exactly like recorded items (never/content out).
+    for i = 1, #(snap.earned or {}) do snap_lookup[snap.earned[i]] = true end
 end
 
 local triggers = {}
@@ -1598,8 +1847,11 @@ if snap then
     local tries = snap.tries or 0
     if tries < 3 then
         local still = {}
-        for i = 1, #snap.guids do
-            local g = snap.guids[i]
+        local replay = {}
+        for i = 1, #snap.guids do replay[#replay + 1] = snap.guids[i] end
+        for i = 1, #(snap.earned or {}) do replay[#replay + 1] = snap.earned[i] end
+        for i = 1, #replay do
+            local g = replay[i]
             if not never[g] and not content_lookup[g] then
                 local ok, v = pcall(function() return ts.Unlock.GetIsUnlocked(g) end)
                 if ok and (v == true or v == 1) then
@@ -1629,7 +1881,10 @@ if snap then
         for i = 1, #snap.guids do
             missing_names[#missing_names + 1] = "missing=" .. tostring(snap.guids[i])
         end
-        missing_n = #snap.guids
+        for i = 1, #(snap.earned or {}) do
+            missing_names[#missing_names + 1] = "missing=" .. tostring(snap.earned[i])
+        end
+        missing_n = #snap.guids + #(snap.earned or {})
     end
 end
 
@@ -1682,5 +1937,6 @@ gate_log(sid, "restore", via_for(sid_num), "absent", #ITEMS, okc, {
     "catchup=" .. tostring(catchup_n),
     "fallback=" .. tostring(fallback),
     "skipped=" .. tostring(never_skipped),
+    transfering_tag,
     (table.unpack or unpack)(missing_names),
 })
