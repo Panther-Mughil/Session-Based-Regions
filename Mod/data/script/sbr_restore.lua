@@ -355,7 +355,6 @@ local MARKER = "logs/sbr_restore.restore"
 local MARKER_CREATIVE = "logs/sbr_restore_creative.restore"
 
 local APPLY_MARKER = "logs/sbr_apply.restore"
-local SETTLE_FLAG = 2001229972
 
 -- Entry sentinels: host hide-set items unlocked by default at game start
 -- (no unlock trigger, never DefaultLockedState 1). Generated at emit time
@@ -1206,7 +1205,7 @@ local KNOWN_SESSIONS = {
 -- emit time; SESSION_COUNT is the number of real sessions in the build.
 local BUILD = "0.1.0"
 local SESSION_COUNT = 2
-local REGISTRY_HASH = "37c9526c"
+local REGISTRY_HASH = "44b7f790"
 
 -- fails/note_fail and marker_exists moved up into the snapshot helpers
 -- (before LOG_LUA); see SNAPSHOT_LUA_HELPERS. Do not redeclare them here.
@@ -1504,6 +1503,8 @@ LOG_STATE.native_probe = function()
                             local _P = _G.__sbr_native_probe
                             if _P and type(_P.restore) == "function" then
                                 pcall(_P.restore, "event")
+                            elseif type(LOG_STATE.restore_body) == "function" then
+                                pcall(LOG_STATE.restore_body, "event")
                             end
                         end
                     else
@@ -2100,6 +2101,7 @@ local function startup_log()
         "build=" .. BUILD,
         "sessions=" .. tostring(SESSION_COUNT),
         "registry=" .. REGISTRY_HASH,
+        "paths=event,heartbeat",
     }, " | ")
     log_rotate()
     local wrote = false
@@ -2610,8 +2612,7 @@ local function watch_restore(mode, items, never, content)
     local sid = session_guid()
     local ctx = watch_context(sid, mode)
     if not ctx then return end
-    local ok, flag = pcall(watch_unlock, 2001229972)
-    local extra = " | settle_flag=" .. watch_value(ok, flag)
+    local extra = ""
     if watch_due(ctx, "restore:pre") then
         local plan = {items={}, never=never, content={}}
         for _, g in ipairs(items) do plan.items[g] = true end
@@ -2620,28 +2621,12 @@ local function watch_restore(mode, items, never, content)
             return watch_route(plan, mode, g, good, trigger)
         end)
     end
-    -- Arrival settle fires once: at most one watch block per arrival, written
-    -- only when the flag state changed since the last block this visit. The
-    -- live settle flood came from the generic restore re-unlocking the flag
-    -- on every 2 s reset; the watch copy mirrors that one observation.
-    if ok and (flag == true or flag == 1) then
-        if ctx.settle_seen ~= true then
-            ctx.settle_seen = true -- set before the call (addendum §7.2)
-            pcall(watch_write, ctx, "restore:settle", extra .. " | source=flag")
-        end
-        ctx.pending = false
-    end
     return ctx
 end
 
 local function watch_repeat(ctx)
-    -- Same one-per-arrival rule as the flag path above: the pending repeat
-    -- logs once, then the arrival is settled. The 10 s gate is belt and the
-    -- settle_seen flag is braces.
-    if ctx and ctx.pending and ctx.settle_seen ~= true and watch_due(ctx, "restore:settle") then
-        ctx.settle_seen = true -- set before the call (addendum §7.2)
-        pcall(watch_write, ctx, "restore:settle", " | source=first-marker-repeat")
-    end
+    -- The settle re-check now rides the heartbeat retry, not the retired
+    -- settle trigger/flag. A pending repeat still clears the pending flag.
     if ctx then ctx.pending = false end
 end
 
@@ -2718,12 +2703,87 @@ do
     local watch_pairs = watch_pairs or {}
     local transfering_tag = transfering_tag or "transfering=deferred"
     local RESTORE_THRESHOLDS = RESTORE_THRESHOLDS or LOG_STATE.thresholds or {}
-    local SETTLE_FLAG = SETTLE_FLAG or LOG_STATE.settle_flag
-    local SIG = SIG or marker_sig_of(#ITEMS)
+    -- Canonical restore/creative marker signatures: fixed script prefix so the
+    -- apply event/heartbeat path and the standalone restore scripts agree on
+    -- the same marker (IDENT would make an apply-written marker unreadable
+    -- from the restore script).
+    local SIG = "sbr_restore|" .. tostring(#ITEMS) .. "|" .. participant_key()
+    local SIG_CREATIVE = "sbr_restore_creative|" .. tostring(#ITEMS)
+        .. "|" .. participant_key()
     local never = never or NEVER_UNLOCK_LOOKUP
     local CONTENT_ITEMS = CONTENT_ITEMS or CONTENT_ITEMS_APPLY
     local NEVER_UNLOCK = NEVER_UNLOCK or NEVER_UNLOCK_APPLY
     local sid, sid_num = session_guid()
+    local via_path = via_override
+    if via_path ~= "event" and via_path ~= "heartbeat" then
+        via_path = "heartbeat"
+    end
+    -- Creative restore lives in this one shared routine now. The event
+    -- callback (OnSessionEnter) and the apply heartbeat both call it in a
+    -- host; the old per-host creative triggers are retired.
+    local _cvok, _creative = pcall(function() return ts.GameSetup.GetIsCreativeMode() end)
+    if _cvok and _creative == true then
+        if sid_num == 180039 then return end
+        if sid_num and HIDE_SETS[sid_num] then return end
+        local cwatch_ctx = nil
+        if type(watch_restore) == "function" then
+            local _, _ctx = pcall(watch_restore, "creative", ITEMS, never, CONTENT_ITEMS)
+            cwatch_ctx = _ctx
+        end
+        marker_remove(APPLY_MARKER)
+        LOG_STATE.token_clear()
+        if marker_valid(MARKER_CREATIVE, SIG_CREATIVE, MARKER_AGE) then
+            if type(watch_repeat) == "function" then pcall(watch_repeat, cwatch_ctx) end
+            pcall(gate_log, sid, "creative", via_path, "present", #ITEMS, 0, {
+                "reason=marker_valid",
+                "path=" .. via_path,
+                transfering_tag,
+            })
+            return
+        end
+        for i = 1, #ALWAYS_UNLOCKED do
+            local ok, err = unlock_if_locked(ALWAYS_UNLOCKED[i])
+            if not ok then note_fail(ALWAYS_UNLOCKED[i], "keep_unlocked:" .. tostring(err)) end
+        end
+        local okc = 0
+        local never_skipped = 0
+        for i = 1, #ITEMS do
+            local g = ITEMS[i]
+            if never[g] then
+                never_skipped = never_skipped + 1
+            else
+                local ok, err = unlock_if_locked(g)
+                if ok then okc = okc + 1 else note_fail(g, err) end
+            end
+        end
+        -- Never-unlock items stay locked for the current participant even in
+        -- creative, and custom-session content is relocked outside its session.
+        for i = 1, #NEVER_UNLOCK do
+            local ok, err = pcall(ts.Unlock.SetRelockNet, NEVER_UNLOCK[i])
+            if not ok then note_fail(NEVER_UNLOCK[i], "never_unlock:" .. tostring(err)) end
+        end
+        for i = 1, #CONTENT_ITEMS do
+            local ok, err = pcall(ts.Unlock.SetRelockNet, CONTENT_ITEMS[i])
+            if not ok then note_fail(CONTENT_ITEMS[i], "content_relock:" .. tostring(err)) end
+        end
+        if type(watch_write) == "function" then
+            pcall(watch_write, cwatch_ctx, "restore:post", nil, nil, watch_pairs)
+        end
+        if okc + never_skipped == #ITEMS and #fails == 0 then
+            local now = marker_now()
+            if now then marker_write(MARKER_CREATIVE, SIG_CREATIVE, now) end
+        end
+        if type(watch_transfering_tag) == "function" then
+            local wok, wtag = pcall(watch_transfering_tag)
+            if wok and wtag then transfering_tag = wtag end
+        end
+        pcall(gate_log, sid, "creative", via_path, "absent", #ITEMS, okc, {
+            "skipped=" .. tostring(never_skipped),
+            "path=" .. via_path,
+            transfering_tag,
+        })
+        return
+    end
 for i = 1, #ALWAYS_UNLOCKED do
     local ok, err = unlock_if_locked(ALWAYS_UNLOCKED[i])
     if not ok then note_fail(ALWAYS_UNLOCKED[i], "keep_unlocked:" .. tostring(err)) end
@@ -2750,7 +2810,7 @@ if marker_valid(MARKER, SIG, MARKER_AGE) then
     else
         pcall(watch_repeat, watch_ctx)
         -- Req 3: one logged line per trip for this early return.
-        pcall(gate_log, sid, "restore", via_override or via_for(sid_num), "present", #ITEMS, 0, {
+        pcall(gate_log, sid, "restore", via_path, "present", #ITEMS, 0, {
             "reason=marker_valid",
             "snapshot=none",
             transfering_tag,
@@ -2939,7 +2999,7 @@ if snap_deferred then
         "missing=0",
     }
     _extra[#_extra + 1] = transfering_tag
-    pcall(gate_log, sid, "restore", via_override or via_for(sid_num), "absent", #ITEMS, 0, _extra)
+    pcall(gate_log, sid, "restore", via_path, "absent", #ITEMS, 0, _extra)
     return
 end
 -- The pending branch ignores the stamp: host arrival is the trigger,
@@ -3171,19 +3231,6 @@ local missing_names = {}
 -- Whether the snapshot was used this pass, for the log line.
 local snap_present = snap ~= nil
 
--- Settle single-fire: the settle trigger relocks the flag itself when it
--- completes, but its ActionLockAsset only runs on the completion path; a
--- re-registration without completion leaves the flag set, and the generic
--- restore re-unlocks it every 2 s. Lock it here too, so one arrival settles
--- once. The generic trigger still sets it for the next arrival.
-do
-    local sok, flagged = pcall(function() return ts.Unlock.GetIsUnlocked(SETTLE_FLAG) end)
-    if sok and (flagged == true or flagged == 1) then
-        local ok, err = pcall(ts.Unlock.SetRelockNet, SETTLE_FLAG)
-        if not ok then note_fail(SETTLE_FLAG, "settle_relock:" .. tostring(err)) end
-    end
-end
-
 -- Never-unlock items are held locked for the current participant. Locked is
 -- participant-scoped, so an AI participant keeps its own unlocked state.
 for i = 1, #NEVER_UNLOCK do
@@ -3287,11 +3334,8 @@ if verify_missing > 0 then
     restore_extra[#restore_extra + 1] =
         "missing_guids=" .. table.concat(verify_names, ",")
 end
-if via_override == "heartbeat" then
-    restore_extra[#restore_extra + 1] = "reason=heartbeat"
-elseif via_override == "event" then
-    restore_extra[#restore_extra + 1] = "reason=event"
-end
+restore_extra[#restore_extra + 1] = "path=" .. via_path
+restore_extra[#restore_extra + 1] = "reason=" .. via_path
 restore_extra[#restore_extra + 1] = transfering_tag
 -- Fix #4 companion (lag-free idle): a consumed pass that verified
 -- everything wrote nothing new (the departure pass already logged
@@ -3302,7 +3346,7 @@ restore_extra[#restore_extra + 1] = transfering_tag
 -- the quiet marker-valid path, so suppress this pass's line; a
 -- still-missing consumed pass keeps its line (missing= is news).
 if not (snap_consumed and verify_missing == 0 and recorded_n == 0) then
-    pcall(gate_log, sid, "restore", via_override or via_for(sid_num), "absent", #ITEMS, okc,
+    pcall(gate_log, sid, "restore", via_path, "absent", #ITEMS, okc,
         restore_extra)
 end
 end
@@ -3318,5 +3362,5 @@ do
 end
 
 
-LOG_STATE.restore_body()
+LOG_STATE.restore_body("heartbeat")
 

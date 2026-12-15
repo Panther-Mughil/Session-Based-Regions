@@ -150,10 +150,10 @@ class EmitTest(unittest.TestCase):
         emission = self.plan()
         root = ET.fromstring(emission.outputs["data/config/export/main/asset/assets.xml"])
         self.assertEqual(root.tag, "ModOps")
-        # 15 common triggers, plus 16 save-ID flags (Part A), plus one
-        # apply, one hide and one entry apply trigger per real session.
+        # No common restore/settle triggers remain: 17 save-ID flags (Part A)
+        # plus one apply, one hide and one entry apply trigger per real session.
         self.assertEqual(len(root.findall("ModOp")),
-                         15 + 17 + 3 * len(self.real))
+                         17 + 3 * len(self.real))
 
     def test_every_emitted_guid_is_allocated_once(self):
         emission = self.plan()
@@ -164,19 +164,21 @@ class EmitTest(unittest.TestCase):
             guid = (standard.findtext("GUID") or "").strip()
             if guid:
                 guids.append(guid)
-        self.assertEqual(len(guids), 15 + 17 + 3 * len(self.real))
-        self.assertEqual(len(set(guids)), 15 + 17 + 3 * len(self.real))
-        # 15 machinery triggers are contiguous in SBR's block, followed
-        # by the 16 save-ID flags (Part A); each real session's apply,
-        # hide and entry apply triggers come from that session's band.
+        self.assertEqual(len(guids), 17 + 3 * len(self.real))
+        self.assertEqual(len(set(guids)), 17 + 3 * len(self.real))
+        # The retired restore/settle machinery block 2001229960-2001229974 is
+        # not emitted at all. Only the 17 save-ID flags (Part A) and each real
+        # session's apply, hide and entry apply trigger remain.
         session_guids = {
             MARUDIA_APPLY_GUID, MARUDIA_HIDE_GUID, MARUDIA_ENTRY_APPLY_GUID,
             IXIMIL_APPLY_GUID, IXIMIL_HIDE_GUID, IXIMIL_ENTRY_APPLY_GUID}
         self.assertEqual(
             sorted(int(g) for g in guids if int(g) not in session_guids),
-            list(range(BLOCK_START, BLOCK_START + 15))
-            + list(range(2001229975, 2001229992)),
+            list(range(2001229975, 2001229992)),
         )
+        for guid in range(2001229960, 2001229975):
+            self.assertNotIn(str(guid), guids)
+            self.assertNotIn(f"<GUID>{guid}</GUID>", xml)
         for guid in (MARUDIA_APPLY_GUID, MARUDIA_HIDE_GUID,
                      MARUDIA_ENTRY_APPLY_GUID, IXIMIL_APPLY_GUID,
                      IXIMIL_HIDE_GUID, IXIMIL_ENTRY_APPLY_GUID):
@@ -184,7 +186,7 @@ class EmitTest(unittest.TestCase):
         # The obsolete consumer-owned Marudia hide trigger is not emitted.
         self.assertNotIn(str(MARUDIA_HIDE_TRIGGER), guids)
 
-    def test_library_allocations_are_machinery_plus_session_triggers(self):
+    def test_library_allocations_are_session_triggers_only(self):
         registry, policy = fresh_policy()
         emit.plan_emission(registry, policy, vanilla_guids=set())
         allocations = registry["guid_library"]["allocations"]
@@ -196,17 +198,23 @@ class EmitTest(unittest.TestCase):
         self.assertEqual(
             sorted(key for key in allocations if key.startswith("entry_apply:")),
             ["entry_apply:2001202000", "entry_apply:2001204000"])
-        self.assertEqual(len(allocations), 15 + 3 * len(self.real))
-        session_keys = {
-            "apply:2001202000", "hide:2001202000", "entry_apply:2001202000",
-            "apply:2001204000", "hide:2001204000", "entry_apply:2001204000"}
+        self.assertEqual(len(allocations), 3 * len(self.real))
         self.assertEqual(
-            sorted(
-                int(value) for key, value in allocations.items()
-                if key not in session_keys
-            ),
-            list(range(BLOCK_START, BLOCK_START + 15)),
+            sorted(allocations),
+            ["apply:2001202000", "apply:2001204000",
+             "entry_apply:2001202000", "entry_apply:2001204000",
+             "hide:2001202000", "hide:2001204000"],
         )
+        # The retired common machinery keys are recorded as retired, never
+        # emitted and never reusable by first-fit.
+        retired = registry["guid_library"]["retired"]
+        retired_guids = {int(v) for v in retired.values()}
+        self.assertTrue(
+            set(range(BLOCK_START, BLOCK_START + 15)).issubset(retired_guids))
+        for key in ("vanilla_restore:180023", "vanilla_restore_creative:180023",
+                    "generic_restore", "generic_restore_creative",
+                    "settle_flag", "settle_restore", "settle_restore_creative"):
+            self.assertIn(key, retired)
         self.assertEqual(
             allocations["apply:2001202000"], str(MARUDIA_APPLY_GUID))
         self.assertEqual(
@@ -239,6 +247,10 @@ class EmitTest(unittest.TestCase):
             self.assertIn(guid, known)
 
     def test_every_emitted_lua_is_referenced(self):
+        # After retiring the per-host restore triggers only the apply and
+        # entered scripts are trigger-referenced. The restore and creative
+        # scripts remain emitted separate files (ruling 6): they hold the
+        # shared restore/creative bodies and its standalone entry points.
         emission = self.plan()
         xml = emission.outputs["data/config/export/main/asset/assets.xml"]
         root = ET.fromstring(xml)
@@ -251,7 +263,12 @@ class EmitTest(unittest.TestCase):
             path for path in emission.outputs if path.startswith("data/script/")
         }
         self.assertEqual(len(emitted), 4)
-        self.assertEqual(emitted, referenced)
+        self.assertEqual(referenced,
+                         {"data/script/sbr_apply.lua",
+                          "data/script/sbr_entered.lua"})
+        self.assertTrue(emitted - referenced == {
+            "data/script/sbr_restore.lua",
+            "data/script/sbr_restore_creative.lua"})
 
     def test_written_files_exist_and_parse(self):
         emission = self.plan()
@@ -401,12 +418,10 @@ class EmitTest(unittest.TestCase):
             for node in root.iter("ScriptFileName")
             if node.text and node.text.strip()
         }
-        # The shared scripts are still emitted and still referenced.
+        # Only the apply and entered scripts are trigger-referenced now.
         self.assertEqual(
             scripts, {"data/script/sbr_apply.lua",
-                      "data/script/sbr_entered.lua",
-                      "data/script/sbr_restore.lua",
-                      "data/script/sbr_restore_creative.lua"})
+                      "data/script/sbr_entered.lua"})
 
     def test_one_session_hide_trigger_and_one_apply_trigger(self):
         emission = self.plan()
@@ -466,7 +481,7 @@ class EmitTest(unittest.TestCase):
                 if key.startswith("entry_apply:")
             ),
             len(self.real))
-        self.assertEqual(len(emission.allocation), 15 + 3 * len(self.real))
+        self.assertEqual(len(emission.allocation), 3 * len(self.real))
         self.assertIn(
             "Apply Session Based Regions content in Marudia", xml)
         self.assertIn(
@@ -752,12 +767,13 @@ class EmitTest(unittest.TestCase):
         with self.assertRaises(emit.EmitError):
             emit.plan_emission(registry, policy, vanilla_guids=set())
 
-    def test_machinery_allocation_outside_the_block_is_still_refused(self):
+    def test_retired_and_vanilla_guid_slots_stay_reserved(self):
         registry, policy = fresh_policy()
-        # A machinery key pinned inside Marudia's session band is still a block
-        # violation: the two pools never cross.
-        registry["guid_library"]["allocations"]["generic_restore"] = str(
-            MARUDIA_APPLY_GUID)
+        # A session apply pinned onto a retired common GUID must still be
+        # refused: retired allocations stay reserved forever.
+        registry["guid_library"]["allocations"]["apply:2001202000"] = (
+            str(BLOCK_START))
+        registry["guid_library"]["retired"]["probe_retired"] = str(BLOCK_START)
         with self.assertRaises(emit.EmitError):
             emit.plan_emission(registry, policy, vanilla_guids=set())
 
@@ -768,21 +784,21 @@ class EmitTest(unittest.TestCase):
         for rel in first:
             self.assertEqual(first[rel], second[rel], rel)
 
-    def test_out_of_block_allocation_is_refused(self):
-        registry, policy = fresh_policy()
-        library = registry["guid_library"]
-        # 2001229950 is Streets Unified's first GUID: inside the shared pool
-        # but below SBR's share, so the block check refuses it.
-        library["allocations"]["settle_restore_creative"] = "2001229950"
-        with self.assertRaises(emit.EmitError):
-            emit.plan_emission(registry, policy, vanilla_guids=set())
+    def test_retired_restore_triggers_are_removed_from_the_emission(self):
+        emission = self.plan()
+        xml = emission.outputs["data/config/export/main/asset/assets.xml"]
+        for name in ("Restore Session Based Regions in",
+                     "Settle Session Based Regions after the arrival delay"):
+            self.assertNotIn(name, xml)
+        for rel, text in emission.outputs.items():
+            for guid in range(BLOCK_START, BLOCK_START + 15):
+                self.assertNotIn(str(guid), text, (rel, guid))
 
-    def test_allocation_at_or_below_streets_reserve_is_refused(self):
+    def test_session_apply_in_streets_reserve_is_refused(self):
+        # 2001229959 is the last GUID reserved for Streets Unified; a session
+        # allocation there is outside its own band and the block overlap guard.
         registry, policy = fresh_policy()
-        library = registry["guid_library"]
-        # 2001229959 is the last GUID reserved for Streets Unified. SBR must
-        # never allocate it, and the block now starts at 2001229960.
-        library["allocations"]["settle_restore_creative"] = "2001229959"
+        registry["guid_library"]["allocations"]["apply:2001202000"] = "2001229959"
         with self.assertRaises(emit.EmitError):
             emit.plan_emission(registry, policy, vanilla_guids=set())
 
@@ -932,12 +948,14 @@ class EmitTest(unittest.TestCase):
             # not invalidate the apply marker.
             code_removes = [ln for ln in text.splitlines()
                             if ln.strip().startswith("marker_remove(APPLY_MARKER)")]
-            self.assertEqual(len(code_removes), 1, name)
+            # One clear in the creative branch, one in the normal branch of
+            # the shared body; both sit below the hide branch.
+            self.assertGreaterEqual(len(code_removes), 1, name)
             if name == "sbr_restore.lua":
                 # Req 2 net: marker-valid fall-through checks apply liveness.
                 self.assertIn("LOG_STATE.apply_live", text, name)
-            remove_at = text.index("marker_remove(APPLY_MARKER)")
             hide_at = text.index("if hide_items then")
+            remove_at = text.index("marker_remove(APPLY_MARKER)")
             marker_check_at = text.index(
                 "if marker_valid(MARKER, SIG, MARKER_AGE) then")
             self.assertGreater(remove_at, hide_at, name)
@@ -955,8 +973,8 @@ class EmitTest(unittest.TestCase):
         # hide in silence again. No branch=settle line remains.
         emission = self.plan()
         work_log = {
-            "sbr_restore.lua": 'via_override or via_for(sid_num)',
-            "sbr_restore_creative.lua": 'gate_log, sid, "creative", via_for(sid_num)',
+            "sbr_restore.lua": 'gate_log, sid, "restore", via_path',
+            "sbr_restore_creative.lua": 'gate_log, sid, "creative", via_path',
         }
         marker = "if marker_valid(MARKER, SIG, MARKER_AGE) then"
         for name, expected in work_log.items():
@@ -1244,13 +1262,41 @@ class EmitTest(unittest.TestCase):
         _c = restore.index("do\n    local function restore_decision_body")
         _d = restore.index(marker, _c) + len(marker)
         self.assertEqual(_body_apply, restore[_c:_d])
-        # Both entry points call the one routine; the heartbeat passes
-        # via=heartbeat, the named restore passes nothing.
+        # Both entry points call the one routine; the heartbeat and the
+        # standalone restore entry pass via=heartbeat, the event passes via=event.
         self.assertIn('LOG_STATE.restore_body("heartbeat")', apply)
-        self.assertIn("LOG_STATE.restore_body()", restore)
+        self.assertIn('LOG_STATE.restore_body("heartbeat")', restore)
+        self.assertIn('pcall(_P.restore, "event")', apply)
         # The content relock lives inside the one body (the old partial
         # copy missed it).
         self.assertIn("SetRelockNet, CONTENT_ITEMS[i]", _body_apply)
+
+    def test_retire_paths_startup_line_and_creative_event_heartbeat(self):
+        emission = self.plan()
+        for name in ("sbr_apply.lua", "sbr_restore.lua",
+                     "sbr_restore_creative.lua", "sbr_entered.lua"):
+            text = emission.outputs[f"data/script/{name}"]
+            self.assertIn('"paths=__PATHS__"', emit.LOG_LUA)
+            self.assertIn("paths=event,heartbeat", text, name)
+        apply = emission.outputs["data/script/sbr_apply.lua"]
+        restore = emission.outputs["data/script/sbr_restore.lua"]
+        creative = emission.outputs["data/script/sbr_restore_creative.lua"]
+        # One shared routine handles both modes; its canonical marker sigs
+        # match between apply event/heartbeat and the standalone scripts.
+        for text in (apply, restore, creative):
+            self.assertIn('local SIG = "sbr_restore|"', text)
+            self.assertIn('local SIG_CREATIVE = "sbr_restore_creative|"', text)
+            self.assertIn("_creative == true then", text)
+            self.assertIn('gate_log, sid, "creative", via_path', text)
+            self.assertIn('"reason=" .. via_path', text)
+        self.assertIn('LOG_STATE.restore_body("heartbeat")', apply)
+        self.assertIn('pcall(_P.restore, "event")', apply)
+        # The creative heartbeat path is guarded in the apply host guard.
+        self.assertIn('ts.GameSetup.GetIsCreativeMode()', apply)
+        self.assertIn("marker_valid(MARKER_CREATIVE, _csig, MARKER_AGE)", apply)
+        # No retired settle flag or settle trigger constant remains in Lua.
+        for text in (apply, restore, creative):
+            self.assertNotIn("SETTLE_FLAG", text)
 
     def test_event_restore_trusts_entered_session_and_logs_prev(self):
         # Follow-up 2026-12-15: inside OnSessionEnter the script session
@@ -1266,7 +1312,8 @@ class EmitTest(unittest.TestCase):
             self.assertIn("| prev=", text)
             self.assertIn("Trust the entered session; peer0 is previous.", text)
             self.assertIn("reason=session_disagree", text)
-            self.assertIn("reason=event", text)
+            self.assertIn('"reason=" .. via_path', text)
+            self.assertIn('via_path = "heartbeat"', text)
             self.assertIn("_p.restore = function(via)", text)
             self.assertIn('LOG_STATE.restore_body(via or "event")', text)
             self.assertIn("pcall(_P.restore, \"event\")", text)

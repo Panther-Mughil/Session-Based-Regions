@@ -45,11 +45,13 @@ class WatchTest(unittest.TestCase):
         # and the Part A save-ID mint (SetUnlockNet, SAVEID_FLAGS[i])
         # before the keep grant; capture reads sit before the hide relock.
         expected = {
-            # Apply carries the shared restore body (hb heartbeat): its
-            # relock tail (NEVER/CONTENT) is the one restore routine, and
-            # the main-flow hide relock closes the sequence.
+            # Apply carries the shared restore body: the creative branch and
+            # the normal branch each end with the NEVER/CONTENT relock pair,
+            # and the main-flow hide relock closes the sequence.
             "apply": ["SetUnlockNet, SAVEID_FLAGS[i]", "SetRelockNet, g", keep,
                       register, "unlock_if_locked, row.item",
+                      "SetRelockNet, NEVER_UNLOCK[i]",
+                      "SetRelockNet, CONTENT_ITEMS[i]",
                       "SetRelockNet, NEVER_UNLOCK[i]",
                       "SetRelockNet, CONTENT_ITEMS[i]",
                       "unlock_if_locked, always_items[i]", "unlock_if_locked, forced_items[i]",
@@ -57,9 +59,9 @@ class WatchTest(unittest.TestCase):
             "restore": ["SetUnlockNet, SAVEID_FLAGS[i]", keep, hide, register,
                         "unlock_if_locked, g", "unlock_if_locked, g",
                         "unlock_if_locked, row.item", "unlock_if_locked, g",
-                        "SetRelockNet, SETTLE_FLAG", *finish[1:]],
+                        *finish[1:], *finish[1:]],
             "restore_creative": ["SetUnlockNet, SAVEID_FLAGS[i]", keep, hide,
-                                 *finish],
+                                 *finish, *finish],
         }
         # Entered minter excluded: it has no game writes by construction.
         _main = {k: v for k, v in self.scripts.items() if k != "entered"}
@@ -74,7 +76,7 @@ class WatchTest(unittest.TestCase):
                 r"ts\.Unlock\.SetUnlockNet,\s*([^\n)]+)", text)
             wanted = ["g", "SAVEID_FLAGS[i]", "SAVEID_CHECK"]
             # Restore body (shared with apply heartbeat): fix #11 second g.
-            if name in ("restore", "apply"):
+            if name in ("restore", "apply", "restore_creative"):
                 wanted = wanted + ["g"]
             self.assertEqual(direct, wanted, name)
             seq = []
@@ -207,14 +209,9 @@ run("restore",125)
 assert(files[log]:find("branch=register-trigger",1,true))
 assert(files[log]:match("restore:pre | item=Clean Water Pump %(NW%) %(1742100244%)[^\n]*in_hide_set=false"))
 assert(files[log]:find("first=number:130240 | second=number:130240",1,true))
-flags[2001229972]=true
-run("restore",126)
-flags[2001229972]=false
 run("restore",128)
 count("restore:pre",1)
 count("restore:post",1)
-count("restore:settle",1)
-assert(files[log]:find("source=flag",1,true))
 run("restore",135)
 count("restore:pre",2)
 sid=2001202000

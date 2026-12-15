@@ -748,7 +748,7 @@ local KNOWN_SESSIONS = {
 -- emit time; SESSION_COUNT is the number of real sessions in the build.
 local BUILD = "0.1.0"
 local SESSION_COUNT = 2
-local REGISTRY_HASH = "37c9526c"
+local REGISTRY_HASH = "44b7f790"
 
 -- fails/note_fail and marker_exists moved up into the snapshot helpers
 -- (before LOG_LUA); see SNAPSHOT_LUA_HELPERS. Do not redeclare them here.
@@ -1046,6 +1046,8 @@ LOG_STATE.native_probe = function()
                             local _P = _G.__sbr_native_probe
                             if _P and type(_P.restore) == "function" then
                                 pcall(_P.restore, "event")
+                            elseif type(LOG_STATE.restore_body) == "function" then
+                                pcall(LOG_STATE.restore_body, "event")
                             end
                         end
                     else
@@ -1642,6 +1644,7 @@ local function startup_log()
         "build=" .. BUILD,
         "sessions=" .. tostring(SESSION_COUNT),
         "registry=" .. REGISTRY_HASH,
+        "paths=event,heartbeat",
     }, " | ")
     log_rotate()
     local wrote = false

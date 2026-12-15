@@ -35,7 +35,6 @@ PUMP = 1742100244
 CAOUTCHOUC = 1010333
 ICE_MENU = 1742004391  # Ice Building Menu (NW): White and Cold unlocks it
 NEVER = 2100118243  # Moderate never-unlock (Burrito chain sibling)
-SETTLE_FLAG = 2001229972
 
 
 class SnapshotTest(unittest.TestCase):
@@ -1259,7 +1258,8 @@ print("COLD-RESTART PASS")
         # Heartbeat: host apply pass restores when hide in effect.
         self.assertIn("via=heartbeat", apply) if False else None
         self.assertIn('"heartbeat"', apply)
-        self.assertIn("reason=heartbeat", apply)
+        self.assertIn('"reason=" .. via_path', apply)
+        self.assertIn('LOG_STATE.restore_body("heartbeat")', apply)
         # Native probe: three events, guarded, log-only.
         self.assertIn("native_probe", apply)
         self.assertIn("OnSessionEnter", apply)

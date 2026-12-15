@@ -1239,6 +1239,8 @@ LOG_STATE.native_probe = function()
                             local _P = _G.__sbr_native_probe
                             if _P and type(_P.restore) == "function" then
                                 pcall(_P.restore, "event")
+                            elseif type(LOG_STATE.restore_body) == "function" then
+                                pcall(LOG_STATE.restore_body, "event")
                             end
                         end
                     else
@@ -1835,6 +1837,7 @@ local function startup_log()
         "build=" .. BUILD,
         "sessions=" .. tostring(SESSION_COUNT),
         "registry=" .. REGISTRY_HASH,
+        "paths=__PATHS__",
     }, " | ")
     log_rotate()
     local wrote = false
@@ -2335,8 +2338,7 @@ local function watch_restore(mode, items, never, content)
     local sid = session_guid()
     local ctx = watch_context(sid, mode)
     if not ctx then return end
-    local ok, flag = pcall(watch_unlock, __WATCH_FLAG__)
-    local extra = " | settle_flag=" .. watch_value(ok, flag)
+    local extra = ""
     if watch_due(ctx, "restore:pre") then
         local plan = {items={}, never=never, content={}}
         for _, g in ipairs(items) do plan.items[g] = true end
@@ -2345,28 +2347,12 @@ local function watch_restore(mode, items, never, content)
             return watch_route(plan, mode, g, good, trigger)
         end)
     end
-    -- Arrival settle fires once: at most one watch block per arrival, written
-    -- only when the flag state changed since the last block this visit. The
-    -- live settle flood came from the generic restore re-unlocking the flag
-    -- on every 2 s reset; the watch copy mirrors that one observation.
-    if ok and (flag == true or flag == 1) then
-        if ctx.settle_seen ~= true then
-            ctx.settle_seen = true -- set before the call (addendum §7.2)
-            pcall(watch_write, ctx, "restore:settle", extra .. " | source=flag")
-        end
-        ctx.pending = false
-    end
     return ctx
 end
 
 local function watch_repeat(ctx)
-    -- Same one-per-arrival rule as the flag path above: the pending repeat
-    -- logs once, then the arrival is settled. The 10 s gate is belt and the
-    -- settle_seen flag is braces.
-    if ctx and ctx.pending and ctx.settle_seen ~= true and watch_due(ctx, "restore:settle") then
-        ctx.settle_seen = true -- set before the call (addendum §7.2)
-        pcall(watch_write, ctx, "restore:settle", " | source=first-marker-repeat")
-    end
+    -- The settle re-check now rides the heartbeat retry, not the retired
+    -- settle trigger/flag. A pending repeat still clears the pending flag.
     if ctx then ctx.pending = false end
 end
 '''
@@ -2377,12 +2363,87 @@ RESTORE_BODY_LUA = r'''do
     local watch_pairs = watch_pairs or {}
     local transfering_tag = transfering_tag or "transfering=deferred"
     local RESTORE_THRESHOLDS = RESTORE_THRESHOLDS or LOG_STATE.thresholds or {}
-    local SETTLE_FLAG = SETTLE_FLAG or LOG_STATE.settle_flag
-    local SIG = SIG or marker_sig_of(#ITEMS)
+    -- Canonical restore/creative marker signatures: fixed script prefix so the
+    -- apply event/heartbeat path and the standalone restore scripts agree on
+    -- the same marker (IDENT would make an apply-written marker unreadable
+    -- from the restore script).
+    local SIG = "sbr_restore|" .. tostring(#ITEMS) .. "|" .. participant_key()
+    local SIG_CREATIVE = "sbr_restore_creative|" .. tostring(#ITEMS)
+        .. "|" .. participant_key()
     local never = never or NEVER_UNLOCK_LOOKUP
     local CONTENT_ITEMS = CONTENT_ITEMS or CONTENT_ITEMS_APPLY
     local NEVER_UNLOCK = NEVER_UNLOCK or NEVER_UNLOCK_APPLY
     local sid, sid_num = session_guid()
+    local via_path = via_override
+    if via_path ~= "event" and via_path ~= "heartbeat" then
+        via_path = "heartbeat"
+    end
+    -- Creative restore lives in this one shared routine now. The event
+    -- callback (OnSessionEnter) and the apply heartbeat both call it in a
+    -- host; the old per-host creative triggers are retired.
+    local _cvok, _creative = pcall(function() return ts.GameSetup.GetIsCreativeMode() end)
+    if _cvok and _creative == true then
+        if sid_num == 180039 then return end
+        if sid_num and HIDE_SETS[sid_num] then return end
+        local cwatch_ctx = nil
+        if type(watch_restore) == "function" then
+            local _, _ctx = pcall(watch_restore, "creative", ITEMS, never, CONTENT_ITEMS)
+            cwatch_ctx = _ctx
+        end
+        marker_remove(APPLY_MARKER)
+        LOG_STATE.token_clear()
+        if marker_valid(MARKER_CREATIVE, SIG_CREATIVE, MARKER_AGE) then
+            if type(watch_repeat) == "function" then pcall(watch_repeat, cwatch_ctx) end
+            pcall(gate_log, sid, "creative", via_path, "present", #ITEMS, 0, {
+                "reason=marker_valid",
+                "path=" .. via_path,
+                transfering_tag,
+            })
+            return
+        end
+        for i = 1, #ALWAYS_UNLOCKED do
+            local ok, err = unlock_if_locked(ALWAYS_UNLOCKED[i])
+            if not ok then note_fail(ALWAYS_UNLOCKED[i], "keep_unlocked:" .. tostring(err)) end
+        end
+        local okc = 0
+        local never_skipped = 0
+        for i = 1, #ITEMS do
+            local g = ITEMS[i]
+            if never[g] then
+                never_skipped = never_skipped + 1
+            else
+                local ok, err = unlock_if_locked(g)
+                if ok then okc = okc + 1 else note_fail(g, err) end
+            end
+        end
+        -- Never-unlock items stay locked for the current participant even in
+        -- creative, and custom-session content is relocked outside its session.
+        for i = 1, #NEVER_UNLOCK do
+            local ok, err = pcall(ts.Unlock.SetRelockNet, NEVER_UNLOCK[i])
+            if not ok then note_fail(NEVER_UNLOCK[i], "never_unlock:" .. tostring(err)) end
+        end
+        for i = 1, #CONTENT_ITEMS do
+            local ok, err = pcall(ts.Unlock.SetRelockNet, CONTENT_ITEMS[i])
+            if not ok then note_fail(CONTENT_ITEMS[i], "content_relock:" .. tostring(err)) end
+        end
+        if type(watch_write) == "function" then
+            pcall(watch_write, cwatch_ctx, "restore:post", nil, nil, watch_pairs)
+        end
+        if okc + never_skipped == #ITEMS and #fails == 0 then
+            local now = marker_now()
+            if now then marker_write(MARKER_CREATIVE, SIG_CREATIVE, now) end
+        end
+        if type(watch_transfering_tag) == "function" then
+            local wok, wtag = pcall(watch_transfering_tag)
+            if wok and wtag then transfering_tag = wtag end
+        end
+        pcall(gate_log, sid, "creative", via_path, "absent", #ITEMS, okc, {
+            "skipped=" .. tostring(never_skipped),
+            "path=" .. via_path,
+            transfering_tag,
+        })
+        return
+    end
 for i = 1, #ALWAYS_UNLOCKED do
     local ok, err = unlock_if_locked(ALWAYS_UNLOCKED[i])
     if not ok then note_fail(ALWAYS_UNLOCKED[i], "keep_unlocked:" .. tostring(err)) end
@@ -2409,7 +2470,7 @@ if marker_valid(MARKER, SIG, MARKER_AGE) then
     else
         pcall(watch_repeat, watch_ctx)
         -- Req 3: one logged line per trip for this early return.
-        pcall(gate_log, sid, "restore", via_override or via_for(sid_num), "present", #ITEMS, 0, {
+        pcall(gate_log, sid, "restore", via_path, "present", #ITEMS, 0, {
             "reason=marker_valid",
             "snapshot=none",
             transfering_tag,
@@ -2598,7 +2659,7 @@ if snap_deferred then
         "missing=0",
     }
     _extra[#_extra + 1] = transfering_tag
-    pcall(gate_log, sid, "restore", via_override or via_for(sid_num), "absent", #ITEMS, 0, _extra)
+    pcall(gate_log, sid, "restore", via_path, "absent", #ITEMS, 0, _extra)
     return
 end
 -- The pending branch ignores the stamp: host arrival is the trigger,
@@ -2830,19 +2891,6 @@ local missing_names = {}
 -- Whether the snapshot was used this pass, for the log line.
 local snap_present = snap ~= nil
 
--- Settle single-fire: the settle trigger relocks the flag itself when it
--- completes, but its ActionLockAsset only runs on the completion path; a
--- re-registration without completion leaves the flag set, and the generic
--- restore re-unlocks it every 2 s. Lock it here too, so one arrival settles
--- once. The generic trigger still sets it for the next arrival.
-do
-    local sok, flagged = pcall(function() return ts.Unlock.GetIsUnlocked(SETTLE_FLAG) end)
-    if sok and (flagged == true or flagged == 1) then
-        local ok, err = pcall(ts.Unlock.SetRelockNet, SETTLE_FLAG)
-        if not ok then note_fail(SETTLE_FLAG, "settle_relock:" .. tostring(err)) end
-    end
-end
-
 -- Never-unlock items are held locked for the current participant. Locked is
 -- participant-scoped, so an AI participant keeps its own unlocked state.
 for i = 1, #NEVER_UNLOCK do
@@ -2946,11 +2994,8 @@ if verify_missing > 0 then
     restore_extra[#restore_extra + 1] =
         "missing_guids=" .. table.concat(verify_names, ",")
 end
-if via_override == "heartbeat" then
-    restore_extra[#restore_extra + 1] = "reason=heartbeat"
-elseif via_override == "event" then
-    restore_extra[#restore_extra + 1] = "reason=event"
-end
+restore_extra[#restore_extra + 1] = "path=" .. via_path
+restore_extra[#restore_extra + 1] = "reason=" .. via_path
 restore_extra[#restore_extra + 1] = transfering_tag
 -- Fix #4 companion (lag-free idle): a consumed pass that verified
 -- everything wrote nothing new (the departure pass already logged
@@ -2961,7 +3006,7 @@ restore_extra[#restore_extra + 1] = transfering_tag
 -- the quiet marker-valid path, so suppress this pass's line; a
 -- still-missing consumed pass keeps its line (missing= is news).
 if not (snap_consumed and verify_missing == 0 and recorded_n == 0) then
-    pcall(gate_log, sid, "restore", via_override or via_for(sid_num), "absent", #ITEMS, okc,
+    pcall(gate_log, sid, "restore", via_path, "absent", #ITEMS, okc,
         restore_extra)
 end
 end
@@ -2998,8 +3043,7 @@ local function watch_restore(mode, items, never, content)
     local sid = session_guid()
     local ctx = watch_context(sid, mode)
     if not ctx then return end
-    local ok, flag = pcall(watch_unlock, __WATCH_FLAG__)
-    local extra = " | settle_flag=" .. watch_value(ok, flag)
+    local extra = ""
     if watch_due(ctx, "restore:pre") then
         local plan = {items={}, never=never, content={}}
         for _, g in ipairs(items) do plan.items[g] = true end
@@ -3008,28 +3052,12 @@ local function watch_restore(mode, items, never, content)
             return watch_route(plan, mode, g, good, trigger)
         end)
     end
-    -- Arrival settle fires once: at most one watch block per arrival, written
-    -- only when the flag state changed since the last block this visit. The
-    -- live settle flood came from the generic restore re-unlocking the flag
-    -- on every 2 s reset; the watch copy mirrors that one observation.
-    if ok and (flag == true or flag == 1) then
-        if ctx.settle_seen ~= true then
-            ctx.settle_seen = true -- set before the call (addendum §7.2)
-            pcall(watch_write, ctx, "restore:settle", extra .. " | source=flag")
-        end
-        ctx.pending = false
-    end
     return ctx
 end
 
 local function watch_repeat(ctx)
-    -- Same one-per-arrival rule as the flag path above: the pending repeat
-    -- logs once, then the arrival is settled. The 10 s gate is belt and the
-    -- settle_seen flag is braces.
-    if ctx and ctx.pending and ctx.settle_seen ~= true and watch_due(ctx, "restore:settle") then
-        ctx.settle_seen = true -- set before the call (addendum §7.2)
-        pcall(watch_write, ctx, "restore:settle", " | source=first-marker-repeat")
-    end
+    -- The settle re-check now rides the heartbeat retry, not the retired
+    -- settle trigger/flag. A pending repeat still clears the pending flag.
     if ctx then ctx.pending = false end
 end
 '''
@@ -3091,7 +3119,6 @@ local MARKER = "__MARKER__"
 local MARKER_CREATIVE = "__MARKER_CREATIVE__"
 
 local APPLY_MARKER = "__APPLY_MARKER__"
-local SETTLE_FLAG = __SETTLE_FLAG__
 
 -- Entry sentinels: host hide-set items unlocked by default at game start
 -- (no unlock trigger, never DefaultLockedState 1). Generated at emit time
@@ -3194,7 +3221,7 @@ end
 
 __RESTORE_BODY__
 
-LOG_STATE.restore_body()
+LOG_STATE.restore_body("heartbeat")
 
 '''
 
@@ -3242,6 +3269,7 @@ __ALWAYS__
 }
 
 local MARKER = "__MARKER__"
+local MARKER_CREATIVE = "__MARKER_CREATIVE__"
 
 local APPLY_MARKER = "__APPLY_MARKER__"
 
@@ -3257,14 +3285,6 @@ do
     local _sid, _sid_num = session_guid()
     if _sid_num == 180039 then return end
 end
-local _, watch_ctx = pcall(watch_restore, "creative", ITEMS, never, CONTENT_ITEMS)
-local transfering_tag = "transfering=deferred" -- read after the core pass
-
-for i = 1, #ALWAYS_UNLOCKED do
-    local ok, err = unlock_if_locked(ALWAYS_UNLOCKED[i])
-    if not ok then note_fail(ALWAYS_UNLOCKED[i], "keep_unlocked:" .. tostring(err)) end
-end
-
 local sid, sid_num = session_guid()
 local hide_items = sid_num and HIDE_SETS[sid_num]
 
@@ -3278,70 +3298,12 @@ if hide_items then
     return
 end
 
--- Only a run that leaves the session invalidates the apply marker. The hide
--- branch above returns first, so the 2 s hide re-fire inside the session can
--- never clear it; otherwise the apply trigger redoes its full pass every tick
--- instead of once per entry. This sits below the hide branch and above the
--- restore-marker early return, so a departure always clears it even when the
--- restore marker is still valid.
-marker_remove(APPLY_MARKER)
-LOG_STATE.token_clear()
+__RESTORE_BODY__
 
--- Creative restore is one-shot per visit too. Without this guard the module's
--- trigger re-arms every 2 s and re-issues every direct unlock forever.
-if marker_valid(MARKER, SIG, MARKER_AGE) then
-    pcall(watch_repeat, watch_ctx)
-    pcall(gate_log, sid, "creative", via_for(sid_num), "present", #ITEMS, 0, {
-        "reason=marker_valid",
-        transfering_tag,
-    })
-    return
-end
+-- Standalone entry point retained for the shared creative body; the live
+-- creative restore runs through the event path and the apply heartbeat.
+LOG_STATE.restore_body("heartbeat")
 
-local okc = 0
-local never_skipped = 0
-for i = 1, #ITEMS do
-    local g = ITEMS[i]
-    if never[g] then
-        -- Creative force-unlocks everything else; a never-unlock item is held
-        -- locked for the player and relocked after the pass.
-        never_skipped = never_skipped + 1
-    else
-        local ok, err = unlock_if_locked(g)
-        if ok then okc = okc + 1 else note_fail(g, err) end
-    end
-end
-
--- Never-unlock items stay locked for the current participant even in creative.
--- Locked is participant-scoped, so an AI participant keeps its own state.
-for i = 1, #NEVER_UNLOCK do
-    local ok, err = pcall(ts.Unlock.SetRelockNet, NEVER_UNLOCK[i])
-    if not ok then note_fail(NEVER_UNLOCK[i], "never_unlock:" .. tostring(err)) end
-end
-
--- Custom-session content never appears in creative in a vanilla or unknown
--- session either. Inside another registered session the hide-set branch above
--- already relocked it, because HIDE_SETS includes every other session's content.
-for i = 1, #CONTENT_ITEMS do
-    local ok, err = pcall(ts.Unlock.SetRelockNet, CONTENT_ITEMS[i])
-    if not ok then note_fail(CONTENT_ITEMS[i], "content_relock:" .. tostring(err)) end
-end
-
-pcall(watch_write, watch_ctx, "restore:post", nil, nil, watch_pairs)
-
--- Written only when every item succeeded, so a partial restore is retried.
-if okc + never_skipped == #ITEMS and #fails == 0 then
-    local now = marker_now()
-    if now then marker_write(MARKER, SIG, now) end
-end
-
--- Diagnostics last (addendum §7.3): travelling read after the core pass.
-transfering_tag = watch_transfering_tag()
-
-pcall(gate_log, sid, "creative", via_for(sid_num), "absent", #ITEMS, okc, {
-    "skipped=" .. tostring(never_skipped),
-    transfering_tag,
-})
 '''
 
 APPLY_LUA = r'''-- Generated by Session Based Regions emit.py. Do not hand edit.
@@ -3495,7 +3457,6 @@ __LOG__
 LOG_STATE.thresholds = {
 __THRESHOLDS__
 }
-LOG_STATE.settle_flag = __SETTLE_FLAG__
 
 __RESTORE_BODY__
 
@@ -3547,32 +3508,46 @@ if not sid_num then return end
 -- requires the entered-token below — never session_guid() alone.
 if not HIDE_SETS[sid_num] then
     LOG_STATE.token_clear()
-    -- Heartbeat (brief 2026-12-15T013000 NW-return): the per-host
-    -- restore trigger's saved state can stick across a load (zero
-    -- New World restore lines all session in save A). This timer
-    -- apply fires in every session and is proven alive, so when it
-    -- finds itself in a HOST session with the hide in effect, it
-    -- runs the restore decision itself: replay this save's record
-    -- (+earned) read-before-write, pending/give-up latch, logged
-    -- via=heartbeat. Harmless-side note: if the session read lies
-    -- host while inside an Enclave, host items briefly unlock and
-    -- the 10 s rehide watch re-hides them — never the reverse.
-    -- Guards (all must hold): snapshot exists for this save, hide
-    -- sentinels locked (hide applied), no valid restore marker.
-    do
-        local _hstate, _hsnap = snapshot_state()
-        local _hide_in_effect = false
-        if _hstate == "exists" then
-            _hide_in_effect = not sentinel_unlocked()
-        end
-        local _sig = marker_sig_of(#ITEMS)
-        if _hstate == "exists" and _hide_in_effect
-                and not marker_valid(MARKER, _sig, MARKER_AGE) then
-            -- ONE restore routine (shared body above): same code,
-            -- same writes as the named restore — including the
-            -- Enclave-content relock the partial copy missed.
-            LOG_STATE.restore_body("heartbeat")
-            return
+    -- Marker housekeeping moved to the host heartbeat: a host pass
+    -- invalidates the Enclave apply marker even when no restore runs
+    -- (the retired restore trigger used to clear it on every host arrival).
+    marker_remove(APPLY_MARKER)
+    -- Heartbeat backup (2026-12-15 owner decision): the event callback is
+    -- the primary restore path and the old per-host restore triggers are
+    -- retired. This timer apply still fires in every session and is proven
+    -- alive, so in a HOST session it runs the one shared restore routine
+    -- itself, logging via=heartbeat. Both modes use the same routine:
+    -- creative mode takes its creative branch.
+    if sid_num ~= 180039 then
+        local _cok, _is_creative = pcall(function()
+            return ts.GameSetup.GetIsCreativeMode()
+        end)
+        local _sig = "sbr_restore|" .. tostring(#ITEMS) .. "|"
+            .. participant_key()
+        if _cok and _is_creative == true then
+            local _csig = "sbr_restore_creative|" .. tostring(#ITEMS)
+                .. "|" .. participant_key()
+            if not marker_valid(MARKER_CREATIVE, _csig, MARKER_AGE) then
+                LOG_STATE.restore_body("heartbeat")
+                return
+            end
+        else
+            local _hstate, _hsnap = snapshot_state()
+            local _hide_in_effect = false
+            if _hstate == "exists" then
+                _hide_in_effect = not sentinel_unlocked()
+            end
+            -- The heartbeat also does the settle/verify re-check: a
+            -- pending snapshot after the first event pass keeps the
+            -- restore marker open, so the next tick must verify and latch.
+            local _pending_verify = _hstate == "exists" and _hsnap ~= nil
+                and _hsnap.pending == true
+            if _hstate == "exists"
+                    and (_hide_in_effect or _pending_verify)
+                    and not marker_valid(MARKER, _sig, MARKER_AGE) then
+                LOG_STATE.restore_body("heartbeat")
+                return
+            end
         end
     end
     pcall(gate_log, sid, "apply", "host_guard", "absent", 0, 0, {
@@ -4762,7 +4737,8 @@ def render_log(ident: str, named: list, known: list[dict],
                build: str = MOD_VERSION, session_count: int = 0,
                registry_hash: str = "",
                fp_levels: tuple[int, ...] = SNAPSHOT_FP_LEVELS_FALLBACK,
-               rehide_watch: list[str] | tuple[str, ...] = ()) -> str:
+               rehide_watch: list[str] | tuple[str, ...] = (),
+               paths: str = "event,heartbeat") -> str:
     named_lua = ", ".join(str(g) for g in named)
     helpers = (
         SNAPSHOT_LUA_HELPERS
@@ -4803,6 +4779,7 @@ def render_log(ident: str, named: list, known: list[dict],
         .replace("__BUILD__", lua_string(build))
         .replace("__SESSIONS__", str(session_count))
         .replace("__REGISTRY__", lua_string(registry_hash))
+        .replace("__PATHS__", paths)
         .replace("__SNAPSHOT_PATTERN__", snapshot_header_pattern())
     )
     return early + body + late
@@ -4881,32 +4858,15 @@ def _slot_order(vanilla_sessions: list[dict],
                 sessions: list) -> list[tuple[str, str]]:
     """(allocation key, trigger name) in emission order.
 
-    The shared machinery comes first and is allocated inside SBR's reserved
-    block. One apply trigger, one hide trigger and one entry apply trigger per
-    real session come last, each allocated inside that session's own
-    `guid_range`, never from the block. The scripts are generic; the session
-    name is only in the trigger's display Name. Apply precedes hide, and hide
-    precedes entry apply, so every already-recorded GUID keeps its number and a
-    new trigger gets the next free one.
+    The retired host restore, creative restore, generic restore and settle
+    triggers are gone from the live set (their GUIDs stay recorded as retired
+    allocations so first-fit can never hand them out again). Only one apply, one
+    hide and one entry apply trigger per real session remain, each allocated
+    inside that session's own `guid_range`, never from the shared block. Apply
+    precedes hide, and hide precedes entry apply, so every already-recorded GUID
+    keeps its number and a new trigger gets the next free one.
     """
     slots: list[tuple[str, str]] = []
-    for entry in vanilla_sessions:
-        slots.append((
-            f"vanilla_restore:{entry['guid']}",
-            f"Restore Session Based Regions in {entry['name']}",
-        ))
-    for entry in vanilla_sessions:
-        slots.append((
-            f"vanilla_restore_creative:{entry['guid']}",
-            f"Restore Session Based Regions in creative ({entry['name']})",
-        ))
-    slots.extend([
-        ("generic_restore", "Restore Session Based Regions in any other session"),
-        ("generic_restore_creative", "Restore Session Based Regions in any other session (creative)"),
-        ("settle_flag", "Session Based Regions settle flag"),
-        ("settle_restore", "Settle Session Based Regions after the arrival delay"),
-        ("settle_restore_creative", "Settle Session Based Regions after the arrival delay (creative)"),
-    ])
     for session in sessions:
         slots.append((
             f"apply:{session.session_guid}",
@@ -4923,7 +4883,6 @@ def _slot_order(vanilla_sessions: list[dict],
             f"Apply Session Based Regions content on entry in {session.session_name}",
         ))
     return slots
-
 
 def allocate(registry: dict, vanilla_sessions: list[dict],
              vanilla_guids: set[str], sessions: list | None = None
@@ -5405,8 +5364,7 @@ def plan_emission(registry: dict, policy: "generate.Policy",
     expected_always = {
         s.session_guid: len(always_sets[s.session_guid]) for s in selected}
 
-    restore_watch = WATCH_LUA + WATCH_RESTORE_LUA.replace(
-        "__WATCH_FLAG__", str(allocation["settle_flag"]))
+    restore_watch = WATCH_LUA + WATCH_RESTORE_LUA
     restore = RESTORE_LUA
     restore = restore.replace("__HIDE_SETS__", hide_sets_lua)
     restore = restore.replace("__ITEMS__", lua_item_lines(restore_items))
@@ -5415,7 +5373,6 @@ def plan_emission(registry: dict, policy: "generate.Policy",
     restore = restore.replace("__ALWAYS__", lua_item_lines(always))
     restore = restore.replace("__THRESHOLDS__", restore_thresholds_lua)
     restore = restore.replace("__RESTORE_BODY__", RESTORE_BODY_LUA)
-    restore = restore.replace("__SETTLE_FLAG__", str(allocation["settle_flag"]))
     restore = restore.replace("__SENTINELS__", sentinels_lua)
     restore = restore.replace("__DEFAULT_UNLOCKED__", default_unlocked_lua)
     restore = restore.replace("__MARKER__", RESTORE_MARKER)
@@ -5434,7 +5391,9 @@ def plan_emission(registry: dict, policy: "generate.Policy",
     creative = creative.replace("__CONTENT__", lua_item_lines(content_union))
     creative = creative.replace("__ALWAYS__", lua_item_lines(always))
     creative = creative.replace("__MARKER__", CREATIVE_MARKER)
+    creative = creative.replace("__MARKER_CREATIVE__", CREATIVE_MARKER)
     creative = creative.replace("__APPLY_MARKER__", APPLY_MARKER)
+    creative = creative.replace("__RESTORE_BODY__", RESTORE_BODY_LUA)
     creative = creative.replace("__LOG__", render_log(
         f"{SCRIPT_STEM}_restore_creative", vanilla_named, known,
         MOD_VERSION, session_count, digest, fp_levels, ())
@@ -5464,7 +5423,6 @@ def plan_emission(registry: dict, policy: "generate.Policy",
     apply = apply.replace("__APPLY_MARKER__", APPLY_MARKER)
     apply = apply.replace("__RESTORE_BODY__", RESTORE_BODY_LUA)
     apply = apply.replace("__THRESHOLDS__", restore_thresholds_lua)
-    apply = apply.replace("__SETTLE_FLAG__", str(allocation["settle_flag"]))
     apply = apply.replace("__LOG__", render_log(
         f"{SCRIPT_STEM}_apply", vanilla_named, known,
         MOD_VERSION, session_count, digest, fp_levels, rehide_watch)
@@ -5510,59 +5468,20 @@ def plan_emission(registry: dict, policy: "generate.Policy",
     outputs[f"data/script/{SCRIPT_STEM}_entered.lua"] = entered
 
     # ---------------------------------------------------------------- XML --
-    # Each real session's apply and hide triggers are emitted here by SBR
-    # itself; the apply trigger runs this package's data/script/sbr_apply.lua,
-    # the hide trigger runs data/script/sbr_restore.lua.
+    # Each real session's apply, hide and entry apply triggers are emitted
+    # here by SBR itself; all run this package's data/script/sbr_apply.lua.
     trigger_chunks: list[str] = []
-    for entry in vanilla_sessions:
-        trigger_chunks.append(SESSION_ACTIVE_TRIGGER.format(
-            guid=allocation[f"vanilla_restore:{entry['guid']}"],
-            name=f"Restore Session Based Regions in {entry['name']}",
-            session=entry["guid"],
-            script=f"{SCRIPT_STEM}_restore.lua",
-            entered_action="",
-            subs=SUB_NOT_CREATIVE,
-        ))
-    for entry in vanilla_sessions:
-        trigger_chunks.append(SESSION_ACTIVE_TRIGGER.format(
-            guid=allocation[f"vanilla_restore_creative:{entry['guid']}"],
-            name=f"Restore Session Based Regions in creative ({entry['name']})",
-            session=entry["guid"],
-            script=f"{SCRIPT_STEM}_restore_creative.lua",
-            entered_action="",
-            subs=SUB_CREATIVE,
-        ))
-    trigger_chunks.append(FLAG_ASSET.format(
-        guid=allocation["settle_flag"],
-        name="Session Based Regions settle flag",
-    ))
-    # The generic path names one stable real session as the blacklist anchor.
-    # The restore script also checks every session, so a second real session is
-    # still handled correctly; its own apply trigger covers a direct load. The
-    # anchor is pinned by GUID, never by fragment merge order.
-    anchor = anchor_session(real)
-    trigger_chunks.append(GENERIC_TRIGGER.format(
-        guid=allocation["generic_restore"],
-        name="Restore Session Based Regions in any other session",
-        hide_session=anchor,
-        script=f"{SCRIPT_STEM}_restore.lua",
-        settle_flag=allocation["settle_flag"],
-        delay=500,
-        subs=SUB_NOT_CREATIVE,
-    ))
-    trigger_chunks.append(GENERIC_TRIGGER.format(
-        guid=allocation["generic_restore_creative"],
-        name="Restore Session Based Regions in any other session (creative)",
-        hide_session=anchor,
-        script=f"{SCRIPT_STEM}_restore_creative.lua",
-        settle_flag=allocation["settle_flag"],
-        delay=500,
-        subs=SUB_CREATIVE,
-    ))
+    # The per-host restore triggers (Old World 2001229960, New World
+    # 2001229961, Enbesa 2001229962, Arctic 2001229963, Cape Trelawney
+    # 2001229964), their five creative twins (2001229965-2001229969), the
+    # generic pair (2001229970/2001229971) and the settle flag/triggers
+    # (2001229972-2001229974) are retired. Restore is event-primary with the
+    # timer-apply heartbeat as backup; their GUIDs are recorded as retired
+    # allocations in the registry so first-fit never reuses them.
     # Part A save-ID flags (forge's block, Scratch/sbr_saveid_flags/):
     # 16 invisible FeatureUnlock assets, verbatim copies of the settle
-    # flag, anchored on Player has 10 000 Asset (133179). Registered as
-    # saveid_flag:01..16. In NO hide set, NEVER_UNLOCK, CONTENT_ITEMS
+    # flag's shape, anchored on Player has 10 000 Asset (133179). Registered
+    # as saveid_flag:01..16. In NO hide set, NEVER_UNLOCK, CONTENT_ITEMS
     # or ALWAYS set -- any relock rewrites the save's ID.
     for _i, _fguid in enumerate(SAVEID_FLAG_GUIDS, start=1):
         trigger_chunks.append(SAVEID_FLAG_TRIGGER.format(
@@ -5573,20 +5492,6 @@ def plan_emission(registry: dict, policy: "generate.Policy",
     trigger_chunks.append(SAVEID_FLAG_TRIGGER.format(
         guid=SAVEID_CHECK_GUID,
         name="Session Based Regions save id check",
-    ))
-    trigger_chunks.append(SETTLE_TRIGGER.format(
-        guid=allocation["settle_restore"],
-        name="Settle Session Based Regions after the arrival delay",
-        flag=allocation["settle_flag"],
-        script=f"{SCRIPT_STEM}_restore.lua",
-        subs=settle_subs(False, anchor),
-    ))
-    trigger_chunks.append(SETTLE_TRIGGER.format(
-        guid=allocation["settle_restore_creative"],
-        name="Settle Session Based Regions after the arrival delay (creative)",
-        flag=allocation["settle_flag"],
-        script=f"{SCRIPT_STEM}_restore_creative.lua",
-        subs=settle_subs(True, anchor),
     ))
     # One apply trigger per real session. The trigger's primary condition is a
     # 2 s ConditionTimer, not ConditionActiveSession: a direct save load into a

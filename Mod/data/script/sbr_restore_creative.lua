@@ -320,6 +320,7 @@ local ALWAYS_UNLOCKED = {
 }
 
 local MARKER = "logs/sbr_restore_creative.restore"
+local MARKER_CREATIVE = "logs/sbr_restore_creative.restore"
 
 local APPLY_MARKER = "logs/sbr_apply.restore"
 
@@ -902,7 +903,7 @@ local KNOWN_SESSIONS = {
 -- emit time; SESSION_COUNT is the number of real sessions in the build.
 local BUILD = "0.1.0"
 local SESSION_COUNT = 2
-local REGISTRY_HASH = "37c9526c"
+local REGISTRY_HASH = "44b7f790"
 
 -- fails/note_fail and marker_exists moved up into the snapshot helpers
 -- (before LOG_LUA); see SNAPSHOT_LUA_HELPERS. Do not redeclare them here.
@@ -1200,6 +1201,8 @@ LOG_STATE.native_probe = function()
                             local _P = _G.__sbr_native_probe
                             if _P and type(_P.restore) == "function" then
                                 pcall(_P.restore, "event")
+                            elseif type(LOG_STATE.restore_body) == "function" then
+                                pcall(LOG_STATE.restore_body, "event")
                             end
                         end
                     else
@@ -1796,6 +1799,7 @@ local function startup_log()
         "build=" .. BUILD,
         "sessions=" .. tostring(SESSION_COUNT),
         "registry=" .. REGISTRY_HASH,
+        "paths=event,heartbeat",
     }, " | ")
     log_rotate()
     local wrote = false
@@ -2306,8 +2310,7 @@ local function watch_restore(mode, items, never, content)
     local sid = session_guid()
     local ctx = watch_context(sid, mode)
     if not ctx then return end
-    local ok, flag = pcall(watch_unlock, 2001229972)
-    local extra = " | settle_flag=" .. watch_value(ok, flag)
+    local extra = ""
     if watch_due(ctx, "restore:pre") then
         local plan = {items={}, never=never, content={}}
         for _, g in ipairs(items) do plan.items[g] = true end
@@ -2316,28 +2319,12 @@ local function watch_restore(mode, items, never, content)
             return watch_route(plan, mode, g, good, trigger)
         end)
     end
-    -- Arrival settle fires once: at most one watch block per arrival, written
-    -- only when the flag state changed since the last block this visit. The
-    -- live settle flood came from the generic restore re-unlocking the flag
-    -- on every 2 s reset; the watch copy mirrors that one observation.
-    if ok and (flag == true or flag == 1) then
-        if ctx.settle_seen ~= true then
-            ctx.settle_seen = true -- set before the call (addendum §7.2)
-            pcall(watch_write, ctx, "restore:settle", extra .. " | source=flag")
-        end
-        ctx.pending = false
-    end
     return ctx
 end
 
 local function watch_repeat(ctx)
-    -- Same one-per-arrival rule as the flag path above: the pending repeat
-    -- logs once, then the arrival is settled. The 10 s gate is belt and the
-    -- settle_seen flag is braces.
-    if ctx and ctx.pending and ctx.settle_seen ~= true and watch_due(ctx, "restore:settle") then
-        ctx.settle_seen = true -- set before the call (addendum §7.2)
-        pcall(watch_write, ctx, "restore:settle", " | source=first-marker-repeat")
-    end
+    -- The settle re-check now rides the heartbeat retry, not the retired
+    -- settle trigger/flag. A pending repeat still clears the pending flag.
     if ctx then ctx.pending = false end
 end
 
@@ -2352,14 +2339,6 @@ do
     local _sid, _sid_num = session_guid()
     if _sid_num == 180039 then return end
 end
-local _, watch_ctx = pcall(watch_restore, "creative", ITEMS, never, CONTENT_ITEMS)
-local transfering_tag = "transfering=deferred" -- read after the core pass
-
-for i = 1, #ALWAYS_UNLOCKED do
-    local ok, err = unlock_if_locked(ALWAYS_UNLOCKED[i])
-    if not ok then note_fail(ALWAYS_UNLOCKED[i], "keep_unlocked:" .. tostring(err)) end
-end
-
 local sid, sid_num = session_guid()
 local hide_items = sid_num and HIDE_SETS[sid_num]
 
@@ -2373,6 +2352,102 @@ if hide_items then
     return
 end
 
+do
+    local function restore_decision_body(via_override)
+    local watch_ctx = watch_ctx
+    local watch_pairs = watch_pairs or {}
+    local transfering_tag = transfering_tag or "transfering=deferred"
+    local RESTORE_THRESHOLDS = RESTORE_THRESHOLDS or LOG_STATE.thresholds or {}
+    -- Canonical restore/creative marker signatures: fixed script prefix so the
+    -- apply event/heartbeat path and the standalone restore scripts agree on
+    -- the same marker (IDENT would make an apply-written marker unreadable
+    -- from the restore script).
+    local SIG = "sbr_restore|" .. tostring(#ITEMS) .. "|" .. participant_key()
+    local SIG_CREATIVE = "sbr_restore_creative|" .. tostring(#ITEMS)
+        .. "|" .. participant_key()
+    local never = never or NEVER_UNLOCK_LOOKUP
+    local CONTENT_ITEMS = CONTENT_ITEMS or CONTENT_ITEMS_APPLY
+    local NEVER_UNLOCK = NEVER_UNLOCK or NEVER_UNLOCK_APPLY
+    local sid, sid_num = session_guid()
+    local via_path = via_override
+    if via_path ~= "event" and via_path ~= "heartbeat" then
+        via_path = "heartbeat"
+    end
+    -- Creative restore lives in this one shared routine now. The event
+    -- callback (OnSessionEnter) and the apply heartbeat both call it in a
+    -- host; the old per-host creative triggers are retired.
+    local _cvok, _creative = pcall(function() return ts.GameSetup.GetIsCreativeMode() end)
+    if _cvok and _creative == true then
+        if sid_num == 180039 then return end
+        if sid_num and HIDE_SETS[sid_num] then return end
+        local cwatch_ctx = nil
+        if type(watch_restore) == "function" then
+            local _, _ctx = pcall(watch_restore, "creative", ITEMS, never, CONTENT_ITEMS)
+            cwatch_ctx = _ctx
+        end
+        marker_remove(APPLY_MARKER)
+        LOG_STATE.token_clear()
+        if marker_valid(MARKER_CREATIVE, SIG_CREATIVE, MARKER_AGE) then
+            if type(watch_repeat) == "function" then pcall(watch_repeat, cwatch_ctx) end
+            pcall(gate_log, sid, "creative", via_path, "present", #ITEMS, 0, {
+                "reason=marker_valid",
+                "path=" .. via_path,
+                transfering_tag,
+            })
+            return
+        end
+        for i = 1, #ALWAYS_UNLOCKED do
+            local ok, err = unlock_if_locked(ALWAYS_UNLOCKED[i])
+            if not ok then note_fail(ALWAYS_UNLOCKED[i], "keep_unlocked:" .. tostring(err)) end
+        end
+        local okc = 0
+        local never_skipped = 0
+        for i = 1, #ITEMS do
+            local g = ITEMS[i]
+            if never[g] then
+                never_skipped = never_skipped + 1
+            else
+                local ok, err = unlock_if_locked(g)
+                if ok then okc = okc + 1 else note_fail(g, err) end
+            end
+        end
+        -- Never-unlock items stay locked for the current participant even in
+        -- creative, and custom-session content is relocked outside its session.
+        for i = 1, #NEVER_UNLOCK do
+            local ok, err = pcall(ts.Unlock.SetRelockNet, NEVER_UNLOCK[i])
+            if not ok then note_fail(NEVER_UNLOCK[i], "never_unlock:" .. tostring(err)) end
+        end
+        for i = 1, #CONTENT_ITEMS do
+            local ok, err = pcall(ts.Unlock.SetRelockNet, CONTENT_ITEMS[i])
+            if not ok then note_fail(CONTENT_ITEMS[i], "content_relock:" .. tostring(err)) end
+        end
+        if type(watch_write) == "function" then
+            pcall(watch_write, cwatch_ctx, "restore:post", nil, nil, watch_pairs)
+        end
+        if okc + never_skipped == #ITEMS and #fails == 0 then
+            local now = marker_now()
+            if now then marker_write(MARKER_CREATIVE, SIG_CREATIVE, now) end
+        end
+        if type(watch_transfering_tag) == "function" then
+            local wok, wtag = pcall(watch_transfering_tag)
+            if wok and wtag then transfering_tag = wtag end
+        end
+        pcall(gate_log, sid, "creative", via_path, "absent", #ITEMS, okc, {
+            "skipped=" .. tostring(never_skipped),
+            "path=" .. via_path,
+            transfering_tag,
+        })
+        return
+    end
+for i = 1, #ALWAYS_UNLOCKED do
+    local ok, err = unlock_if_locked(ALWAYS_UNLOCKED[i])
+    if not ok then note_fail(ALWAYS_UNLOCKED[i], "keep_unlocked:" .. tostring(err)) end
+end
+
+-- The client that runs ActionExecuteScript answers for its own session. If the
+-- API is unavailable this stays nil and the script takes the restore path; the
+-- hide trigger still re-locks the session every 2 s.
+
 -- Only a run that leaves the session invalidates the apply marker. The hide
 -- branch above returns first, so the 2 s hide re-fire inside the session can
 -- never clear it; otherwise the apply trigger redoes its full pass every tick
@@ -2382,15 +2457,326 @@ end
 marker_remove(APPLY_MARKER)
 LOG_STATE.token_clear()
 
--- Creative restore is one-shot per visit too. Without this guard the module's
--- trigger re-arms every 2 s and re-issues every direct unlock forever.
 if marker_valid(MARKER, SIG, MARKER_AGE) then
-    pcall(watch_repeat, watch_ctx)
-    pcall(gate_log, sid, "creative", via_for(sid_num), "present", #ITEMS, 0, {
-        "reason=marker_valid",
-        transfering_tag,
-    })
+    local _apply_live = marker_exists(APPLY_MARKER)
+    if _apply_live then
+        LOG_STATE.apply_live = true
+        marker_remove(MARKER)
+    else
+        pcall(watch_repeat, watch_ctx)
+        -- Req 3: one logged line per trip for this early return.
+        pcall(gate_log, sid, "restore", via_path, "present", #ITEMS, 0, {
+            "reason=marker_valid",
+            "snapshot=none",
+            transfering_tag,
+        })
+        return
+    end
+end
+
+-- Entry snapshot, when present, is the authority: unlock exactly the
+-- recorded GUIDs (minus never/content). Trigger re-registration below is
+-- kept for items the snapshot does not cover and for triggers that have
+-- not fired yet. With no snapshot, the old behaviour plus the max-ever
+-- catch-up below applies. Success counters feed the new log keys; the
+-- flat ok= count is kept only for the marker latch test.
+-- Cold-restart deferral verdict (brief fix 2; restore-only helper —
+-- sbr_apply.lua is at Lua's 200-main-local limit and cannot take
+-- another top-level helper): "ok" replay as designed; "defer" an
+-- identity input this pass cannot trust yet (a recorded max-ever
+-- level reads 0/absent, or the economy has not answered): take NO
+-- fallback and NO replay this pass, the file stays; "foreign"
+-- genuinely shrank with loaded values: another save's record.
+local function snapshot_defer_verdict(dsnap, current)
+    if not dsnap or not dsnap.fp then return "ok" end
+    local any_answered = false
+    for _lvl in pairs(current or {}) do any_answered = true break end
+    if not any_answered then return "defer" end
+    for lvl, cnt in pairs(dsnap.fp) do
+        local now = current[lvl]
+        if now == nil or now == 0 then
+            if cnt and cnt > 0 then return "defer" end
+        end
+    end
+    if snapshot_fp_shrunk(dsnap.fp, current) then return "foreign" end
+    return "ok"
+end
+
+-- The stale guard above already archived this save's aborted file
+-- before any write; snap_stale forces the fallback path here. The
+-- max-ever shrink check (§5 step 3) runs next: a current count lower
+-- than recorded means this file belongs to a different save -- ignore
+-- it, take the fallback, and never use, delete or overwrite it.
+local snap_state, snap = snapshot_state()
+if snap_stale then snap_state, snap = "none", nil end
+local snap_shrunk = false
+local snap_deferred = false
+if snap then
+    -- Brief fix 2/3 (cold restart): the token already matched this
+    -- save (same saveid/seed/company). A shrink verdict on unloaded
+    -- values (0/absent) must DEFER, never consume the departure as
+    -- snapshot=none while this save's file exists. A genuine shrink
+    -- on loaded values is still foreign. Every rejection logs why.
+    local _verdict = snapshot_defer_verdict(snap, snapshot_fp_levels())
+    if _verdict == "defer" then
+        snap_deferred = true
+        note_probe("snapshot", "snapshot_rejected:cold_restart_unloaded_deferred")
+    elseif _verdict == "foreign" then
+        snap_shrunk = true
+        snap_state, snap = "none", nil
+        note_probe("snapshot", "snapshot_rejected:maxever_shrunk")
+    end
+end
+-- Fix #6 (registry/build change mid-trip, owner's case): compare the
+-- header registry hash before using the file. Fingerprint already
+-- matched (same save ID), so this is still this save's record:
+-- replay only GUIDs in the CURRENT ITEMS (the record wins for what
+-- it holds); items newer than the record are not in snap_lookup and
+-- take only catch-up/trigger paths below -- never blind-unlocked.
+local registry_changed = false
+if snap then
+    local verdict = snapshot_registry_verdict(snap)
+    if verdict == "changed" then
+        registry_changed = true
+        note_probe("snapshot", "registry_changed")
+    elseif verdict == "foreign" then
+        snap_state, snap = "none", nil
+        note_probe("snapshot", "snapshot_rejected:registry_foreign")
+    end
+end
+-- A foreign fingerprint held by this save's own token happens only on a
+-- header/path collision; snapshot_read already refused it. Nothing more
+-- to do here: foreign files are kept, never used, never deleted.
+-- Leftover verification from a previous arrival (cleanup §2): if this
+-- save's file still exists and was NOT just consumed above, verify it
+-- now (this arrival is a later pass). A file this pass just replayed
+-- is verified next arrival instead -- never in the writing pass.
+-- Brief fix 3 (verify ordering): this runs BEFORE any relock of this
+-- pass, so its reads see host state, never an Enclave after the hide
+-- set. The host-arrival pass is a later pass by construction. The
+-- burst guard below (one verify per arrival) plus the 60 s gate_log
+-- dedupe on the identical line (failed= is part of the key) stop the
+-- same-second multi-pass bursts; the count also rides in the line.
+local verify_n, verify_missing, verify_names = 0, 0, {}
+local verify_stamp = write_path("logs/sbr_verify.stamp")
+local verify_now = marker_now() or 0
+local verify_done_this_tick = false
+do
+    local vf = io_open_any(verify_stamp, "r")
+    if vf then
+        local vok, vdata = pcall(function() return vf:read("*a") end)
+        pcall(function() vf:close() end)
+        if vok and type(vdata) == "string" then
+            local vlast = tonumber(vdata:match("^%s*(%-?%d+)"))
+            if vlast and verify_now - vlast >= 0 and verify_now - vlast < 10 then
+                verify_done_this_tick = true
+            end
+        end
+    end
+end
+local function verify_stamp_write()
+    if LOG_STATE.no_write then return end
+    pcall(function()
+        local out = io.open(verify_stamp, "w")
+        if out then out:write(tostring(verify_now) .. "\n") out:close() end
+    end)
+end
+-- Host-arrival verification of a PENDING snapshot (brief fix 3, fix #4
+-- guard): the previous pass replayed it and set pending=1. Read every
+-- written GUID back NOW, before any relock of this pass (host state
+-- only). Fix #4 (same departure keeps the file): "verified" means
+-- every written GUID above reads back unlocked, including the
+-- sentinels -- but on a same-departure second pass the game sets the
+-- sentinel unlocked (host state) while the file is still the record
+-- of THIS departure. A pass that reads the sentinel unlocked while
+-- the snapshot's own session is an Enclave we just left and the file
+-- is pending is still THIS departure's second pass, not a new
+-- arrival's verify: keep the file, do not latch, do not replay again
+-- (snap_consumed; the verify retries already covered the missing).
+-- Only a verify where the sentinels read locked (the stay inside
+-- pattern, or a later arrival after a fresh hide application) may
+-- delete the file and latch. Still missing -> retries issued above,
+-- pending stays, marker stays open.
+-- WHY no-delete on same-departure: snapshot_verify_pass deletes the
+-- file on success (clear pending, snapshot_remove). Before the
+-- hotfix a pending file was only verified on the NEXT arrival, so a
+-- same-departure second pass always found it pending and kept it.
+-- The host-arrival verify below runs in-pass on the very next pass:
+-- the writes land immediately, every GUID reads back unlocked, and
+-- the verify deletes the record the leg (and a game reload) still
+-- needs. So the same-departure branch reads and retries only.
+local function verify_retry_only_no_delete(key, skip)
+    -- Read + retry without the verify pass's delete-on-success.
+    local vsnap = snapshot_read(key, snapshot_fingerprint())
+    if not vsnap then return 0, 0, {} end
+    local replay = {}
+    for i = 1, #vsnap.guids do replay[#replay + 1] = vsnap.guids[i] end
+    for i = 1, #(vsnap.earned or {}) do replay[#replay + 1] = vsnap.earned[i] end
+    local verified, still = 0, {}
+    for i = 1, #replay do
+        local g = replay[i]
+        if not (skip and skip(g)) then
+            local ok, v = pcall(function() return ts.Unlock.GetIsUnlocked(g) end)
+            if ok and (v == true or v == 1) then verified = verified + 1
+            else still[#still + 1] = g end
+        end
+    end
+    if #still > 0 then
+        local tries = vsnap.tries or 0
+        if tries < 3 then
+            for i = 1, #still do
+                local ok, err = unlock_if_locked(still[i])
+                if not ok then note_fail(still[i], "verify_retry:" .. tostring(err)) end
+            end
+            snapshot_write_tries(key, tries + 1)
+        end
+    end
+    local names = {}
+    for i = 1, math.min(#still, 10) do names[#names + 1] = tostring(still[i]) end
+    return verified, #still, names
+end
+local snap_consumed = false
+-- Brief fix 2 (cold restart deferral): this pass cannot trust the
+-- identity values yet (max-ever levels read 0/absent, or the economy
+-- has not answered). Take NO fallback and NO replay this pass; the
+-- marker stays absent so the 2 s re-fire retries once loaded. The
+-- file is never archived, consumed or fallen-back past while this
+-- save's own token exists. Logged every pass (deduped 60 s).
+if snap_deferred then
+    local _extra = {
+        "snapshot=deferred",
+        "recorded=0",
+        "unlocked=0",
+        "catchup=0",
+        "fallback=0",
+        "skipped=0",
+        "verified=0",
+        "missing=0",
+    }
+    _extra[#_extra + 1] = transfering_tag
+    pcall(gate_log, sid, "restore", via_path, "absent", #ITEMS, 0, _extra)
     return
+end
+-- The pending branch ignores the stamp: host arrival is the trigger,
+-- and a verify pass here either latches (quiet return) or deletes
+-- nothing. The stamp still bounds the leftover/apply verify bursts.
+if snap and snap.pending and not snap_stale and not snap_shrunk
+        and not registry_changed then
+    local _vskip = function(g) return never[g] or CONTENT_LOOKUP[g] end
+    local _same_departure = sentinel_unlocked()
+    if _same_departure then
+        -- Fix #4: same-departure pass. Keep the file (no verify-delete).
+        -- When every written GUID reads back unlocked here, this pass
+        -- verified without writing: latch the marker and return
+        -- quietly NOW (the departure pass already did the work and
+        -- logged it; running the item loop again would repeat the
+        -- grants through the trigger/default branches). The file
+        -- stays pending for a reload's next real arrival, which
+        -- re-reads unlocked and re-latches without replaying. While
+        -- anything is still missing, the retries above issued and
+        -- snap_consumed suppresses the replay; marker stays open.
+        verify_n, verify_missing, verify_names =
+            verify_retry_only_no_delete(participant_key(), _vskip)
+        verify_stamp_write()
+        if verify_missing == 0 then
+            local _now = marker_now()
+            if _now then marker_write(MARKER, SIG, _now) end
+            pcall(watch_repeat, watch_ctx)
+            return
+        end
+        snap_consumed = true
+    else
+        -- Req 2 (second-trip loss): a NEW departure (sentinels locked
+        -- by the hide) always replays the record. Verify-only with
+        -- snap_consumed on missing>0 suppressed the whole replay, so
+        -- the departure unlocked nothing and never latched. Retry
+        -- the missing here (read-back, then unlock_if_locked), record
+        -- the verify counts for the line, and FALL THROUGH to the
+        -- replay below — snap_consumed stays false, so record +
+        -- earned_inside unlock again via unlock_if_locked. A fully
+        -- verified new departure still latches and returns quietly.
+        local _retry_n, _retry_m, _retry_names =
+            verify_retry_only_no_delete(participant_key(), _vskip)
+        verify_n, verify_missing, verify_names = _retry_n, _retry_m, _retry_names
+        verify_stamp_write()
+        if verify_missing == 0 then
+            local _now = marker_now()
+            if _now then marker_write(MARKER, SIG, _now) end
+            pcall(watch_repeat, watch_ctx)
+            return
+        end
+        -- Missing still > 0: pending_now (below) keeps the marker
+        -- open this pass; the replay below re-issues the grants
+        -- (read-before-write, so no duplicate notification).
+    end
+elseif not snap and not snap_stale and not snap_shrunk
+        and not verify_done_this_tick then
+    local _vskip = function(g) return never[g] end
+    verify_n, verify_missing, verify_names = snapshot_verify_pass(
+        participant_key(), _vskip)
+    verify_stamp_write()
+end
+local recorded_n = 0
+local unlocked_n = 0
+local catchup_n = 0
+local fallback = (snap_state ~= "exists") and "1" or "0"
+local content_lookup = {}
+for i = 1, #CONTENT_ITEMS do content_lookup[CONTENT_ITEMS[i]] = true end
+local snap_lookup = {}
+local items_now = {}
+for i = 1, #ITEMS do items_now[ITEMS[i]] = true end
+if snap and not snap_consumed then
+    for i = 1, #snap.guids do
+        -- Fix #6: on a changed build, replay only GUIDs the current
+        -- ITEMS still knows; the rest are dropped, never granted.
+        if not registry_changed or items_now[snap.guids[i]] then
+            snap_lookup[snap.guids[i]] = true
+        end
+    end
+    -- Earned inside (Part B): unlocked by game triggers during the
+    -- stay, replayed exactly like recorded items (never/content out).
+    for i = 1, #(snap.earned or {}) do
+        if not registry_changed or items_now[snap.earned[i]] then
+            snap_lookup[snap.earned[i]] = true
+        end
+    end
+end
+
+-- Hotfix §3.3 + fix #11: one pre-pass reads lock state AND trigger
+-- lookup together (read before any write below). Already-unlocked
+-- items need nothing; registering ~1100 triggers per repeat is the
+-- lag. Trigger results are cached for the main loop (no second lookup).
+local locked_now = {}
+local unlocked_now = {}
+local trigger_first = {}
+local triggers = {}
+for i = 1, #ITEMS do
+    local g = ITEMS[i]
+    if never[g] or content_lookup[g] then
+        -- Never/content: relocked after the pass regardless; no read,
+        -- no registration (fix #11 cost).
+    else
+    local ok, v = pcall(function() return ts.Unlock.GetIsUnlocked(g) end)
+    if ok and (v == true or v == 1) then unlocked_now[g] = true end
+    if not never[g] and ok and not (v == true or v == 1) then
+        locked_now[g] = true
+        local tok, t = pcall(ts.ToolOneDataHelper.GetUnlockTriggerForAsset, g)
+        trigger_first[g] = { tok, t }
+        if watch_pairs[g] then
+            pcall(function() watch_pairs[g][1] = watch_value(tok, t) end)
+        end
+        if tok and t and tonumber(t) and tonumber(t) ~= 0 then
+            triggers[tonumber(t)] = true
+        end
+    end
+    end
+end
+
+local reg_ok, reg_err = {}, {}
+for t in pairs(triggers) do
+    local ok, err = pcall(ts.Conditions.RegisterTriggerForCurrentParticipant, t)
+    reg_ok[t] = ok
+    if not ok then reg_err[t] = err end
 end
 
 local okc = 0
@@ -2398,25 +2784,118 @@ local never_skipped = 0
 for i = 1, #ITEMS do
     local g = ITEMS[i]
     if never[g] then
-        -- Creative force-unlocks everything else; a never-unlock item is held
-        -- locked for the player and relocked after the pass.
+        -- Never unlocked for the player: skip the trigger lookup and the
+        -- direct-unlock fallback. It is relocked after the pass.
         never_skipped = never_skipped + 1
     else
-        local ok, err = unlock_if_locked(g)
-        if ok then okc = okc + 1 else note_fail(g, err) end
+        -- Reuse the pre-pass lookup where it ran (locked, non-never);
+        -- unlocked items skip straight to the branches below.
+        local qok, t = true, nil
+        if trigger_first[g] then qok, t = trigger_first[g][1], trigger_first[g][2] end
+        if watch_pairs[g] then
+            pcall(function() watch_pairs[g][2] = watch_value(qok, t) end)
+        end
+        if not qok then
+            -- An exception is NOT "no progression trigger". Never fall through
+            -- to a direct unlock after a failed lookup: that grants an unearned
+            -- item.
+            note_fail(g, "lookup:" .. tostring(t))
+        elseif snap_lookup[g] and not content_lookup[g] then
+            -- Recorded on entry: hand it back directly. A re-registered
+            -- one-shot trigger never refires, and some items (the pump)
+            -- only expose a creative trigger that can never fire here.
+            -- Fix #11: already read unlocked in the pre-pass -- no
+            -- second read, no write (unlock_if_locked would re-read).
+            recorded_n = recorded_n + 1
+            local ok, err = unlocked_now[g] and true or unlock_if_locked(g)
+            if ok then unlocked_n = unlocked_n + 1 okc = okc + 1 else note_fail(g, err) end
+        elseif unlocked_now[g] then
+            -- Already reads unlocked (read before any write): nothing
+            -- to register, nothing to grant. Success without a write.
+            okc = okc + 1
+        elseif t and tonumber(t) and tonumber(t) ~= 0 then
+            local tt = tonumber(t)
+            -- Success is counted only for a trigger this run actually
+            -- registered. A trigger first seen on this second lookup was never
+            -- registered.
+            if reg_ok[tt] == true then
+                okc = okc + 1
+            else
+                note_fail(g, reg_err[tt] or "trigger not registered")
+            end
+        elseif default_unlocked_lookup[g] then
+            -- Fix #18: the no-snapshot fallback may directly unlock
+            -- only default-unlocked items (class a1). Default-locked
+            -- items (e.g. Hacienda (24768)) fall through to locked:
+            -- a snapshot or catch-up row must say they were earned.
+            -- Fix #11: locked_now already read it locked this pass --
+            -- one write, no second read.
+            local ok, err = locked_now[g]
+                and pcall(ts.Unlock.SetUnlockNet, g)
+                or unlock_if_locked(g)
+            if ok then okc = okc + 1 else note_fail(g, err) end
+        else
+            -- Default-locked, no snapshot record, no trigger, no
+            -- catch-up row: stays locked. Counted resolved so the
+            -- marker can still latch (nothing was granted wrongly).
+            okc = okc + 1
+        end
     end
 end
 
--- Never-unlock items stay locked for the current participant even in creative.
--- Locked is participant-scoped, so an AI participant keeps its own state.
+-- Max-ever catch-up for plain PopulationByLevel host items. Covers items
+-- earned while inside, and the no-snapshot fallback. GetMaxReachedPopulationCount
+-- survives a later population fall, unlike the live counter, so an earned
+-- item is handed back even at 60/624. Rows are pre-filtered at build time:
+-- no creative, DLC or extra conditions, never a preview-only item.
+do
+    local level_counts = {}
+    -- Fix #4 companion: a consumed pass (pending snapshot verified
+    -- or retried above, replay suppressed) must not re-run catch-up:
+    -- its rows would re-read locked (the departure writes are still
+    -- landing) and repeat the unlocks the departure pass already
+    -- issued. Catch-up runs on the writing pass and on a genuine
+    -- later arrival (no pending record), never here.
+    for i = 1, #RESTORE_THRESHOLDS do
+        local row = RESTORE_THRESHOLDS[i]
+        if not snap_consumed and not never[row.item] and not content_lookup[row.item] then
+            local cached = level_counts[row.level]
+            if not cached then
+                local ok, v = pcall(function() return ts.Economy.GetMaxReachedPopulationCount(row.level) end)
+                if ok and type(v) == "number" then cached = v else cached = -1 end
+                level_counts[row.level] = cached
+            end
+            if cached >= row.count then
+                local ok, err = unlock_if_locked(row.item)
+                if ok then catchup_n = catchup_n + 1 else note_fail(row.item, "catchup_unlock:" .. tostring(err)) end
+            end
+        end
+    end
+end
+
+-- Verification deferred to the NEXT pass that runs anyway (cleanup
+-- brief 170000): this pass never reads back what it just wrote -- those
+-- same-pass reads were stale and logged ~200 false missing= entries.
+-- The next apply, or the next restore arrival, runs snapshot_verify_pass
+-- (defined with the snapshot helpers): all true -> delete + verified=<n>;
+-- else retry missing up to 3 arrivals, missing=<count> + at most 10
+-- names. This restore pass only replays (recorded=/unlocked= above).
+local verified_n = 0
+local missing_n = 0
+local missing_names = {}
+-- Whether the snapshot was used this pass, for the log line.
+local snap_present = snap ~= nil
+
+-- Never-unlock items are held locked for the current participant. Locked is
+-- participant-scoped, so an AI participant keeps its own unlocked state.
 for i = 1, #NEVER_UNLOCK do
     local ok, err = pcall(ts.Unlock.SetRelockNet, NEVER_UNLOCK[i])
     if not ok then note_fail(NEVER_UNLOCK[i], "never_unlock:" .. tostring(err)) end
 end
 
--- Custom-session content never appears in creative in a vanilla or unknown
--- session either. Inside another registered session the hide-set branch above
--- already relocked it, because HIDE_SETS includes every other session's content.
+-- Custom-session content never appears in a vanilla or unknown session.
+-- Inside another registered session the hide-set branch above already
+-- relocked it, because HIDE_SETS includes every other session's content.
 for i = 1, #CONTENT_ITEMS do
     local ok, err = pcall(ts.Unlock.SetRelockNet, CONTENT_ITEMS[i])
     if not ok then note_fail(CONTENT_ITEMS[i], "content_relock:" .. tostring(err)) end
@@ -2424,8 +2903,65 @@ end
 
 pcall(watch_write, watch_ctx, "restore:post", nil, nil, watch_pairs)
 
--- Written only when every item succeeded, so a partial restore is retried.
-if okc + never_skipped == #ITEMS and #fails == 0 then
+-- Fix #3 (pending write): this pass wrote unlocks. Mark the snapshot
+-- pending=1 (survives a reload) and latch the marker ONLY when a later
+-- pass has verified every written GUID back unlocked -- never in the
+-- writing pass. A save taken now keeps pending=1 and the marker stays
+-- absent, so the next arrival retries instead of losing the unlock.
+-- Brief fix 2 (HARD RULE): a pending-write file failure is
+-- housekeeping (note=, see snapshot_set_pending) and never holds the
+-- latch: should the file write fail, pending_now still gates this
+-- pass (this pass wrote the unlocks), but no housekeeping failure
+-- counts toward #fails. A later host-arrival verify confirms and the
+-- marker latches there; nothing re-runs unlocked in the meantime
+-- because the snapshot replay is read-before-write.
+local pending_now = false
+if snap_present and (recorded_n > 0 or verify_missing > 0) then
+    -- Already pending from last pass and only re-verified this pass:
+    -- the file already carries pending=1 (verify wrote tries only);
+    -- rewriting it back here would re-mark every idle pass. Only the
+    -- writing pass (recorded work) re-marks. A consumed pass that
+    -- verified everything (verify_missing == 0, recorded_n == 0)
+    -- does not enter here: it wrote nothing, pending stays on disk,
+    -- and the marker latches below — idle then takes the quiet path
+    -- while the file survives for the next real arrival (fix #4).
+    if not snap_consumed then snapshot_set_pending(participant_key(), true) end
+    pending_now = true
+end
+-- Req 3 (no endless loop): bound unlatchable departures. tries= in
+-- the snapshot counts verify arrivals; after 5 departure passes that
+-- still cannot latch (pending_now with missing>0), latch anyway and
+-- log restore_gave_up once — the 2 s re-fire then takes the quiet
+-- marker-valid path forever. The file stays pending on disk; the
+-- next real arrival re-verifies from scratch.
+do
+    local _tries = snap and snap.tries or 0
+    if snap_present and pending_now and verify_missing > 0 and _tries >= 5 then
+        note_probe("snapshot",
+            "restore_gave_up missing=" .. tostring(verify_missing)
+            .. " guids=" .. table.concat(verify_names, ","))
+        local _now = marker_now()
+        if _now then marker_write(MARKER, SIG, _now) end
+        pending_now = false
+    end
+end
+-- Invariant (req 4): a departure that ends with a snapshot present,
+-- unlocked=0 and missing>0 is a bug — it can only repeat forever.
+-- The give-up latch above bounds it; this line names it when it
+-- somehow still happens (tests assert it never appears).
+if snap_present and unlocked_n == 0 and verify_missing > 0 and not pending_now then
+    note_probe("snapshot",
+        "restore_invariant_broken missing=" .. tostring(verify_missing))
+end
+-- The marker is written only when every item succeeded AND no write
+-- is pending: a failure is retried on the next visit instead of being
+-- latched. It carries the signature and os.time so a survivor of a
+-- failed removal expires (MARKER_AGE) and a change in the item list
+-- invalidates it. HARD RULE (brief fix 2): #fails now holds CORE
+-- failures only (unlock/relock/registry/trigger API); every
+-- housekeeping failure is note=. Pinned by
+-- test_marker_latch_depends_only_on_unlock_and_relock.
+if okc + never_skipped == #ITEMS and #fails == 0 and not pending_now then
     local now = marker_now()
     if now then marker_write(MARKER, SIG, now) end
 end
@@ -2433,7 +2969,55 @@ end
 -- Diagnostics last (addendum §7.3): travelling read after the core pass.
 transfering_tag = watch_transfering_tag()
 
-pcall(gate_log, sid, "creative", via_for(sid_num), "absent", #ITEMS, okc, {
+-- Extra list built by append (no holes): the missing_guids entry is
+-- added only when something is missing. A nil inside a constructor
+-- crashed table.concat in gate_log on every missing=0 restore.
+local restore_extra = {
+    "snapshot=" .. (snap_shrunk and "foreign" or (snap_stale and "stale"
+        or (snap_present and "present" or "none"))),
+    "recorded=" .. tostring(recorded_n),
+    "unlocked=" .. tostring(unlocked_n),
+    -- No verified=/missing= here (cleanup §1): verification is deferred
+    -- to the next apply or restore arrival (snapshot_verify_pass).
+    "catchup=" .. tostring(catchup_n),
+    "fallback=" .. tostring(fallback),
     "skipped=" .. tostring(never_skipped),
-    transfering_tag,
-})
+    "verified=" .. tostring(verify_n),
+    "missing=" .. tostring(verify_missing),
+}
+if verify_missing > 0 then
+    restore_extra[#restore_extra + 1] =
+        "missing_guids=" .. table.concat(verify_names, ",")
+end
+restore_extra[#restore_extra + 1] = "path=" .. via_path
+restore_extra[#restore_extra + 1] = "reason=" .. via_path
+restore_extra[#restore_extra + 1] = transfering_tag
+-- Fix #4 companion (lag-free idle): a consumed pass that verified
+-- everything wrote nothing new (the departure pass already logged
+-- recorded=/unlocked=). Its line would differ from the departure
+-- line only by verified=128, defeating the 60 s dedupe for exactly
+-- one extra line per departure — the "exactly one restore" leg
+-- counts it. The marker latched above makes every later pass take
+-- the quiet marker-valid path, so suppress this pass's line; a
+-- still-missing consumed pass keeps its line (missing= is news).
+if not (snap_consumed and verify_missing == 0 and recorded_n == 0) then
+    pcall(gate_log, sid, "restore", via_path, "absent", #ITEMS, okc,
+        restore_extra)
+end
+end
+LOG_STATE.restore_body = restore_decision_body
+end
+do
+    local _p = _G.__sbr_native_probe
+    if _p then
+        _p.restore = function(via)
+            LOG_STATE.restore_body(via or "event")
+        end
+    end
+end
+
+
+-- Standalone entry point retained for the shared creative body; the live
+-- creative restore runs through the event path and the apply heartbeat.
+LOG_STATE.restore_body("heartbeat")
+
