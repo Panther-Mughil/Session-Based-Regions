@@ -1252,6 +1252,23 @@ class EmitTest(unittest.TestCase):
         # copy missed it).
         self.assertIn("SetRelockNet, CONTENT_ITEMS[i]", _body_apply)
 
+    def test_event_restore_calls_the_shared_routine_with_agreement_guard(self):
+        # Brief 2026-12-15T100000: OnSessionEnter calls the one shared
+        # restore routine as via=event only when the peer-0 session and
+        # session.getSessionGUID() agree; disagreement logs and stops.
+        emission = self.plan()
+        apply = emission.outputs["data/script/sbr_apply.lua"]
+        restore = emission.outputs["data/script/sbr_restore.lua"]
+        for text in (apply, restore):
+            self.assertIn("GetActiveSessionGUIDOfPeerInt", text)
+            self.assertIn("reason=session_disagree", text)
+            self.assertIn("reason=event", text)
+            self.assertIn("_p.restore = function(via)", text)
+            self.assertIn('LOG_STATE.restore_body(via or "event")', text)
+            self.assertIn("pcall(_P.restore, \"event\")", text)
+            body = text.split("local function restore_decision_body", 1)[1]
+            self.assertIn("local sid, sid_num = session_guid()", body[:1200])
+
 
 if __name__ == "__main__":
     unittest.main()
