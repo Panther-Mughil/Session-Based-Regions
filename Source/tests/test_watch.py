@@ -18,7 +18,7 @@ class WatchTest(unittest.TestCase):
     def setUpClass(cls):
         registry = generate.load_registry_data(ROOT / "configs/registry.json")
         plan = emit.plan_emission(registry, generate.build_policy(registry))
-        live = plan.outputs["data/script/sbr_apply.lua"]
+        live = plan.outputs["data/script/sbr.lua"]
         cls.scripts = {
             "apply": live,
             "restore": live,

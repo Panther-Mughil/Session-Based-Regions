@@ -766,7 +766,7 @@ for i = 1, #CONTENT_ITEMS_APPLY do CONTENT_LOOKUP[CONTENT_ITEMS_APPLY[i]] = true
 local MARKER = "logs/sbr_restore.restore"
 local MARKER_CREATIVE = "logs/sbr_restore_creative.restore"
 local APPLY_MARKER = "logs/sbr_apply.restore"
--- Pulse file: the wall-clock time of the last sbr_apply execution. A gap
+-- Pulse file: the wall-clock time of the last sbr execution. A gap
 -- larger than PULSE_GAP means the previous run belonged to a different game
 -- process, so a marker left behind by quitting while in-session must not
 -- suppress the first entry after a restart or a direct save load. A load or a
@@ -1113,7 +1113,7 @@ end
 -- never the raw values. The seed getter is per-process in game (the
 -- cold-restart loss: same saveid c3ec, different token), so neither
 -- value may enter the key (fix 2 below). Stored as a LOG_STATE field
--- because sbr_apply.lua is at Lua's 200-main-local limit: a new
+-- because sbr.lua is at Lua's 200-main-local limit: a new
 -- top-level local there breaks chunk load (caught by the simulator).
 do
     LOG_STATE.token_note = function(where)
@@ -1203,7 +1203,7 @@ local function snapshot_fp_shrunk(recorded, current)
 end
 
 -- Cold-restart deferral verdict lives in RESTORE_LUA only (its sole
--- caller): sbr_apply.lua is at Lua's 200-main-local limit, and one
+-- caller): sbr.lua is at Lua's 200-main-local limit, and one
 -- more top-level helper there breaks chunk load. See
 -- snapshot_defer_verdict in the restore body.
 
@@ -1324,7 +1324,7 @@ end
 -- treated as absent, so a marker that survives a failed removal expires
 -- instead of latching a restore off forever.
 -- ---------------------------------------------------------------------------
-local IDENT = "sbr_apply"
+local IDENT = "sbr"
 local LOGFILE = "logs/sbr.log"
 local LOGBACKUP = "logs/sbr.prev.log"
 local LOGCURSOR = "logs/sbr.cursor"
@@ -1359,7 +1359,7 @@ local KNOWN_SESSIONS = {
 -- emit time; SESSION_COUNT is the number of real sessions in the build.
 local BUILD = "0.1.0"
 local SESSION_COUNT = 2
-local REGISTRY_HASH = "83e880d3"
+local REGISTRY_HASH = "f8555c5c"
 
 -- fails/note_fail and marker_exists moved up into the snapshot helpers
 -- (before LOG_LUA); see SNAPSHOT_LUA_HELPERS. Do not redeclare them here.
@@ -1541,7 +1541,7 @@ end
 -- Per-save trip counter (brief 2026-12-15T003000 req 8): one count
 -- per save, incremented on every Enclave entry in apply and carried
 -- into the departure line in restore. Stored in LOG_STATE (no new
--- main-chunk local: sbr_apply.lua is at the 200-local limit).
+-- main-chunk local: sbr.lua is at the 200-local limit).
 LOG_STATE.trip = LOG_STATE.trip or 0
 -- Entered-token helpers (shared apply+restore; on LOG_STATE so no
 -- new main-chunk locals). State file, rewritten never appended:
@@ -1874,7 +1874,7 @@ local function gate_log(sid, branch, via, marker, items, okc, extra)
 end
 
 -- ---------------------------------------------------------------------------
--- Entry snapshot. Written by sbr_apply (normal mode only) before this entry's
+-- Entry snapshot. Written by sbr (normal mode only) before this entry's
 -- first relock, read by sbr_restore on departure. It records every restore
 -- ITEMS GUID that read unlocked on entry, so departure can hand back exactly
 -- what the player had instead of re-registering completed one-shot triggers
@@ -3155,7 +3155,7 @@ end
 -- catch-up below applies. Success counters feed the new log keys; the
 -- flat ok= count is kept only for the marker latch test.
 -- Cold-restart deferral verdict (brief fix 2; restore-only helper —
--- sbr_apply.lua is at Lua's 200-main-local limit and cannot take
+-- sbr.lua is at Lua's 200-main-local limit and cannot take
 -- another top-level helper): "ok" replay as designed; "defer" an
 -- identity input this pass cannot trust yet (a recorded max-ever
 -- level reads 0/absent, or the economy has not answered): take NO

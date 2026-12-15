@@ -215,7 +215,7 @@ A session mod declares content in the registry, not in a trigger. Put the
 entry baseline in `always_on_entry`, threshold-gated content in
 `progression_items`, and everything else in `content_items`; declare the slice
 of your own GUID band in `guid_range`. The emitter allocates the session's
-apply trigger from that range and runs the shared `sbr_apply.lua`, so the
+apply trigger from that range and runs the shared `sbr.lua`, so the
 session ships no hand-written session-entry trigger. A session that owns its own region (its own menu key)
 does not need SBR at all: it has no shared menu to hide.
 
@@ -423,7 +423,7 @@ emitted any more.
   host arrival that needs work. The timer apply's first pass registers the
   listener after a game start or load.
 - **Heartbeat and bootstrap (backup).** The timer apply trigger runs
-  `sbr_apply.lua` in every session. In a host it runs the shared restore
+  `sbr.lua` in every session. In a host it runs the shared restore
   routine with `via=heartbeat` when the hide is in effect (decided from the
   host sentinels on every host pass), a restore marker is absent, or a
   pending snapshot needs verification. No snapshot, or a corrupt, evicted or
@@ -457,7 +457,7 @@ emitted any more.
   `sbr_restore_creative.lua`, `sbr_entered.lua`) are no longer emitted.
 - **Logs.** Every restore/creative line carries `via=event|heartbeat` and
   `path=event|heartbeat` plus `reason=...`; entry lines carry `via=event` or
-  `via=timer`. The emitted `sbr_apply.lua` startup line ends with
+  `via=timer`. The emitted `sbr.lua` startup line ends with
   `paths=event,heartbeat`.
 
 The shared routine also relocks the union of every session's `content_items`,
@@ -525,7 +525,7 @@ emitted.
 | Marudia | Land of Harvests | `2001202006` | hide `2001202007`, entry `2001202008` |
 | Iximil | The Golden Fibre | `2001204900` | hide `2001204901`, entry `2001204902` |
 
-The timer trigger runs `data/script/sbr_apply.lua`; entry and return are driven
+The timer trigger runs `data/script/sbr.lua`; entry and return are driven
 by the Lua `OnSessionEnter` event. The four retired consumer GUIDs are freed
 for their owning mods (recorded in `guid_library.retired` by SBR, never
 reused by SBR). The session is read at runtime from the active-session GUID,
@@ -653,15 +653,15 @@ Mod/
   data/config/export/main/asset/assets.xml
   data/config/gui/texts_{chinese,english,french,german,italian,
                          japanese,korean,polish,russian,spanish,taiwanese}.xml
-  data/script/sbr_apply.lua
+  data/script/sbr.lua
 ```
 
-Only `sbr_apply.lua` is emitted and referenced by a trigger (the timer apply
+Only `sbr.lua` is emitted and referenced by a trigger (the timer apply
 trigger). The retired standalone scripts `sbr_restore.lua`,
 `sbr_restore_creative.lua` and `sbr_entered.lua` are archived under
 `Archives/sbr_retired_scripts_2026_12_15/`; the tests and simulator exercise
 the live script. The live entry and restore paths share the one routine in
-`sbr_apply.lua`.
+`sbr.lua`.
 
 `Mod/` carries no README: the manifest carries the name and description, and
 this document is the single README. The eleven `texts_*.xml` files are
@@ -706,7 +706,7 @@ It reuses the **proven** session-gate shape byte for byte:
   the former `Projects/Anno-Forge/LandofHarvests/[Component] MenuGate/`.
 
 **SBR emits one timer apply trigger per real session and owns the whole
-runtime.** The trigger runs `data/script/sbr_apply.lua` on a 2-second timer;
+runtime.** The trigger runs `data/script/sbr.lua` on a 2-second timer;
 it is the bootstrap that registers the `OnSessionEnter` listener after game
 start/load and the backup that does entry work if the event did not. Entry
 and return are driven by the Lua event. The apply script reads the active
@@ -718,8 +718,8 @@ GUIDs in the committed registry. The apply script also checks each set against
 `EXPECTED_ALWAYS` (23 and 15); a fragment that loaded short logs
 `BAD-FRAGMENT` and refuses to touch anything.
 
-The emitted `sbr_apply.lua` writes one startup line to `logs/sbr.log`:
-`script=sbr_apply | build=0.1.0 | sessions=<n> | registry=<hash> |
+The emitted `sbr.lua` writes one startup line to `logs/sbr.log`:
+`script=sbr | build=0.1.0 | sessions=<n> | registry=<hash> |
 paths=event,heartbeat`. The hash is a
 digest of the merged registry the build was emitted from (the base registry,
 the `configs/regions/*.json` files and every `configs/sessions/*.json`). In

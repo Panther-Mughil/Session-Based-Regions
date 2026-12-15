@@ -133,10 +133,10 @@ class EmitTest(unittest.TestCase):
         self.assertNotIn("999000002", xml)
         self.assertNotIn("999000003", xml)
         self.assertIn("PLACEHOLDER", emission.report)
-        self.assertIn("999000002", emission.outputs["data/script/sbr_apply.lua"])
+        self.assertIn("999000002", emission.outputs["data/script/sbr.lua"])
         # The session label may name a placeholder, but the fixture's own GUIDs
         # never reach a hide set or ITEMS list, even in this inspection build.
-        for name in ("sbr_apply.lua",):
+        for name in ("sbr.lua",):
             text = emission.outputs[f"data/script/{name}"]
             tokens = set(re.findall(r"\d+", text))
             for guid in ("999000010", "999000011", "999000012",
@@ -250,7 +250,7 @@ class EmitTest(unittest.TestCase):
             path for path in emission.outputs if path.startswith("data/script/")
         }
         self.assertEqual(len(emitted), 1)
-        self.assertEqual(referenced, {"data/script/sbr_apply.lua"})
+        self.assertEqual(referenced, {"data/script/sbr.lua"})
         self.assertEqual(emitted, referenced)
 
     def test_written_files_exist_and_parse(self):
@@ -269,7 +269,7 @@ class EmitTest(unittest.TestCase):
             if session.placeholder:
                 placeholder_owned |= set(session.owned)
         expected = set(self.policy.hide_set(marudia)) - placeholder_owned
-        restore = emission.outputs["data/script/sbr_apply.lua"]
+        restore = emission.outputs["data/script/sbr.lua"]
         block = restore.split("local HIDE_SETS = {", 1)[1].split(
             "\nlocal ITEMS", 1)[0]
         marudia_block = block.split("[2001202000] = {", 1)[1].split("},", 1)[0]
@@ -288,7 +288,7 @@ class EmitTest(unittest.TestCase):
             self.assertIn(guid, carried)
 
     def test_apply_script_invalidates_both_restore_markers(self):
-        apply = self.plan().outputs["data/script/sbr_apply.lua"]
+        apply = self.plan().outputs["data/script/sbr.lua"]
         self.assertIn('local MARKER = "logs/sbr_restore.restore"', apply)
         self.assertIn(
             'local MARKER_CREATIVE = "logs/sbr_restore_creative.restore"',
@@ -347,7 +347,7 @@ class EmitTest(unittest.TestCase):
                 expected |= set(other.owned)
         expected -= set(marudia.keep_unlocked)
         expected -= set(self.policy.global_keep_unlocked)
-        restore = emission.outputs["data/script/sbr_apply.lua"]
+        restore = emission.outputs["data/script/sbr.lua"]
         block = restore.split("local HIDE_SETS = {", 1)[1].split(
             "\nlocal ITEMS", 1)[0]
         marudia_block = block.split("[2001202000] = {", 1)[1].split("},", 1)[0]
@@ -357,7 +357,7 @@ class EmitTest(unittest.TestCase):
 
     def test_restore_items_are_the_union_of_the_emitted_hide_sets(self):
         emission = self.plan()
-        restore = emission.outputs["data/script/sbr_apply.lua"]
+        restore = emission.outputs["data/script/sbr.lua"]
         block = restore.split("local ITEMS = {", 1)[1].split("}", 1)[0]
         items = {int(tok) for tok in re.findall(r"\b\d+\b", block)}
         placeholder_owned = set()
@@ -377,7 +377,7 @@ class EmitTest(unittest.TestCase):
             path.rsplit("/", 1)[-1]
             for path in emission.outputs if path.startswith("data/script/")
         )
-        self.assertEqual(scripts, ["sbr_apply.lua"])
+        self.assertEqual(scripts, ["sbr.lua"])
         for path in emission.outputs:
             self.assertNotIn("_hide.lua", path)
         # No session name or prefix leaks into a shared file name.
@@ -399,7 +399,7 @@ class EmitTest(unittest.TestCase):
             if node.text and node.text.strip()
         }
         # Only the timer apply script is trigger-referenced now.
-        self.assertEqual(scripts, {"data/script/sbr_apply.lua"})
+        self.assertEqual(scripts, {"data/script/sbr.lua"})
 
     def test_one_session_hide_trigger_and_one_apply_trigger(self):
         emission = self.plan()
@@ -442,7 +442,7 @@ class EmitTest(unittest.TestCase):
         self.assertEqual(len(apply_ops), len(self.real))
         for op in apply_ops:
             _scripts = [n.text.strip() for n in op.iter("ScriptFileName")]
-            self.assertEqual(_scripts, ["data/script/sbr_apply.lua"])
+            self.assertEqual(_scripts, ["data/script/sbr.lua"])
             # Primary stays a 2 s timer (direct-load callback, ruling 7).
             # A Parallel SubTrigger ActiveSession would only run
             # ALONGSIDE the parent, never gate it — decoration removed;
@@ -469,11 +469,11 @@ class EmitTest(unittest.TestCase):
         for op in root.findall("ModOp"):
             scripts = [n.text.strip() for n in op.iter("ScriptFileName")]
             if scripts:
-                self.assertEqual(scripts, ["data/script/sbr_apply.lua"])
+                self.assertEqual(scripts, ["data/script/sbr.lua"])
 
     def test_apply_lua_splits_content_into_progression_always_and_forced(self):
         emission = self.plan()
-        apply = emission.outputs["data/script/sbr_apply.lua"]
+        apply = emission.outputs["data/script/sbr.lua"]
 
         def lua_block(name, session_guid):
             block = apply.split(f"local {name} = {{", 1)[1].split(
@@ -536,7 +536,7 @@ class EmitTest(unittest.TestCase):
         self.assertNotIn(2001204189, ialways)
 
     def test_apply_emits_the_progression_threshold_table(self):
-        apply = self.plan().outputs["data/script/sbr_apply.lua"]
+        apply = self.plan().outputs["data/script/sbr.lua"]
         self.assertIn("local PROGRESSION_THRESHOLDS = {", apply)
         block = apply.split("local PROGRESSION_THRESHOLDS = {", 1)[1].split(
             "\nlocal ", 1)[0]
@@ -577,7 +577,7 @@ class EmitTest(unittest.TestCase):
         self.assertNotIn("{ item = 2001202106,", block)
 
     def test_apply_contains_the_catchup_pass(self):
-        apply = self.plan().outputs["data/script/sbr_apply.lua"]
+        apply = self.plan().outputs["data/script/sbr.lua"]
         self.assertIn("Catch-up.", apply)
         self.assertIn("local function population_count(level)", apply)
         self.assertIn("catchup=", apply)
@@ -600,7 +600,7 @@ class EmitTest(unittest.TestCase):
         self.assertNotIn("apply_state.csrc = cached.source", creative)
 
     def test_apply_clears_a_stale_marker_on_a_new_process(self):
-        apply = self.plan().outputs["data/script/sbr_apply.lua"]
+        apply = self.plan().outputs["data/script/sbr.lua"]
         self.assertIn('local PULSE = write_path("logs/sbr_apply.pulse")', apply)
         # 5 s: a save load or new-save creation cannot finish sooner, while the
         # normal 2 s re-fire stays inside the window.
@@ -620,7 +620,7 @@ class EmitTest(unittest.TestCase):
         self.assertIn('"pulse="', apply)
 
     def test_apply_unlocks_always_on_entry_directly(self):
-        apply = self.plan().outputs["data/script/sbr_apply.lua"]
+        apply = self.plan().outputs["data/script/sbr.lua"]
         # Declared as its own table and self-checked.
         self.assertIn("local ALWAYS_ON_ENTRY = {", apply)
         self.assertIn("local always_items = ALWAYS_ON_ENTRY[sid_num]", apply)
@@ -641,7 +641,7 @@ class EmitTest(unittest.TestCase):
         expected = set()
         for session in self.policy.sessions:
             expected |= set(session.content_items)
-        for name in ("sbr_apply.lua",):
+        for name in ("sbr.lua",):
             text = emission.outputs[f"data/script/{name}"]
             block = text.split("local CONTENT_ITEMS_APPLY = {", 1)[1].split("}", 1)[0]
             carried = {int(tok) for tok in re.findall(r"\b\d+\b", block)}
@@ -729,7 +729,7 @@ class EmitTest(unittest.TestCase):
     # -- 3.1: the apply marker ------------------------------------------------
 
     def test_apply_marker_returns_before_any_unlock_and_logs_once(self):
-        apply = self.plan().outputs["data/script/sbr_apply.lua"]
+        apply = self.plan().outputs["data/script/sbr.lua"]
         self.assertIn('local APPLY_MARKER = "logs/sbr_apply.restore"', apply)
         check = ('if mode == "normal" and marker_valid('
                  "APPLY_MARKER, sig, MARKER_AGE) then return end")
@@ -762,7 +762,7 @@ class EmitTest(unittest.TestCase):
         # emitted script for `or nil` inside a {|...|} constructor
         # passed to a log call; the folder-state `or nil` assignment
         # (not a constructor) is the one allowed shape.
-        for name in ("sbr_apply.lua",):
+        for name in ("sbr.lua",):
             text = self.plan().outputs["data/script/" + name]
             self.assertNotIn(") or nil,", text, name)
             self.assertNotIn(") or nil\n", text.replace(
@@ -772,7 +772,7 @@ class EmitTest(unittest.TestCase):
             self.assertIn("pcall(gate_log", text, name)
 
     def test_apply_marker_is_guarded_by_normal_mode(self):
-        apply = self.plan().outputs["data/script/sbr_apply.lua"]
+        apply = self.plan().outputs["data/script/sbr.lua"]
         # The early return and the marker write both require normal mode.
         self.assertIn(
             'if mode == "normal" and marker_valid(APPLY_MARKER, sig, MARKER_AGE) then return end',
@@ -792,7 +792,7 @@ class EmitTest(unittest.TestCase):
         self.assertIn("-- Relock the hide set last", apply)
 
     def test_apply_marker_signature_covers_session_count_and_mode(self):
-        apply = self.plan().outputs["data/script/sbr_apply.lua"]
+        apply = self.plan().outputs["data/script/sbr.lua"]
         self.assertIn(
             'local sig = tostring(sid_num) .. "|" .. tostring(total) .. "|" .. mode',
             apply)
@@ -801,7 +801,7 @@ class EmitTest(unittest.TestCase):
         self.assertIn('"participant=" .. participant_label()', apply)
 
     def test_participant_accessor_tries_both_bindings_and_logs_the_source(self):
-        apply = self.plan().outputs["data/script/sbr_apply.lua"]
+        apply = self.plan().outputs["data/script/sbr.lua"]
         # Both bindings are tried under pcall, the function alias first.
         self.assertIn("ts.Participants.GetGetCurrentParticipantID", apply)
         self.assertIn("ts.Participants.GetCurrentParticipantID", apply)
@@ -817,7 +817,7 @@ class EmitTest(unittest.TestCase):
 
     def test_restore_markers_are_keyed_to_the_participant(self):
         emission = self.plan()
-        for name in ("sbr_apply.lua",):
+        for name in ("sbr.lua",):
             text = emission.outputs[f"data/script/{name}"]
             self.assertIn('local SIG = "sbr_restore|" .. tostring(#ITEMS) .. "|" .. participant_key()',
                           text, name)
@@ -827,7 +827,7 @@ class EmitTest(unittest.TestCase):
                 text, name)
 
     def test_catchup_prefers_max_reached_and_retries_a_failed_read(self):
-        apply = self.plan().outputs["data/script/sbr_apply.lua"]
+        apply = self.plan().outputs["data/script/sbr.lua"]
         # Earned stays earned: the max-reached counter survives a decline and
         # is tried before any current-count source (audit S3).
         self.assertIn("ts.Economy.GetMaxReachedPopulationCount(level)", apply)
@@ -842,7 +842,7 @@ class EmitTest(unittest.TestCase):
         self.assertIn('"catchup_missing=" .. tostring(apply_state.cmiss)', apply)
 
     def test_unknown_mode_defers_grants_and_does_not_latch(self):
-        apply = self.plan().outputs["data/script/sbr_apply.lua"]
+        apply = self.plan().outputs["data/script/sbr.lua"]
         unknown = apply.split('elseif mode == "creative" then', 1)[1].split(
             "\nelse\n", 1)[1].split("-- Relock the hide set last", 1)[0]
         self.assertIn('deferred = "creative_unknown"', unknown)
@@ -854,7 +854,7 @@ class EmitTest(unittest.TestCase):
 
     def test_restore_scripts_clear_the_apply_marker_only_on_departure(self):
         emission = self.plan()
-        text = emission.outputs["data/script/sbr_apply.lua"]
+        text = emission.outputs["data/script/sbr.lua"]
         self.assertIn('local APPLY_MARKER = "logs/sbr_apply.restore"', text)
         code_removes = [ln for ln in text.splitlines()
                         if ln.strip().startswith("marker_remove(APPLY_MARKER)")]
@@ -870,7 +870,7 @@ class EmitTest(unittest.TestCase):
         # trip-keyed dedupe), so the invisible-host bug can never
         # hide in silence again. No branch=settle line remains.
         emission = self.plan()
-        text = emission.outputs["data/script/sbr_apply.lua"]
+        text = emission.outputs["data/script/sbr.lua"]
         self.assertNotIn('gate_log(sid, "settle"', text)
         self.assertIn("if marker_valid(MARKER, SIG, MARKER_AGE) then", text)
         self.assertIn("reason=marker_valid", text)
@@ -881,7 +881,7 @@ class EmitTest(unittest.TestCase):
     # -- 3.6: replay progression, force only forced content -------------------
 
     def test_apply_registers_each_progression_trigger_once(self):
-        apply = self.plan().outputs["data/script/sbr_apply.lua"]
+        apply = self.plan().outputs["data/script/sbr.lua"]
         self.assertIn(
             "pcall(ts.ToolOneDataHelper.GetUnlockTriggerForAsset, g)", apply)
         self.assertIn("local triggers = {}", apply)
@@ -896,7 +896,7 @@ class EmitTest(unittest.TestCase):
             apply)
 
     def test_apply_does_not_force_unlock_a_progression_item_without_a_trigger(self):
-        apply = self.plan().outputs["data/script/sbr_apply.lua"]
+        apply = self.plan().outputs["data/script/sbr.lua"]
         self.assertIn('note_fail(g, "no progression trigger")', apply)
         self.assertIn("no_trigger = no_trigger + 1", apply)
         self.assertIn('note_fail(g, "lookup:" .. tostring(t))', apply)
@@ -911,7 +911,7 @@ class EmitTest(unittest.TestCase):
         self.assertNotIn("SetUnlockNet, progression_items[i]", normal)
 
     def test_apply_creative_branch_unlocks_progression_and_forced(self):
-        apply = self.plan().outputs["data/script/sbr_apply.lua"]
+        apply = self.plan().outputs["data/script/sbr.lua"]
         self.assertIn("GetIsCreativeMode", apply)
         self.assertIn('mode = creative and "creative" or "normal"', apply)
         self.assertIn('mode = "unknown"', apply)
@@ -929,7 +929,7 @@ class EmitTest(unittest.TestCase):
     # -- 1.5: runtime self-check ---------------------------------------------
 
     def test_apply_self_check_refuses_a_short_fragment(self):
-        apply = self.plan().outputs["data/script/sbr_apply.lua"]
+        apply = self.plan().outputs["data/script/sbr.lua"]
         self.assertIn("local EXPECTED_HIDE_MIN = {", apply)
         self.assertIn("local EXPECTED_PROGRESSION = {", apply)
         self.assertIn("local EXPECTED_ALWAYS = {", apply)
@@ -956,7 +956,7 @@ class EmitTest(unittest.TestCase):
 
     def test_every_script_logs_one_startup_line(self):
         emission = self.plan()
-        for name in ("sbr_apply.lua",):
+        for name in ("sbr.lua",):
             text = emission.outputs[f"data/script/{name}"]
             self.assertIn('local BUILD = "0.1.0"', text, name)
             self.assertIn(
@@ -1002,7 +1002,7 @@ class EmitTest(unittest.TestCase):
             '[2001202000] = "Marudia"',
             '[2001204000] = "Iximil"',
         )
-        for name in ("sbr_apply.lua",):
+        for name in ("sbr.lua",):
             text = emission.outputs[f"data/script/{name}"]
             self.assertIn("local KNOWN_SESSIONS = {", text, name)
             for entry in entries:
@@ -1016,7 +1016,7 @@ class EmitTest(unittest.TestCase):
 
     def test_restore_log_carries_the_skipped_count(self):
         emission = self.plan()
-        for name in ("sbr_apply.lua",):
+        for name in ("sbr.lua",):
             text = emission.outputs[f"data/script/{name}"]
             self.assertIn('"skipped=" .. tostring(never_skipped)', text, name)
 
@@ -1031,7 +1031,7 @@ class EmitTest(unittest.TestCase):
 
     def test_both_ai_chains_are_in_the_emitted_never_unlock_list(self):
         emission = self.plan()
-        for name in ("sbr_apply.lua",):
+        for name in ("sbr.lua",):
             text = emission.outputs[f"data/script/{name}"]
             self.assertIn("local NEVER_UNLOCK_APPLY = {", text, name)
             self.assertEqual(
@@ -1043,26 +1043,26 @@ class EmitTest(unittest.TestCase):
         # scripts, because the restore runs in the Old World too.
         emission = self.plan()
         self.assertEqual({s.region for s in self.real}, {"Colony01"})
-        for name in ("sbr_apply.lua",):
+        for name in ("sbr.lua",):
             text = emission.outputs[f"data/script/{name}"]
             self.assertIn(2100118243, self.never_block(text), name)
 
     def test_burrito_chain_is_still_in_items_and_the_hide_set(self):
         emission = self.plan()
-        for name in ("sbr_apply.lua",):
+        for name in ("sbr.lua",):
             text = emission.outputs[f"data/script/{name}"]
             hide = text.split("local HIDE_SETS = {", 1)[1].split(
                 "\nlocal ", 1)[0]
             marudia = hide.split("[2001202000] = {", 1)[1].split("},", 1)[0]
             carried = {int(tok) for tok in re.findall(r"\b\d+\b", marudia)}
             self.assertIn(2100118246, carried, name)
-        restore = emission.outputs["data/script/sbr_apply.lua"]
+        restore = emission.outputs["data/script/sbr.lua"]
         items = restore.split("local ITEMS = {", 1)[1].split("}", 1)[0]
         self.assertIn(
             2100118246, {int(tok) for tok in re.findall(r"\b\d+\b", items)})
 
     def test_restore_skips_the_burrito_trigger_and_relocks_it(self):
-        restore = self.plan().outputs["data/script/sbr_apply.lua"]
+        restore = self.plan().outputs["data/script/sbr.lua"]
         # Trigger collection (fix #11 single pre-pass) is guarded, so the
         # chain's own trigger is never collected or registered for the
         # player: never/content items are skipped before any read.
@@ -1091,7 +1091,7 @@ class EmitTest(unittest.TestCase):
             "if okc + never_skipped == #ITEMS and #fails == 0 and not pending_now then", restore)
 
     def test_creative_restore_does_not_unlock_the_burrito_chain(self):
-        creative = self.plan().outputs["data/script/sbr_apply.lua"]
+        creative = self.plan().outputs["data/script/sbr.lua"]
         self.assertIn("    if never[g] then", creative)
         self.assertIn("        never_skipped = never_skipped + 1", creative)
         # The direct-unlock call takes the per-item local, so it sits in the
@@ -1108,7 +1108,7 @@ class EmitTest(unittest.TestCase):
             "if okc + never_skipped == #ITEMS and #fails == 0 then", creative)
 
     def test_apply_still_relocks_the_burrito_chain_without_a_second_path(self):
-        apply = self.plan().outputs["data/script/sbr_apply.lua"]
+        apply = self.plan().outputs["data/script/sbr.lua"]
         # The item is relocked through the ordinary hide set, exactly once.
         hide = apply.split("local HIDE_SETS = {", 1)[1].split(
             "\nlocal ", 1)[0]
@@ -1139,8 +1139,8 @@ class EmitTest(unittest.TestCase):
         # partial heartbeat copy (no second snapshot_state-driven replay
         # outside the body).
         emission = self.plan()
-        apply = emission.outputs["data/script/sbr_apply.lua"]
-        restore = emission.outputs["data/script/sbr_apply.lua"]
+        apply = emission.outputs["data/script/sbr.lua"]
+        restore = emission.outputs["data/script/sbr.lua"]
         marker = "LOG_STATE.restore_body = restore_decision_body"
         self.assertEqual(apply.count(marker), 1)
         self.assertEqual(restore.count(marker), 1)
@@ -1163,13 +1163,13 @@ class EmitTest(unittest.TestCase):
 
     def test_retire_paths_startup_line_and_creative_event_heartbeat(self):
         emission = self.plan()
-        for name in ("sbr_apply.lua",):
+        for name in ("sbr.lua",):
             text = emission.outputs[f"data/script/{name}"]
             self.assertIn('"paths=__PATHS__"', emit.LOG_LUA)
             self.assertIn("paths=event,heartbeat", text, name)
-        apply = emission.outputs["data/script/sbr_apply.lua"]
-        restore = emission.outputs["data/script/sbr_apply.lua"]
-        creative = emission.outputs["data/script/sbr_apply.lua"]
+        apply = emission.outputs["data/script/sbr.lua"]
+        restore = emission.outputs["data/script/sbr.lua"]
+        creative = emission.outputs["data/script/sbr.lua"]
         # One shared routine handles both modes; its canonical marker sigs
         # match between apply event/heartbeat and the standalone scripts.
         for text in (apply, restore, creative):
@@ -1194,8 +1194,8 @@ class EmitTest(unittest.TestCase):
         # one shared restore routine as via=event. Non-callback events
         # keep the strict disagreement rule.
         emission = self.plan()
-        apply = emission.outputs["data/script/sbr_apply.lua"]
-        restore = emission.outputs["data/script/sbr_apply.lua"]
+        apply = emission.outputs["data/script/sbr.lua"]
+        restore = emission.outputs["data/script/sbr.lua"]
         for text in (apply, restore):
             self.assertIn("GetActiveSessionGUIDOfPeerInt", text)
             self.assertIn("| prev=", text)

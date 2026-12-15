@@ -378,7 +378,7 @@ class EmittedBehaviourTest(unittest.TestCase):
         lua_files = [
             rel for rel in emission.outputs if rel.endswith(".lua")
         ]
-        self.assertEqual(lua_files, ["data/script/sbr_apply.lua"])
+        self.assertEqual(lua_files, ["data/script/sbr.lua"])
         hashes: set[str] = set()
         for relative in lua_files:
             for line in emission.outputs[relative].splitlines():

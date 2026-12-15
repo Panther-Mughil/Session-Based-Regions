@@ -552,7 +552,7 @@
                                 <Values>
                                     <Action />
                                     <ActionExecuteScript>
-                                        <ScriptFileName>data/script/sbr_apply.lua</ScriptFileName>
+                                        <ScriptFileName>data/script/sbr.lua</ScriptFileName>
                                     </ActionExecuteScript>
                                 </Values>
                             </TriggerAction>
@@ -606,7 +606,7 @@
                                 <Values>
                                     <Action />
                                     <ActionExecuteScript>
-                                        <ScriptFileName>data/script/sbr_apply.lua</ScriptFileName>
+                                        <ScriptFileName>data/script/sbr.lua</ScriptFileName>
                                     </ActionExecuteScript>
                                 </Values>
                             </TriggerAction>

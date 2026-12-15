@@ -1,6 +1,6 @@
 """Entry-snapshot restore tests (brief 2026-12-14T061500).
 
-The snapshot is captured in sbr_apply (normal mode) before the first relock
+The snapshot is captured in sbr (normal mode) before the first relock
 of the entry, and replayed in sbr_restore on departure. These tests pin the
 five behaviours the brief names:
 
@@ -43,10 +43,10 @@ class SnapshotTest(unittest.TestCase):
         registry = generate.load_registry_data(ROOT / "configs/registry.json")
         cls.policy = generate.build_policy(registry)
         plan = emit.plan_emission(registry, cls.policy)
-        # Only sbr_apply.lua ships now. The legacy names are test aliases of
+        # Only sbr.lua ships now. The legacy names are test aliases of
         # the live script so the existing embedded harnesses exercise the
         # live code path, not a retired script.
-        live = plan.outputs["data/script/sbr_apply.lua"]
+        live = plan.outputs["data/script/sbr.lua"]
         cls.scripts = {
             "apply": live,
             "restore": live,
@@ -232,7 +232,7 @@ class SnapshotTest(unittest.TestCase):
     @unittest.skipUnless(shutil.which("lua"), "requires Lua")
     def test_probe_error_apply_still_captures(self):
         # Addendum: a raising dump getter (table with 3 keys, userdata)
-        # must not stop apply: capture, relock and the sbr_apply log
+        # must not stop apply: capture, relock and the sbr log
         # line all still happen.
         with tempfile.TemporaryDirectory(
                 dir=str(WORKSPACE_ROOT / "Scratch")) as tmp:
@@ -286,7 +286,7 @@ local first=nil for line in p:lines() do if not line:find("index",1,true) then f
 assert(first, "snapshot captured despite probe error")
 local lg=""
 local f=io.open("logs/sbr.log","r") if f then lg=f:read("*a") f:close() end
-assert(lg:find("branch=apply",1,true), "sbr_apply log line written")
+assert(lg:find("branch=apply",1,true), "sbr log line written")
 local dump=""
 local df=io.open("logs/sbr_ts_dump.txt","r") if df then dump=df:read("*a") df:close() end
 assert(dump:find("call ts.GetSavegame%(%)",1,false), "dump ran")

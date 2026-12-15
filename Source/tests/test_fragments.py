@@ -103,7 +103,7 @@ class FragmentShapeTest(unittest.TestCase):
         self.assertLessEqual(len(extra), 1)
         # The emitted live script exists for the fixture session and parses;
         # the retired restore/creative/entered scripts are not emitted.
-        text = emission.outputs["data/script/sbr_apply.lua"]
+        text = emission.outputs["data/script/sbr.lua"]
         self.assertIn("2001209000", text)
         for dead in ("sbr_restore.lua", "sbr_restore_creative.lua",
                      "sbr_entered.lua"):
