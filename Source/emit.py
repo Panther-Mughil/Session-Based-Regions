@@ -1234,10 +1234,31 @@ LOG_STATE.native_probe = function()
                     if name == "OnSessionEnter" then
                         -- Trust the entered session; peer0 is previous.
                         local cur_n = tonumber(cur)
-                        if cur_n and cur_n ~= 180039
-                                and not HIDE_SETS[cur_n] then
+                        if cur_n and cur_n ~= 180039 then
                             local _P = _G.__sbr_native_probe
-                            if _P and type(_P.restore) == "function" then
+                            if HIDE_SETS[cur_n] then
+                                -- Enclave entry: event-primary entry work
+                                -- (record -> hide host menus -> unlock).
+                                local _eok, _eerr = false, nil
+                                if _P and type(_P.enter) == "function" then
+                                    _eok, _eerr = pcall(_P.enter, "event")
+                                elseif type(LOG_STATE.apply_entry) == "function" then
+                                    _eok, _eerr = pcall(LOG_STATE.apply_entry, "event")
+                                end
+                                if not _eok then
+                                    if _P then _P.failed = true end
+                                    pcall(function()
+                                        local _f = io.open(LOGFILE, "a")
+                                        if _f then
+                                            _f:write(log_stamp() .. " | " .. IDENT
+                                                .. " | branch=native_probe_error"
+                                                .. " | event=OnSessionEnter.enter"
+                                                .. " | err=" .. log_clean(tostring(_eerr)) .. "\n")
+                                            _f:close()
+                                        end
+                                    end)
+                                end
+                            elseif _P and type(_P.restore) == "function" then
                                 pcall(_P.restore, "event")
                             elseif type(LOG_STATE.restore_body) == "function" then
                                 pcall(LOG_STATE.restore_body, "event")
@@ -1265,6 +1286,8 @@ LOG_STATE.native_probe = function()
                     end
                 end)
                 if not ok then
+                    local _P = _G.__sbr_native_probe
+                    if _P then _P.failed = true end
                     pcall(function()
                         local f = io.open(LOGFILE, "a")
                         if f then
@@ -3496,11 +3519,13 @@ local function pulse_new_process()
     return fresh
 end
 
-local sid, sid_num = session_guid()
+local function apply_entry(via_override)
+local via_path = (via_override == "event") and "event" or "timer"
 -- Pulse every run, including outside runs that return below: the gap tells
 -- the next entry whether this process has been ticking outside (arrived
 -- from outside) or is fresh (loaded directly inside).
 local pulse_new = pulse_new_process()
+local sid, sid_num = session_guid()
 if not sid_num then return end
 
 -- Host guard (token belt): outside every registered Enclave apply
@@ -3641,11 +3666,49 @@ if pulse_new then marker_remove(APPLY_MARKER) end
 -- below, so a probe error can never block the core. Each is pcall'd
 -- and its done-flags are set before the call.
 local _, watch_entry = pcall(watch_apply, sid_num, mode)
+-- A marker from another Enclave/state is stale for this entry state; clear it
+-- so returning A -> B -> A never sees A's old marker and skips its unlock.
+if not marker_valid(APPLY_MARKER, sig, MARKER_AGE) then
+    marker_remove(APPLY_MARKER)
+end
 -- Trip counter (req 8): AFTER the watch hook and the stale-clear,
 -- no valid apply marker means a new Enclave entry — count it
 -- (re-fires do not recount), then REWRITE the pulse with the new
 -- count. Stored in LOG_STATE (no new main-chunk local: apply is at
 -- the 200-local limit). Restore reads the same counter.
+-- Proof of presence (replaces the old sbr_entered trigger token mint):
+-- the OnSessionEnter callback is the primary proof (inside it the script
+-- session IS the entered session). The timer backup may mint only on a
+-- fresh process/direct load (pulse_new), after an event callback error
+-- (P.failed), or when peer0 agrees with the read session; if peer0
+-- disagrees (a sustained lying read) no entry work or relock runs. If the
+-- peer API is unavailable (offline harness), the bootstrap is allowed.
+local _presence_ok = false
+local _presence_src = "none"
+if via_path == "event" then
+    _presence_ok = true _presence_src = "event"
+else
+    local _P = _G.__sbr_native_probe
+    if _P and _P.failed then
+        _presence_ok = true _presence_src = "event_error" _P.failed = false
+    else
+        local _pok, _peer = pcall(function()
+            return ts.MetaGameManager.GetActiveSessionGUIDOfPeerInt(0)
+        end)
+        if _pok then
+            if tonumber(_peer) == sid_num then
+                _presence_ok = true _presence_src = "peer"
+            end
+        else
+            _presence_ok = true _presence_src = "peer_unavailable"
+        end
+    end
+    -- Direct load inside an Enclave (no arrival event): the hide set is
+    -- already applied in the save, so every sentinel reads locked.
+    if not _presence_ok and pulse_new and not sentinel_unlocked() then
+        _presence_ok = true _presence_src = "bootstrap_direct"
+    end
+end
 LOG_STATE.tok_sess, LOG_STATE.tok_trip = LOG_STATE.token_read()
 do
     local _pf2 = io_open_any(PULSE, "r")
@@ -3679,12 +3742,24 @@ if not (mode == "normal" and marker_valid(APPLY_MARKER, sig, MARKER_AGE)) then
         end
     end
 end
--- Seed confirm AFTER the trip increment (entered bumped the pulse
--- trip before this pass; the token matches the NEW trip).
-LOG_STATE.session_confirm[sid_num] = (
-    LOG_STATE.tok_sess ~= nil and LOG_STATE.tok_sess == sid_num
+local _confirmed = (LOG_STATE.tok_sess ~= nil
+    and LOG_STATE.tok_sess == sid_num
     and LOG_STATE.tok_trip ~= nil
     and LOG_STATE.tok_trip == (LOG_STATE.trip or 0)) or false
+if hide_items and _presence_ok and not _confirmed then
+    LOG_STATE.token_write(sid_num)
+    LOG_STATE.tok_sess = sid_num
+    LOG_STATE.tok_trip = LOG_STATE.trip or 0
+    _confirmed = true
+end
+LOG_STATE.session_confirm[sid_num] = _confirmed
+if hide_items and not _confirmed then
+    pcall(gate_log, sid, "apply", "host_guard", "absent", total, 0, {
+        "reason=session_unconfirmed",
+        "token=" .. tostring(LOG_STATE.tok_sess) .. "/" .. tostring(LOG_STATE.tok_trip),
+    })
+    return
+end
 local transfering_tag = "transfering=deferred"
 
 -- SBR-21 re-hide, BEFORE the marker return: on every apply pass inside
@@ -3765,7 +3840,8 @@ if mode == "normal" and not apply_already then
             end
         end
     end
-    if _vstate == "exists" and not _vmid_trip and not _vdone then
+    if _vstate == "exists" and not _vmid_trip and not _vdone
+            and HIDE_SETS[sid_num] == nil then
         local _vskip = function(g) return NEVER_UNLOCK_LOOKUP[g] end
         verify_n, verify_missing, verify_names = snapshot_verify_pass(
             participant_key(), _vskip)
@@ -4209,7 +4285,7 @@ if mode == "normal" and apply_state.cmiss == 0
     if now then marker_write(APPLY_MARKER, sig, now) end
 end
 
-pcall(gate_log, sid, "apply", "apply", marker_before and "present" or "absent", total, okc, {
+pcall(gate_log, sid, "apply", via_path, marker_before and "present" or "absent", total, okc, {
     "snapshot=" .. tostring(apply_state.sact),
     "snapshot_count=" .. tostring(apply_state.scount),
     "saveid=" .. saveid_hex(),
@@ -4229,6 +4305,19 @@ pcall(gate_log, sid, "apply", "apply", marker_before and "present" or "absent", 
     "deferred=" .. tostring(deferred or "none"),
     transfering_tag,
 })
+end
+
+LOG_STATE.apply_entry = apply_entry
+do
+    local _p = _G.__sbr_native_probe
+    if _p then
+        _p.enter = function(via)
+            apply_entry(via or "event")
+        end
+    end
+end
+-- Timer trigger: bootstrap (register the listener) and backup entry/restore.
+apply_entry("timer")
 '''
 
 # ---------------------------------------------------------------------------
@@ -4872,16 +4961,6 @@ def _slot_order(vanilla_sessions: list[dict],
             f"apply:{session.session_guid}",
             f"Apply Session Based Regions content in {session.session_name}",
         ))
-    for session in sessions:
-        slots.append((
-            f"hide:{session.session_guid}",
-            f"Hide Session Based Regions menus in {session.session_name}",
-        ))
-    for session in sessions:
-        slots.append((
-            f"entry_apply:{session.session_guid}",
-            f"Apply Session Based Regions content on entry in {session.session_name}",
-        ))
     return slots
 
 def allocate(registry: dict, vanilla_sessions: list[dict],
@@ -4940,7 +5019,7 @@ def allocate(registry: dict, vanilla_sessions: list[dict],
                 f"SBR's reserved machinery block {block_start}-{block_end}; a "
                 "session's triggers come from its own band, not SBR's block"
             )
-        for prefix in ("apply", "hide", "entry_apply"):
+        for prefix in ("apply",):
             session_ranges[f"{prefix}:{session.session_guid}"] = (lo, hi)
 
     result: dict[str, str] = {}
@@ -5507,56 +5586,10 @@ def plan_emission(registry: dict, policy: "generate.Policy",
             name=f"Apply Session Based Regions content in {session.session_name}",
             script=f"{SCRIPT_STEM}_apply.lua",
         ))
-    # One hide trigger per real session, in the archived proven MenuGate shape:
-    # a plain ConditionActiveSession on the session GUID with no
-    # SessionBlacklist, so it fires the moment the session becomes active
-    # instead of waiting for the apply trigger's next 2 s tick. No SubTriggers
-    # gate is needed. The 2 s reset and AutoRegisterTrigger 1 keep it live.
-    #
-    # It runs `sbr_apply.lua`, not `sbr_restore.lua` (LoH-54/SBR-11). In a
-    # creative save the hide trigger executes on the arrival frame while the
-    # entry-apply trigger does not: in sbr.log every New World -> Marudia switch
-    # shows the hide script run at T (branch=hide) and the first sbr_apply run
-    # 3-4 s later (branch=apply, pulse=new), and two full sbr_apply passes
-    # complete inside that one second, so the gap is trigger timing, not script
-    # runtime. `sbr_restore.lua`'s hide branch only relocks and returns
-    # (sbr_restore.lua:700-711), so while it held this trigger the Marudia
-    # Timber ProductionChain (2001202171), unlocked only by sbr_apply's
-    # creative branch, waited on the 2 s timer. Pointing the hide trigger at
-    # sbr_apply puts the unlock on the arrival frame in both modes: sbr_apply
-    # unlocks the session's own content and then relocks the hide set
-    # (sbr_apply.lua:1039-1056), and its normal-mode marker keeps a repeat to
-    # one pass. The trigger GUID is unchanged (ruling 12); locks stay in Lua
-    # (ruling 3); apply/restore/creative stay separate files (ruling 6).
-    for session in real:
-        trigger_chunks.append(SESSION_ACTIVE_TRIGGER.format(
-            guid=allocation[f"hide:{session.session_guid}"],
-            name=f"Hide Session Based Regions menus in {session.session_name}",
-            session=session.session_guid,
-            script=f"{SCRIPT_STEM}_apply.lua",
-            entered_action=ENTERED_ACTION_ITEM.format(entered_script=f"{SCRIPT_STEM}_entered.lua"),
-            subs="",
-        ))
-    # One entry apply trigger per real session: a plain ConditionActiveSession
-    # on the session GUID, the same condition the hide trigger proves fires on
-    # a session transition in game. It unlocks the session's content the moment
-    # the session becomes active instead of on the next 2 s timer tick. The 2 s
-    # reset re-arms it and AutoRegisterTrigger 1 registers it. No mode gate: the
-    # entry apply must fire in creative mode too. The old not-creative SubTrigger
-    # made creative rely on the 2 s timer, so the content that a relock on
-    # departure (the Timber ProductionChain among it) left un-unlocked popped in
-    # one to two ticks after arrival, while the creative grant covered the plain
-    # buildings. The script is idempotent and creative re-applies every 2 s
-    # anyway, so an extra immediate run on entry is harmless.
-    for session in real:
-        trigger_chunks.append(SESSION_ACTIVE_TRIGGER.format(
-            guid=allocation[f"entry_apply:{session.session_guid}"],
-            name=f"Apply Session Based Regions content on entry in {session.session_name}",
-            session=session.session_guid,
-            script=f"{SCRIPT_STEM}_apply.lua",
-            entered_action=ENTERED_ACTION_ITEM.format(entered_script=f"{SCRIPT_STEM}_entered.lua"),
-            subs="",
-        ))
+    # The per-session hide and entry-apply triggers (ConditionActiveSession,
+    # 2 s reset) are retired: entry work now runs from the Lua OnSessionEnter
+    # event, and the timer apply trigger above is only the bootstrap/backup.
+    # Their four consumer GUIDs are recorded retired by allocate().
     outputs["data/config/export/main/asset/assets.xml"] = (
         "<ModOps>\n"
         "    <!-- Generated by Session Based Regions emit.py. Do not hand edit. -->\n"

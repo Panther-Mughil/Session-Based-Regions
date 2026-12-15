@@ -748,7 +748,7 @@ local KNOWN_SESSIONS = {
 -- emit time; SESSION_COUNT is the number of real sessions in the build.
 local BUILD = "0.1.0"
 local SESSION_COUNT = 2
-local REGISTRY_HASH = "44b7f790"
+local REGISTRY_HASH = "a6634500"
 
 -- fails/note_fail and marker_exists moved up into the snapshot helpers
 -- (before LOG_LUA); see SNAPSHOT_LUA_HELPERS. Do not redeclare them here.
@@ -1041,10 +1041,31 @@ LOG_STATE.native_probe = function()
                     if name == "OnSessionEnter" then
                         -- Trust the entered session; peer0 is previous.
                         local cur_n = tonumber(cur)
-                        if cur_n and cur_n ~= 180039
-                                and not HIDE_SETS[cur_n] then
+                        if cur_n and cur_n ~= 180039 then
                             local _P = _G.__sbr_native_probe
-                            if _P and type(_P.restore) == "function" then
+                            if HIDE_SETS[cur_n] then
+                                -- Enclave entry: event-primary entry work
+                                -- (record -> hide host menus -> unlock).
+                                local _eok, _eerr = false, nil
+                                if _P and type(_P.enter) == "function" then
+                                    _eok, _eerr = pcall(_P.enter, "event")
+                                elseif type(LOG_STATE.apply_entry) == "function" then
+                                    _eok, _eerr = pcall(LOG_STATE.apply_entry, "event")
+                                end
+                                if not _eok then
+                                    if _P then _P.failed = true end
+                                    pcall(function()
+                                        local _f = io.open(LOGFILE, "a")
+                                        if _f then
+                                            _f:write(log_stamp() .. " | " .. IDENT
+                                                .. " | branch=native_probe_error"
+                                                .. " | event=OnSessionEnter.enter"
+                                                .. " | err=" .. log_clean(tostring(_eerr)) .. "\n")
+                                            _f:close()
+                                        end
+                                    end)
+                                end
+                            elseif _P and type(_P.restore) == "function" then
                                 pcall(_P.restore, "event")
                             elseif type(LOG_STATE.restore_body) == "function" then
                                 pcall(LOG_STATE.restore_body, "event")
@@ -1072,6 +1093,8 @@ LOG_STATE.native_probe = function()
                     end
                 end)
                 if not ok then
+                    local _P = _G.__sbr_native_probe
+                    if _P then _P.failed = true end
                     pcall(function()
                         local f = io.open(LOGFILE, "a")
                         if f then

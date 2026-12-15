@@ -123,12 +123,14 @@ class FragmentShapeTest(unittest.TestCase):
             (node.findtext("GUID") or "").strip()
             for node in root.iter("Standard")
         }
-        # No common restore/settle machinery; 16 save-ID flags (Part A) +
-        # one save-ID check flag + 3 triggers/session.
-        self.assertEqual(len(guids), 17 + 3 * 2)
-        for guid in ("2001202006", "2001202007", "2001202008",
-                     "2001204900", "2001204901", "2001204902"):
+        # 17 save-ID flags (Part A) + one timer apply trigger/session; the
+        # hide/entry triggers and their GUIDs are retired.
+        self.assertEqual(len(guids), 17 + 1 * 2)
+        for guid in ("2001202006", "2001204900"):
             self.assertIn(guid, guids)
+        for guid in ("2001202007", "2001202008",
+                     "2001204901", "2001204902"):
+            self.assertNotIn(guid, guids)
         # Real build (no fixtures): each session hides the region menu plus the
         # other session's content, minus the two streets.
         self.assertEqual(len(policy.hide_set(marudia)), 968)
@@ -443,29 +445,21 @@ class CanaryTest(unittest.TestCase):
         )
         xml = emission.outputs["data/config/export/main/asset/assets.xml"]
         root = ET.fromstring(xml)
-        # 17 save-ID flags (Part A), plus one apply, one hide and one entry
-        # apply per real session; the retired restore/settle triggers are gone.
+        # 17 save-ID flags (Part A), plus one timer apply trigger per real
+        # session; the hide/entry and restore/settle triggers are retired.
         self.assertEqual(
-            len(root.findall("ModOp")), 17 + 3 * len(policy.sessions))
+            len(root.findall("ModOp")), 17 + len(policy.sessions))
         guids = {
             (node.findtext("GUID") or "").strip()
             for node in root.iter("Standard")
         }
-        self.assertEqual(len(guids), 17 + 3 * len(policy.sessions))
+        self.assertEqual(len(guids), 17 + len(policy.sessions))
         self.assertIn(emission.allocation["apply:2001229000"], guids)
-        self.assertIn(emission.allocation["hide:2001229000"], guids)
-        self.assertIn(emission.allocation["entry_apply:2001229000"], guids)
         self.assertTrue(
             2001229001 <= int(emission.allocation["apply:2001229000"]) <= 2001229009
         )
-        self.assertTrue(
-            2001229001 <= int(emission.allocation["hide:2001229000"]) <= 2001229009
-        )
-        self.assertTrue(
-            2001229001
-            <= int(emission.allocation["entry_apply:2001229000"])
-            <= 2001229009
-        )
+        self.assertNotIn("hide:2001229000", emission.allocation)
+        self.assertNotIn("entry_apply:2001229000", emission.allocation)
 
     def test_a_bad_canary_fails_only_itself(self):
         # The good build is unchanged. Adding the deliberately broken fixture
@@ -555,19 +549,17 @@ class AllocationSafetyTest(unittest.TestCase):
         # 2001202008, so the freed apply slot first-fits past the retired
         # 2001202006 and both pinned GUIDs.
         del library["allocations"]["apply:2001202000"]
-        library["retired"] = {"apply:old_marudia": "2001202006"}
+        library.setdefault("retired", {})["apply:old_marudia"] = "2001202006"
         emission = emit.plan_emission(data, policy, vanilla_guids=set())
         chosen = int(emission.allocation["apply:2001202000"])
         self.assertNotEqual(chosen, 2001202006)
         self.assertNotEqual(chosen, 2001202007)
         self.assertNotEqual(chosen, 2001202008)
         self.assertEqual(chosen, 2001202009)
-        self.assertEqual(
-            emission.allocation["hide:2001202000"], "2001202007")
-        self.assertEqual(
-            emission.allocation["entry_apply:2001202000"], "2001202008")
-        self.assertEqual(
-            data["guid_library"]["retired"]["apply:old_marudia"], "2001202006")
+        retired = data["guid_library"]["retired"]
+        self.assertEqual(retired["apply:old_marudia"], "2001202006")
+        self.assertEqual(retired["hide:2001202000"], "2001202007")
+        self.assertEqual(retired["entry_apply:2001202000"], "2001202008")
 
     def test_a_stale_live_allocation_is_automatically_retired(self):
         data, policy = self.base()

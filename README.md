@@ -124,7 +124,7 @@ allocations. A modder submits one file and adds one dependency line.
 | `session_name` | Human-readable session name |
 | `region` | Its region menu key, one of the keys the registry declares |
 | `script_prefix` | A unique prefix for the session (labelling only; no session-named script is emitted) |
-| `guid_range` | The slice of the session mod's own GUID band the emitter may allocate this session's apply, hide and entry apply triggers from. Required for a real session; the emitter refuses one without it. Never inside SBR's `2001229960`-`2001229999` block |
+| `guid_range` | The slice of the session mod's own GUID band the emitter may allocate this session's timer apply trigger from. Required for a real session; the emitter refuses one without it. Never inside SBR's `2001229960`-`2001229999` block |
 | `categories` | The tab GUIDs the session owns |
 | `items` | The building GUIDs inside those tabs |
 | `session_additions` | Scanned additions a mod puts inside this session's tabs |
@@ -215,9 +215,8 @@ A session mod declares content in the registry, not in a trigger. Put the
 entry baseline in `always_on_entry`, threshold-gated content in
 `progression_items`, and everything else in `content_items`; declare the slice
 of your own GUID band in `guid_range`. The emitter allocates the session's
-apply, hide and entry apply triggers from that range and runs the shared
-`sbr_apply.lua` and `sbr_restore.lua`, so the session ships no hand-written
-session-entry trigger. A session that owns its own region (its own menu key)
+apply trigger from that range and runs the shared `sbr_apply.lua`, so the
+session ships no hand-written session-entry trigger. A session that owns its own region (its own menu key)
 does not need SBR at all: it has no shared menu to hide.
 
 A region file (`configs/regions/<key>.json`) declares:
@@ -406,34 +405,72 @@ python3 -I scan.py --game-dir "/mnt/G/Games/Anno 1800" \
 
 ## The restore path
 
-When the player is in a **vanilla or unknown session**, the gate must replay
-the game's own unlock rules rather than leave everything locked. `emit.py`
-does that through the shared `sbr_restore.lua` script, driven by one trigger
-per vanilla session plus the generic `SessionBlacklist` trigger. Both restore
-scripts also relock the union of every session's `content_items`, so a
-custom-session product or building never appears outside its session. A
+When the player leaves an Enclave and arrives in a **vanilla or unknown host
+session**, the gate must replay the game's own unlock rules rather than leave
+everything locked. The old per-host restore triggers were retired on
+2026-12-15 (owner decision): the restore is now **event-primary** with the
+2-second timer apply as the **heartbeat backup**. No restore trigger asset is
+emitted any more.
+
+- **Event path (primary), both directions.** The shared log block registers
+  `event.OnSessionEnter` / `OnSessionLoad` / `OnSessionLoaded` once per process
+  (`LOG_STATE.native_probe`). On an `OnSessionEnter` arrival the callback
+  trusts `session.getSessionGUID()` (the entered session; peer0 lags one
+  step). Entering an Enclave calls the entry work (`via=event`, branch
+  `apply`: record, hide host menus, unlock Enclave content); entering a host
+  calls the shared restore/creative routine (`via=event`, branch
+  `restore`/`creative`). The world map is never treated as an Enclave or a
+  host arrival that needs work. The timer apply's first pass registers the
+  listener after a game start or load.
+- **Heartbeat and bootstrap (backup).** The timer apply trigger runs
+  `sbr_apply.lua` in every session. In a host it runs the shared restore
+  routine with `via=heartbeat` when the hide is in effect, a restore marker
+  is absent, or a pending snapshot needs verification. Inside an Enclave it
+  is the bootstrap/backup entry pass (`via=timer`) when the event is dead,
+  the callback errored, or a direct load inside an Enclave fires no arrival
+  event.
+- **Proof of presence (replaces the entered-token trigger).** The
+  `sbr_entered.lua` trigger action is retired. The event callback is the
+  trusted arrival proof; a timer backup may mint the per-trip token only on
+  a fresh process/direct load (pulse new and hide sentinels locked), after a
+  callback error flag, or when peer0 agrees with the read session. A
+  sustained lying session read (peer0 disagrees) does no entry work or relock.
+- **Creative mode.** The same shared routine branches on
+  `ts.GameSetup.GetIsCreativeMode()`: in creative it force-unlocks every item
+  in the ITEMS union, relocks the never-unlock and content sets, and latches
+  the creative marker. Both the event callback and the heartbeat reach it.
+- **Settle / verify / give-up.** The old generic trigger's 500 ms delayed settle
+  flag and the 100 ms settle triggers were removed with the rest of the common
+  machinery. Their job — the second-pass verify of a pending restore and the
+  retry/give-up bound — now rides the heartbeat's next timer pass (`pending`
+  snapshots keep the restore marker open and make the heartbeat re-enter the
+  shared routine) and the existing verify/retry/give-up logic in the shared
+  body.
+- **Retired per-session triggers.** The old `ConditionActiveSession` hide and
+  entry-apply triggers (Marudia 2001202007/2001202008, Iximil
+  2001204901/2001204902) are removed. Only one timer apply trigger per
+  Enclave remains (Marudia 2001202006, Iximil 2001204900), used as bootstrap
+  and backup. The old hide branch inside `sbr_restore.lua` is not reachable
+  from a trigger.
+- **Logs.** Every restore/creative line carries `via=event|heartbeat` and
+  `path=event|heartbeat` plus `reason=...`; entry lines carry `via=event` or
+  `via=timer`. Every emitted script's startup line ends with
+  `paths=event,heartbeat`.
+
+The shared routine also relocks the union of every session's `content_items`,
+so a custom-session product or building never appears outside its session. A
 region's `never_unlock` entries (the AI-only chains) are skipped by the
-restore's trigger replay and relocked for the current participant only.
+restore and relocked for the current participant only. The data behind the
+restore is each region file's `vanilla_sessions`; `restore_plan(policy)`
+remains the policy-level record of that data.
 
-The data behind it is each region file's `vanilla_sessions`; `restore_plan(policy)`
-remains the policy-level record of that data. `Policy.emission_plan()` still
-marks the hook `"implemented": false` because the policy object does not run
-scripts itself; the emitter is what turns the data into the proven Lua.
-
-A restore or creative run that finds a **valid marker** is a no-work re-fire: it
-returns silently and writes no log line. Only the pass that actually does work
-logs `branch=restore`, `branch=creative` or `branch=hide`; the apply path logs
-`branch=apply`. This keeps a player sitting in a steady session from getting a
-line every dedupe window (60 s). The arrival settle pass that catches the lag
-case still does its work: it finds no marker and falls through to the restore,
-which logs normally.
-
-The apply marker is keyed to the current participant and cleared by a
-five-second pulse file (`logs/sbr_apply.pulse`), so a save loaded directly into
-a session, or a new save, always runs the apply once even when a marker from
-the previous run is still fresh. A pause longer than five seconds causes one
-harmless re-apply. The apply line logs `pulse=new` on that first run,
-`pulse=seen` on the 2-second re-fires, and `participant=<id>(<source>)`.
+A run that finds a **valid marker** is a no-work re-fire: it returns without
+doing work (but still writes one `reason=marker_valid` line per trip). Only a
+pass that actually does work logs the full restore line. The apply marker is
+keyed to the current participant and cleared by a five-second pulse file
+(`logs/sbr_apply.pulse`), so a save loaded directly into a session, or a new
+save, always runs the apply once even when a marker from the previous run is
+still fresh. A pause longer than five seconds causes one harmless re-apply.
 
 ---
 
@@ -451,34 +488,45 @@ The suite asserts the multi-session rule directly: each session's hide set
 contains every other session's content and none of its own. The arithmetic is
 visible above — Marudia `186 + 101 − 2 = 285`, Iximil `186 + 106 − 2 = 290`.
 
-**SBR's shared machinery — 15 GUIDs, `2001229960`–`2001229974`:**
+**Retired shared restore machinery — 15 GUIDs, `2001229960`–`2001229974`:**
 
-| GUID | Name | Condition | Action |
+These were the per-host restore triggers, their five creative twins, the
+generic restore pair and the settle flag/triggers. They are **no longer
+emitted** (owner decision 2026-12-15). Their GUIDs are recorded under
+`guid_library.retired` so first-fit can never hand them out again; they are
+freed from the mod's XML, not reused:
+
+| GUID | Retired name |
+|---|---|
+| `2001229960` | Restore in the Old World |
+| `2001229961` | Restore in the New World |
+| `2001229962` | Restore in Enbesa |
+| `2001229963` | Restore in the Arctic |
+| `2001229964` | Restore in Cape Trelawney |
+| `2001229965`–`2001229969` | The five creative twins |
+| `2001229970` | Generic restore, any unlisted session |
+| `2001229971` | Generic restore, creative |
+| `2001229972` | Settle flag |
+| `2001229973` | Settle after arrival |
+| `2001229974` | Settle after arrival, creative |
+
+The 17 save-ID flags (`2001229975`–`2001229990` plus the checksum check
+`2001229991`) are Part A data assets, not restore triggers, and remain
+emitted.
+
+**Per-session triggers SBR emits — one per session, from the session's own
+`guid_range` (bootstrap/backup timer only):**
+
+| Session | Arm | Timer apply (2 s) | Retired consumer GUIDs |
 |---|---|---|---|
-| `2001229960` | Restore in the Old World | session `180023`, not creative, 2 s timer | `sbr_restore.lua` |
-| `2001229961` | Restore in the New World | session `180025` | `sbr_restore.lua` |
-| `2001229962` | Restore in Enbesa | session `112132` | `sbr_restore.lua` |
-| `2001229963` | Restore in the Arctic | session `180045` | `sbr_restore.lua` |
-| `2001229964` | Restore in Cape Trelawney | session `110934` | `sbr_restore.lua` |
-| `2001229965`–`2001229969` | The five creative twins | the same five sessions, creative | `sbr_restore_creative.lua` |
-| `2001229970` | Generic restore, any unlisted session | active session, `SessionBlacklist 1`, not creative, 2 s timer | `sbr_restore.lua`, then a 500 ms delayed settle |
-| `2001229971` | Generic restore, creative | the same, creative | `sbr_restore_creative.lua`, then the same cue |
-| `2001229972` | Settle flag | an `Asset`, not a trigger | locked by the settle triggers after the cue |
-| `2001229973` | Settle after arrival | flag unlocked, not creative, 100 ms | `sbr_restore.lua`, then locks the flag |
-| `2001229974` | Settle after arrival, creative | flag unlocked, creative, 100 ms | `sbr_restore_creative.lua`, then locks the flag |
+| Marudia | Land of Harvests | `2001202006` | hide `2001202007`, entry `2001202008` |
+| Iximil | The Golden Fibre | `2001204900` | hide `2001204901`, entry `2001204902` |
 
-**Per-session triggers SBR emits — three per session, from the session's own
-`guid_range`:**
-
-| Session | Apply (2 s timer) | Hide (`ConditionActiveSession`) | Entry apply (active session, normal mode) |
-|---|---|---|---|
-| Marudia | `2001202006` | `2001202007` | `2001202008` |
-| Iximil | `2001204900` | `2001204901` | `2001204902` |
-
-The apply and entry triggers run `data/script/sbr_apply.lua`; the hide trigger
-runs `data/script/sbr_restore.lua`. The session is read at runtime from the
-active-session GUID, so the scripts are shared and only the trigger GUIDs
-differ.
+The timer trigger runs `data/script/sbr_apply.lua`; entry and return are driven
+by the Lua `OnSessionEnter` event. The four retired consumer GUIDs are freed
+for their owning mods (recorded in `guid_library.retired` by SBR, never
+reused by SBR). The session is read at runtime from the active-session GUID,
+so the script is shared and only the trigger GUID differs.
 
 **Consumer-owned progression triggers are not SBR's.** They live in each
 consumer mod's `[Component] Triggers`, which is the authority for their
@@ -603,9 +651,16 @@ Mod/
   data/config/gui/texts_{chinese,english,french,german,italian,
                          japanese,korean,polish,russian,spanish,taiwanese}.xml
   data/script/sbr_apply.lua
+  data/script/sbr_entered.lua
   data/script/sbr_restore.lua
   data/script/sbr_restore_creative.lua
 ```
+
+Only `sbr_apply.lua` is referenced by a trigger (the timer apply trigger).
+`sbr_restore.lua`, `sbr_restore_creative.lua` and `sbr_entered.lua` are not
+trigger-referenced; they remain emitted as standalone shared-body entry
+points used by the test harness and simulator history (AGENTS ruling 6). The
+live entry and restore paths share the one routine in `sbr_apply.lua`.
 
 `Mod/` carries no README: the manifest carries the name and description, and
 this document is the single README. The eleven `texts_*.xml` files are
@@ -643,37 +698,28 @@ It reuses the **proven** session-gate shape byte for byte:
   session, so the trigger can fire in any session harmlessly. The earlier
   `ConditionActiveSession` apply trigger did not fire on a direct save load,
   so the 2-second timer stays the direct-load safety net;
-- the restore triggers and the per-session entry apply trigger use
-  `ConditionActiveSession`; the entry trigger supplements the timer on a live
-  session transition, which the hide trigger proves fires in game;
-- one restore trigger per vanilla session plus the generic
-  `SessionBlacklist` trigger and the settle flag/settle triggers, anchored on
-  the same vanilla assets (`130248` and `133179`);
+- the per-session timer apply trigger is anchored on the same vanilla asset
+  (`130248`, plus `133179` for the save-ID flags); no restore, settle, hide
+  or entry trigger asset is emitted;
 - the runtime log block, the marker rules and the restore/creative logic from
   the former `Projects/Anno-Forge/LandofHarvests/[Component] MenuGate/`.
 
-**SBR emits one apply trigger, one hide trigger and one entry apply trigger per real session,
-and owns the whole runtime.** The 15 common triggers come first; each real session then gets an
-apply trigger running the generic `data/script/sbr_apply.lua` on a 2-second timer, a hide
-trigger running `data/script/sbr_restore.lua` with a plain `ConditionActiveSession` and a
-2-second reset, so the host menu hides as the session becomes active instead of on the apply
-timer's next tick, and an entry apply trigger running `sbr_apply.lua` from the same plain
-`ConditionActiveSession`, gated to normal mode. The entry trigger unlocks the session menu as
-the session becomes active instead of up to 2 seconds later on the timer. The apply marker is
-cleared only on a restore run that leaves the session, so the 2-second hide re-fire inside the
-session cannot make the apply redo its full pass every tick. The
-apply script reads the active session GUID and, when the session has `content_items`, unlocks
-them and relocks that session's hide set (`policy.hide_set`). The restore scripts read
-the active session too: inside any registered session they relock its hide
-set, everywhere else they replay the game's own unlock triggers and relock the
-content union. `HIDE_SETS` carries one set per session — Marudia 285 and Iximil
-290 GUIDs in the committed registry. The apply script also checks each set
-against `EXPECTED_HIDE_MIN` (285 and 290), `EXPECTED_PROGRESSION` (18 and 23)
-and `EXPECTED_ALWAYS` (23 and 15); a fragment that loaded short logs
+**SBR emits one timer apply trigger per real session and owns the whole
+runtime.** The trigger runs `data/script/sbr_apply.lua` on a 2-second timer;
+it is the bootstrap that registers the `OnSessionEnter` listener after game
+start/load and the backup that does entry work if the event did not. Entry
+and return are driven by the Lua event. The apply script reads the active
+session GUID: inside an Enclave it records the host snapshot, unlocks the
+session's content and relocks its hide set (`policy.hide_set`); in a host it
+runs the shared restore/creative routine as the heartbeat backup. `HIDE_SETS` carries one set per session — Marudia 285 and Iximil 290
+GUIDs in the committed registry. The apply script also checks each set against
+`EXPECTED_HIDE_MIN` (285 and 290), `EXPECTED_PROGRESSION` (18 and 23) and
+`EXPECTED_ALWAYS` (23 and 15); a fragment that loaded short logs
 `BAD-FRAGMENT` and refuses to touch anything.
 
 Every emitted script writes one startup line to `logs/sbr.log`:
-`script=<name> | build=0.1.0 | sessions=<n> | registry=<hash>`. The hash is a
+`script=<name> | build=0.1.0 | sessions=<n> | registry=<hash> |
+paths=event,heartbeat`. The hash is a
 digest of the merged registry the build was emitted from (the base registry,
 the `configs/regions/*.json` files and every `configs/sessions/*.json`). In
 the current emit it is `6f007e4a` with `sessions=2`; it is
@@ -724,33 +770,31 @@ placeholder session's trigger name mark it explicitly.
 `2001200000`-`2001229999` band are a shared pool split between the
 `[Component] Streets Unified` submod and SBR itself:
 Streets Unified owns `2001229950`-`2001229959` (five in use, five reserved) and
-Session Based Regions owns `2001229960`-`2001229999`. That 40-GUID pool is
-recorded as `guid_library` in the registry and holds the **common machinery**
-only: one restore trigger per vanilla session, the matching creative triggers,
-the generic restore pair and the settle flag/triggers. The first 15 slots
-(`2001229960`-`2001229974`) are exactly that machinery. Every machinery
-allocation is recorded in `guid_library.allocations`, so a second run is
-byte-identical. Every GUID in the block was checked against the vanilla index
-(`Scratch/vanilla-index.json`), the extracted corpus, the registered community
-ranges and the project tree before allocation; the emitter refuses any common
-allocation outside the block (including anything at or below `2001229959`), or
-one that the registry, a vanilla GUID or another allocation already uses.
+Session Based Regions owns `2001229960`-`2001229999`. The first 15 slots
+(`2001229960`-`2001229974`) held the per-host restore triggers, creative
+twins, generic restore pair and settle machinery; all 15 are retired
+(recorded in `guid_library.retired`, not emitted, not reusable). The 17
+save-ID flags occupy `2001229975`-`2001229991`; the rest of the block stays
+reserved machinery. Every live allocation is recorded in
+`guid_library.allocations`, so a second run is byte-identical. Every GUID in
+the block was checked against the vanilla index (`Scratch/vanilla-index.json`),
+the extracted corpus, the registered community ranges and the project tree
+before allocation; the emitter refuses a session allocation that overlaps the
+block (including anything at or below `2001229959`), or one that the registry,
+a vanilla GUID or a retired/current allocation already uses.
 
-**A session mod owns its session band.** Each real session's three triggers are
-allocated from that session mod's own `guid_range`, declared on its registry
-entry. Land of Harvests reserves `2001202000`-`2001202019` for Sessions;
-`2001202000`-`2001202005` are live assets, so Marudia declares
-`2001202006`-`2001202019` and takes `2001202006`-`2001202008`. The Golden
-Fibre reserves `2001204000`-`2001204999`; Iximil declares
-`2001204900`-`2001204929` and takes `2001204900`-`2001204902`. The
-emitter refuses a session range that overlaps SBR's machinery block, and a
-pinned allocation that falls outside the range it belongs to. A session mod
-still defines no trigger shape: it declares its session, its `content_items`,
-its optional `progression_items` and `always_on_entry`, and its `guid_range`,
-and the emitted apply trigger runs the generic `data/script/sbr_apply.lua`,
-which unlocks that session's content and relocks its hide set at runtime. The
-restore scripts relock the union of every session's content in vanilla and
-unknown sessions.
+**A session mod owns its session band.** Each real session's one timer
+trigger is allocated from that session mod's own `guid_range`, declared on
+its registry entry. Land of Harvests reserves `2001202000`-`2001202019` for
+Sessions; `2001202000`-`2001202005` are live assets, so Marudia declares
+`2001202006`-`2001202019` and takes `2001202006` (`2001202007` and
+`2001202008`, the retired hide/entry GUIDs, are freed). The Golden Fibre
+reserves `2001204000`-`2001204999`; Iximil declares `2001204900`-`2001204929`
+and takes `2001204900` (`2001204901` and `2001204902` freed). The emitter
+refuses a session range that overlaps SBR's machinery block, and a pinned
+allocation that falls outside the range it belongs to. A session mod defines
+no trigger shape: it declares its session, its `content_items`, its optional
+`progression_items` and `always_on_entry`, and its `guid_range`.
 
 ---
 
@@ -790,8 +834,8 @@ verified against `LandofHarvests/data/panther/construction_menus/assets.include.
 (read only). `scan.py`'s mod discovery, ModOp reading and category expansion
 were copied and adapted from
 `Projects/Public/Anno_Session_Regions/src/scan_mods.py` into this project, so
-the library is standalone at runtime. `emit.py`'s trigger templates, settle
-machinery and script bodies are copied from the proven SessionMenuGate
+the library is standalone at runtime. `emit.py`'s trigger templates (the retired settle machinery included) and
+script bodies are copied from the proven SessionMenuGate
 generator, now archived at
 `Archives/SessionMenuGate-2026-11-22/SessionMenuGate/generate.py`, and the
 `LandofHarvests/[Component] MenuGate` files, so the gate reuses a shape that
