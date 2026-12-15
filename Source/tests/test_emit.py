@@ -1252,15 +1252,19 @@ class EmitTest(unittest.TestCase):
         # copy missed it).
         self.assertIn("SetRelockNet, CONTENT_ITEMS[i]", _body_apply)
 
-    def test_event_restore_calls_the_shared_routine_with_agreement_guard(self):
-        # Brief 2026-12-15T100000: OnSessionEnter calls the one shared
-        # restore routine as via=event only when the peer-0 session and
-        # session.getSessionGUID() agree; disagreement logs and stops.
+    def test_event_restore_trusts_entered_session_and_logs_prev(self):
+        # Follow-up 2026-12-15: inside OnSessionEnter the script session
+        # is already the entered (destination) session while peer0 lags
+        # one arrival; the callback trusts it, logs prev=, and calls the
+        # one shared restore routine as via=event. Non-callback events
+        # keep the strict disagreement rule.
         emission = self.plan()
         apply = emission.outputs["data/script/sbr_apply.lua"]
         restore = emission.outputs["data/script/sbr_restore.lua"]
         for text in (apply, restore):
             self.assertIn("GetActiveSessionGUIDOfPeerInt", text)
+            self.assertIn("| prev=", text)
+            self.assertIn("Trust the entered session; peer0 is previous.", text)
             self.assertIn("reason=session_disagree", text)
             self.assertIn("reason=event", text)
             self.assertIn("_p.restore = function(via)", text)

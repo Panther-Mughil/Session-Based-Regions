@@ -984,13 +984,14 @@ end
 -- Native-event probe and event restore path: register
 -- OnSessionEnter/Load/Loaded once per process via a global guard;
 -- each callback pcall-wrapped and writes one sbr.log line. Nothing
--- escapes (an escaping callback error can crash silently). On
--- OnSessionEnter the callback decides the host session itself:
--- GetActiveSessionGUIDOfPeerInt(0) must agree with
--- session.getSessionGUID(); disagreement logs reason=session_disagree
--- and does nothing. Agreement in a host session calls the one shared
--- restore routine (LOG_STATE.restore_body, set by apply/restore on
--- P.restore) with via=event. Never yields, sleeps or loops unboundedly.
+-- escapes (an escaping callback error can crash silently). Inside
+-- OnSessionEnter, session.getSessionGUID() is already the entered
+-- (destination) session and is trusted as such; GetActiveSessionGUIDOfPeerInt(0)
+-- lags one arrival there, so peer0 is logged as prev= and expected lag
+-- still acts. A host entered session calls the one shared restore
+-- routine (LOG_STATE.restore_body, set by apply/restore on P.restore)
+-- with via=event. Non-callback paths keep their strict agreement rule.
+-- Never yields, sleeps or loops unboundedly.
 LOG_STATE.native_probe = function()
     pcall(function()
         _G.__sbr_native_probe = _G.__sbr_native_probe or {}
@@ -1012,11 +1013,13 @@ LOG_STATE.native_probe = function()
                         return session.getSessionGUID() end)
                     if _ok and _v ~= nil then cur = tostring(_v) end
                     local peers = LOG_STATE.active_peer_tag()
+                    local peer = peers:match("^active_peer=0:([^,]*)") or "?"
                     local line = log_stamp() .. " | " .. IDENT
                         .. " | branch=native_probe"
                         .. " | event=" .. name
                         .. " | payload=" .. payload
                         .. " | session=" .. cur
+                        .. " | prev=" .. tostring(peer)
                         .. " | " .. peers
                         .. " | trip=" .. tostring(LOG_STATE.trip or 0)
                     if name == "OnSessionEnter" then
@@ -1036,18 +1039,21 @@ LOG_STATE.native_probe = function()
                         if f then f:write(line .. "\n") f:close() end
                     end)
                     if name == "OnSessionEnter" then
-                        local peer = peers:match("^active_peer=0:([^,]*)")
-                            or "?"
+                        -- Trust the entered session; peer0 is previous.
+                        local cur_n = tonumber(cur)
+                        if cur_n and cur_n ~= 180039
+                                and not HIDE_SETS[cur_n] then
+                            local _P = _G.__sbr_native_probe
+                            if _P and type(_P.restore) == "function" then
+                                pcall(_P.restore, "event")
+                            end
+                        end
+                    else
+                        -- Non-callback events keep the strict agreement
+                        -- rule: peer0 matched reality on those passes.
                         local cur_n = tonumber(cur)
                         local peer_n = tonumber(peer)
-                        if cur_n and peer_n and cur_n == peer_n then
-                            if cur_n ~= 180039 and not HIDE_SETS[cur_n] then
-                                local _P = _G.__sbr_native_probe
-                                if _P and type(_P.restore) == "function" then
-                                    pcall(_P.restore, "event")
-                                end
-                            end
-                        else
+                        if not (cur_n and peer_n and cur_n == peer_n) then
                             pcall(function()
                                 local f = io.open(LOGFILE, "a")
                                 if f then
