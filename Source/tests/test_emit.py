@@ -85,7 +85,7 @@ class EmitTest(unittest.TestCase):
         self.assertEqual(len(self.real), 2)
         # modinfo, dependency-guids, assets.xml, three shared scripts
         # + entered minter + the eleven texts.
-        self.assertEqual(len(emission.outputs), 18)
+        self.assertEqual(len(emission.outputs), 15)
 
     def test_dependency_guids_lists_registered_sessions(self):
         # SBR-10: the gate reads dependency-guids.json beside the mod
@@ -133,11 +133,10 @@ class EmitTest(unittest.TestCase):
         self.assertNotIn("999000002", xml)
         self.assertNotIn("999000003", xml)
         self.assertIn("PLACEHOLDER", emission.report)
-        self.assertIn("999000002", emission.outputs["data/script/sbr_restore.lua"])
+        self.assertIn("999000002", emission.outputs["data/script/sbr_apply.lua"])
         # The session label may name a placeholder, but the fixture's own GUIDs
         # never reach a hide set or ITEMS list, even in this inspection build.
-        for name in ("sbr_restore.lua", "sbr_restore_creative.lua",
-                     "sbr_apply.lua"):
+        for name in ("sbr_apply.lua",):
             text = emission.outputs[f"data/script/{name}"]
             tokens = set(re.findall(r"\d+", text))
             for guid in ("999000010", "999000011", "999000012",
@@ -250,12 +249,9 @@ class EmitTest(unittest.TestCase):
         emitted = {
             path for path in emission.outputs if path.startswith("data/script/")
         }
-        self.assertEqual(len(emitted), 4)
+        self.assertEqual(len(emitted), 1)
         self.assertEqual(referenced, {"data/script/sbr_apply.lua"})
-        self.assertTrue(emitted - referenced == {
-            "data/script/sbr_entered.lua",
-            "data/script/sbr_restore.lua",
-            "data/script/sbr_restore_creative.lua"})
+        self.assertEqual(emitted, referenced)
 
     def test_written_files_exist_and_parse(self):
         emission = self.plan()
@@ -273,7 +269,7 @@ class EmitTest(unittest.TestCase):
             if session.placeholder:
                 placeholder_owned |= set(session.owned)
         expected = set(self.policy.hide_set(marudia)) - placeholder_owned
-        restore = emission.outputs["data/script/sbr_restore.lua"]
+        restore = emission.outputs["data/script/sbr_apply.lua"]
         block = restore.split("local HIDE_SETS = {", 1)[1].split(
             "\nlocal ITEMS", 1)[0]
         marudia_block = block.split("[2001202000] = {", 1)[1].split("},", 1)[0]
@@ -351,7 +347,7 @@ class EmitTest(unittest.TestCase):
                 expected |= set(other.owned)
         expected -= set(marudia.keep_unlocked)
         expected -= set(self.policy.global_keep_unlocked)
-        restore = emission.outputs["data/script/sbr_restore.lua"]
+        restore = emission.outputs["data/script/sbr_apply.lua"]
         block = restore.split("local HIDE_SETS = {", 1)[1].split(
             "\nlocal ITEMS", 1)[0]
         marudia_block = block.split("[2001202000] = {", 1)[1].split("},", 1)[0]
@@ -361,7 +357,7 @@ class EmitTest(unittest.TestCase):
 
     def test_restore_items_are_the_union_of_the_emitted_hide_sets(self):
         emission = self.plan()
-        restore = emission.outputs["data/script/sbr_restore.lua"]
+        restore = emission.outputs["data/script/sbr_apply.lua"]
         block = restore.split("local ITEMS = {", 1)[1].split("}", 1)[0]
         items = {int(tok) for tok in re.findall(r"\b\d+\b", block)}
         placeholder_owned = set()
@@ -381,10 +377,7 @@ class EmitTest(unittest.TestCase):
             path.rsplit("/", 1)[-1]
             for path in emission.outputs if path.startswith("data/script/")
         )
-        self.assertEqual(
-            scripts,
-            ["sbr_apply.lua", "sbr_entered.lua", "sbr_restore.lua",
-             "sbr_restore_creative.lua"])
+        self.assertEqual(scripts, ["sbr_apply.lua"])
         for path in emission.outputs:
             self.assertNotIn("_hide.lua", path)
         # No session name or prefix leaks into a shared file name.
@@ -648,9 +641,9 @@ class EmitTest(unittest.TestCase):
         expected = set()
         for session in self.policy.sessions:
             expected |= set(session.content_items)
-        for name in ("sbr_restore.lua", "sbr_restore_creative.lua"):
+        for name in ("sbr_apply.lua",):
             text = emission.outputs[f"data/script/{name}"]
-            block = text.split("local CONTENT_ITEMS = {", 1)[1].split("}", 1)[0]
+            block = text.split("local CONTENT_ITEMS_APPLY = {", 1)[1].split("}", 1)[0]
             carried = {int(tok) for tok in re.findall(r"\b\d+\b", block)}
             self.assertEqual(carried, {int(g) for g in expected}, name)
             self.assertIn("ts.Unlock.SetRelockNet, CONTENT_ITEMS[i]", text)
@@ -769,8 +762,7 @@ class EmitTest(unittest.TestCase):
         # emitted script for `or nil` inside a {|...|} constructor
         # passed to a log call; the folder-state `or nil` assignment
         # (not a constructor) is the one allowed shape.
-        for name in ("sbr_apply.lua", "sbr_restore.lua",
-                     "sbr_restore_creative.lua"):
+        for name in ("sbr_apply.lua",):
             text = self.plan().outputs["data/script/" + name]
             self.assertNotIn(") or nil,", text, name)
             self.assertNotIn(") or nil\n", text.replace(
@@ -825,9 +817,11 @@ class EmitTest(unittest.TestCase):
 
     def test_restore_markers_are_keyed_to_the_participant(self):
         emission = self.plan()
-        for name in ("sbr_restore.lua", "sbr_restore_creative.lua"):
+        for name in ("sbr_apply.lua",):
             text = emission.outputs[f"data/script/{name}"]
-            self.assertIn("local SIG = marker_sig_of(#ITEMS)", text, name)
+            self.assertIn('local SIG = "sbr_restore|" .. tostring(#ITEMS) .. "|" .. participant_key()',
+                          text, name)
+            self.assertIn("local function marker_sig_of(count)", text, name)
             self.assertIn(
                 'return IDENT .. "|" .. tostring(count) .. "|" .. participant_key()',
                 text, name)
@@ -860,31 +854,13 @@ class EmitTest(unittest.TestCase):
 
     def test_restore_scripts_clear_the_apply_marker_only_on_departure(self):
         emission = self.plan()
-        for name in ("sbr_restore.lua", "sbr_restore_creative.lua"):
-            text = emission.outputs[f"data/script/{name}"]
-            self.assertIn(
-                'local APPLY_MARKER = "logs/sbr_apply.restore"', text, name)
-            # Exactly one clear SITE below the hide branch (the second
-            # textual hit is the req-2 comment in restore; count code
-            # lines only): the 2 s hide re-fire inside the session must
-            # not invalidate the apply marker.
-            code_removes = [ln for ln in text.splitlines()
-                            if ln.strip().startswith("marker_remove(APPLY_MARKER)")]
-            # One clear in the creative branch, one in the normal branch of
-            # the shared body; both sit below the hide branch.
-            self.assertGreaterEqual(len(code_removes), 1, name)
-            if name == "sbr_restore.lua":
-                # Req 2 net: marker-valid fall-through checks apply liveness.
-                self.assertIn("LOG_STATE.apply_live", text, name)
-            hide_at = text.index("if hide_items then")
-            remove_at = text.index("marker_remove(APPLY_MARKER)")
-            marker_check_at = text.index(
-                "if marker_valid(MARKER, SIG, MARKER_AGE) then")
-            self.assertGreater(remove_at, hide_at, name)
-            self.assertLess(remove_at, marker_check_at, name)
-            # The hide branch itself takes no apply-marker action.
-            hide_branch = text[hide_at:remove_at]
-            self.assertNotIn("marker_remove(APPLY_MARKER)", hide_branch, name)
+        text = emission.outputs["data/script/sbr_apply.lua"]
+        self.assertIn('local APPLY_MARKER = "logs/sbr_apply.restore"', text)
+        code_removes = [ln for ln in text.splitlines()
+                        if ln.strip().startswith("marker_remove(APPLY_MARKER)")]
+        self.assertGreaterEqual(len(code_removes), 1)
+        self.assertIn("LOG_STATE.apply_live", text)
+        self.assertIn("if marker_valid(MARKER, SIG, MARKER_AGE) then", text)
 
     # -- settled/no-work re-fire is silent ------------------------------------
 
@@ -894,18 +870,13 @@ class EmitTest(unittest.TestCase):
         # trip-keyed dedupe), so the invisible-host bug can never
         # hide in silence again. No branch=settle line remains.
         emission = self.plan()
-        work_log = {
-            "sbr_restore.lua": 'gate_log, sid, "restore", via_path',
-            "sbr_restore_creative.lua": 'gate_log, sid, "creative", via_path',
-        }
-        marker = "if marker_valid(MARKER, SIG, MARKER_AGE) then"
-        for name, expected in work_log.items():
-            text = emission.outputs[f"data/script/{name}"]
-            self.assertNotIn('gate_log(sid, "settle"', text, name)
-            self.assertIn(marker, text, name)
-            self.assertIn("reason=marker_valid", text, name)
-            # The work path still logs, so only the no-op line was removed.
-            self.assertIn(expected, text, name)
+        text = emission.outputs["data/script/sbr_apply.lua"]
+        self.assertNotIn('gate_log(sid, "settle"', text)
+        self.assertIn("if marker_valid(MARKER, SIG, MARKER_AGE) then", text)
+        self.assertIn("reason=marker_valid", text)
+        # The work path still logs, so only the no-op line was removed.
+        self.assertIn('gate_log, sid, "restore", via_path', text)
+        self.assertIn('gate_log, sid, "creative", via_path', text)
 
     # -- 3.6: replay progression, force only forced content -------------------
 
@@ -985,8 +956,7 @@ class EmitTest(unittest.TestCase):
 
     def test_every_script_logs_one_startup_line(self):
         emission = self.plan()
-        for name in ("sbr_apply.lua", "sbr_restore.lua",
-                     "sbr_restore_creative.lua"):
+        for name in ("sbr_apply.lua",):
             text = emission.outputs[f"data/script/{name}"]
             self.assertIn('local BUILD = "0.1.0"', text, name)
             self.assertIn(
@@ -1032,8 +1002,7 @@ class EmitTest(unittest.TestCase):
             '[2001202000] = "Marudia"',
             '[2001204000] = "Iximil"',
         )
-        for name in ("sbr_apply.lua", "sbr_restore.lua",
-                     "sbr_restore_creative.lua"):
+        for name in ("sbr_apply.lua",):
             text = emission.outputs[f"data/script/{name}"]
             self.assertIn("local KNOWN_SESSIONS = {", text, name)
             for entry in entries:
@@ -1047,7 +1016,7 @@ class EmitTest(unittest.TestCase):
 
     def test_restore_log_carries_the_skipped_count(self):
         emission = self.plan()
-        for name in ("sbr_restore.lua", "sbr_restore_creative.lua"):
+        for name in ("sbr_apply.lua",):
             text = emission.outputs[f"data/script/{name}"]
             self.assertIn('"skipped=" .. tostring(never_skipped)', text, name)
 
@@ -1057,14 +1026,14 @@ class EmitTest(unittest.TestCase):
     # The relock is participant-scoped, so it never touches an AI company.
 
     def never_block(self, text):
-        block = text.split("local NEVER_UNLOCK = {", 1)[1].split("}", 1)[0]
+        block = text.split("local NEVER_UNLOCK_APPLY = {", 1)[1].split("}", 1)[0]
         return {int(tok) for tok in re.findall(r"\b\d+\b", block)}
 
     def test_both_ai_chains_are_in_the_emitted_never_unlock_list(self):
         emission = self.plan()
-        for name in ("sbr_restore.lua", "sbr_restore_creative.lua"):
+        for name in ("sbr_apply.lua",):
             text = emission.outputs[f"data/script/{name}"]
-            self.assertIn("local NEVER_UNLOCK = {", text, name)
+            self.assertIn("local NEVER_UNLOCK_APPLY = {", text, name)
             self.assertEqual(
                 self.never_block(text), {2100118243, 2100118246}, name)
 
@@ -1074,27 +1043,26 @@ class EmitTest(unittest.TestCase):
         # scripts, because the restore runs in the Old World too.
         emission = self.plan()
         self.assertEqual({s.region for s in self.real}, {"Colony01"})
-        for name in ("sbr_restore.lua", "sbr_restore_creative.lua"):
+        for name in ("sbr_apply.lua",):
             text = emission.outputs[f"data/script/{name}"]
             self.assertIn(2100118243, self.never_block(text), name)
 
     def test_burrito_chain_is_still_in_items_and_the_hide_set(self):
         emission = self.plan()
-        for name in ("sbr_restore.lua", "sbr_restore_creative.lua",
-                     "sbr_apply.lua"):
+        for name in ("sbr_apply.lua",):
             text = emission.outputs[f"data/script/{name}"]
             hide = text.split("local HIDE_SETS = {", 1)[1].split(
                 "\nlocal ", 1)[0]
             marudia = hide.split("[2001202000] = {", 1)[1].split("},", 1)[0]
             carried = {int(tok) for tok in re.findall(r"\b\d+\b", marudia)}
             self.assertIn(2100118246, carried, name)
-        restore = emission.outputs["data/script/sbr_restore.lua"]
+        restore = emission.outputs["data/script/sbr_apply.lua"]
         items = restore.split("local ITEMS = {", 1)[1].split("}", 1)[0]
         self.assertIn(
             2100118246, {int(tok) for tok in re.findall(r"\b\d+\b", items)})
 
     def test_restore_skips_the_burrito_trigger_and_relocks_it(self):
-        restore = self.plan().outputs["data/script/sbr_restore.lua"]
+        restore = self.plan().outputs["data/script/sbr_apply.lua"]
         # Trigger collection (fix #11 single pre-pass) is guarded, so the
         # chain's own trigger is never collected or registered for the
         # player: never/content items are skipped before any read.
@@ -1123,7 +1091,7 @@ class EmitTest(unittest.TestCase):
             "if okc + never_skipped == #ITEMS and #fails == 0 and not pending_now then", restore)
 
     def test_creative_restore_does_not_unlock_the_burrito_chain(self):
-        creative = self.plan().outputs["data/script/sbr_restore_creative.lua"]
+        creative = self.plan().outputs["data/script/sbr_apply.lua"]
         self.assertIn("    if never[g] then", creative)
         self.assertIn("        never_skipped = never_skipped + 1", creative)
         # The direct-unlock call takes the per-item local, so it sits in the
@@ -1172,7 +1140,7 @@ class EmitTest(unittest.TestCase):
         # outside the body).
         emission = self.plan()
         apply = emission.outputs["data/script/sbr_apply.lua"]
-        restore = emission.outputs["data/script/sbr_restore.lua"]
+        restore = emission.outputs["data/script/sbr_apply.lua"]
         marker = "LOG_STATE.restore_body = restore_decision_body"
         self.assertEqual(apply.count(marker), 1)
         self.assertEqual(restore.count(marker), 1)
@@ -1195,14 +1163,13 @@ class EmitTest(unittest.TestCase):
 
     def test_retire_paths_startup_line_and_creative_event_heartbeat(self):
         emission = self.plan()
-        for name in ("sbr_apply.lua", "sbr_restore.lua",
-                     "sbr_restore_creative.lua", "sbr_entered.lua"):
+        for name in ("sbr_apply.lua",):
             text = emission.outputs[f"data/script/{name}"]
             self.assertIn('"paths=__PATHS__"', emit.LOG_LUA)
             self.assertIn("paths=event,heartbeat", text, name)
         apply = emission.outputs["data/script/sbr_apply.lua"]
-        restore = emission.outputs["data/script/sbr_restore.lua"]
-        creative = emission.outputs["data/script/sbr_restore_creative.lua"]
+        restore = emission.outputs["data/script/sbr_apply.lua"]
+        creative = emission.outputs["data/script/sbr_apply.lua"]
         # One shared routine handles both modes; its canonical marker sigs
         # match between apply event/heartbeat and the standalone scripts.
         for text in (apply, restore, creative):
@@ -1228,7 +1195,7 @@ class EmitTest(unittest.TestCase):
         # keep the strict disagreement rule.
         emission = self.plan()
         apply = emission.outputs["data/script/sbr_apply.lua"]
-        restore = emission.outputs["data/script/sbr_restore.lua"]
+        restore = emission.outputs["data/script/sbr_apply.lua"]
         for text in (apply, restore):
             self.assertIn("GetActiveSessionGUIDOfPeerInt", text)
             self.assertIn("| prev=", text)

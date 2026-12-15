@@ -1359,7 +1359,7 @@ local KNOWN_SESSIONS = {
 -- emit time; SESSION_COUNT is the number of real sessions in the build.
 local BUILD = "0.1.0"
 local SESSION_COUNT = 2
-local REGISTRY_HASH = "a6634500"
+local REGISTRY_HASH = "83e880d3"
 
 -- fails/note_fail and marker_exists moved up into the snapshot helpers
 -- (before LOG_LUA); see SNAPSHOT_LUA_HELPERS. Do not redeclare them here.
@@ -1603,13 +1603,41 @@ end
 -- routine (LOG_STATE.restore_body, set by apply/restore on P.restore)
 -- with via=event. Non-callback paths keep their strict agreement rule.
 -- Never yields, sleeps or loops unboundedly.
+-- F3 (audit): the event callback must never reuse state cached by the
+-- previous timer chunk. Reset the per-invocation save ID and the fails/notes
+-- arrays before every callback-driven entry/restore.
+LOG_STATE.reset_event_state = function()
+    fails = {}
+    notes = {}
+    saveid_memory = nil
+    saveid_verified = nil
+end
 LOG_STATE.native_probe = function()
     pcall(function()
         _G.__sbr_native_probe = _G.__sbr_native_probe or {}
         local P = _G.__sbr_native_probe
-        if P.registered then return end
         if not (event and event.OnSessionEnter and event.OnSessionLoad
                 and event.OnSessionLoaded) then return end
+        local function list_has(list, fn)
+            if type(list) ~= "table" or type(fn) ~= "function" then return false end
+            for _, cb in ipairs(list) do if cb == fn then return true end end
+            return false
+        end
+        -- Self-healing registration (residual risk 4): if the engine clears
+        -- the event lists on a save load but keeps _G, re-insert our own
+        -- callbacks. Never remove another mod's callback; keep one copy.
+        if P.registered and P.callbacks and P.callbacks.enter then
+            if not list_has(event.OnSessionEnter, P.callbacks.enter) then
+                table.insert(event.OnSessionEnter, P.callbacks.enter)
+            end
+            if not list_has(event.OnSessionLoad, P.callbacks.load) then
+                table.insert(event.OnSessionLoad, P.callbacks.load)
+            end
+            if not list_has(event.OnSessionLoaded, P.callbacks.loaded) then
+                table.insert(event.OnSessionLoaded, P.callbacks.loaded)
+            end
+            return
+        end
         local function mk(name)
             return function(a1)
                 local ok, err = pcall(function()
@@ -1658,6 +1686,9 @@ LOG_STATE.native_probe = function()
                                 -- Enclave entry: event-primary entry work
                                 -- (record -> hide host menus -> unlock).
                                 local _eok, _eerr = false, nil
+                                if type(LOG_STATE.reset_event_state) == "function" then
+                                    pcall(LOG_STATE.reset_event_state)
+                                end
                                 if _P and type(_P.enter) == "function" then
                                     _eok, _eerr = pcall(_P.enter, "event")
                                 elseif type(LOG_STATE.apply_entry) == "function" then
@@ -1677,6 +1708,9 @@ LOG_STATE.native_probe = function()
                                     end)
                                 end
                             elseif _P and type(_P.restore) == "function" then
+                                if type(LOG_STATE.reset_event_state) == "function" then
+                                    pcall(LOG_STATE.reset_event_state)
+                                end
                                 pcall(_P.restore, "event")
                             elseif type(LOG_STATE.restore_body) == "function" then
                                 pcall(LOG_STATE.restore_body, "event")
@@ -1724,9 +1758,15 @@ LOG_STATE.native_probe = function()
             load = mk("OnSessionLoad"),
             loaded = mk("OnSessionLoaded"),
         }
-        table.insert(event.OnSessionEnter, P.callbacks.enter)
-        table.insert(event.OnSessionLoad, P.callbacks.load)
-        table.insert(event.OnSessionLoaded, P.callbacks.loaded)
+        if not list_has(event.OnSessionEnter, P.callbacks.enter) then
+            table.insert(event.OnSessionEnter, P.callbacks.enter)
+        end
+        if not list_has(event.OnSessionLoad, P.callbacks.load) then
+            table.insert(event.OnSessionLoad, P.callbacks.load)
+        end
+        if not list_has(event.OnSessionLoaded, P.callbacks.loaded) then
+            table.insert(event.OnSessionLoaded, P.callbacks.loaded)
+        end
         P.registered = true
     end)
 end
@@ -2871,6 +2911,44 @@ local function watch_transfering_tag()
     return "transfering=unavailable"
 end
 
+local watch_pairs = {}
+for _, row in ipairs(watch_items) do watch_pairs[row[1]] = {} end
+
+local function watch_route(plan, mode, g, ok, t)
+    local branch = "direct"
+    if plan.never[g] then branch = "never"
+    elseif not plan.items[g] then branch = "outside"
+    elseif mode ~= "creative" then
+        if not ok then branch = "lookup-error"
+        elseif tonumber(t) and tonumber(t) ~= 0 then branch = "register-trigger" end
+    end
+    return " | ITEMS=" .. tostring(plan.items[g] or false)
+        .. " | NEVER_UNLOCK=" .. tostring(plan.never[g] or false)
+        .. " | CONTENT_ITEMS=" .. tostring(plan.content[g] or false)
+        .. " | branch=" .. branch
+end
+
+local function watch_restore(mode, items, never, content)
+    local sid = session_guid()
+    local ctx = watch_context(sid, mode)
+    if not ctx then return end
+    local extra = ""
+    if watch_due(ctx, "restore:pre") then
+        local plan = {items={}, never=never, content={}}
+        for _, g in ipairs(items) do plan.items[g] = true end
+        for _, g in ipairs(content) do plan.content[g] = true end
+        pcall(watch_write, ctx, "restore:pre", extra, function(g, good, trigger)
+            return watch_route(plan, mode, g, good, trigger)
+        end)
+    end
+    return ctx
+end
+
+local function watch_repeat(ctx)
+    -- The settle re-check now rides the heartbeat retry, not the retired
+    -- settle trigger/flag. A pending repeat still clears the pending flag.
+    if ctx then ctx.pending = false end
+end
 local function watch_apply(sid, mode)
     -- Diagnostics only: every call inside pcall (addendum §7.2). A
     -- probe error can never break apply; the core never waits on it.
@@ -3010,6 +3088,31 @@ do
         })
         return
     end
+-- F4 (audit): live normal host restore writes watch restore:pre / :post.
+if watch_ctx == nil and type(watch_restore) == "function" then
+    local _, _wctx = pcall(watch_restore, "normal", ITEMS, never, CONTENT_ITEMS)
+    watch_ctx = _wctx
+end
+-- F2 (audit): the stale-snapshot guard lives here in the live shared routine
+-- (moved from the retired sbr_restore.lua). If THIS save's snapshot sits
+-- here while any sentinel reads unlocked, the hide set is not applied: the
+-- file is an aborted trip and is archived before ANY write; snap_stale then
+-- forces the fallback path. A foreign file is never archived or read.
+local snap_stale = false
+do
+    local _snap_token = snapshot_fingerprint()
+    local _snap_guard = snapshot_read(participant_key(), _snap_token)
+    if _snap_guard and sentinel_unlocked() and not _snap_guard.pending then
+        local _, _cur = session_guid()
+        local _enclave_left = _snap_guard.session
+            and HIDE_SETS[tonumber(_snap_guard.session)] ~= nil
+            and tostring(_cur) ~= _snap_guard.session
+        if _enclave_left or not _snap_guard.session then
+            snapshot_archive_stale(participant_key(), _snap_token)
+            snap_stale = true
+        end
+    end
+end
 for i = 1, #ALWAYS_UNLOCKED do
     local ok, err = unlock_if_locked(ALWAYS_UNLOCKED[i])
     if not ok then note_fail(ALWAYS_UNLOCKED[i], "keep_unlocked:" .. tostring(err)) end
@@ -3582,6 +3685,9 @@ do
     local _p = _G.__sbr_native_probe
     if _p then
         _p.restore = function(via)
+            if type(LOG_STATE.reset_event_state) == "function" then
+                pcall(LOG_STATE.reset_event_state)
+            end
             LOG_STATE.restore_body(via or "event")
         end
     end
@@ -3663,17 +3769,15 @@ if not HIDE_SETS[sid_num] then
             end
         else
             local _hstate, _hsnap = snapshot_state()
-            local _hide_in_effect = false
-            if _hstate == "exists" then
-                _hide_in_effect = not sentinel_unlocked()
-            end
-            -- The heartbeat also does the settle/verify re-check: a
-            -- pending snapshot after the first event pass keeps the
-            -- restore marker open, so the next tick must verify and latch.
-            local _pending_verify = _hstate == "exists" and _hsnap ~= nil
+            -- F1 (audit): decide "hide in effect" from the host sentinels on
+            -- every host pass, NOT only when a snapshot exists. A missing,
+            -- corrupt, evicted or foreign snapshot must still restore through
+            -- the no-record fallback (default-unlocked + max-ever catch-up).
+            local _hide_in_effect = not sentinel_unlocked()
+            local _has_snap = _hstate == "exists"
+            local _pending_verify = _has_snap and _hsnap ~= nil
                 and _hsnap.pending == true
-            if _hstate == "exists"
-                    and (_hide_in_effect or _pending_verify)
+            if (_hide_in_effect or _pending_verify or _has_snap)
                     and not marker_valid(MARKER, _sig, MARKER_AGE) then
                 LOG_STATE.restore_body("heartbeat")
                 return
@@ -4305,40 +4409,9 @@ end
 -- trip (minted on this pass's genuine entry outcome; cleared by
 -- every host pass). Never on session_guid() alone.
 do
-    local _late_already = (mode == "normal"
-        and marker_valid(APPLY_MARKER, sig, MARKER_AGE))
-    -- Mint ONLY on a genuine entry: captured/replaced under
-    -- sentinel-unlocked entry state: host hide not yet applied —
-    -- a stale pass in a host session after restore has sentinels
-    -- UNLOCKED too, so that alone cannot mint: also require this
-    -- pass ran the entry capture path, i.e. sact captured/
-    -- replaced_stale with sentinels unlocked, OR a direct inside-
-    -- load (skipped_inside_load: sentinels locked = hide already
-    -- applied inside). Creative entry force-unlock mints too.
-    -- A lying stale pass that merely re-captures in a host session
-    -- after a restore clear has sact=captured BUT the host restore
-    -- just cleared the token AND incremented nothing: guard by
-    -- requiring the token mint to happen only when the apply
-    -- marker was absent at pass START (apply_already false) —
-    -- a stale pass after a real trip starts with apply_already
-    -- often true (latched); the sustained-lie leg forces the
-    -- stronger form: mint requires sentinels-unlocked capture
-    -- AND no host clear since trip start: token file absent or
-    -- matching this trip. Host clear writes v0, so minting on a
-    -- cleared file in a host session is still possible — hence
-    -- the relock ALSO requires token trip == current trip AND
-    -- the entry pass itself (entry triggers) — timer passes
-    -- never mint. Distinguish entry vs timer by marker state at
-    -- pass start is impossible in one chunk; use the pulse:
-    -- entry passes run with pulse_new or a fresh apply marker
-    -- absence PLUS sentinel-unlocked capture. See below.
-    -- Timer passes NEVER mint (a sustained-lie stale pass would
-    -- mint itself). The token is minted only by the dedicated
-    -- entered script run from the ActiveSession-gated entry/hide
-    -- triggers (see plan_emission); here we only READ it. A direct
-    -- load inside an Enclave mints via those same triggers firing
-    -- on load; until then the first timer pass defers its relock.
-    local _entry_mint = false
+    -- Relock the hide set only with this trip's confirmed token. The token
+    -- is minted above from the event arrival, or by the timer bootstrap on a
+    -- fresh direct load, after a callback error, or when peer0 agrees.
     local _sess, _trip = LOG_STATE.token_read()
     local _token_ok = (_sess ~= nil and _sess == sid_num
         and _trip ~= nil and _trip == (LOG_STATE.trip or 0)
@@ -4417,6 +4490,9 @@ do
     local _p = _G.__sbr_native_probe
     if _p then
         _p.enter = function(via)
+            if type(LOG_STATE.reset_event_state) == "function" then
+                pcall(LOG_STATE.reset_event_state)
+            end
             apply_entry(via or "event")
         end
     end

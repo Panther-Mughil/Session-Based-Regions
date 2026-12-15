@@ -101,10 +101,13 @@ class FragmentShapeTest(unittest.TestCase):
         missing = (set(master["hide_set"]) | set(moderate.never_unlock)) - menu
         self.assertEqual(missing, set())
         self.assertLessEqual(len(extra), 1)
-        # Emitted scripts exist for the fixture session and parse.
-        for name in ("apply", "restore", "restore_creative"):
-            text = emission.outputs[f"data/script/sbr_{name}.lua"]
-            self.assertIn("2001209000", text)
+        # The emitted live script exists for the fixture session and parses;
+        # the retired restore/creative/entered scripts are not emitted.
+        text = emission.outputs["data/script/sbr_apply.lua"]
+        self.assertIn("2001209000", text)
+        for dead in ("sbr_restore.lua", "sbr_restore_creative.lua",
+                     "sbr_entered.lua"):
+            self.assertNotIn(f"data/script/{dead}", emission.outputs)
         self.assertIn("2001209006",  # its apply trigger GUID
                       emission.outputs[
                           "data/config/export/main/asset/assets.xml"])
@@ -116,7 +119,7 @@ class FragmentShapeTest(unittest.TestCase):
             s for s in policy.sessions if s.session_guid == "2001202000")
         iximil = next(
             s for s in policy.sessions if s.session_guid == "2001204000")
-        self.assertEqual(len(emission.outputs), 18)
+        self.assertEqual(len(emission.outputs), 15)
         xml = emission.outputs["data/config/export/main/asset/assets.xml"]
         root = ET.fromstring(xml)
         guids = {

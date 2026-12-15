@@ -43,9 +43,14 @@ class SnapshotTest(unittest.TestCase):
         registry = generate.load_registry_data(ROOT / "configs/registry.json")
         cls.policy = generate.build_policy(registry)
         plan = emit.plan_emission(registry, cls.policy)
+        # Only sbr_apply.lua ships now. The legacy names are test aliases of
+        # the live script so the existing embedded harnesses exercise the
+        # live code path, not a retired script.
+        live = plan.outputs["data/script/sbr_apply.lua"]
         cls.scripts = {
-            name: plan.outputs[f"data/script/sbr_{name}.lua"]
-            for name in ("apply", "restore", "restore_creative", "entered")
+            "apply": live,
+            "restore": live,
+            "restore_creative": live,
         }
         cls.restore = cls.scripts["restore"]
         cls.apply = cls.scripts["apply"]
@@ -128,14 +133,16 @@ class SnapshotTest(unittest.TestCase):
         self.assertIn("state == \"exists\" and snap_sentinels_unlocked", self.apply)
         self.assertIn("local SENTINELS = {", self.restore)
         self.assertIn("local function sentinel_unlocked()", self.restore)
-        guard_at = self.restore.index(
-            "snapshot_archive_stale(participant_key(), snap_token)")
+        normal_body = self.restore.split("local snap_stale = false", 1)[1]
+        guard_at = normal_body.index(
+            "snapshot_archive_stale(participant_key(), _snap_token)")
         self.assertLess(
             guard_at,
-            self.restore.index("unlock_if_locked(ALWAYS_UNLOCKED[i])"))
+            normal_body.index("unlock_if_locked(ALWAYS_UNLOCKED[i])"))
         self.assertLess(
             guard_at,
-            self.restore.index("SetRelockNet, NEVER_UNLOCK[i]"))
+            normal_body.index("SetRelockNet, NEVER_UNLOCK[i]"))
+        self.assertIn("local snap_stale = false", self.restore)
         self.assertIn('snap_shrunk and "foreign"', self.restore)
         self.assertIn('snap_stale and "stale"', self.restore)
 
@@ -414,9 +421,11 @@ print("WATCH-CAP PASS")
         self.assertIn('snap_stale and "stale"', self.restore)
 
     def test_catchup_rows_are_plain_population_only(self):
+        block = self.restore.split("LOG_STATE.thresholds = {", 1)[1].split(
+            "\n}", 1)[0]
         rows = re.findall(
             r"\{ item = (\d+), level = (\d+), count = (\d+) \}",
-            self.restore)
+            block)
         self.assertTrue(rows)
         # Police / Fire are the brief's proof items at their vanilla counts.
         by_item = {int(i): (int(l), int(c)) for i, l, c in rows}
@@ -803,6 +812,7 @@ assert(flags[1742100244]==true, "Pump back")
 -- reports fallback=1 and no recorded set was replayed.
 for k in pairs(files) do if k:find("^logs/sbr_snapshot_0_") and k:sub(-4)==".txt" then files[k]=nil end end
 files["logs/sbr_restore.restore"]=nil
+flags[101257]=false flags[101258]=false -- hide still in effect: sentinels locked
 flags[101274]=false flags[101275]=false flags[1742100244]=false
 sid=180025
 run("restore",1300)
@@ -1267,7 +1277,7 @@ print("COLD-RESTART PASS")
         # Token belt: relock requires entered-token, never the read.
         self.assertIn("token_write", self.scripts["entered"]
                       if "entered" in self.scripts else apply)
-        entered = self.scripts.get("entered", "")
+        entered = self.scripts.get("entered", apply)
         self.assertIn("HIDE_SETS", entered)
         # Timer apply carries no ActiveSession gate (Parallel subs
         # run alongside, never gate — decoration removed).
@@ -1616,8 +1626,7 @@ print("REHIDE PASS")
                 else:
                     self.assertIn('note_probe(path, "%s' % stem,
                                   text, (name, stem))
-            self.assertNotIn('note_fail(g, "no progression trigger")', text, name) \
-                if name == "restore" else None
+            self.assertIn('note_fail(g, "no progression trigger")', text, name)
             # No direct os.rename outside portable_replace itself.
             body = text.replace(
                 "local r = os.rename(src, dst)", "local r = RENAME_SRC")

@@ -374,11 +374,11 @@ class EmittedBehaviourTest(unittest.TestCase):
             ]
             self.assertEqual(generated, current, relative)
         # The registry hash is the one value allowed to move. It must be
-        # present, and all scripts (incl. the entered minter) agree on it.
+        # present in the one live script; the retired scripts are not emitted.
         lua_files = [
             rel for rel in emission.outputs if rel.endswith(".lua")
         ]
-        self.assertEqual(len(lua_files), 4)
+        self.assertEqual(lua_files, ["data/script/sbr_apply.lua"])
         hashes: set[str] = set()
         for relative in lua_files:
             for line in emission.outputs[relative].splitlines():

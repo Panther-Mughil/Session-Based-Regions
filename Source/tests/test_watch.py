@@ -18,9 +18,11 @@ class WatchTest(unittest.TestCase):
     def setUpClass(cls):
         registry = generate.load_registry_data(ROOT / "configs/registry.json")
         plan = emit.plan_emission(registry, generate.build_policy(registry))
+        live = plan.outputs["data/script/sbr_apply.lua"]
         cls.scripts = {
-            name: plan.outputs[f"data/script/sbr_{name}.lua"]
-            for name in ("apply", "restore", "restore_creative", "entered")
+            "apply": live,
+            "restore": live,
+            "restore_creative": live,
         }
 
     def test_watch_has_no_game_write_api(self):
@@ -63,6 +65,10 @@ class WatchTest(unittest.TestCase):
             "restore_creative": ["SetUnlockNet, SAVEID_FLAGS[i]", keep, hide,
                                  *finish, *finish],
         }
+        # Live apply is the one shipped script; its retired-name aliases
+        # exercise the same text.
+        expected["restore"] = expected["apply"]
+        expected["restore_creative"] = expected["apply"]
         # Entered minter excluded: it has no game writes by construction.
         _main = {k: v for k, v in self.scripts.items() if k != "entered"}
         for name, text in _main.items():
@@ -212,6 +218,9 @@ assert(files[log]:find("first=number:130240 | second=number:130240",1,true))
 run("restore",128)
 count("restore:pre",1)
 count("restore:post",1)
+-- A fresh departure clears the restore marker so the live heartbeat runs
+-- restore again and writes its watch pre/post blocks (F4).
+files["logs/sbr_restore.restore"]=nil
 run("restore",135)
 count("restore:pre",2)
 sid=2001202000
@@ -221,9 +230,14 @@ count("apply:post",2)
 sid=180025
 creative=true
 run("restore_creative",137)
-count("restore:post",2)
+-- Creative hosts share the live shared routine, so its watch post also
+-- increments restore:post.
+count("restore:post",3)
 assert(files[log]:find("first=skipped | second=skipped",1,true))
 files[log]=string.rep("x",2097153).."\n"
+-- Fresh creative arrival: clear the marker so the live host guard runs
+-- the shared restore routine and its watch log rotation.
+files["logs/sbr_restore_creative.restore"]=nil
 sid=180023
 run("restore_creative",140)
 assert(files["logs/sbr_watch.prev.log"] and #files[log]<2097152)

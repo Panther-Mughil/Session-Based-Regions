@@ -424,8 +424,11 @@ emitted any more.
   listener after a game start or load.
 - **Heartbeat and bootstrap (backup).** The timer apply trigger runs
   `sbr_apply.lua` in every session. In a host it runs the shared restore
-  routine with `via=heartbeat` when the hide is in effect, a restore marker
-  is absent, or a pending snapshot needs verification. Inside an Enclave it
+  routine with `via=heartbeat` when the hide is in effect (decided from the
+  host sentinels on every host pass), a restore marker is absent, or a
+  pending snapshot needs verification. No snapshot, or a corrupt, evicted or
+  foreign one, still takes the no-record fallback: default-unlocked items plus
+  the max-ever catch-up. Inside an Enclave it
   is the bootstrap/backup entry pass (`via=timer`) when the event is dead,
   the callback errored, or a direct load inside an Enclave fires no arrival
   event.
@@ -450,11 +453,11 @@ emitted any more.
   entry-apply triggers (Marudia 2001202007/2001202008, Iximil
   2001204901/2001204902) are removed. Only one timer apply trigger per
   Enclave remains (Marudia 2001202006, Iximil 2001204900), used as bootstrap
-  and backup. The old hide branch inside `sbr_restore.lua` is not reachable
-  from a trigger.
+  and backup. The retired standalone scripts (`sbr_restore.lua`,
+  `sbr_restore_creative.lua`, `sbr_entered.lua`) are no longer emitted.
 - **Logs.** Every restore/creative line carries `via=event|heartbeat` and
   `path=event|heartbeat` plus `reason=...`; entry lines carry `via=event` or
-  `via=timer`. Every emitted script's startup line ends with
+  `via=timer`. The emitted `sbr_apply.lua` startup line ends with
   `paths=event,heartbeat`.
 
 The shared routine also relocks the union of every session's `content_items`,
@@ -651,16 +654,14 @@ Mod/
   data/config/gui/texts_{chinese,english,french,german,italian,
                          japanese,korean,polish,russian,spanish,taiwanese}.xml
   data/script/sbr_apply.lua
-  data/script/sbr_entered.lua
-  data/script/sbr_restore.lua
-  data/script/sbr_restore_creative.lua
 ```
 
-Only `sbr_apply.lua` is referenced by a trigger (the timer apply trigger).
-`sbr_restore.lua`, `sbr_restore_creative.lua` and `sbr_entered.lua` are not
-trigger-referenced; they remain emitted as standalone shared-body entry
-points used by the test harness and simulator history (AGENTS ruling 6). The
-live entry and restore paths share the one routine in `sbr_apply.lua`.
+Only `sbr_apply.lua` is emitted and referenced by a trigger (the timer apply
+trigger). The retired standalone scripts `sbr_restore.lua`,
+`sbr_restore_creative.lua` and `sbr_entered.lua` are archived under
+`Archives/sbr_retired_scripts_2026_12_15/`; the tests and simulator exercise
+the live script. The live entry and restore paths share the one routine in
+`sbr_apply.lua`.
 
 `Mod/` carries no README: the manifest carries the name and description, and
 this document is the single README. The eleven `texts_*.xml` files are
@@ -717,8 +718,8 @@ GUIDs in the committed registry. The apply script also checks each set against
 `EXPECTED_ALWAYS` (23 and 15); a fragment that loaded short logs
 `BAD-FRAGMENT` and refuses to touch anything.
 
-Every emitted script writes one startup line to `logs/sbr.log`:
-`script=<name> | build=0.1.0 | sessions=<n> | registry=<hash> |
+The emitted `sbr_apply.lua` writes one startup line to `logs/sbr.log`:
+`script=sbr_apply | build=0.1.0 | sessions=<n> | registry=<hash> |
 paths=event,heartbeat`. The hash is a
 digest of the merged registry the build was emitted from (the base registry,
 the `configs/regions/*.json` files and every `configs/sessions/*.json`). In
