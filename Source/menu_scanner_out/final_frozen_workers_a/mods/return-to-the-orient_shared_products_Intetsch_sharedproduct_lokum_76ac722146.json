@@ -18,7 +18,7 @@
       "unit_id": "Intetsch_sharedproduct_lokum"
     }
   ],
-  "content_hash": "e9caf68a84bfd915cb7c646c8c1a27d7b89138367a6b947d1da5b85980c75fd5",
+  "content_hash": "89df39d9c5941e4c7d171290eba40ff3316098bacc367f733249b5f7e1bf2a29",
   "mod_id": "Intetsch_sharedproduct_lokum",
   "moved_entries": {},
   "operations": [
@@ -42,5 +42,5 @@
   "relpath": "return-to-the-orient/shared_products/Intetsch_sharedproduct_lokum",
   "removed_entries": {},
   "source_name": "sharedproduct_lokum (Intetsch)",
-  "version": "1.2"
+  "version": "1.3"
 }

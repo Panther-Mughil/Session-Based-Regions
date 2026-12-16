@@ -18,7 +18,7 @@
       "unit_id": "Intetsch_sharedproduct_candied_dates"
     }
   ],
-  "content_hash": "6fa53acdfa617e0d1d46ea72fe6b01de8cc4160bc1257248a12e3259346bf004",
+  "content_hash": "f08794efb8abb06e8f718f0aaa94e5f75aa23b5a7c0c60ef3c415fa043dbb939",
   "mod_id": "Intetsch_sharedproduct_candied_dates",
   "moved_entries": {},
   "operations": [
@@ -42,5 +42,5 @@
   "relpath": "return-to-the-orient/shared_products/Intetsch_sharedproduct_candied_dates",
   "removed_entries": {},
   "source_name": "sharedproduct_candied_dates (Intetsch)",
-  "version": "1.2"
+  "version": "1.3"
 }

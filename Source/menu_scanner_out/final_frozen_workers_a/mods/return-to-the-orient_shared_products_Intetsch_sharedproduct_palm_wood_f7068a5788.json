@@ -18,7 +18,7 @@
       "unit_id": "Intetsch_sharedproduct_palm_wood"
     }
   ],
-  "content_hash": "0f662d84416c949efc42d05882145e1f7f48932e357c00d610c3fee45d145d88",
+  "content_hash": "182ec47b3e7f9f5138b95df36c73ea68d9e03f0f506ab68be9ffecb9dbe4a033",
   "mod_id": "Intetsch_sharedproduct_palm_wood",
   "moved_entries": {},
   "operations": [
@@ -42,5 +42,5 @@
   "relpath": "return-to-the-orient/shared_products/Intetsch_sharedproduct_palm_wood",
   "removed_entries": {},
   "source_name": "sharedproduct_palm_wood (Intetsch)",
-  "version": "1.2"
+  "version": "1.3"
 }

@@ -18,7 +18,7 @@
       "unit_id": "natoncy_sharedproduct_kaftans"
     }
   ],
-  "content_hash": "c6407c472772ff2c56bf3e4589146f5c9a48c979288f7135e84ffa507d3904ea",
+  "content_hash": "383ce2b0ad81cff135c7f3ee8fa1d233754b6bbfd4f6b115f7b5d2c9b1a204ae",
   "mod_id": "natoncy_sharedproduct_kaftans",
   "moved_entries": {},
   "operations": [
@@ -42,5 +42,5 @@
   "relpath": "return-to-the-orient/shared_products/Natoncy_sharedproduct_kaftans",
   "removed_entries": {},
   "source_name": "sharedproduct_kaftans (Natoncy)",
-  "version": "1.2"
+  "version": "1.3"
 }

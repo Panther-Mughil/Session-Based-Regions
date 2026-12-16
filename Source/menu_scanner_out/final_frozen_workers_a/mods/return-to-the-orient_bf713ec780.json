@@ -157,14 +157,6 @@
         "1404000614"
       ]
     ],
-    "Mod3:119029": [
-      [
-        "1404000015"
-      ],
-      [
-        "1404000616"
-      ]
-    ],
     "Mod3:12665": [
       [
         "1404000614",
@@ -727,10 +719,6 @@
     ],
     "Mod3:1404000861": [
       [
-        "1404000015",
-        "1404000615"
-      ],
-      [
         "1404000618"
       ]
     ],
@@ -743,10 +731,6 @@
       ]
     ],
     "Mod3:1404000867": [
-      [
-        "1404000015",
-        "1404000615"
-      ],
       [
         "1404000618"
       ]
@@ -761,10 +745,6 @@
     ],
     "Mod3:1404000873": [
       [
-        "1404000015",
-        "1404000615"
-      ],
-      [
         "1404000618"
       ]
     ],
@@ -777,13 +757,17 @@
         "1404000619"
       ]
     ],
+    "Mod3:1404001113": [
+      [
+        "1404001114",
+        "1404008109"
+      ]
+    ],
     "Mod3:1404001114": [],
     "Mod3:1404001115": [
       [
-        "1404001114"
-      ],
-      [
-        "1404000617"
+        "1404001114",
+        "1404008109"
       ]
     ],
     "Mod3:1404001138": [
@@ -925,15 +909,10 @@
         "1404000215"
       ],
       [
-        "1404000618"
-      ]
-    ],
-    "Mod3:1404001298": [
-      [
-        "1404000014"
+        "1404000616"
       ],
       [
-        "1404000619"
+        "1404000618"
       ]
     ],
     "Mod3:1404003200": [
@@ -1010,6 +989,22 @@
         "1404004861"
       ]
     ],
+    "Mod3:1404004104": [
+      [
+        "1404000014"
+      ],
+      [
+        "1404000619"
+      ]
+    ],
+    "Mod3:1404004108": [
+      [
+        "1404000014"
+      ],
+      [
+        "1404000619"
+      ]
+    ],
     "Mod3:1404004110": [
       [
         "1404000014",
@@ -1021,8 +1016,8 @@
     ],
     "Mod3:1404004111": [
       [
-        "1404000015",
-        "1404000615"
+        "1404000014",
+        "1404000215"
       ],
       [
         "1404000618"
@@ -1053,6 +1048,23 @@
       ],
       [
         "1404000618"
+      ]
+    ],
+    "Mod3:1404004115": [
+      [
+        "1404000015",
+        "1404000615"
+      ],
+      [
+        "1404000618"
+      ]
+    ],
+    "Mod3:1404004116": [
+      [
+        "1404000014"
+      ],
+      [
+        "1404000619"
       ]
     ],
     "Mod3:1404004200": [
@@ -1110,6 +1122,31 @@
         "1404004863"
       ]
     ],
+    "Mod3:1404004211": [
+      [
+        "1404000015",
+        "1404004216"
+      ]
+    ],
+    "Mod3:1404004212": [
+      [
+        "1404000015",
+        "1404004216"
+      ]
+    ],
+    "Mod3:1404004214": [
+      [
+        "1404000015",
+        "1404004216"
+      ]
+    ],
+    "Mod3:1404004215": [
+      [
+        "1404000015",
+        "1404004216"
+      ]
+    ],
+    "Mod3:1404004216": [],
     "Mod3:1404004218": [
       [
         "1404004866"
@@ -1156,6 +1193,48 @@
       [
         "1404000614",
         "13975"
+      ]
+    ],
+    "Mod3:1404004240": [
+      [
+        "1404000614",
+        "1404004246"
+      ]
+    ],
+    "Mod3:1404004241": [
+      [
+        "1404000614",
+        "1404004246"
+      ]
+    ],
+    "Mod3:1404004242": [
+      [
+        "1404000614",
+        "1404004246"
+      ]
+    ],
+    "Mod3:1404004243": [
+      [
+        "1404000614",
+        "1404004246"
+      ]
+    ],
+    "Mod3:1404004244": [
+      [
+        "1404000614",
+        "1404004246"
+      ]
+    ],
+    "Mod3:1404004245": [
+      [
+        "1404000614",
+        "1404004246"
+      ]
+    ],
+    "Mod3:1404004246": [],
+    "Mod3:1404004248": [
+      [
+        "1404004866"
       ]
     ],
     "Mod3:1404004400": [
@@ -1575,6 +1654,14 @@
       ]
     ],
     "Mod3:1404004720": [],
+    "Mod3:1404004800": [
+      [
+        "1404000015"
+      ],
+      [
+        "1404000617"
+      ]
+    ],
     "Mod3:1404004801": [
       [
         "1404004863"
@@ -1751,6 +1838,55 @@
         "1404000620"
       ]
     ],
+    "Mod3:1404005165": [
+      [
+        "1404000015"
+      ],
+      [
+        "1404000616"
+      ]
+    ],
+    "Mod3:1404007003": [
+      [
+        "1404000614"
+      ]
+    ],
+    "Mod3:1404008100": [
+      [
+        "1404000014",
+        "1404008108"
+      ]
+    ],
+    "Mod3:1404008101": [
+      [
+        "1404000014",
+        "1404008108"
+      ]
+    ],
+    "Mod3:1404008107": [
+      [
+        "1404000614"
+      ]
+    ],
+    "Mod3:1404008108": [],
+    "Mod3:1404008109": [],
+    "Mod3:1404009002": [
+      [
+        "1404000014"
+      ],
+      [
+        "1404000619"
+      ]
+    ],
+    "Mod3:1404009700": [
+      [
+        "1404000015",
+        "1404000615"
+      ],
+      [
+        "1404000618"
+      ]
+    ],
     "Mod3:14175": [
       [
         "1404000614",
@@ -1874,6 +2010,14 @@
       [
         "25000192"
       ]
+    ],
+    "Moderate:1404009400": [
+      [
+        "500447"
+      ],
+      [
+        "500092"
+      ]
     ]
   },
   "changes": {
@@ -1978,6 +2122,13 @@
           "1404004225",
           "1404004226",
           "1404004227",
+          "1404004240",
+          "1404004241",
+          "1404004242",
+          "1404004243",
+          "1404004244",
+          "1404004245",
+          "1404004248",
           "1404004400",
           "1404004510",
           "1404004511",
@@ -2055,13 +2206,16 @@
           "1404004871",
           "1404004872",
           "1404004873",
-          "1404004874"
+          "1404004874",
+          "1404007003",
+          "1404008107"
         ],
         "categories_attached": [
           "13975",
           "13977",
           "1404000614",
           "1404004220",
+          "1404004246",
           "1404004501",
           "1404004502",
           "1404004503",
@@ -2141,7 +2295,6 @@
       "Mod3": {
         "added": [
           "101339",
-          "119029",
           "1404000016",
           "1404000147",
           "1404000148",
@@ -2183,6 +2336,7 @@
           "1404000872",
           "1404000873",
           "1404000887",
+          "1404001113",
           "1404001115",
           "1404001138",
           "1404001139",
@@ -2204,7 +2358,6 @@
           "1404001257",
           "1404001258",
           "1404001259",
-          "1404001298",
           "1404003200",
           "1404003201",
           "1404003202",
@@ -2216,11 +2369,20 @@
           "1404003210",
           "1404003211",
           "1404003500",
+          "1404004104",
+          "1404004108",
           "1404004110",
           "1404004111",
           "1404004112",
           "1404004113",
           "1404004114",
+          "1404004115",
+          "1404004116",
+          "1404004211",
+          "1404004212",
+          "1404004214",
+          "1404004215",
+          "1404004800",
           "1404004878",
           "1404004879",
           "1404004880",
@@ -2235,7 +2397,12 @@
           "1404005085",
           "1404005105",
           "1404005122",
-          "1404005136"
+          "1404005136",
+          "1404005165",
+          "1404008100",
+          "1404008101",
+          "1404009002",
+          "1404009700"
         ],
         "categories_attached": [
           "1404000014",
@@ -2251,7 +2418,10 @@
           "1404000884",
           "1404001114",
           "1404001249",
-          "1404003204"
+          "1404003204",
+          "1404004216",
+          "1404008108",
+          "1404008109"
         ],
         "categories_detached": [],
         "moved": [],
@@ -2261,7 +2431,8 @@
         "added": [
           "1404005024",
           "1404005085",
-          "1404005136"
+          "1404005136",
+          "1404009400"
         ],
         "categories_attached": [],
         "categories_detached": [],
@@ -2333,6 +2504,40 @@
     },
     {
       "affected_guids": [
+        "1404003215"
+      ],
+      "condition": "#new_horizons_session",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets_includes/buildings/harbor/assets_harbor_orient_06_trading_company.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "natoncy_return_to_the_orient"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#new_horizons_session",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets_includes/buildings/harbor/assets_harbor_orient_06_trading_company.xml",
+      "matches": 1,
+      "path": "/Values/ModuleOwner/ConstructionOptions",
+      "type": "add",
+      "unit_id": "natoncy_return_to_the_orient"
+    },
+    {
+      "affected_guids": [
+        "1404003215"
+      ],
+      "condition": "#new_horizons_session",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets_includes/buildings/harbor/assets_harbor_orient_06_trading_company.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "natoncy_return_to_the_orient"
+    },
+    {
+      "affected_guids": [
         "1404005056",
         "1404005074"
       ],
@@ -2345,9 +2550,29 @@
       "reason": "selector matched a prior menu state but its anchor or parent path was removed; retained as a hide-set superset",
       "type": "addnextsibling",
       "unit_id": "natoncy_return_to_the_orient"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#new_horizons_session",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets_includes/infotips/assets_infotips_are_stupid.xml",
+      "matches": 1,
+      "path": "/Values/FactoryBase/FactoryOutputs/",
+      "type": "add",
+      "unit_id": "natoncy_return_to_the_orient"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#new_horizons_session",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets_includes/infotips/assets_infotips_are_stupid.xml",
+      "matches": 1,
+      "path": "/Values/FactoryBase/FactoryOutputs/",
+      "type": "add",
+      "unit_id": "natoncy_return_to_the_orient"
     }
   ],
-  "content_hash": "a4ce426b7ee178d28d145cd4d3e85da89372d83fe74463ec100c3512979d803d",
+  "content_hash": "d1671d5954f2ec0e3588c04d9725a27656d70585d26716eb644293c39bc2137a",
   "mod_id": "natoncy_return_to_the_orient",
   "moved_entries": {},
   "operations": [
@@ -2685,6 +2910,44 @@
       "matches": 1,
       "path": ".",
       "type": "addnextsibling",
+      "unit_id": "natoncy_return_to_the_orient"
+    },
+    {
+      "affected_guids": [
+        "1404009400"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets_includes/buildings/city/assets_service_orient_15_embassy.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "natoncy_return_to_the_orient"
+    },
+    {
+      "affected_guids": [
+        "1404009400"
+      ],
+      "condition": null,
+      "conditional": false,
+      "conservative_removed_anchor": true,
+      "file": "data/config/export/main/asset/assets_includes/buildings/city/assets_service_orient_15_embassy.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='135100']",
+      "reason": "selector matched a prior menu state but its anchor or parent path was removed; retained as a hide-set superset",
+      "type": "addnextsibling",
+      "unit_id": "natoncy_return_to_the_orient"
+    },
+    {
+      "affected_guids": [
+        "1404009400"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets_includes/buildings/city/assets_service_orient_15_embassy.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
       "unit_id": "natoncy_return_to_the_orient"
     },
     {
@@ -3187,6 +3450,18 @@
     },
     {
       "affected_guids": [
+        "1404009002"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets_includes/buildings/production/agriculture/assets_agriculture_orient_12_rammed_earth_farm.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "natoncy_return_to_the_orient"
+    },
+    {
+      "affected_guids": [
         "1404005007"
       ],
       "condition": null,
@@ -3643,6 +3918,114 @@
     },
     {
       "affected_guids": [
+        "1404003903"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets_includes/buildings/production/assets_river_orient_01_agate_collector.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "natoncy_return_to_the_orient"
+    },
+    {
+      "affected_guids": [
+        "1404003904"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets_includes/buildings/production/assets_river_orient_01_agate_collector.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "natoncy_return_to_the_orient"
+    },
+    {
+      "affected_guids": [
+        "1404003905"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets_includes/buildings/production/assets_river_orient_01_agate_collector.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "natoncy_return_to_the_orient"
+    },
+    {
+      "affected_guids": [
+        "1404003913"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets_includes/buildings/production/assets_river_orient_01_agate_collector.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "natoncy_return_to_the_orient"
+    },
+    {
+      "affected_guids": [
+        "1404003912"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets_includes/buildings/production/assets_river_orient_01_agate_collector.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "natoncy_return_to_the_orient"
+    },
+    {
+      "affected_guids": [
+        "1404004103"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets_includes/buildings/production/assets_river_orient_02_river_noria.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "natoncy_return_to_the_orient"
+    },
+    {
+      "affected_guids": [
+        "1404004105"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets_includes/buildings/production/assets_river_orient_02_river_noria.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "natoncy_return_to_the_orient"
+    },
+    {
+      "affected_guids": [
+        "1404004107"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets_includes/buildings/production/assets_ai_orient_material_producers.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "natoncy_return_to_the_orient"
+    },
+    {
+      "affected_guids": [
+        "1404004109"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets_includes/buildings/production/assets_ai_orient_material_producers.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "natoncy_return_to_the_orient"
+    },
+    {
+      "affected_guids": [
         "1404001259"
       ],
       "condition": null,
@@ -3783,15 +4166,117 @@
     },
     {
       "affected_guids": [
-        "1404004110",
-        "1404004111",
-        "1404004112",
-        "1404004113",
+        "1404003215"
+      ],
+      "condition": "#new_horizons_session",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets_includes/buildings/harbor/assets_harbor_orient_06_trading_company.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "natoncy_return_to_the_orient"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#new_horizons_session",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets_includes/buildings/harbor/assets_harbor_orient_06_trading_company.xml",
+      "matches": 1,
+      "path": "/Values/ModuleOwner/ConstructionOptions",
+      "type": "add",
+      "unit_id": "natoncy_return_to_the_orient"
+    },
+    {
+      "affected_guids": [
+        "1404003215"
+      ],
+      "condition": "#new_horizons_session",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets_includes/buildings/harbor/assets_harbor_orient_06_trading_company.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "natoncy_return_to_the_orient"
+    },
+    {
+      "affected_guids": [
+        "1404004110"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets_includes/buildings/harbor/assets_harbor_orient_07_defense_towers.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "natoncy_return_to_the_orient"
+    },
+    {
+      "affected_guids": [
+        "1404004111"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets_includes/buildings/harbor/assets_harbor_orient_07_defense_towers.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "natoncy_return_to_the_orient"
+    },
+    {
+      "affected_guids": [
+        "1404004112"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets_includes/buildings/harbor/assets_harbor_orient_07_defense_towers.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "natoncy_return_to_the_orient"
+    },
+    {
+      "affected_guids": [
+        "1404004113"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets_includes/buildings/harbor/assets_harbor_orient_07_defense_towers.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "natoncy_return_to_the_orient"
+    },
+    {
+      "affected_guids": [
         "1404004114"
       ],
       "condition": null,
       "conditional": false,
       "file": "data/config/export/main/asset/assets_includes/buildings/harbor/assets_harbor_orient_07_defense_towers.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "natoncy_return_to_the_orient"
+    },
+    {
+      "affected_guids": [
+        "1404004115"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets_includes/buildings/harbor/assets_harbor_orient_07_defense_towers.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "natoncy_return_to_the_orient"
+    },
+    {
+      "affected_guids": [
+        "1404009700"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets_includes/buildings/harbor/assets_harbor_orient_08_shipyard.xml",
       "matches": 1,
       "path": ".",
       "type": "addnextsibling",
@@ -3919,6 +4404,18 @@
     },
     {
       "affected_guids": [
+        "1404008107"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets_includes/buildings/assets_orient_bedouin_camp.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "natoncy_return_to_the_orient"
+    },
+    {
+      "affected_guids": [
         "1404000016"
       ],
       "condition": null,
@@ -4015,7 +4512,30 @@
     },
     {
       "affected_guids": [
-        "119029",
+        "1404005165"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets_includes/buildings/assets_streets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "natoncy_return_to_the_orient"
+    },
+    {
+      "affected_guids": [
+        "1404005166"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets_includes/buildings/assets_streets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "natoncy_return_to_the_orient"
+    },
+    {
+      "affected_guids": [
         "1404000015",
         "1404000158",
         "1404000164",
@@ -4035,7 +4555,10 @@
         "1404001249",
         "1404003204",
         "1404003500",
-        "1404005008"
+        "1404004216",
+        "1404004800",
+        "1404005008",
+        "1404005165"
       ],
       "condition": null,
       "conditional": false,
@@ -4086,7 +4609,11 @@
         "1404000376",
         "1404000845",
         "1404000865",
-        "1404001298"
+        "1404004104",
+        "1404004108",
+        "1404004116",
+        "1404008108",
+        "1404009002"
       ],
       "condition": null,
       "conditional": false,
@@ -4100,7 +4627,6 @@
       "affected_guids": [
         "1404000290",
         "1404001114",
-        "1404001115",
         "1404001138",
         "1404001139",
         "1404001140",
@@ -4112,7 +4638,8 @@
         "1404004881",
         "1404004882",
         "1404005122",
-        "1404005136"
+        "1404005136",
+        "1404008109"
       ],
       "condition": null,
       "conditional": false,
@@ -4160,7 +4687,6 @@
     },
     {
       "affected_guids": [
-        "119029",
         "1404000016",
         "1404000147",
         "1404000148",
@@ -4176,7 +4702,10 @@
         "1404000845",
         "1404001151",
         "1404001249",
-        "1404003500"
+        "1404001259",
+        "1404003500",
+        "1404005165",
+        "1404008108"
       ],
       "condition": null,
       "conditional": false,
@@ -4190,7 +4719,9 @@
       "affected_guids": [
         "1404000323",
         "1404000617",
-        "1404001115"
+        "1404004216",
+        "1404004800",
+        "1404008109"
       ],
       "condition": null,
       "conditional": false,
@@ -4217,7 +4748,9 @@
         "1404004111",
         "1404004112",
         "1404004113",
-        "1404004114"
+        "1404004114",
+        "1404004115",
+        "1404009700"
       ],
       "condition": null,
       "conditional": false,
@@ -4234,7 +4767,10 @@
         "1404000619",
         "1404000865",
         "1404000887",
-        "1404001298"
+        "1404004104",
+        "1404004108",
+        "1404004116",
+        "1404009002"
       ],
       "condition": null,
       "conditional": false,
@@ -4339,6 +4875,7 @@
         "1404001231",
         "1404001259",
         "1404004110",
+        "1404004111",
         "1404004114"
       ],
       "condition": null,
@@ -4352,13 +4889,11 @@
     {
       "affected_guids": [
         "1404000615",
-        "1404000861",
-        "1404000867",
-        "1404000873",
         "1404001230",
-        "1404004111",
         "1404004112",
-        "1404004113"
+        "1404004113",
+        "1404004115",
+        "1404009700"
       ],
       "condition": null,
       "conditional": false,
@@ -4385,6 +4920,34 @@
       "condition": null,
       "conditional": false,
       "file": "data/config/export/main/asset/assets_includes/construction_categories/subcategories/assets_orient_construction_menu_trading_company.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "natoncy_return_to_the_orient"
+    },
+    {
+      "affected_guids": [
+        "1404008100",
+        "1404008101",
+        "1404008108"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets_includes/construction_categories/subcategories/assets_orient_haciendas.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "natoncy_return_to_the_orient"
+    },
+    {
+      "affected_guids": [
+        "1404001113",
+        "1404001115",
+        "1404008109"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets_includes/construction_categories/subcategories/assets_orient_haciendas.xml",
       "matches": 1,
       "path": ".",
       "type": "addnextsibling",
@@ -4426,6 +4989,7 @@
         "1404004209",
         "1404004210",
         "1404004218",
+        "1404004248",
         "1404004801",
         "1404004850",
         "1404004851",
@@ -4453,11 +5017,9 @@
       "affected_guids": [
         "1404004211",
         "1404004212",
-        "1404004213",
         "1404004214",
         "1404004215",
-        "1404004216",
-        "1404004217"
+        "1404004216"
       ],
       "condition": null,
       "conditional": false,
@@ -4469,14 +5031,17 @@
     },
     {
       "affected_guids": [
-        "1404000327",
-        "1404004219",
-        "1404004865",
-        "1404007002"
+        "1404004240",
+        "1404004241",
+        "1404004242",
+        "1404004243",
+        "1404004244",
+        "1404004245",
+        "1404004246"
       ],
       "condition": null,
       "conditional": false,
-      "file": "data/config/export/main/asset/assets_includes/construction_categories/subcategories/assets_orient_construction_menu_development.xml",
+      "file": "data/config/export/main/asset/assets_includes/construction_categories/subcategories/assets_orient_sultanspalace.xml",
       "matches": 1,
       "path": ".",
       "type": "addnextsibling",
@@ -4492,13 +5057,16 @@
         "1404000017",
         "1404000614",
         "1404004220",
+        "1404004246",
         "1404004400",
         "1404004501",
         "1404004502",
         "1404004503",
         "1404004504",
         "1404004574",
-        "1404004720"
+        "1404004720",
+        "1404007003",
+        "1404008107"
       ],
       "condition": null,
       "conditional": false,
@@ -4704,6 +5272,7 @@
         "1404000016",
         "1404000017",
         "1404000921",
+        "1404004212",
         "1404004300",
         "1404004301",
         "1404008101"
@@ -4750,6 +5319,18 @@
       "condition": null,
       "conditional": false,
       "file": "data/config/export/main/asset/assets_includes/products/public_services/assets_orient_bedouin_camp_product.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "natoncy_return_to_the_orient"
+    },
+    {
+      "affected_guids": [
+        "1404004247"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets_includes/products/public_services/assets_orient_sultanspalace_product.xml",
       "matches": 1,
       "path": ".",
       "type": "addnextsibling",
@@ -6114,6 +6695,63 @@
     },
     {
       "affected_guids": [
+        "1404005167"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets_includes/units/assets_ship_orient_cargo_ship.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "natoncy_return_to_the_orient"
+    },
+    {
+      "affected_guids": [
+        "1404005158",
+        "1404005159"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets_includes/infotips/assets_infotips_are_stupid.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "natoncy_return_to_the_orient"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#new_horizons_session",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets_includes/infotips/assets_infotips_are_stupid.xml",
+      "matches": 1,
+      "path": "/Values/FactoryBase/FactoryOutputs/",
+      "type": "add",
+      "unit_id": "natoncy_return_to_the_orient"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#new_horizons_session",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets_includes/infotips/assets_infotips_are_stupid.xml",
+      "matches": 1,
+      "path": "/Values/FactoryBase/FactoryOutputs/",
+      "type": "add",
+      "unit_id": "natoncy_return_to_the_orient"
+    },
+    {
+      "affected_guids": [
+        "1404005137"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets_includes/assets_ai.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "natoncy_return_to_the_orient"
+    },
+    {
+      "affected_guids": [
         "1404000232"
       ],
       "condition": null,
@@ -6361,6 +6999,14 @@
       "1404004225",
       "1404004226",
       "1404004227",
+      "1404004240",
+      "1404004241",
+      "1404004242",
+      "1404004243",
+      "1404004244",
+      "1404004245",
+      "1404004246",
+      "1404004248",
       "1404004400",
       "1404004501",
       "1404004502",
@@ -6448,7 +7094,9 @@
       "1404004871",
       "1404004872",
       "1404004873",
-      "1404004874"
+      "1404004874",
+      "1404007003",
+      "1404008107"
     ],
     "Moderate": [
       "1404004221",
@@ -6484,6 +7132,7 @@
     "1404005105": "data/config/export/main/asset/assets_includes/assets_needs.xml",
     "1404005122": "data/config/export/main/asset/assets_includes/assets_needs.xml",
     "1404005136": "data/config/export/main/asset/assets_includes/assets_needs.xml",
+    "1404009400": "data/config/export/main/asset/assets_includes/buildings/city/assets_service_orient_15_embassy.xml",
     "1500302570": "data/config/export/main/asset/assets_includes/construction_categories/assets__index.xml"
   },
   "regions": {
@@ -6510,7 +7159,6 @@
     ],
     "Mod3": [
       "101339",
-      "119029",
       "1404000014",
       "1404000015",
       "1404000016",
@@ -6563,6 +7211,7 @@
       "1404000873",
       "1404000884",
       "1404000887",
+      "1404001113",
       "1404001114",
       "1404001115",
       "1404001138",
@@ -6586,7 +7235,6 @@
       "1404001257",
       "1404001258",
       "1404001259",
-      "1404001298",
       "1404003200",
       "1404003201",
       "1404003202",
@@ -6599,11 +7247,21 @@
       "1404003210",
       "1404003211",
       "1404003500",
+      "1404004104",
+      "1404004108",
       "1404004110",
       "1404004111",
       "1404004112",
       "1404004113",
       "1404004114",
+      "1404004115",
+      "1404004116",
+      "1404004211",
+      "1404004212",
+      "1404004214",
+      "1404004215",
+      "1404004216",
+      "1404004800",
       "1404004878",
       "1404004879",
       "1404004880",
@@ -6618,16 +7276,24 @@
       "1404005085",
       "1404005105",
       "1404005122",
-      "1404005136"
+      "1404005136",
+      "1404005165",
+      "1404008100",
+      "1404008101",
+      "1404008108",
+      "1404008109",
+      "1404009002",
+      "1404009700"
     ],
     "Moderate": [
       "1404005024",
       "1404005085",
-      "1404005136"
+      "1404005136",
+      "1404009400"
     ]
   },
   "relpath": "return-to-the-orient",
   "removed_entries": {},
   "source_name": "Return to the Orient",
-  "version": "0.6.2"
+  "version": "0.7.0"
 }

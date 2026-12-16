@@ -1007,6 +1007,15 @@
             ]
           },
           {
+            "guid": "1404009400",
+            "parents_added": [
+              "1500011679"
+            ],
+            "parents_removed": [
+              "500447"
+            ]
+          },
+          {
             "guid": "1404423011",
             "parents_added": [
               "1500011612"
@@ -2896,6 +2905,7 @@
         "1400000133",
         "1400000215",
         "1404005024",
+        "1404009400",
         "1440137020",
         "1453238000",
         "1453239050",
@@ -3006,6 +3016,7 @@
         "1400000133",
         "1400000215",
         "1404005024",
+        "1404009400",
         "1440137020",
         "1453238000",
         "1453239050",
@@ -3061,7 +3072,7 @@
       "condition": "!#spice_more_construction_tabs @25000035/ConstructionMenu/RegionMenu/Moderate/CategoryMode/Tier/Categories/Item[8] /Values/ConstructionCategory/BuildingList/Item[Building = preceding-sibling::Item/Building]",
       "conditional": true,
       "file": "data/config/export/main/asset/assets.xml",
-      "matches": 523,
+      "matches": 526,
       "path": "/Values/ConstructionCategory/BuildingList/Item[Building = preceding-sibling::Item/Building]",
       "type": "remove",
       "unit_id": "merge-tabs-jakob"
@@ -4074,6 +4085,15 @@
         ],
         "parents_removed": [
           "25000192"
+        ]
+      },
+      {
+        "guid": "1404009400",
+        "parents_added": [
+          "1500011679"
+        ],
+        "parents_removed": [
+          "500447"
         ]
       },
       {
@@ -5963,6 +5983,7 @@
         "1400000133",
         "1400000215",
         "1404005024",
+        "1404009400",
         "1440137020",
         "1453238000",
         "1453239050",
@@ -6073,6 +6094,7 @@
         "1400000133",
         "1400000215",
         "1404005024",
+        "1404009400",
         "1440137020",
         "1453238000",
         "1453239050",
@@ -6128,7 +6150,7 @@
       "condition": "!#spice_more_construction_tabs @25000035/ConstructionMenu/RegionMenu/Moderate/CategoryMode/Tier/Categories/Item[8] /Values/ConstructionCategory/BuildingList/Item[Building = preceding-sibling::Item/Building]",
       "conditional": true,
       "file": "data/config/export/main/asset/assets.xml",
-      "matches": 523,
+      "matches": 526,
       "path": "/Values/ConstructionCategory/BuildingList/Item[Building = preceding-sibling::Item/Building]",
       "type": "remove",
       "unit_id": "merge-tabs-jakob"

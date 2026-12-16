@@ -18,7 +18,7 @@
       "unit_id": "Intetsch_sharedproduct_roasted_chickpeas"
     }
   ],
-  "content_hash": "729040cfaf4b04962ab5a617dd5aac223c5e1d72e90e42002ffc3f067ee4cc9a",
+  "content_hash": "2e136487b77f89240090bf9a1f21cb1463f10692392a5ab0a1e2d02fd19b8bf5",
   "mod_id": "Intetsch_sharedproduct_roasted_chickpeas",
   "moved_entries": {},
   "operations": [
@@ -42,5 +42,5 @@
   "relpath": "return-to-the-orient/shared_products/Intetsch_sharedproduct_roasted_chickpeas",
   "removed_entries": {},
   "source_name": "sharedproduct_roasted_chickpeas (Intetsch)",
-  "version": "1.2"
+  "version": "1.3"
 }

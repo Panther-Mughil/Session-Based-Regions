@@ -30,7 +30,7 @@
       "unit_id": "Intetsch_sharedproduct_pistachios"
     }
   ],
-  "content_hash": "cacd260ea4ad16e637fb3c5a663523ebacc11d0960252f604390e16fdc463968",
+  "content_hash": "2a353388305db3656e4d9ae6412f1ebc5f20242d9f43d6064f94c9e0a4319bec",
   "mod_id": "Intetsch_sharedproduct_pistachios",
   "moved_entries": {},
   "operations": [
@@ -66,5 +66,5 @@
   "relpath": "return-to-the-orient/shared_products/Intetsch_sharedproduct_pistachios",
   "removed_entries": {},
   "source_name": "sharedproduct_pistachios (Intetsch)",
-  "version": "1.2"
+  "version": "1.3"
 }

@@ -18,7 +18,7 @@
       "unit_id": "natoncy_sharedproduct_ceremonial_sabers"
     }
   ],
-  "content_hash": "b1e8748076fb62f597d0da7b3e6e6339a66bbfe565e97a037711bd6014f16c3b",
+  "content_hash": "3771b2ba0711daa28dcf63db61c78d31782ba972e3a463ea3af717c3e6e2561b",
   "mod_id": "natoncy_sharedproduct_ceremonial_sabers",
   "moved_entries": {},
   "operations": [
@@ -42,5 +42,5 @@
   "relpath": "return-to-the-orient/shared_products/Natoncy_sharedproduct_ceremonial_sabers",
   "removed_entries": {},
   "source_name": "sharedproduct_ceremonial_sabers (Natoncy)",
-  "version": "1.2"
+  "version": "1.3"
 }

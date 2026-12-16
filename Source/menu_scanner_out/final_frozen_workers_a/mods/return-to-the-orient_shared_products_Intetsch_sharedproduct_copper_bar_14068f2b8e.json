@@ -18,7 +18,7 @@
       "unit_id": "Intetsch_sharedproduct_copper_bar"
     }
   ],
-  "content_hash": "2623a18b8e2192b90564d59cbff927ee3c508e71d1dbae0ad0a49886fac45074",
+  "content_hash": "7ea600ebe1fd2c9834fb9a300a7826be64c073951dbdbddd3b483d0e9103e930",
   "mod_id": "Intetsch_sharedproduct_copper_bar",
   "moved_entries": {},
   "operations": [
@@ -42,5 +42,5 @@
   "relpath": "return-to-the-orient/shared_products/Intetsch_sharedproduct_copper_bar",
   "removed_entries": {},
   "source_name": "sharedproduct_copper_bar (Intetsch)",
-  "version": "1.2"
+  "version": "1.3"
 }

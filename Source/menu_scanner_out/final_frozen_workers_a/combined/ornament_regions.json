@@ -153427,6 +153427,32 @@
       "template": ""
     },
     {
+      "GUID": "1404007003",
+      "category_path": [
+        "1404000614"
+      ],
+      "category_paths": [
+        [
+          "1404000614"
+        ]
+      ],
+      "name": "",
+      "template": ""
+    },
+    {
+      "GUID": "1404008107",
+      "category_path": [
+        "1404000614"
+      ],
+      "category_paths": [
+        [
+          "1404000614"
+        ]
+      ],
+      "name": "",
+      "template": ""
+    },
+    {
       "GUID": "1404004227",
       "category_path": [
         "1404000614",
@@ -153907,6 +153933,96 @@
       "template": ""
     },
     {
+      "GUID": "1404004240",
+      "category_path": [
+        "1404000614",
+        "1404004246"
+      ],
+      "category_paths": [
+        [
+          "1404000614",
+          "1404004246"
+        ]
+      ],
+      "name": "",
+      "template": ""
+    },
+    {
+      "GUID": "1404004241",
+      "category_path": [
+        "1404000614",
+        "1404004246"
+      ],
+      "category_paths": [
+        [
+          "1404000614",
+          "1404004246"
+        ]
+      ],
+      "name": "",
+      "template": ""
+    },
+    {
+      "GUID": "1404004242",
+      "category_path": [
+        "1404000614",
+        "1404004246"
+      ],
+      "category_paths": [
+        [
+          "1404000614",
+          "1404004246"
+        ]
+      ],
+      "name": "",
+      "template": ""
+    },
+    {
+      "GUID": "1404004243",
+      "category_path": [
+        "1404000614",
+        "1404004246"
+      ],
+      "category_paths": [
+        [
+          "1404000614",
+          "1404004246"
+        ]
+      ],
+      "name": "",
+      "template": ""
+    },
+    {
+      "GUID": "1404004244",
+      "category_path": [
+        "1404000614",
+        "1404004246"
+      ],
+      "category_paths": [
+        [
+          "1404000614",
+          "1404004246"
+        ]
+      ],
+      "name": "",
+      "template": ""
+    },
+    {
+      "GUID": "1404004245",
+      "category_path": [
+        "1404000614",
+        "1404004246"
+      ],
+      "category_paths": [
+        [
+          "1404000614",
+          "1404004246"
+        ]
+      ],
+      "name": "",
+      "template": ""
+    },
+    {
       "GUID": "1404004870",
       "category_path": [
         "1404004860"
@@ -154298,6 +154414,19 @@
     },
     {
       "GUID": "1404004218",
+      "category_path": [
+        "1404004866"
+      ],
+      "category_paths": [
+        [
+          "1404004866"
+        ]
+      ],
+      "name": "",
+      "template": ""
+    },
+    {
+      "GUID": "1404004248",
       "category_path": [
         "1404004866"
       ],
@@ -155568,6 +155697,19 @@
         []
       ],
       "name": "orient construction menu 3 (creative)",
+      "template": "ConstructionCategory"
+    },
+    {
+      "GUID": "1404004246",
+      "category_path": [
+        "1404000614"
+      ],
+      "category_paths": [
+        [
+          "1404000614"
+        ]
+      ],
+      "name": "orient creative group sultan's palace",
       "template": "ConstructionCategory"
     },
     {

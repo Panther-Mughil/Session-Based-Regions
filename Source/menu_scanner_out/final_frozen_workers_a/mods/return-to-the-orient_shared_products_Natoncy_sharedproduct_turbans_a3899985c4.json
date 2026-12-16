@@ -18,7 +18,7 @@
       "unit_id": "natoncy_sharedproduct_turbans"
     }
   ],
-  "content_hash": "d4820c36850db1967bbd30349aceb1535ea3f8e0115f45c39a242ce6d383477c",
+  "content_hash": "720451d615e5598eed0801abf7776b8ac6ef5259f34c3606f31f0010c4e785c9",
   "mod_id": "natoncy_sharedproduct_turbans",
   "moved_entries": {},
   "operations": [
@@ -42,5 +42,5 @@
   "relpath": "return-to-the-orient/shared_products/Natoncy_sharedproduct_turbans",
   "removed_entries": {},
   "source_name": "sharedproduct_turbans (Natoncy)",
-  "version": "1.2"
+  "version": "1.3"
 }

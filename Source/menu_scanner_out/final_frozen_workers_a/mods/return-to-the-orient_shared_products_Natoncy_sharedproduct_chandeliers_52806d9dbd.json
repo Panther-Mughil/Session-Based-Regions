@@ -18,7 +18,7 @@
       "unit_id": "natoncy_sharedproduct_chandeliers"
     }
   ],
-  "content_hash": "68ab6ba7e03f198780bc2d8920b7c7add03b0dfbe848cdeedef7139d5214cead",
+  "content_hash": "293311b1989d9bfc37682587e3573faff7b4685b9e68877a59f00d91a8cb4504",
   "mod_id": "natoncy_sharedproduct_chandeliers",
   "moved_entries": {},
   "operations": [
@@ -42,5 +42,5 @@
   "relpath": "return-to-the-orient/shared_products/Natoncy_sharedproduct_chandeliers",
   "removed_entries": {},
   "source_name": "sharedproduct_chandeliers (Natoncy)",
-  "version": "1.2"
+  "version": "1.3"
 }

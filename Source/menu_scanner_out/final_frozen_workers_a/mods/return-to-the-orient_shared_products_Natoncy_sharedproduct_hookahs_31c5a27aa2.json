@@ -18,7 +18,7 @@
       "unit_id": "natoncy_sharedproduct_hookahs"
     }
   ],
-  "content_hash": "a4957abb979377177a856247eb5c33896c7d6d2c2f19851b9a403002b2790e2f",
+  "content_hash": "c054e5f8d3929fb554ee6fcdc6590ebcbead120e2b597ca7cbedf0fe30432527",
   "mod_id": "natoncy_sharedproduct_hookahs",
   "moved_entries": {},
   "operations": [
@@ -42,5 +42,5 @@
   "relpath": "return-to-the-orient/shared_products/Natoncy_sharedproduct_hookahs",
   "removed_entries": {},
   "source_name": "sharedproduct_hookahs (Natoncy)",
-  "version": "1.2"
+  "version": "1.3"
 }

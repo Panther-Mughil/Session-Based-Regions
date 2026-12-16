@@ -3,6 +3,12 @@
   "source_name": "Return to the Orient After Other Mods",
   "version": "0.2.1",
   "regions": {
+    "Colony01": [
+      "1404003215",
+      "1500040200",
+      "1500040201",
+      "1500040202"
+    ],
     "Mod2": [
       "1404005052"
     ],
@@ -24,8 +30,12 @@
     ]
   },
   "provenance": {
+    "1404003215": "data/config/export/main/asset/assets_includes/buildings/harbor/assets_harbor_orient_06_trading_company.xml",
     "1404005050": "data/config/export/main/asset/assets.xml",
     "1404005052": "data/config/export/main/asset/assets.xml",
+    "1500040200": "data/config/export/main/asset/assets.xml",
+    "1500040201": "data/config/export/main/asset/assets.xml",
+    "1500040202": "data/config/export/main/asset/assets.xml",
     "1742004536": "data/hier0nimus/construction-menu/assets.include.xml",
     "1999005376": "data/config/export/main/asset/assets.xml",
     "1999005377": "data/config/export/main/asset/assets.xml",
@@ -36,7 +46,7 @@
     "1999005382": "data/config/export/main/asset/assets.xml",
     "1999005384": "data/config/export/main/asset/assets.xml",
     "1999005385": "data/config/export/main/asset/assets.xml",
-    "1999005388": "return-to-the-orient/Natoncy_orient_after_other_mods",
+    "1999005388": "data/config/export/main/asset/assets.xml",
     "1999005407": "data/hier0nimus/construction-menu/assets.include.xml",
     "1999005648": "data/config/export/main/asset/assets.xml"
   }

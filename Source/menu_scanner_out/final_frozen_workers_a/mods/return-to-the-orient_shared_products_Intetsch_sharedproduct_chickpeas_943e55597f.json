@@ -18,7 +18,7 @@
       "unit_id": "Intetsch_sharedproduct_chickpeas"
     }
   ],
-  "content_hash": "13657c16af20bcbfb2bc48f7b32baa0e40187b63f634750e0d35bb6b3da7869e",
+  "content_hash": "493e2b78af8052a3d681aa89456fe04ab9eae834aaaa2e5c52e255263efdd6d3",
   "mod_id": "Intetsch_sharedproduct_chickpeas",
   "moved_entries": {},
   "operations": [
@@ -42,5 +42,5 @@
   "relpath": "return-to-the-orient/shared_products/Intetsch_sharedproduct_chickpeas",
   "removed_entries": {},
   "source_name": "sharedproduct_chickpeas (Intetsch)",
-  "version": "1.2"
+  "version": "1.3"
 }

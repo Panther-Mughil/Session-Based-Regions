@@ -18,7 +18,7 @@
       "unit_id": "natoncy_sharedproduct_pearl_necklaces"
     }
   ],
-  "content_hash": "085e527a6c20cb2197b19265b2084cd01cc4bdcbc4c59698923b65cbf5e9daf6",
+  "content_hash": "74ab3cd9986503ae3514650b13daef41e5b764db71bb6ea8e193fa3d13fd35bb",
   "mod_id": "natoncy_sharedproduct_pearl_necklaces",
   "moved_entries": {},
   "operations": [
@@ -42,5 +42,5 @@
   "relpath": "return-to-the-orient/shared_products/Natoncy_sharedproduct_pearl_necklaces",
   "removed_entries": {},
   "source_name": "sharedproduct_pearl_necklaces (Natoncy)",
-  "version": "1.2"
+  "version": "1.3"
 }

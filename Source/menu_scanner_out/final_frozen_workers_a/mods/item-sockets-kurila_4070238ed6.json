@@ -20,7 +20,7 @@
       "condition": "//Values[../Template='Multimine']",
       "conditional": true,
       "file": "data/config/export/main/asset/assets.xml",
-      "matches": 42096,
+      "matches": 42150,
       "path": "//Values[../Template='Multimine']",
       "type": "merge",
       "unit_id": "item_sockets_kurila"
@@ -55,7 +55,7 @@
       "condition": null,
       "conditional": false,
       "file": "data/config/export/main/asset/assets.xml",
-      "matches": 42096,
+      "matches": 42150,
       "path": "//Values[../Template='RepairCrane' or ../Template='DocklandModuleRepair']",
       "type": "merge",
       "unit_id": "item_sockets_kurila"
@@ -65,7 +65,7 @@
       "condition": null,
       "conditional": false,
       "file": "data/config/export/main/asset/assets.xml",
-      "matches": 42096,
+      "matches": 42150,
       "path": "//Values[../Template='HarborBuildingAttacker']",
       "type": "merge",
       "unit_id": "item_sockets_kurila"
@@ -85,7 +85,7 @@
       "condition": null,
       "conditional": false,
       "file": "data/config/export/main/asset/assets.xml",
-      "matches": 42096,
+      "matches": 42150,
       "path": "//Values[../Template='PublicServiceBuilding' or ../Template='PublicServiceBuildingWithMusicInfluencer' or ../Template='PublicServiceBuildingWithBus']",
       "type": "merge",
       "unit_id": "item_sockets_kurila"
@@ -105,7 +105,7 @@
       "condition": null,
       "conditional": false,
       "file": "data/config/export/main/asset/assets.xml",
-      "matches": 42096,
+      "matches": 42150,
       "path": "//Values[../Template='Market']",
       "type": "merge",
       "unit_id": "item_sockets_kurila"
@@ -125,7 +125,7 @@
       "condition": null,
       "conditional": false,
       "file": "data/config/export/main/asset/assets.xml",
-      "matches": 42096,
+      "matches": 42150,
       "path": "//Values[../Template='VisitorPier' or ../Template='VisitorPierColony']",
       "type": "merge",
       "unit_id": "item_sockets_kurila"
@@ -135,7 +135,7 @@
       "condition": null,
       "conditional": false,
       "file": "data/config/export/main/asset/assets.xml",
-      "matches": 42096,
+      "matches": 42150,
       "path": "//Values[../Template='CityInstitutionBuilding' or ../Template='CityInstitutionBuildingAdvanced' or ../Template='CityInstitutionBuilding_Africa' or ../Template='CityInstitutionBuildingHeated']",
       "type": "merge",
       "unit_id": "item_sockets_kurila"
@@ -145,7 +145,7 @@
       "condition": null,
       "conditional": false,
       "file": "data/config/export/main/asset/assets.xml",
-      "matches": 42096,
+      "matches": 42150,
       "path": "//Values[../Template='CityInstitutionBuildingHeated']",
       "type": "merge",
       "unit_id": "item_sockets_kurila"
@@ -155,7 +155,7 @@
       "condition": null,
       "conditional": false,
       "file": "data/config/export/main/asset/assets.xml",
-      "matches": 42096,
+      "matches": 42150,
       "path": "//Values[../Template='PostBoxBuildingWithDepot' or ../Template='PostBoxBuildingWithPublicService']",
       "type": "merge",
       "unit_id": "item_sockets_kurila"
@@ -165,7 +165,7 @@
       "condition": null,
       "conditional": false,
       "file": "data/config/export/main/asset/assets.xml",
-      "matches": 42096,
+      "matches": 42150,
       "path": "//Values[../Template='PowerplantBuilding']",
       "type": "merge",
       "unit_id": "item_sockets_kurila"
@@ -175,7 +175,7 @@
       "condition": "//Values[../Template='Multimine']",
       "conditional": true,
       "file": "data/config/export/main/asset/assets.xml",
-      "matches": 42096,
+      "matches": 42150,
       "path": "//Values[../Template='Multimine']",
       "type": "merge",
       "unit_id": "item_sockets_kurila"
@@ -185,7 +185,7 @@
       "condition": null,
       "conditional": false,
       "file": "data/config/export/main/asset/assets.xml",
-      "matches": 42096,
+      "matches": 42150,
       "path": "//Values[../Template='SlotFactoryBuilding7'and not(Slot/SlotType='Clay')]",
       "type": "merge",
       "unit_id": "item_sockets_kurila"
@@ -195,7 +195,7 @@
       "condition": null,
       "conditional": false,
       "file": "data/config/export/main/asset/assets.xml",
-      "matches": 42096,
+      "matches": 42150,
       "path": "//Values[../Template='SlotFactoryBuilding7_Arctic']",
       "type": "merge",
       "unit_id": "item_sockets_kurila"
@@ -205,7 +205,7 @@
       "condition": null,
       "conditional": false,
       "file": "data/config/export/main/asset/assets.xml",
-      "matches": 42096,
+      "matches": 42150,
       "path": "//Values[../Template='SlotFactoryBuilding7'and Slot/SlotType='River']",
       "type": "merge",
       "unit_id": "item_sockets_kurila"
@@ -215,7 +215,7 @@
       "condition": null,
       "conditional": false,
       "file": "data/config/export/main/asset/assets.xml",
-      "matches": 42096,
+      "matches": 42150,
       "path": "//Values[../Template='IrrigationPropagationSource']",
       "type": "merge",
       "unit_id": "item_sockets_kurila"
@@ -225,7 +225,7 @@
       "condition": null,
       "conditional": false,
       "file": "data/config/export/main/asset/assets.xml",
-      "matches": 42096,
+      "matches": 42150,
       "path": "//Values[../Template='Heater_Arctic']",
       "type": "merge",
       "unit_id": "item_sockets_kurila"
@@ -235,7 +235,7 @@
       "condition": null,
       "conditional": false,
       "file": "data/config/export/main/asset/assets.xml",
-      "matches": 42096,
+      "matches": 42150,
       "path": "//Values[../Template='Shipyard' or ../Template='Monument_with_Shipyard']",
       "type": "merge",
       "unit_id": "item_sockets_kurila"
@@ -245,7 +245,7 @@
       "condition": null,
       "conditional": false,
       "file": "data/config/export/main/asset/assets.xml",
-      "matches": 42096,
+      "matches": 42150,
       "path": "//Values[../Template='AirshipPlatformPostModule']",
       "type": "merge",
       "unit_id": "item_sockets_kurila"
@@ -255,7 +255,7 @@
       "condition": null,
       "conditional": false,
       "file": "data/config/export/main/asset/assets.xml",
-      "matches": 42096,
+      "matches": 42150,
       "path": "//Values[../Template='HarborWarehouse7']",
       "type": "merge",
       "unit_id": "item_sockets_kurila"
@@ -265,7 +265,7 @@
       "condition": null,
       "conditional": false,
       "file": "data/config/export/main/asset/assets.xml",
-      "matches": 42096,
+      "matches": 42150,
       "path": "//Values[../Template='Mall']",
       "type": "merge",
       "unit_id": "item_sockets_kurila"
@@ -275,7 +275,7 @@
       "condition": null,
       "conditional": false,
       "file": "data/config/export/main/asset/assets.xml",
-      "matches": 42096,
+      "matches": 42150,
       "path": "//Values[../Template='Restaurant']",
       "type": "merge",
       "unit_id": "item_sockets_kurila"

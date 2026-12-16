@@ -18,7 +18,7 @@
       "unit_id": "Intetsch_sharedproduct_aniseed"
     }
   ],
-  "content_hash": "7951c5fa515221a8eb97b026c69f2a4f004c6d268b8f202761ad5466c80a4973",
+  "content_hash": "e1e17ea0e457340bf333378c815b19332a94b21aec7a4125cd6624692e081088",
   "mod_id": "Intetsch_sharedproduct_aniseed",
   "moved_entries": {},
   "operations": [
@@ -42,5 +42,5 @@
   "relpath": "return-to-the-orient/shared_products/Intetsch_sharedproduct_aniseed",
   "removed_entries": {},
   "source_name": "sharedproduct_aniseed (Intetsch)",
-  "version": "1.2"
+  "version": "1.3"
 }

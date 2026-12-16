@@ -18,7 +18,7 @@
       "unit_id": "Intetsch_sharedproduct_hummus"
     }
   ],
-  "content_hash": "b648639970fe1cf8b47ada01f371a7413e9c9621447420826201673404b75405",
+  "content_hash": "12b9bf5bd98d6f53d24be3cb1cc444dea2f42d7582fca3d7967900ba66f31203",
   "mod_id": "Intetsch_sharedproduct_hummus",
   "moved_entries": {},
   "operations": [
@@ -42,5 +42,5 @@
   "relpath": "return-to-the-orient/shared_products/Intetsch_sharedproduct_hummus",
   "removed_entries": {},
   "source_name": "sharedproduct_hummus (Intetsch)",
-  "version": "1.2"
+  "version": "1.3"
 }

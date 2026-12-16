@@ -35,7 +35,7 @@
       "condition": null,
       "conditional": false,
       "file": "data/config/export/main/asset/assets.xml",
-      "matches": 5939,
+      "matches": 5953,
       "path": "//Values/Cost",
       "type": "replace",
       "unit_id": "no_costs_cheat"
@@ -85,7 +85,7 @@
       "condition": null,
       "conditional": false,
       "file": "data/config/export/main/asset/assets.xml",
-      "matches": 182,
+      "matches": 183,
       "path": "//Values/ShipMaintenance/Maintenance",
       "type": "replace",
       "unit_id": "no_costs_cheat"
@@ -95,7 +95,7 @@
       "condition": null,
       "conditional": false,
       "file": "data/config/export/main/asset/assets.xml",
-      "matches": 3178,
+      "matches": 3199,
       "path": "//Values/Maintenance",
       "type": "replace",
       "unit_id": "no_costs_cheat"

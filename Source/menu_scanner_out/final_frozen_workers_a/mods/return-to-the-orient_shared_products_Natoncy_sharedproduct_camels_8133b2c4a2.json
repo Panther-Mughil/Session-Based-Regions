@@ -18,7 +18,7 @@
       "unit_id": "natoncy_sharedproduct_camels"
     }
   ],
-  "content_hash": "9ed3562ad641a6a6571cf5a5fe5289975cfa6b8f80184d37449b248af0e84ea5",
+  "content_hash": "c5a9170d3bbfda3344baaddca1fb799ef44674a73ea165b83baab24a0e49c4c1",
   "mod_id": "natoncy_sharedproduct_camels",
   "moved_entries": {},
   "operations": [
@@ -42,5 +42,5 @@
   "relpath": "return-to-the-orient/shared_products/Natoncy_sharedproduct_camels",
   "removed_entries": {},
   "source_name": "sharedproduct_camels (Natoncy)",
-  "version": "1.2"
+  "version": "1.3"
 }

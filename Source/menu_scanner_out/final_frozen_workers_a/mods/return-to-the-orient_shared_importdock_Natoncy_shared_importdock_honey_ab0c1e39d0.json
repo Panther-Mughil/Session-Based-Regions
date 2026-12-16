@@ -5,7 +5,7 @@
     "regions": {}
   },
   "conditional_changes": [],
-  "content_hash": "8a433a127dc3099f47f272fba033587d4aeb64af1d5fd08c1761d1d0f7cd0214",
+  "content_hash": "df723f19c375227d8a2a4a74126b25f1efa166ac00204b9fdaa7b13fc5c24def",
   "mod_id": "Natoncy_shared_importdock_honey",
   "moved_entries": {},
   "operations": [
@@ -51,5 +51,5 @@
   "relpath": "return-to-the-orient/shared_importdock/Natoncy_shared_importdock_honey",
   "removed_entries": {},
   "source_name": "shared_importdock_honey_natoncy",
-  "version": "1.2"
+  "version": "1.3"
 }

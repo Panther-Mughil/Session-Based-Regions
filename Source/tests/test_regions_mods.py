@@ -26,12 +26,12 @@ MODS = ROOT / "configs" / "mods"
 SESSIONS = ROOT / "configs" / "sessions"
 OUT = ROOT.parent / "Mod"
 MENU_TOTALS = {
-    "Moderate": 1636,
-    "Colony01": 832,
+    "Moderate": 1637,
+    "Colony01": 836,
     "Arctic": 412,
     "Africa": 900,
     "Mod2": 295,
-    "Mod3": 111,
+    "Mod3": 127,
 }
 
 
@@ -118,7 +118,7 @@ class ModsFilesTest(unittest.TestCase):
         orient = json.loads(
             (MODS / "natoncy_return_to_the_orient.json").read_text(
                 encoding="utf-8"))
-        self.assertEqual(len(orient["regions"]["Mod3"]), 110)
+        self.assertEqual(len(orient["regions"]["Mod3"]), 126)
         self.assertEqual(
             set(orient["regions"]),
             {"Africa", "Arctic", "Colony01", "Mod3", "Moderate"},

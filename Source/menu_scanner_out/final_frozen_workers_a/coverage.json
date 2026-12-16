@@ -3723,6 +3723,11 @@
     {
       "outcome": "skipped_nonmenu_no_resolved_operations",
       "reason": "completed menu extraction",
+      "relpath": "return-to-the-orient/shared_misc/shared_mod_worldmap"
+    },
+    {
+      "outcome": "skipped_nonmenu_no_resolved_operations",
+      "reason": "completed menu extraction",
       "relpath": "expansion-buff-mdl"
     },
     {
@@ -6458,7 +6463,7 @@
     {
       "outcome": "applied_no_menu_delta",
       "reason": "completed menu extraction",
-      "relpath": "industrial-sites-trains-and-rails/shared_goods_sulfuric_acid"
+      "relpath": "return-to-the-orient/shared_products/shared_goods_sulfuric_acid"
     },
     {
       "outcome": "skipped_nonmenu_no_resolved_operations",
@@ -6543,7 +6548,27 @@
     {
       "outcome": "applied_no_menu_delta",
       "reason": "completed menu extraction",
+      "relpath": "return-to-the-orient/shared_products/Natoncy_sharedproduct_agates"
+    },
+    {
+      "outcome": "applied_no_menu_delta",
+      "reason": "completed menu extraction",
+      "relpath": "return-to-the-orient/shared_products/Intetsch_sharedproduct_alembics"
+    },
+    {
+      "outcome": "applied_no_menu_delta",
+      "reason": "completed menu extraction",
       "relpath": "return-to-the-orient/shared_products/Intetsch_sharedproduct_aniseed"
+    },
+    {
+      "outcome": "applied_no_menu_delta",
+      "reason": "completed menu extraction",
+      "relpath": "return-to-the-orient/shared_products/Intetsch_sharedproduct_arak"
+    },
+    {
+      "outcome": "applied_no_menu_delta",
+      "reason": "completed menu extraction",
+      "relpath": "return-to-the-orient/shared_products/Intetsch_sharedproduct_astrolabes"
     },
     {
       "outcome": "applied_no_menu_delta",
@@ -6578,6 +6603,11 @@
     {
       "outcome": "applied_no_menu_delta",
       "reason": "completed menu extraction",
+      "relpath": "return-to-the-orient/shared_products/Intetsch_sharedproduct_elmore_mixture"
+    },
+    {
+      "outcome": "applied_no_menu_delta",
+      "reason": "completed menu extraction",
       "relpath": "return-to-the-orient/shared_products/Natoncy_sharedproduct_hookahs"
     },
     {
@@ -6598,7 +6628,27 @@
     {
       "outcome": "applied_no_menu_delta",
       "reason": "completed menu extraction",
+      "relpath": "return-to-the-orient/shared_products/Intetsch_sharedproduct_moldy_bread"
+    },
+    {
+      "outcome": "applied_no_menu_delta",
+      "reason": "completed menu extraction",
       "relpath": "return-to-the-orient/shared_products/Natoncy_sharedproduct_mosaic"
+    },
+    {
+      "outcome": "applied_no_menu_delta",
+      "reason": "completed menu extraction",
+      "relpath": "return-to-the-orient/shared_products/Intetsch_sharedproduct_mushrooms"
+    },
+    {
+      "outcome": "applied_no_menu_delta",
+      "reason": "completed menu extraction",
+      "relpath": "return-to-the-orient/shared_products/Intetsch_sharedproduct_oud"
+    },
+    {
+      "outcome": "applied_no_menu_delta",
+      "reason": "completed menu extraction",
+      "relpath": "return-to-the-orient/shared_products/Intetsch_sharedproduct_oud_perfume"
     },
     {
       "outcome": "applied_no_menu_delta",
@@ -6618,7 +6668,17 @@
     {
       "outcome": "applied_no_menu_delta",
       "reason": "completed menu extraction",
+      "relpath": "return-to-the-orient/shared_products/Natoncy_sharedproduct_rammed_earth"
+    },
+    {
+      "outcome": "applied_no_menu_delta",
+      "reason": "completed menu extraction",
       "relpath": "return-to-the-orient/shared_products/Intetsch_sharedproduct_roasted_chickpeas"
+    },
+    {
+      "outcome": "applied_no_menu_delta",
+      "reason": "completed menu extraction",
+      "relpath": "return-to-the-orient/shared_products/Intetsch_sharedproduct_roasted_coffee"
     },
     {
       "outcome": "skipped_no_assets_xml",
@@ -7713,12 +7773,67 @@
     {
       "outcome": "skipped_nonmenu_no_resolved_operations",
       "reason": "completed menu extraction",
+      "relpath": "return-to-the-orient/shared_storagelist/import_storagelist_agates_natoncy"
+    },
+    {
+      "outcome": "skipped_nonmenu_no_resolved_operations",
+      "reason": "completed menu extraction",
+      "relpath": "return-to-the-orient/shared_storagelist/import_storagelist_alembics_intetsch"
+    },
+    {
+      "outcome": "skipped_nonmenu_no_resolved_operations",
+      "reason": "completed menu extraction",
       "relpath": "return-to-the-orient/shared_storagelist/import_storagelist_almonds_taludas"
     },
     {
       "outcome": "skipped_nonmenu_no_resolved_operations",
       "reason": "completed menu extraction",
+      "relpath": "return-to-the-orient/shared_storagelist/import_storagelist_aniseed_intetsch"
+    },
+    {
+      "outcome": "skipped_nonmenu_no_resolved_operations",
+      "reason": "completed menu extraction",
+      "relpath": "return-to-the-orient/shared_storagelist/import_storagelist_arak_intetsch"
+    },
+    {
+      "outcome": "skipped_nonmenu_no_resolved_operations",
+      "reason": "completed menu extraction",
+      "relpath": "return-to-the-orient/shared_storagelist/import_storagelist_astrolabes_intetsch"
+    },
+    {
+      "outcome": "skipped_nonmenu_no_resolved_operations",
+      "reason": "completed menu extraction",
+      "relpath": "return-to-the-orient/shared_storagelist/import_storagelist_camels_natoncy"
+    },
+    {
+      "outcome": "skipped_nonmenu_no_resolved_operations",
+      "reason": "completed menu extraction",
+      "relpath": "return-to-the-orient/shared_storagelist/import_storagelist_candied_dates_intetsch"
+    },
+    {
+      "outcome": "skipped_nonmenu_no_resolved_operations",
+      "reason": "completed menu extraction",
       "relpath": "new-horizons/import_storagelist_cars"
+    },
+    {
+      "outcome": "skipped_nonmenu_no_resolved_operations",
+      "reason": "completed menu extraction",
+      "relpath": "return-to-the-orient/shared_storagelist/import_storagelist_ceremonial_sabers_natoncy"
+    },
+    {
+      "outcome": "skipped_nonmenu_no_resolved_operations",
+      "reason": "completed menu extraction",
+      "relpath": "return-to-the-orient/shared_storagelist/import_storagelist_chandeliers_natoncy"
+    },
+    {
+      "outcome": "skipped_nonmenu_no_resolved_operations",
+      "reason": "completed menu extraction",
+      "relpath": "return-to-the-orient/shared_storagelist/import_storagelist_chickpeas_intetsch"
+    },
+    {
+      "outcome": "skipped_nonmenu_no_resolved_operations",
+      "reason": "completed menu extraction",
+      "relpath": "return-to-the-orient/shared_storagelist/import_storagelist_copper_bar_intetsch"
     },
     {
       "outcome": "skipped_nonmenu_no_resolved_operations",
@@ -7733,7 +7848,97 @@
     {
       "outcome": "skipped_nonmenu_no_resolved_operations",
       "reason": "completed menu extraction",
+      "relpath": "return-to-the-orient/shared_storagelist/import_storagelist_elmore_mixture_intetsch"
+    },
+    {
+      "outcome": "skipped_nonmenu_no_resolved_operations",
+      "reason": "completed menu extraction",
+      "relpath": "return-to-the-orient/shared_storagelist/import_storagelist_hookahs_natoncy"
+    },
+    {
+      "outcome": "skipped_nonmenu_no_resolved_operations",
+      "reason": "completed menu extraction",
+      "relpath": "return-to-the-orient/shared_storagelist/import_storagelist_hummus_intetsch"
+    },
+    {
+      "outcome": "skipped_nonmenu_no_resolved_operations",
+      "reason": "completed menu extraction",
+      "relpath": "return-to-the-orient/shared_storagelist/import_storagelist_kaftans_natoncy"
+    },
+    {
+      "outcome": "skipped_nonmenu_no_resolved_operations",
+      "reason": "completed menu extraction",
+      "relpath": "return-to-the-orient/shared_storagelist/import_storagelist_lokum_intetsch"
+    },
+    {
+      "outcome": "skipped_nonmenu_no_resolved_operations",
+      "reason": "completed menu extraction",
+      "relpath": "return-to-the-orient/shared_storagelist/import_storagelist_moldy_bread_intetsch"
+    },
+    {
+      "outcome": "skipped_nonmenu_no_resolved_operations",
+      "reason": "completed menu extraction",
+      "relpath": "return-to-the-orient/shared_storagelist/import_storagelist_mosaic_natoncy"
+    },
+    {
+      "outcome": "skipped_nonmenu_no_resolved_operations",
+      "reason": "completed menu extraction",
+      "relpath": "return-to-the-orient/shared_storagelist/import_storagelist_mushrooms_intetsch"
+    },
+    {
+      "outcome": "skipped_nonmenu_no_resolved_operations",
+      "reason": "completed menu extraction",
       "relpath": "new-horizons/import_storagelist_diamonds"
+    },
+    {
+      "outcome": "skipped_nonmenu_no_resolved_operations",
+      "reason": "completed menu extraction",
+      "relpath": "return-to-the-orient/shared_storagelist/import_storagelist_oud_intetsch"
+    },
+    {
+      "outcome": "skipped_nonmenu_no_resolved_operations",
+      "reason": "completed menu extraction",
+      "relpath": "return-to-the-orient/shared_storagelist/import_storagelist_oud_perfume_intetsch"
+    },
+    {
+      "outcome": "skipped_nonmenu_no_resolved_operations",
+      "reason": "completed menu extraction",
+      "relpath": "return-to-the-orient/shared_storagelist/import_storagelist_palm_wood_intetsch"
+    },
+    {
+      "outcome": "skipped_nonmenu_no_resolved_operations",
+      "reason": "completed menu extraction",
+      "relpath": "return-to-the-orient/shared_storagelist/import_storagelist_pearl_necklaces_natoncy"
+    },
+    {
+      "outcome": "skipped_nonmenu_no_resolved_operations",
+      "reason": "completed menu extraction",
+      "relpath": "return-to-the-orient/shared_storagelist/import_storagelist_pistachios_intetsch"
+    },
+    {
+      "outcome": "skipped_nonmenu_no_resolved_operations",
+      "reason": "completed menu extraction",
+      "relpath": "return-to-the-orient/shared_storagelist/import_storagelist_pomegranate_juice_natoncy"
+    },
+    {
+      "outcome": "skipped_nonmenu_no_resolved_operations",
+      "reason": "completed menu extraction",
+      "relpath": "return-to-the-orient/shared_storagelist/import_storagelist_rammed_earth_natoncy"
+    },
+    {
+      "outcome": "skipped_nonmenu_no_resolved_operations",
+      "reason": "completed menu extraction",
+      "relpath": "return-to-the-orient/shared_storagelist/import_storagelist_roasted_chickpeas_intetsch"
+    },
+    {
+      "outcome": "skipped_nonmenu_no_resolved_operations",
+      "reason": "completed menu extraction",
+      "relpath": "return-to-the-orient/shared_storagelist/import_storagelist_roasted_coffee_intetsch"
+    },
+    {
+      "outcome": "skipped_nonmenu_no_resolved_operations",
+      "reason": "completed menu extraction",
+      "relpath": "return-to-the-orient/shared_storagelist/import_storagelist_roasted_pistachios_intetsch"
     },
     {
       "outcome": "skipped_nonmenu_no_resolved_operations",
@@ -7753,6 +7958,11 @@
     {
       "outcome": "skipped_nonmenu_no_resolved_operations",
       "reason": "completed menu extraction",
+      "relpath": "return-to-the-orient/shared_storagelist/import_storagelist_spiced_tea_intetsch"
+    },
+    {
+      "outcome": "skipped_nonmenu_no_resolved_operations",
+      "reason": "completed menu extraction",
       "relpath": "new-horizons/import_storagelist_tabulators"
     },
     {
@@ -7764,6 +7974,11 @@
       "outcome": "skipped_nonmenu_no_resolved_operations",
       "reason": "completed menu extraction",
       "relpath": "new-horizons/import_storagelist_tungsten"
+    },
+    {
+      "outcome": "skipped_nonmenu_no_resolved_operations",
+      "reason": "completed menu extraction",
+      "relpath": "return-to-the-orient/shared_storagelist/import_storagelist_turbans_natoncy"
     },
     {
       "outcome": "skipped_nonmenu_no_resolved_operations",
@@ -8114,6 +8329,386 @@
       "outcome": "skipped_inactive_duplicate",
       "reason": "Duplicate ModID is provided by active unit perfect-specialists-and-items-pack/[zzzzz]_load_after_traders_on_rarity",
       "relpath": "_replaced/2026-12-16/perfect-specialists-and-items-pack/[zzzzz]_load_after_traders_on_rarity"
+    },
+    {
+      "outcome": "skipped_inactive_duplicate",
+      "reason": "Duplicate ModID is provided by active unit return-to-the-orient",
+      "relpath": "_replaced/2026-12-16/return-to-the-orient"
+    },
+    {
+      "outcome": "skipped_inactive_duplicate",
+      "reason": "Duplicate ModID is provided by active unit return-to-the-orient/Natoncy_orient_after_other_mods",
+      "relpath": "_replaced/2026-12-16/return-to-the-orient/Natoncy_orient_after_other_mods"
+    },
+    {
+      "outcome": "skipped_inactive_duplicate",
+      "reason": "Duplicate ModID is provided by active unit return-to-the-orient/Natoncy_orient_trigger_reset",
+      "relpath": "_replaced/2026-12-16/return-to-the-orient/Natoncy_orient_trigger_reset"
+    },
+    {
+      "outcome": "skipped_inactive_duplicate",
+      "reason": "Duplicate ModID is provided by active unit return-to-the-orient/shared_importdock",
+      "relpath": "_replaced/2026-12-16/return-to-the-orient/shared_importdock"
+    },
+    {
+      "outcome": "skipped_inactive_duplicate",
+      "reason": "Duplicate ModID is provided by active unit return-to-the-orient/shared_importdock/Natoncy_shared_importdock_honey",
+      "relpath": "_replaced/2026-12-16/return-to-the-orient/shared_importdock/Natoncy_shared_importdock_honey"
+    },
+    {
+      "outcome": "skipped_inactive_duplicate",
+      "reason": "Duplicate ModID is provided by active unit return-to-the-orient/shared_importdock/Taludas_shared_importdock_ebony",
+      "relpath": "_replaced/2026-12-16/return-to-the-orient/shared_importdock/Taludas_shared_importdock_ebony"
+    },
+    {
+      "outcome": "skipped_inactive_duplicate",
+      "reason": "Duplicate ModID is provided by active unit return-to-the-orient/shared_misc",
+      "relpath": "_replaced/2026-12-16/return-to-the-orient/shared_misc"
+    },
+    {
+      "outcome": "skipped_inactive_duplicate",
+      "reason": "Duplicate ModID is provided by active unit return-to-the-orient/shared_misc/Taludas_shared_tradingcompany",
+      "relpath": "_replaced/2026-12-16/return-to-the-orient/shared_misc/Taludas_shared_tradingcompany"
+    },
+    {
+      "outcome": "skipped_inactive_duplicate",
+      "reason": "Duplicate ModID is provided by active unit white-and-cold/Taludas_shared_tradingcompany/Taludas_sharedproduct_tradelicense",
+      "relpath": "_replaced/2026-12-16/return-to-the-orient/shared_misc/Taludas_shared_tradingcompany/Taludas_sharedproduct_tradelicense"
+    },
+    {
+      "outcome": "skipped_inactive_duplicate",
+      "reason": "Duplicate ModID is provided by active unit white-and-cold/jakob-skyscraper-button",
+      "relpath": "_replaced/2026-12-16/return-to-the-orient/shared_misc/jakob-skyscraper-button"
+    },
+    {
+      "outcome": "skipped_inactive_duplicate",
+      "reason": "Duplicate ModID is provided by active unit noblesse-oblige/[Shared] Neutral Hacienda Base",
+      "relpath": "_replaced/2026-12-16/return-to-the-orient/shared_misc/shared_Neutral Hacienda Base"
+    },
+    {
+      "outcome": "skipped_inactive_duplicate",
+      "reason": "Duplicate ModID is provided by active unit return-to-the-orient/shared_misc/shared_ObjectDummies_serp",
+      "relpath": "_replaced/2026-12-16/return-to-the-orient/shared_misc/shared_ObjectDummies_serp"
+    },
+    {
+      "outcome": "skipped_inactive_duplicate",
+      "reason": "Duplicate ModID is provided by active unit return-to-the-orient/shared_misc/shared_ObjectDummies_serp/shared_Matchers",
+      "relpath": "_replaced/2026-12-16/return-to-the-orient/shared_misc/shared_ObjectDummies_serp/shared_Matchers"
+    },
+    {
+      "outcome": "skipped_inactive_duplicate",
+      "reason": "Duplicate ModID is provided by active unit return-to-the-orient/shared_misc/shared_ObjectDummies_serp/shared_NatureParticipant",
+      "relpath": "_replaced/2026-12-16/return-to-the-orient/shared_misc/shared_ObjectDummies_serp/shared_NatureParticipant"
+    },
+    {
+      "outcome": "skipped_inactive_duplicate",
+      "reason": "Duplicate ModID is provided by active unit return-to-the-orient/shared_misc/shared_ObjectDummies_serp/shared_NatureParticipant/sub",
+      "relpath": "_replaced/2026-12-16/return-to-the-orient/shared_misc/shared_ObjectDummies_serp/shared_NatureParticipant/sub"
+    },
+    {
+      "outcome": "skipped_inactive_duplicate",
+      "reason": "Duplicate ModID is provided by active unit fix-community-patch/shared/[Shared] Pools and Definitions",
+      "relpath": "_replaced/2026-12-16/return-to-the-orient/shared_misc/shared_Pools and Definitions"
+    },
+    {
+      "outcome": "skipped_inactive_duplicate",
+      "reason": "Duplicate ModID is provided by active unit return-to-the-orient/shared_misc/shared_TooltipBugFixes",
+      "relpath": "_replaced/2026-12-16/return-to-the-orient/shared_misc/shared_TooltipBugFixes"
+    },
+    {
+      "outcome": "skipped_inactive_duplicate",
+      "reason": "Duplicate ModID is provided by active unit white-and-cold/[Shared] Decals Industry (Jakob)",
+      "relpath": "_replaced/2026-12-16/return-to-the-orient/shared_misc/shared_decals_industry_jakob"
+    },
+    {
+      "outcome": "skipped_inactive_duplicate",
+      "reason": "Duplicate ModID is provided by active unit production-works-kurila/shared_general_modules_kurila",
+      "relpath": "_replaced/2026-12-16/return-to-the-orient/shared_misc/shared_general_modules_kurila"
+    },
+    {
+      "outcome": "skipped_inactive_duplicate",
+      "reason": "Duplicate ModID is provided by active unit war-effort/[Production] OW Tools (Jakob)",
+      "relpath": "_replaced/2026-12-16/return-to-the-orient/shared_misc/shared_ow_tools_jakob"
+    },
+    {
+      "outcome": "skipped_inactive_duplicate",
+      "reason": "Duplicate ModID is provided by active unit white-and-cold/[Production] OW Tools (Jakob)/production-tools-jakob",
+      "relpath": "_replaced/2026-12-16/return-to-the-orient/shared_misc/shared_ow_tools_jakob/production-tools-jakob"
+    },
+    {
+      "outcome": "skipped_inactive_duplicate",
+      "reason": "Duplicate ModID is provided by active unit return-to-the-orient/shared_portraits",
+      "relpath": "_replaced/2026-12-16/return-to-the-orient/shared_portraits"
+    },
+    {
+      "outcome": "skipped_inactive_duplicate",
+      "reason": "Duplicate ModID is provided by active unit return-to-the-orient/shared_portraits/Natoncy_portrait_1404_26_nomad",
+      "relpath": "_replaced/2026-12-16/return-to-the-orient/shared_portraits/Natoncy_portrait_1404_26_nomad"
+    },
+    {
+      "outcome": "skipped_inactive_duplicate",
+      "reason": "Duplicate ModID is provided by active unit return-to-the-orient/shared_portraits/Natoncy_portrait_1404_27_envoy",
+      "relpath": "_replaced/2026-12-16/return-to-the-orient/shared_portraits/Natoncy_portrait_1404_27_envoy"
+    },
+    {
+      "outcome": "skipped_inactive_duplicate",
+      "reason": "Duplicate ModID is provided by active unit return-to-the-orient/shared_portraits/Natoncy_portrait_1404_28_al_zahir",
+      "relpath": "_replaced/2026-12-16/return-to-the-orient/shared_portraits/Natoncy_portrait_1404_28_al_zahir"
+    },
+    {
+      "outcome": "skipped_inactive_duplicate",
+      "reason": "Duplicate ModID is provided by active unit return-to-the-orient/shared_portraits/Natoncy_portrait_1404_29_sultan",
+      "relpath": "_replaced/2026-12-16/return-to-the-orient/shared_portraits/Natoncy_portrait_1404_29_sultan"
+    },
+    {
+      "outcome": "skipped_inactive_duplicate",
+      "reason": "Duplicate ModID is provided by active unit return-to-the-orient/shared_portraits/Natoncy_portrait_1404_30_assassin",
+      "relpath": "_replaced/2026-12-16/return-to-the-orient/shared_portraits/Natoncy_portrait_1404_30_assassin"
+    },
+    {
+      "outcome": "skipped_inactive_duplicate",
+      "reason": "Duplicate ModID is provided by active unit return-to-the-orient/shared_portraits/Natoncy_portrait_1404_31_caravanserai",
+      "relpath": "_replaced/2026-12-16/return-to-the-orient/shared_portraits/Natoncy_portrait_1404_31_caravanserai"
+    },
+    {
+      "outcome": "skipped_inactive_duplicate",
+      "reason": "Duplicate ModID is provided by active unit return-to-the-orient/shared_portraits/Natoncy_portrait_1404_32_alchemist",
+      "relpath": "_replaced/2026-12-16/return-to-the-orient/shared_portraits/Natoncy_portrait_1404_32_alchemist"
+    },
+    {
+      "outcome": "skipped_inactive_duplicate",
+      "reason": "Duplicate ModID is provided by active unit return-to-the-orient/shared_portraits/Natoncy_portrait_1404_33_scholar",
+      "relpath": "_replaced/2026-12-16/return-to-the-orient/shared_portraits/Natoncy_portrait_1404_33_scholar"
+    },
+    {
+      "outcome": "skipped_inactive_duplicate",
+      "reason": "Duplicate ModID is provided by active unit white-and-cold/shared_production_silver_bars",
+      "relpath": "_replaced/2026-12-16/return-to-the-orient/shared_production_silver_bars"
+    },
+    {
+      "outcome": "skipped_inactive_duplicate",
+      "reason": "Duplicate ModID is provided by active unit white-and-cold/shared_production_silver_bars/[Shared] Cyanide",
+      "relpath": "_replaced/2026-12-16/return-to-the-orient/shared_production_silver_bars/[Shared] Cyanide"
+    },
+    {
+      "outcome": "skipped_inactive_duplicate",
+      "reason": "Duplicate ModID is provided by active unit white-and-cold/shared_production_silver_bars/[Shared] Silver Amalgam",
+      "relpath": "_replaced/2026-12-16/return-to-the-orient/shared_production_silver_bars/[Shared] Silver Amalgam"
+    },
+    {
+      "outcome": "skipped_inactive_duplicate",
+      "reason": "Duplicate ModID is provided by active unit white-and-cold/shared_production_silver_bars/[Shared] Silver Bars",
+      "relpath": "_replaced/2026-12-16/return-to-the-orient/shared_production_silver_bars/[Shared] Silver Bars"
+    },
+    {
+      "outcome": "skipped_inactive_duplicate",
+      "reason": "Duplicate ModID is provided by active unit white-and-cold/shared_production_silver_bars/[Shared] Silver Ore",
+      "relpath": "_replaced/2026-12-16/return-to-the-orient/shared_production_silver_bars/[Shared] Silver Ore"
+    },
+    {
+      "outcome": "skipped_inactive_duplicate",
+      "reason": "Duplicate ModID is provided by active unit return-to-the-orient/shared_products",
+      "relpath": "_replaced/2026-12-16/return-to-the-orient/shared_products"
+    },
+    {
+      "outcome": "skipped_inactive_duplicate",
+      "reason": "Duplicate ModID is provided by active unit return-to-the-orient/shared_products/Intetsch_sharedproduct_aniseed",
+      "relpath": "_replaced/2026-12-16/return-to-the-orient/shared_products/Intetsch_sharedproduct_aniseed"
+    },
+    {
+      "outcome": "skipped_inactive_duplicate",
+      "reason": "Duplicate ModID is provided by active unit return-to-the-orient/shared_products/Intetsch_sharedproduct_candied_dates",
+      "relpath": "_replaced/2026-12-16/return-to-the-orient/shared_products/Intetsch_sharedproduct_candied_dates"
+    },
+    {
+      "outcome": "skipped_inactive_duplicate",
+      "reason": "Duplicate ModID is provided by active unit return-to-the-orient/shared_products/Intetsch_sharedproduct_chickpeas",
+      "relpath": "_replaced/2026-12-16/return-to-the-orient/shared_products/Intetsch_sharedproduct_chickpeas"
+    },
+    {
+      "outcome": "skipped_inactive_duplicate",
+      "reason": "Duplicate ModID is provided by active unit return-to-the-orient/shared_products/Intetsch_sharedproduct_copper_bar",
+      "relpath": "_replaced/2026-12-16/return-to-the-orient/shared_products/Intetsch_sharedproduct_copper_bar"
+    },
+    {
+      "outcome": "skipped_inactive_duplicate",
+      "reason": "Duplicate ModID is provided by active unit return-to-the-orient/shared_products/Intetsch_sharedproduct_hummus",
+      "relpath": "_replaced/2026-12-16/return-to-the-orient/shared_products/Intetsch_sharedproduct_hummus"
+    },
+    {
+      "outcome": "skipped_inactive_duplicate",
+      "reason": "Duplicate ModID is provided by active unit return-to-the-orient/shared_products/Intetsch_sharedproduct_lokum",
+      "relpath": "_replaced/2026-12-16/return-to-the-orient/shared_products/Intetsch_sharedproduct_lokum"
+    },
+    {
+      "outcome": "skipped_inactive_duplicate",
+      "reason": "Duplicate ModID is provided by active unit return-to-the-orient/shared_products/Intetsch_sharedproduct_palm_wood",
+      "relpath": "_replaced/2026-12-16/return-to-the-orient/shared_products/Intetsch_sharedproduct_palm_wood"
+    },
+    {
+      "outcome": "skipped_inactive_duplicate",
+      "reason": "Duplicate ModID is provided by active unit return-to-the-orient/shared_products/Intetsch_sharedproduct_pistachios",
+      "relpath": "_replaced/2026-12-16/return-to-the-orient/shared_products/Intetsch_sharedproduct_pistachios"
+    },
+    {
+      "outcome": "skipped_inactive_duplicate",
+      "reason": "Duplicate ModID is provided by active unit return-to-the-orient/shared_products/Intetsch_sharedproduct_roasted_chickpeas",
+      "relpath": "_replaced/2026-12-16/return-to-the-orient/shared_products/Intetsch_sharedproduct_roasted_chickpeas"
+    },
+    {
+      "outcome": "skipped_inactive_duplicate",
+      "reason": "Duplicate ModID is provided by active unit return-to-the-orient/shared_products/Intetsch_sharedproduct_spiced_tea",
+      "relpath": "_replaced/2026-12-16/return-to-the-orient/shared_products/Intetsch_sharedproduct_spiced_tea"
+    },
+    {
+      "outcome": "skipped_inactive_duplicate",
+      "reason": "Duplicate ModID is provided by active unit return-to-the-orient/shared_products/Natoncy_sharedproduct_camels",
+      "relpath": "_replaced/2026-12-16/return-to-the-orient/shared_products/Natoncy_sharedproduct_camels"
+    },
+    {
+      "outcome": "skipped_inactive_duplicate",
+      "reason": "Duplicate ModID is provided by active unit return-to-the-orient/shared_products/Natoncy_sharedproduct_ceremonial_sabers",
+      "relpath": "_replaced/2026-12-16/return-to-the-orient/shared_products/Natoncy_sharedproduct_ceremonial_sabers"
+    },
+    {
+      "outcome": "skipped_inactive_duplicate",
+      "reason": "Duplicate ModID is provided by active unit return-to-the-orient/shared_products/Natoncy_sharedproduct_chandeliers",
+      "relpath": "_replaced/2026-12-16/return-to-the-orient/shared_products/Natoncy_sharedproduct_chandeliers"
+    },
+    {
+      "outcome": "skipped_inactive_duplicate",
+      "reason": "Duplicate ModID is provided by active unit return-to-the-orient/shared_products/Natoncy_sharedproduct_hookahs",
+      "relpath": "_replaced/2026-12-16/return-to-the-orient/shared_products/Natoncy_sharedproduct_hookahs"
+    },
+    {
+      "outcome": "skipped_inactive_duplicate",
+      "reason": "Duplicate ModID is provided by active unit return-to-the-orient/shared_products/Natoncy_sharedproduct_kaftans",
+      "relpath": "_replaced/2026-12-16/return-to-the-orient/shared_products/Natoncy_sharedproduct_kaftans"
+    },
+    {
+      "outcome": "skipped_inactive_duplicate",
+      "reason": "Duplicate ModID is provided by active unit return-to-the-orient/shared_products/Natoncy_sharedproduct_mosaic",
+      "relpath": "_replaced/2026-12-16/return-to-the-orient/shared_products/Natoncy_sharedproduct_mosaic"
+    },
+    {
+      "outcome": "skipped_inactive_duplicate",
+      "reason": "Duplicate ModID is provided by active unit return-to-the-orient/shared_products/Natoncy_sharedproduct_pearl_necklaces",
+      "relpath": "_replaced/2026-12-16/return-to-the-orient/shared_products/Natoncy_sharedproduct_pearl_necklaces"
+    },
+    {
+      "outcome": "skipped_inactive_duplicate",
+      "reason": "Duplicate ModID is provided by active unit return-to-the-orient/shared_products/Natoncy_sharedproduct_pomegranate_juice",
+      "relpath": "_replaced/2026-12-16/return-to-the-orient/shared_products/Natoncy_sharedproduct_pomegranate_juice"
+    },
+    {
+      "outcome": "skipped_inactive_duplicate",
+      "reason": "Duplicate ModID is provided by active unit return-to-the-orient/shared_products/Natoncy_sharedproduct_rugs",
+      "relpath": "_replaced/2026-12-16/return-to-the-orient/shared_products/Natoncy_sharedproduct_rugs"
+    },
+    {
+      "outcome": "skipped_inactive_duplicate",
+      "reason": "Duplicate ModID is provided by active unit return-to-the-orient/shared_products/Natoncy_sharedproduct_turbans",
+      "relpath": "_replaced/2026-12-16/return-to-the-orient/shared_products/Natoncy_sharedproduct_turbans"
+    },
+    {
+      "outcome": "skipped_inactive_duplicate",
+      "reason": "Duplicate ModID is provided by active unit return-to-the-orient/shared_products/Taludas_sharedproduct_almonds",
+      "relpath": "_replaced/2026-12-16/return-to-the-orient/shared_products/Taludas_sharedproduct_almonds"
+    },
+    {
+      "outcome": "skipped_inactive_duplicate",
+      "reason": "Duplicate ModID is provided by active unit return-to-the-orient/shared_products/Taludas_sharedproduct_ebony",
+      "relpath": "_replaced/2026-12-16/return-to-the-orient/shared_products/Taludas_sharedproduct_ebony"
+    },
+    {
+      "outcome": "skipped_inactive_duplicate",
+      "reason": "Duplicate ModID is provided by active unit the-wholesome-hacienda-overhaul-taludas/sharedproduct_honey_taludas",
+      "relpath": "_replaced/2026-12-16/return-to-the-orient/shared_products/Taludas_sharedproduct_honey"
+    },
+    {
+      "outcome": "skipped_inactive_duplicate",
+      "reason": "Duplicate ModID is provided by active unit the-low-cost-mods-2-a-world-of-flavours/sharedproduct_marzipan_taludas",
+      "relpath": "_replaced/2026-12-16/return-to-the-orient/shared_products/Taludas_sharedproduct_marzipan"
+    },
+    {
+      "outcome": "skipped_inactive_duplicate",
+      "reason": "Duplicate ModID is provided by active unit white-and-cold/sharedproduct_silkfabric_taludas",
+      "relpath": "_replaced/2026-12-16/return-to-the-orient/shared_products/Taludas_sharedproduct_silkfabric"
+    },
+    {
+      "outcome": "skipped_inactive_duplicate",
+      "reason": "Duplicate ModID is provided by active unit return-to-the-orient/shared_products/[Product] PalmLeaf_Satanoy",
+      "relpath": "_replaced/2026-12-16/return-to-the-orient/shared_products/[Product] PalmLeaf_Satanoy"
+    },
+    {
+      "outcome": "skipped_inactive_duplicate",
+      "reason": "Duplicate ModID is provided by active unit the-low-cost-mods-2-a-world-of-flavours/[Product] Shared_Date_Satanoy",
+      "relpath": "_replaced/2026-12-16/return-to-the-orient/shared_products/[Product] Shared_Date_Satanoy"
+    },
+    {
+      "outcome": "skipped_inactive_duplicate",
+      "reason": "Duplicate ModID is provided by active unit the-low-cost-mods-2-a-world-of-flavours/[Product] Shared_Roses_fridhmyr",
+      "relpath": "_replaced/2026-12-16/return-to-the-orient/shared_products/[Product] Shared_Roses_fridhmyr"
+    },
+    {
+      "outcome": "skipped_inactive_duplicate",
+      "reason": "Duplicate ModID is provided by active unit the-low-cost-mods-2-a-world-of-flavours/[Product] Shared_rosenwasser_fridhmyr",
+      "relpath": "_replaced/2026-12-16/return-to-the-orient/shared_products/[Product] Shared_rosenwasser_fridhmyr"
+    },
+    {
+      "outcome": "skipped_inactive_duplicate",
+      "reason": "Duplicate ModID is provided by active unit return-to-the-orient/shared_products/shared_agarwood_fridhmyr",
+      "relpath": "_replaced/2026-12-16/return-to-the-orient/shared_products/shared_agarwood_fridhmyr"
+    },
+    {
+      "outcome": "skipped_inactive_duplicate",
+      "reason": "Duplicate ModID is provided by active unit return-to-the-orient/shared_products/shared_incense",
+      "relpath": "_replaced/2026-12-16/return-to-the-orient/shared_products/shared_incense"
+    },
+    {
+      "outcome": "skipped_inactive_duplicate",
+      "reason": "Duplicate ModID is provided by active unit war-effort/tools-jakob",
+      "relpath": "_replaced/2026-12-16/return-to-the-orient/shared_products/shared_jakob_tools"
+    },
+    {
+      "outcome": "skipped_inactive_duplicate",
+      "reason": "Duplicate ModID is provided by active unit the-low-cost-mods-3-lux-et-industria/olive-oil-jakob",
+      "relpath": "_replaced/2026-12-16/return-to-the-orient/shared_products/shared_olive_oil_jakob"
+    },
+    {
+      "outcome": "skipped_inactive_duplicate",
+      "reason": "Duplicate ModID is provided by active unit the-low-cost-mods-3-lux-et-industria/olives-jakob",
+      "relpath": "_replaced/2026-12-16/return-to-the-orient/shared_products/shared_olives_jakob"
+    },
+    {
+      "outcome": "skipped_inactive_duplicate",
+      "reason": "Duplicate ModID is provided by active unit production-works-kurila/shared-sulfur-production-lion053",
+      "relpath": "_replaced/2026-12-16/return-to-the-orient/shared_products/shared_sulfur_production_lion053"
+    },
+    {
+      "outcome": "skipped_inactive_duplicate",
+      "reason": "Duplicate ModID is provided by active unit production-works-kurila/spice_powder_kurila",
+      "relpath": "_replaced/2026-12-16/return-to-the-orient/shared_products/spice_powder_kurila"
+    },
+    {
+      "outcome": "skipped_inactive_duplicate",
+      "reason": "Duplicate ModID is provided by active unit return-to-the-orient/shared_storagelist",
+      "relpath": "_replaced/2026-12-16/return-to-the-orient/shared_storagelist"
+    },
+    {
+      "outcome": "skipped_inactive_duplicate",
+      "reason": "Duplicate ModID is provided by active unit return-to-the-orient/shared_storagelist/import_storagelist_almonds_taludas",
+      "relpath": "_replaced/2026-12-16/return-to-the-orient/shared_storagelist/import_storagelist_almonds_taludas"
+    },
+    {
+      "outcome": "skipped_inactive_duplicate",
+      "reason": "Duplicate ModID is provided by active unit return-to-the-orient/shared_storagelist/import_storagelist_ebony_taludas",
+      "relpath": "_replaced/2026-12-16/return-to-the-orient/shared_storagelist/import_storagelist_ebony_taludas"
+    },
+    {
+      "outcome": "skipped_inactive_duplicate",
+      "reason": "Duplicate ModID is provided by active unit white-and-cold/import_storagelist_silkfabric_taludas",
+      "relpath": "_replaced/2026-12-16/return-to-the-orient/shared_storagelist/import_storagelist_silkfabric_taludas"
     },
     {
       "outcome": "skipped_inactive_duplicate",
@@ -9379,6 +9974,11 @@
       "outcome": "skipped_inactive_duplicate",
       "reason": "Duplicate ModID is provided by active unit the-low-cost-mods-3-lux-et-industria/shared_goods_clean_water",
       "relpath": "industrial-sites-trains-and-rails/shared_goods_clean_water"
+    },
+    {
+      "outcome": "skipped_inactive_duplicate",
+      "reason": "Duplicate ModID is provided by active unit return-to-the-orient/shared_products/shared_goods_sulfuric_acid",
+      "relpath": "industrial-sites-trains-and-rails/shared_goods_sulfuric_acid"
     },
     {
       "outcome": "skipped_inactive_duplicate",
@@ -12144,15 +12744,15 @@
   "outcomes": {
     "applied": 336,
     "applied_conservatively_possible_menu_addition": 6,
-    "applied_no_menu_delta": 487,
-    "skipped_inactive_duplicate": 831,
+    "applied_no_menu_delta": 498,
+    "skipped_inactive_duplicate": 908,
     "skipped_no_assets_xml": 73,
-    "skipped_nonmenu_no_resolved_operations": 695
+    "skipped_nonmenu_no_resolved_operations": 727
   },
   "scanner": "menu_scanner",
-  "units_changed": 2428,
-  "units_discovered": 2428,
-  "units_processed": 2428,
+  "units_changed": 2548,
+  "units_discovered": 2548,
+  "units_processed": 2548,
   "vanilla_changed": false,
   "vanilla_sha256": "08b6cc7023aa1d834f2e6c2042848a3b3e2f13fcc44735a6248f6b6622d42c6a"
 }

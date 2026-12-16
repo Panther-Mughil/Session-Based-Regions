@@ -55,7 +55,7 @@
       "condition": null,
       "conditional": false,
       "file": "data/config/export/main/asset/assets.xml",
-      "matches": 42095,
+      "matches": 42149,
       "path": "//Values[../Template='Guildhouse' or ../Template='HarborOffice' or ../Template='DocklandMain']/ItemContainer/SocketAllocation",
       "type": "add",
       "unit_id": "shared_combi_allocations_kurila"
@@ -65,7 +65,7 @@
       "condition": null,
       "conditional": false,
       "file": "data/config/export/main/asset/assets.xml",
-      "matches": 42095,
+      "matches": 42149,
       "path": "//Values[../BaseAssetGUID='1010516' or ../BaseAssetGUID='100586' or ../BaseAssetGUID='100415' or ../BaseAssetGUID='601470']/ItemContainer/SocketAllocation",
       "type": "add",
       "unit_id": "shared_combi_allocations_kurila"

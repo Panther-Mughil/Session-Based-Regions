@@ -18,7 +18,7 @@
       "unit_id": "natoncy_sharedproduct_mosaic"
     }
   ],
-  "content_hash": "8b280f693d34e50e9fbbb6a43834ff992de20529a0c1e6e5e5d5bf35784b53c2",
+  "content_hash": "e8d5a5ee2cca38d43a6c791e3018fa82b35a024c5be486250e5544905fb807c5",
   "mod_id": "natoncy_sharedproduct_mosaic",
   "moved_entries": {},
   "operations": [
@@ -42,5 +42,5 @@
   "relpath": "return-to-the-orient/shared_products/Natoncy_sharedproduct_mosaic",
   "removed_entries": {},
   "source_name": "sharedproduct_mosaic (Natoncy)",
-  "version": "1.2"
+  "version": "1.3"
 }

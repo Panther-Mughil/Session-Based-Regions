@@ -18,7 +18,7 @@
       "unit_id": "natoncy_sharedproduct_pomegranate_juice"
     }
   ],
-  "content_hash": "2e9690e19b8483b227f620a60a871dc2f9d822429184eb20c27930d905adffae",
+  "content_hash": "c19974dcc22601ed4b9589d192a655fff6710119c7659643ce19277cbd2cf9fc",
   "mod_id": "natoncy_sharedproduct_pomegranate_juice",
   "moved_entries": {},
   "operations": [
@@ -42,5 +42,5 @@
   "relpath": "return-to-the-orient/shared_products/Natoncy_sharedproduct_pomegranate_juice",
   "removed_entries": {},
   "source_name": "sharedproduct_pomegranate_juice (Natoncy)",
-  "version": "1.2"
+  "version": "1.3"
 }

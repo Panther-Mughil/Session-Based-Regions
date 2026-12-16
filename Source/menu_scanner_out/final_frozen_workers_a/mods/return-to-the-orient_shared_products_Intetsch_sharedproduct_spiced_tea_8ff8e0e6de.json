@@ -18,7 +18,7 @@
       "unit_id": "Intetsch_sharedproduct_spiced_tea"
     }
   ],
-  "content_hash": "6e2c5d9aa1dab3c77eeb9e12dc7466b75fc0833393ae1301aaf2ffe569df5710",
+  "content_hash": "f901960079a0ef85372ffa60d54938a92f31cae79988718d4f5e4638f1506345",
   "mod_id": "Intetsch_sharedproduct_spiced_tea",
   "moved_entries": {},
   "operations": [
@@ -42,5 +42,5 @@
   "relpath": "return-to-the-orient/shared_products/Intetsch_sharedproduct_spiced_tea",
   "removed_entries": {},
   "source_name": "sharedproduct_spiced_tea (Intetsch)",
-  "version": "1.2"
+  "version": "1.3"
 }

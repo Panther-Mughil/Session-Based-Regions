@@ -120,7 +120,7 @@
       "condition": null,
       "conditional": false,
       "file": "data/config/export/main/asset/assets.xml",
-      "matches": 9,
+      "matches": 10,
       "path": "//Item[Product='1010206']/Product",
       "type": "replace",
       "unit_id": "tool_integration_kurila"
