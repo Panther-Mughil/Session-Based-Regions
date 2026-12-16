@@ -7,6 +7,8 @@ Nothing here reads the game install, writes the committed registry or launches
 the game. Every emission goes to a temporary directory.
 """
 
+import contextlib
+import io
 import json
 import re
 import sys
@@ -86,6 +88,62 @@ class EmitTest(unittest.TestCase):
         # modinfo, dependency-guids, assets.xml, three shared scripts
         # + entered minter + the eleven texts.
         self.assertEqual(len(emission.outputs), 15)
+
+    def test_skip_fragment_leaves_a_session_out_and_skips_registry_write(self):
+        before = REGISTRY.read_bytes()
+        with tempfile.TemporaryDirectory() as raw:
+            out = Path(raw) / "Mod_release"
+            args = emit.parse_args([
+                "--out", str(out),
+                "--skip-fragment", "natoncy_paradise_in_chains",
+            ])
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(emit.run(args), 0)
+            xml = (out / "data/config/export/main/asset/assets.xml").read_text(
+                encoding="utf-8")
+            lua = (out / "data/script/sbr.lua").read_text(encoding="utf-8")
+            self.assertNotIn("1405000000", xml)
+            self.assertNotIn("1405003575", xml)
+            self.assertNotIn("1405000000", lua)
+            self.assertNotIn("1405003575", lua)
+            self.assertIn("2001202000", lua)
+            self.assertIn("2001204000", lua)
+            deps = json.loads(
+                (out / "dependency-guids.json").read_text(encoding="utf-8"))
+            self.assertEqual(sorted(deps["guids"]),
+                             ["2001202000", "2001204000"])
+            # Marudia and Iximil keep their hide sets and sentinel lists.
+            self.assertIn("local EXPECTED_HIDE_MIN = {\n"
+                          "    [2001202000] = 972,\n"
+                          "    [2001204000] = 969,\n"
+                          "}", lua)
+            self.assertIn(
+                "local SENTINELS = {\n"
+                "    [2001204000] = {\n"
+                "        101257,\n"
+                "        101258,\n"
+                "        101259,\n"
+                "        101262,\n"
+                "        101270,\n"
+                "        101277,\n"
+                "        101278,\n"
+                "        635,\n"
+                "        692,\n"
+                "        906,\n"
+                "        907,\n"
+                "        908,\n"
+                "    },", lua)
+            self.assertEqual(REGISTRY.read_bytes(), before)
+        # Unknown skip names are refused.
+        with tempfile.TemporaryDirectory() as raw:
+            args = emit.parse_args([
+                "--out", str(Path(raw) / "out"),
+                "--skip-fragment", "not_a_loaded_mod",
+            ])
+            with contextlib.redirect_stdout(io.StringIO()):
+                with self.assertRaises(emit.EmitError):
+                    emit.run(args)
+        self.assertEqual(REGISTRY.read_bytes(), before)
 
     def test_dependency_guids_lists_registered_sessions(self):
         # SBR-10: the gate reads dependency-guids.json beside the mod

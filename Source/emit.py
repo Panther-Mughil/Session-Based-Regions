@@ -5837,6 +5837,11 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
                         help="print the plan and write nothing")
     parser.add_argument("--no-write-registry", action="store_true",
                         help="do not record the GUID allocation in the registry")
+    parser.add_argument("--skip-fragment", action="append", default=[],
+                        metavar="MOD_ID",
+                        help="leave the session fragment with this mod_id out "
+                             "of the emit (repeatable); also skips the registry "
+                             "write")
     parser.add_argument("--vanilla-index", default=str(DEFAULT_VANILLA_INDEX),
                         help=f"vanilla GUID index used for the collision check (default: {DEFAULT_VANILLA_INDEX})")
     return parser.parse_args(argv)
@@ -5869,6 +5874,11 @@ def run(args: argparse.Namespace) -> int:
     except generate.PolicyError as error:
         raise EmitError(str(error))
     sessions_dirs = generate.default_sessions_dirs(registry_path)
+    skip_fragments = [
+        str(mod_id).strip()
+        for mod_id in (getattr(args, "skip_fragment", None) or [])
+        if str(mod_id).strip()
+    ]
 
     try:
         # Merge the base registry with its fragments, region files and scanner
@@ -5878,6 +5888,23 @@ def run(args: argparse.Namespace) -> int:
         registry = generate.load_registry_data(
             registry_path, sessions_dir=sessions_dirs
         )
+        if skip_fragments:
+            wanted = set(skip_fragments)
+            found = set()
+            kept = []
+            for entry in registry.get("sessions", []):
+                mod_id = str(entry.get("mod_id", "")).strip()
+                if mod_id in wanted:
+                    found.add(mod_id)
+                    continue
+                kept.append(entry)
+            missing = sorted(wanted - found)
+            if missing:
+                raise EmitError(
+                    "--skip-fragment names no loaded session fragment: "
+                    + ", ".join(missing)
+                )
+            registry["sessions"] = kept
         policy = generate.build_policy(registry, source=str(registry_path))
     except generate.PolicyError as error:
         raise EmitError(str(error))
@@ -5889,13 +5916,17 @@ def run(args: argparse.Namespace) -> int:
         vanilla_guids=vanilla_guids,
     )
     print(emission.report)
+    if skip_fragments:
+        print("skipped fragment(s): " + ", ".join(skip_fragments))
     if args.dry_run:
         print("dry run: nothing written")
         return 0
 
     write_outputs(args.out, emission.outputs)
     print(f"wrote {len(emission.outputs)} files to {args.out}")
-    if not args.no_write_registry:
+    if skip_fragments:
+        print("skip-fragment: registry not written")
+    elif not args.no_write_registry:
         # The ledger is owned by the merged build; copy it onto the base
         # registry so the modder-facing fragments stay allocation-free. The
         # base registry's `sessions` list stays empty: the fragments are the
