@@ -3918,8 +3918,15 @@ end
 -- same-second multi-pass bursts: the second entry/timer pass inside
 -- the window skips the read entirely.
 local verify_n, verify_missing, verify_names = 0, 0, {}
+local snap_record_state, snap_record_unlocked = nil, false
 if mode == "normal" and not apply_already then
     local _vstate, _vsnap = snapshot_state()
+    snap_record_state = _vstate
+    if _vstate == "exists" and _vsnap then
+        -- Read BEFORE the rehide relock: the record's own Enclave decides
+        -- replacement, not the entered Enclave (cross-host chains keep it).
+        snap_record_unlocked = sentinel_unlocked(_vsnap.session)
+    end
     local _vmid_trip = false
     if _vsnap and _vsnap.session then
         local _ss = tonumber(_vsnap.session)
@@ -4245,6 +4252,14 @@ end
 -- apply marker latches this pass, so the 2 s re-fire never recaptures; the
 -- snapshot file itself also guards a second capture. Reads never follow a
 -- write in the same pass.
+-- Cross-host rule (2026-12-16T220000): whether an existing record is
+-- replaced is decided by the record's OWN session, not by the entered
+-- Enclave. If that record Enclave's sentinels are still locked, its hide
+-- set is still applied: this is Enclave-to-Enclave (same or different
+-- host, or via the world map) or a restart inside the later Enclave, so
+-- the record is kept. Only when that record Enclave's sentinels read
+-- unlocked (back in host state since the record was taken) is this a new
+-- departure from a host that may replace it.
 -- Fingerprint rule (§5): only THIS save's file short-circuits or archives.
 -- A foreign fingerprint file is kept untouched -- never archived, deleted
 -- or overwritten -- so another save quit inside an Enclave keeps its own
@@ -4254,12 +4269,19 @@ apply_state.sact = "none"
 apply_state.scount = 0
 apply_state.sforeign = false
 if mode == "normal" then
-    local state = snapshot_state()
+    local state = snap_record_state
+    if state == nil then
+        local snap_rec
+        state, snap_rec = snapshot_state()
+        if state == "exists" and snap_rec then
+            snap_record_unlocked = sentinel_unlocked(snap_rec.session)
+        end
+    end
     -- Req 1 (second-trip loss): this save's OWN stale file replaces
     -- regardless of any other save's file. The foreign check guards
     -- only the foreign file (kept untouched below); it never gates
     -- this save's own replace/recapture.
-    if state == "exists" and snap_sentinels_unlocked then
+    if state == "exists" and snap_record_unlocked then
         snapshot_archive_stale(participant_key(), snapshot_fingerprint())
         state = "none"
         apply_state.sact = "replaced_stale"

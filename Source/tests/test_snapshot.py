@@ -117,6 +117,22 @@ class SnapshotTest(unittest.TestCase):
             self.assertTrue(guids)
             self.assertFalse(set(guids) & catchup_items)
 
+    def test_existing_record_replacement_tests_the_record_session(self):
+        # Cross-host rule: an existing record is replaced only when that
+        # record Enclave's sentinels read unlocked, never the entered one,
+        # and the verdict is read before the rehide relock.
+        self.assertIn(
+            "local snap_record_state, snap_record_unlocked = nil, false",
+            self.apply)
+        self.assertIn(
+            "snap_record_unlocked = sentinel_unlocked(_vsnap.session)",
+            self.apply)
+        self.assertIn(
+            "if state == \"exists\" and snap_record_unlocked then", self.apply)
+        self.assertLess(
+            self.apply.index("snap_record_unlocked = sentinel_unlocked"),
+            self.apply.index("rehide_n = rehide_pass(hide_items)"))
+
     def test_sentinel_calls_test_the_right_enclave(self):
         # Entry/inside calls use the current Enclave (sid_num); departure
         # restore calls use the Enclave in the record/token. No bare call.
@@ -162,7 +178,7 @@ class SnapshotTest(unittest.TestCase):
         # Restore: the sentinel read and archive precede every write of
         # the pass; the log line carries snapshot=stale.
         self.assertIn('apply_state.sact = "replaced_stale"', self.apply)
-        self.assertIn("state == \"exists\" and snap_sentinels_unlocked", self.apply)
+        self.assertIn("state == \"exists\" and snap_record_unlocked", self.apply)
         self.assertIn("local SENTINELS = {", self.restore)
         self.assertIn("local function sentinel_unlocked(session)", self.restore)
         normal_body = self.restore.split("local snap_stale = false", 1)[1]
@@ -1269,7 +1285,7 @@ print("COLD-RESTART PASS")
         self.assertIn("restore_invariant_broken", restore)
         # Foreign check must not gate own-file stale-replace.
         self.assertNotIn("and not snapshot_foreign_exists(participant_key()) then\n        snapshot_archive_stale", apply)
-        self.assertIn("if state == \"exists\" and snap_sentinels_unlocked then", apply)
+        self.assertIn("if state == \"exists\" and snap_record_unlocked then", apply)
         # trip= on every gate_log line + cursor key (no cross-trip dedupe).
         self.assertIn('"trip=" .. tostring(_trip)', restore)
         self.assertIn("|trip=", restore)
