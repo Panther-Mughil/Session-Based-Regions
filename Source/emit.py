@@ -131,16 +131,22 @@ TEXT_DESC_LINE = "2001229999"
 DEPENDENCIES: list[str] = []
 
 SCRIPT_STEM = "sbr"
-LOG_FILE = f"logs/{SCRIPT_STEM}.log"
-LOG_BACKUP = f"logs/{SCRIPT_STEM}.prev.log"
-LOG_CURSOR = f"logs/{SCRIPT_STEM}.cursor"
-LOG_LIMIT = 262144
+# Final public layout (Aveline decision 2026-12-16): flat in the existing
+# logs/ folder (same flat names in the Documents fallback), because Anno Lua
+# cannot create subfolders. New names all start uppercase SBR; the one-time
+# migration renames every old lowercase logs/sbr* file to logs/SBR_old_<name>.
+LOG_DIR = "logs"
+LOG_FILE = "logs/SBR.log"
+LOG_BACKUP = ""  # no main-log rotation: SBR.log is append-only
+LOG_CURSOR = "logs/SBR_state_cursor"
+LOG_LIMIT = 524288  # 512 KB debug log cap (one rotation)
 LOG_WINDOW = 60
 MARKER_AGE = 21600
-DEBUG_OFF = f"logs/{SCRIPT_STEM}_debug.off"
-RESTORE_MARKER = f"logs/{SCRIPT_STEM}_restore.restore"
-CREATIVE_MARKER = f"logs/{SCRIPT_STEM}_restore_creative.restore"
-APPLY_MARKER = f"logs/{SCRIPT_STEM}_apply.restore"
+DEBUG_OFF = "logs/sbr_debug.off"  # retired; debug is now opt-in via debug.on
+DEBUG_FLAG = "logs/SBR_debug.on"
+RESTORE_MARKER = "restore_marker"
+CREATIVE_MARKER = "creative_marker"
+APPLY_MARKER = "apply_marker"
 
 # Entry-snapshot header fields, in wire order after the literal "v1". One
 # definition drives both sides: snapshot_header_pattern() builds the reader's
@@ -328,53 +334,56 @@ local function participant_key()
     return "?"
 end
 
--- Log-folder resolution (fix #15), defined early so every reader below
--- can use it: game logs/ first, then Documents/Anno 1800/logs from
--- USERPROFILE/HOME (all pcall'd). Both failing latches no_write for
--- the process: writes stop, the core still runs, nothing loops.
+-- Log-folder resolution (fix #15 + flat final layout), defined early so
+-- every reader below can use it: the game's existing logs/ folder first,
+-- then Documents/Anno 1800/logs from USERPROFILE/HOME (all pcall'd). Both
+-- failing latches no_write for the process: writes stop, the core still
+-- runs, nothing loops. No subfolder is required or created.
 local LOG_STATE = { dir = "logs", alt = nil, no_write = false }
 do
     local function try_dir(dir)
-        local ok, f = pcall(function() return io.open(dir .. "/sbr_probe.tmp", "a") end)
+        local ok, f = pcall(function() return io.open(dir .. "/SBR_probe.tmp", "a") end)
         if ok and f then
             pcall(function() f:close() end)
-            pcall(function() os.remove(dir .. "/sbr_probe.tmp") end)
+            pcall(function() os.remove(dir .. "/SBR_probe.tmp") end)
             return true
         end
         return false
     end
-    if not try_dir("logs") then
-        local home = nil
-        local okh, hv = pcall(function() return os.getenv("USERPROFILE") end)
-        if okh and type(hv) == "string" and hv ~= "" then home = hv end
-        if not home then
-            local okh2, hv2 = pcall(function() return os.getenv("HOME") end)
-            if okh2 and type(hv2) == "string" and hv2 ~= "" then home = hv2 end
-        end
-        if home then
-            local alt = home .. "/Documents/Anno 1800/logs"
-            if try_dir(alt) then
-                LOG_STATE.dir = alt
-                LOG_STATE.alt = "logs"
-            end
-        end
-        if LOG_STATE.dir == "logs" then
-            -- Primary failed and no alt worked: latch no-write. Reads
-            -- still try both spellings below via alt_path().
-            LOG_STATE.no_write = true
-            LOG_STATE.alt = home and (home .. "/Documents/Anno 1800/logs") or nil
-        end
-    else
-        local okh, hv = pcall(function() return os.getenv("USERPROFILE") end)
-        if okh and type(hv) == "string" and hv ~= "" then
-            LOG_STATE.alt = hv .. "/Documents/Anno 1800/logs"
-        else
-            local okh2, hv2 = pcall(function() return os.getenv("HOME") end)
-            if okh2 and type(hv2) == "string" and hv2 ~= "" then
-                LOG_STATE.alt = hv2 .. "/Documents/Anno 1800/logs"
-            end
-        end
+    local home = nil
+    local okh, hv = pcall(function() return os.getenv("USERPROFILE") end)
+    if okh and type(hv) == "string" and hv ~= "" then home = hv end
+    if not home then
+        local okh2, hv2 = pcall(function() return os.getenv("HOME") end)
+        if okh2 and type(hv2) == "string" and hv2 ~= "" then home = hv2 end
     end
+    local alt_root = nil
+    if home then alt_root = home .. "/Documents/Anno 1800/logs" end
+    if try_dir("logs") then
+        LOG_STATE.dir = "logs"
+        LOG_STATE.alt = alt_root
+    elseif alt_root and try_dir(alt_root) then
+        LOG_STATE.dir = alt_root
+        LOG_STATE.alt = "logs"
+    else
+        -- Both failed: latch no-write. Reads still try both spellings
+        -- below via alt_path(); SBR never loops retrying the probe.
+        LOG_STATE.no_write = true
+        LOG_STATE.alt = alt_root
+    end
+    LOG_STATE.sbr_dir = LOG_STATE.dir
+    LOG_STATE.state_dir = LOG_STATE.dir
+    LOG_STATE.debug_flag = LOG_STATE.dir .. "/SBR_debug.on"
+end
+
+-- Final state layout: every machine-state file is flat in logs/ named
+-- SBR_state_<what>_<participant>_<hash>.txt. The hash is the build registry
+-- digest, substituted at emit time; snapshots use their own save fingerprint
+-- as the hash instead (see snapshot_file_for).
+LOG_STATE.rhash = "__REGISTRY__"
+LOG_STATE.state_path = function(what)
+    return LOG_STATE.dir .. "/SBR_state_" .. tostring(what) .. "_"
+        .. participant_key() .. "_" .. LOG_STATE.rhash .. ".txt"
 end
 
 local function alt_path(path)
@@ -649,10 +658,10 @@ end
 -- snapshot_defer_verdict in the restore body.
 
 local function snapshot_file_for(key, token)
-    return LOG_STATE.dir .. "/sbr_snapshot_" .. tostring(key) .. "_" .. tostring(token) .. ".txt"
+    return LOG_STATE.dir .. "/SBR_state_snapshot_" .. tostring(key) .. "_" .. tostring(token) .. ".txt"
 end
 
-local SNAPSHOT_INDEX = write_path("logs/sbr_snapshot_index.txt")
+local SNAPSHOT_INDEX = LOG_STATE.state_path("snapshot_index")
 
 local function snapshot_list(key)
     -- (defined early; reads the index file -- see SNAPSHOT_LUA_HELPERS_LATE
@@ -730,65 +739,15 @@ local function snapshot_index_add(key, token)
     if not ok then note_probe(SNAPSHOT_INDEX, "snapshot_index:" .. tostring(err)) end
 end
 
--- (SNAPSHOT_LUA_HELPERS_LATE follows: cap, spliced after LOG_LUA so
--- marker_now/note_fail/marker_exists are already declared. The re-hide
--- pass lives in the late helpers too, but only apply defines REHIDE_WATCH
--- non-empty; restore/creative emit an empty list. See render_log.)
--- Last-touched map from the index (fix #5): token -> touched time.
--- Falls back to header time when the index has no stamp for it.
-local function snapshot_touched_map(key)
-    local out = {}
-    local f = io_open_any(SNAPSHOT_INDEX, "r")
-    if not f then return out end
-    local data = f:read("*a") f:close()
-    if type(data) ~= "string" then return out end
-    for line in data:gmatch("[^\r\n]+") do
-        local k, tk, touched = line:match("^(.-)|([^|]*)|(%-?%d+)$")
-        if k == tostring(key) and tk then
-            out[tk] = tonumber(touched) or 0
-        end
-    end
-    return out
-end
-
+-- (SNAPSHOT_LUA_HELPERS_LATE follows: re-hide pass spliced after LOG_LUA so
+-- marker_now/note_fail/marker_exists are already declared. Only apply
+-- defines REHIDE_WATCH non-empty; restore/creative emit an empty list.)
 local function snapshot_enforce_cap(key)
-    -- Fix #5: evict by LAST-TOUCHED time (index stamp), never by mere
-    -- header age, and never evict a file whose session is still an
-    -- Enclave (that save is inside a trip and will depart later).
-    -- The just-written live file sorts newest by construction.
-    local files = snapshot_list(key)
-    local touched = snapshot_touched_map(key)
-    local _, cur_sess = session_guid()
-    local function is_active(entry)
-        local head = io_read_head(entry.path)
-        if not head then return false end
-        local sess = head:match("^v1|[^|]*|[^|]*|([^|]*)|")
-        return sess ~= nil and HIDE_SETS[tonumber(sess)] ~= nil
-            and tostring(cur_sess) == sess
-    end
-    table.sort(files, function(a, b)
-        local ta = touched[a.token] or a.at or 0
-        local tb = touched[b.token] or b.at or 0
-        return ta < tb
-    end)
-    while #files > SNAPSHOT_MAX_FILES do
-        -- Find the oldest evictable (not active) entry.
-        local idx = nil
-        for i = 1, #files do
-            if not is_active(files[i]) then idx = i break end
-        end
-        if not idx then break end -- all active: keep them all
-        local oldest = table.remove(files, idx)
-        if LOG_STATE.no_write then break end
-        local ok, err = pcall(function()
-            local rok, rerr = os.remove(write_path(oldest.path))
-            if not rok then error(tostring(rerr or "remove failed")) end
-        end)
-        if not ok then
-            note_probe(oldest.path, "snapshot_cap:" .. tostring(err))
-            break
-        end
-    end
+    -- Count cap removed (brief 2026-12-15T000000 amendment): a snapshot is
+    -- removed only after it is verified (snapshot_verify_pass) or when it is
+    -- proven stale (snapshot_archive_stale). Nothing is evicted by count or
+    -- by mere header age; every save keeps its own small record.
+    return 0
 end
 
 -- Watch list for SBR-21 re-hide (see APPLY_LUA): hide-set GUIDs a third
@@ -869,7 +828,7 @@ local function rehide_pass(hide_items)
     -- via rehide_due below so the next 60 s slot still bounds cost.
     local function full_pass()
         for i = 1, #hide_items do relock_if_unlocked(hide_items[i]) end
-        local _stamp = write_path("logs/sbr_rehide_full.stamp")
+        local _stamp = LOG_STATE.state_path("rehide_full_stamp")
         if not LOG_STATE.no_write then
             local _now = marker_now()
             if _now then
@@ -880,10 +839,10 @@ local function rehide_pass(hide_items)
             end
         end
     end
-    local full = rehide_due(write_path("logs/sbr_rehide_full.stamp"), REHIDE_FULL_INTERVAL)
+    local full = rehide_due(LOG_STATE.state_path("rehide_full_stamp"), REHIDE_FULL_INTERVAL)
     if full then
         full_pass()
-    elseif rehide_due(write_path("logs/sbr_rehide_watch.stamp"), REHIDE_INTERVAL) then
+    elseif rehide_due(LOG_STATE.state_path("rehide_watch_stamp"), REHIDE_INTERVAL) then
         local before = n
         for i = 1, #REHIDE_WATCH do relock_if_unlocked(REHIDE_WATCH[i]) end
         if n > before then full_pass() end
@@ -905,12 +864,19 @@ _EARLY_SPLIT = "local function snapshot_enforce_cap(key)"
 # body is byte-identical to the proven block.
 # ---------------------------------------------------------------------------
 LOG_LUA = r'''-- ---------------------------------------------------------------------------
--- Runtime log and file helpers. Writes logs/sbr.log next to the game's other
--- logs. One line per state change; an identical script+session+branch+marker+
--- failed repeat inside 60 s is skipped, so the 2 s re-fire does not spam.
--- Rotates to logs/sbr.prev.log at 256 KB and keeps one backup. Every file call
--- runs inside pcall(function() ... end), so a missing io or os table cannot
--- break the gate. Create logs/sbr_debug.off to silence it.
+-- Runtime log and file helpers (flat final public layout, Aveline 2026-12-16).
+--   logs/SBR.log            main log: append-only, no cap, no rotation, never
+--                           read during play; one header per game launch and
+--                           one line per event.
+--   logs/SBR_debug.log      opt-in debug output (old watch and probe data):
+--                           off by default, switched on by logs/SBR_debug.on,
+--                           capped at 512 KB with one rotation to
+--                           SBR_debug.prev.log; when off no debug reads/writes.
+--   logs/SBR_state_<what>_<participant>_<hash>.txt  machine state, flat.
+--   logs/SBR_old_<old name>  old lowercase logs/sbr* files renamed once.
+-- Every new file name starts uppercase SBR; no folder creation is required
+-- (Anno Lua has no mkdir). Every file call runs inside pcall(function() ... end)
+-- so a missing io or os table cannot break the gate.
 --
 -- Restore markers are stamped "v2|<signature>|<os.time>". A marker only counts
 -- when the signature (script ident + item count) matches and it is younger
@@ -919,17 +885,11 @@ LOG_LUA = r'''-- ---------------------------------------------------------------
 -- instead of latching a restore off forever.
 -- ---------------------------------------------------------------------------
 local IDENT = "__IDENT__"
-local LOGFILE = "__LOGFILE__"
-local LOGBACKUP = "__LOGBACKUP__"
-local LOGCURSOR = "__LOGCURSOR__"
--- LOG_DIR/LOG_ALT_DIR/no_write resolved in the early helpers (fix #15).
--- Repoint the path constants at the resolved folder for writes.
-if LOG_STATE.dir ~= "logs" then
-    LOGFILE = LOG_STATE.dir .. "/sbr.log"
-    LOGBACKUP = LOG_STATE.dir .. "/sbr.prev.log"
-    LOGCURSOR = LOG_STATE.dir .. "/sbr.cursor"
-end
-local LOGLIMIT = __LIMIT__
+local LOGFILE = LOG_STATE.dir .. "/SBR.log"
+local DEBUGLOG = LOG_STATE.dir .. "/SBR_debug.log"
+local DEBUGBACKUP = LOG_STATE.dir .. "/SBR_debug.prev.log"
+local LOGCURSOR = LOG_STATE.state_path("cursor")
+local DEBUGLIMIT = __LIMIT__
 local LOGWINDOW = __WINDOW__
 local MARKER_AGE = __MARKERAGE__
 local NAMED_SESSIONS = { __NAMED__ }
@@ -958,13 +918,70 @@ local function log_now()
     return nil
 end
 
-local function log_disabled()
-    local f = io_open_any("__DEBUGOFF__", "r")
-    if f then
+local function debug_enabled()
+    -- Debug is opt-in: logs/SBR_debug.on. The flag is checked once per game
+    -- process and cached in _G, so debug-off costs one flag probe per launch
+    -- and zero debug-log reads/writes per pass.
+    if _G.__sbr_debug_enabled ~= nil then return _G.__sbr_debug_enabled end
+    local on = false
+    local okp, f = pcall(function() return io.open(LOG_STATE.debug_flag, "r") end)
+    if okp and f then
+        on = true
         pcall(function() f:close() end)
-        return true
     end
-    return false
+    _G.__sbr_debug_enabled = on
+    return on
+end
+
+-- Append one line to the main log. Append mode only: no code path ever opens
+-- SBR.log for reading (pinned by test_sbr_log_is_never_read).
+LOG_STATE.log_write = function(line)
+    if LOG_STATE.no_write then return false end
+    local wrote = false
+    pcall(function()
+        local f = io.open(LOGFILE, "a")
+        if f then
+            f:write(line .. "\n")
+            f:close()
+            wrote = true
+        end
+    end)
+    return wrote
+end
+
+-- Append one block to the opt-in debug log. Off = no reads beyond the cached
+-- flag check above and zero writes. Size is tracked in memory per process
+-- (_G.__sbr_debug_size); the file is rotated once to SBR_debug.prev.log when
+-- the next block would pass 512 KB.
+LOG_STATE.debug_write = function(text)
+    if not debug_enabled() then return end
+    if LOG_STATE.no_write then return end
+    if type(text) ~= "string" or text == "" then return end
+    if type(_G.__sbr_debug_size) ~= "number" then
+        local size = 0
+        local f = io.open(DEBUGLOG, "r")
+        if f then
+            local ok, s = pcall(function() return f:seek("end") end)
+            if ok and type(s) == "number" then size = s end
+            pcall(function() f:close() end)
+        end
+        _G.__sbr_debug_size = size
+    end
+    if #text >= DEBUGLIMIT then text = text:sub(1, DEBUGLIMIT - 1) end
+    if _G.__sbr_debug_size + #text > DEBUGLIMIT then
+        portable_replace(DEBUGLOG, DEBUGBACKUP)
+        _G.__sbr_debug_size = 0
+    end
+    local wrote = false
+    pcall(function()
+        local out = io.open(DEBUGLOG, "a")
+        if out then
+            out:write(text)
+            out:close()
+            wrote = true
+        end
+    end)
+    if wrote then _G.__sbr_debug_size = _G.__sbr_debug_size + #text end
 end
 
 -- ---------------------------------------------------------------- markers --
@@ -1035,18 +1052,6 @@ local function marker_remove(path)
 end
 
 -- -------------------------------------------------------------------- log --
-local function log_rotate(path, backup)
-    local LOGFILE, LOGBACKUP = path or LOGFILE, backup or LOGBACKUP
-    local ok, f = pcall(function() return io.open(LOGFILE, "r") end)
-    if not (ok and f) then return end
-    local sok, size = pcall(function() return f:seek("end") end)
-    pcall(function() f:close() end)
-    if not (sok and type(size) == "number" and size >= LOGLIMIT) then return end
-    -- Rename first (portable replace). A failed rotation never leaves
-    -- the log path missing: the live file stays put.
-    portable_replace(LOGFILE, LOGBACKUP)
-end
-
 -- Cursor: one "epoch|ident|session|branch|marker|failed=N" line per distinct
 -- key, so two modules alternating every 2 s do not overwrite each other's
 -- dedup state. It is rewritten through a temp file and renamed into place, so
@@ -1128,7 +1133,7 @@ LOG_STATE.trip = LOG_STATE.trip or 0
 -- Entered-token helpers (shared apply+restore; on LOG_STATE so no
 -- new main-chunk locals). State file, rewritten never appended:
 -- "entered|<enclave>|<trip>" or "v0|cleared|0".
-LOG_STATE.entered_path = write_path("logs/sbr_entered.txt")
+LOG_STATE.entered_path = LOG_STATE.state_path("entered")
 LOG_STATE.session_confirm = LOG_STATE.session_confirm or {}
 LOG_STATE.token_read = function()
     local f = io_open_any(LOG_STATE.entered_path, "r")
@@ -1255,10 +1260,7 @@ LOG_STATE.native_probe = function()
                         end
                         line = line .. " | decision=" .. dec
                     end
-                    pcall(function()
-                        local f = io.open(LOGFILE, "a")
-                        if f then f:write(line .. "\n") f:close() end
-                    end)
+                    LOG_STATE.log_write(line)
                     if name == "OnSessionEnter" then
                         -- Trust the entered session; peer0 is previous.
                         local cur_n = tonumber(cur)
@@ -1278,16 +1280,10 @@ LOG_STATE.native_probe = function()
                                 end
                                 if not _eok then
                                     if _P then _P.failed = true end
-                                    pcall(function()
-                                        local _f = io.open(LOGFILE, "a")
-                                        if _f then
-                                            _f:write(log_stamp() .. " | " .. IDENT
-                                                .. " | branch=native_probe_error"
-                                                .. " | event=OnSessionEnter.enter"
-                                                .. " | err=" .. log_clean(tostring(_eerr)) .. "\n")
-                                            _f:close()
-                                        end
-                                    end)
+                                    LOG_STATE.log_write(log_stamp() .. " | " .. IDENT
+                                        .. " | branch=native_probe_error"
+                                        .. " | event=OnSessionEnter.enter"
+                                        .. " | err=" .. log_clean(tostring(_eerr)))
                                 end
                             elseif _P and type(_P.restore) == "function" then
                                 if type(LOG_STATE.reset_event_state) == "function" then
@@ -1304,34 +1300,22 @@ LOG_STATE.native_probe = function()
                         local cur_n = tonumber(cur)
                         local peer_n = tonumber(peer)
                         if not (cur_n and peer_n and cur_n == peer_n) then
-                            pcall(function()
-                                local f = io.open(LOGFILE, "a")
-                                if f then
-                                    f:write(log_stamp() .. " | " .. IDENT
-                                        .. " | branch=restore | via=event"
-                                        .. " | reason=session_disagree"
-                                        .. " | session=" .. tostring(cur)
-                                        .. " | peer0=" .. tostring(peer)
-                                        .. " | " .. peers .. "\n")
-                                    f:close()
-                                end
-                            end)
+                            LOG_STATE.log_write(log_stamp() .. " | " .. IDENT
+                                .. " | branch=restore | via=event"
+                                .. " | reason=session_disagree"
+                                .. " | session=" .. tostring(cur)
+                                .. " | peer0=" .. tostring(peer)
+                                .. " | " .. peers)
                         end
                     end
                 end)
                 if not ok then
                     local _P = _G.__sbr_native_probe
                     if _P then _P.failed = true end
-                    pcall(function()
-                        local f = io.open(LOGFILE, "a")
-                        if f then
-                            f:write(log_stamp() .. " | " .. IDENT
-                                .. " | branch=native_probe_error"
-                                .. " | event=" .. name
-                                .. " | err=" .. log_clean(tostring(err)) .. "\n")
-                            f:close()
-                        end
-                    end)
+                    LOG_STATE.log_write(log_stamp() .. " | " .. IDENT
+                        .. " | branch=native_probe_error"
+                        .. " | event=" .. name
+                        .. " | err=" .. log_clean(tostring(err)))
                 end
             end
         end
@@ -1354,7 +1338,6 @@ LOG_STATE.native_probe = function()
 end
 local function gate_log(sid, branch, via, marker, items, okc, extra)
     if LOG_STATE.no_write then return end
-    if log_disabled() then return end
     -- Req 8: every Enclave entry (branch=apply) and every host
     -- departure (branch=restore/creative) writes exactly one line,
     -- never deduped across trips. The cursor key (below) carries
@@ -1365,7 +1348,7 @@ local function gate_log(sid, branch, via, marker, items, okc, extra)
     if _trip == 0 then
         -- Restore runs in a separate chunk: recover the counter
         -- apply persisted in the pulse file ("now|trip").
-        local _pf = io_open_any(write_path("logs/sbr_apply.pulse"), "r")
+        local _pf = io_open_any(LOG_STATE.state_path("pulse"), "r")
         if _pf then
             local _pok, _pdata = pcall(function() return _pf:read("*a") end)
             pcall(function() _pf:close() end)
@@ -1392,10 +1375,18 @@ local function gate_log(sid, branch, via, marker, items, okc, extra)
     local key = IDENT .. "|" .. tostring(sid) .. "|" .. tostring(branch)
         .. "|" .. tostring(marker) .. "|trip=" .. tostring(_trip)
         .. "|failed=" .. tostring(#fails) .. extra_key
+    -- Idle quiet: a marker-valid or not-enclave no-op line is emitted once
+    -- per trip and then never again, so a settled host writes 0 bytes while
+    -- idle (a repeat of the same trip key is suppressed for ten years).
+    local dedupe_window = LOGWINDOW
+    if extra_key:find("reason=marker_valid", 1, true)
+            or extra_key:find("reason=not_enclave", 1, true) then
+        dedupe_window = 315360000
+    end
     local now = log_now()
     if now then
         local at = log_state_read(key)
-        if at and (now - at) < LOGWINDOW then return end
+        if at and (now - at) < dedupe_window then return end
     end
     local parts = {
         log_stamp(),
@@ -1440,16 +1431,7 @@ local function gate_log(sid, branch, via, marker, items, okc, extra)
         end
     end
     local line = table.concat(parts, " | ")
-    log_rotate()
-    local wrote = false
-    pcall(function()
-        local f = io.open(LOGFILE, "a")
-        if f then
-            f:write(line .. "\n")
-            f:close()
-            wrote = true
-        end
-    end)
+    local wrote = LOG_STATE.log_write(line)
     -- Only remember the line once it was actually appended, so a failed append
     -- cannot suppress the next report.
     if wrote and now then log_state_write(now, key) end
@@ -1460,8 +1442,8 @@ end
 -- first relock, read by sbr_restore on departure. It records every restore
 -- ITEMS GUID that read unlocked on entry, so departure can hand back exactly
 -- what the player had instead of re-registering completed one-shot triggers
--- (which never refire). File: logs/sbr_snapshot_<participant>_<fingerprint>.txt
--- (one per save, at most SNAPSHOT_MAX_FILES; §5) --
+-- (which never refire). File: logs/SBR_state_snapshot_<participant>_<fingerprint>.txt
+-- (one per save; no count cap, removed only after verification or proven stale) --
 -- header "v1|participant|registry|session|time|count|fingerprint", then
 -- "tries=", then "fp=<level>=<count>,..." (max-ever per host level at
 -- capture), then GUIDs the same way.
@@ -1475,11 +1457,9 @@ local function snapshot_dir()
 end
 
 local function snapshot_file(key)
-    -- (resolved-folder spelling; legacy bare files still found via
-    -- marker_exists alt_path fallback)
-    -- Pre-fingerprint name, kept only so the stale archive of an old
-    -- build's file still renames. Live snapshots use snapshot_file_for.
-    return LOG_STATE.dir .. "/sbr_snapshot_" .. tostring(key) .. ".txt"
+    -- Tokenless fallback path, flat new-layout spelling. Live snapshots always
+    -- use snapshot_file_for (SBR_state_snapshot_<participant>_<fingerprint>.txt).
+    return LOG_STATE.dir .. "/SBR_state_snapshot_" .. tostring(key) .. "_legacy.txt"
 end
 
 -- The pattern is emitted from SNAPSHOT_HEADER_FIELDS in emit.py: it matches
@@ -1629,7 +1609,7 @@ local function snapshot_read(key, token)
         guids = guids, earned = earned, tries = tries }
 end
 
--- Move the live snapshot to its stale archive: logs/sbr_snapshot_<p>.stale.txt
+-- Move the live snapshot to its stale archive: logs/SBR_state_snapshot_<p>_<hash>.stale.txt
 -- (or the fingerprinted twin), replacing the one previous stale copy. Used
 -- only when the sentinel state proves the hide set is not applied, so the
 -- recorded unlocks belong to a different context (another save or an
@@ -1882,39 +1862,97 @@ local function via_for(sid_num)
     return "generic"
 end
 
--- One load line per build. A missing or stale library is then diagnosable
--- from sbr.log alone. The cursor collapses the 2 s re-fire to at most one
--- line per MARKER_AGE, so a game session logs it once at load.
-local function startup_log()
-    if log_disabled() then return end
-    local key = IDENT .. "|startup|" .. BUILD .. "|" .. REGISTRY_HASH
-    local now = log_now()
-    if now then
-        local at = log_state_read(key)
-        if at and (now - at) < MARKER_AGE then return end
+-- One-time flat migration (Aveline decision 2026-12-16): on the first run,
+-- rename every old lowercase logs/sbr* file to logs/SBR_old_<original name>,
+-- in the same folder, so os.rename works with no directory creation. Nothing
+-- is deleted and nothing is read back as state. No new name starts lowercase
+-- sbr, so this migration can never touch a new file.
+LOG_STATE.migrate_old = function()
+    if _G.__sbr_migrated then return end
+    _G.__sbr_migrated = true
+    if LOG_STATE.no_write then return end
+    local mig = LOG_STATE.state_path("migrated")
+    if marker_exists(mig) then return end
+    local prefix = LOG_STATE.dir .. "/SBR_old_"
+    local function move_base(name)
+        if type(name) ~= "string" then return end
+        -- Never touch a new uppercase SBR file; only old lowercase sbr*.
+        if name:sub(1, 3) ~= "sbr" then return end
+        local src = LOG_STATE.dir .. "/" .. name
+        local dst = prefix .. name
+        local r = os.rename(src, dst)
+        if r then return end
+        for n = 1, 4 do
+            local r2 = os.rename(src, dst .. "." .. tostring(n))
+            if r2 then return end
+        end
     end
+    local index_name = "sbr_snapshot_index.txt"
+    local old_index = LOG_STATE.dir .. "/" .. index_name
+    do
+        local f = io.open(old_index, "r")
+        if f then
+            local data = f:read("*a")
+            f:close()
+            if type(data) == "string" then
+                for line in data:gmatch("[^\r\n]+") do
+                    local k, token = line:match("^(.-)|([^|]*)")
+                    if k and token and token ~= "" then
+                        move_base("sbr_snapshot_" .. k .. "_" .. token .. ".txt")
+                        move_base("sbr_snapshot_" .. k .. "_" .. token .. ".stale.txt")
+                    end
+                    if k and k ~= "" then
+                        move_base("sbr_snapshot_" .. k .. ".txt")
+                        move_base("sbr_snapshot_" .. k .. ".stale.txt")
+                    end
+                end
+            end
+        end
+    end
+    local old_names = {
+        "sbr.log", "sbr.cursor", "sbr.prev.log",
+        "sbr_watch.log", "sbr_watch.prev.log",
+        "sbr_watch.log.apply:pre.hash", "sbr_watch.log.restore:pre.hash",
+        "sbr_watch.log.restore:post.hash", "sbr_watch.log.restore:settle.hash",
+        "sbr_entered.txt", "sbr_apply.pulse", "sbr_apply.restore",
+        "sbr_restore.restore", "sbr_restore_creative.restore",
+        "sbr_verify.stamp", "sbr_rehide_full.stamp", "sbr_rehide_watch.stamp",
+        "sbr_ts_dump.txt", "sbr_debug.off", "sbr_probe.tmp",
+        "sbr_snapshot_0.txt", "sbr_snapshot_0.stale.txt",
+        index_name,
+    }
+    for i = 1, #old_names do move_base(old_names[i]) end
+    pcall(function()
+        local out = io.open(mig, "w")
+        if out then out:write("v1\n") out:close() end
+    end)
+end
+
+-- One header line per game launch. It names the layout version, SBR version,
+-- registry hash, session and participant, so a bug-report zip is readable on
+-- its own. Repeated script chunks in one launch skip it (in-memory guard).
+local function startup_log()
+    if _G.__sbr_log_header_done then return end
+    _G.__sbr_log_header_done = true
+    local cur = "unknown"
+    local okc, s = pcall(function() return session.getSessionGUID() end)
+    if okc and s ~= nil then cur = session_name(s) end
     local line = table.concat({
         log_stamp(),
         "sbr",
+        "format=v1",
         "script=" .. IDENT,
         "build=" .. BUILD,
         "sessions=" .. tostring(SESSION_COUNT),
         "registry=" .. REGISTRY_HASH,
+        "session=" .. cur,
+        "participant=" .. participant_label(),
         "paths=__PATHS__",
     }, " | ")
-    log_rotate()
-    local wrote = false
-    pcall(function()
-        local f = io.open(LOGFILE, "a")
-        if f then
-            f:write(line .. "\n")
-            f:close()
-            wrote = true
-        end
-    end)
-    if wrote and now then log_state_write(now, key) end
+    LOG_STATE.log_write(line)
 end
 
+LOG_STATE.migrate_old()
 startup_log()
 LOG_STATE.native_probe()
 '''
@@ -1924,11 +1962,12 @@ LOG_STATE.native_probe()
 # -- wait, LOG_LUA ends with it; instead the helpers are PREPENDED to the
 # log block in render_log. See render_log.
 
-# Watch history lives in the append-only diagnostic log, never a game marker
-# or a Lua global. Separate script invocations need not share a Lua state.
+# Watch history lives in the opt-in debug log (logs/SBR_debug.log), never
+# in the main log. Debug is off by default and does zero debug I/O until
+# logs/SBR_debug.on exists.
 WATCH_LUA = r'''-- watch1 begin
-local watch_file = write_path("logs/sbr_watch.log")
-local watch_backup = write_path("logs/sbr_watch.prev.log")
+local watch_file = LOG_STATE.dir .. "/SBR_debug.log"
+local watch_backup = LOG_STATE.dir .. "/SBR_debug.prev.log"
 local watch_items = {
     {101275, "Fire Department"}, {101274, "Police"},
     {5405, "Artista Residence"}, {5806, "Ballsports Chain"},
@@ -2015,7 +2054,7 @@ local function watch_read(path)
 end
 
 local function watch_context(sid, mode)
-    if log_disabled() then return end
+    if not debug_enabled() then return end
     local now = log_now()
     if not now then return end
     local who = participant_label()
@@ -2061,6 +2100,7 @@ end
 
 local function watch_write(ctx, phase, extra, plan, lookups)
     if type(ctx) ~= "table" then return end
+    if not debug_enabled() then return end
     local hidden = {}
     for _, g in ipairs(HIDE_SETS[ctx.sid] or {}) do hidden[g] = true end
     local rows = {}
@@ -2128,9 +2168,10 @@ local function watch_write(ctx, phase, extra, plan, lookups)
             return string.format("%08x", h)
         end
         local sig = rows_hash(sig_text)
-        local state_path = write_path(watch_file .. "." .. phase .. ".hash")
+        local hstate = LOG_STATE.state_path(
+            "watch_" .. tostring(phase):gsub(":", "_"))
         local prev = nil
-        local pf = io_open_any(state_path, "r")
+        local pf = io_open_any(hstate, "r")
         if pf then
             local ok, data = pcall(function() return pf:read("*a") end)
             pcall(function() pf:close() end)
@@ -2139,7 +2180,7 @@ local function watch_write(ctx, phase, extra, plan, lookups)
         if prev == sig then return end
         if not LOG_STATE.no_write then
             pcall(function()
-                local out = io.open(state_path, "w")
+                local out = io.open(write_path(hstate), "w")
                 if out then out:write(sig .. "\n") out:close() end
             end)
         end
@@ -2147,38 +2188,9 @@ local function watch_write(ctx, phase, extra, plan, lookups)
     local header = phase .. " | at=" .. tostring(log_now() or ctx.now) .. " | " .. ctx.key
         .. " | utc=" .. log_stamp() .. (extra or "") .. "\n"
     local block = header .. body(phase)
-    -- Watch rotation that really caps (hotfix §3.4): the old check
-    -- read seek("end") on a file opened "r" -- when that returned nil
-    -- the rename never ran and the log grew to 8.6 MB. Now: size by
-    -- reading, rotate BEFORE append when size+block would pass 2 MB,
-    -- and if the rename refuses (backup exists), drop the backup and
-    -- retry; if still refused, truncate the live file instead of
-    -- growing past the cap.
-    if LOG_STATE.no_write then return end
-    do
-        local size = 0
-        local f = io_open_any(watch_file, "r")
-        if f then
-            local rok, data = pcall(function() return f:read("*a") end)
-            pcall(function() f:close() end)
-            if rok and type(data) == "string" then size = #data end
-        end
-        if size + #block > 2097152 then
-            -- Brief fix 1: portable replace (Windows rename refuses).
-            if not portable_replace(watch_file, watch_backup) then
-                -- Last resort: truncate so the cap holds.
-                pcall(function()
-                    local out = io.open(watch_file, "w")
-                    if out then out:close() end
-                end)
-            end
-        end
-    end
-    local out = io.open(watch_file, "a")
-    if out then
-        pcall(function() out:write(block) end)
-        out:close()
-    end
+    -- Final debug log: one shared writer owns the 512 KB cap, the single
+    -- rotation to SBR_debug.prev.log and the in-memory size tracking.
+    LOG_STATE.debug_write(block)
 end
 
 -- Part C runtime API dump (read-only probe, once per process).
@@ -2187,9 +2199,7 @@ end
 -- named getters from the Part C addendum (exact paths from the Lua
 -- API index) and logs each return's type/tostring plus its keys to
 -- depth 2 when it is a table/userdata. Calls nothing else, ever.
-local DUMP_FILE = write_path("logs/sbr_ts_dump.txt")
 local DUMP_CAP = 2097152
-local dump_done = false
 
 local function dump_value_type(v)
     local ok, t = pcall(function() return type(v) end)
@@ -2286,9 +2296,11 @@ local function dump_getter(label, fn)
 end
 
 local function ts_dump_probe()
-    -- Once per process: first apply pass only (apply script calls this).
-    if dump_done then return end
-    dump_done = true
+    -- Debug-only probe: off by default (zero work and zero I/O when off).
+    -- Once per process: first apply pass with debug on.
+    if not debug_enabled() then return end
+    if _G.__sbr_ts_dump_done then return end
+    _G.__sbr_ts_dump_done = true
     local lines = {}
     local budget = { n = DUMP_CAP }
     local function root_line(name, obj)
@@ -2344,11 +2356,7 @@ local function ts_dump_probe()
         or "call ts.SessionTransfer.GetIsTransfering | no overload answered (participant/session/bare all failed)"
     local text = table.concat(lines, "\n") .. "\n"
     if #text > DUMP_CAP then text = text:sub(1, DUMP_CAP) end
-    if LOG_STATE.no_write then return end
-    pcall(function()
-        local out = io.open(DUMP_FILE, "w")
-        if out then out:write(text) out:close() end
-    end)
+    LOG_STATE.debug_write(text)
 end
 
 -- Per-pass travelling signal (addendum): read on every apply/restore
@@ -2651,7 +2659,7 @@ end
 -- dedupe on the identical line (failed= is part of the key) stop the
 -- same-second multi-pass bursts; the count also rides in the line.
 local verify_n, verify_missing, verify_names = 0, 0, {}
-local verify_stamp = write_path("logs/sbr_verify.stamp")
+local verify_stamp = LOG_STATE.state_path("verify_stamp")
 local verify_now = marker_now() or 0
 local verify_done_this_tick = false
 do
@@ -3206,11 +3214,6 @@ local RESTORE_THRESHOLDS = {
 __THRESHOLDS__
 }
 
-local MARKER = "__MARKER__"
-local MARKER_CREATIVE = "__MARKER_CREATIVE__"
-
-local APPLY_MARKER = "__APPLY_MARKER__"
-
 -- Entry sentinels: host hide-set items unlocked by default at game start
 -- (no unlock trigger, never DefaultLockedState 1). Generated at emit time
 -- from the vanilla trigger index and the region membership (see
@@ -3243,6 +3246,10 @@ local function sentinel_unlocked()
 end
 
 __LOG__
+
+local MARKER = LOG_STATE.state_path("restore_marker")
+local MARKER_CREATIVE = LOG_STATE.state_path("creative_marker")
+local APPLY_MARKER = LOG_STATE.state_path("apply_marker")
 
 local SIG = marker_sig_of(#ITEMS)
 
@@ -3359,12 +3366,11 @@ local ALWAYS_UNLOCKED = {
 __ALWAYS__
 }
 
-local MARKER = "__MARKER__"
-local MARKER_CREATIVE = "__MARKER_CREATIVE__"
-
-local APPLY_MARKER = "__APPLY_MARKER__"
-
 __LOG__
+
+local MARKER = LOG_STATE.state_path("restore_marker")
+local MARKER_CREATIVE = LOG_STATE.state_path("creative_marker")
+local APPLY_MARKER = LOG_STATE.state_path("apply_marker")
 
 local SIG = marker_sig_of(#ITEMS)
 
@@ -3526,9 +3532,6 @@ __CONTENT__
 local CONTENT_LOOKUP = {}
 for i = 1, #CONTENT_ITEMS_APPLY do CONTENT_LOOKUP[CONTENT_ITEMS_APPLY[i]] = true end
 
-local MARKER = "__MARKER__"
-local MARKER_CREATIVE = "__MARKER_CREATIVE__"
-local APPLY_MARKER = "__APPLY_MARKER__"
 -- Pulse file: the wall-clock time of the last sbr execution. A gap
 -- larger than PULSE_GAP means the previous run belonged to a different game
 -- process, so a marker left behind by quitting while in-session must not
@@ -3545,13 +3548,17 @@ local PULSE_GAP = 5
 
 __LOG__
 
+local MARKER = LOG_STATE.state_path("restore_marker")
+local MARKER_CREATIVE = LOG_STATE.state_path("creative_marker")
+local APPLY_MARKER = LOG_STATE.state_path("apply_marker")
+
 LOG_STATE.thresholds = {
 __THRESHOLDS__
 }
 
 __RESTORE_BODY__
 
-local PULSE = write_path("logs/sbr_apply.pulse")
+local PULSE = LOG_STATE.state_path("pulse")
 
 -- Returns true when this looks like the first execution in a new game process.
 -- The pulse is written on every call, so the normal 2 s re-fires keep it fresh.
@@ -3890,7 +3897,7 @@ if mode == "normal" and not apply_already then
             _vmid_trip = true
         end
     end
-    local _vstamp = write_path("logs/sbr_verify.stamp")
+    local _vstamp = LOG_STATE.state_path("verify_stamp")
     local _vnow = marker_now() or 0
     local _vdone = false
     do
@@ -4885,6 +4892,7 @@ def render_log(ident: str, named: list, known: list[dict],
     early, _sep, late = helpers.partition(_EARLY_SPLIT)
     if not _sep:
         raise EmitError("snapshot helpers split point missing (internal)")
+    early = early.replace("__REGISTRY__", lua_string(registry_hash))
     late = _EARLY_SPLIT + late
     if not rehide_watch:
         # No watch list (restore/creative): drop the re-hide helper so the
@@ -4896,13 +4904,9 @@ def render_log(ident: str, named: list, known: list[dict],
         LOG_LUA.replace("__IDENT__", ident)
         .replace("__NAMED__", named_lua)
         .replace("__KNOWN__", render_known(known))
-        .replace("__LOGFILE__", LOG_FILE)
-        .replace("__LOGBACKUP__", LOG_BACKUP)
-        .replace("__LOGCURSOR__", LOG_CURSOR)
         .replace("__LIMIT__", str(LOG_LIMIT))
         .replace("__WINDOW__", str(LOG_WINDOW))
         .replace("__MARKERAGE__", str(MARKER_AGE))
-        .replace("__DEBUGOFF__", DEBUG_OFF)
         .replace("__BUILD__", lua_string(build))
         .replace("__SESSIONS__", str(session_count))
         .replace("__REGISTRY__", lua_string(registry_hash))
@@ -5567,7 +5571,7 @@ def plan_emission(registry: dict, policy: "generate.Policy",
         "do local _s, _n = session_guid() "
         "if _n and HIDE_SETS[_n] then "
         "local _cs, _ct = LOG_STATE.token_read() "
-        "local _pf = io.open(LOG_STATE.entered_path:gsub('sbr_entered.txt', 'sbr_apply.pulse'), 'r') "
+        "local _pf = io.open(LOG_STATE.state_path('pulse'), 'r') "
         "local _t = LOG_STATE.trip or 0 "
         "if _pf then local _d = _pf:read('*a') _pf:close() "
         "local _pt = _d and tonumber(((_d:match('|%-?%d+') or ''):gsub('%D',''))) "
@@ -5577,7 +5581,7 @@ def plan_emission(registry: dict, policy: "generate.Policy",
         "LOG_STATE.token_write(_n) "
         "local _tk = marker_now() "
         "if _tk and not LOG_STATE.no_write then "
-        "pcall(function() local _o = io.open(LOG_STATE.entered_path:gsub('sbr_entered.txt', 'sbr_apply.pulse'), 'w') "
+        "pcall(function() local _o = io.open(LOG_STATE.state_path('pulse'), 'w') "
         "if _o then _o:write(tostring(_tk) .. '|' .. tostring(LOG_STATE.trip) .. '\\n') _o:close() end end) "
         "end end end")
 

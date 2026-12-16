@@ -1,6 +1,6 @@
 {
   "counts": {
-    "build_hide_set": 1636,
+    "build_hide_set": 1635,
     "categories": 397,
     "conditional": 134,
     "contributing_mods": 234,
@@ -8,7 +8,7 @@
     "entries": 4828,
     "missing_templates": 82,
     "mod_leaves": 3508,
-    "ornaments": 3192,
+    "ornaments": 3193,
     "shared_build_and_ornament": 186,
     "unnamed": 90,
     "vanilla_leaves": 923
@@ -19888,49 +19888,6 @@
         "natoncy_return_to_the_orient"
       ],
       "template": "ProductionChain"
-    },
-    {
-      "GUID": "1404009400",
-      "category_paths": [
-        [
-          {
-            "GUID": "1500011679",
-            "name": "Engineers and Investors"
-          },
-          {
-            "GUID": "1404009400",
-            "name": "Oriental Embassy"
-          }
-        ],
-        [
-          {
-            "GUID": "500447",
-            "name": "moderate construction menu 5 (tier)"
-          },
-          {
-            "GUID": "1404009400",
-            "name": "Oriental Embassy"
-          }
-        ],
-        [
-          {
-            "GUID": "500092",
-            "name": "moderate construction menu city (category)"
-          },
-          {
-            "GUID": "1404009400",
-            "name": "Oriental Embassy"
-          }
-        ]
-      ],
-      "conditional": [],
-      "kind": "leaf",
-      "mode": "build",
-      "name": "Oriental Embassy",
-      "source": [
-        "natoncy_return_to_the_orient"
-      ],
-      "template": "BuffFactory"
     },
     {
       "GUID": "2100115203",
@@ -150217,6 +150174,33 @@
       "template": "OrnamentalBuilding"
     },
     {
+      "GUID": "1950000007",
+      "category_paths": [
+        [
+          {
+            "GUID": "500069",
+            "name": "Moderate Ornament Menu Vanilla & Free Updates"
+          },
+          {
+            "GUID": "1950000000",
+            "name": "Terrace"
+          },
+          {
+            "GUID": "1950000007",
+            "name": "ConnectorFake"
+          }
+        ]
+      ],
+      "conditional": [],
+      "kind": "leaf",
+      "mode": "ornament",
+      "name": "ConnectorFake",
+      "source": [
+        "Denches_Terrace"
+      ],
+      "template": "OrnamentalBuilding"
+    },
+    {
       "GUID": "1440133026",
       "category_paths": [
         [
@@ -164429,7 +164413,6 @@
     "1404005050",
     "1404005085",
     "1404005136",
-    "1404009400",
     "1404419500",
     "1404420044",
     "1404420046",

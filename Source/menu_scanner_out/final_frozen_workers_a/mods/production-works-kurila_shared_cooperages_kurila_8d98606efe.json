@@ -5,14 +5,50 @@
     "regions": {}
   },
   "conditional_changes": [],
-  "content_hash": null,
+  "content_hash": "01eeb4d64df5118a296b5291658eb531697397289bd3810d6244fe0ef447dad2",
   "mod_id": "shared_cooperages_kurila",
   "moved_entries": {},
-  "operations": [],
+  "operations": [
+    {
+      "affected_guids": [
+        "1500300002",
+        "1500300003",
+        "1500300004",
+        "1500301371",
+        "1500301372",
+        "1500301373"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "shared_cooperages_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500301357",
+        "1500301358",
+        "1500301359",
+        "1500301360",
+        "1500301361",
+        "1500301362",
+        "1500301363",
+        "1500301364"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "shared_cooperages_kurila"
+    }
+  ],
   "ornament_regions": {},
-  "outcome": "skipped_inactive_duplicate",
+  "outcome": "applied_no_menu_delta",
   "provenance": {},
-  "reason": "Duplicate ModID is provided by active unit 4584455/[Addon] Noblesse oblige (Ricky&Taludas)/shared_cooperages_kurila",
   "regions": {},
   "relpath": "production-works-kurila/shared_cooperages_kurila",
   "removed_entries": {},

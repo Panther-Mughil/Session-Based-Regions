@@ -1,19 +1,179 @@
 {
-  "category_paths": {},
+  "category_paths": {
+    "Colony01:1999002241": [
+      [
+        "500079",
+        "502339"
+      ]
+    ]
+  },
   "changes": {
-    "ornament_regions": {},
-    "regions": {}
+    "ornament_regions": {
+      "Colony01": {
+        "added": [
+          "1999002241"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    },
+    "regions": {
+      "Colony01": {
+        "added": [],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [
+          {
+            "guid": "133004",
+            "parents_added": [],
+            "parents_removed": [
+              "500950"
+            ]
+          },
+          {
+            "guid": "133030",
+            "parents_added": [],
+            "parents_removed": [
+              "500950"
+            ]
+          },
+          {
+            "guid": "133031",
+            "parents_added": [],
+            "parents_removed": [
+              "500950"
+            ]
+          },
+          {
+            "guid": "134614",
+            "parents_added": [],
+            "parents_removed": [
+              "500950"
+            ]
+          }
+        ],
+        "removed": []
+      }
+    }
   },
   "conditional_changes": [],
-  "content_hash": null,
+  "content_hash": "75b94845ff4f3258cd2e46aedea2c5fcfb0e36dcbae741c7b5455e6f5b832a9b",
   "mod_id": "Taludas_CampherCinnamonTrees",
-  "moved_entries": {},
-  "operations": [],
-  "ornament_regions": {},
-  "outcome": "skipped_inactive_duplicate",
-  "provenance": {},
-  "reason": "Duplicate ModID is provided by active unit 5121313/[Fix] Community Bugfixes/shared/[Fix] Campher Cinnamon visual",
-  "regions": {},
+  "moved_entries": {
+    "Colony01": [
+      {
+        "guid": "133004",
+        "parents_added": [],
+        "parents_removed": [
+          "500950"
+        ]
+      },
+      {
+        "guid": "133030",
+        "parents_added": [],
+        "parents_removed": [
+          "500950"
+        ]
+      },
+      {
+        "guid": "133031",
+        "parents_added": [],
+        "parents_removed": [
+          "500950"
+        ]
+      },
+      {
+        "guid": "134614",
+        "parents_added": [],
+        "parents_removed": [
+          "500950"
+        ]
+      }
+    ]
+  },
+  "operations": [
+    {
+      "affected_guids": [
+        "1999002241"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='133026']",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_CampherCinnamonTrees"
+    },
+    {
+      "affected_guids": [
+        "7425"
+      ],
+      "condition": null,
+      "conditional": false,
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='133004']",
+      "type": "replace",
+      "unit_id": "Taludas_CampherCinnamonTrees"
+    },
+    {
+      "affected_guids": [
+        "7425"
+      ],
+      "condition": null,
+      "conditional": false,
+      "conservative_removed_anchor": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='133004']",
+      "reason": "selector matched a prior menu state but its anchor or parent path was removed; retained as a hide-set superset",
+      "type": "replace",
+      "unit_id": "Taludas_CampherCinnamonTrees"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='133030']",
+      "type": "remove",
+      "unit_id": "Taludas_CampherCinnamonTrees"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='133031']",
+      "type": "remove",
+      "unit_id": "Taludas_CampherCinnamonTrees"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='134614']",
+      "type": "remove",
+      "unit_id": "Taludas_CampherCinnamonTrees"
+    }
+  ],
+  "ornament_regions": {
+    "Colony01": [
+      "1999002241"
+    ]
+  },
+  "outcome": "applied",
+  "provenance": {
+    "1999002241": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Colony01": []
+  },
   "relpath": "fix-community-patch/shared/[Fix] Campher Cinnamon visual",
   "removed_entries": {},
   "source_name": "Campher and Cinnamon Orchards use different tree configs (Taludas)",

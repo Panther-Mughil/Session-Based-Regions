@@ -5,14 +5,26 @@
     "regions": {}
   },
   "conditional_changes": [],
-  "content_hash": null,
+  "content_hash": "1e9af14babbd4f1cfb7d6479a4a92fff8b95343add2f6c6cb13d6dc150d78b0c",
   "mod_id": "shared_goods_sulfuric_acid",
   "moved_entries": {},
-  "operations": [],
+  "operations": [
+    {
+      "affected_guids": [
+        "2143505885"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "shared_goods_sulfuric_acid"
+    }
+  ],
   "ornament_regions": {},
-  "outcome": "skipped_inactive_duplicate",
+  "outcome": "applied_no_menu_delta",
   "provenance": {},
-  "reason": "Duplicate ModID is provided by active unit 6129743/[Addon] Return to the Orient/shared_products/shared_goods_sulfuric_acid",
   "regions": {},
   "relpath": "industrial-sites-trains-and-rails/shared_goods_sulfuric_acid",
   "removed_entries": {},

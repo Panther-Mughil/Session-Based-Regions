@@ -123,7 +123,7 @@ class WatchTest(unittest.TestCase):
         for name, text in self.scripts.items():
             if name == "entered":
                 continue
-            self.assertIn("logs/sbr_watch.log", text)
+            self.assertIn("SBR_debug.log", text)
             self.assertIn("watch1", text)
             for guid, label in watches.items():
                 self.assertRegex(text, rf"(?im)^(?=.*\b{guid}\b).*{re.escape(label)}", name)
@@ -146,9 +146,9 @@ class WatchTest(unittest.TestCase):
         # Feed the planned scripts to Lua directly. No installed game or writable files.
         scripts = "\n".join(f"scripts.{k} = [====[{v}]====]" for k, v in self.scripts.items())
         harness = r"""
-local files, flags = {}, {}
+local files, flags = {["logs/SBR_debug.on"]=""}, {}
 local sid, now, creative = 2001202000, 100, false
-local log = "logs/sbr_watch.log"
+local log = "logs/SBR_debug.log"
 local function open(p,m)
     if m=="r" and not files[p] then return end
     if m=="w" then files[p]="" end
@@ -179,10 +179,9 @@ setmetatable(env,{__index=_G})
 local function run(script,t)
     now=t
     if script=="apply" and scripts.entered then
-        local _ef = io.open("logs/sbr_entered.txt","r")
-        local _live = false
-        if _ef then local _d=_ef:read("*a") _ef:close()
-            _live = _d ~= nil and _d:find("^entered|",1,false) ~= nil end
+        local _tk = nil
+        for k,v in pairs(files) do if k:find("SBR_entered_",1,true) then _tk=v end end
+        local _live = _tk ~= nil and _tk:find("^entered|",1,false) ~= nil
         if not _live then pcall(load(scripts.entered,"entered","t",env)) end
     end
     assert(load(scripts[script],script,"t",env))()
@@ -220,7 +219,7 @@ count("restore:pre",1)
 count("restore:post",1)
 -- A fresh departure clears the restore marker so the live heartbeat runs
 -- restore again and writes its watch pre/post blocks (F4).
-files["logs/sbr_restore.restore"]=nil
+for k in pairs(files) do if k:find("SBR_state_restore_marker_0_",1,true) then files[k]=nil end end
 run("restore",135)
 count("restore:pre",2)
 sid=2001202000
@@ -234,13 +233,14 @@ run("restore_creative",137)
 -- increments restore:post.
 count("restore:post",3)
 assert(files[log]:find("first=skipped | second=skipped",1,true))
-files[log]=string.rep("x",2097153).."\n"
+files[log]=string.rep("x",600000).."\n"
+_G.__sbr_debug_size=nil
 -- Fresh creative arrival: clear the marker so the live host guard runs
--- the shared restore routine and its watch log rotation.
-files["logs/sbr_restore_creative.restore"]=nil
+-- the shared restore routine and its debug log rotation.
+for k in pairs(files) do if k:find("SBR_state_creative_marker_0_",1,true) then files[k]=nil end end
 sid=180023
 run("restore_creative",140)
-assert(files["logs/sbr_watch.prev.log"] and #files[log]<2097152)
+assert(files["logs/SBR_debug.prev.log"] and #files[log]<524288)
 """
         result = subprocess.run(["lua", "-"], input="local scripts={}\n" + scripts + harness,
                                 text=True, capture_output=True, timeout=10)

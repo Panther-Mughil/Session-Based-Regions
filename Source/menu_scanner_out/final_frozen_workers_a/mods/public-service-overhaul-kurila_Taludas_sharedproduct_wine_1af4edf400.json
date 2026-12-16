@@ -12,7 +12,7 @@
   "ornament_regions": {},
   "outcome": "skipped_inactive_duplicate",
   "provenance": {},
-  "reason": "Duplicate ModID is provided by active unit 4584455/[Addon] Noblesse oblige (Ricky&Taludas)/sharedproduct_wine_taludas",
+  "reason": "Duplicate ModID is provided by active unit noblesse-oblige/sharedproduct_wine_taludas",
   "regions": {},
   "relpath": "public-service-overhaul-kurila/Taludas_sharedproduct_wine",
   "removed_entries": {},

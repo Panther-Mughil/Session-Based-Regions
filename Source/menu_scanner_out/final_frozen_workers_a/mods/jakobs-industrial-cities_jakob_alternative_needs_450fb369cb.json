@@ -5,14 +5,32 @@
     "regions": {}
   },
   "conditional_changes": [],
-  "content_hash": null,
+  "content_hash": "49b21772b75327f6829b761c6d89c69d80f3ef743520dfd12b10382455ec0095",
   "mod_id": "jakob_alternative_needs",
   "moved_entries": {},
-  "operations": [],
+  "operations": [
+    {
+      "affected_guids": [
+        "2268",
+        "194015",
+        "194018",
+        "1500010159",
+        "1500010826",
+        "1500010920",
+        "2147483600"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "jakob_alternative_needs"
+    }
+  ],
   "ornament_regions": {},
-  "outcome": "skipped_inactive_duplicate",
+  "outcome": "applied_no_menu_delta",
   "provenance": {},
-  "reason": "Duplicate ModID is provided by active unit 3227009/[Addon] Industrial Cities (Jakob)/jakob_alternative_needs",
   "regions": {},
   "relpath": "jakobs-industrial-cities/jakob_alternative_needs",
   "removed_entries": {},

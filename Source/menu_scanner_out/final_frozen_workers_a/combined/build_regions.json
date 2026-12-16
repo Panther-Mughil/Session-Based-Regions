@@ -23892,21 +23892,6 @@
       "template": ""
     },
     {
-      "GUID": "1404003215",
-      "category_path": [
-        "25000194",
-        "1500040202"
-      ],
-      "category_paths": [
-        [
-          "25000194",
-          "1500040202"
-        ]
-      ],
-      "name": "",
-      "template": ""
-    },
-    {
       "GUID": "1500010080",
       "category_path": [
         "25000194",
@@ -30981,21 +30966,6 @@
       "template": "ConstructionCategory"
     },
     {
-      "GUID": "1500040201",
-      "category_path": [
-        "25000194",
-        "1500040202"
-      ],
-      "category_paths": [
-        [
-          "25000194",
-          "1500040202"
-        ]
-      ],
-      "name": "NW FTC warehouse",
-      "template": ""
-    },
-    {
       "GUID": "1500011121",
       "category_path": [
         "500149"
@@ -31095,19 +31065,6 @@
         ]
       ],
       "name": "oil_station NW-afrika",
-      "template": "ConstructionCategory"
-    },
-    {
-      "GUID": "1500040202",
-      "category_path": [
-        "25000194"
-      ],
-      "category_paths": [
-        [
-          "25000194"
-        ]
-      ],
-      "name": "OW Trading company construction menu NW",
       "template": "ConstructionCategory"
     },
     {
@@ -32451,21 +32408,6 @@
         ]
       ],
       "name": "town hall_colony01",
-      "template": ""
-    },
-    {
-      "GUID": "1500040200",
-      "category_path": [
-        "25000194",
-        "1500040202"
-      ],
-      "category_paths": [
-        [
-          "25000194",
-          "1500040202"
-        ]
-      ],
-      "name": "Trading company Main Building New World",
       "template": ""
     },
     {
@@ -37532,55 +37474,7 @@
       "template": ""
     },
     {
-      "GUID": "1404004104",
-      "category_path": [
-        "1404000014"
-      ],
-      "category_paths": [
-        [
-          "1404000014"
-        ],
-        [
-          "1404000619"
-        ]
-      ],
-      "name": "",
-      "template": ""
-    },
-    {
-      "GUID": "1404004108",
-      "category_path": [
-        "1404000014"
-      ],
-      "category_paths": [
-        [
-          "1404000014"
-        ],
-        [
-          "1404000619"
-        ]
-      ],
-      "name": "",
-      "template": ""
-    },
-    {
-      "GUID": "1404004116",
-      "category_path": [
-        "1404000014"
-      ],
-      "category_paths": [
-        [
-          "1404000014"
-        ],
-        [
-          "1404000619"
-        ]
-      ],
-      "name": "",
-      "template": ""
-    },
-    {
-      "GUID": "1404009002",
+      "GUID": "1404001298",
       "category_path": [
         "1404000014"
       ],
@@ -37659,9 +37553,6 @@
           "1404000215"
         ],
         [
-          "1404000616"
-        ],
-        [
           "1404000618"
         ]
       ],
@@ -37670,24 +37561,6 @@
     },
     {
       "GUID": "1404004110",
-      "category_path": [
-        "1404000014",
-        "1404000215"
-      ],
-      "category_paths": [
-        [
-          "1404000014",
-          "1404000215"
-        ],
-        [
-          "1404000618"
-        ]
-      ],
-      "name": "",
-      "template": ""
-    },
-    {
-      "GUID": "1404004111",
       "category_path": [
         "1404000014",
         "1404000215"
@@ -37717,36 +37590,6 @@
         ],
         [
           "1404000618"
-        ]
-      ],
-      "name": "",
-      "template": ""
-    },
-    {
-      "GUID": "1404008100",
-      "category_path": [
-        "1404000014",
-        "1404008108"
-      ],
-      "category_paths": [
-        [
-          "1404000014",
-          "1404008108"
-        ]
-      ],
-      "name": "",
-      "template": ""
-    },
-    {
-      "GUID": "1404008101",
-      "category_path": [
-        "1404000014",
-        "1404008108"
-      ],
-      "category_paths": [
-        [
-          "1404000014",
-          "1404008108"
         ]
       ],
       "name": "",
@@ -37977,22 +37820,6 @@
       "template": ""
     },
     {
-      "GUID": "1404004800",
-      "category_path": [
-        "1404000015"
-      ],
-      "category_paths": [
-        [
-          "1404000015"
-        ],
-        [
-          "1404000617"
-        ]
-      ],
-      "name": "",
-      "template": ""
-    },
-    {
       "GUID": "1404005008",
       "category_path": [
         "1404000015"
@@ -38003,22 +37830,6 @@
         ],
         [
           "1404000620"
-        ]
-      ],
-      "name": "",
-      "template": ""
-    },
-    {
-      "GUID": "1404005165",
-      "category_path": [
-        "1404000015"
-      ],
-      "category_paths": [
-        [
-          "1404000015"
-        ],
-        [
-          "1404000616"
         ]
       ],
       "name": "",
@@ -38145,7 +37956,79 @@
       "template": ""
     },
     {
+      "GUID": "1404000861",
+      "category_path": [
+        "1404000015",
+        "1404000615"
+      ],
+      "category_paths": [
+        [
+          "1404000015",
+          "1404000615"
+        ],
+        [
+          "1404000618"
+        ]
+      ],
+      "name": "",
+      "template": ""
+    },
+    {
+      "GUID": "1404000867",
+      "category_path": [
+        "1404000015",
+        "1404000615"
+      ],
+      "category_paths": [
+        [
+          "1404000015",
+          "1404000615"
+        ],
+        [
+          "1404000618"
+        ]
+      ],
+      "name": "",
+      "template": ""
+    },
+    {
+      "GUID": "1404000873",
+      "category_path": [
+        "1404000015",
+        "1404000615"
+      ],
+      "category_paths": [
+        [
+          "1404000015",
+          "1404000615"
+        ],
+        [
+          "1404000618"
+        ]
+      ],
+      "name": "",
+      "template": ""
+    },
+    {
       "GUID": "1404001230",
+      "category_path": [
+        "1404000015",
+        "1404000615"
+      ],
+      "category_paths": [
+        [
+          "1404000015",
+          "1404000615"
+        ],
+        [
+          "1404000618"
+        ]
+      ],
+      "name": "",
+      "template": ""
+    },
+    {
+      "GUID": "1404004111",
       "category_path": [
         "1404000015",
         "1404000615"
@@ -38182,42 +38065,6 @@
     },
     {
       "GUID": "1404004113",
-      "category_path": [
-        "1404000015",
-        "1404000615"
-      ],
-      "category_paths": [
-        [
-          "1404000015",
-          "1404000615"
-        ],
-        [
-          "1404000618"
-        ]
-      ],
-      "name": "",
-      "template": ""
-    },
-    {
-      "GUID": "1404004115",
-      "category_path": [
-        "1404000015",
-        "1404000615"
-      ],
-      "category_paths": [
-        [
-          "1404000015",
-          "1404000615"
-        ],
-        [
-          "1404000618"
-        ]
-      ],
-      "name": "",
-      "template": ""
-    },
-    {
-      "GUID": "1404009700",
       "category_path": [
         "1404000015",
         "1404000615"
@@ -38550,105 +38397,6 @@
       "template": ""
     },
     {
-      "GUID": "1404004211",
-      "category_path": [
-        "1404000015",
-        "1404004216"
-      ],
-      "category_paths": [
-        [
-          "1404000015",
-          "1404004216"
-        ]
-      ],
-      "name": "",
-      "template": ""
-    },
-    {
-      "GUID": "1404004212",
-      "category_path": [
-        "1404000015",
-        "1404004216"
-      ],
-      "category_paths": [
-        [
-          "1404000015",
-          "1404004216"
-        ]
-      ],
-      "name": "",
-      "template": ""
-    },
-    {
-      "GUID": "1404004214",
-      "category_path": [
-        "1404000015",
-        "1404004216"
-      ],
-      "category_paths": [
-        [
-          "1404000015",
-          "1404004216"
-        ]
-      ],
-      "name": "",
-      "template": ""
-    },
-    {
-      "GUID": "1404004215",
-      "category_path": [
-        "1404000015",
-        "1404004216"
-      ],
-      "category_paths": [
-        [
-          "1404000015",
-          "1404004216"
-        ]
-      ],
-      "name": "",
-      "template": ""
-    },
-    {
-      "GUID": "1404000861",
-      "category_path": [
-        "1404000618"
-      ],
-      "category_paths": [
-        [
-          "1404000618"
-        ]
-      ],
-      "name": "",
-      "template": ""
-    },
-    {
-      "GUID": "1404000867",
-      "category_path": [
-        "1404000618"
-      ],
-      "category_paths": [
-        [
-          "1404000618"
-        ]
-      ],
-      "name": "",
-      "template": ""
-    },
-    {
-      "GUID": "1404000873",
-      "category_path": [
-        "1404000618"
-      ],
-      "category_paths": [
-        [
-          "1404000618"
-        ]
-      ],
-      "name": "",
-      "template": ""
-    },
-    {
       "GUID": "1404000872",
       "category_path": [
         "1404000884"
@@ -38847,6 +38595,22 @@
       "template": ""
     },
     {
+      "GUID": "1404001115",
+      "category_path": [
+        "1404001114"
+      ],
+      "category_paths": [
+        [
+          "1404001114"
+        ],
+        [
+          "1404000617"
+        ]
+      ],
+      "name": "",
+      "template": ""
+    },
+    {
       "GUID": "1404001139",
       "category_path": [
         "1404001114"
@@ -38959,33 +38723,19 @@
       "template": ""
     },
     {
-      "GUID": "1404001113",
+      "GUID": "119029",
       "category_path": [
-        "1404001114",
-        "1404008109"
+        "1404000015"
       ],
       "category_paths": [
         [
-          "1404001114",
-          "1404008109"
-        ]
-      ],
-      "name": "",
-      "template": ""
-    },
-    {
-      "GUID": "1404001115",
-      "category_path": [
-        "1404001114",
-        "1404008109"
-      ],
-      "category_paths": [
+          "1404000015"
+        ],
         [
-          "1404001114",
-          "1404008109"
+          "1404000616"
         ]
       ],
-      "name": "",
+      "name": "AF | Fast Street",
       "template": ""
     },
     {
@@ -39017,19 +38767,6 @@
         ]
       ],
       "name": "orient construction menu airship platform",
-      "template": "ConstructionCategory"
-    },
-    {
-      "GUID": "1404008108",
-      "category_path": [
-        "1404000014"
-      ],
-      "category_paths": [
-        [
-          "1404000014"
-        ]
-      ],
-      "name": "orient construction menu bedouin camp",
       "template": "ConstructionCategory"
     },
     {
@@ -39126,38 +38863,12 @@
       "template": "ConstructionCategory"
     },
     {
-      "GUID": "1404008109",
-      "category_path": [
-        "1404001114"
-      ],
-      "category_paths": [
-        [
-          "1404001114"
-        ]
-      ],
-      "name": "orient construction menu research outpost",
-      "template": "ConstructionCategory"
-    },
-    {
       "GUID": "1404001114",
       "category_path": [],
       "category_paths": [
         []
       ],
       "name": "orient construction menu Scholars (tier)",
-      "template": "ConstructionCategory"
-    },
-    {
-      "GUID": "1404004216",
-      "category_path": [
-        "1404000015"
-      ],
-      "category_paths": [
-        [
-          "1404000015"
-        ]
-      ],
-      "name": "orient construction menu sultan's palace",
       "template": "ConstructionCategory"
     },
     {
@@ -52643,25 +52354,6 @@
       "category_paths": [
         [
           "500447"
-        ],
-        [
-          "1500011679"
-        ]
-      ],
-      "name": "",
-      "template": ""
-    },
-    {
-      "GUID": "1404009400",
-      "category_path": [
-        "500447"
-      ],
-      "category_paths": [
-        [
-          "500447"
-        ],
-        [
-          "500092"
         ],
         [
           "1500011679"

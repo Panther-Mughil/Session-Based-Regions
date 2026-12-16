@@ -12,7 +12,7 @@
   "ornament_regions": {},
   "outcome": "skipped_inactive_duplicate",
   "provenance": {},
-  "reason": "Duplicate ModID is provided by active unit 4584455/[Addon] Noblesse oblige (Ricky&Taludas)/sharedproduct_wine_taludas",
+  "reason": "Duplicate ModID is provided by active unit noblesse-oblige/sharedproduct_wine_taludas",
   "regions": {},
   "relpath": "the-wholesome-hacienda-overhaul-taludas/sharedproduct_wine_taludas",
   "removed_entries": {},

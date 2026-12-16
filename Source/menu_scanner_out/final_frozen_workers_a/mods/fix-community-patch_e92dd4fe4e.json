@@ -5,17 +5,16 @@
     "regions": {}
   },
   "conditional_changes": [],
-  "content_hash": null,
+  "content_hash": "b0373bc960b0b856b9a19c08fc22cfd88826daf466e970f2ecfd4936169a76ed",
   "mod_id": "Community_Patch",
   "moved_entries": {},
   "operations": [],
   "ornament_regions": {},
-  "outcome": "skipped_inactive_duplicate",
+  "outcome": "skipped_nonmenu_no_resolved_operations",
   "provenance": {},
-  "reason": "Duplicate ModID is provided by active unit 5121313/[Fix] Community Bugfixes",
   "regions": {},
   "relpath": "fix-community-patch",
   "removed_entries": {},
   "source_name": "Community Patch",
-  "version": "1.0262"
+  "version": "1.0263"
 }

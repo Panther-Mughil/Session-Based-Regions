@@ -12,7 +12,7 @@
   "ornament_regions": {},
   "outcome": "skipped_inactive_duplicate",
   "provenance": {},
-  "reason": "Duplicate ModID is provided by active unit 6129743/[Addon] Return to the Orient/shared_misc/shared_ObjectDummies_serp/shared_Matchers",
+  "reason": "Duplicate ModID is provided by active unit return-to-the-orient/shared_misc/shared_ObjectDummies_serp/shared_Matchers",
   "regions": {},
   "relpath": "extended-agriculture-modules-kurila/shared_Matchers_Serp",
   "removed_entries": {},

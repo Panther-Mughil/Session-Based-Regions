@@ -471,9 +471,10 @@ A run that finds a **valid marker** is a no-work re-fire: it returns without
 doing work (but still writes one `reason=marker_valid` line per trip). Only a
 pass that actually does work logs the full restore line. The apply marker is
 keyed to the current participant and cleared by a five-second pulse file
-(`logs/sbr_apply.pulse`), so a save loaded directly into a session, or a new
-save, always runs the apply once even when a marker from the previous run is
-still fresh. A pause longer than five seconds causes one harmless re-apply.
+(`logs/SBR_state_pulse_<participant>_<hash>.txt`), so a save loaded
+directly into a session, or a new save, always runs the apply once even when a
+marker from the previous run is still fresh. A pause longer than five seconds
+causes one harmless re-apply.
 
 ---
 
@@ -584,6 +585,135 @@ This is the reason the registry is central.
   note is empty, so an owner-written explanation survives.
 - **Curated is hand-maintained.** A compatibility leftover belongs in the
   region file's `curated`; the scanner does not add to it or prune it.
+
+---
+
+## Logs and state files (flat final layout)
+
+SBR writes flat files directly in the game's existing `logs/` folder. No
+subfolder is needed or created, because Anno Lua has no folder-creation call.
+If `logs/` cannot be written, the same flat names are used under
+`Documents/Anno 1800/logs` (the fix #15 fallback). Every new SBR file starts
+with uppercase `SBR`; old files started lowercase `sbr`, so the one-time
+migration can never touch a new file.
+
+| Path | What it is |
+|---|---|
+| `logs/SBR.log` | The main log. Append-only: one line per arrival, departure, restore result or error. No size cap, no rotation, and **never read during play**. One header line is written per game launch. |
+| `logs/SBR_debug.log` | Developer diagnostics: the old watch probes and the API dump. **Off by default.** Switched on only while the empty file `logs/SBR_debug.on` exists. Capped at 512 KB with one rotation to `logs/SBR_debug.prev.log`. When off, no debug-log reads or writes happen; the flag file is checked once per game process. |
+| `logs/SBR_state_<what>_<participant>_<hash>.txt` | Machine state: one small rewritten file per save or participant. Never appended. |
+| `logs/SBR_old_<old name>` | Old-layout `logs/sbr*` files renamed once on the first run. Nothing is deleted and nothing here is read back as state. |
+
+### State files
+
+The `<participant>` part is the game company id (`0` for the local player).
+The `<hash>` part is the save fingerprint for snapshots and the build's
+registry digest for the other state files. Every state file is
+`logs/SBR_state_<what>_<participant>_<hash>.txt`.
+
+| File `what` | What it remembers |
+|---|---|
+| `snapshot` | The entry record for one save (`logs/SBR_state_snapshot_<participant>_<save hash>.txt`): every restore item that read unlocked on arrival, the population max-ever line and an optional `pending`/`earned_inside` line. Removed only after it is verified, or archived as `.stale.txt` when proven stale. No count cap. |
+| `snapshot_index` | The newest-touched list that lets Lua find a participant's snapshot files without directory listing. |
+| `restore_marker`, `creative_marker`, `apply_marker` | Run-once stamps carrying a signature and a clock time. A marker older than six hours or with a different signature is ignored. |
+| `pulse` | Last apply pass time plus the per-save trip counter (`now|trip`). A gap over five seconds marks a new game process or a new load. |
+| `entered` | Proof that this trip's Enclave arrival was confirmed (`entered|<session>|<trip>`). |
+| `verify_stamp` | The 10-second clock that bounds next-pass snapshot verification bursts. |
+| `rehide_full_stamp`, `rehide_watch_stamp` | The 60-second full re-hide and 10-second watch-list re-hide clocks. |
+| `cursor` | The log dedupe cursor: one short line per distinct log key with its last write time. |
+| `migrated` | The one-time marker that says old-layout files were already moved to `old/`. |
+| `watch_restore_pre`, `watch_restore_post`, `watch_restore_settle` | Debug-only change hashes for the watch output; written only when `debug.on` exists. |
+
+### Reading `SBR.log`
+
+Every line starts with a UTC time, then `sbr`, then `key=value` fields joined
+by ` | `. The header line is versioned as `format=v1` and carries SBR's
+version, the registry digest, the current session and the participant. It has
+these keys:
+
+| Key | Meaning |
+|---|---|
+| `format` | Log layout version (`v1`). |
+| `script` | Script tag (`sbr`). |
+| `build` | SBR version the script was emitted from. |
+| `sessions` | Number of registered real sessions in this build. |
+| `registry` | Short digest of the merged registry; changes when a session, region or menu item changes. |
+| `session` | Active session as `<guid>(<name>)`, or `<guid>(unregistered)` when unknown. |
+| `participant` | Game participant id and which accessor answered, e.g. `0(get)` or `?(unavailable)`. |
+| `paths` | Live action paths in this build: `event,heartbeat`. |
+
+Every event line carries these keys:
+
+| Key | Meaning |
+|---|---|
+| `session` | Active session at the time of the line. |
+| `branch` | What ran: `apply` (Enclave entry work), `restore` (host restore), `creative` (creative-mode restore), `hide`, `apply` with `via=rehide`/`host_guard`, `verify`, `BAD-FRAGMENT`, or `native_probe`/`native_probe_error` for the Lua event listener. |
+| `via` | How it was reached: `event` (arrival event), `heartbeat` (timer apply backup), `timer` (entry timer), `hide`, `rehide`, `selfcheck`, or `host_guard`. |
+| `trip` | Per-save trip counter. A new trip gets a new number so its line never dedupes against an older trip. |
+| `marker` | Run-once marker state seen by this pass: `present`, `absent` or `none`. |
+| `items` | Number of items this step covers. |
+| `ok` | Number of items that succeeded or were deliberately left alone. |
+| `failed` | Count of core failures (unlock, relock, trigger registration). Housekeeping problems are `note=` only and never count here. |
+| `active_peer` | Session GUID reported for each of the four peer slots `0..3` (`?` if the call failed). Diagnostic only. |
+| `snapshot` | Entry-snapshot outcome: `captured`, `skip_existing`, `skipped_inside_load`, `replaced_stale` on entry; `present`, `none`, `stale`, `foreign` or `deferred` on restore. |
+| `snapshot_count` | Items recorded in a fresh snapshot. |
+| `snapshot_foreign` | `kept` when another save's snapshot was present and deliberately untouched, else `none`. |
+| `saveid` | This save's four-hex-digit save ID read from the invisible save-ID flags. |
+| `verified` | `1` when the save ID or a snapshot verify pass read back complete, else `0`. |
+| `progression`, `forced`, `always`, `tier` | Entry content counts: trigger-gated, forced, entry-baseline, and tier-gated goods. |
+| `left_locked` | Progression items left locked because they have no unlock trigger. |
+| `catchup`, `catchup_src`, `catchup_missing` | Max-ever threshold catch-up results on entry: caught/total, which population source answered, and how many levels did not answer. |
+| `pulse` | `new` when the pulse gap says a new process/load, else `seen`. |
+| `creative` | `true`, `false`, or `unknown` when creative mode could not be read. |
+| `deferred` | `none`, or `creative_unknown` when entry deferred because the mode probe failed. |
+| `rehide` | Count of third-party unlocks relocked on this apply pass (only printed when non-zero). |
+| `recorded`, `unlocked` | Restore replay: items recorded in the snapshot and items handed back. |
+| `fallback` | `1` when restore used the no-snapshot fallback, else `0`. |
+| `skipped` | Never-unlock items deliberately left alone (or, on creative, skipped by that path). |
+| `missing`, `missing_guids` | Verify result: how many written items did not read back unlocked, plus up to ten GUIDs. |
+| `path` | Restore path that ran: `event` or `heartbeat`. |
+| `reason` | Why an early return or path was taken: `event`, `heartbeat`, `marker_valid`, `not_enclave`, `session_disagree` or `session_unconfirmed`. |
+| `transfering` | Session-transfer read: `transfering=true/false`, or `transfering=unavailable`. |
+| `fail=<guid>:<cause>` | One core failure. Up to five are listed, then `...`. |
+| `note=<source>:<text>` | One optional-probe or housekeeping note (fingerprint parts, token inputs, snapshot rejections, housekeeping write problems). Up to five are listed, then `...`. |
+| `event`, `payload`, `prev`, `decision`, `err` | Lua event listener diagnostics: which callback fired, its argument, the previous peer session, the decision it would take (`apply`/`restore`), or the caught error. |
+
+A settled New World writes one `reason=not_enclave` line per trip and then
+nothing while idle: ten minutes of idle timer passes add **0 bytes** to the log.
+
+### Reading `SBR_debug.log`
+
+The debug log is the old watch output plus the one-time API dump, written only
+when `logs/SBR_debug.on` exists. It keeps a block per watch phase:
+`apply:pre`, `apply:post`, `inside`, `restore:pre`, `restore:post` and
+`restore:settle`. Each block header carries `at=` (simulated/real clock),
+`utc=`, `session=`, `mode=`, `participant=`, `registry=` and `build=watch1`.
+Within a block:
+
+| Key | Meaning |
+|---|---|
+| `item=<Name> (<GUID>)` | One watched building or item. |
+| `unlocked=`, `trigger=`, `in_hide_set=` | Whether it reads unlocked, its unlock trigger id (or `type:value`), and whether it is in the current hide set. |
+| `ITEMS=`, `NEVER_UNLOCK=`, `CONTENT_ITEMS=`, `branch=` | On restore probes: which sets contain the item and the restore branch that will handle it (`direct`, `never`, `outside`, `lookup-error`, `register-trigger`). |
+| `first=`, `second=` | The two trigger-lookup answers for the item. |
+| `level=<Name> (<GUID>)`, `max=`, `current=` | Population level diagnostics: max-ever and current count. |
+| `ornament=`, `pool=` | Read-only menu probe rows (ornament items and AssetPool members). |
+| `call ts.*` lines | The API dump: the type and value of each named getter or property it found. |
+
+### Old files
+
+Before this layout SBR wrote `logs/sbr.log`, `logs/sbr.cursor`,
+`logs/sbr_watch*`, `logs/sbr_apply.*`, `logs/sbr_restore*.restore`,
+`logs/sbr_verify.stamp`, `logs/sbr_rehide_*.stamp`, `logs/sbr_snapshot_*`,
+`logs/sbr_snapshot_index.txt`, `logs/sbr_ts_dump.txt` and
+`logs/sbr_debug.off`. On the first run known old names (and snapshots named
+by the old snapshot index) are renamed to `logs/SBR_old_<old name>` once in
+the same folder, so nothing is lost and no folder is needed; they are never
+read back as state and the new layout starts clean. Old lowercase
+`sbr_snapshot_<participant>_<hash>.txt` files not listed in the old index
+cannot be enumerated by Anno Lua (no directory listing); they are left
+untouched in `logs/`, never read and never collide with the uppercase new
+names.
 
 ---
 
@@ -718,13 +848,16 @@ GUIDs in the committed registry. The apply script also checks each set against
 `EXPECTED_ALWAYS` (23 and 15); a fragment that loaded short logs
 `BAD-FRAGMENT` and refuses to touch anything.
 
-The emitted `sbr.lua` writes one startup line to `logs/sbr.log`:
-`script=sbr | build=0.1.0 | sessions=<n> | registry=<hash> |
-paths=event,heartbeat`. The hash is a
-digest of the merged registry the build was emitted from (the base registry,
-the `configs/regions/*.json` files and every `configs/sessions/*.json`). In
-the current emit it is `6f007e4a` with `sessions=2`; it is
-not a schema version, and it changes whenever the merged registry does.
+The emitted `sbr.lua` writes one header line per game launch to
+`logs/SBR.log`:
+`format=v1 | script=sbr | build=0.1.0 | sessions=<n> | registry=<hash> |
+session=<guid(name)> | participant=<id(source)> | paths=event,heartbeat`.
+The hash is a digest of the merged registry the build was emitted from (the
+base registry, the `configs/regions/*.json` files and every
+`configs/sessions/*.json`). In the current emit it is `ab8396d2` with
+`sessions=2`; it is not a schema version, and it changes whenever the merged
+registry does. See "Logs and state files (final layout)" above for the folder,
+the state files and every log key.
 
 Every state line names the active session, so a test log is readable without
 looking up a GUID. A known session prints `session=180023(Old World)`; a GUID

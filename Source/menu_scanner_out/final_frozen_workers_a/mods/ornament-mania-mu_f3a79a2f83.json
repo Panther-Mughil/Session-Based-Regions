@@ -27472,6 +27472,16 @@
       "unit_id": "Ornament_Mania_MU"
     },
     {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Building/AssociatedRegions",
+      "type": "merge",
+      "unit_id": "Ornament_Mania_MU"
+    },
+    {
       "affected_guids": [
         "6216",
         "8533",

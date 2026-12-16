@@ -1,16 +1,16 @@
 {
   "counts": {
-    "build_hide_set": 836,
-    "categories": 305,
-    "conditional": 73,
-    "contributing_mods": 158,
+    "build_hide_set": 832,
+    "categories": 304,
+    "conditional": 72,
+    "contributing_mods": 157,
     "curated_extras": 1,
-    "entries": 3951,
-    "missing_templates": 42,
-    "mod_leaves": 2766,
+    "entries": 3947,
+    "missing_templates": 39,
+    "mod_leaves": 2763,
     "ornaments": 3115,
     "shared_build_and_ornament": 15,
-    "unnamed": 49,
+    "unnamed": 46,
     "vanilla_leaves": 879
   },
   "display_name": "New World",
@@ -81328,33 +81328,6 @@
       "template": ""
     },
     {
-      "GUID": "1404003215",
-      "category_paths": [
-        [
-          {
-            "GUID": "25000194",
-            "name": "sa construction menu 2 (tier)"
-          },
-          {
-            "GUID": "1500040202",
-            "name": "OW Trading company construction menu NW"
-          },
-          {
-            "GUID": "1404003215",
-            "name": ""
-          }
-        ]
-      ],
-      "conditional": [],
-      "kind": "leaf",
-      "mode": "build",
-      "name": "",
-      "source": [
-        "natoncy_return_to_the_orient_after_other_mods"
-      ],
-      "template": ""
-    },
-    {
       "GUID": "1500010457",
       "category_paths": [
         [
@@ -81422,60 +81395,6 @@
       "name": "",
       "source": [
         "jakob_new_world_cities"
-      ],
-      "template": ""
-    },
-    {
-      "GUID": "1500040200",
-      "category_paths": [
-        [
-          {
-            "GUID": "25000194",
-            "name": "sa construction menu 2 (tier)"
-          },
-          {
-            "GUID": "1500040202",
-            "name": "OW Trading company construction menu NW"
-          },
-          {
-            "GUID": "1500040200",
-            "name": ""
-          }
-        ]
-      ],
-      "conditional": [],
-      "kind": "leaf",
-      "mode": "build",
-      "name": "",
-      "source": [
-        "natoncy_return_to_the_orient_after_other_mods"
-      ],
-      "template": ""
-    },
-    {
-      "GUID": "1500040201",
-      "category_paths": [
-        [
-          {
-            "GUID": "25000194",
-            "name": "sa construction menu 2 (tier)"
-          },
-          {
-            "GUID": "1500040202",
-            "name": "OW Trading company construction menu NW"
-          },
-          {
-            "GUID": "1500040201",
-            "name": ""
-          }
-        ]
-      ],
-      "conditional": [],
-      "kind": "leaf",
-      "mode": "build",
-      "name": "",
-      "source": [
-        "natoncy_return_to_the_orient_after_other_mods"
       ],
       "template": ""
     },
@@ -88175,34 +88094,6 @@
         "natoncy_return_to_the_orient"
       ],
       "template": "ProductionChain"
-    },
-    {
-      "GUID": "1500040202",
-      "category_paths": [
-        [
-          {
-            "GUID": "25000194",
-            "name": "sa construction menu 2 (tier)"
-          },
-          {
-            "GUID": "1500040202",
-            "name": "OW Trading company construction menu NW"
-          }
-        ]
-      ],
-      "conditional": [
-        {
-          "condition": "#new_horizons_session !~/Values/ConstructionCategory/BuildingList/Item[Building='1500040202']",
-          "source": "natoncy_return_to_the_orient_after_other_mods"
-        }
-      ],
-      "kind": "category",
-      "mode": "build",
-      "name": "OW Trading company construction menu NW",
-      "source": [
-        "natoncy_return_to_the_orient_after_other_mods"
-      ],
-      "template": "ConstructionCategory"
     },
     {
       "GUID": "269602",
@@ -117343,7 +117234,6 @@
     "1400200179",
     "1400201001",
     "1400201009",
-    "1404003215",
     "1404005037",
     "1404005047",
     "1404005050",
@@ -117403,9 +117293,6 @@
     "1500011382",
     "1500011567",
     "1500011680",
-    "1500040200",
-    "1500040201",
-    "1500040202",
     "1500300010",
     "1500300071",
     "1500301089",
@@ -117838,12 +117725,9 @@
     "1400200009": "template absent from vanilla asset, or no definition/inheritance metadata was found in the contributing mod XML",
     "1400200016": "template absent from vanilla asset, or no definition/inheritance metadata was found in the contributing mod XML",
     "1400200017": "template absent from vanilla asset, or no definition/inheritance metadata was found in the contributing mod XML",
-    "1404003215": "template absent from vanilla asset, or no definition/inheritance metadata was found in the contributing mod XML",
     "1500010457": "template absent from vanilla asset, or no definition/inheritance metadata was found in the contributing mod XML",
     "1500010458": "template absent from vanilla asset, or no definition/inheritance metadata was found in the contributing mod XML",
     "1500010529": "template absent from vanilla asset, or no definition/inheritance metadata was found in the contributing mod XML",
-    "1500040200": "template absent from vanilla asset, or no definition/inheritance metadata was found in the contributing mod XML",
-    "1500040201": "template absent from vanilla asset, or no definition/inheritance metadata was found in the contributing mod XML",
     "1500302274": "template absent from vanilla asset, or no definition/inheritance metadata was found in the contributing mod XML",
     "1500302373": "template absent from vanilla asset, or no definition/inheritance metadata was found in the contributing mod XML",
     "1500302491": "template absent from vanilla asset, or no definition/inheritance metadata was found in the contributing mod XML",
@@ -117947,12 +117831,9 @@
     "1400200009": "no name in frozen vanilla metadata or contributing unit XML",
     "1400200016": "no name in frozen vanilla metadata or contributing unit XML",
     "1400200017": "no name in frozen vanilla metadata or contributing unit XML",
-    "1404003215": "no name in frozen vanilla metadata or contributing unit XML",
     "1500010457": "no name in frozen vanilla metadata or contributing unit XML",
     "1500010458": "no name in frozen vanilla metadata or contributing unit XML",
     "1500010529": "no name in frozen vanilla metadata or contributing unit XML",
-    "1500040200": "no name in frozen vanilla metadata or contributing unit XML",
-    "1500040201": "no name in frozen vanilla metadata or contributing unit XML",
     "1500302274": "no name in frozen vanilla metadata or contributing unit XML",
     "1500302373": "no name in frozen vanilla metadata or contributing unit XML",
     "1500302491": "no name in frozen vanilla metadata or contributing unit XML",

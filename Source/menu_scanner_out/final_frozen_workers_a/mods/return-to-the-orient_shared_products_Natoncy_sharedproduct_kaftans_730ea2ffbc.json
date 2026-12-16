@@ -4,15 +4,40 @@
     "ornament_regions": {},
     "regions": {}
   },
-  "conditional_changes": [],
-  "content_hash": null,
+  "conditional_changes": [
+    {
+      "affected_guids": [
+        "1404000606"
+      ],
+      "condition": "!//FactoryBase[FactoryOutputs/Item/Product='1404000253']/IsMainFactory[text()='1']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "natoncy_sharedproduct_kaftans"
+    }
+  ],
+  "content_hash": "c6407c472772ff2c56bf3e4589146f5c9a48c979288f7135e84ffa507d3904ea",
   "mod_id": "natoncy_sharedproduct_kaftans",
   "moved_entries": {},
-  "operations": [],
+  "operations": [
+    {
+      "affected_guids": [
+        "1404000606"
+      ],
+      "condition": "!//FactoryBase[FactoryOutputs/Item/Product='1404000253']/IsMainFactory[text()='1']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "natoncy_sharedproduct_kaftans"
+    }
+  ],
   "ornament_regions": {},
-  "outcome": "skipped_inactive_duplicate",
+  "outcome": "applied_no_menu_delta",
   "provenance": {},
-  "reason": "Duplicate ModID is provided by active unit 6129743/[Addon] Return to the Orient/shared_products/Natoncy_sharedproduct_kaftans",
   "regions": {},
   "relpath": "return-to-the-orient/shared_products/Natoncy_sharedproduct_kaftans",
   "removed_entries": {},

@@ -12,7 +12,7 @@
   "ornament_regions": {},
   "outcome": "skipped_inactive_duplicate",
   "provenance": {},
-  "reason": "Duplicate ModID is provided by active unit 5200281/[DLC] White and Cold/[Shared] Neutral IronTower Workforce Slider",
+  "reason": "Duplicate ModID is provided by active unit white-and-cold/[Shared] Neutral IronTower Workforce Slider",
   "regions": {},
   "relpath": "industrial-sites-workshops/[Shared] Neutral IronTower Workforce Slider",
   "removed_entries": {},

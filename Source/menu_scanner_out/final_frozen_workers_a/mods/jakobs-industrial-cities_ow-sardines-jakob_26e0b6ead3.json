@@ -1,19 +1,68 @@
 {
-  "category_paths": {},
+  "category_paths": {
+    "Moderate:1500010122": [
+      [
+        "25000191"
+      ],
+      [
+        "500945"
+      ]
+    ]
+  },
   "changes": {
     "ornament_regions": {},
-    "regions": {}
+    "regions": {
+      "Moderate": {
+        "added": [
+          "1500010122"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
   },
   "conditional_changes": [],
-  "content_hash": null,
+  "content_hash": "087ac6b3645b551b2ad854bb3898df0e6916b30e9ec4e1f46b08bf1bf95fd2a2",
   "mod_id": "ow-sardines-jakob",
   "moved_entries": {},
-  "operations": [],
+  "operations": [
+    {
+      "affected_guids": [
+        "1500010122"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500008']",
+      "type": "addnextsibling",
+      "unit_id": "ow-sardines-jakob"
+    },
+    {
+      "affected_guids": [
+        "1500010122"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Artisan<=900][last()]",
+      "type": "addnextsibling",
+      "unit_id": "ow-sardines-jakob"
+    }
+  ],
   "ornament_regions": {},
-  "outcome": "skipped_inactive_duplicate",
-  "provenance": {},
-  "reason": "Duplicate ModID is provided by active unit 3227009/[Addon] Industrial Cities (Jakob)/ow-sardines-jakob",
-  "regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "1500010122": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Moderate": [
+      "1500010122"
+    ]
+  },
   "relpath": "jakobs-industrial-cities/ow-sardines-jakob",
   "removed_entries": {},
   "source_name": "OW Sardines (Jakob)",

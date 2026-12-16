@@ -54,6 +54,8 @@ class SnapshotTest(unittest.TestCase):
         }
         cls.restore = cls.scripts["restore"]
         cls.apply = cls.scripts["apply"]
+        cls.rhash = re.search(
+            r'local REGISTRY_HASH = "([0-9a-f]+)"', live).group(1)
 
     # ------------------------------------------------------------- static --
 
@@ -196,7 +198,8 @@ class SnapshotTest(unittest.TestCase):
         # Part C: dump enumerates (never calls), calls only the five
         # named getters, and caps at 2 MB. The apply script runs it.
         apply = self.apply
-        self.assertIn("logs/sbr_ts_dump.txt", apply)
+        self.assertNotIn("logs/sbr_ts_dump.txt", apply)
+        self.assertIn("LOG_STATE.debug_write(text)", apply)
         self.assertIn("local DUMP_CAP = 2097152", apply)
         self.assertIn("ts_dump_probe()", apply)
         for getter in ("ts.GetSavegame()", "ts.GetSavegameFetcher()",
@@ -276,22 +279,23 @@ local function run(script,t)
     if script=="apply" then _last_apply_sid = sid end
     assert(loadfile(ROOT.."/sbr_"..script..".lua","t",env))()
 end
+local _dbg = assert(io.open("logs/SBR_debug.on","w")) _dbg:close()
 flags[101274]=true flags[101275]=true flags[101257]=true flags[101258]=true
 sid=180025 run("apply",998)
 flags[101274]=true flags[101275]=true flags[101257]=true flags[101258]=true
 sid=2001202000 run("apply",1000)
 assert(flags[101274]==false, "entry relocked despite probe error")
-local p=io.popen('ls logs/sbr_snapshot_0_*.txt 2>/dev/null')
+local p=io.popen('ls logs/SBR_state_snapshot_0_*.txt 2>/dev/null')
 local first=nil for line in p:lines() do if not line:find("index",1,true) then first=line end end p:close()
 assert(first, "snapshot captured despite probe error")
 local lg=""
-local f=io.open("logs/sbr.log","r") if f then lg=f:read("*a") f:close() end
+local f=io.open("logs/SBR.log","r") if f then lg=f:read("*a") f:close() end
 assert(lg:find("branch=apply",1,true), "sbr log line written")
 local dump=""
-local df=io.open("logs/sbr_ts_dump.txt","r") if df then dump=df:read("*a") df:close() end
+local df=io.open("logs/SBR_debug.log","r") if df then dump=df:read("*a") df:close() end
 assert(dump:find("call ts.GetSavegame%(%)",1,false), "dump ran")
 print("PROBE-ERROR PASS")
-""".replace("ROOT_LUA", repr(str(src)))
+""".replace("ROOT_LUA", repr(str(src)) + "\nlocal RHASH = " + repr(self.rhash))
             result = subprocess.run(
                 ["lua", "-"], input=harness, text=True,
                 capture_output=True, timeout=30, cwd=str(src))
@@ -339,18 +343,18 @@ local function run(script,t)
     assert(loadfile(ROOT.."/sbr_"..script..".lua","t",env))()
 end
 run("restore",2000)
-local f=io.open("logs/sbr_restore.restore","r")
+local f=io.open("logs/SBR_state_restore_marker_0_" .. RHASH .. ".txt","r")
 assert(f, "marker written despite getter failures")
 f:close()
 local lg=""
-local lf=io.open("logs/sbr.log","r") if lf then lg=lf:read("*a") lf:close() end
+local lf=io.open("logs/SBR.log","r") if lf then lg=lf:read("*a") lf:close() end
 assert(lg:find("failed=0",1,true), "failed stays 0: "..lg:sub(1,300))
 assert(lg:find("note=snapshot:fingerprint_company:unavailable",1,true),
     "probe failure logged as note=")
 -- Second arrival pass: marker valid -> silent return, no re-run.
 run("restore",2060)
 print("MARKER PASS")
-""".replace("ROOT_LUA", repr(str(src)))
+""".replace("ROOT_LUA", repr(str(src)) + "\nlocal RHASH = " + repr(self.rhash))
             result = subprocess.run(
                 ["lua", "-"], input=harness, text=True,
                 capture_output=True, timeout=30, cwd=str(src))
@@ -359,7 +363,7 @@ print("MARKER PASS")
 
     @unittest.skipUnless(shutil.which("lua"), "requires Lua")
     def test_watch_log_size_cap(self):
-        # Hotfix §3.4: the watch log never exceeds 2 MB.
+        # Final layout: the opt-in debug log never exceeds 512 KB.
         with tempfile.TemporaryDirectory(
                 dir=str(WORKSPACE_ROOT / "Scratch")) as tmp:
             src = Path(tmp)
@@ -395,16 +399,18 @@ local function run(script,t)
     if script=="apply" then _last_apply_sid = sid end
     assert(loadfile(ROOT.."/sbr_"..script..".lua","t",env))()
 end
--- Seed an over-cap watch log, then drive several apply passes.
-local f=assert(io.open("logs/sbr_watch.log","w"))
-f:write(string.rep("x", 2100000))
+-- Seed an over-cap debug log with debug on, then drive several apply passes.
+local _dbg = assert(io.open("logs/SBR_debug.on","w")) _dbg:close()
+local f=assert(io.open("logs/SBR_debug.log","w"))
+f:write(string.rep("x", 600000))
 f:close()
 for t=1000,1060,10 do run("apply",t) end
-local g=assert(io.open("logs/sbr_watch.log","r"))
+local g=assert(io.open("logs/SBR_debug.log","r"))
 local data=g:read("*a") g:close()
-assert(#data <= 2097152, "watch log capped at 2 MB, got "..#data)
+assert(#data <= 524288, "debug log capped at 512 KB, got "..#data)
+assert(io.open("logs/SBR_debug.prev.log","r"), "one debug rotation kept")
 print("WATCH-CAP PASS")
-""".replace("ROOT_LUA", repr(str(src)))
+""".replace("ROOT_LUA", repr(str(src)) + "\nlocal RHASH = " + repr(self.rhash))
             result = subprocess.run(
                 ["lua", "-"], input=harness, text=True,
                 capture_output=True, timeout=30, cwd=str(src))
@@ -513,7 +519,7 @@ end
 local function snap_path()
     -- The one fingerprinted file for this save (participant 0). The
     -- index file sorts into the glob too; skip it and any .stale twin.
-    local p=io.popen('ls logs/sbr_snapshot_0_*.txt 2>/dev/null')
+    local p=io.popen('ls logs/SBR_state_snapshot_0_*.txt 2>/dev/null')
     if not p then return nil end
     local first=nil
     for line in p:lines() do
@@ -593,7 +599,7 @@ local restored=0
 for g in pairs(captured) do if flags[g]==true then restored=restored+1 end end
 local missing=0
 for g in pairs(captured) do if flags[g]~=true then missing=missing+1 end end
-local log=read_file("logs/sbr.log") or ""
+local log=read_file("logs/SBR.log") or ""
 assert(log:find("snapshot=present",1,true),
     "restore log reports snapshot=present")
 local rec=tonumber(log:match("recorded=(%d+)"))
@@ -634,11 +640,11 @@ local function seed_stale(guid)
     -- this is a snapshot, else from the index line.
     local token=head and head:match("|([^|]*)$")
     if not token or not head:find("^v1|",1,false) then
-        local idxf=assert(io.open("logs/sbr_snapshot_index.txt","r"))
+        local idxf=assert(io.open("logs/SBR_state_snapshot_index_0_" .. RHASH .. ".txt","r"))
         local idxline=idxf:read("*l") idxf:close()
         token = assert(idxline):match("|([^|]*)$")
         -- p may be the index itself; repoint at the live snapshot file.
-        local pp=io.popen('ls logs/sbr_snapshot_0_*.txt 2>/dev/null')
+        local pp=io.popen('ls logs/SBR_state_snapshot_0_*.txt 2>/dev/null')
         if pp then for line in pp:lines() do
             if not line:find("index",1,true) then p=line end
         end pp:close() end
@@ -660,7 +666,7 @@ sid=2001202000
 run("apply",2100)
 local stale=""
 do
-    local p=io.popen('ls logs/*.stale.txt 2>/dev/null')
+    local p=io.popen('ls logs/SBR_state_*.stale.txt 2>/dev/null')
     if p then
         for line in p:lines() do
             local f=io.open(line,"r") if f then stale=stale..f:read("*a") f:close() end
@@ -669,7 +675,7 @@ do
     end
 end
 local fresh=read_file(snap_path() or "") or ""
-local applylog=read_file("logs/sbr.log") or ""
+local applylog=read_file("logs/SBR.log") or ""
 -- Cleanup §2/§3: the seeded leftover goes through next-pass verify
 -- (retry path: its fake GUID never reads unlocked, tries<3 keeps the
 -- file) and the capture branch archives it as replaced_stale. Either
@@ -684,13 +690,13 @@ warm(flags)
 local stale_path2=seed_stale(999002)
 -- Departure with sentinels unlocked (hide set not applied): stale.
 -- Clear the restore marker first (new departure), as the game does.
-os.remove("logs/sbr_restore.restore")
+os.remove("logs/SBR_state_restore_marker_0_" .. RHASH .. ".txt")
 flags[101257]=true flags[101258]=true flags[101274]=true
 sid=180025
 run("restore",3100)
 local stale2=""
 do
-    local p=io.popen('ls logs/*.stale.txt 2>/dev/null')
+    local p=io.popen('ls logs/SBR_state_*.stale.txt 2>/dev/null')
     if p then
         for line in p:lines() do
             local f=io.open(line,"r") if f then stale2=stale2..f:read("*a") f:close() end
@@ -698,7 +704,7 @@ do
         p:close()
     end
 end
-local restlog=read_file("logs/sbr.log") or ""
+local restlog=read_file("logs/SBR.log") or ""
 -- Archived by the stale guard, consumed by verify, or kept for the
 -- next arrival's verify (cleanup §2/§3) -- never replayed as current.
 assert(restlog:find("snapshot=stale",1,true)
@@ -718,7 +724,7 @@ assert(restlog:find("snapshot=stale",1,true)
 assert(restlog:find("fallback=1",1,true)
     or restlog:find("snapshot=deferred",1,true), "fallback taken (or deferred)")
 print("ROUND TRIP PASS: every captured GUID restored; both stale cases")
-""".replace("ROOT_LUA", repr(str(src)))
+""".replace("ROOT_LUA", repr(str(src)) + "\nlocal RHASH = " + repr(self.rhash))
             result = subprocess.run(
                 ["lua", "-"], input=harness, text=True,
                 capture_output=True, timeout=30, cwd=str(src))
@@ -768,7 +774,8 @@ setmetatable(env,{__index=_G})
 local function run(script,t)
     now=t
     if script=="apply" and scripts.entered then
-        local _tk = files["logs/sbr_entered.txt"]
+        local _tk = nil
+        for k,v in pairs(files) do if k:find("SBR_entered_",1,true) then _tk=v end end
         if not (_tk and _tk:find("^entered|",1,false)) then
             pcall(load(scripts.entered,"entered","t",env))
         end
@@ -790,7 +797,7 @@ run("apply",1000)
 -- Entry relocked everything and captured the snapshot first.
 assert(flags[101274]==false and flags[101275]==false and flags[1742100244]==false)
 local snap
-for k,v in pairs(files) do if k:find("^logs/sbr_snapshot_0_") and k:sub(-4)==".txt" and not k:find("%.stale") then snap=v end end
+for k,v in pairs(files) do if k:find("^logs/SBR_state_snapshot_0_") and k:sub(-4)==".txt" and not k:find("%.stale") then snap=v end end
 assert(snap, "snapshot written")
 assert(snap:find("101274",1,true) and snap:find("1742100244",1,true))
 -- Population dropped to 60 while inside; max-ever stays 624.
@@ -810,14 +817,14 @@ assert(flags[1742100244]==true, "Pump back")
 -- the fake returns 0 for it, so it unlocks too. That is the pre-existing
 -- fallback behaviour, not the snapshot path; assert instead that the log
 -- reports fallback=1 and no recorded set was replayed.
-for k in pairs(files) do if k:find("^logs/sbr_snapshot_0_") and k:sub(-4)==".txt" then files[k]=nil end end
-files["logs/sbr_restore.restore"]=nil
+for k in pairs(files) do if k:find("^logs/SBR_state_snapshot_0_") and k:sub(-4)==".txt" then files[k]=nil end end
+for k in pairs(files) do if k:find("SBR_state_restore_marker_0_",1,true) then files[k]=nil end end
 flags[101257]=false flags[101258]=false -- hide still in effect: sentinels locked
 flags[101274]=false flags[101275]=false flags[1742100244]=false
 sid=180025
 run("restore",1300)
 assert(flags[101274]==true and flags[101275]==true, "catch-up at 60/624")
-local log1 = assert(files["logs/sbr.log"])
+local log1 = assert(files["logs/SBR.log"])
 assert(log1:find("fallback=1",1,true), "fallback reported")
 -- (fallback already asserted above)
 """
@@ -863,7 +870,8 @@ setmetatable(env,{__index=_G})
 local function run(script,t)
     now=t
     if script=="apply" and scripts.entered then
-        local _tk = files["logs/sbr_entered.txt"]
+        local _tk = nil
+        for k,v in pairs(files) do if k:find("SBR_entered_",1,true) then _tk=v end end
         if not (_tk and _tk:find("^entered|",1,false)) then
             pcall(load(scripts.entered,"entered","t",env))
         end
@@ -874,7 +882,7 @@ flags[101274]=true
 flags[101257]= SENTINEL_TRUE
 run("apply",5000)
 local has=false
-for k in pairs(files) do if k:find("^logs/sbr_snapshot_0_") and k:sub(-4)==".txt" then has=true end end
+for k in pairs(files) do if k:find("^logs/SBR_state_snapshot_0_") and k:sub(-4)==".txt" then has=true end end
 print("snapshot file:", has)
 print("police after entry:", flags[101274])
 """.replace("SENTINEL_TRUE", sentinel_line)
@@ -949,7 +957,7 @@ local function read_file(p)
 end
 local function list_snaps()
     local out={}
-    local p=io.popen('ls logs/sbr_snapshot_[0-9]*_*.txt 2>/dev/null')
+    local p=io.popen('ls logs/SBR_state_snapshot_[0-9]*_*.txt 2>/dev/null')
     if p then for line in p:lines() do out[#out+1]=line end p:close() end
     return out
 end
@@ -969,7 +977,7 @@ assert(flags[101274]==false, "entry relocked")
 sid=180025
 flags[101257]=false flags[101258]=false -- inside stay: sentinels locked
 run("restore",1100)
-local log=read_file("logs/sbr.log") or ""
+local log=read_file("logs/SBR.log") or ""
 print("snapshot_state:", ((log:match("branch=restore.-snapshot=([%a_]+)") or log:match("snapshot=([%a_]+)")) or "?"))
 print("police:", flags[101274], "fire:", flags[101275], "pump:", flags[1742100244],
       "chapel:", flags[101258], "poncho:", flags[500908])
@@ -978,14 +986,14 @@ print("files_after:", #left)
 """.replace("MAXPOP", "{" + maxpop_lua + "}") \
    .replace("SEED_LUA", repr(seed)) \
    .replace("COMPANY_LUA", repr(company)) \
-   .replace("ROOT_LUA", repr(str(src))) \
+   .replace("ROOT_LUA", repr(str(src)) + "\nlocal RHASH = " + repr(self.rhash)) \
    .replace("WARM", warm)
             result = subprocess.run(
                 ["lua", "-"], input=harness, text=True,
                 capture_output=True, timeout=30, cwd=str(src))
             self.assertEqual(result.returncode, 0, result.stderr)
             self._fp_leftovers = sorted(
-                p.name for p in (src / "logs").glob("sbr_snapshot_*.txt"))
+                p.name for p in (src / "logs").glob("SBR_state_snapshot_*.txt"))
             return result.stdout, "\n".join(self._fp_leftovers)
 
     def test_fingerprint_cases(self):
@@ -1075,14 +1083,14 @@ for n=1,10 do
     sid=2001202000
     run("apply", 5000+n*100)
 end
-local p=io.popen('ls logs/sbr_snapshot_0_*.txt 2>/dev/null')
+local p=io.popen('ls logs/SBR_state_snapshot_0_*.txt 2>/dev/null')
 local names={}
 if p then for line in p:lines() do if not line:find("index",1,true) then names[#names+1]=line end end p:close() end
 print("cap files:", #names)
 -- Fix #5: all 10 captures are inside Marudia (active), so none may be
 -- evicted while active; the cap trims only departed saves.
 assert(#names>=8, "active saves kept, got "..#names)
-""".replace("ROOT_LUA", repr(str(src)))
+""".replace("ROOT_LUA", repr(str(src)) + "\nlocal RHASH = " + repr(self.rhash))
             result = subprocess.run(
                 ["lua", "-"], input=harness, text=True,
                 capture_output=True, timeout=30, cwd=str(src))
@@ -1164,7 +1172,7 @@ local function read_file(p)
     local d=f:read("*a") f:close() return d
 end
 local function snap_path()
-    local p=io.popen('ls logs/sbr_snapshot_0_*.txt 2>/dev/null')
+    local p=io.popen('ls logs/SBR_state_snapshot_0_*.txt 2>/dev/null')
     if not p then return nil end
     local first=nil
     for line in p:lines() do
@@ -1196,7 +1204,7 @@ flags[101257]=false flags[101258]=false flags[101274]=false
 flags[101275]=false flags[1742100244]=false flags[500908]=false
 sid=180025
 run("restore",1100, env)
-local lg1 = read_file("logs/sbr.log") or ""
+local lg1 = read_file("logs/SBR.log") or ""
 assert(lg1:find("snapshot=deferred",1,true),
     "cold first pass defers, never snapshot=none: "..lg1:sub(1,600))
 assert(lg1:find("note=snapshot:snapshot_rejected:cold_restart_unloaded_deferred",1,true),
@@ -1207,12 +1215,12 @@ assert(flags[101274]~=true, "no premature replay on unloaded values")
 -- process, later pass: the save's own file wins.
 maxpop = {[15000003]=500,[15000005]=624,[15000006]=300}
 run("restore",1200, env)
-local lg2 = read_file("logs/sbr.log") or ""
+local lg2 = read_file("logs/SBR.log") or ""
 assert(flags[101274]==true and flags[101275]==true and flags[1742100244]==true,
     "recorded items restored after load")
 assert(lg2:find("snapshot=present",1,true), "restored from own snapshot")
 print("COLD-RESTART PASS")
-""".replace("ROOT_LUA", repr(str(src)))
+""".replace("ROOT_LUA", repr(str(src)) + "\nlocal RHASH = " + repr(self.rhash))
             result = subprocess.run(
                 ["lua", "-"], input=harness, text=True,
                 capture_output=True, timeout=60, cwd=str(src))
@@ -1371,7 +1379,7 @@ local function read_file(p)
     local d=f:read("*a") f:close() return d
 end
 local function snap_path()
-    local p=io.popen('ls logs/sbr_snapshot_0_*.txt 2>/dev/null')
+    local p=io.popen('ls logs/SBR_state_snapshot_0_*.txt 2>/dev/null')
     if not p then return nil end
     local first=nil
     for line in p:lines() do
@@ -1400,7 +1408,7 @@ flags[101257]=false flags[101258]=false flags[101274]=false
 flags[101275]=false flags[1742100244]=false flags[500908]=false
 sid=180025
 run("restore",1100, env)
-local lg = read_file("logs/sbr.log") or ""
+local lg = read_file("logs/SBR.log") or ""
 assert(lg:find("token_inputs:lookup",1,true), "lookup inputs logged: "..lg:sub(1,800))
 assert(lg:find("token_inputs:capture",1,true), "capture inputs logged")
 assert(flags[101274]==true and flags[101275]==true and flags[1742100244]==true,
@@ -1409,7 +1417,7 @@ assert(lg:find("snapshot=present",1,true), "own snapshot replayed")
 assert(not lg:find("snapshot_rejected:token_mismatch",1,true),
     "no token mismatch after re-key")
 print("SEED-CHANGE PASS")
-""".replace("ROOT_LUA", repr(str(src)))
+""".replace("ROOT_LUA", repr(str(src)) + "\nlocal RHASH = " + repr(self.rhash))
             result = subprocess.run(
                 ["lua", "-"], input=harness, text=True,
                 capture_output=True, timeout=60, cwd=str(src))
@@ -1485,21 +1493,21 @@ sid=2001202000
 run("apply",1000)
 -- Net writes land: bits read back next pass under the same draw.
 run("apply",1100)
-local logA = read_file("logs/sbr.log") or ""
+local logA = read_file("logs/SBR.log") or ""
 assert(logA:find("saveid=1234",1,true), "A minted 1234: "..logA:sub(1,200))
 assert(logA:find("verified=0",1,true) or logA:find("verified=1",1,true),
     "A logs a verified state")
-local pA = io.popen('ls logs/sbr_snapshot_0_*.txt 2>/dev/null'):read("*l")
+local pA = io.popen('ls logs/SBR_state_snapshot_0_*.txt 2>/dev/null'):read("*l")
 assert(pA, "A snapshot written")
 -- Save B: same seed/company, draw 0x5678, fresh flags, same dir.
 for k in pairs(flags) do flags[k]=nil end
 DRAW = 0x5678
 enter(2000)
 run("apply",2100)
-local logB = read_file("logs/sbr.log") or ""
+local logB = read_file("logs/SBR.log") or ""
 assert(logB:find("saveid=5678",1,true), "B minted 5678")
 local files = {}
-local pp = io.popen('ls logs/sbr_snapshot_*.txt 2>/dev/null')
+local pp = io.popen('ls logs/SBR_state_snapshot_*.txt 2>/dev/null')
 for line in pp:lines() do files[#files+1]=line end pp:close()
 local n=0 for _,f in ipairs(files) do if not f:find("index",1,true) then n=n+1 end end
 assert(n==2, "two saves, two files, never shared (got "..n..")")
@@ -1508,11 +1516,11 @@ for k in pairs(flags) do flags[k]=nil end
 for i=1,16 do if (0x1234 & (1<<(i-1))) ~= 0 then flags[2001229974+i]=true end end
 sid=2001202000
 run("apply",3000)
-local logA2 = read_file("logs/sbr.log") or ""
+local logA2 = read_file("logs/SBR.log") or ""
 assert(logA2:find("saveid=1234",1,true), "reload re-reads A's ID")
 assert(logA2:find("verified=1",1,true), "reload verifies A's ID")
 print("SAVEID PASS")
-""".replace("ROOT_LUA", repr(str(src)))
+""".replace("ROOT_LUA", repr(str(src)) + "\nlocal RHASH = " + repr(self.rhash))
             result = subprocess.run(
                 ["lua", "-"], input=harness, text=True,
                 capture_output=True, timeout=30, cwd=str(src))
@@ -1581,7 +1589,7 @@ assert(flags[101274]==false and flags[1742004391]~=true, "entry clean")
 flags[1742004391]=true
 run("apply",1030)
 assert(flags[1742004391]==false, "rehide relocked the Ice menu within one pass")
-local log1=read_file("logs/sbr.log") or ""
+local log1=read_file("logs/SBR.log") or ""
 assert(log1:find("rehide=",1,true), "rehide logged when non-zero")
 -- Departure: restore returns recorded + earned_inside. The Ice menu,
 -- earned inside by its own trigger, comes back unlocked.
@@ -1590,7 +1598,7 @@ sid=180025 run("restore",1100)
 assert(flags[101274]==true and flags[1742100244]==true, "snapshot items back")
 assert(flags[1742004391]==true, "Ice menu earned inside, back after departure")
 print("REHIDE PASS")
-""".replace("ROOT_LUA", repr(str(src)))
+""".replace("ROOT_LUA", repr(str(src)) + "\nlocal RHASH = " + repr(self.rhash))
             result = subprocess.run(
                 ["lua", "-"], input=harness, text=True,
                 capture_output=True, timeout=30, cwd=str(src))
@@ -1627,11 +1635,18 @@ print("REHIDE PASS")
                     self.assertIn('note_probe(path, "%s' % stem,
                                   text, (name, stem))
             self.assertIn('note_fail(g, "no progression trigger")', text, name)
-            # No direct os.rename outside portable_replace itself.
+            # No direct os.rename outside portable_replace itself (the
+            # one-time old-file migration is allowed its own rename calls:
+            # it must never overwrite or delete an archived old file).
             body = text.replace(
                 "local r = os.rename(src, dst)", "local r = RENAME_SRC")
             body = body.replace(
                 "local r2 = os.rename(src, dst)", "local r2 = RENAME_SRC2")
+            mstart = body.find("LOG_STATE.migrate_old = function()")
+            if mstart >= 0:
+                mend = body.find("-- One header line per game launch", mstart)
+                if mend > mstart:
+                    body = body[:mstart] + body[mend:]
             self.assertNotIn("os.rename(", body, name)
             # HARD RULE text travels with the latch.
             self.assertIn("HARD RULE", text, name)
@@ -1652,7 +1667,7 @@ print("REHIDE PASS")
         self.assertLess(verify_at, apply.index("rehide_pass(hide_items)"))
         self.assertLess(verify_at, apply.index("SetRelockNet, hide_items[i]"))
         self.assertIn("_vmid_trip", apply)
-        self.assertIn("logs/sbr_verify.stamp", apply)
+        self.assertIn('LOG_STATE.state_path("verify_stamp")', apply)
         self.assertIn("_vdone", apply)
         restore = self.restore
         self.assertLess(restore.index("snapshot_verify_pass("),
@@ -1660,7 +1675,7 @@ print("REHIDE PASS")
         self.assertLess(restore.index("snapshot_verify_pass("),
                         restore.index("SetRelockNet, CONTENT_ITEMS[i]"))
         self.assertIn("verify_done_this_tick", restore)
-        self.assertIn("logs/sbr_verify.stamp", restore)
+        self.assertIn('LOG_STATE.state_path("verify_stamp")', restore)
 
     @unittest.skipUnless(shutil.which("lua"), "requires Lua")
     def test_windows_rename_snapshot_twice_archive_idle(self):
@@ -1725,7 +1740,7 @@ local function read_file(p)
     local d=f:read("*a") f:close() return d
 end
 local function snap_path()
-    local p=io.popen('ls logs/sbr_snapshot_0_*.txt 2>/dev/null')
+    local p=io.popen('ls logs/SBR_state_snapshot_0_*.txt 2>/dev/null')
     if not p then return nil end
     local first=nil
     for line in p:lines() do
@@ -1804,7 +1819,7 @@ run("restore",3000)
 assert(flags[101274]==true and flags[101275]==true
        and flags[1742100244]==true, "owner path: items back after departure")
 local unlocks_one = unlock_calls - unlocks_before
-local log_after_one = read_file("logs/sbr.log") or ""
+local log_after_one = read_file("logs/SBR.log") or ""
 local function count_branch(log, branch)
     -- Working passes only: marker-valid early returns (req 3) log
     -- one line per trip but do no unlock work.
@@ -1821,7 +1836,7 @@ local restores_one = count_branch(log_after_one, "restore")
 assert(unlocks_one > 0, "exactly one working restore ran")
 -- Idle: 300 passes x 2 s = 10 minutes in the New World.
 for t = 3002, 3600, 2 do run("restore", t) end
-local log_idle = read_file("logs/sbr.log") or ""
+local log_idle = read_file("logs/SBR.log") or ""
 assert(count_branch(log_idle, "restore") == restores_one,
     "idle produced exactly one restore (got "..count_branch(log_idle,"restore")
     .." want "..restores_one..")")
@@ -1829,7 +1844,7 @@ local repeated = unlock_calls - unlocks_before - unlocks_one
 assert(repeated == 0, "zero repeated unlocks during idle, got "..repeated)
 assert(flags[101274]==true, "items stay back through the idle")
 print("WINDOWS-RENAME PASS unlocks_one="..unlocks_one.." restores="..restores_one)
-""".replace("ROOT_LUA", repr(str(src)))
+""".replace("ROOT_LUA", repr(str(src)) + "\nlocal RHASH = " + repr(self.rhash))
             result = subprocess.run(
                 ["lua", "-"], input=harness, text=True,
                 capture_output=True, timeout=60, cwd=str(src))
@@ -1895,7 +1910,7 @@ end
 -- The core pass must still latch: snapshot failures are note= only.
 local real_open = io.open
 local function guarded_open(p, m)
-    if type(p) == "string" and p:find("sbr_snapshot_", 1, true)
+    if type(p) == "string" and p:find("SBR_state_snapshot_", 1, true)
             and not p:find("index", 1, true) then
         return nil, "snapshot write denied (test)"
     end
@@ -1903,10 +1918,10 @@ local function guarded_open(p, m)
 end
 env.io = setmetatable({open=guarded_open, popen=io.popen}, {__index=io})
 run("restore",2000)
-local f = io.open("logs/sbr_restore.restore","r")
+local f = io.open("logs/SBR_state_restore_marker_0_" .. RHASH .. ".txt","r")
 assert(f, "marker latched despite housekeeping snapshot failures")
 f:close()
-local lg = read_file("logs/sbr.log") or ""
+local lg = read_file("logs/SBR.log") or ""
 assert(lg:find("failed=0",1,true), "housekeeping never enters failed=: "..lg:sub(1,400))
 assert(lg:find("note=snapshot:fingerprint_company:unavailable",1,true),
     "fingerprint failure is note=")
@@ -1916,22 +1931,266 @@ assert(not lg:find("fail=logs/sbr_snapshot",1,true),
     "no snapshot fail= anywhere: "..lg:sub(1,400))
 -- Control: a REAL relock API failure still holds the latch.
 env.io = setmetatable({open=real_open, popen=io.popen}, {__index=io})
-os.remove("logs/sbr_restore.restore")
+os.remove("logs/SBR_state_restore_marker_0_" .. RHASH .. ".txt")
 relock_broken = true
 run("restore",2100)
 relock_broken = false
-local f2 = io.open("logs/sbr_restore.restore","r")
-local lg2 = read_file("logs/sbr.log") or ""
+local f2 = io.open("logs/SBR_state_restore_marker_0_" .. RHASH .. ".txt","r")
+local lg2 = read_file("logs/SBR.log") or ""
 assert(not f2, "genuine relock failure holds the marker (control)")
 if f2 then f2:close() end
 assert(lg2:find("failed=",1,true), "control pass logged its failure count")
 print("MARKER-LATCH PASS")
-""".replace("ROOT_LUA", repr(str(src)))
+""".replace("ROOT_LUA", repr(str(src)) + "\nlocal RHASH = " + repr(self.rhash))
             result = subprocess.run(
                 ["lua", "-"], input=harness, text=True,
                 capture_output=True, timeout=30, cwd=str(src))
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertIn("MARKER-LATCH PASS", result.stdout)
+
+    # ------------------------------------------------ final logging layout --
+
+    def test_sbr_log_is_never_read_and_debug_off_does_no_debug_io(self):
+        # Brief 2026-12-15T000000 / Release 2026-12-16: the main log is
+        # append-only and never read during play; debug is off by default and
+        # costs zero debug-log reads/writes (the flag probe is cached once per
+        # process).
+        for name, text in self.scripts.items():
+            self.assertNotRegex(text, r'io\.open\(\s*LOGFILE\s*,\s*["\']r')
+            self.assertNotRegex(text, r'io_open_any\(\s*LOGFILE')
+            self.assertNotRegex(text, r'LOGFILE[^\n]*["\']r["\']')
+            self.assertNotIn('SBR.log", "r"', text, name)
+            self.assertNotIn("SBR.log','r'", text, name)
+            self.assertIn("LOG_STATE.log_write", text, name)
+            self.assertIn('LOG_STATE.dir .. "/SBR.log"', text, name)
+            self.assertIn("LOG_STATE.debug_write", text, name)
+        with tempfile.TemporaryDirectory(
+                dir=str(WORKSPACE_ROOT / "Scratch")) as tmp:
+            src = Path(tmp)
+            (src / "logs").mkdir(parents=True, exist_ok=True)
+            for name, text in self.scripts.items():
+                (src / f"sbr_{name}.lua").write_text(text, encoding="utf-8")
+            harness = r"""
+local flags = {}
+local sid, now, creative = 180025, 1000, false
+local reads, debug_io, flag_reads = 0, 0, 0
+local real_open = io.open
+io.open = function(p, m)
+    if type(p) == "string" then
+        if p:match("SBR%.log$") and m and m:find("r", 1, true) then
+            reads = reads + 1
+        end
+        if (p:find("SBR_debug", 1, true) or p:find("SBR_state_watch_", 1, true))
+                and not p:find("SBR_probe", 1, true)
+                and not p:find("SBR_debug.on", 1, true) then
+            debug_io = debug_io + 1
+        end
+        if p:find("logs/SBR_debug.on", 1, true)
+                and m and m:find("r", 1, true) then
+            flag_reads = flag_reads + 1
+        end
+    end
+    return real_open(p, m)
+end
+local env = {
+    io = io, os = {time=function() return now end, date=function() return "mock" end,
+        remove=os.remove, rename=os.rename, getenv=os.getenv},
+    event = { OnSessionEnter = {}, OnSessionLoad = {}, OnSessionLoaded = {} },
+    session = { getSessionGUID = function() return sid end },
+    ts = {
+        MetaGameManager = { GetActiveSessionGUIDOfPeerInt = function(i)
+            if i == 0 then return sid end return 0 end },
+        Participants = { GetGetCurrentParticipantID = function() return 0 end },
+        GameSetup = { GetIsCreativeMode = function() return creative end,
+            GetRandomSeed = function() return 111 end,
+            GetCompanyName = function() return "AlphaCo" end },
+        Economy = { GetMaxReachedPopulationCount = function() return 624 end,
+            GetPopulationCount = function() return 60 end },
+        ToolOneDataHelper = { GetUnlockTriggerForAsset = function() return 0 end },
+        Conditions = { RegisterTriggerForCurrentParticipant = function() end },
+        Unlock = { SetUnlockNet = function(g) flags[g]=true end,
+            SetRelockNet = function(g) flags[g]=false end,
+            GetIsUnlocked = function(g) return flags[g] end }}}
+setmetatable(env, { __index = _G })
+local ROOT = ROOT_LUA
+local function run(t)
+    now = t
+    assert(loadfile(ROOT .. "/sbr_apply.lua", "t", env))()
+end
+flags[101274]=true flags[101275]=true flags[1742100244]=true
+flags[101258]=true flags[500908]=true flags[101257]=true
+run(1000)
+for _, cb in ipairs(env.event.OnSessionEnter) do cb(nil) end
+for i = 1, 20 do run(1000 + i * 2) end
+io.open = real_open
+print("reads", reads, "debug_io", debug_io, "flag_reads", flag_reads)
+""".replace("ROOT_LUA", repr(str(src)) + "\nlocal RHASH = " + repr(self.rhash))
+            result = subprocess.run(
+                ["lua", "-"], input=harness, text=True,
+                capture_output=True, timeout=30, cwd=str(src))
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertRegex(result.stdout, r"reads\s+0\b")
+            self.assertRegex(result.stdout, r"debug_io\s+0\b")
+            self.assertRegex(result.stdout, r"flag_reads\s+[01]\b")
+            self.assertFalse((src / "logs" / "SBR_debug.log").exists())
+
+    def test_idle_new_world_ten_minutes_writes_zero_bytes(self):
+        # 300 two-second passes in the New World after the arrival settles:
+        # the main log and debug log grow by 0 bytes.
+        with tempfile.TemporaryDirectory(
+                dir=str(WORKSPACE_ROOT / "Scratch")) as tmp:
+            src = Path(tmp)
+            (src / "logs").mkdir(parents=True, exist_ok=True)
+            for name, text in self.scripts.items():
+                (src / f"sbr_{name}.lua").write_text(text, encoding="utf-8")
+            harness = r"""
+local flags = {}
+local sid, now, creative = 180025, 1000, false
+local env = {
+    io = io, os = {time=function() return now end, date=function() return "mock" end,
+        remove=os.remove, rename=os.rename, getenv=os.getenv},
+    event = { OnSessionEnter = {}, OnSessionLoad = {}, OnSessionLoaded = {} },
+    session = { getSessionGUID = function() return sid end },
+    ts = {
+        MetaGameManager = { GetActiveSessionGUIDOfPeerInt = function(i)
+            if i == 0 then return sid end return 0 end },
+        Participants = { GetGetCurrentParticipantID = function() return 0 end },
+        GameSetup = { GetIsCreativeMode = function() return creative end,
+            GetRandomSeed = function() return 111 end,
+            GetCompanyName = function() return "AlphaCo" end },
+        Economy = { GetMaxReachedPopulationCount = function() return 624 end,
+            GetPopulationCount = function() return 60 end },
+        ToolOneDataHelper = { GetUnlockTriggerForAsset = function() return 0 end },
+        Conditions = { RegisterTriggerForCurrentParticipant = function() end },
+        Unlock = { SetUnlockNet = function(g) flags[g]=true end,
+            SetRelockNet = function(g) flags[g]=false end,
+            GetIsUnlocked = function(g) return flags[g] end }}}
+setmetatable(env, { __index = _G })
+local ROOT = ROOT_LUA
+local function bytes_of(p)
+    local f = io.open(p, "r")
+    if not f then return 0 end
+    local d = f:read("*a") f:close()
+    return d and #d or 0
+end
+local function total()
+    return bytes_of("logs/SBR.log") + bytes_of("logs/SBR_debug.log")
+end
+local function run(t)
+    now = t
+    assert(loadfile(ROOT .. "/sbr_apply.lua", "t", env))()
+end
+flags[101274]=true flags[101275]=true flags[1742100244]=true
+flags[101258]=true flags[500908]=true flags[101257]=true
+run(1000)
+for _, cb in ipairs(env.event.OnSessionEnter) do cb(nil) end
+-- settle: one heartbeat no-op line per trip, then quiet
+for i = 1, 4 do run(1000 + i * 2) end
+local before = total()
+for i = 1, 300 do run(1010 + i * 2) end
+local after = total()
+print("idle_growth", after - before, "log_bytes", bytes_of("logs/SBR.log"))
+assert(after - before == 0, "idle growth " .. (after - before))
+""".replace("ROOT_LUA", repr(str(src)) + "\nlocal RHASH = " + repr(self.rhash))
+            result = subprocess.run(
+                ["lua", "-"], input=harness, text=True,
+                capture_output=True, timeout=60, cwd=str(src))
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertRegex(result.stdout, r"idle_growth\s+0\b")
+
+    def test_old_logs_moved_to_old_folder_once_and_never_read_as_state(self):
+        # Release 2026-12-16: on first run old logs/sbr* files move into
+        # logs/SBR_old_<name> once, are never deleted, and are never read back
+        # as state (an old restore marker/snapshot does not short-circuit a run).
+        with tempfile.TemporaryDirectory(
+                dir=str(WORKSPACE_ROOT / "Scratch")) as tmp:
+            src = Path(tmp)
+            (src / "logs").mkdir(parents=True, exist_ok=True)
+            old_log = "OLDLOG\n"
+            old_marker = "v2|sbr_restore|1108|9999999999\n"
+            old_index = "0|deadbeef|1\n"
+            old_snap = ("v1|0|oldreg|2001202000|1|1|deadbeef\n"
+                        "tries=0\nfp=\n101274\n")
+            (src / "logs" / "sbr.log").write_text(old_log, encoding="utf-8")
+            (src / "logs" / "sbr_restore.restore").write_text(
+                old_marker, encoding="utf-8")
+            (src / "logs" / "sbr_snapshot_index.txt").write_text(
+                old_index, encoding="utf-8")
+            (src / "logs" / "sbr_snapshot_0_deadbeef.txt").write_text(
+                old_snap, encoding="utf-8")
+            (src / "logs" / "sbr_debug.off").write_text("", encoding="utf-8")
+            for name, text in self.scripts.items():
+                (src / f"sbr_{name}.lua").write_text(text, encoding="utf-8")
+            harness = r"""
+local flags = {}
+local sid, now, creative = 180025, 1000, false
+local env = {
+    io = io, os = {time=function() return now end, date=function() return "mock" end,
+        remove=os.remove, rename=os.rename, getenv=os.getenv},
+    event = { OnSessionEnter = {}, OnSessionLoad = {}, OnSessionLoaded = {} },
+    session = { getSessionGUID = function() return sid end },
+    ts = {
+        MetaGameManager = { GetActiveSessionGUIDOfPeerInt = function(i)
+            if i == 0 then return sid end return 0 end },
+        Participants = { GetGetCurrentParticipantID = function() return 0 end },
+        GameSetup = { GetIsCreativeMode = function() return creative end,
+            GetRandomSeed = function() return 111 end,
+            GetCompanyName = function() return "AlphaCo" end },
+        Economy = { GetMaxReachedPopulationCount = function() return 624 end,
+            GetPopulationCount = function() return 60 end },
+        ToolOneDataHelper = { GetUnlockTriggerForAsset = function() return 0 end },
+        Conditions = { RegisterTriggerForCurrentParticipant = function() end },
+        Unlock = { SetUnlockNet = function(g) flags[g]=true end,
+            SetRelockNet = function(g) flags[g]=false end,
+            GetIsUnlocked = function(g) return flags[g] end }}}
+setmetatable(env, { __index = _G })
+local ROOT = ROOT_LUA
+local function read_file(p)
+    local f = io.open(p, "r") if not f then return nil end
+    local d = f:read("*a") f:close() return d
+end
+local function run(t)
+    now = t
+    assert(loadfile(ROOT .. "/sbr_apply.lua", "t", env))()
+end
+flags[101274]=true flags[101275]=true flags[1742100244]=true
+flags[101258]=true flags[500908]=true flags[101257]=true
+run(1000)
+for _, cb in ipairs(env.event.OnSessionEnter) do cb(nil) end
+local moved_log = read_file("logs/SBR_old_sbr.log")
+assert(moved_log == "OLDLOG\n", "old log moved intact, never deleted")
+assert(read_file("logs/sbr.log") == nil, "old log name gone")
+assert(read_file("logs/SBR_old_sbr_restore.restore") ==
+    "v2|sbr_restore|1108|9999999999\n", "old marker archived")
+assert(read_file("logs/SBR_old_sbr_snapshot_0_deadbeef.txt") ==
+    "v1|0|oldreg|2001202000|1|1|deadbeef\ntries=0\nfp=\n101274\n",
+    "old snapshot archived")
+assert(read_file("logs/SBR_old_sbr_snapshot_index.txt") == "0|deadbeef|1\n",
+    "old index archived")
+local newlog = read_file("logs/SBR.log") or ""
+assert(not newlog:find("OLDLOG", 1, true), "old log not read back into new log")
+assert(newlog:find("branch=restore", 1, true),
+    "old marker never read as state: restore ran")
+assert(not newlog:find("reason=marker_valid", 1, true),
+    "old marker did not short-circuit the restore")
+assert(newlog:find("snapshot=none", 1, true),
+    "old snapshot never adopted as state")
+-- First-run migration marker exists; a later old file is not moved again.
+local mig = "logs/SBR_state_migrated_0_" .. RHASH .. ".txt"
+assert(io.open(mig, "r"), "migration marker written")
+local f = io.open("logs/sbr_verify.stamp", "w") f:write("x") f:close()
+_G.__sbr_migrated = nil
+run(1010)
+assert(io.open("logs/sbr_verify.stamp", "r"), "migration runs once")
+assert(not io.open("logs/SBR_old_sbr_verify.stamp", "r"),
+    "second run did not move the later old file")
+print("MIGRATION PASS")
+""".replace("ROOT_LUA", repr(str(src)) + "\nlocal RHASH = " + repr(self.rhash))
+            result = subprocess.run(
+                ["lua", "-"], input=harness, text=True,
+                capture_output=True, timeout=30, cwd=str(src))
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn("MIGRATION PASS", result.stdout)
 
 
 if __name__ == "__main__":

@@ -1,19 +1,1095 @@
 {
-  "category_paths": {},
+  "category_paths": {
+    "Colony01:1742102000": [
+      [
+        "1742102039"
+      ],
+      [
+        "500149"
+      ]
+    ],
+    "Colony01:1742102002": [
+      [
+        "1742102039"
+      ],
+      [
+        "500149"
+      ]
+    ],
+    "Colony01:1742102037": [
+      [
+        "1742102039"
+      ],
+      [
+        "500149"
+      ]
+    ],
+    "Colony01:1742102039": [],
+    "Colony01:1742102047": [
+      [
+        "1742102039"
+      ],
+      [
+        "500137"
+      ]
+    ],
+    "Colony01:1742102052": [
+      [
+        "1742102039"
+      ],
+      [
+        "500149"
+      ]
+    ],
+    "Colony01:1742102054": [
+      [
+        "1742102039"
+      ],
+      [
+        "500149"
+      ]
+    ],
+    "Colony01:1742102056": [
+      [
+        "1742102039"
+      ],
+      [
+        "500149"
+      ]
+    ],
+    "Colony01:1742102060": [
+      [
+        "1742102039"
+      ],
+      [
+        "500149"
+      ]
+    ],
+    "Colony01:1742102064": [
+      [
+        "1742102039"
+      ],
+      [
+        "500149"
+      ]
+    ],
+    "Colony01:1742102080": [
+      [
+        "1742102039"
+      ],
+      [
+        "500149"
+      ]
+    ],
+    "Colony01:1742102082": [
+      [
+        "1742102039"
+      ],
+      [
+        "500950"
+      ]
+    ],
+    "Colony01:1742102084": [
+      [
+        "1742102039",
+        "1742102090"
+      ]
+    ],
+    "Colony01:1742102086": [
+      [
+        "1742102039",
+        "1742102090"
+      ]
+    ],
+    "Colony01:1742102088": [
+      [
+        "1742102039",
+        "1742102090"
+      ]
+    ],
+    "Colony01:1742102090": [],
+    "Colony01:1742102101": [
+      [
+        "1742102039",
+        "1742102090"
+      ]
+    ],
+    "Colony01:1742102103": [
+      [
+        "1742102039",
+        "1742102090"
+      ]
+    ],
+    "Colony01:1742102105": [
+      [
+        "1742102039",
+        "1742102090"
+      ]
+    ],
+    "Colony01:1742102107": [
+      [
+        "1742102039",
+        "1742102090"
+      ]
+    ],
+    "Colony01:1742102116": [
+      [
+        "1742102039",
+        "1742102090"
+      ]
+    ],
+    "Colony01:1742102118": [
+      [
+        "1742102039"
+      ],
+      [
+        "500149"
+      ]
+    ],
+    "Colony01:1742102120": [
+      [
+        "1742102039"
+      ],
+      [
+        "500149"
+      ]
+    ],
+    "Colony01:1742102122": [
+      [
+        "1742102039"
+      ],
+      [
+        "500149"
+      ]
+    ],
+    "Colony01:1742102126": [
+      [
+        "1742102039",
+        "1742102090"
+      ]
+    ]
+  },
   "changes": {
     "ornament_regions": {},
-    "regions": {}
+    "regions": {
+      "Colony01": {
+        "added": [
+          "1742102000",
+          "1742102002",
+          "1742102037",
+          "1742102047",
+          "1742102052",
+          "1742102054",
+          "1742102056",
+          "1742102060",
+          "1742102064",
+          "1742102080",
+          "1742102082",
+          "1742102084",
+          "1742102086",
+          "1742102088",
+          "1742102101",
+          "1742102103",
+          "1742102105",
+          "1742102107",
+          "1742102116",
+          "1742102118",
+          "1742102120",
+          "1742102122",
+          "1742102126"
+        ],
+        "categories_attached": [
+          "1742102039",
+          "1742102090"
+        ],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
   },
-  "conditional_changes": [],
-  "content_hash": null,
+  "conditional_changes": [
+    {
+      "affected_guids": [],
+      "condition": "!#military_attention !#Shared_SilverCoins_Tisogno #Dockland_Trading_Currency",
+      "conditional": true,
+      "file": "data/hier0nimus/compatibility/assets.include.xml",
+      "matches": 1,
+      "path": "Values/ModuleOwner/ConstructionOptions",
+      "type": "add",
+      "unit_id": "military_attention_pirates"
+    },
+    {
+      "affected_guids": [
+        "1742102054"
+      ],
+      "condition": "!#military_attention !#Shared_SilverCoins_Tisogno #Dockland_Trading_Currency",
+      "conditional": true,
+      "file": "data/hier0nimus/compatibility/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_pirates"
+    },
+    {
+      "affected_guids": [
+        "1742102054"
+      ],
+      "condition": "!#military_attention !#Shared_SilverCoins_Tisogno #Dockland_Trading_Currency",
+      "conditional": true,
+      "file": "data/hier0nimus/compatibility/assets.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1742102052']",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_pirates"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#military_attention #Shared_SilverCoins_Tisogno",
+      "conditional": true,
+      "file": "data/hier0nimus/compatibility/assets.include.xml",
+      "matches": 1,
+      "path": "Values/ModuleOwner/ConstructionOptions",
+      "type": "add",
+      "unit_id": "military_attention_pirates"
+    },
+    {
+      "affected_guids": [
+        "1742102054"
+      ],
+      "condition": "!#military_attention #Shared_SilverCoins_Tisogno",
+      "conditional": true,
+      "file": "data/hier0nimus/compatibility/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_pirates"
+    },
+    {
+      "affected_guids": [
+        "1742102054"
+      ],
+      "condition": "!#military_attention #Shared_SilverCoins_Tisogno",
+      "conditional": true,
+      "file": "data/hier0nimus/compatibility/assets.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1742102052']",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_pirates"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#military_attention",
+      "conditional": true,
+      "file": "data/hier0nimus/compatibility/assets.include.xml",
+      "matches": 1,
+      "path": "Values/ModuleOwner/ConstructionOptions",
+      "type": "add",
+      "unit_id": "military_attention_pirates"
+    },
+    {
+      "affected_guids": [
+        "1742102054"
+      ],
+      "condition": "#military_attention",
+      "conditional": true,
+      "file": "data/hier0nimus/compatibility/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_pirates"
+    },
+    {
+      "affected_guids": [
+        "1742102054"
+      ],
+      "condition": "#military_attention",
+      "conditional": true,
+      "file": "data/hier0nimus/compatibility/assets.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1742102052']",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_pirates"
+    },
+    {
+      "affected_guids": [
+        "1742102103"
+      ],
+      "condition": "#military_attention",
+      "conditional": true,
+      "file": "data/hier0nimus/compatibility/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1742102101']",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_pirates"
+    }
+  ],
+  "content_hash": "4fb593426f5d609b32d61a4e661447881ebe0c9adc3299cc29c4cd345e0b1284",
   "mod_id": "military_attention_pirates",
   "moved_entries": {},
-  "operations": [],
+  "operations": [
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/effects/assets.include.xml",
+      "matches": 3,
+      "path": "/Values/",
+      "type": "merge",
+      "unit_id": "military_attention_pirates"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/effects/assets.include.xml",
+      "matches": 2,
+      "path": "/Values/",
+      "type": "merge",
+      "unit_id": "military_attention_pirates"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/effects/assets.include.xml",
+      "matches": 2,
+      "path": "/Values/",
+      "type": "merge",
+      "unit_id": "military_attention_pirates"
+    },
+    {
+      "affected_guids": [
+        "1742102000"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/buildings/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_pirates"
+    },
+    {
+      "affected_guids": [
+        "1742102002"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/buildings/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_pirates"
+    },
+    {
+      "affected_guids": [
+        "1742102047"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/buildings/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_pirates"
+    },
+    {
+      "affected_guids": [
+        "1742102060"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/buildings/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_pirates"
+    },
+    {
+      "affected_guids": [
+        "1742102052"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/buildings/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_pirates"
+    },
+    {
+      "affected_guids": [
+        "1742102056"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/buildings/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_pirates"
+    },
+    {
+      "affected_guids": [
+        "1742102064"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/buildings/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_pirates"
+    },
+    {
+      "affected_guids": [
+        "1742102037"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/buildings/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_pirates"
+    },
+    {
+      "affected_guids": [
+        "1742102080"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/buildings/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_pirates"
+    },
+    {
+      "affected_guids": [
+        "1742102082"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/buildings/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_pirates"
+    },
+    {
+      "affected_guids": [
+        "1742102118"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/buildings/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_pirates"
+    },
+    {
+      "affected_guids": [
+        "1742102120"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/buildings/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_pirates"
+    },
+    {
+      "affected_guids": [
+        "1742102122"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/buildings/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_pirates"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/ships/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/",
+      "type": "merge",
+      "unit_id": "military_attention_pirates"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/ships/assets.include.xml",
+      "matches": 2,
+      "path": "/Values/",
+      "type": "merge",
+      "unit_id": "military_attention_pirates"
+    },
+    {
+      "affected_guids": [
+        "1742102028"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/ships/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_pirates"
+    },
+    {
+      "affected_guids": [
+        "1742102164"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/ships/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_pirates"
+    },
+    {
+      "affected_guids": [
+        "1742102029"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/ships/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_pirates"
+    },
+    {
+      "affected_guids": [
+        "1742102030"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/ships/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_pirates"
+    },
+    {
+      "affected_guids": [
+        "1742102032"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/ships/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_pirates"
+    },
+    {
+      "affected_guids": [
+        "1742102154"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/ships/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_pirates"
+    },
+    {
+      "affected_guids": [
+        "1742102031"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/ships/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_pirates"
+    },
+    {
+      "affected_guids": [
+        "1742102076"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/ships/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_pirates"
+    },
+    {
+      "affected_guids": [
+        "1742102153"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/ships/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_pirates"
+    },
+    {
+      "affected_guids": [
+        "1742102034"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/ships/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_pirates"
+    },
+    {
+      "affected_guids": [
+        "1742102155"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/ships/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_pirates"
+    },
+    {
+      "affected_guids": [
+        "1742102033"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/ships/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_pirates"
+    },
+    {
+      "affected_guids": [
+        "1742102156"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/ships/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_pirates"
+    },
+    {
+      "affected_guids": [
+        "1742102077"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/ships/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_pirates"
+    },
+    {
+      "affected_guids": [
+        "1742102157"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/ships/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_pirates"
+    },
+    {
+      "affected_guids": [
+        "1742102149"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/ships/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_pirates"
+    },
+    {
+      "affected_guids": [
+        "1742102158"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/ships/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_pirates"
+    },
+    {
+      "affected_guids": [
+        "1742102150"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/ships/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_pirates"
+    },
+    {
+      "affected_guids": [
+        "1742102159"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/ships/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_pirates"
+    },
+    {
+      "affected_guids": [
+        "1742102139"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/ships/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_pirates"
+    },
+    {
+      "affected_guids": [
+        "1742102140"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/ships/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_pirates"
+    },
+    {
+      "affected_guids": [
+        "1742102098"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/airships/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_pirates"
+    },
+    {
+      "affected_guids": [
+        "1742102165"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/airships/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_pirates"
+    },
+    {
+      "affected_guids": [
+        "1742102099"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/airships/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_pirates"
+    },
+    {
+      "affected_guids": [
+        "1742102000",
+        "1742102002",
+        "1742102037",
+        "1742102039",
+        "1742102047",
+        "1742102052",
+        "1742102056",
+        "1742102060",
+        "1742102064",
+        "1742102080",
+        "1742102082",
+        "1742102090",
+        "1742102118",
+        "1742102120",
+        "1742102122"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/construction-menu/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_pirates"
+    },
+    {
+      "affected_guids": [
+        "1742102039"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/construction-menu/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionMenu/RegionMenu/Colony01/CategoryMode/Tier/Categories/",
+      "type": "add",
+      "unit_id": "military_attention_pirates"
+    },
+    {
+      "affected_guids": [
+        "1742102047"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/construction-menu/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='101254']",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_pirates"
+    },
+    {
+      "affected_guids": [
+        "1742102082",
+        "1742102090"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/construction-menu/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='101311']",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_pirates"
+    },
+    {
+      "affected_guids": [
+        "1742102000",
+        "1742102002",
+        "1742102037",
+        "1742102052",
+        "1742102056",
+        "1742102060",
+        "1742102064",
+        "1742102080",
+        "1742102118",
+        "1742102120",
+        "1742102122"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/construction-menu/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/",
+      "type": "add",
+      "unit_id": "military_attention_pirates"
+    },
+    {
+      "affected_guids": [
+        "1742102084",
+        "1742102086",
+        "1742102088",
+        "1742102090",
+        "1742102101",
+        "1742102105",
+        "1742102107",
+        "1742102116",
+        "1742102126"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/construction-menu/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_pirates"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#military_attention !#Shared_SilverCoins_Tisogno #Dockland_Trading_Currency",
+      "conditional": true,
+      "file": "data/hier0nimus/compatibility/assets.include.xml",
+      "matches": 1,
+      "path": "Values/ModuleOwner/ConstructionOptions",
+      "type": "add",
+      "unit_id": "military_attention_pirates"
+    },
+    {
+      "affected_guids": [
+        "1742102054"
+      ],
+      "condition": "!#military_attention !#Shared_SilverCoins_Tisogno #Dockland_Trading_Currency",
+      "conditional": true,
+      "file": "data/hier0nimus/compatibility/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_pirates"
+    },
+    {
+      "affected_guids": [
+        "1742102054"
+      ],
+      "condition": "!#military_attention !#Shared_SilverCoins_Tisogno #Dockland_Trading_Currency",
+      "conditional": true,
+      "file": "data/hier0nimus/compatibility/assets.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1742102052']",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_pirates"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#military_attention #Shared_SilverCoins_Tisogno",
+      "conditional": true,
+      "file": "data/hier0nimus/compatibility/assets.include.xml",
+      "matches": 1,
+      "path": "Values/ModuleOwner/ConstructionOptions",
+      "type": "add",
+      "unit_id": "military_attention_pirates"
+    },
+    {
+      "affected_guids": [
+        "1742102054"
+      ],
+      "condition": "!#military_attention #Shared_SilverCoins_Tisogno",
+      "conditional": true,
+      "file": "data/hier0nimus/compatibility/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_pirates"
+    },
+    {
+      "affected_guids": [
+        "1742102054"
+      ],
+      "condition": "!#military_attention #Shared_SilverCoins_Tisogno",
+      "conditional": true,
+      "file": "data/hier0nimus/compatibility/assets.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1742102052']",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_pirates"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#military_attention",
+      "conditional": true,
+      "file": "data/hier0nimus/compatibility/assets.include.xml",
+      "matches": 1,
+      "path": "Values/ModuleOwner/ConstructionOptions",
+      "type": "add",
+      "unit_id": "military_attention_pirates"
+    },
+    {
+      "affected_guids": [
+        "1742102054"
+      ],
+      "condition": "#military_attention",
+      "conditional": true,
+      "file": "data/hier0nimus/compatibility/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_pirates"
+    },
+    {
+      "affected_guids": [
+        "1742102054"
+      ],
+      "condition": "#military_attention",
+      "conditional": true,
+      "file": "data/hier0nimus/compatibility/assets.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1742102052']",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_pirates"
+    },
+    {
+      "affected_guids": [
+        "1742102103"
+      ],
+      "condition": "#military_attention",
+      "conditional": true,
+      "file": "data/hier0nimus/compatibility/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1742102101']",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_pirates"
+    }
+  ],
   "ornament_regions": {},
-  "outcome": "skipped_inactive_duplicate",
-  "provenance": {},
-  "reason": "Duplicate ModID is provided by active unit 4344933/[Gameplay] Military Attention - Pirates",
-  "regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "1742102000": "data/hier0nimus/construction-menu/assets.include.xml",
+    "1742102002": "data/hier0nimus/construction-menu/assets.include.xml",
+    "1742102037": "data/hier0nimus/construction-menu/assets.include.xml",
+    "1742102047": "data/hier0nimus/construction-menu/assets.include.xml",
+    "1742102052": "data/hier0nimus/construction-menu/assets.include.xml",
+    "1742102054": "data/hier0nimus/compatibility/assets.include.xml",
+    "1742102056": "data/hier0nimus/construction-menu/assets.include.xml",
+    "1742102060": "data/hier0nimus/construction-menu/assets.include.xml",
+    "1742102064": "data/hier0nimus/construction-menu/assets.include.xml",
+    "1742102080": "data/hier0nimus/construction-menu/assets.include.xml",
+    "1742102082": "data/hier0nimus/construction-menu/assets.include.xml",
+    "1742102103": "data/hier0nimus/compatibility/assets.include.xml",
+    "1742102118": "data/hier0nimus/construction-menu/assets.include.xml",
+    "1742102120": "data/hier0nimus/construction-menu/assets.include.xml",
+    "1742102122": "data/hier0nimus/construction-menu/assets.include.xml"
+  },
+  "regions": {
+    "Colony01": [
+      "1742102000",
+      "1742102002",
+      "1742102037",
+      "1742102039",
+      "1742102047",
+      "1742102052",
+      "1742102054",
+      "1742102056",
+      "1742102060",
+      "1742102064",
+      "1742102080",
+      "1742102082",
+      "1742102084",
+      "1742102086",
+      "1742102088",
+      "1742102090",
+      "1742102101",
+      "1742102103",
+      "1742102105",
+      "1742102107",
+      "1742102116",
+      "1742102118",
+      "1742102120",
+      "1742102122",
+      "1742102126"
+    ]
+  },
   "relpath": "military-attention-pirates",
   "removed_entries": {},
   "source_name": "Military Attention - Pirates",

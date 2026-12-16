@@ -1,21 +1,5868 @@
 {
-  "category_paths": {},
+  "category_paths": {
+    "Africa:1500011122": [],
+    "Arctic:1500011123": [],
+    "Colony01:1500010933": [],
+    "Colony01:1500010934": [],
+    "Colony01:1500011121": [],
+    "Colony01:1500011567": [],
+    "Colony01:1500011680": [],
+    "Moderate:100780": [
+      [
+        "25000192",
+        "1500011333"
+      ]
+    ],
+    "Moderate:117547": [
+      [
+        "25000192",
+        "1500011333"
+      ]
+    ],
+    "Moderate:1500010930": [],
+    "Moderate:1500010931": [],
+    "Moderate:1500010932": [],
+    "Moderate:1500011120": [],
+    "Moderate:1500011330": [],
+    "Moderate:1500011331": [],
+    "Moderate:1500011332": [],
+    "Moderate:1500011333": [],
+    "Moderate:1500011334": [],
+    "Moderate:1500011335": [],
+    "Moderate:1500011566": [],
+    "Moderate:1500011575": [],
+    "Moderate:1500011576": [],
+    "Moderate:1500011581": [],
+    "Moderate:1500011582": [],
+    "Moderate:1500011610": [],
+    "Moderate:1500011686": []
+  },
   "changes": {
     "ornament_regions": {},
-    "regions": {}
+    "regions": {
+      "Africa": {
+        "added": [],
+        "categories_attached": [
+          "1500011122"
+        ],
+        "categories_detached": [],
+        "moved": [
+          {
+            "guid": "743",
+            "parents_added": [
+              "1500011122"
+            ],
+            "parents_removed": [
+              "119014"
+            ]
+          },
+          {
+            "guid": "823",
+            "parents_added": [
+              "1500011122"
+            ],
+            "parents_removed": [
+              "119014"
+            ]
+          },
+          {
+            "guid": "4799",
+            "parents_added": [
+              "1500011122"
+            ],
+            "parents_removed": [
+              "119014"
+            ]
+          },
+          {
+            "guid": "117861",
+            "parents_added": [
+              "1500011122"
+            ],
+            "parents_removed": [
+              "119014"
+            ]
+          },
+          {
+            "guid": "117863",
+            "parents_added": [
+              "1500011122"
+            ],
+            "parents_removed": [
+              "119014"
+            ]
+          }
+        ],
+        "removed": []
+      },
+      "Arctic": {
+        "added": [],
+        "categories_attached": [
+          "1500011123"
+        ],
+        "categories_detached": [],
+        "moved": [
+          {
+            "guid": "822",
+            "parents_added": [
+              "1500011123"
+            ],
+            "parents_removed": [
+              "116345"
+            ]
+          },
+          {
+            "guid": "824",
+            "parents_added": [
+              "1500011123"
+            ],
+            "parents_removed": [
+              "116345"
+            ]
+          },
+          {
+            "guid": "4798",
+            "parents_added": [
+              "1500011123"
+            ],
+            "parents_removed": [
+              "116345"
+            ]
+          },
+          {
+            "guid": "112671",
+            "parents_added": [
+              "1500011123"
+            ],
+            "parents_removed": [
+              "116345"
+            ]
+          }
+        ],
+        "removed": []
+      },
+      "Colony01": {
+        "added": [],
+        "categories_attached": [
+          "1500010933",
+          "1500010934",
+          "1500011121",
+          "1500011567",
+          "1500011680"
+        ],
+        "categories_detached": [
+          "500150",
+          "1500011087"
+        ],
+        "moved": [
+          {
+            "guid": "632",
+            "parents_added": [
+              "1500011121"
+            ],
+            "parents_removed": [
+              "500149"
+            ]
+          },
+          {
+            "guid": "742",
+            "parents_added": [
+              "1500011121"
+            ],
+            "parents_removed": [
+              "500149"
+            ]
+          },
+          {
+            "guid": "4797",
+            "parents_added": [
+              "1500011121"
+            ],
+            "parents_removed": [
+              "500149"
+            ]
+          },
+          {
+            "guid": "5405",
+            "parents_added": [
+              "1500011567"
+            ],
+            "parents_removed": [
+              "500137"
+            ]
+          },
+          {
+            "guid": "5465",
+            "parents_added": [
+              "1500011680"
+            ],
+            "parents_removed": [
+              "500950"
+            ]
+          },
+          {
+            "guid": "5813",
+            "parents_added": [
+              "1500011680"
+            ],
+            "parents_removed": [
+              "500950"
+            ]
+          },
+          {
+            "guid": "6117",
+            "parents_added": [
+              "500138"
+            ],
+            "parents_removed": [
+              "500150"
+            ]
+          },
+          {
+            "guid": "6610",
+            "parents_added": [
+              "1500011680"
+            ],
+            "parents_removed": [
+              "500950"
+            ]
+          },
+          {
+            "guid": "101254",
+            "parents_added": [
+              "1500011567"
+            ],
+            "parents_removed": [
+              "500137"
+            ]
+          },
+          {
+            "guid": "101255",
+            "parents_added": [
+              "1500011567"
+            ],
+            "parents_removed": [
+              "500137"
+            ]
+          },
+          {
+            "guid": "101284",
+            "parents_added": [
+              "1500010934"
+            ],
+            "parents_removed": [
+              "500137"
+            ]
+          },
+          {
+            "guid": "101285",
+            "parents_added": [
+              "1500010934"
+            ],
+            "parents_removed": [
+              "500137"
+            ]
+          },
+          {
+            "guid": "101286",
+            "parents_added": [
+              "1500010934"
+            ],
+            "parents_removed": [
+              "500137"
+            ]
+          },
+          {
+            "guid": "101563",
+            "parents_added": [
+              "1500011121"
+            ],
+            "parents_removed": [
+              "500149"
+            ]
+          },
+          {
+            "guid": "101570",
+            "parents_added": [
+              "1500011121"
+            ],
+            "parents_removed": [
+              "500149"
+            ]
+          },
+          {
+            "guid": "102282",
+            "parents_added": [
+              "500138"
+            ],
+            "parents_removed": [
+              "500150"
+            ]
+          },
+          {
+            "guid": "102283",
+            "parents_added": [
+              "500138"
+            ],
+            "parents_removed": [
+              "500150"
+            ]
+          },
+          {
+            "guid": "102284",
+            "parents_added": [],
+            "parents_removed": [
+              "500150"
+            ]
+          },
+          {
+            "guid": "114141",
+            "parents_added": [
+              "500138"
+            ],
+            "parents_removed": [
+              "500150"
+            ]
+          },
+          {
+            "guid": "137607",
+            "parents_added": [
+              "1500011680"
+            ],
+            "parents_removed": [
+              "500950"
+            ]
+          },
+          {
+            "guid": "269835",
+            "parents_added": [
+              "500137"
+            ],
+            "parents_removed": [
+              "500950"
+            ]
+          },
+          {
+            "guid": "500905",
+            "parents_added": [
+              "1500011680"
+            ],
+            "parents_removed": [
+              "500950"
+            ]
+          },
+          {
+            "guid": "500906",
+            "parents_added": [
+              "1500011680"
+            ],
+            "parents_removed": [
+              "500950"
+            ]
+          },
+          {
+            "guid": "500909",
+            "parents_added": [
+              "1500011680"
+            ],
+            "parents_removed": [
+              "500950"
+            ]
+          },
+          {
+            "guid": "500911",
+            "parents_added": [
+              "1500011680"
+            ],
+            "parents_removed": [
+              "500950"
+            ]
+          },
+          {
+            "guid": "500913",
+            "parents_added": [
+              "1500011680"
+            ],
+            "parents_removed": [
+              "500950"
+            ]
+          },
+          {
+            "guid": "500914",
+            "parents_added": [
+              "1500011680"
+            ],
+            "parents_removed": [
+              "500950"
+            ]
+          },
+          {
+            "guid": "500916",
+            "parents_added": [
+              "5466"
+            ],
+            "parents_removed": []
+          },
+          {
+            "guid": "501254",
+            "parents_added": [],
+            "parents_removed": [
+              "500950"
+            ]
+          },
+          {
+            "guid": "501429",
+            "parents_added": [
+              "1500011680"
+            ],
+            "parents_removed": [
+              "500950"
+            ]
+          },
+          {
+            "guid": "1358000003",
+            "parents_added": [
+              "1500010934"
+            ],
+            "parents_removed": [
+              "500137"
+            ]
+          },
+          {
+            "guid": "1358000075",
+            "parents_added": [
+              "1500010934"
+            ],
+            "parents_removed": [
+              "500137"
+            ]
+          },
+          {
+            "guid": "1358000095",
+            "parents_added": [
+              "1500010934"
+            ],
+            "parents_removed": [
+              "500137"
+            ]
+          },
+          {
+            "guid": "1440134430",
+            "parents_added": [
+              "500138"
+            ],
+            "parents_removed": [
+              "500150"
+            ]
+          },
+          {
+            "guid": "1500011043",
+            "parents_added": [],
+            "parents_removed": [
+              "1500011087"
+            ]
+          },
+          {
+            "guid": "1500011044",
+            "parents_added": [],
+            "parents_removed": [
+              "1500011087"
+            ]
+          },
+          {
+            "guid": "1500011232",
+            "parents_added": [
+              "1500011680"
+            ],
+            "parents_removed": [
+              "500950"
+            ]
+          },
+          {
+            "guid": "1500011236",
+            "parents_added": [
+              "1500011680"
+            ],
+            "parents_removed": [
+              "500950"
+            ]
+          },
+          {
+            "guid": "1500011238",
+            "parents_added": [
+              "1500011680"
+            ],
+            "parents_removed": [
+              "500950"
+            ]
+          },
+          {
+            "guid": "1500011250",
+            "parents_added": [],
+            "parents_removed": [
+              "1500011087"
+            ]
+          },
+          {
+            "guid": "1500301202",
+            "parents_added": [
+              "1500011680"
+            ],
+            "parents_removed": [
+              "500950"
+            ]
+          },
+          {
+            "guid": "1957006500",
+            "parents_added": [
+              "500138"
+            ],
+            "parents_removed": [
+              "500150"
+            ]
+          },
+          {
+            "guid": "1999002072",
+            "parents_added": [
+              "1500011680"
+            ],
+            "parents_removed": [
+              "500950"
+            ]
+          }
+        ],
+        "removed": [
+          "7305"
+        ]
+      },
+      "Moderate": {
+        "added": [
+          "100780",
+          "117547"
+        ],
+        "categories_attached": [
+          "1500010930",
+          "1500010931",
+          "1500010932",
+          "1500011120",
+          "1500011330",
+          "1500011331",
+          "1500011332",
+          "1500011333",
+          "1500011334",
+          "1500011335",
+          "1500011566",
+          "1500011575",
+          "1500011576",
+          "1500011581",
+          "1500011582",
+          "1500011610",
+          "1500011686"
+        ],
+        "categories_detached": [
+          "500116",
+          "601128113",
+          "1500010030"
+        ],
+        "moved": [
+          {
+            "guid": "403",
+            "parents_added": [
+              "500092"
+            ],
+            "parents_removed": [
+              "500116"
+            ]
+          },
+          {
+            "guid": "625",
+            "parents_added": [
+              "1500011120"
+            ],
+            "parents_removed": [
+              "500111"
+            ]
+          },
+          {
+            "guid": "736",
+            "parents_added": [
+              "1500011120"
+            ],
+            "parents_removed": [
+              "500111"
+            ]
+          },
+          {
+            "guid": "3700",
+            "parents_added": [
+              "1500011120"
+            ],
+            "parents_removed": [
+              "500111"
+            ]
+          },
+          {
+            "guid": "100415",
+            "parents_added": [
+              "1500010931"
+            ],
+            "parents_removed": [
+              "500092"
+            ]
+          },
+          {
+            "guid": "100429",
+            "parents_added": [
+              "1500010930"
+            ],
+            "parents_removed": [
+              "500116"
+            ]
+          },
+          {
+            "guid": "100586",
+            "parents_added": [
+              "1500010931"
+            ],
+            "parents_removed": [
+              "500092"
+            ]
+          },
+          {
+            "guid": "110935",
+            "parents_added": [
+              "1500011335"
+            ],
+            "parents_removed": [
+              "500116"
+            ]
+          },
+          {
+            "guid": "118938",
+            "parents_added": [
+              "500094"
+            ],
+            "parents_removed": [
+              "500116"
+            ]
+          },
+          {
+            "guid": "120286",
+            "parents_added": [
+              "1500011334"
+            ],
+            "parents_removed": [
+              "500945"
+            ]
+          },
+          {
+            "guid": "120287",
+            "parents_added": [
+              "1500011334"
+            ],
+            "parents_removed": [
+              "500945"
+            ]
+          },
+          {
+            "guid": "120289",
+            "parents_added": [
+              "1500011334"
+            ],
+            "parents_removed": [
+              "500945"
+            ]
+          },
+          {
+            "guid": "124740",
+            "parents_added": [
+              "1500011334"
+            ],
+            "parents_removed": [
+              "500945"
+            ]
+          },
+          {
+            "guid": "124741",
+            "parents_added": [
+              "1500011334"
+            ],
+            "parents_removed": [
+              "500945"
+            ]
+          },
+          {
+            "guid": "132765",
+            "parents_added": [
+              "500094"
+            ],
+            "parents_removed": [
+              "500116"
+            ]
+          },
+          {
+            "guid": "137599",
+            "parents_added": [
+              "1500011334"
+            ],
+            "parents_removed": [
+              "500945"
+            ]
+          },
+          {
+            "guid": "137601",
+            "parents_added": [
+              "1500011334"
+            ],
+            "parents_removed": [
+              "500945"
+            ]
+          },
+          {
+            "guid": "137607",
+            "parents_added": [
+              "1500011334"
+            ],
+            "parents_removed": [
+              "500945"
+            ]
+          },
+          {
+            "guid": "269756",
+            "parents_added": [
+              "500092"
+            ],
+            "parents_removed": [
+              "500945"
+            ]
+          },
+          {
+            "guid": "500002",
+            "parents_added": [
+              "1500011334"
+            ],
+            "parents_removed": [
+              "500945"
+            ]
+          },
+          {
+            "guid": "500004",
+            "parents_added": [
+              "1500011334"
+            ],
+            "parents_removed": [
+              "500945"
+            ]
+          },
+          {
+            "guid": "500006",
+            "parents_added": [
+              "1500011334"
+            ],
+            "parents_removed": [
+              "500945"
+            ]
+          },
+          {
+            "guid": "500008",
+            "parents_added": [
+              "1500011334"
+            ],
+            "parents_removed": [
+              "500945"
+            ]
+          },
+          {
+            "guid": "500014",
+            "parents_added": [
+              "1500011334"
+            ],
+            "parents_removed": [
+              "500945"
+            ]
+          },
+          {
+            "guid": "500018",
+            "parents_added": [
+              "1500011334"
+            ],
+            "parents_removed": [
+              "500945"
+            ]
+          },
+          {
+            "guid": "500434",
+            "parents_added": [
+              "1500011334"
+            ],
+            "parents_removed": [
+              "500945"
+            ]
+          },
+          {
+            "guid": "500902",
+            "parents_added": [
+              "1500011334"
+            ],
+            "parents_removed": [
+              "500945"
+            ]
+          },
+          {
+            "guid": "601445",
+            "parents_added": [
+              "1500010930"
+            ],
+            "parents_removed": [
+              "500092"
+            ]
+          },
+          {
+            "guid": "930075",
+            "parents_added": [
+              "500094"
+            ],
+            "parents_removed": [
+              "500116"
+            ]
+          },
+          {
+            "guid": "930078",
+            "parents_added": [
+              "500094"
+            ],
+            "parents_removed": [
+              "500116"
+            ]
+          },
+          {
+            "guid": "1010343",
+            "parents_added": [
+              "1500011566"
+            ],
+            "parents_removed": [
+              "500092"
+            ]
+          },
+          {
+            "guid": "1010344",
+            "parents_added": [
+              "1500011566"
+            ],
+            "parents_removed": [
+              "500092"
+            ]
+          },
+          {
+            "guid": "1010345",
+            "parents_added": [
+              "1500011566"
+            ],
+            "parents_removed": [
+              "500092"
+            ]
+          },
+          {
+            "guid": "1010346",
+            "parents_added": [
+              "1500011566"
+            ],
+            "parents_removed": [
+              "500092"
+            ]
+          },
+          {
+            "guid": "1010347",
+            "parents_added": [
+              "1500011566"
+            ],
+            "parents_removed": [
+              "500092"
+            ]
+          },
+          {
+            "guid": "1010359",
+            "parents_added": [
+              "1500011331",
+              "1500011575"
+            ],
+            "parents_removed": [
+              "500094",
+              "25000190"
+            ]
+          },
+          {
+            "guid": "1010360",
+            "parents_added": [
+              "1500011330",
+              "1500011576"
+            ],
+            "parents_removed": [
+              "500094",
+              "25000190"
+            ]
+          },
+          {
+            "guid": "1010361",
+            "parents_added": [
+              "1500011581"
+            ],
+            "parents_removed": [
+              "500094"
+            ]
+          },
+          {
+            "guid": "1010362",
+            "parents_added": [
+              "1500011330"
+            ],
+            "parents_removed": [
+              "500094"
+            ]
+          },
+          {
+            "guid": "1010371",
+            "parents_added": [
+              "1500011686"
+            ],
+            "parents_removed": [
+              "500092"
+            ]
+          },
+          {
+            "guid": "1010372",
+            "parents_added": [
+              "1500011332"
+            ],
+            "parents_removed": [
+              "500094"
+            ]
+          },
+          {
+            "guid": "1010470",
+            "parents_added": [
+              "1500011335",
+              "1500011582"
+            ],
+            "parents_removed": [
+              "500116",
+              "25000191"
+            ]
+          },
+          {
+            "guid": "1010471",
+            "parents_added": [
+              "1500011335",
+              "1500011582"
+            ],
+            "parents_removed": [
+              "500116",
+              "25000191"
+            ]
+          },
+          {
+            "guid": "1010489",
+            "parents_added": [
+              "500094"
+            ],
+            "parents_removed": [
+              "500116"
+            ]
+          },
+          {
+            "guid": "1010516",
+            "parents_added": [
+              "1500010931"
+            ],
+            "parents_removed": [
+              "500092"
+            ]
+          },
+          {
+            "guid": "1010522",
+            "parents_added": [
+              "1500011120"
+            ],
+            "parents_removed": [
+              "500111"
+            ]
+          },
+          {
+            "guid": "1010523",
+            "parents_added": [
+              "1500011120"
+            ],
+            "parents_removed": [
+              "500111"
+            ]
+          },
+          {
+            "guid": "1010524",
+            "parents_added": [
+              "1500011120"
+            ],
+            "parents_removed": [
+              "500111"
+            ]
+          },
+          {
+            "guid": "25000244",
+            "parents_added": [
+              "1500011334"
+            ],
+            "parents_removed": [
+              "500945"
+            ]
+          },
+          {
+            "guid": "102037222",
+            "parents_added": [
+              "1500011581"
+            ],
+            "parents_removed": [
+              "500094"
+            ]
+          },
+          {
+            "guid": "601126110",
+            "parents_added": [
+              "1500011330"
+            ],
+            "parents_removed": [
+              "500094"
+            ]
+          },
+          {
+            "guid": "601128110",
+            "parents_added": [],
+            "parents_removed": [
+              "601128113"
+            ]
+          },
+          {
+            "guid": "1337473001",
+            "parents_added": [
+              "500094"
+            ],
+            "parents_removed": [
+              "500116"
+            ]
+          },
+          {
+            "guid": "1358000000",
+            "parents_added": [
+              "1500010931"
+            ],
+            "parents_removed": [
+              "500092"
+            ]
+          },
+          {
+            "guid": "1358000072",
+            "parents_added": [
+              "1500010931"
+            ],
+            "parents_removed": [
+              "500092"
+            ]
+          },
+          {
+            "guid": "1358000089",
+            "parents_added": [
+              "1500010931"
+            ],
+            "parents_removed": [
+              "500092"
+            ]
+          },
+          {
+            "guid": "1404423000",
+            "parents_added": [
+              "1500011610"
+            ],
+            "parents_removed": []
+          },
+          {
+            "guid": "1404423011",
+            "parents_added": [
+              "1500011334"
+            ],
+            "parents_removed": [
+              "500945"
+            ]
+          },
+          {
+            "guid": "1404423021",
+            "parents_added": [
+              "1500011334"
+            ],
+            "parents_removed": [
+              "500945"
+            ]
+          },
+          {
+            "guid": "1404423036",
+            "parents_added": [
+              "1500011334"
+            ],
+            "parents_removed": [
+              "500945"
+            ]
+          },
+          {
+            "guid": "1453238000",
+            "parents_added": [
+              "1500011331"
+            ],
+            "parents_removed": [
+              "500094"
+            ]
+          },
+          {
+            "guid": "1453239050",
+            "parents_added": [
+              "1500010931"
+            ],
+            "parents_removed": [
+              "500094"
+            ]
+          },
+          {
+            "guid": "1500005200",
+            "parents_added": [
+              "500094"
+            ],
+            "parents_removed": [
+              "500116"
+            ]
+          },
+          {
+            "guid": "1500010001",
+            "parents_added": [
+              "1500011333"
+            ],
+            "parents_removed": [
+              "1500010030"
+            ]
+          },
+          {
+            "guid": "1500010010",
+            "parents_added": [
+              "1500011333"
+            ],
+            "parents_removed": [
+              "1500010030"
+            ]
+          },
+          {
+            "guid": "1500010015",
+            "parents_added": [
+              "1500011333"
+            ],
+            "parents_removed": [
+              "1500010030"
+            ]
+          },
+          {
+            "guid": "1500010020",
+            "parents_added": [
+              "1500011333"
+            ],
+            "parents_removed": [
+              "1500010030"
+            ]
+          },
+          {
+            "guid": "1500010033",
+            "parents_added": [
+              "1500011333"
+            ],
+            "parents_removed": [
+              "1500010030"
+            ]
+          },
+          {
+            "guid": "1500010035",
+            "parents_added": [
+              "1500011333"
+            ],
+            "parents_removed": [
+              "1500010030"
+            ]
+          },
+          {
+            "guid": "1500010100",
+            "parents_added": [
+              "1500011331",
+              "1500011332"
+            ],
+            "parents_removed": [
+              "500094"
+            ]
+          },
+          {
+            "guid": "1500010114",
+            "parents_added": [
+              "1500011334"
+            ],
+            "parents_removed": [
+              "500945"
+            ]
+          },
+          {
+            "guid": "1500010122",
+            "parents_added": [
+              "1500011334"
+            ],
+            "parents_removed": [
+              "500945"
+            ]
+          },
+          {
+            "guid": "1500010143",
+            "parents_added": [
+              "1500011566"
+            ],
+            "parents_removed": [
+              "500092"
+            ]
+          },
+          {
+            "guid": "1500010200",
+            "parents_added": [
+              "1500011566"
+            ],
+            "parents_removed": [
+              "500092"
+            ]
+          },
+          {
+            "guid": "1500010225",
+            "parents_added": [
+              "1500011566"
+            ],
+            "parents_removed": [
+              "500092"
+            ]
+          },
+          {
+            "guid": "1500010500",
+            "parents_added": [
+              "1500010930"
+            ],
+            "parents_removed": [
+              "500092"
+            ]
+          },
+          {
+            "guid": "1500010800",
+            "parents_added": [
+              "1500011330"
+            ],
+            "parents_removed": [
+              "500094"
+            ]
+          },
+          {
+            "guid": "1500010816",
+            "parents_added": [
+              "1500011330",
+              "1500011576"
+            ],
+            "parents_removed": [
+              "500094",
+              "25000190"
+            ]
+          },
+          {
+            "guid": "1500010830",
+            "parents_added": [
+              "1500011610"
+            ],
+            "parents_removed": [
+              "500945"
+            ]
+          },
+          {
+            "guid": "1500011554",
+            "parents_added": [],
+            "parents_removed": [
+              "500945"
+            ]
+          },
+          {
+            "guid": "1500011687",
+            "parents_added": [
+              "1500011334"
+            ],
+            "parents_removed": [
+              "500945"
+            ]
+          },
+          {
+            "guid": "1500301107",
+            "parents_added": [
+              "1500011334"
+            ],
+            "parents_removed": [
+              "500945"
+            ]
+          },
+          {
+            "guid": "1500301201",
+            "parents_added": [
+              "1500011334"
+            ],
+            "parents_removed": [
+              "500945"
+            ]
+          },
+          {
+            "guid": "1500301236",
+            "parents_added": [
+              "1500011334"
+            ],
+            "parents_removed": [
+              "500945"
+            ]
+          },
+          {
+            "guid": "1500301271",
+            "parents_added": [
+              "1500011334"
+            ],
+            "parents_removed": [
+              "500945"
+            ]
+          },
+          {
+            "guid": "1500302511",
+            "parents_added": [
+              "1500011334"
+            ],
+            "parents_removed": [
+              "500945"
+            ]
+          },
+          {
+            "guid": "1500302658",
+            "parents_added": [
+              "1500011334"
+            ],
+            "parents_removed": [
+              "500945"
+            ]
+          },
+          {
+            "guid": "1555000074",
+            "parents_added": [
+              "1500011334"
+            ],
+            "parents_removed": [
+              "500945"
+            ]
+          },
+          {
+            "guid": "1555000077",
+            "parents_added": [
+              "1500011334"
+            ],
+            "parents_removed": [
+              "500945"
+            ]
+          },
+          {
+            "guid": "1555000148",
+            "parents_added": [
+              "1500011334"
+            ],
+            "parents_removed": [
+              "500945"
+            ]
+          },
+          {
+            "guid": "1555000496",
+            "parents_added": [
+              "1500011334"
+            ],
+            "parents_removed": [
+              "500945"
+            ]
+          },
+          {
+            "guid": "1742004622",
+            "parents_added": [
+              "1500011336"
+            ],
+            "parents_removed": [
+              "500094",
+              "25000192"
+            ]
+          },
+          {
+            "guid": "1742004662",
+            "parents_added": [
+              "1500011336"
+            ],
+            "parents_removed": [
+              "500094",
+              "500447",
+              "25000192"
+            ]
+          },
+          {
+            "guid": "1742100024",
+            "parents_added": [
+              "1500011686"
+            ],
+            "parents_removed": [
+              "500092"
+            ]
+          },
+          {
+            "guid": "1742100060",
+            "parents_added": [
+              "1500011334"
+            ],
+            "parents_removed": [
+              "500945"
+            ]
+          },
+          {
+            "guid": "1742100082",
+            "parents_added": [
+              "500094"
+            ],
+            "parents_removed": [
+              "500116"
+            ]
+          },
+          {
+            "guid": "1742100238",
+            "parents_added": [
+              "1500011686"
+            ],
+            "parents_removed": [
+              "500092"
+            ]
+          },
+          {
+            "guid": "1742100558",
+            "parents_added": [
+              "1500011331"
+            ],
+            "parents_removed": [
+              "500094"
+            ]
+          },
+          {
+            "guid": "1742100560",
+            "parents_added": [
+              "1500011331"
+            ],
+            "parents_removed": [
+              "500094"
+            ]
+          },
+          {
+            "guid": "1999003219",
+            "parents_added": [
+              "1500011333"
+            ],
+            "parents_removed": [
+              "500092",
+              "25000192"
+            ]
+          },
+          {
+            "guid": "2100116112",
+            "parents_added": [
+              "2015"
+            ],
+            "parents_removed": []
+          },
+          {
+            "guid": "2130020170",
+            "parents_added": [
+              "1500010931"
+            ],
+            "parents_removed": [
+              "500092"
+            ]
+          }
+        ],
+        "removed": [
+          "117559"
+        ]
+      }
+    }
   },
-  "conditional_changes": [],
-  "content_hash": null,
+  "conditional_changes": [
+    {
+      "affected_guids": [],
+      "condition": "@500137/.//BuildingList[Item/Building='101323' and Item/Building='101254']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/cleanups.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='101323'][1]",
+      "type": "remove",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "101323"
+      ],
+      "condition": "@500137/.//BuildingList[Item/Building='101323' and Item/Building='101254']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/cleanups.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='101254'][1]",
+      "type": "addprevsibling",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Drakkam-new-population-Merchants",
+      "conditional": true,
+      "file": "data/config/export/main/asset/compat.include.xml",
+      "matches": 4,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1555000496' or Building='1555000074' or Building='1555000148' or Building='1555000077']",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "/Values/ConstructionCategory/BuildingList/Item[Building='2130020170']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/compat.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='2130020170']",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#military_attention",
+      "conditional": true,
+      "file": "data/config/export/main/asset/compat.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1742100060']",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#military_attention",
+      "conditional": true,
+      "file": "data/config/export/main/asset/compat.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1742100558' or Building='1742100560']",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#military_attention",
+      "conditional": true,
+      "file": "data/config/export/main/asset/compat.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1742100007']",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#military_attention",
+      "conditional": true,
+      "file": "data/config/export/main/asset/compat.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1742100238' or Building='1742100024']",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#jakob_pescatarians",
+      "conditional": true,
+      "file": "data/config/export/main/asset/compat.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1500010100']",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#jakob_pescatarians",
+      "conditional": true,
+      "file": "data/config/export/main/asset/compat.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1500010100']",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#jakob_pescatarians",
+      "conditional": true,
+      "file": "data/config/export/main/asset/compat.include.xml",
+      "matches": 3,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1500010816' or Building='1500010800']",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#jakob_new_world_cities",
+      "conditional": true,
+      "file": "data/config/export/main/asset/compat.include.xml",
+      "matches": 4,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1500011232' or Building='1500011238' or Building='1500011236']",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-sardines-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/compat.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1500010122']",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-cheese-jakob",
+      "conditional": true,
+      "conservative_removed_anchor": true,
+      "file": "data/config/export/main/asset/compat.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1500010111']",
+      "reason": "selector matched a prior menu state but its anchor or parent path was removed; retained as a hide-set superset",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-seafood-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/compat.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1500010114' or Building='1500011554']",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-seafood-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/compat.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1500011554']",
+      "type": "remove",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#votive_church",
+      "conditional": true,
+      "file": "data/config/export/main/asset/compat.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1453238000']",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#gymnasium_school",
+      "conditional": true,
+      "file": "data/config/export/main/asset/compat.include.xml",
+      "matches": 4,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='601126110']",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#city_hall",
+      "conditional": true,
+      "file": "data/config/export/main/asset/compat.include.xml",
+      "matches": 3,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1453239050']",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#city_hall @500092/ConstructionCategory/BuildingList[not(Item/Building='1453239050')]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/compat.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1453239050']",
+      "type": "remove",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "1453239050"
+      ],
+      "condition": "#city_hall @500092/ConstructionCategory/BuildingList[not(Item/Building='1453239050')]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/compat.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='100415' or Engineer or Investor<=20000][last()]",
+      "type": "addnextsibling",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#municipal_theatre",
+      "conditional": true,
+      "file": "data/config/export/main/asset/compat.include.xml",
+      "matches": 4,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='102037222']",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#post_offices",
+      "conditional": true,
+      "file": "data/config/export/main/asset/compat.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='601128113']",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "1404423000"
+      ],
+      "condition": "#IndustrializedLowTierProductionFishery /Values/ConstructionCategory/BuildingList[not(Item/Building='1404423000')]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/compat.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Artisan<=1][last()]",
+      "type": "addnextsibling",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#IndustrializedLowTierProduction /Values/ConstructionCategory/BuildingList/Item[Building='1404423021' or Building='1404423011' or Building='1500301107' or Building='1404423036' or Building='1500302341']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/compat.include.xml",
+      "matches": 4,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1404423021' or Building='1404423011' or Building='1500301107' or Building='1404423036' or Building='1500302341']",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#biscuit_works_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/compat.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1500302658']",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#pralines_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/compat.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1500302511']",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#lion053_ow_chapels @500094/ConstructionCategory/BuildingList/Item[Building='2100115156' and not(CompactHide)]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/compat.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='2100115156']",
+      "type": "addnextsibling",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#lion053_ow_chapels @500094/ConstructionCategory/BuildingList/Item[Building='2100115156' and not(CompactHide)]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/compat.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='2100115156']",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#lion053_ow_chapels @25000190/ConstructionCategory/BuildingList[not(Item/Building='2100115156')]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/compat.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[1]",
+      "type": "addprevsibling",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#lion053_downtown /Values/ConstructionCategory/BuildingList/Item[Building='2100116115'][2]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/compat.include.xml",
+      "matches": 21,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='2100116115'][position()<last()]",
+      "type": "remove",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "2100116112"
+      ],
+      "condition": "#lion053_downtown !/Values/ConstructionCategory/BuildingList[Item/Building='2100116112']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/compat.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='3741']",
+      "type": "addnextsibling",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "/Values/ConstructionCategory/BuildingList/Item[Building='1010463' or Building='1337500011' or Building='1337500012' or Building='1337500018' or Building='1337500019' or Building='2000150010' or Building='2000150036']",
+      "conditional": true,
+      "conservative_removed_anchor": true,
+      "file": "data/config/export/main/asset/compat.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010463' or Building='1337500011' or Building='1337500012' or Building='1337500018' or Building='1337500019' or Building='2000150010' or Building='2000150036']",
+      "reason": "selector matched a prior menu state but its anchor or parent path was removed; retained as a hide-set superset",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Taludas_TheWholesomeHaciendaHaul",
+      "conditional": true,
+      "file": "data/config/export/main/asset/compat.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1999002072']",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#FamTaubeLexy_NewWorldHotels",
+      "conditional": true,
+      "file": "data/config/export/main/asset/compat.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='133496' or Building='137607']",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "1500011576"
+      ],
+      "condition": "@1500011576/ConstructionCategory/BuildingList/Item[2]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/ow-groups.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010360' or Worker>'750'][1]",
+      "type": "addprevsibling",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500011576/ConstructionCategory/BuildingList/Item[2]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/ow-groups.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[CompactEducation]",
+      "type": "remove",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "/Values/ConstructionCategory/BuildingList/Item/PlatformVisibility[text()='Console']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/ow-groups.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item/PlatformVisibility[text()='Console']",
+      "type": "remove",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "1500011575"
+      ],
+      "condition": "@1500011575/ConstructionCategory/BuildingList/Item[2]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/ow-groups.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010359' or Worker>'150'][1]",
+      "type": "addprevsibling",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500011575/ConstructionCategory/BuildingList/Item[2] /Values/ConstructionCategory/BuildingList/Item/PlatformVisibility[text()='Console']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/ow-groups.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item/PlatformVisibility[text()='Console']",
+      "type": "remove",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500011575/ConstructionCategory/BuildingList/Item[2]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/ow-groups.include.xml",
+      "matches": 3,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[CompactReligion]",
+      "type": "remove",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "1500011332"
+      ],
+      "condition": "@1500011332/ConstructionCategory/BuildingList/Item[2]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/ow-groups.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[1]",
+      "type": "addprevsibling",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500011332/ConstructionCategory/BuildingList/Item[2]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/ow-groups.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[CompactMarket]",
+      "type": "remove",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "1500011581"
+      ],
+      "condition": "@1500011581/ConstructionCategory/BuildingList/Item[2]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/ow-groups.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010361' or position()=last()][1]",
+      "type": "addnextsibling",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500011581/ConstructionCategory/BuildingList/Item[2]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/ow-groups.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[CompactEntertainment]",
+      "type": "remove",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "1500011610"
+      ],
+      "condition": "@1500011610/ConstructionCategory/BuildingList/Item[2]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/ow-groups.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010278' or Farmer<50][1]",
+      "type": "addnextsibling",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500011610/ConstructionCategory/BuildingList/Item[2]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/ow-groups.include.xml",
+      "matches": 3,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[CompactBasicFood]",
+      "type": "remove",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "2143505006"
+      ],
+      "condition": "#khobs_land_oil_depot",
+      "conditional": true,
+      "file": "data/config/export/main/asset/ow-groups.include.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "/Values/ConstructionCategory/BuildingList/Item/PlatformVisibility[text()='Console']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/ow-groups.include.xml",
+      "matches": 6,
+      "path": "/Values/ConstructionCategory/BuildingList/Item/PlatformVisibility[text()='Console']",
+      "type": "remove",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "1500011686"
+      ],
+      "condition": "@1500011686/ConstructionCategory/BuildingList/Item[2]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/ow-groups.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010371' or position()=last()][1]",
+      "type": "addnextsibling",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500011686/ConstructionCategory/BuildingList/Item[2]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/ow-groups.include.xml",
+      "matches": 3,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[CompactWarehouse]",
+      "type": "remove",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!@500950/ConstructionCategory/BuildingList[not(Item/Building='134614')]",
+      "conditional": true,
+      "conservative_removed_anchor": true,
+      "file": "data/config/export/main/asset/nw-groups.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='133004' or Building='133030' or Building='133031' or Building='134614']",
+      "reason": "selector matched a prior menu state but its anchor or parent path was removed; retained as a hide-set superset",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "7425"
+      ],
+      "condition": "!@500950/ConstructionCategory/BuildingList[not(Item/Building='134614')]",
+      "conditional": true,
+      "conservative_removed_anchor": true,
+      "file": "data/config/export/main/asset/nw-groups.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='134614']",
+      "reason": "selector matched a prior menu state but its anchor or parent path was removed; retained as a hide-set superset",
+      "type": "addnextsibling",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "1500011570",
+        "1500011571",
+        "1500011572",
+        "1500011573"
+      ],
+      "condition": "@500092/ConstructionCategory/BuildingList/Item[Building='1010344']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/residences.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@500092/ConstructionCategory/BuildingList/Item[Building='1010344']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/residences.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010343']",
+      "type": "merge",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@500092/ConstructionCategory/BuildingList/Item[Building='1010344']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/residences.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010344']",
+      "type": "merge",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@500092/ConstructionCategory/BuildingList/Item[Building='1010344'] /Values/ConstructionCategory/BuildingList/Item[Building='1010345']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/residences.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010345']",
+      "type": "merge",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@500092/ConstructionCategory/BuildingList/Item[Building='1010344'] /Values/ConstructionCategory/BuildingList/Item[Building='1010346']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/residences.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010346']",
+      "type": "merge",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@500092/ConstructionCategory/BuildingList/Item[Building='1010344'] /Values/ConstructionCategory/BuildingList/Item[Building='1010347']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/residences.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010347']",
+      "type": "merge",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "1500011566"
+      ],
+      "condition": "@500092/ConstructionCategory/BuildingList/Item[Building='1010344']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/residences.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Residence and Farmer<=0][last()]",
+      "type": "addnextsibling",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "1010343",
+        "1010344",
+        "1010345",
+        "1010346",
+        "1010347",
+        "1500010143",
+        "1500010200",
+        "1500010225"
+      ],
+      "condition": "@500092/ConstructionCategory/BuildingList/Item[Building='1010344']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/residences.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@500092/ConstructionCategory/BuildingList/Item[Building='1010344'] /Values/ConstructionCategory/BuildingList/Item[CompactResidence]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/residences.include.xml",
+      "matches": 8,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[CompactResidence]",
+      "type": "remove",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@500137/ConstructionCategory/BuildingList/Item[Building='101255']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/residences.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='101254']",
+      "type": "merge",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@500137/ConstructionCategory/BuildingList/Item[Building='101255']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/residences.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='101255']",
+      "type": "merge",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@500137/ConstructionCategory/BuildingList/Item[Building='101255'] /Values/ConstructionCategory/BuildingList/Item[Building='5405']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/residences.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='5405']",
+      "type": "merge",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "1500011567"
+      ],
+      "condition": "@500137/ConstructionCategory/BuildingList/Item[Building='101255']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/residences.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='101254'][last()]",
+      "type": "addnextsibling",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "5405",
+        "101254",
+        "101255"
+      ],
+      "condition": "@500137/ConstructionCategory/BuildingList/Item[Building='101255']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/residences.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@500137/ConstructionCategory/BuildingList/Item[Building='101255'] /Values/ConstructionCategory/BuildingList/Item[CompactResidence]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/residences.include.xml",
+      "matches": 3,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[CompactResidence]",
+      "type": "remove",
+      "unit_id": "jakob_compact_menus"
+    }
+  ],
+  "content_hash": "3db96ceeed914fb55af581e4286264f835027af74a8591aa5b01657c5da33135",
   "mod_id": "jakob_compact_menus",
-  "moved_entries": {},
-  "operations": [],
+  "moved_entries": {
+    "Africa": [
+      {
+        "guid": "743",
+        "parents_added": [
+          "1500011122"
+        ],
+        "parents_removed": [
+          "119014"
+        ]
+      },
+      {
+        "guid": "823",
+        "parents_added": [
+          "1500011122"
+        ],
+        "parents_removed": [
+          "119014"
+        ]
+      },
+      {
+        "guid": "4799",
+        "parents_added": [
+          "1500011122"
+        ],
+        "parents_removed": [
+          "119014"
+        ]
+      },
+      {
+        "guid": "117861",
+        "parents_added": [
+          "1500011122"
+        ],
+        "parents_removed": [
+          "119014"
+        ]
+      },
+      {
+        "guid": "117863",
+        "parents_added": [
+          "1500011122"
+        ],
+        "parents_removed": [
+          "119014"
+        ]
+      }
+    ],
+    "Arctic": [
+      {
+        "guid": "822",
+        "parents_added": [
+          "1500011123"
+        ],
+        "parents_removed": [
+          "116345"
+        ]
+      },
+      {
+        "guid": "824",
+        "parents_added": [
+          "1500011123"
+        ],
+        "parents_removed": [
+          "116345"
+        ]
+      },
+      {
+        "guid": "4798",
+        "parents_added": [
+          "1500011123"
+        ],
+        "parents_removed": [
+          "116345"
+        ]
+      },
+      {
+        "guid": "112671",
+        "parents_added": [
+          "1500011123"
+        ],
+        "parents_removed": [
+          "116345"
+        ]
+      }
+    ],
+    "Colony01": [
+      {
+        "guid": "632",
+        "parents_added": [
+          "1500011121"
+        ],
+        "parents_removed": [
+          "500149"
+        ]
+      },
+      {
+        "guid": "742",
+        "parents_added": [
+          "1500011121"
+        ],
+        "parents_removed": [
+          "500149"
+        ]
+      },
+      {
+        "guid": "4797",
+        "parents_added": [
+          "1500011121"
+        ],
+        "parents_removed": [
+          "500149"
+        ]
+      },
+      {
+        "guid": "5405",
+        "parents_added": [
+          "1500011567"
+        ],
+        "parents_removed": [
+          "500137"
+        ]
+      },
+      {
+        "guid": "5465",
+        "parents_added": [
+          "1500011680"
+        ],
+        "parents_removed": [
+          "500950"
+        ]
+      },
+      {
+        "guid": "5813",
+        "parents_added": [
+          "1500011680"
+        ],
+        "parents_removed": [
+          "500950"
+        ]
+      },
+      {
+        "guid": "6117",
+        "parents_added": [
+          "500138"
+        ],
+        "parents_removed": [
+          "500150"
+        ]
+      },
+      {
+        "guid": "6610",
+        "parents_added": [
+          "1500011680"
+        ],
+        "parents_removed": [
+          "500950"
+        ]
+      },
+      {
+        "guid": "101254",
+        "parents_added": [
+          "1500011567"
+        ],
+        "parents_removed": [
+          "500137"
+        ]
+      },
+      {
+        "guid": "101255",
+        "parents_added": [
+          "1500011567"
+        ],
+        "parents_removed": [
+          "500137"
+        ]
+      },
+      {
+        "guid": "101284",
+        "parents_added": [
+          "1500010934"
+        ],
+        "parents_removed": [
+          "500137"
+        ]
+      },
+      {
+        "guid": "101285",
+        "parents_added": [
+          "1500010934"
+        ],
+        "parents_removed": [
+          "500137"
+        ]
+      },
+      {
+        "guid": "101286",
+        "parents_added": [
+          "1500010934"
+        ],
+        "parents_removed": [
+          "500137"
+        ]
+      },
+      {
+        "guid": "101563",
+        "parents_added": [
+          "1500011121"
+        ],
+        "parents_removed": [
+          "500149"
+        ]
+      },
+      {
+        "guid": "101570",
+        "parents_added": [
+          "1500011121"
+        ],
+        "parents_removed": [
+          "500149"
+        ]
+      },
+      {
+        "guid": "102282",
+        "parents_added": [
+          "500138"
+        ],
+        "parents_removed": [
+          "500150"
+        ]
+      },
+      {
+        "guid": "102283",
+        "parents_added": [
+          "500138"
+        ],
+        "parents_removed": [
+          "500150"
+        ]
+      },
+      {
+        "guid": "102284",
+        "parents_added": [],
+        "parents_removed": [
+          "500150"
+        ]
+      },
+      {
+        "guid": "114141",
+        "parents_added": [
+          "500138"
+        ],
+        "parents_removed": [
+          "500150"
+        ]
+      },
+      {
+        "guid": "137607",
+        "parents_added": [
+          "1500011680"
+        ],
+        "parents_removed": [
+          "500950"
+        ]
+      },
+      {
+        "guid": "269835",
+        "parents_added": [
+          "500137"
+        ],
+        "parents_removed": [
+          "500950"
+        ]
+      },
+      {
+        "guid": "500905",
+        "parents_added": [
+          "1500011680"
+        ],
+        "parents_removed": [
+          "500950"
+        ]
+      },
+      {
+        "guid": "500906",
+        "parents_added": [
+          "1500011680"
+        ],
+        "parents_removed": [
+          "500950"
+        ]
+      },
+      {
+        "guid": "500909",
+        "parents_added": [
+          "1500011680"
+        ],
+        "parents_removed": [
+          "500950"
+        ]
+      },
+      {
+        "guid": "500911",
+        "parents_added": [
+          "1500011680"
+        ],
+        "parents_removed": [
+          "500950"
+        ]
+      },
+      {
+        "guid": "500913",
+        "parents_added": [
+          "1500011680"
+        ],
+        "parents_removed": [
+          "500950"
+        ]
+      },
+      {
+        "guid": "500914",
+        "parents_added": [
+          "1500011680"
+        ],
+        "parents_removed": [
+          "500950"
+        ]
+      },
+      {
+        "guid": "500916",
+        "parents_added": [
+          "5466"
+        ],
+        "parents_removed": []
+      },
+      {
+        "guid": "501254",
+        "parents_added": [],
+        "parents_removed": [
+          "500950"
+        ]
+      },
+      {
+        "guid": "501429",
+        "parents_added": [
+          "1500011680"
+        ],
+        "parents_removed": [
+          "500950"
+        ]
+      },
+      {
+        "guid": "1358000003",
+        "parents_added": [
+          "1500010934"
+        ],
+        "parents_removed": [
+          "500137"
+        ]
+      },
+      {
+        "guid": "1358000075",
+        "parents_added": [
+          "1500010934"
+        ],
+        "parents_removed": [
+          "500137"
+        ]
+      },
+      {
+        "guid": "1358000095",
+        "parents_added": [
+          "1500010934"
+        ],
+        "parents_removed": [
+          "500137"
+        ]
+      },
+      {
+        "guid": "1440134430",
+        "parents_added": [
+          "500138"
+        ],
+        "parents_removed": [
+          "500150"
+        ]
+      },
+      {
+        "guid": "1500011043",
+        "parents_added": [],
+        "parents_removed": [
+          "1500011087"
+        ]
+      },
+      {
+        "guid": "1500011044",
+        "parents_added": [],
+        "parents_removed": [
+          "1500011087"
+        ]
+      },
+      {
+        "guid": "1500011232",
+        "parents_added": [
+          "1500011680"
+        ],
+        "parents_removed": [
+          "500950"
+        ]
+      },
+      {
+        "guid": "1500011236",
+        "parents_added": [
+          "1500011680"
+        ],
+        "parents_removed": [
+          "500950"
+        ]
+      },
+      {
+        "guid": "1500011238",
+        "parents_added": [
+          "1500011680"
+        ],
+        "parents_removed": [
+          "500950"
+        ]
+      },
+      {
+        "guid": "1500011250",
+        "parents_added": [],
+        "parents_removed": [
+          "1500011087"
+        ]
+      },
+      {
+        "guid": "1500301202",
+        "parents_added": [
+          "1500011680"
+        ],
+        "parents_removed": [
+          "500950"
+        ]
+      },
+      {
+        "guid": "1957006500",
+        "parents_added": [
+          "500138"
+        ],
+        "parents_removed": [
+          "500150"
+        ]
+      },
+      {
+        "guid": "1999002072",
+        "parents_added": [
+          "1500011680"
+        ],
+        "parents_removed": [
+          "500950"
+        ]
+      }
+    ],
+    "Moderate": [
+      {
+        "guid": "403",
+        "parents_added": [
+          "500092"
+        ],
+        "parents_removed": [
+          "500116"
+        ]
+      },
+      {
+        "guid": "625",
+        "parents_added": [
+          "1500011120"
+        ],
+        "parents_removed": [
+          "500111"
+        ]
+      },
+      {
+        "guid": "736",
+        "parents_added": [
+          "1500011120"
+        ],
+        "parents_removed": [
+          "500111"
+        ]
+      },
+      {
+        "guid": "3700",
+        "parents_added": [
+          "1500011120"
+        ],
+        "parents_removed": [
+          "500111"
+        ]
+      },
+      {
+        "guid": "100415",
+        "parents_added": [
+          "1500010931"
+        ],
+        "parents_removed": [
+          "500092"
+        ]
+      },
+      {
+        "guid": "100429",
+        "parents_added": [
+          "1500010930"
+        ],
+        "parents_removed": [
+          "500116"
+        ]
+      },
+      {
+        "guid": "100586",
+        "parents_added": [
+          "1500010931"
+        ],
+        "parents_removed": [
+          "500092"
+        ]
+      },
+      {
+        "guid": "110935",
+        "parents_added": [
+          "1500011335"
+        ],
+        "parents_removed": [
+          "500116"
+        ]
+      },
+      {
+        "guid": "118938",
+        "parents_added": [
+          "500094"
+        ],
+        "parents_removed": [
+          "500116"
+        ]
+      },
+      {
+        "guid": "120286",
+        "parents_added": [
+          "1500011334"
+        ],
+        "parents_removed": [
+          "500945"
+        ]
+      },
+      {
+        "guid": "120287",
+        "parents_added": [
+          "1500011334"
+        ],
+        "parents_removed": [
+          "500945"
+        ]
+      },
+      {
+        "guid": "120289",
+        "parents_added": [
+          "1500011334"
+        ],
+        "parents_removed": [
+          "500945"
+        ]
+      },
+      {
+        "guid": "124740",
+        "parents_added": [
+          "1500011334"
+        ],
+        "parents_removed": [
+          "500945"
+        ]
+      },
+      {
+        "guid": "124741",
+        "parents_added": [
+          "1500011334"
+        ],
+        "parents_removed": [
+          "500945"
+        ]
+      },
+      {
+        "guid": "132765",
+        "parents_added": [
+          "500094"
+        ],
+        "parents_removed": [
+          "500116"
+        ]
+      },
+      {
+        "guid": "137599",
+        "parents_added": [
+          "1500011334"
+        ],
+        "parents_removed": [
+          "500945"
+        ]
+      },
+      {
+        "guid": "137601",
+        "parents_added": [
+          "1500011334"
+        ],
+        "parents_removed": [
+          "500945"
+        ]
+      },
+      {
+        "guid": "137607",
+        "parents_added": [
+          "1500011334"
+        ],
+        "parents_removed": [
+          "500945"
+        ]
+      },
+      {
+        "guid": "269756",
+        "parents_added": [
+          "500092"
+        ],
+        "parents_removed": [
+          "500945"
+        ]
+      },
+      {
+        "guid": "500002",
+        "parents_added": [
+          "1500011334"
+        ],
+        "parents_removed": [
+          "500945"
+        ]
+      },
+      {
+        "guid": "500004",
+        "parents_added": [
+          "1500011334"
+        ],
+        "parents_removed": [
+          "500945"
+        ]
+      },
+      {
+        "guid": "500006",
+        "parents_added": [
+          "1500011334"
+        ],
+        "parents_removed": [
+          "500945"
+        ]
+      },
+      {
+        "guid": "500008",
+        "parents_added": [
+          "1500011334"
+        ],
+        "parents_removed": [
+          "500945"
+        ]
+      },
+      {
+        "guid": "500014",
+        "parents_added": [
+          "1500011334"
+        ],
+        "parents_removed": [
+          "500945"
+        ]
+      },
+      {
+        "guid": "500018",
+        "parents_added": [
+          "1500011334"
+        ],
+        "parents_removed": [
+          "500945"
+        ]
+      },
+      {
+        "guid": "500434",
+        "parents_added": [
+          "1500011334"
+        ],
+        "parents_removed": [
+          "500945"
+        ]
+      },
+      {
+        "guid": "500902",
+        "parents_added": [
+          "1500011334"
+        ],
+        "parents_removed": [
+          "500945"
+        ]
+      },
+      {
+        "guid": "601445",
+        "parents_added": [
+          "1500010930"
+        ],
+        "parents_removed": [
+          "500092"
+        ]
+      },
+      {
+        "guid": "930075",
+        "parents_added": [
+          "500094"
+        ],
+        "parents_removed": [
+          "500116"
+        ]
+      },
+      {
+        "guid": "930078",
+        "parents_added": [
+          "500094"
+        ],
+        "parents_removed": [
+          "500116"
+        ]
+      },
+      {
+        "guid": "1010343",
+        "parents_added": [
+          "1500011566"
+        ],
+        "parents_removed": [
+          "500092"
+        ]
+      },
+      {
+        "guid": "1010344",
+        "parents_added": [
+          "1500011566"
+        ],
+        "parents_removed": [
+          "500092"
+        ]
+      },
+      {
+        "guid": "1010345",
+        "parents_added": [
+          "1500011566"
+        ],
+        "parents_removed": [
+          "500092"
+        ]
+      },
+      {
+        "guid": "1010346",
+        "parents_added": [
+          "1500011566"
+        ],
+        "parents_removed": [
+          "500092"
+        ]
+      },
+      {
+        "guid": "1010347",
+        "parents_added": [
+          "1500011566"
+        ],
+        "parents_removed": [
+          "500092"
+        ]
+      },
+      {
+        "guid": "1010359",
+        "parents_added": [
+          "1500011331",
+          "1500011575"
+        ],
+        "parents_removed": [
+          "500094",
+          "25000190"
+        ]
+      },
+      {
+        "guid": "1010360",
+        "parents_added": [
+          "1500011330",
+          "1500011576"
+        ],
+        "parents_removed": [
+          "500094",
+          "25000190"
+        ]
+      },
+      {
+        "guid": "1010361",
+        "parents_added": [
+          "1500011581"
+        ],
+        "parents_removed": [
+          "500094"
+        ]
+      },
+      {
+        "guid": "1010362",
+        "parents_added": [
+          "1500011330"
+        ],
+        "parents_removed": [
+          "500094"
+        ]
+      },
+      {
+        "guid": "1010371",
+        "parents_added": [
+          "1500011686"
+        ],
+        "parents_removed": [
+          "500092"
+        ]
+      },
+      {
+        "guid": "1010372",
+        "parents_added": [
+          "1500011332"
+        ],
+        "parents_removed": [
+          "500094"
+        ]
+      },
+      {
+        "guid": "1010470",
+        "parents_added": [
+          "1500011335",
+          "1500011582"
+        ],
+        "parents_removed": [
+          "500116",
+          "25000191"
+        ]
+      },
+      {
+        "guid": "1010471",
+        "parents_added": [
+          "1500011335",
+          "1500011582"
+        ],
+        "parents_removed": [
+          "500116",
+          "25000191"
+        ]
+      },
+      {
+        "guid": "1010489",
+        "parents_added": [
+          "500094"
+        ],
+        "parents_removed": [
+          "500116"
+        ]
+      },
+      {
+        "guid": "1010516",
+        "parents_added": [
+          "1500010931"
+        ],
+        "parents_removed": [
+          "500092"
+        ]
+      },
+      {
+        "guid": "1010522",
+        "parents_added": [
+          "1500011120"
+        ],
+        "parents_removed": [
+          "500111"
+        ]
+      },
+      {
+        "guid": "1010523",
+        "parents_added": [
+          "1500011120"
+        ],
+        "parents_removed": [
+          "500111"
+        ]
+      },
+      {
+        "guid": "1010524",
+        "parents_added": [
+          "1500011120"
+        ],
+        "parents_removed": [
+          "500111"
+        ]
+      },
+      {
+        "guid": "25000244",
+        "parents_added": [
+          "1500011334"
+        ],
+        "parents_removed": [
+          "500945"
+        ]
+      },
+      {
+        "guid": "102037222",
+        "parents_added": [
+          "1500011581"
+        ],
+        "parents_removed": [
+          "500094"
+        ]
+      },
+      {
+        "guid": "601126110",
+        "parents_added": [
+          "1500011330"
+        ],
+        "parents_removed": [
+          "500094"
+        ]
+      },
+      {
+        "guid": "601128110",
+        "parents_added": [],
+        "parents_removed": [
+          "601128113"
+        ]
+      },
+      {
+        "guid": "1337473001",
+        "parents_added": [
+          "500094"
+        ],
+        "parents_removed": [
+          "500116"
+        ]
+      },
+      {
+        "guid": "1358000000",
+        "parents_added": [
+          "1500010931"
+        ],
+        "parents_removed": [
+          "500092"
+        ]
+      },
+      {
+        "guid": "1358000072",
+        "parents_added": [
+          "1500010931"
+        ],
+        "parents_removed": [
+          "500092"
+        ]
+      },
+      {
+        "guid": "1358000089",
+        "parents_added": [
+          "1500010931"
+        ],
+        "parents_removed": [
+          "500092"
+        ]
+      },
+      {
+        "guid": "1404423000",
+        "parents_added": [
+          "1500011610"
+        ],
+        "parents_removed": []
+      },
+      {
+        "guid": "1404423011",
+        "parents_added": [
+          "1500011334"
+        ],
+        "parents_removed": [
+          "500945"
+        ]
+      },
+      {
+        "guid": "1404423021",
+        "parents_added": [
+          "1500011334"
+        ],
+        "parents_removed": [
+          "500945"
+        ]
+      },
+      {
+        "guid": "1404423036",
+        "parents_added": [
+          "1500011334"
+        ],
+        "parents_removed": [
+          "500945"
+        ]
+      },
+      {
+        "guid": "1453238000",
+        "parents_added": [
+          "1500011331"
+        ],
+        "parents_removed": [
+          "500094"
+        ]
+      },
+      {
+        "guid": "1453239050",
+        "parents_added": [
+          "1500010931"
+        ],
+        "parents_removed": [
+          "500094"
+        ]
+      },
+      {
+        "guid": "1500005200",
+        "parents_added": [
+          "500094"
+        ],
+        "parents_removed": [
+          "500116"
+        ]
+      },
+      {
+        "guid": "1500010001",
+        "parents_added": [
+          "1500011333"
+        ],
+        "parents_removed": [
+          "1500010030"
+        ]
+      },
+      {
+        "guid": "1500010010",
+        "parents_added": [
+          "1500011333"
+        ],
+        "parents_removed": [
+          "1500010030"
+        ]
+      },
+      {
+        "guid": "1500010015",
+        "parents_added": [
+          "1500011333"
+        ],
+        "parents_removed": [
+          "1500010030"
+        ]
+      },
+      {
+        "guid": "1500010020",
+        "parents_added": [
+          "1500011333"
+        ],
+        "parents_removed": [
+          "1500010030"
+        ]
+      },
+      {
+        "guid": "1500010033",
+        "parents_added": [
+          "1500011333"
+        ],
+        "parents_removed": [
+          "1500010030"
+        ]
+      },
+      {
+        "guid": "1500010035",
+        "parents_added": [
+          "1500011333"
+        ],
+        "parents_removed": [
+          "1500010030"
+        ]
+      },
+      {
+        "guid": "1500010100",
+        "parents_added": [
+          "1500011331",
+          "1500011332"
+        ],
+        "parents_removed": [
+          "500094"
+        ]
+      },
+      {
+        "guid": "1500010114",
+        "parents_added": [
+          "1500011334"
+        ],
+        "parents_removed": [
+          "500945"
+        ]
+      },
+      {
+        "guid": "1500010122",
+        "parents_added": [
+          "1500011334"
+        ],
+        "parents_removed": [
+          "500945"
+        ]
+      },
+      {
+        "guid": "1500010143",
+        "parents_added": [
+          "1500011566"
+        ],
+        "parents_removed": [
+          "500092"
+        ]
+      },
+      {
+        "guid": "1500010200",
+        "parents_added": [
+          "1500011566"
+        ],
+        "parents_removed": [
+          "500092"
+        ]
+      },
+      {
+        "guid": "1500010225",
+        "parents_added": [
+          "1500011566"
+        ],
+        "parents_removed": [
+          "500092"
+        ]
+      },
+      {
+        "guid": "1500010500",
+        "parents_added": [
+          "1500010930"
+        ],
+        "parents_removed": [
+          "500092"
+        ]
+      },
+      {
+        "guid": "1500010800",
+        "parents_added": [
+          "1500011330"
+        ],
+        "parents_removed": [
+          "500094"
+        ]
+      },
+      {
+        "guid": "1500010816",
+        "parents_added": [
+          "1500011330",
+          "1500011576"
+        ],
+        "parents_removed": [
+          "500094",
+          "25000190"
+        ]
+      },
+      {
+        "guid": "1500010830",
+        "parents_added": [
+          "1500011610"
+        ],
+        "parents_removed": [
+          "500945"
+        ]
+      },
+      {
+        "guid": "1500011554",
+        "parents_added": [],
+        "parents_removed": [
+          "500945"
+        ]
+      },
+      {
+        "guid": "1500011687",
+        "parents_added": [
+          "1500011334"
+        ],
+        "parents_removed": [
+          "500945"
+        ]
+      },
+      {
+        "guid": "1500301107",
+        "parents_added": [
+          "1500011334"
+        ],
+        "parents_removed": [
+          "500945"
+        ]
+      },
+      {
+        "guid": "1500301201",
+        "parents_added": [
+          "1500011334"
+        ],
+        "parents_removed": [
+          "500945"
+        ]
+      },
+      {
+        "guid": "1500301236",
+        "parents_added": [
+          "1500011334"
+        ],
+        "parents_removed": [
+          "500945"
+        ]
+      },
+      {
+        "guid": "1500301271",
+        "parents_added": [
+          "1500011334"
+        ],
+        "parents_removed": [
+          "500945"
+        ]
+      },
+      {
+        "guid": "1500302511",
+        "parents_added": [
+          "1500011334"
+        ],
+        "parents_removed": [
+          "500945"
+        ]
+      },
+      {
+        "guid": "1500302658",
+        "parents_added": [
+          "1500011334"
+        ],
+        "parents_removed": [
+          "500945"
+        ]
+      },
+      {
+        "guid": "1555000074",
+        "parents_added": [
+          "1500011334"
+        ],
+        "parents_removed": [
+          "500945"
+        ]
+      },
+      {
+        "guid": "1555000077",
+        "parents_added": [
+          "1500011334"
+        ],
+        "parents_removed": [
+          "500945"
+        ]
+      },
+      {
+        "guid": "1555000148",
+        "parents_added": [
+          "1500011334"
+        ],
+        "parents_removed": [
+          "500945"
+        ]
+      },
+      {
+        "guid": "1555000496",
+        "parents_added": [
+          "1500011334"
+        ],
+        "parents_removed": [
+          "500945"
+        ]
+      },
+      {
+        "guid": "1742004622",
+        "parents_added": [
+          "1500011336"
+        ],
+        "parents_removed": [
+          "500094",
+          "25000192"
+        ]
+      },
+      {
+        "guid": "1742004662",
+        "parents_added": [
+          "1500011336"
+        ],
+        "parents_removed": [
+          "500094",
+          "500447",
+          "25000192"
+        ]
+      },
+      {
+        "guid": "1742100024",
+        "parents_added": [
+          "1500011686"
+        ],
+        "parents_removed": [
+          "500092"
+        ]
+      },
+      {
+        "guid": "1742100060",
+        "parents_added": [
+          "1500011334"
+        ],
+        "parents_removed": [
+          "500945"
+        ]
+      },
+      {
+        "guid": "1742100082",
+        "parents_added": [
+          "500094"
+        ],
+        "parents_removed": [
+          "500116"
+        ]
+      },
+      {
+        "guid": "1742100238",
+        "parents_added": [
+          "1500011686"
+        ],
+        "parents_removed": [
+          "500092"
+        ]
+      },
+      {
+        "guid": "1742100558",
+        "parents_added": [
+          "1500011331"
+        ],
+        "parents_removed": [
+          "500094"
+        ]
+      },
+      {
+        "guid": "1742100560",
+        "parents_added": [
+          "1500011331"
+        ],
+        "parents_removed": [
+          "500094"
+        ]
+      },
+      {
+        "guid": "1999003219",
+        "parents_added": [
+          "1500011333"
+        ],
+        "parents_removed": [
+          "500092",
+          "25000192"
+        ]
+      },
+      {
+        "guid": "2100116112",
+        "parents_added": [
+          "2015"
+        ],
+        "parents_removed": []
+      },
+      {
+        "guid": "2130020170",
+        "parents_added": [
+          "1500010931"
+        ],
+        "parents_removed": [
+          "500092"
+        ]
+      }
+    ]
+  },
+  "operations": [
+    {
+      "affected_guids": [],
+      "condition": "@500137/.//BuildingList[Item/Building='101323' and Item/Building='101254']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/cleanups.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='101323'][1]",
+      "type": "remove",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "101323"
+      ],
+      "condition": "@500137/.//BuildingList[Item/Building='101323' and Item/Building='101254']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/cleanups.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='101254'][1]",
+      "type": "addprevsibling",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "500916"
+      ],
+      "condition": null,
+      "conditional": false,
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='7305']",
+      "type": "replace",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "500916"
+      ],
+      "condition": null,
+      "conditional": false,
+      "conservative_removed_anchor": true,
+      "file": "data/config/export/main/asset/cleanups.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='7305']",
+      "reason": "selector matched a prior menu state but its anchor or parent path was removed; retained as a hide-set superset",
+      "type": "replace",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/cleanups.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='7305']",
+      "type": "remove",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/cleanups.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='6623']",
+      "type": "remove",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "6623"
+      ],
+      "condition": null,
+      "conditional": false,
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='501254']",
+      "type": "replace",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "6623"
+      ],
+      "condition": null,
+      "conditional": false,
+      "conservative_removed_anchor": true,
+      "file": "data/config/export/main/asset/cleanups.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='501254']",
+      "reason": "selector matched a prior menu state but its anchor or parent path was removed; retained as a hide-set superset",
+      "type": "replace",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "269756"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/cleanups.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500506']",
+      "type": "addnextsibling",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/cleanups.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='269756']",
+      "type": "remove",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "269835"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/cleanups.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500916']",
+      "type": "addnextsibling",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/cleanups.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='269835']",
+      "type": "remove",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "137602"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/cleanups.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Drakkam-new-population-Merchants",
+      "conditional": true,
+      "file": "data/config/export/main/asset/compat.include.xml",
+      "matches": 4,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1555000496' or Building='1555000074' or Building='1555000148' or Building='1555000077']",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "/Values/ConstructionCategory/BuildingList/Item[Building='2130020170']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/compat.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='2130020170']",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#military_attention",
+      "conditional": true,
+      "file": "data/config/export/main/asset/compat.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1742100060']",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#military_attention",
+      "conditional": true,
+      "file": "data/config/export/main/asset/compat.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1742100558' or Building='1742100560']",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#military_attention",
+      "conditional": true,
+      "file": "data/config/export/main/asset/compat.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1742100007']",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#military_attention",
+      "conditional": true,
+      "file": "data/config/export/main/asset/compat.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1742100238' or Building='1742100024']",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#jakob_pescatarians",
+      "conditional": true,
+      "file": "data/config/export/main/asset/compat.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1500010100']",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#jakob_pescatarians",
+      "conditional": true,
+      "file": "data/config/export/main/asset/compat.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1500010100']",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#jakob_pescatarians",
+      "conditional": true,
+      "file": "data/config/export/main/asset/compat.include.xml",
+      "matches": 3,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1500010816' or Building='1500010800']",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#jakob_new_world_cities",
+      "conditional": true,
+      "file": "data/config/export/main/asset/compat.include.xml",
+      "matches": 4,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1500011232' or Building='1500011238' or Building='1500011236']",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-sardines-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/compat.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1500010122']",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-cheese-jakob",
+      "conditional": true,
+      "conservative_removed_anchor": true,
+      "file": "data/config/export/main/asset/compat.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1500010111']",
+      "reason": "selector matched a prior menu state but its anchor or parent path was removed; retained as a hide-set superset",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-seafood-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/compat.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1500010114' or Building='1500011554']",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-seafood-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/compat.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1500011554']",
+      "type": "remove",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#votive_church",
+      "conditional": true,
+      "file": "data/config/export/main/asset/compat.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1453238000']",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#gymnasium_school",
+      "conditional": true,
+      "file": "data/config/export/main/asset/compat.include.xml",
+      "matches": 4,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='601126110']",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#city_hall",
+      "conditional": true,
+      "file": "data/config/export/main/asset/compat.include.xml",
+      "matches": 3,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1453239050']",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#city_hall @500092/ConstructionCategory/BuildingList[not(Item/Building='1453239050')]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/compat.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1453239050']",
+      "type": "remove",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "1453239050"
+      ],
+      "condition": "#city_hall @500092/ConstructionCategory/BuildingList[not(Item/Building='1453239050')]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/compat.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='100415' or Engineer or Investor<=20000][last()]",
+      "type": "addnextsibling",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#municipal_theatre",
+      "conditional": true,
+      "file": "data/config/export/main/asset/compat.include.xml",
+      "matches": 4,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='102037222']",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#post_offices",
+      "conditional": true,
+      "file": "data/config/export/main/asset/compat.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='601128113']",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "1404423000"
+      ],
+      "condition": "#IndustrializedLowTierProductionFishery /Values/ConstructionCategory/BuildingList[not(Item/Building='1404423000')]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/compat.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Artisan<=1][last()]",
+      "type": "addnextsibling",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#IndustrializedLowTierProduction /Values/ConstructionCategory/BuildingList/Item[Building='1404423021' or Building='1404423011' or Building='1500301107' or Building='1404423036' or Building='1500302341']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/compat.include.xml",
+      "matches": 4,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1404423021' or Building='1404423011' or Building='1500301107' or Building='1404423036' or Building='1500302341']",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#biscuit_works_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/compat.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1500302658']",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#pralines_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/compat.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1500302511']",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#lion053_ow_chapels @500094/ConstructionCategory/BuildingList/Item[Building='2100115156' and not(CompactHide)]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/compat.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='2100115156']",
+      "type": "addnextsibling",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#lion053_ow_chapels @500094/ConstructionCategory/BuildingList/Item[Building='2100115156' and not(CompactHide)]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/compat.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='2100115156']",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#lion053_ow_chapels @25000190/ConstructionCategory/BuildingList[not(Item/Building='2100115156')]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/compat.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[1]",
+      "type": "addprevsibling",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#lion053_downtown /Values/ConstructionCategory/BuildingList/Item[Building='2100116115'][2]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/compat.include.xml",
+      "matches": 21,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='2100116115'][position()<last()]",
+      "type": "remove",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "2100116112"
+      ],
+      "condition": "#lion053_downtown !/Values/ConstructionCategory/BuildingList[Item/Building='2100116112']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/compat.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='3741']",
+      "type": "addnextsibling",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "/Values/ConstructionCategory/BuildingList/Item[Building='1010463' or Building='1337500011' or Building='1337500012' or Building='1337500018' or Building='1337500019' or Building='2000150010' or Building='2000150036']",
+      "conditional": true,
+      "conservative_removed_anchor": true,
+      "file": "data/config/export/main/asset/compat.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010463' or Building='1337500011' or Building='1337500012' or Building='1337500018' or Building='1337500019' or Building='2000150010' or Building='2000150036']",
+      "reason": "selector matched a prior menu state but its anchor or parent path was removed; retained as a hide-set superset",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Taludas_TheWholesomeHaciendaHaul",
+      "conditional": true,
+      "file": "data/config/export/main/asset/compat.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1999002072']",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#FamTaubeLexy_NewWorldHotels",
+      "conditional": true,
+      "file": "data/config/export/main/asset/compat.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='133496' or Building='137607']",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/tabs.include.xml",
+      "matches": 3,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='7431' or Building='100429' or Building='403']",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "403",
+        "7431",
+        "100429"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/tabs.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/tabs.include.xml",
+      "matches": 3,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[City]",
+      "type": "remove",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "110935",
+        "118938",
+        "132765",
+        "930075",
+        "930078",
+        "1010470",
+        "1010471",
+        "1010489",
+        "1337473001",
+        "1440137020",
+        "1500005200",
+        "1500006071",
+        "1742100082",
+        "1957007000",
+        "1957009000"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/tabs.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/tabs.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionMenu/RegionMenu/Moderate/CategoryMode/BuildingCategory/Categories/Item[Category='500116']",
+      "type": "remove",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/tabs.include.xml",
+      "matches": 2,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "6117",
+        "102282",
+        "102283",
+        "114141",
+        "1440134430",
+        "1957006500",
+        "2143505019"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/tabs.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/tabs.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionMenu/RegionMenu/Colony01/CategoryMode/BuildingCategory/Categories/Item[Category='500150']",
+      "type": "remove",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/tabs.include.xml",
+      "matches": 2,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "1500010931",
+        "1500010932",
+        "1500011332"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ow-groups.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "1500010931"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ow-groups.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='100415' or position()=last()][1]",
+      "type": "addnextsibling",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "1500010932"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ow-groups.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010463' or position()=last()][1]",
+      "type": "addnextsibling",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ow-groups.include.xml",
+      "matches": 3,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='100415' or Building='1010516' or Building='100586']",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "100415",
+        "100586",
+        "1010516",
+        "1358000000",
+        "1358000072",
+        "1358000089",
+        "1453239050",
+        "2130020170"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ow-groups.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "conservative_removed_anchor": true,
+      "file": "data/config/export/main/asset/ow-groups.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010463' or Building='1010462' or Building='1010464']",
+      "reason": "selector matched a prior menu state but its anchor or parent path was removed; retained as a hide-set superset",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "1500011330",
+        "1500011576"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ow-groups.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "1500011330"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ow-groups.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010360' or position()=last()][1]",
+      "type": "addnextsibling",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ow-groups.include.xml",
+      "matches": 3,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010360' or Building='1010362']",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "1010360",
+        "1010362",
+        "601126110",
+        "1500010800",
+        "1500010816"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ow-groups.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "1010360",
+        "1500010816"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ow-groups.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "1500011576"
+      ],
+      "condition": "@1500011576/ConstructionCategory/BuildingList/Item[2]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/ow-groups.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010360' or Worker>'750'][1]",
+      "type": "addprevsibling",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500011576/ConstructionCategory/BuildingList/Item[2]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/ow-groups.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[CompactEducation]",
+      "type": "remove",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "1500011331",
+        "1500011575"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ow-groups.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "1500011331"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ow-groups.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010359' or position()=last()][1]",
+      "type": "addnextsibling",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ow-groups.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010359']",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "1010359",
+        "1453238000",
+        "1500010100",
+        "1742100558",
+        "1742100560"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ow-groups.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "/Values/ConstructionCategory/BuildingList/Item/PlatformVisibility[text()='Console']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/ow-groups.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item/PlatformVisibility[text()='Console']",
+      "type": "remove",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "1010359"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ow-groups.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "1500011575"
+      ],
+      "condition": "@1500011575/ConstructionCategory/BuildingList/Item[2]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/ow-groups.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010359' or Worker>'150'][1]",
+      "type": "addprevsibling",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500011575/ConstructionCategory/BuildingList/Item[2] /Values/ConstructionCategory/BuildingList/Item/PlatformVisibility[text()='Console']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/ow-groups.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item/PlatformVisibility[text()='Console']",
+      "type": "remove",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500011575/ConstructionCategory/BuildingList/Item[2]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/ow-groups.include.xml",
+      "matches": 3,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[CompactReligion]",
+      "type": "remove",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ow-groups.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010372']",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "1010372",
+        "1500010100"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ow-groups.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "1500011332"
+      ],
+      "condition": "@1500011332/ConstructionCategory/BuildingList/Item[2]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/ow-groups.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[1]",
+      "type": "addprevsibling",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500011332/ConstructionCategory/BuildingList/Item[2]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/ow-groups.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[CompactMarket]",
+      "type": "remove",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "1500011335",
+        "1500011582"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ow-groups.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "1500011335"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ow-groups.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010470' or position()=last()][1]",
+      "type": "addnextsibling",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "1500011582"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ow-groups.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010470' or position()=last()][1]",
+      "type": "addnextsibling",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ow-groups.include.xml",
+      "matches": 5,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010470' or Building='1010471' or Building='110935']",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "110935",
+        "1010470",
+        "1010471"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ow-groups.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "1010470",
+        "1010471"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ow-groups.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "1500011581"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ow-groups.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ow-groups.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010361']",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "1010361",
+        "102037222"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ow-groups.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "1500011581"
+      ],
+      "condition": "@1500011581/ConstructionCategory/BuildingList/Item[2]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/ow-groups.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010361' or position()=last()][1]",
+      "type": "addnextsibling",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500011581/ConstructionCategory/BuildingList/Item[2]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/ow-groups.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[CompactEntertainment]",
+      "type": "remove",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "1500011610"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ow-groups.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ow-groups.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010278' or Building='1999002380' or Building='1500010830' or Building='100654']",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "1404423000",
+        "1500010830"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ow-groups.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "1500011610"
+      ],
+      "condition": "@1500011610/ConstructionCategory/BuildingList/Item[2]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/ow-groups.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010278' or Farmer<50][1]",
+      "type": "addnextsibling",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500011610/ConstructionCategory/BuildingList/Item[2]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/ow-groups.include.xml",
+      "matches": 3,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[CompactBasicFood]",
+      "type": "remove",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "1500010930"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ow-groups.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "1500010930"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ow-groups.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='601445']",
+      "type": "addnextsibling",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ow-groups.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='100429']",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ow-groups.include.xml",
+      "matches": 3,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='601326' or Building='601445' or Building='1500010500' or Building='132780' or Building='132782' or Building='132781' or Building='132765']",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "100429",
+        "601445",
+        "1500010500"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ow-groups.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "100780",
+        "117547",
+        "1500010001",
+        "1500010010",
+        "1500010015",
+        "1500010020",
+        "1500010033",
+        "1500010035",
+        "1500011333",
+        "1999003219"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ow-groups.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "100783",
+        "100784",
+        "101331",
+        "500506",
+        "1010136"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ow-groups.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "replace",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "2143505006"
+      ],
+      "condition": "#khobs_land_oil_depot",
+      "conditional": true,
+      "file": "data/config/export/main/asset/ow-groups.include.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "1500011333"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ow-groups.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500506' or position()=last()][1]",
+      "type": "addnextsibling",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "0"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ow-groups.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ow-groups.include.xml",
+      "matches": 10,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='0' or Building='1500010030' or Building='117559' or Building='1500010001' or Building='1999003219']",
+      "type": "remove",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "1500011120"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ow-groups.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "1500011120"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ow-groups.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='100519' or position()=last()][1]",
+      "type": "addnextsibling",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ow-groups.include.xml",
+      "matches": 6,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010522' or Building='1010523' or Building='736' or Building='625' or Building='3700' or Building='1010524']",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "625",
+        "736",
+        "3700",
+        "1010522",
+        "1010523",
+        "1010524"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ow-groups.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "/Values/ConstructionCategory/BuildingList/Item/PlatformVisibility[text()='Console']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/ow-groups.include.xml",
+      "matches": 6,
+      "path": "/Values/ConstructionCategory/BuildingList/Item/PlatformVisibility[text()='Console']",
+      "type": "remove",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "1500011686"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ow-groups.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ow-groups.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010371']",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "1010371",
+        "1742100024",
+        "1742100238"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ow-groups.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "1500011686"
+      ],
+      "condition": "@1500011686/ConstructionCategory/BuildingList/Item[2]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/ow-groups.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010371' or position()=last()][1]",
+      "type": "addnextsibling",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500011686/ConstructionCategory/BuildingList/Item[2]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/ow-groups.include.xml",
+      "matches": 3,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[CompactWarehouse]",
+      "type": "remove",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "1500011336"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ow-dlc.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "1500011336"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ow-dlc.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='135100' or position()=last()][1]",
+      "type": "addnextsibling",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "1500011336"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ow-dlc.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='135100' or Investor>'5000' or position()=last()][1]",
+      "type": "addprevsibling",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "conservative_removed_anchor": true,
+      "file": "data/config/export/main/asset/ow-dlc.include.xml",
+      "matches": 3,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='135100' or Building='135099' or Building='134629']",
+      "reason": "selector matched a prior menu state but its anchor or parent path was removed; retained as a hide-set superset",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "1742004622",
+        "1742004662"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ow-dlc.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "1500011542",
+        "1500011672"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ow-dlc.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "1500011672"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ow-dlc.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Tourist<=250][last()]",
+      "type": "addnextsibling",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "1500011542"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ow-dlc.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='132780' or Farmer or Worker or Artisan or Tourist<=250][last()]",
+      "type": "addnextsibling",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "conservative_removed_anchor": true,
+      "file": "data/config/export/main/asset/ow-dlc.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='132780' or Building='132782' or Building='132781']",
+      "reason": "selector matched a prior menu state but its anchor or parent path was removed; retained as a hide-set superset",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ow-dlc.include.xml",
+      "matches": 3,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[CompactMall or CompactHide]",
+      "type": "remove",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "1500010933",
+        "1500010934"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/nw-groups.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "1500010934"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/nw-groups.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='101285' or position()=last()][1]",
+      "type": "addnextsibling",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "1500010933"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/nw-groups.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='101275' or position()=last()][1]",
+      "type": "addnextsibling",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "conservative_removed_anchor": true,
+      "file": "data/config/export/main/asset/nw-groups.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='101275' or Building='101274' or Building='101276' or Building='1337500011' or Building='1337500012' or Building='1337500018' or Building='1337500019' or Building='2000150010' or Building='2000150036']",
+      "reason": "selector matched a prior menu state but its anchor or parent path was removed; retained as a hide-set superset",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!@500950/ConstructionCategory/BuildingList[not(Item/Building='134614')]",
+      "conditional": true,
+      "conservative_removed_anchor": true,
+      "file": "data/config/export/main/asset/nw-groups.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='133004' or Building='133030' or Building='133031' or Building='134614']",
+      "reason": "selector matched a prior menu state but its anchor or parent path was removed; retained as a hide-set superset",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "7425"
+      ],
+      "condition": "!@500950/ConstructionCategory/BuildingList[not(Item/Building='134614')]",
+      "conditional": true,
+      "conservative_removed_anchor": true,
+      "file": "data/config/export/main/asset/nw-groups.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='134614']",
+      "reason": "selector matched a prior menu state but its anchor or parent path was removed; retained as a hide-set superset",
+      "type": "addnextsibling",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/nw-groups.include.xml",
+      "matches": 3,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='101285' or Building='101284' or Building='101286']",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "101284",
+        "101285",
+        "101286",
+        "1358000003",
+        "1358000075",
+        "1358000095"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/nw-groups.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/nw-groups.include.xml",
+      "matches": 7,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[CompactAdministration or CompactInstitution or CompactHide]",
+      "type": "remove",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "632",
+        "742",
+        "4797",
+        "101563",
+        "101570",
+        "1500011121"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/nw-groups.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "1500011121"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/nw-groups.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='101344']",
+      "type": "addnextsibling",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "0"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/nw-groups.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/nw-groups.include.xml",
+      "matches": 6,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='0' or Building='101563' or Building='101570' or Building='632' or Building='742' or Building='4797']",
+      "type": "remove",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "743",
+        "823",
+        "4799",
+        "117861",
+        "117863",
+        "1500011122"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/other-groups.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "1500011122"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/other-groups.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='117871']",
+      "type": "addnextsibling",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "0"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/other-groups.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/other-groups.include.xml",
+      "matches": 6,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='0' or Building='117861' or Building='743' or Building='117863' or Building='823' or Building='4799']",
+      "type": "remove",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "822",
+        "824",
+        "4798",
+        "112671",
+        "1500011123"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/other-groups.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "1500011123"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/other-groups.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='116030']",
+      "type": "addnextsibling",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "0"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/other-groups.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/other-groups.include.xml",
+      "matches": 5,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='0' or Building='112671' or Building='824' or Building='822' or Building='4798']",
+      "type": "remove",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "1500011570",
+        "1500011571",
+        "1500011572",
+        "1500011573"
+      ],
+      "condition": "@500092/ConstructionCategory/BuildingList/Item[Building='1010344']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/residences.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "112091",
+        "112652",
+        "114436",
+        "114437",
+        "1500011566",
+        "1500011567",
+        "1500011568",
+        "1500011569",
+        "1500011583"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/residences.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@500092/ConstructionCategory/BuildingList/Item[Building='1010344']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/residences.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010343']",
+      "type": "merge",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@500092/ConstructionCategory/BuildingList/Item[Building='1010344']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/residences.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010344']",
+      "type": "merge",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@500092/ConstructionCategory/BuildingList/Item[Building='1010344'] /Values/ConstructionCategory/BuildingList/Item[Building='1010345']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/residences.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010345']",
+      "type": "merge",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@500092/ConstructionCategory/BuildingList/Item[Building='1010344'] /Values/ConstructionCategory/BuildingList/Item[Building='1010346']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/residences.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010346']",
+      "type": "merge",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@500092/ConstructionCategory/BuildingList/Item[Building='1010344'] /Values/ConstructionCategory/BuildingList/Item[Building='1010347']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/residences.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010347']",
+      "type": "merge",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "1500011566"
+      ],
+      "condition": "@500092/ConstructionCategory/BuildingList/Item[Building='1010344']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/residences.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Residence and Farmer<=0][last()]",
+      "type": "addnextsibling",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "1010343",
+        "1010344",
+        "1010345",
+        "1010346",
+        "1010347",
+        "1500010143",
+        "1500010200",
+        "1500010225"
+      ],
+      "condition": "@500092/ConstructionCategory/BuildingList/Item[Building='1010344']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/residences.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@500092/ConstructionCategory/BuildingList/Item[Building='1010344'] /Values/ConstructionCategory/BuildingList/Item[CompactResidence]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/residences.include.xml",
+      "matches": 8,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[CompactResidence]",
+      "type": "remove",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@500137/ConstructionCategory/BuildingList/Item[Building='101255']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/residences.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='101254']",
+      "type": "merge",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@500137/ConstructionCategory/BuildingList/Item[Building='101255']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/residences.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='101255']",
+      "type": "merge",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@500137/ConstructionCategory/BuildingList/Item[Building='101255'] /Values/ConstructionCategory/BuildingList/Item[Building='5405']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/residences.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='5405']",
+      "type": "merge",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "1500011567"
+      ],
+      "condition": "@500137/ConstructionCategory/BuildingList/Item[Building='101255']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/residences.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='101254'][last()]",
+      "type": "addnextsibling",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "5405",
+        "101254",
+        "101255"
+      ],
+      "condition": "@500137/ConstructionCategory/BuildingList/Item[Building='101255']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/residences.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@500137/ConstructionCategory/BuildingList/Item[Building='101255'] /Values/ConstructionCategory/BuildingList/Item[CompactResidence]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/residences.include.xml",
+      "matches": 3,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[CompactResidence]",
+      "type": "remove",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "1500011334"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ow-consumables.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "1500011334"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ow-consumables.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionMenu/RegionMenu/Moderate/CategoryMode/BuildingCategory/Categories/Item[Category='500945']",
+      "type": "addprevsibling",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ow-consumables.include.xml",
+      "matches": 1,
+      "path": "/Values/Text",
+      "type": "merge",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ow-consumables.include.xml",
+      "matches": 10,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='25000244' or Building='500004' or Building='500002' or Building='500006' or Building='500008' or Building='500902' or Building='500434' or Building='500014' or Building='500013' or Building='500018']",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ow-consumables.include.xml",
+      "matches": 8,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='133496' or Building='137601' or Building='137607' or Building='120287' or Building='137599' or Building='120286' or Building='124740' or Building='137604' or Building='124741' or Building='120289']",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "120286",
+        "120287",
+        "120289",
+        "124740",
+        "124741",
+        "137599",
+        "137601",
+        "137607",
+        "500002",
+        "500004",
+        "500006",
+        "500008",
+        "500014",
+        "500018",
+        "500434",
+        "500902",
+        "25000244",
+        "1404423011",
+        "1404423021",
+        "1404423036",
+        "1500010114",
+        "1500010122",
+        "1500011610",
+        "1500011681",
+        "1500011687",
+        "1500301107",
+        "1500301201",
+        "1500301236",
+        "1500301271",
+        "1500302511",
+        "1500302658",
+        "1555000074",
+        "1555000077",
+        "1555000148",
+        "1555000496",
+        "1742100060"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ow-consumables.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ow-consumables.include.xml",
+      "matches": 37,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[CompactFood]",
+      "type": "remove",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "1500011680"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/nw-consumables.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "1500011680"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/nw-consumables.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionMenu/RegionMenu/Colony01/CategoryMode/BuildingCategory/Categories/Item[Category='500950']",
+      "type": "addprevsibling",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/nw-consumables.include.xml",
+      "matches": 1,
+      "path": "/Values/Text",
+      "type": "merge",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/nw-consumables.include.xml",
+      "matches": 6,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500905' or Building='500906' or Building='500911' or Building='500913' or Building='500909' or Building='500914']",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/nw-consumables.include.xml",
+      "matches": 4,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='501429' or Building='137604' or Building='6610' or Building='5813' or Building='5465']",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [
+        "5465",
+        "5813",
+        "6610",
+        "137607",
+        "500905",
+        "500906",
+        "500909",
+        "500911",
+        "500913",
+        "500914",
+        "501429",
+        "1500011232",
+        "1500011236",
+        "1500011238",
+        "1500301202",
+        "1999002072"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/nw-consumables.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/nw-consumables.include.xml",
+      "matches": 17,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[CompactFood]",
+      "type": "remove",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 11,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[CompactAdministration or CompactInstitution or CompactTourist or CompactHide]",
+      "type": "remove",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 17,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[CompactEducation or CompactReligion or CompactCulture or CompactMall or CompactVenue or CompactHide]",
+      "type": "remove",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 6,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[CompactDefense or CompactHide]",
+      "type": "remove",
+      "unit_id": "jakob_compact_menus"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 3,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[CompactCulture or CompactHide]",
+      "type": "remove",
+      "unit_id": "jakob_compact_menus"
+    }
+  ],
   "ornament_regions": {},
-  "outcome": "skipped_inactive_duplicate",
+  "outcome": "applied",
   "provenance": {},
-  "reason": "Duplicate ModID is provided by active unit 3229818/[UI] Compact Build Menus (Jakob)",
-  "regions": {},
+  "regions": {
+    "Africa": [
+      "1500011122"
+    ],
+    "Arctic": [
+      "1500011123"
+    ],
+    "Colony01": [
+      "1500010933",
+      "1500010934",
+      "1500011121",
+      "1500011567",
+      "1500011680"
+    ],
+    "Moderate": [
+      "100780",
+      "117547",
+      "1500010930",
+      "1500010931",
+      "1500010932",
+      "1500011120",
+      "1500011330",
+      "1500011331",
+      "1500011332",
+      "1500011333",
+      "1500011334",
+      "1500011335",
+      "1500011566",
+      "1500011575",
+      "1500011576",
+      "1500011581",
+      "1500011582",
+      "1500011610",
+      "1500011686"
+    ]
+  },
   "relpath": "compact-menus-jakob",
-  "removed_entries": {},
+  "removed_entries": {
+    "Colony01": [
+      "7305"
+    ],
+    "Moderate": [
+      "117559"
+    ]
+  },
   "source_name": "Compact Menus (Jakob)",
   "version": "3.1.4"
 }

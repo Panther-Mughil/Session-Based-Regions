@@ -12,7 +12,7 @@
   "ornament_regions": {},
   "outcome": "skipped_inactive_duplicate",
   "provenance": {},
-  "reason": "Duplicate ModID is provided by active unit 4584455/[Addon] Noblesse oblige (Ricky&Taludas)/[Gameplay] Municipal Theatre GU16",
+  "reason": "Duplicate ModID is provided by active unit noblesse-oblige/[Gameplay] Municipal Theatre GU16",
   "regions": {},
   "relpath": "municipal-theatre",
   "removed_entries": {},

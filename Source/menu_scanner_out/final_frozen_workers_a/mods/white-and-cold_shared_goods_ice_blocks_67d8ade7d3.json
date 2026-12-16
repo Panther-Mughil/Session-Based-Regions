@@ -5,14 +5,26 @@
     "regions": {}
   },
   "conditional_changes": [],
-  "content_hash": null,
+  "content_hash": "35411ee4ee7e5c1b4f42c0ae261bad7bd167a3374e2b926793fd7860a6a2549e",
   "mod_id": "shared_goods_ice_blocks",
   "moved_entries": {},
-  "operations": [],
+  "operations": [
+    {
+      "affected_guids": [
+        "1742004572"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "shared_goods_ice_blocks"
+    }
+  ],
   "ornament_regions": {},
-  "outcome": "skipped_inactive_duplicate",
+  "outcome": "applied_no_menu_delta",
   "provenance": {},
-  "reason": "Duplicate ModID is provided by active unit 5200281/[DLC] White and Cold/shared_goods_ice_blocks",
   "regions": {},
   "relpath": "white-and-cold/shared_goods_ice_blocks",
   "removed_entries": {},

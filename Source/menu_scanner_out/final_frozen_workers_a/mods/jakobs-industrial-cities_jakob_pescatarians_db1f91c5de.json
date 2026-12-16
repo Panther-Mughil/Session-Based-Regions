@@ -1,19 +1,566 @@
 {
-  "category_paths": {},
+  "category_paths": {
+    "Moderate:1500010100": [
+      [
+        "25000189"
+      ]
+    ],
+    "Moderate:1500010143": [
+      [
+        "25000189"
+      ],
+      [
+        "500092"
+      ]
+    ],
+    "Moderate:1500010830": [
+      [
+        "25000189"
+      ]
+    ]
+  },
   "changes": {
     "ornament_regions": {},
-    "regions": {}
+    "regions": {
+      "Moderate": {
+        "added": [
+          "1500010100",
+          "1500010143",
+          "1500010830"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [
+          {
+            "guid": "1500010114",
+            "parents_added": [
+              "25000189"
+            ],
+            "parents_removed": [
+              "25000190"
+            ]
+          },
+          {
+            "guid": "1500010191",
+            "parents_added": [
+              "25000189"
+            ],
+            "parents_removed": [
+              "25000190"
+            ]
+          }
+        ],
+        "removed": []
+      }
+    }
   },
-  "conditional_changes": [],
-  "content_hash": null,
+  "conditional_changes": [
+    {
+      "affected_guids": [],
+      "condition": "#cheat-instant-residences-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "jakob_pescatarians"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Insta_Residences",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "jakob_pescatarians"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#buildable_residences",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "jakob_pescatarians"
+    },
+    {
+      "affected_guids": [
+        "2100115156"
+      ],
+      "condition": "#lion053_ow_chapels @25000189/ConstructionCategory/BuildingList/Item[Building='2100115156' and not(Farmer)]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Farmer<=200][last()]",
+      "type": "addnextsibling",
+      "unit_id": "jakob_pescatarians"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#lion053_ow_chapels @25000189/ConstructionCategory/BuildingList/Item[Building='2100115156' and not(Farmer)]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='2100115156' and not(Farmer)]",
+      "type": "remove",
+      "unit_id": "jakob_pescatarians"
+    },
+    {
+      "affected_guids": [
+        "1500010830"
+      ],
+      "condition": "#ow-vegetables-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Farmer or Worker<=1][last()]",
+      "type": "addnextsibling",
+      "unit_id": "jakob_pescatarians"
+    },
+    {
+      "affected_guids": [
+        "1500011465"
+      ],
+      "condition": "#ow-clothes-jakob /Values/ConstructionCategory/BuildingList[not(Item/Building='1500011465')]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Farmer or Worker<=1][last()]",
+      "type": "addnextsibling",
+      "unit_id": "jakob_pescatarians"
+    },
+    {
+      "affected_guids": [
+        "1500010191"
+      ],
+      "condition": "#ow-olive-soap-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Farmer or Worker<=500][last()]",
+      "type": "addnextsibling",
+      "unit_id": "jakob_pescatarians"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-olive-soap-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1500010191']",
+      "type": "remove",
+      "unit_id": "jakob_pescatarians"
+    },
+    {
+      "affected_guids": [
+        "1500010114"
+      ],
+      "condition": "#ow-seafood-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Farmer or Worker<=500][last()]",
+      "type": "addnextsibling",
+      "unit_id": "jakob_pescatarians"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-seafood-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1500010114']",
+      "type": "remove",
+      "unit_id": "jakob_pescatarians"
+    },
+    {
+      "affected_guids": [
+        "1500010143"
+      ],
+      "condition": "@1500011561/InstantResidences",
+      "conditional": true,
+      "file": "data/config/export/main/asset/menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Worker<=1][last()]",
+      "type": "addnextsibling",
+      "unit_id": "jakob_pescatarians"
+    },
+    {
+      "affected_guids": [
+        "1500010143"
+      ],
+      "condition": "@1500011561/InstantResidences",
+      "conditional": true,
+      "file": "data/config/export/main/asset/menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Farmer or Worker<=1][last()]",
+      "type": "addnextsibling",
+      "unit_id": "jakob_pescatarians"
+    },
+    {
+      "affected_guids": [
+        "1500010143"
+      ],
+      "condition": "@1500011561/InstantResidences #jakob_compact_menus",
+      "conditional": true,
+      "file": "data/config/export/main/asset/menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Farmer or Worker<=1][last()]",
+      "type": "addnextsibling",
+      "unit_id": "jakob_pescatarians"
+    }
+  ],
+  "content_hash": "774771eef93ca3e7db7e97c2d25f5f5544377839172074bf666adaa4750168e7",
   "mod_id": "jakob_pescatarians",
-  "moved_entries": {},
-  "operations": [],
+  "moved_entries": {
+    "Moderate": [
+      {
+        "guid": "1500010114",
+        "parents_added": [
+          "25000189"
+        ],
+        "parents_removed": [
+          "25000190"
+        ]
+      },
+      {
+        "guid": "1500010191",
+        "parents_added": [
+          "25000189"
+        ],
+        "parents_removed": [
+          "25000190"
+        ]
+      }
+    ]
+  },
+  "operations": [
+    {
+      "affected_guids": [
+        "1500011561"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "jakob_pescatarians"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#cheat-instant-residences-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "jakob_pescatarians"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Insta_Residences",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "jakob_pescatarians"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#buildable_residences",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "jakob_pescatarians"
+    },
+    {
+      "affected_guids": [
+        "1500010142",
+        "1500010194",
+        "1500010809"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/deprecated.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "jakob_pescatarians"
+    },
+    {
+      "affected_guids": [
+        "1500010816",
+        "1500010818",
+        "1500010841",
+        "1500010842"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/jakob/small-library/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "jakob_pescatarians"
+    },
+    {
+      "affected_guids": [
+        "1500010143",
+        "1500010144",
+        "1500010146",
+        "1500010147",
+        "1500010170",
+        "1500010282",
+        "1500010833"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/residences.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "jakob_pescatarians"
+    },
+    {
+      "affected_guids": [
+        "1500010144",
+        "1500010148",
+        "1500010172",
+        "1500010311",
+        "1500010321"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/residences.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "jakob_pescatarians"
+    },
+    {
+      "affected_guids": [
+        "2100115156"
+      ],
+      "condition": "#lion053_ow_chapels @25000189/ConstructionCategory/BuildingList/Item[Building='2100115156' and not(Farmer)]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Farmer<=200][last()]",
+      "type": "addnextsibling",
+      "unit_id": "jakob_pescatarians"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#lion053_ow_chapels @25000189/ConstructionCategory/BuildingList/Item[Building='2100115156' and not(Farmer)]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='2100115156' and not(Farmer)]",
+      "type": "remove",
+      "unit_id": "jakob_pescatarians"
+    },
+    {
+      "affected_guids": [
+        "1500010100",
+        "1500010186",
+        "1500010188",
+        "1500010800",
+        "1500010816"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/menu.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "jakob_pescatarians"
+    },
+    {
+      "affected_guids": [
+        "1500010100"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Farmer or Worker<=0][last()]",
+      "type": "addnextsibling",
+      "unit_id": "jakob_pescatarians"
+    },
+    {
+      "affected_guids": [
+        "1500010830"
+      ],
+      "condition": "#ow-vegetables-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Farmer or Worker<=1][last()]",
+      "type": "addnextsibling",
+      "unit_id": "jakob_pescatarians"
+    },
+    {
+      "affected_guids": [
+        "1500011465"
+      ],
+      "condition": "#ow-clothes-jakob /Values/ConstructionCategory/BuildingList[not(Item/Building='1500011465')]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Farmer or Worker<=1][last()]",
+      "type": "addnextsibling",
+      "unit_id": "jakob_pescatarians"
+    },
+    {
+      "affected_guids": [
+        "1500010191"
+      ],
+      "condition": "#ow-olive-soap-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Farmer or Worker<=500][last()]",
+      "type": "addnextsibling",
+      "unit_id": "jakob_pescatarians"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-olive-soap-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1500010191']",
+      "type": "remove",
+      "unit_id": "jakob_pescatarians"
+    },
+    {
+      "affected_guids": [
+        "1500010114"
+      ],
+      "condition": "#ow-seafood-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Farmer or Worker<=500][last()]",
+      "type": "addnextsibling",
+      "unit_id": "jakob_pescatarians"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-seafood-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1500010114']",
+      "type": "remove",
+      "unit_id": "jakob_pescatarians"
+    },
+    {
+      "affected_guids": [
+        "1500010143"
+      ],
+      "condition": "@1500011561/InstantResidences",
+      "conditional": true,
+      "file": "data/config/export/main/asset/menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Worker<=1][last()]",
+      "type": "addnextsibling",
+      "unit_id": "jakob_pescatarians"
+    },
+    {
+      "affected_guids": [
+        "1500010143"
+      ],
+      "condition": "@1500011561/InstantResidences",
+      "conditional": true,
+      "file": "data/config/export/main/asset/menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Farmer or Worker<=1][last()]",
+      "type": "addnextsibling",
+      "unit_id": "jakob_pescatarians"
+    },
+    {
+      "affected_guids": [
+        "1500010143"
+      ],
+      "condition": "@1500011561/InstantResidences #jakob_compact_menus",
+      "conditional": true,
+      "file": "data/config/export/main/asset/menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Farmer or Worker<=1][last()]",
+      "type": "addnextsibling",
+      "unit_id": "jakob_pescatarians"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values",
+      "type": "merge",
+      "unit_id": "jakob_pescatarians"
+    },
+    {
+      "affected_guids": [
+        "1500010145",
+        "1500010149",
+        "1500010807"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "jakob_pescatarians"
+    },
+    {
+      "affected_guids": [
+        "1500010100",
+        "1500010118",
+        "1500010119"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "jakob_pescatarians"
+    },
+    {
+      "affected_guids": [
+        "1500010282"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "//ItemEffect/EffectTargets[(Item/GUID='1010343' or Item/GUID='1010344' or Item/GUID='1010345') and not(../../Standard/GUID='111161') and not(../../Standard/GUID='111162') and not(../../Standard/GUID='111163') and not(../../Standard/GUID='111176') and not(../../Standard/GUID='111180') and not(../../Standard/GUID='111182')]",
+      "type": "add",
+      "unit_id": "jakob_pescatarians"
+    }
+  ],
   "ornament_regions": {},
-  "outcome": "skipped_inactive_duplicate",
-  "provenance": {},
-  "reason": "Duplicate ModID is provided by active unit 3227009/[Addon] Industrial Cities (Jakob)/jakob_pescatarians",
-  "regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "1500010100": "data/config/export/main/asset/menu.include.xml",
+    "1500010143": "data/config/export/main/asset/menu.include.xml",
+    "1500010830": "data/config/export/main/asset/menu.include.xml"
+  },
+  "regions": {
+    "Moderate": [
+      "1500010100",
+      "1500010143",
+      "1500010830"
+    ]
+  },
   "relpath": "jakobs-industrial-cities/jakob_pescatarians",
   "removed_entries": {},
   "source_name": "Pescatarians (Jakob)",

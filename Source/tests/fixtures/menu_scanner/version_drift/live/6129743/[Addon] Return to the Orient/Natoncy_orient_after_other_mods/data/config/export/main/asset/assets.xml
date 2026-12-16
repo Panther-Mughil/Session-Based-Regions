@@ -1,7 +1,0 @@
-<ModOps>
-  <Group Condition="#new_horizons_session">
-    <ModOp Type="addNextSibling" GUID="25000194" Path="/Values/ConstructionCategory/BuildingList/Item[Building='501008']" Condition="!~/Values/ConstructionCategory/BuildingList/Item[Building='1500040202']">
-      <Item><Building>1500040202</Building></Item>
-    </ModOp>
-  </Group>
-</ModOps>

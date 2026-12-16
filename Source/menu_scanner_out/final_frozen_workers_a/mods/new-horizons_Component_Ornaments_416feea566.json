@@ -5,14 +5,29 @@
     "regions": {}
   },
   "conditional_changes": [],
-  "content_hash": null,
+  "content_hash": "e60ae35886e47ecb8a3ee3e87600504979c5fe848e268d1216bf2544ae369ac2",
   "mod_id": "new_horizons_ornaments",
   "moved_entries": {},
-  "operations": [],
+  "operations": [
+    {
+      "affected_guids": [
+        "133700400",
+        "133700401",
+        "133700402",
+        "133700403"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "new_horizons_ornaments"
+    }
+  ],
   "ornament_regions": {},
-  "outcome": "skipped_inactive_duplicate",
+  "outcome": "applied_no_menu_delta",
   "provenance": {},
-  "reason": "Duplicate ModID is provided by active unit 4762489/1.0.0/[Component] Ornaments",
   "regions": {},
   "relpath": "new-horizons/[Component] Ornaments",
   "removed_entries": {},

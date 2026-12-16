@@ -12,7 +12,7 @@
   "ornament_regions": {},
   "outcome": "skipped_inactive_duplicate",
   "provenance": {},
-  "reason": "Duplicate ModID is provided by active unit 4057443/[DLC] Military Attention - L&P/nw_food_works_kurila",
+  "reason": "Duplicate ModID is provided by active unit production-works-kurila/nw_seafood_stew_kurila",
   "regions": {},
   "relpath": "military-attention-logistics-and-population/nw_food_works_kurila",
   "removed_entries": {},

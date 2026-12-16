@@ -5,10 +5,10 @@
     "conditional": 41,
     "contributing_mods": 128,
     "curated_extras": 0,
-    "entries": 3880,
+    "entries": 3881,
     "missing_templates": 30,
-    "mod_leaves": 3391,
-    "ornaments": 2981,
+    "mod_leaves": 3392,
+    "ornaments": 2982,
     "shared_build_and_ornament": 169,
     "unnamed": 20,
     "vanilla_leaves": 176
@@ -115542,6 +115542,33 @@
       "name": "Concrete Floor (Street)",
       "source": [
         "ExtraStreets"
+      ],
+      "template": "OrnamentalBuilding"
+    },
+    {
+      "GUID": "1950000007",
+      "category_paths": [
+        [
+          {
+            "GUID": "500069",
+            "name": "Moderate Ornament Menu Vanilla & Free Updates"
+          },
+          {
+            "GUID": "1950000000",
+            "name": "Terrace"
+          },
+          {
+            "GUID": "1950000007",
+            "name": "ConnectorFake"
+          }
+        ]
+      ],
+      "conditional": [],
+      "kind": "leaf",
+      "mode": "ornament",
+      "name": "ConnectorFake",
+      "source": [
+        "Denches_Terrace"
       ],
       "template": "OrnamentalBuilding"
     },

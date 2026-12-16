@@ -1,19 +1,1045 @@
 {
-  "category_paths": {},
+  "category_paths": {
+    "Moderate:1742100663": [
+      [
+        "500447"
+      ],
+      [
+        "500092"
+      ]
+    ]
+  },
   "changes": {
     "ornament_regions": {},
-    "regions": {}
+    "regions": {
+      "Moderate": {
+        "added": [
+          "1742100663"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
   },
-  "conditional_changes": [],
-  "content_hash": null,
+  "conditional_changes": [
+    {
+      "affected_guids": [],
+      "condition": "!#military_attention_disable_vanilla_changes",
+      "conditional": true,
+      "file": "data/hier0nimus/ships-balancing/assets.include.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#military_attention_disable_vanilla_changes",
+      "conditional": true,
+      "file": "data/hier0nimus/ships-balancing/assets.include.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#military_attention_disable_vanilla_changes",
+      "conditional": true,
+      "file": "data/hier0nimus/ships-balancing/assets.include.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#military_attention_disable_vanilla_changes",
+      "conditional": true,
+      "file": "data/hier0nimus/ships-balancing/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/Cost/Costs",
+      "type": "add",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#military_attention_disable_vanilla_changes",
+      "conditional": true,
+      "file": "data/hier0nimus/ships-balancing/assets.include.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#military_attention_disable_vanilla_changes",
+      "conditional": true,
+      "file": "data/hier0nimus/ships-balancing/assets.include.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#military_attention_disable_vanilla_changes",
+      "conditional": true,
+      "file": "data/hier0nimus/ships-balancing/assets.include.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#military_attention_disable_vanilla_changes",
+      "conditional": true,
+      "file": "data/hier0nimus/ships-balancing/assets.include.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#military_attention",
+      "conditional": true,
+      "file": "data/hier0nimus/compatibility/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/Cost/Costs",
+      "type": "add",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#military_attention",
+      "conditional": true,
+      "file": "data/hier0nimus/compatibility/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/Cost/Costs",
+      "type": "add",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#military_attention",
+      "conditional": true,
+      "file": "data/hier0nimus/compatibility/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/Cost/Costs",
+      "type": "add",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#military_attention",
+      "conditional": true,
+      "file": "data/hier0nimus/compatibility/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/Cost/Costs",
+      "type": "add",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#military_attention",
+      "conditional": true,
+      "file": "data/hier0nimus/compatibility/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/Cost/Costs",
+      "type": "add",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#military_attention",
+      "conditional": true,
+      "file": "data/hier0nimus/compatibility/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/Cost/Costs",
+      "type": "add",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#military_attention",
+      "conditional": true,
+      "file": "data/hier0nimus/compatibility/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/Cost/Costs",
+      "type": "add",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#military_attention",
+      "conditional": true,
+      "file": "data/hier0nimus/compatibility/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/Cost/Costs",
+      "type": "add",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#military_attention",
+      "conditional": true,
+      "file": "data/hier0nimus/compatibility/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/Cost/Costs",
+      "type": "add",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#military_attention",
+      "conditional": true,
+      "file": "data/hier0nimus/compatibility/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/Cost/Costs",
+      "type": "add",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#military_attention",
+      "conditional": true,
+      "file": "data/hier0nimus/compatibility/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/Cost/Costs",
+      "type": "add",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#military_attention",
+      "conditional": true,
+      "file": "data/hier0nimus/compatibility/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/Cost/Costs",
+      "type": "add",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#military_attention",
+      "conditional": true,
+      "file": "data/hier0nimus/compatibility/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/Cost/Costs",
+      "type": "add",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#military_attention",
+      "conditional": true,
+      "file": "data/hier0nimus/compatibility/assets.include.xml",
+      "matches": 2,
+      "path": "/Values/Cost/Costs",
+      "type": "add",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#military_attention",
+      "conditional": true,
+      "file": "data/hier0nimus/compatibility/assets.include.xml",
+      "matches": 2,
+      "path": "/Values/Cost/Costs",
+      "type": "add",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#military_attention",
+      "conditional": true,
+      "file": "data/hier0nimus/compatibility/assets.include.xml",
+      "matches": 2,
+      "path": "/Values/Cost/Costs",
+      "type": "add",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#military_attention",
+      "conditional": true,
+      "file": "data/hier0nimus/compatibility/assets.include.xml",
+      "matches": 2,
+      "path": "/Values/Cost/Costs",
+      "type": "add",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#military_attention",
+      "conditional": true,
+      "file": "data/hier0nimus/compatibility/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/Cost/Costs",
+      "type": "add",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Spice_Shipcapacity",
+      "conditional": true,
+      "file": "data/hier0nimus/compatibility/assets.include.xml",
+      "matches": 10,
+      "path": "/Values/ItemContainer",
+      "type": "merge",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Spice_Shipcapacity",
+      "conditional": true,
+      "file": "data/hier0nimus/compatibility/assets.include.xml",
+      "matches": 3,
+      "path": "/Values/ItemContainer",
+      "type": "merge",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Spice_Shipcapacity",
+      "conditional": true,
+      "file": "data/hier0nimus/compatibility/assets.include.xml",
+      "matches": 2,
+      "path": "/Values/ItemContainer",
+      "type": "merge",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#khobs_new_world_shipyard",
+      "conditional": true,
+      "file": "data/hier0nimus/compatibility/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/Shipyard/AssemblyOptions/Item[Vehicle='1010062']",
+      "type": "addprevsibling",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#khobs_new_world_shipyard",
+      "conditional": true,
+      "file": "data/hier0nimus/compatibility/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/Shipyard/AssemblyOptions/Item[Vehicle='100442']",
+      "type": "addprevsibling",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#khobs_new_world_shipyard",
+      "conditional": true,
+      "file": "data/hier0nimus/compatibility/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/Shipyard/AssemblyOptions/Item[Vehicle='100853']",
+      "type": "addprevsibling",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#khobs_new_world_shipyard",
+      "conditional": true,
+      "file": "data/hier0nimus/compatibility/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/Shipyard/AssemblyOptions/",
+      "type": "add",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#khobs_new_world_shipyard #shared_ship_bulk_freighter",
+      "conditional": true,
+      "file": "data/hier0nimus/compatibility/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/Shipyard/AssemblyOptions",
+      "type": "add",
+      "unit_id": "military_attention_ships"
+    }
+  ],
+  "content_hash": "f08dff60fb5c0d6de8eeb662a938cec1a5bd890e542a0dcf759ea04082907149",
   "mod_id": "military_attention_ships",
   "moved_entries": {},
-  "operations": [],
+  "operations": [
+    {
+      "affected_guids": [
+        "1742101076"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/vehicles/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [
+        "1742100576"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/vehicles/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [
+        "1742100578"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/vehicles/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [
+        "1742100583"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/vehicles/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [
+        "1742100585"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/vehicles/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [
+        "1742100690"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/vehicles/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [
+        "1742100581"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/vehicles/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [
+        "1742100587"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/vehicles/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [
+        "1742100589"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/vehicles/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [
+        "1742100591"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/vehicles/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [
+        "1742100609"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/vehicles/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [
+        "1742100611"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/vehicles/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [
+        "1742100615"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/vehicles/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [
+        "1742100624"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/vehicles/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [
+        "1742100625"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/vehicles/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [
+        "1742101078"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/vehicles/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [
+        "1742101079"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/vehicles/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [
+        "1742100613"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/vehicles/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [
+        "1742100629"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/vehicles/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [
+        "1742100657"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/vehicles/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [
+        "1742100658"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/vehicles/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [
+        "1742100660"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/vehicles/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [
+        "1742100661"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/vehicles/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [
+        "1742100663"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/buildings/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='403']",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [
+        "1742100663"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/buildings/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='7286']",
+      "type": "addnextsibling",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/ships-balancing/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/Cost/Costs/Item[Ingredient='1010196']",
+      "type": "addprevsibling",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/hier0nimus/ships-balancing/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/Cost/Costs/Item[Ingredient='1010196']",
+      "type": "addprevsibling",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#military_attention_disable_vanilla_changes",
+      "conditional": true,
+      "file": "data/hier0nimus/ships-balancing/assets.include.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#military_attention_disable_vanilla_changes",
+      "conditional": true,
+      "file": "data/hier0nimus/ships-balancing/assets.include.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#military_attention_disable_vanilla_changes",
+      "conditional": true,
+      "file": "data/hier0nimus/ships-balancing/assets.include.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#military_attention_disable_vanilla_changes",
+      "conditional": true,
+      "file": "data/hier0nimus/ships-balancing/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/Cost/Costs",
+      "type": "add",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#military_attention_disable_vanilla_changes",
+      "conditional": true,
+      "file": "data/hier0nimus/ships-balancing/assets.include.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#military_attention_disable_vanilla_changes",
+      "conditional": true,
+      "file": "data/hier0nimus/ships-balancing/assets.include.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#military_attention_disable_vanilla_changes",
+      "conditional": true,
+      "file": "data/hier0nimus/ships-balancing/assets.include.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#military_attention_disable_vanilla_changes",
+      "conditional": true,
+      "file": "data/hier0nimus/ships-balancing/assets.include.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#military_attention",
+      "conditional": true,
+      "file": "data/hier0nimus/compatibility/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/Cost/Costs",
+      "type": "add",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#military_attention",
+      "conditional": true,
+      "file": "data/hier0nimus/compatibility/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/Cost/Costs",
+      "type": "add",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#military_attention",
+      "conditional": true,
+      "file": "data/hier0nimus/compatibility/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/Cost/Costs",
+      "type": "add",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#military_attention",
+      "conditional": true,
+      "file": "data/hier0nimus/compatibility/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/Cost/Costs",
+      "type": "add",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#military_attention",
+      "conditional": true,
+      "file": "data/hier0nimus/compatibility/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/Cost/Costs",
+      "type": "add",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#military_attention",
+      "conditional": true,
+      "file": "data/hier0nimus/compatibility/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/Cost/Costs",
+      "type": "add",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#military_attention",
+      "conditional": true,
+      "file": "data/hier0nimus/compatibility/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/Cost/Costs",
+      "type": "add",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#military_attention",
+      "conditional": true,
+      "file": "data/hier0nimus/compatibility/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/Cost/Costs",
+      "type": "add",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#military_attention",
+      "conditional": true,
+      "file": "data/hier0nimus/compatibility/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/Cost/Costs",
+      "type": "add",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#military_attention",
+      "conditional": true,
+      "file": "data/hier0nimus/compatibility/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/Cost/Costs",
+      "type": "add",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#military_attention",
+      "conditional": true,
+      "file": "data/hier0nimus/compatibility/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/Cost/Costs",
+      "type": "add",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#military_attention",
+      "conditional": true,
+      "file": "data/hier0nimus/compatibility/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/Cost/Costs",
+      "type": "add",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#military_attention",
+      "conditional": true,
+      "file": "data/hier0nimus/compatibility/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/Cost/Costs",
+      "type": "add",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#military_attention",
+      "conditional": true,
+      "file": "data/hier0nimus/compatibility/assets.include.xml",
+      "matches": 2,
+      "path": "/Values/Cost/Costs",
+      "type": "add",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#military_attention",
+      "conditional": true,
+      "file": "data/hier0nimus/compatibility/assets.include.xml",
+      "matches": 2,
+      "path": "/Values/Cost/Costs",
+      "type": "add",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#military_attention",
+      "conditional": true,
+      "file": "data/hier0nimus/compatibility/assets.include.xml",
+      "matches": 2,
+      "path": "/Values/Cost/Costs",
+      "type": "add",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#military_attention",
+      "conditional": true,
+      "file": "data/hier0nimus/compatibility/assets.include.xml",
+      "matches": 2,
+      "path": "/Values/Cost/Costs",
+      "type": "add",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#military_attention",
+      "conditional": true,
+      "file": "data/hier0nimus/compatibility/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/Cost/Costs",
+      "type": "add",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Spice_Shipcapacity",
+      "conditional": true,
+      "file": "data/hier0nimus/compatibility/assets.include.xml",
+      "matches": 10,
+      "path": "/Values/ItemContainer",
+      "type": "merge",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Spice_Shipcapacity",
+      "conditional": true,
+      "file": "data/hier0nimus/compatibility/assets.include.xml",
+      "matches": 3,
+      "path": "/Values/ItemContainer",
+      "type": "merge",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Spice_Shipcapacity",
+      "conditional": true,
+      "file": "data/hier0nimus/compatibility/assets.include.xml",
+      "matches": 2,
+      "path": "/Values/ItemContainer",
+      "type": "merge",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#khobs_new_world_shipyard",
+      "conditional": true,
+      "file": "data/hier0nimus/compatibility/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/Shipyard/AssemblyOptions/Item[Vehicle='1010062']",
+      "type": "addprevsibling",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#khobs_new_world_shipyard",
+      "conditional": true,
+      "file": "data/hier0nimus/compatibility/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/Shipyard/AssemblyOptions/Item[Vehicle='100442']",
+      "type": "addprevsibling",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#khobs_new_world_shipyard",
+      "conditional": true,
+      "file": "data/hier0nimus/compatibility/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/Shipyard/AssemblyOptions/Item[Vehicle='100853']",
+      "type": "addprevsibling",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#khobs_new_world_shipyard",
+      "conditional": true,
+      "file": "data/hier0nimus/compatibility/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/Shipyard/AssemblyOptions/",
+      "type": "add",
+      "unit_id": "military_attention_ships"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#khobs_new_world_shipyard #shared_ship_bulk_freighter",
+      "conditional": true,
+      "file": "data/hier0nimus/compatibility/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/Shipyard/AssemblyOptions",
+      "type": "add",
+      "unit_id": "military_attention_ships"
+    }
+  ],
   "ornament_regions": {},
-  "outcome": "skipped_inactive_duplicate",
-  "provenance": {},
-  "reason": "Duplicate ModID is provided by active unit 4120037/[Ships] Military Attention - Ships",
-  "regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "1742100663": "data/hier0nimus/buildings/assets.include.xml"
+  },
+  "regions": {
+    "Moderate": [
+      "1742100663"
+    ]
+  },
   "relpath": "military-attention-ships",
   "removed_entries": {},
   "source_name": "Military Attention - Ships",

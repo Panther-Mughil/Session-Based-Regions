@@ -64,7 +64,7 @@
       "condition": null,
       "conditional": false,
       "file": "data/config/export/main/asset/assets.xml",
-      "matches": 2348,
+      "matches": 2349,
       "path": "//Ornament[OrnamentUnit = '1']/OrnamentUnit",
       "type": "replace",
       "unit_id": "Spice_Attractiveness"

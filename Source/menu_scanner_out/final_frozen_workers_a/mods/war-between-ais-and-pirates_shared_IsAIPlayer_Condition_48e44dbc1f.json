@@ -12,7 +12,7 @@
   "ornament_regions": {},
   "outcome": "skipped_inactive_duplicate",
   "provenance": {},
-  "reason": "Duplicate ModID is provided by active unit 5200281/[DLC] White and Cold/IsAIPlayer_Serp",
+  "reason": "Duplicate ModID is provided by active unit production-works-kurila/IsAIPlayer_Serp",
   "regions": {},
   "relpath": "war-between-ais-and-pirates/shared_IsAIPlayer_Condition",
   "removed_entries": {},

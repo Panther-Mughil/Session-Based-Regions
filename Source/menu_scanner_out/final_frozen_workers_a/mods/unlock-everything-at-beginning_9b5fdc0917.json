@@ -24,7 +24,7 @@
       "condition": null,
       "conditional": false,
       "file": "data/config/export/main/asset/assets.xml",
-      "matches": 782,
+      "matches": 780,
       "path": "//Asset[Template = 'ConstructionCategory']/Values/Locked",
       "type": "merge",
       "unit_id": "Unlock_Everything_At_Beginning"
@@ -44,7 +44,7 @@
       "condition": null,
       "conditional": false,
       "file": "data/config/export/main/asset/assets.xml",
-      "matches": 502,
+      "matches": 489,
       "path": "//Asset[Template = 'FactoryBuilding7']/Values/Locked",
       "type": "merge",
       "unit_id": "Unlock_Everything_At_Beginning"
@@ -54,7 +54,7 @@
       "condition": null,
       "conditional": false,
       "file": "data/config/export/main/asset/assets.xml",
-      "matches": 143,
+      "matches": 142,
       "path": "//Asset[Template = 'FarmBuilding']/Values/Locked",
       "type": "merge",
       "unit_id": "Unlock_Everything_At_Beginning"
@@ -564,7 +564,7 @@
       "condition": null,
       "conditional": false,
       "file": "data/config/export/main/asset/assets.xml",
-      "matches": 33,
+      "matches": 32,
       "path": "//Asset[Template = 'BuffFactory']/Values/Locked",
       "type": "merge",
       "unit_id": "Unlock_Everything_At_Beginning"
@@ -714,7 +714,7 @@
       "condition": null,
       "conditional": false,
       "file": "data/config/export/main/asset/assets.xml",
-      "matches": 38,
+      "matches": 37,
       "path": "//Asset[Template = 'TradeShip']/Values/Locked",
       "type": "merge",
       "unit_id": "Unlock_Everything_At_Beginning"
@@ -754,7 +754,7 @@
       "condition": null,
       "conditional": false,
       "file": "data/config/export/main/asset/assets.xml",
-      "matches": 168,
+      "matches": 167,
       "path": "//Asset[Template = 'Product']/Values/Locked",
       "type": "merge",
       "unit_id": "Unlock_Everything_At_Beginning"

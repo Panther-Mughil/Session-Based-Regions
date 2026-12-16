@@ -1,18 +1,237 @@
 {
-  "category_paths": {},
+  "category_paths": {
+    "Africa:1500011080": [
+      [
+        "500078",
+        "5731"
+      ],
+      [
+        "500059",
+        "500164"
+      ]
+    ],
+    "Africa:1500011081": [
+      [
+        "500078",
+        "5731"
+      ],
+      [
+        "500059",
+        "500164"
+      ]
+    ],
+    "Africa:1500011082": [
+      [
+        "500078",
+        "5731"
+      ],
+      [
+        "500059",
+        "500174"
+      ]
+    ],
+    "Colony01:1500011080": [
+      [
+        "500078",
+        "5731"
+      ],
+      [
+        "500058",
+        "500164"
+      ]
+    ],
+    "Colony01:1500011081": [
+      [
+        "500078",
+        "5731"
+      ],
+      [
+        "500058",
+        "500164"
+      ]
+    ],
+    "Colony01:1500011082": [
+      [
+        "500078",
+        "5731"
+      ],
+      [
+        "500058",
+        "500174"
+      ]
+    ],
+    "Moderate:1500011080": [
+      [
+        "500078",
+        "5731"
+      ],
+      [
+        "500059",
+        "500164"
+      ]
+    ],
+    "Moderate:1500011081": [
+      [
+        "500078",
+        "5731"
+      ],
+      [
+        "500059",
+        "500164"
+      ]
+    ],
+    "Moderate:1500011082": [
+      [
+        "500078",
+        "5731"
+      ],
+      [
+        "500059",
+        "500174"
+      ]
+    ]
+  },
   "changes": {
-    "ornament_regions": {},
+    "ornament_regions": {
+      "Africa": {
+        "added": [
+          "1500011080",
+          "1500011081",
+          "1500011082"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [
+          {
+            "guid": "270038",
+            "parents_added": [
+              "5731"
+            ],
+            "parents_removed": []
+          }
+        ],
+        "removed": []
+      },
+      "Colony01": {
+        "added": [
+          "1500011080",
+          "1500011081",
+          "1500011082"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [
+          {
+            "guid": "270038",
+            "parents_added": [
+              "5731"
+            ],
+            "parents_removed": []
+          }
+        ],
+        "removed": []
+      },
+      "Moderate": {
+        "added": [
+          "1500011080",
+          "1500011081",
+          "1500011082"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [
+          {
+            "guid": "270038",
+            "parents_added": [
+              "5731"
+            ],
+            "parents_removed": []
+          }
+        ],
+        "removed": []
+      }
+    },
     "regions": {}
   },
   "conditional_changes": [],
-  "content_hash": null,
+  "content_hash": "dd07b6327e06c85fcde3510a6739787e9a87d4e25ed2120752cf4f2660c7364d",
   "mod_id": "jakob-railway-stations",
   "moved_entries": {},
-  "operations": [],
-  "ornament_regions": {},
-  "outcome": "skipped_inactive_duplicate",
-  "provenance": {},
-  "reason": "Duplicate ModID is provided by active unit 3227009/[Addon] Industrial Cities (Jakob)/jakob-railway-stations",
+  "operations": [
+    {
+      "affected_guids": [
+        "270038",
+        "1500011082"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/jakob/railway/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[1]",
+      "type": "addprevsibling",
+      "unit_id": "jakob-railway-stations"
+    },
+    {
+      "affected_guids": [
+        "1500011082"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/jakob/railway/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[1]",
+      "type": "addprevsibling",
+      "unit_id": "jakob-railway-stations"
+    },
+    {
+      "affected_guids": [
+        "1500011082"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/jakob/railway/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "jakob-railway-stations"
+    },
+    {
+      "affected_guids": [
+        "1500011080",
+        "1500011081"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/platform.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "jakob-railway-stations"
+    }
+  ],
+  "ornament_regions": {
+    "Africa": [
+      "1500011080",
+      "1500011081",
+      "1500011082"
+    ],
+    "Colony01": [
+      "1500011080",
+      "1500011081",
+      "1500011082"
+    ],
+    "Moderate": [
+      "1500011080",
+      "1500011081",
+      "1500011082"
+    ]
+  },
+  "outcome": "applied",
+  "provenance": {
+    "1500011080": "data/config/export/main/asset/platform.include.xml",
+    "1500011081": "data/config/export/main/asset/platform.include.xml",
+    "1500011082": "data/jakob/railway/assets.include.xml"
+  },
   "regions": {},
   "relpath": "jakobs-industrial-cities/jakob-railway-stations",
   "removed_entries": {},

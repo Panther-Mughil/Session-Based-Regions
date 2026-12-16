@@ -5,14 +5,38 @@
     "regions": {}
   },
   "conditional_changes": [],
-  "content_hash": null,
+  "content_hash": "3245e58722f4f4019e5acaf06d4c7d28f3fefc36b797adee12e48eadb3212f1a",
   "mod_id": "shared_goods_clean_water",
   "moved_entries": {},
-  "operations": [],
+  "operations": [
+    {
+      "affected_guids": [
+        "1742100244"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "shared_goods_clean_water"
+    },
+    {
+      "affected_guids": [
+        "1742101053"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "shared_goods_clean_water"
+    }
+  ],
   "ornament_regions": {},
-  "outcome": "skipped_inactive_duplicate",
+  "outcome": "applied_no_menu_delta",
   "provenance": {},
-  "reason": "Duplicate ModID is provided by active unit 4057443/[DLC] Military Attention - L&P/shared_goods_clean_water",
   "regions": {},
   "relpath": "the-low-cost-mods-3-lux-et-industria/shared_goods_clean_water",
   "removed_entries": {},

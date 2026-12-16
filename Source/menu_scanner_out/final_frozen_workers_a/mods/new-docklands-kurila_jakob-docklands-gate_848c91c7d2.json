@@ -12,7 +12,7 @@
   "ornament_regions": {},
   "outcome": "skipped_inactive_duplicate",
   "provenance": {},
-  "reason": "Duplicate ModID is provided by active unit 3227009/[Addon] Industrial Cities (Jakob)/jakob-docklands-gate",
+  "reason": "Duplicate ModID is provided by active unit jakobs-industrial-cities/jakob-docklands-gate",
   "regions": {},
   "relpath": "new-docklands-kurila/jakob-docklands-gate",
   "removed_entries": {},

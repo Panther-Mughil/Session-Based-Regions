@@ -4,15 +4,64 @@
     "ornament_regions": {},
     "regions": {}
   },
-  "conditional_changes": [],
-  "content_hash": null,
+  "conditional_changes": [
+    {
+      "affected_guids": [
+        "1400201051"
+      ],
+      "condition": "!//FactoryBase[FactoryOutputs/Item/Product='1400201044']/IsMainFactory[text()='1']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Intetsch_sharedproduct_pistachios"
+    },
+    {
+      "affected_guids": [
+        "1400201052"
+      ],
+      "condition": "!//FactoryBase[FactoryOutputs/Item/Product='1400201049']/IsMainFactory[text()='1']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Intetsch_sharedproduct_pistachios"
+    }
+  ],
+  "content_hash": "cacd260ea4ad16e637fb3c5a663523ebacc11d0960252f604390e16fdc463968",
   "mod_id": "Intetsch_sharedproduct_pistachios",
   "moved_entries": {},
-  "operations": [],
+  "operations": [
+    {
+      "affected_guids": [
+        "1400201051"
+      ],
+      "condition": "!//FactoryBase[FactoryOutputs/Item/Product='1400201044']/IsMainFactory[text()='1']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Intetsch_sharedproduct_pistachios"
+    },
+    {
+      "affected_guids": [
+        "1400201052"
+      ],
+      "condition": "!//FactoryBase[FactoryOutputs/Item/Product='1400201049']/IsMainFactory[text()='1']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Intetsch_sharedproduct_pistachios"
+    }
+  ],
   "ornament_regions": {},
-  "outcome": "skipped_inactive_duplicate",
+  "outcome": "applied_no_menu_delta",
   "provenance": {},
-  "reason": "Duplicate ModID is provided by active unit 6129743/[Addon] Return to the Orient/shared_products/Intetsch_sharedproduct_pistachios",
   "regions": {},
   "relpath": "return-to-the-orient/shared_products/Intetsch_sharedproduct_pistachios",
   "removed_entries": {},

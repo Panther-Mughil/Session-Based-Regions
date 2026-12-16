@@ -12,7 +12,7 @@
   "ornament_regions": {},
   "outcome": "skipped_inactive_duplicate",
   "provenance": {},
-  "reason": "Duplicate ModID is provided by active unit 6129743/[Addon] Return to the Orient/shared_products/spice_powder_kurila",
+  "reason": "Duplicate ModID is provided by active unit production-works-kurila/spice_powder_kurila",
   "regions": {},
   "relpath": "return-to-the-orient/shared_products/spice_powder_kurila",
   "removed_entries": {},

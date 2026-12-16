@@ -275,7 +275,7 @@ class EmitTest(unittest.TestCase):
         marudia_block = block.split("[2001202000] = {", 1)[1].split("},", 1)[0]
         carried = {int(tok) for tok in re.findall(r"\b\d+\b", marudia_block)}
         self.assertEqual(carried, {int(g) for g in expected})
-        self.assertEqual(len(carried), 972)
+        self.assertEqual(len(carried), 968)
         # The four genuinely unenumerated compat GUIDs stay in the policy, the
         # Oud / P. parasiticum chain is carried, and a scanned Colony01
         # addition is carried once.
@@ -289,9 +289,9 @@ class EmitTest(unittest.TestCase):
 
     def test_apply_script_invalidates_both_restore_markers(self):
         apply = self.plan().outputs["data/script/sbr.lua"]
-        self.assertIn('local MARKER = "logs/sbr_restore.restore"', apply)
+        self.assertIn('local MARKER = LOG_STATE.state_path("restore_marker")', apply)
         self.assertIn(
-            'local MARKER_CREATIVE = "logs/sbr_restore_creative.restore"',
+            'local MARKER_CREATIVE = LOG_STATE.state_path("creative_marker")',
             apply)
         self.assertIn("marker_remove(MARKER)", apply)
         self.assertIn("marker_remove(MARKER_CREATIVE)", apply)
@@ -353,7 +353,7 @@ class EmitTest(unittest.TestCase):
         marudia_block = block.split("[2001202000] = {", 1)[1].split("},", 1)[0]
         carried = {int(tok) for tok in re.findall(r"\b\d+\b", marudia_block)}
         self.assertEqual(carried, {int(g) for g in expected})
-        self.assertEqual(len(carried), 972)
+        self.assertEqual(len(carried), 968)
 
     def test_restore_items_are_the_union_of_the_emitted_hide_sets(self):
         emission = self.plan()
@@ -601,7 +601,7 @@ class EmitTest(unittest.TestCase):
 
     def test_apply_clears_a_stale_marker_on_a_new_process(self):
         apply = self.plan().outputs["data/script/sbr.lua"]
-        self.assertIn('local PULSE = write_path("logs/sbr_apply.pulse")', apply)
+        self.assertIn('local PULSE = LOG_STATE.state_path("pulse")', apply)
         # 5 s: a save load or new-save creation cannot finish sooner, while the
         # normal 2 s re-fire stays inside the window.
         self.assertIn("local PULSE_GAP = 5", apply)
@@ -730,7 +730,7 @@ class EmitTest(unittest.TestCase):
 
     def test_apply_marker_returns_before_any_unlock_and_logs_once(self):
         apply = self.plan().outputs["data/script/sbr.lua"]
-        self.assertIn('local APPLY_MARKER = "logs/sbr_apply.restore"', apply)
+        self.assertIn('local APPLY_MARKER = LOG_STATE.state_path("apply_marker")', apply)
         check = ('if mode == "normal" and marker_valid('
                  "APPLY_MARKER, sig, MARKER_AGE) then return end")
         self.assertIn(check, apply)
@@ -855,7 +855,7 @@ class EmitTest(unittest.TestCase):
     def test_restore_scripts_clear_the_apply_marker_only_on_departure(self):
         emission = self.plan()
         text = emission.outputs["data/script/sbr.lua"]
-        self.assertIn('local APPLY_MARKER = "logs/sbr_apply.restore"', text)
+        self.assertIn('local APPLY_MARKER = LOG_STATE.state_path("apply_marker")', text)
         code_removes = [ln for ln in text.splitlines()
                         if ln.strip().startswith("marker_remove(APPLY_MARKER)")]
         self.assertGreaterEqual(len(code_removes), 1)
@@ -933,10 +933,10 @@ class EmitTest(unittest.TestCase):
         self.assertIn("local EXPECTED_HIDE_MIN = {", apply)
         self.assertIn("local EXPECTED_PROGRESSION = {", apply)
         self.assertIn("local EXPECTED_ALWAYS = {", apply)
-        self.assertIn("[2001202000] = 972,", apply)
+        self.assertIn("[2001202000] = 968,", apply)
         self.assertIn("[2001202000] = 38,", apply)
         self.assertIn("[2001202000] = 12,", apply)
-        self.assertIn("[2001204000] = 969,", apply)
+        self.assertIn("[2001204000] = 965,", apply)
         self.assertIn("[2001204000] = 36,", apply)
         self.assertIn("[2001204000] = 14,", apply)
         self.assertIn('gate_log, sid, "BAD-FRAGMENT", "selfcheck"', apply)

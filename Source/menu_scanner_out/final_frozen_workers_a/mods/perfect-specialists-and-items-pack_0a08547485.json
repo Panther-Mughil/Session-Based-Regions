@@ -5,17 +5,16 @@
     "regions": {}
   },
   "conditional_changes": [],
-  "content_hash": null,
+  "content_hash": "2b078c32e9c126554761b024c20c0799566a8e820c4a17680a67940421a88aa5",
   "mod_id": "the_perfect_specialists_and_items_pack",
   "moved_entries": {},
   "operations": [],
   "ornament_regions": {},
-  "outcome": "skipped_inactive_duplicate",
+  "outcome": "skipped_nonmenu_no_resolved_operations",
   "provenance": {},
-  "reason": "Duplicate ModID is provided by active unit 3272935/[Gameplay] The perfect specialists & items pack",
   "regions": {},
   "relpath": "perfect-specialists-and-items-pack",
   "removed_entries": {},
   "source_name": "The perfect specialists & items pack",
-  "version": "19.17"
+  "version": "19.18"
 }

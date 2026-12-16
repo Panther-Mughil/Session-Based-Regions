@@ -12,7 +12,7 @@
   "ornament_regions": {},
   "outcome": "skipped_inactive_duplicate",
   "provenance": {},
-  "reason": "Duplicate ModID is provided by active unit 4120037/[Ships] Military Attention - Ships/shared_items_support_ships",
+  "reason": "Duplicate ModID is provided by active unit military-clash-beta/shared_items_support_ships",
   "regions": {},
   "relpath": "military-attention-ships/shared_items_support_ships",
   "removed_entries": {},

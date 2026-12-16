@@ -12,7 +12,7 @@
   "ornament_regions": {},
   "outcome": "skipped_inactive_duplicate",
   "provenance": {},
-  "reason": "Duplicate ModID is provided by active unit 5121313/[Fix] Community Bugfixes/shared/IncompatibleModsPopUp/shared_EventOnGameLoaded",
+  "reason": "Duplicate ModID is provided by active unit production-works-kurila/shared_EventOnGameLoaded_Serp",
   "regions": {},
   "relpath": "extended-enbesa-kurila/shared_EventOnGameLoaded_Serp",
   "removed_entries": {},

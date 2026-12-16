@@ -5,14 +5,48 @@
     "regions": {}
   },
   "conditional_changes": [],
-  "content_hash": null,
+  "content_hash": "11475f95b47533c4095320a9a0aea5e9d90df6556f274bc316de3f7dcaf877e6",
   "mod_id": "Taludas_shared_importdock_diamonds",
   "moved_entries": {},
-  "operations": [],
+  "operations": [
+    {
+      "affected_guids": [
+        "1999005410"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_shared_importdock_diamonds"
+    },
+    {
+      "affected_guids": [
+        "1999005410"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffectTargetPool/EffectTargetGUIDs",
+      "type": "add",
+      "unit_id": "Taludas_shared_importdock_diamonds"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ModuleOwner/ConstructionOptions",
+      "type": "add",
+      "unit_id": "Taludas_shared_importdock_diamonds"
+    }
+  ],
   "ornament_regions": {},
-  "outcome": "skipped_inactive_duplicate",
+  "outcome": "applied_no_menu_delta",
   "provenance": {},
-  "reason": "Duplicate ModID is provided by active unit 4584455/[Addon] Noblesse oblige (Ricky&Taludas)/Taludas_shared_importdock_diamonds",
   "regions": {},
   "relpath": "noblesse-oblige/Taludas_shared_importdock_diamonds",
   "removed_entries": {},

@@ -12,7 +12,7 @@
   "ornament_regions": {},
   "outcome": "skipped_inactive_duplicate",
   "provenance": {},
-  "reason": "Duplicate ModID is provided by active unit 5200281/[DLC] White and Cold/arctic_ropes_kurila",
+  "reason": "Duplicate ModID is provided by active unit white-and-cold/arctic_ropes_kurila",
   "regions": {},
   "relpath": "extended-arctic-kurila/arctic_ropes_kurila",
   "removed_entries": {},

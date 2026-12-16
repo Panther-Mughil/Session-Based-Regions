@@ -12,7 +12,7 @@
   "ornament_regions": {},
   "outcome": "skipped_inactive_duplicate",
   "provenance": {},
-  "reason": "Duplicate ModID is provided by active unit 5121313/[Fix] Community Bugfixes/shared/[Shared] Pools and Definitions",
+  "reason": "Duplicate ModID is provided by active unit fix-community-patch/shared/[Shared] Pools and Definitions",
   "regions": {},
   "relpath": "riverslot-buildings-ow-nw-taludas/[Gameplay] Vanilla Riverslot Buildings OW (Taludas)/[Shared] Pools and Definitions",
   "removed_entries": {},

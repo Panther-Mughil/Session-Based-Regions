@@ -12,7 +12,7 @@
   "ornament_regions": {},
   "outcome": "skipped_inactive_duplicate",
   "provenance": {},
-  "reason": "Duplicate ModID is provided by active unit 4057443/[DLC] Military Attention - L&P/shared_goods_military_uniforms",
+  "reason": "Duplicate ModID is provided by active unit war-effort/shared_goods_military_uniforms",
   "regions": {},
   "relpath": "military-attention-logistics-and-population/shared_goods_military_uniforms",
   "removed_entries": {},

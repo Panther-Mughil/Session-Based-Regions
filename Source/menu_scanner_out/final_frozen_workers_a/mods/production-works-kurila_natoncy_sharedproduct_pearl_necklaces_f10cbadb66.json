@@ -12,7 +12,7 @@
   "ornament_regions": {},
   "outcome": "skipped_inactive_duplicate",
   "provenance": {},
-  "reason": "Duplicate ModID is provided by active unit 6129743/[Addon] Return to the Orient/shared_products/Natoncy_sharedproduct_pearl_necklaces",
+  "reason": "Duplicate ModID is provided by active unit return-to-the-orient/shared_products/Natoncy_sharedproduct_pearl_necklaces",
   "regions": {},
   "relpath": "production-works-kurila/natoncy_sharedproduct_pearl_necklaces",
   "removed_entries": {},

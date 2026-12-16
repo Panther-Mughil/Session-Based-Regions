@@ -5,14 +5,26 @@
     "regions": {}
   },
   "conditional_changes": [],
-  "content_hash": null,
+  "content_hash": "f65f528c83bfb9a5a23c02af095cde85524c10187e4328e4ce9d7fa6f8183c87",
   "mod_id": "ink-Drakkam",
   "moved_entries": {},
-  "operations": [],
+  "operations": [
+    {
+      "affected_guids": [
+        "1555000743"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "ink-Drakkam"
+    }
+  ],
   "ornament_regions": {},
-  "outcome": "skipped_inactive_duplicate",
+  "outcome": "applied_no_menu_delta",
   "provenance": {},
-  "reason": "Duplicate ModID is provided by active unit 5200281/[DLC] White and Cold/ink-Drakkam",
   "regions": {},
   "relpath": "white-and-cold/ink-Drakkam",
   "removed_entries": {},

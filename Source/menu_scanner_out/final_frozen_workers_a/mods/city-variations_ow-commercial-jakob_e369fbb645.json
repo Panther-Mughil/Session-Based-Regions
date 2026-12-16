@@ -1,19 +1,1092 @@
 {
-  "category_paths": {},
+  "category_paths": {
+    "Moderate:1500010850": [
+      [
+        "25000192",
+        "1500011336"
+      ],
+      [
+        "25000192",
+        "2100116108"
+      ],
+      [
+        "25000192"
+      ],
+      [
+        "500447"
+      ],
+      [
+        "500094"
+      ]
+    ],
+    "Moderate:1500010856": [
+      [
+        "25000192",
+        "1500011336"
+      ],
+      [
+        "25000192",
+        "2100116108"
+      ],
+      [
+        "25000192"
+      ],
+      [
+        "500447"
+      ],
+      [
+        "500094"
+      ]
+    ],
+    "Moderate:1500010862": [
+      [
+        "25000192",
+        "1500011336"
+      ],
+      [
+        "25000192",
+        "2100116108"
+      ],
+      [
+        "25000192"
+      ],
+      [
+        "500447"
+      ],
+      [
+        "500094"
+      ]
+    ],
+    "Moderate:1500010888": [
+      [
+        "25000192",
+        "1500011336"
+      ],
+      [
+        "25000192",
+        "2100116108"
+      ],
+      [
+        "25000192"
+      ],
+      [
+        "500447"
+      ],
+      [
+        "500094"
+      ]
+    ],
+    "Moderate:1500010909": [
+      [
+        "25000192",
+        "1500011336"
+      ],
+      [
+        "25000192",
+        "2100116108"
+      ],
+      [
+        "25000192"
+      ],
+      [
+        "500447"
+      ],
+      [
+        "500094"
+      ]
+    ],
+    "Moderate:1500011336": [],
+    "Moderate:1500011542": [],
+    "Moderate:1500011613": [
+      [
+        "25000192",
+        "2100116108"
+      ],
+      [
+        "132779",
+        "1500011672"
+      ],
+      [
+        "132779"
+      ],
+      [
+        "500094",
+        "1500011542"
+      ],
+      [
+        "500094"
+      ]
+    ],
+    "Moderate:1500011632": [
+      [
+        "25000192",
+        "2100116108"
+      ],
+      [
+        "132779",
+        "1500011672"
+      ],
+      [
+        "132779"
+      ],
+      [
+        "500094",
+        "1500011542"
+      ],
+      [
+        "500094"
+      ]
+    ],
+    "Moderate:1500011652": [
+      [
+        "25000192",
+        "2100116108"
+      ],
+      [
+        "132779",
+        "1500011672"
+      ],
+      [
+        "132779"
+      ],
+      [
+        "500094",
+        "1500011542"
+      ],
+      [
+        "500094"
+      ]
+    ],
+    "Moderate:1500011672": []
+  },
   "changes": {
     "ornament_regions": {},
-    "regions": {}
+    "regions": {
+      "Moderate": {
+        "added": [
+          "1500010850",
+          "1500010856",
+          "1500010862",
+          "1500010888",
+          "1500010909",
+          "1500011613",
+          "1500011632",
+          "1500011652"
+        ],
+        "categories_attached": [
+          "1500011336",
+          "1500011542",
+          "1500011672"
+        ],
+        "categories_detached": [],
+        "moved": [
+          {
+            "guid": "132780",
+            "parents_added": [
+              "1500011542",
+              "1500011672"
+            ],
+            "parents_removed": [
+              "132779",
+              "500094"
+            ]
+          },
+          {
+            "guid": "132781",
+            "parents_added": [
+              "1500011542",
+              "1500011672"
+            ],
+            "parents_removed": [
+              "132779",
+              "500094"
+            ]
+          },
+          {
+            "guid": "132782",
+            "parents_added": [
+              "1500011542",
+              "1500011672"
+            ],
+            "parents_removed": [
+              "132779",
+              "500094"
+            ]
+          },
+          {
+            "guid": "134629",
+            "parents_added": [
+              "1500011336"
+            ],
+            "parents_removed": [
+              "500094",
+              "500447",
+              "25000192"
+            ]
+          },
+          {
+            "guid": "135099",
+            "parents_added": [
+              "1500011336"
+            ],
+            "parents_removed": [
+              "500094",
+              "500447",
+              "25000192"
+            ]
+          },
+          {
+            "guid": "135100",
+            "parents_added": [
+              "1500011336"
+            ],
+            "parents_removed": [
+              "500094",
+              "500447",
+              "25000192"
+            ]
+          }
+        ],
+        "removed": []
+      }
+    }
   },
-  "conditional_changes": [],
-  "content_hash": null,
+  "conditional_changes": [
+    {
+      "affected_guids": [
+        "1500010850",
+        "1500010856",
+        "1500010862",
+        "1500010888",
+        "1500010909",
+        "1500011613",
+        "1500011632",
+        "1500011652"
+      ],
+      "condition": "#lion053_downtown",
+      "conditional": true,
+      "file": "data/config/export/main/asset/menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "ow-commercial-jakob"
+    },
+    {
+      "affected_guids": [
+        "1500011336"
+      ],
+      "condition": "!#jakob_compact_menus",
+      "conditional": true,
+      "file": "data/config/export/main/asset/ow-dlc.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "ow-commercial-jakob"
+    },
+    {
+      "affected_guids": [
+        "1500011336"
+      ],
+      "condition": "!#jakob_compact_menus",
+      "conditional": true,
+      "file": "data/config/export/main/asset/ow-dlc.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='135100' or position()=last()][1]",
+      "type": "addnextsibling",
+      "unit_id": "ow-commercial-jakob"
+    },
+    {
+      "affected_guids": [
+        "1500011336"
+      ],
+      "condition": "!#jakob_compact_menus",
+      "conditional": true,
+      "file": "data/config/export/main/asset/ow-dlc.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='135100' or Investor>'5000' or position()=last()][1]",
+      "type": "addprevsibling",
+      "unit_id": "ow-commercial-jakob"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#jakob_compact_menus",
+      "conditional": true,
+      "file": "data/config/export/main/asset/ow-dlc.include.xml",
+      "matches": 9,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='135100' or Building='135099' or Building='134629']",
+      "type": "add",
+      "unit_id": "ow-commercial-jakob"
+    },
+    {
+      "affected_guids": [
+        "134629",
+        "135099",
+        "135100",
+        "1500010850",
+        "1500010856",
+        "1500010862",
+        "1500010888",
+        "1500010909"
+      ],
+      "condition": "!#jakob_compact_menus",
+      "conditional": true,
+      "file": "data/config/export/main/asset/ow-dlc.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "ow-commercial-jakob"
+    },
+    {
+      "affected_guids": [
+        "1500011542",
+        "1500011672"
+      ],
+      "condition": "!#jakob_compact_menus",
+      "conditional": true,
+      "file": "data/config/export/main/asset/ow-dlc.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "ow-commercial-jakob"
+    },
+    {
+      "affected_guids": [
+        "1500011672"
+      ],
+      "condition": "!#jakob_compact_menus",
+      "conditional": true,
+      "file": "data/config/export/main/asset/ow-dlc.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Tourist<=250][last()]",
+      "type": "addnextsibling",
+      "unit_id": "ow-commercial-jakob"
+    },
+    {
+      "affected_guids": [
+        "1500011542"
+      ],
+      "condition": "!#jakob_compact_menus",
+      "conditional": true,
+      "file": "data/config/export/main/asset/ow-dlc.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='132780' or Farmer or Worker or Artisan or Tourist<=250][last()]",
+      "type": "addnextsibling",
+      "unit_id": "ow-commercial-jakob"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#jakob_compact_menus",
+      "conditional": true,
+      "file": "data/config/export/main/asset/ow-dlc.include.xml",
+      "matches": 6,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='132780' or Building='132782' or Building='132781']",
+      "type": "add",
+      "unit_id": "ow-commercial-jakob"
+    },
+    {
+      "affected_guids": [
+        "132780",
+        "132781",
+        "132782",
+        "1500011613",
+        "1500011632",
+        "1500011652"
+      ],
+      "condition": "!#jakob_compact_menus",
+      "conditional": true,
+      "file": "data/config/export/main/asset/ow-dlc.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "ow-commercial-jakob"
+    },
+    {
+      "affected_guids": [
+        "132780",
+        "132781",
+        "132782",
+        "1500011613",
+        "1500011632",
+        "1500011652"
+      ],
+      "condition": "!#jakob_compact_menus",
+      "conditional": true,
+      "file": "data/config/export/main/asset/ow-dlc.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "ow-commercial-jakob"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#jakob_compact_menus",
+      "conditional": true,
+      "file": "data/config/export/main/asset/ow-dlc.include.xml",
+      "matches": 12,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[CompactVenue or CompactHide]",
+      "type": "remove",
+      "unit_id": "ow-commercial-jakob"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#jakob_compact_menus",
+      "conditional": true,
+      "file": "data/config/export/main/asset/ow-dlc.include.xml",
+      "matches": 24,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[CompactMall or CompactHide]",
+      "type": "remove",
+      "unit_id": "ow-commercial-jakob"
+    }
+  ],
+  "content_hash": "09a53e0862c19c85178ad5519dcadd72a8ca287f6c130340fe463f9fc167cf26",
   "mod_id": "ow-commercial-jakob",
-  "moved_entries": {},
-  "operations": [],
+  "moved_entries": {
+    "Moderate": [
+      {
+        "guid": "132780",
+        "parents_added": [
+          "1500011542",
+          "1500011672"
+        ],
+        "parents_removed": [
+          "132779",
+          "500094"
+        ]
+      },
+      {
+        "guid": "132781",
+        "parents_added": [
+          "1500011542",
+          "1500011672"
+        ],
+        "parents_removed": [
+          "132779",
+          "500094"
+        ]
+      },
+      {
+        "guid": "132782",
+        "parents_added": [
+          "1500011542",
+          "1500011672"
+        ],
+        "parents_removed": [
+          "132779",
+          "500094"
+        ]
+      },
+      {
+        "guid": "134629",
+        "parents_added": [
+          "1500011336"
+        ],
+        "parents_removed": [
+          "500094",
+          "500447",
+          "25000192"
+        ]
+      },
+      {
+        "guid": "135099",
+        "parents_added": [
+          "1500011336"
+        ],
+        "parents_removed": [
+          "500094",
+          "500447",
+          "25000192"
+        ]
+      },
+      {
+        "guid": "135100",
+        "parents_added": [
+          "1500011336"
+        ],
+        "parents_removed": [
+          "500094",
+          "500447",
+          "25000192"
+        ]
+      }
+    ]
+  },
+  "operations": [
+    {
+      "affected_guids": [
+        "1500010850",
+        "1500010856",
+        "1500010862",
+        "1500010888",
+        "1500010909"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='2015']",
+      "type": "addprevsibling",
+      "unit_id": "ow-commercial-jakob"
+    },
+    {
+      "affected_guids": [
+        "1500010850",
+        "1500010856",
+        "1500010862",
+        "1500010888",
+        "1500010909"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/menu.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Engineer or Investor<=5000][last()]",
+      "type": "addnextsibling",
+      "unit_id": "ow-commercial-jakob"
+    },
+    {
+      "affected_guids": [
+        "1500011613",
+        "1500011632",
+        "1500011652"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='132781' or position()=last()][1]",
+      "type": "addnextsibling",
+      "unit_id": "ow-commercial-jakob"
+    },
+    {
+      "affected_guids": [
+        "1500011613",
+        "1500011632",
+        "1500011652"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Tourist<=1500][last()]",
+      "type": "addnextsibling",
+      "unit_id": "ow-commercial-jakob"
+    },
+    {
+      "affected_guids": [
+        "1500010850",
+        "1500010856",
+        "1500010862",
+        "1500010888",
+        "1500010909",
+        "1500011613",
+        "1500011632",
+        "1500011652"
+      ],
+      "condition": "#lion053_downtown",
+      "conditional": true,
+      "file": "data/config/export/main/asset/menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "ow-commercial-jakob"
+    },
+    {
+      "affected_guids": [
+        "1010346",
+        "1010347",
+        "1500010517",
+        "1500010518",
+        "1500010519",
+        "1500010520",
+        "1500010521",
+        "1500010522",
+        "1500010523",
+        "1500010524",
+        "1500010525",
+        "1500010526",
+        "1500010527",
+        "1500010528",
+        "1500010904",
+        "1500010905",
+        "1500010906",
+        "1500010907",
+        "1500010908"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/courtyard-restaurant.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "ow-commercial-jakob"
+    },
+    {
+      "affected_guids": [
+        "1500011613",
+        "1500011614",
+        "1500011615",
+        "1500011616",
+        "1500011617",
+        "1500011618",
+        "1500011619",
+        "1500011620",
+        "1500011622",
+        "1500011623",
+        "1500011624",
+        "1500011625",
+        "1500011626"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/restaurant.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "ow-commercial-jakob"
+    },
+    {
+      "affected_guids": [
+        "1500011621"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/restaurant.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "ow-commercial-jakob"
+    },
+    {
+      "affected_guids": [
+        "1500011627",
+        "1500011628",
+        "1500011629",
+        "1500011630",
+        "1500011631"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/restaurant.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "ow-commercial-jakob"
+    },
+    {
+      "affected_guids": [
+        "1500011632",
+        "1500011633",
+        "1500011634",
+        "1500011635",
+        "1500011636",
+        "1500011637",
+        "1500011638",
+        "1500011640",
+        "1500011641",
+        "1500011642",
+        "1500011643",
+        "1500011644",
+        "1500011645"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/cafe.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "ow-commercial-jakob"
+    },
+    {
+      "affected_guids": [
+        "1500011639"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/cafe.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "ow-commercial-jakob"
+    },
+    {
+      "affected_guids": [
+        "1500011646",
+        "1500011647",
+        "1500011648",
+        "1500011649",
+        "1500011650",
+        "1500011651"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/cafe.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "ow-commercial-jakob"
+    },
+    {
+      "affected_guids": [
+        "1500011652",
+        "1500011653",
+        "1500011654",
+        "1500011655",
+        "1500011656",
+        "1500011657",
+        "1500011658",
+        "1500011659",
+        "1500011660",
+        "1500011661",
+        "1500011662",
+        "1500011663",
+        "1500011664"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/bar.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "ow-commercial-jakob"
+    },
+    {
+      "affected_guids": [
+        "1500011665"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/bar.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "ow-commercial-jakob"
+    },
+    {
+      "affected_guids": [
+        "1500011666",
+        "1500011667",
+        "1500011668",
+        "1500011669",
+        "1500011670",
+        "1500011671"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/bar.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "ow-commercial-jakob"
+    },
+    {
+      "affected_guids": [
+        "1500010850",
+        "1500010851",
+        "1500010852",
+        "1500010853",
+        "1500010854",
+        "1500010855",
+        "1500010870",
+        "1500010871",
+        "1500010872",
+        "1500010873",
+        "1500010874",
+        "1500010875",
+        "1500010889",
+        "1500010890",
+        "1500010891",
+        "1500010892",
+        "1500010893"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/department.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "ow-commercial-jakob"
+    },
+    {
+      "affected_guids": [
+        "1500010856",
+        "1500010857",
+        "1500010858",
+        "1500010859",
+        "1500010860",
+        "1500010861",
+        "1500010876",
+        "1500010877",
+        "1500010878",
+        "1500010879",
+        "1500010880",
+        "1500010881",
+        "1500010894",
+        "1500010895",
+        "1500010896",
+        "1500010897",
+        "1500010898"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/furniture.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "ow-commercial-jakob"
+    },
+    {
+      "affected_guids": [
+        "1500010862",
+        "1500010863",
+        "1500010864",
+        "1500010865",
+        "1500010866",
+        "1500010867",
+        "1500010882",
+        "1500010883",
+        "1500010884",
+        "1500010885",
+        "1500010886",
+        "1500010887",
+        "1500010899",
+        "1500010900",
+        "1500010901",
+        "1500010902",
+        "1500010903"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/drug.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "ow-commercial-jakob"
+    },
+    {
+      "affected_guids": [
+        "1500011336"
+      ],
+      "condition": "!#jakob_compact_menus",
+      "conditional": true,
+      "file": "data/config/export/main/asset/ow-dlc.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "ow-commercial-jakob"
+    },
+    {
+      "affected_guids": [
+        "1500011336"
+      ],
+      "condition": "!#jakob_compact_menus",
+      "conditional": true,
+      "file": "data/config/export/main/asset/ow-dlc.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='135100' or position()=last()][1]",
+      "type": "addnextsibling",
+      "unit_id": "ow-commercial-jakob"
+    },
+    {
+      "affected_guids": [
+        "1500011336"
+      ],
+      "condition": "!#jakob_compact_menus",
+      "conditional": true,
+      "file": "data/config/export/main/asset/ow-dlc.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='135100' or Investor>'5000' or position()=last()][1]",
+      "type": "addprevsibling",
+      "unit_id": "ow-commercial-jakob"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#jakob_compact_menus",
+      "conditional": true,
+      "file": "data/config/export/main/asset/ow-dlc.include.xml",
+      "matches": 9,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='135100' or Building='135099' or Building='134629']",
+      "type": "add",
+      "unit_id": "ow-commercial-jakob"
+    },
+    {
+      "affected_guids": [
+        "134629",
+        "135099",
+        "135100",
+        "1500010850",
+        "1500010856",
+        "1500010862",
+        "1500010888",
+        "1500010909"
+      ],
+      "condition": "!#jakob_compact_menus",
+      "conditional": true,
+      "file": "data/config/export/main/asset/ow-dlc.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "ow-commercial-jakob"
+    },
+    {
+      "affected_guids": [
+        "1500011542",
+        "1500011672"
+      ],
+      "condition": "!#jakob_compact_menus",
+      "conditional": true,
+      "file": "data/config/export/main/asset/ow-dlc.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "ow-commercial-jakob"
+    },
+    {
+      "affected_guids": [
+        "1500011672"
+      ],
+      "condition": "!#jakob_compact_menus",
+      "conditional": true,
+      "file": "data/config/export/main/asset/ow-dlc.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Tourist<=250][last()]",
+      "type": "addnextsibling",
+      "unit_id": "ow-commercial-jakob"
+    },
+    {
+      "affected_guids": [
+        "1500011542"
+      ],
+      "condition": "!#jakob_compact_menus",
+      "conditional": true,
+      "file": "data/config/export/main/asset/ow-dlc.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='132780' or Farmer or Worker or Artisan or Tourist<=250][last()]",
+      "type": "addnextsibling",
+      "unit_id": "ow-commercial-jakob"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#jakob_compact_menus",
+      "conditional": true,
+      "file": "data/config/export/main/asset/ow-dlc.include.xml",
+      "matches": 6,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='132780' or Building='132782' or Building='132781']",
+      "type": "add",
+      "unit_id": "ow-commercial-jakob"
+    },
+    {
+      "affected_guids": [
+        "132780",
+        "132781",
+        "132782",
+        "1500011613",
+        "1500011632",
+        "1500011652"
+      ],
+      "condition": "!#jakob_compact_menus",
+      "conditional": true,
+      "file": "data/config/export/main/asset/ow-dlc.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "ow-commercial-jakob"
+    },
+    {
+      "affected_guids": [
+        "132780",
+        "132781",
+        "132782",
+        "1500011613",
+        "1500011632",
+        "1500011652"
+      ],
+      "condition": "!#jakob_compact_menus",
+      "conditional": true,
+      "file": "data/config/export/main/asset/ow-dlc.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "ow-commercial-jakob"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#jakob_compact_menus",
+      "conditional": true,
+      "file": "data/config/export/main/asset/ow-dlc.include.xml",
+      "matches": 12,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[CompactVenue or CompactHide]",
+      "type": "remove",
+      "unit_id": "ow-commercial-jakob"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#jakob_compact_menus",
+      "conditional": true,
+      "file": "data/config/export/main/asset/ow-dlc.include.xml",
+      "matches": 24,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[CompactMall or CompactHide]",
+      "type": "remove",
+      "unit_id": "ow-commercial-jakob"
+    },
+    {
+      "affected_guids": [
+        "1500011673",
+        "1500011674",
+        "1500011675"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "ow-commercial-jakob"
+    },
+    {
+      "affected_guids": [
+        "1500010888",
+        "1500010909",
+        "1500010910",
+        "1500010911",
+        "1500010912",
+        "1500010913"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "ow-commercial-jakob"
+    }
+  ],
   "ornament_regions": {},
-  "outcome": "skipped_inactive_duplicate",
-  "provenance": {},
-  "reason": "Duplicate ModID is provided by active unit 3229836/[Addon] Jakob's City Variations/ow-commercial-jakob",
-  "regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "1500010850": "data/config/export/main/asset/ow-dlc.include.xml",
+    "1500010856": "data/config/export/main/asset/ow-dlc.include.xml",
+    "1500010862": "data/config/export/main/asset/ow-dlc.include.xml",
+    "1500010888": "data/config/export/main/asset/ow-dlc.include.xml",
+    "1500010909": "data/config/export/main/asset/ow-dlc.include.xml",
+    "1500011613": "data/config/export/main/asset/ow-dlc.include.xml",
+    "1500011632": "data/config/export/main/asset/ow-dlc.include.xml",
+    "1500011652": "data/config/export/main/asset/ow-dlc.include.xml"
+  },
+  "regions": {
+    "Moderate": [
+      "1500010850",
+      "1500010856",
+      "1500010862",
+      "1500010888",
+      "1500010909",
+      "1500011336",
+      "1500011542",
+      "1500011613",
+      "1500011632",
+      "1500011652",
+      "1500011672"
+    ]
+  },
   "relpath": "city-variations/ow-commercial-jakob",
   "removed_entries": {},
   "source_name": "Commercial Street (Jakob)",

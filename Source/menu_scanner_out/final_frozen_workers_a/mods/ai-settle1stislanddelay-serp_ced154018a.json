@@ -12,7 +12,7 @@
   "ornament_regions": {},
   "outcome": "skipped_inactive_duplicate",
   "provenance": {},
-  "reason": "Duplicate ModID is provided by active unit 5121313/[Fix] Community Bugfixes/shared/AI Settle1stIslandDelay (Serp)",
+  "reason": "Duplicate ModID is provided by active unit fix-community-patch/shared/AI Settle1stIslandDelay (Serp)",
   "regions": {},
   "relpath": "ai-settle1stislanddelay-serp",
   "removed_entries": {},

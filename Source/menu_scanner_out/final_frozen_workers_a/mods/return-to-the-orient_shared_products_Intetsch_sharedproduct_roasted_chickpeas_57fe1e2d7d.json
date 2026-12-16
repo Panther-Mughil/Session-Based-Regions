@@ -4,15 +4,40 @@
     "ornament_regions": {},
     "regions": {}
   },
-  "conditional_changes": [],
-  "content_hash": null,
+  "conditional_changes": [
+    {
+      "affected_guids": [
+        "1400201066"
+      ],
+      "condition": "!//FactoryBase[FactoryOutputs/Item/Product='1400201065']/IsMainFactory[text()='1']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Intetsch_sharedproduct_roasted_chickpeas"
+    }
+  ],
+  "content_hash": "729040cfaf4b04962ab5a617dd5aac223c5e1d72e90e42002ffc3f067ee4cc9a",
   "mod_id": "Intetsch_sharedproduct_roasted_chickpeas",
   "moved_entries": {},
-  "operations": [],
+  "operations": [
+    {
+      "affected_guids": [
+        "1400201066"
+      ],
+      "condition": "!//FactoryBase[FactoryOutputs/Item/Product='1400201065']/IsMainFactory[text()='1']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Intetsch_sharedproduct_roasted_chickpeas"
+    }
+  ],
   "ornament_regions": {},
-  "outcome": "skipped_inactive_duplicate",
+  "outcome": "applied_no_menu_delta",
   "provenance": {},
-  "reason": "Duplicate ModID is provided by active unit 6129743/[Addon] Return to the Orient/shared_products/Intetsch_sharedproduct_roasted_chickpeas",
   "regions": {},
   "relpath": "return-to-the-orient/shared_products/Intetsch_sharedproduct_roasted_chickpeas",
   "removed_entries": {},

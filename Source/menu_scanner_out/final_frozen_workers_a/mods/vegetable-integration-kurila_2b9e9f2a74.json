@@ -2,18 +2,139 @@
   "category_paths": {},
   "changes": {
     "ornament_regions": {},
-    "regions": {}
+    "regions": {
+      "Moderate": {
+        "added": [],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
   },
-  "conditional_changes": [],
-  "content_hash": null,
+  "conditional_changes": [
+    {
+      "affected_guids": [],
+      "condition": "//Item[ProvidedNeed='1010198']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Item[ProvidedNeed='1010198']/ProvidedNeed",
+      "type": "replace",
+      "unit_id": "vegetable_integration_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500010830",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/Standard/IconFilename",
+      "type": "replace",
+      "unit_id": "vegetable_integration_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500301176",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Standard/IconFilename",
+      "type": "replace",
+      "unit_id": "vegetable_integration_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500010830",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "vegetable_integration_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "/Values/Factory7[NeededFertility='1500011342']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/Factory7",
+      "type": "merge",
+      "unit_id": "vegetable_integration_kurila"
+    }
+  ],
+  "content_hash": "0b75034bf40a10249f1900fed6d017cb54ce06801039b23643118920c657b7c5",
   "mod_id": "vegetable_integration_kurila",
   "moved_entries": {},
-  "operations": [],
+  "operations": [
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 26,
+      "path": "//Item[Product='1010198']/Product",
+      "type": "replace",
+      "unit_id": "vegetable_integration_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "//Item[ProvidedNeed='1010198']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Item[ProvidedNeed='1010198']/ProvidedNeed",
+      "type": "replace",
+      "unit_id": "vegetable_integration_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500010830",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/Standard/IconFilename",
+      "type": "replace",
+      "unit_id": "vegetable_integration_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500301176",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Standard/IconFilename",
+      "type": "replace",
+      "unit_id": "vegetable_integration_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500010830",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "vegetable_integration_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "/Values/Factory7[NeededFertility='1500011342']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/Factory7",
+      "type": "merge",
+      "unit_id": "vegetable_integration_kurila"
+    }
+  ],
   "ornament_regions": {},
-  "outcome": "skipped_inactive_duplicate",
+  "outcome": "applied",
   "provenance": {},
-  "reason": "Duplicate ModID is provided by active unit 4584455/[Addon] Noblesse oblige (Ricky&Taludas)/[Gameplay] Vegetable Integration (Kurila)",
-  "regions": {},
+  "regions": {
+    "Moderate": []
+  },
   "relpath": "vegetable-integration-kurila",
   "removed_entries": {},
   "source_name": "Vegetable Integration (Kurila)",

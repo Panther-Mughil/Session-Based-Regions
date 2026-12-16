@@ -5,7 +5,7 @@
     "regions": {}
   },
   "conditional_changes": [],
-  "content_hash": "f58e47b5bb48c6352c4d3029b911b2c9004a62a8a5cc3153e6234b26585f4ad8",
+  "content_hash": "224849891af247ac36be87e780e2c4abb713efd1f05167d922342f5be2217bd5",
   "mod_id": "Fleet Admiral Nutmeg, Hunter of Baguettes. Sold At Traders",
   "moved_entries": {},
   "operations": [],
@@ -16,5 +16,5 @@
   "relpath": "fleet-admiral-nutmeg-sold-at-traders",
   "removed_entries": {},
   "source_name": "Fleet Admiral Nutmeg, Hunter of Baguettes. Sold At Traders",
-  "version": "1.0.7"
+  "version": "1.0.8"
 }

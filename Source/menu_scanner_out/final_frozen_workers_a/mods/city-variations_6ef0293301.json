@@ -1,19 +1,56 @@
 {
-  "category_paths": {},
+  "category_paths": {
+    "Moderate:1500010500": [
+      [
+        "132779"
+      ],
+      [
+        "500092"
+      ]
+    ]
+  },
   "changes": {
     "ornament_regions": {},
-    "regions": {}
+    "regions": {
+      "Moderate": {
+        "added": [
+          "1500010500"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
   },
   "conditional_changes": [],
-  "content_hash": null,
+  "content_hash": "eb9b45f590861c7cb6c48f40457e89985fb15d8e25fea4179424e2be0c3a9f9d",
   "mod_id": "jakob-city-variations",
   "moved_entries": {},
-  "operations": [],
+  "operations": [
+    {
+      "affected_guids": [
+        "1500010500"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='601445']",
+      "type": "addnextsibling",
+      "unit_id": "jakob-city-variations"
+    }
+  ],
   "ornament_regions": {},
-  "outcome": "skipped_inactive_duplicate",
-  "provenance": {},
-  "reason": "Duplicate ModID is provided by active unit 3229836/[Addon] Jakob's City Variations",
-  "regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "1500010500": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Moderate": [
+      "1500010500"
+    ]
+  },
   "relpath": "city-variations",
   "removed_entries": {},
   "source_name": "Jakob's City Variations",

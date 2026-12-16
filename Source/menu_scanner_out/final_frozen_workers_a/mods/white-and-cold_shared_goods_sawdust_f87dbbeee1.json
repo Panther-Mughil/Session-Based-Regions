@@ -4,15 +4,88 @@
     "ornament_regions": {},
     "regions": {}
   },
-  "conditional_changes": [],
-  "content_hash": null,
+  "conditional_changes": [
+    {
+      "affected_guids": [],
+      "condition": "#advanced_sawmill_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/",
+      "type": "merge",
+      "unit_id": "shared_goods_sawdust"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#shared_cherry_sawmill_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 6,
+      "path": "/Values/",
+      "type": "merge",
+      "unit_id": "shared_goods_sawdust"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#woodworking_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 3,
+      "path": "/Values/",
+      "type": "merge",
+      "unit_id": "shared_goods_sawdust"
+    }
+  ],
+  "content_hash": "087f841b62b46f6ef33a31407569da39cb1aa745a027b1a69080873d0e06ef47",
   "mod_id": "shared_goods_sawdust",
   "moved_entries": {},
-  "operations": [],
+  "operations": [
+    {
+      "affected_guids": [],
+      "condition": "#advanced_sawmill_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/",
+      "type": "merge",
+      "unit_id": "shared_goods_sawdust"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#shared_cherry_sawmill_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 6,
+      "path": "/Values/",
+      "type": "merge",
+      "unit_id": "shared_goods_sawdust"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#woodworking_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 3,
+      "path": "/Values/",
+      "type": "merge",
+      "unit_id": "shared_goods_sawdust"
+    },
+    {
+      "affected_guids": [
+        "1742200011"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "shared_goods_sawdust"
+    }
+  ],
   "ornament_regions": {},
-  "outcome": "skipped_inactive_duplicate",
+  "outcome": "applied_no_menu_delta",
   "provenance": {},
-  "reason": "Duplicate ModID is provided by active unit 5200281/[DLC] White and Cold/shared_goods_sawdust",
   "regions": {},
   "relpath": "white-and-cold/shared_goods_sawdust",
   "removed_entries": {},

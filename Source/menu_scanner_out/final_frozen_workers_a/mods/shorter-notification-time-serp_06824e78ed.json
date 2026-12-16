@@ -5,14 +5,34 @@
     "regions": {}
   },
   "conditional_changes": [],
-  "content_hash": null,
+  "content_hash": "a3a549c95df185595acf4c5458410b3dca9cfb9fbf0262f413c46c7788e61e20",
   "mod_id": "Shorter_Notifications_Serp",
   "moved_entries": {},
-  "operations": [],
+  "operations": [
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 687,
+      "path": "//Values[not(CharacterNotification/ThirdpartyNotificationButtons)]/BaseNotification[NotificationMinDisplayTime='8000']",
+      "type": "merge",
+      "unit_id": "Shorter_Notifications_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 929,
+      "path": "//Values[SideNotification[not(HasJumpLocation='0') or IsWarning='1']]/BaseNotification[not(NotificationMinDisplayTime)]",
+      "type": "merge",
+      "unit_id": "Shorter_Notifications_Serp"
+    }
+  ],
   "ornament_regions": {},
-  "outcome": "skipped_inactive_duplicate",
+  "outcome": "applied_no_menu_delta",
   "provenance": {},
-  "reason": "Duplicate ModID is provided by active unit 5121313/[Fix] Community Bugfixes/shared/Shorter Notification Time (Serp)",
   "regions": {},
   "relpath": "shorter-notification-time-serp",
   "removed_entries": {},

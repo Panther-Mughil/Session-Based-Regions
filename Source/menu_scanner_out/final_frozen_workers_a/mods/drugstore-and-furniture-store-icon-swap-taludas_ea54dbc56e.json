@@ -12,7 +12,7 @@
   "ornament_regions": {},
   "outcome": "skipped_inactive_duplicate",
   "provenance": {},
-  "reason": "Duplicate ModID is provided by active unit 5121313/[Fix] Community Bugfixes/shared/[UI] DrugFurniturestore Icon",
+  "reason": "Duplicate ModID is provided by active unit fix-community-patch/shared/[UI] DrugFurniturestore Icon",
   "regions": {},
   "relpath": "drugstore-and-furniture-store-icon-swap-taludas",
   "removed_entries": {},

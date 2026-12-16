@@ -105,7 +105,7 @@
       "condition": null,
       "conditional": false,
       "file": "data/config/export/main/asset/assets.xml",
-      "matches": 43446,
+      "matches": 43399,
       "path": "//Values[../Template='HarborDepot']",
       "type": "merge",
       "unit_id": "integrated_warehouse_kurila"
@@ -115,7 +115,7 @@
       "condition": null,
       "conditional": false,
       "file": "data/config/export/main/asset/assets.xml",
-      "matches": 43446,
+      "matches": 43399,
       "path": "//Values[../Template='DocklandStorageModule' or ../Template='DocklandItemModule']",
       "type": "merge",
       "unit_id": "integrated_warehouse_kurila"
@@ -155,7 +155,7 @@
       "condition": null,
       "conditional": false,
       "file": "data/config/export/main/asset/assets.xml",
-      "matches": 43446,
+      "matches": 43399,
       "path": "//Values[../Template='Guildhouse' or ../Template='HarborOffice'and not(NoWarehouse)]",
       "type": "merge",
       "unit_id": "integrated_warehouse_kurila"

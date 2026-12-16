@@ -5,14 +5,27 @@
     "regions": {}
   },
   "conditional_changes": [],
-  "content_hash": null,
+  "content_hash": "dc5c1d86034fea5e11de1a2fe15e24c07d4c8aa48e9ba6b3578aea24d2d7047a",
   "mod_id": "ow-linen-jakob",
   "moved_entries": {},
-  "operations": [],
+  "operations": [
+    {
+      "affected_guids": [
+        "1500010126",
+        "1500011500"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "ow-linen-jakob"
+    }
+  ],
   "ornament_regions": {},
-  "outcome": "skipped_inactive_duplicate",
+  "outcome": "applied_no_menu_delta",
   "provenance": {},
-  "reason": "Duplicate ModID is provided by active unit 3227009/[Addon] Industrial Cities (Jakob)/ow-linen-jakob",
   "regions": {},
   "relpath": "production-works-kurila/ow-linen-jakob",
   "removed_entries": {},

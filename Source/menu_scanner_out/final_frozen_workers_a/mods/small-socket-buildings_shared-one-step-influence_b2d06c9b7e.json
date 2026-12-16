@@ -10,7 +10,7 @@
       "condition": "!#Spice_InfluenceRabalancing",
       "conditional": true,
       "file": "data/config/export/main/asset/assets.xml",
-      "matches": 4953,
+      "matches": 4939,
       "path": "//Cost[(InfluenceCostType='Townhall' or InfluenceCostType='GuildHouse' or InfluenceCostType='HarborOffice') and not(InfluenceCostPoints)]",
       "type": "merge",
       "unit_id": "shared-one-step-influence"
@@ -20,7 +20,7 @@
       "condition": "#Spice_InfluenceRabalancing",
       "conditional": true,
       "file": "data/config/export/main/asset/assets.xml",
-      "matches": 4953,
+      "matches": 4939,
       "path": "//Cost[(InfluenceCostType='Townhall' or InfluenceCostType='GuildHouse' or InfluenceCostType='HarborOffice') and not(InfluenceCostPoints)]",
       "type": "merge",
       "unit_id": "shared-one-step-influence"
@@ -35,7 +35,7 @@
       "condition": "!#Spice_InfluenceRabalancing",
       "conditional": true,
       "file": "data/config/export/main/asset/assets.xml",
-      "matches": 4953,
+      "matches": 4939,
       "path": "//Cost[(InfluenceCostType='Townhall' or InfluenceCostType='GuildHouse' or InfluenceCostType='HarborOffice') and not(InfluenceCostPoints)]",
       "type": "merge",
       "unit_id": "shared-one-step-influence"
@@ -45,7 +45,7 @@
       "condition": "#Spice_InfluenceRabalancing",
       "conditional": true,
       "file": "data/config/export/main/asset/assets.xml",
-      "matches": 4953,
+      "matches": 4939,
       "path": "//Cost[(InfluenceCostType='Townhall' or InfluenceCostType='GuildHouse' or InfluenceCostType='HarborOffice') and not(InfluenceCostPoints)]",
       "type": "merge",
       "unit_id": "shared-one-step-influence"

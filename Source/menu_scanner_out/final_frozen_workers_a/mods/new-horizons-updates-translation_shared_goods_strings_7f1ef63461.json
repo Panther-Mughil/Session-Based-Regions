@@ -12,7 +12,7 @@
   "ornament_regions": {},
   "outcome": "skipped_inactive_duplicate",
   "provenance": {},
-  "reason": "Duplicate ModID is provided by active unit 4908997/translation/shared_goods_strings",
+  "reason": "Duplicate ModID is provided by active unit production-works-kurila/shared_goods_strings",
   "regions": {},
   "relpath": "new-horizons-updates-translation/shared_goods_strings",
   "removed_entries": {},

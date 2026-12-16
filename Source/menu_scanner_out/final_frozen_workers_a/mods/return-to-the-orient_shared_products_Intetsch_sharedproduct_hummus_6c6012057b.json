@@ -4,15 +4,40 @@
     "ornament_regions": {},
     "regions": {}
   },
-  "conditional_changes": [],
-  "content_hash": null,
+  "conditional_changes": [
+    {
+      "affected_guids": [
+        "1404005088"
+      ],
+      "condition": "!//FactoryBase[FactoryOutputs/Item/Product='1404005087']/IsMainFactory[text()='1']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Intetsch_sharedproduct_hummus"
+    }
+  ],
+  "content_hash": "b648639970fe1cf8b47ada01f371a7413e9c9621447420826201673404b75405",
   "mod_id": "Intetsch_sharedproduct_hummus",
   "moved_entries": {},
-  "operations": [],
+  "operations": [
+    {
+      "affected_guids": [
+        "1404005088"
+      ],
+      "condition": "!//FactoryBase[FactoryOutputs/Item/Product='1404005087']/IsMainFactory[text()='1']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Intetsch_sharedproduct_hummus"
+    }
+  ],
   "ornament_regions": {},
-  "outcome": "skipped_inactive_duplicate",
+  "outcome": "applied_no_menu_delta",
   "provenance": {},
-  "reason": "Duplicate ModID is provided by active unit 6129743/[Addon] Return to the Orient/shared_products/Intetsch_sharedproduct_hummus",
   "regions": {},
   "relpath": "return-to-the-orient/shared_products/Intetsch_sharedproduct_hummus",
   "removed_entries": {},

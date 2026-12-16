@@ -12,7 +12,7 @@
   "ornament_regions": {},
   "outcome": "skipped_inactive_duplicate",
   "provenance": {},
-  "reason": "Duplicate ModID is provided by active unit 4344933/[Gameplay] Military Attention - Pirates/shared_pirate_ships",
+  "reason": "Duplicate ModID is provided by active unit military-clash-beta/shared_pirate_ships",
   "regions": {},
   "relpath": "military-attention-pirates/shared_pirate_ships",
   "removed_entries": {},

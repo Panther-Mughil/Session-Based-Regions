@@ -12,7 +12,7 @@
   "ornament_regions": {},
   "outcome": "skipped_inactive_duplicate",
   "provenance": {},
-  "reason": "Duplicate ModID is provided by active unit 4762489/1.0.0/shared_goods_galena",
+  "reason": "Duplicate ModID is provided by active unit new-horizons/shared_goods_galena",
   "regions": {},
   "relpath": "military-attention-logistics-and-population/shared_goods_galena",
   "removed_entries": {},

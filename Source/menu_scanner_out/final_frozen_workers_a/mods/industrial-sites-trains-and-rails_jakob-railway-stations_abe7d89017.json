@@ -12,7 +12,7 @@
   "ornament_regions": {},
   "outcome": "skipped_inactive_duplicate",
   "provenance": {},
-  "reason": "Duplicate ModID is provided by active unit 3227009/[Addon] Industrial Cities (Jakob)/jakob-railway-stations",
+  "reason": "Duplicate ModID is provided by active unit jakobs-industrial-cities/jakob-railway-stations",
   "regions": {},
   "relpath": "industrial-sites-trains-and-rails/jakob-railway-stations",
   "removed_entries": {},

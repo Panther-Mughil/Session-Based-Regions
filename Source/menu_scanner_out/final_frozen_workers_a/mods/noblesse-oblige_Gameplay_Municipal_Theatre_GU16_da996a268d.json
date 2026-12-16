@@ -1,19 +1,141 @@
 {
-  "category_paths": {},
+  "category_paths": {
+    "Colony01:102037222": [
+      [
+        "25000194"
+      ],
+      [
+        "500138"
+      ]
+    ],
+    "Moderate:102037222": [
+      [
+        "500447"
+      ],
+      [
+        "500094"
+      ]
+    ]
+  },
   "changes": {
     "ornament_regions": {},
-    "regions": {}
+    "regions": {
+      "Colony01": {
+        "added": [
+          "102037222"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Moderate": {
+        "added": [
+          "102037222"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
   },
   "conditional_changes": [],
-  "content_hash": null,
+  "content_hash": "f14e4946a3986f74cb9dc6cefbaf8639b577e08b3674bb54e9dd9f9df07278db",
   "mod_id": "municipal_theatre",
   "moved_entries": {},
-  "operations": [],
+  "operations": [
+    {
+      "affected_guids": [
+        "102037220"
+      ],
+      "asset_collection_projection": true,
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Assets[Asset/Values/Standard/GUID='130248']",
+      "selector_anchor_guids": [
+        "130248"
+      ],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "municipal_theatre"
+    },
+    {
+      "affected_guids": [
+        "102037222"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010364']",
+      "type": "addnextsibling",
+      "unit_id": "municipal_theatre"
+    },
+    {
+      "affected_guids": [
+        "102037222"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010364']",
+      "type": "addnextsibling",
+      "unit_id": "municipal_theatre"
+    },
+    {
+      "affected_guids": [
+        "102037222"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='101259']",
+      "type": "addnextsibling",
+      "unit_id": "municipal_theatre"
+    },
+    {
+      "affected_guids": [
+        "102037222"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='101259']",
+      "type": "addnextsibling",
+      "unit_id": "municipal_theatre"
+    },
+    {
+      "affected_guids": [
+        "102037222"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "municipal_theatre"
+    }
+  ],
   "ornament_regions": {},
-  "outcome": "skipped_inactive_duplicate",
-  "provenance": {},
-  "reason": "Duplicate ModID is provided by active unit 4584455/[Addon] Noblesse oblige (Ricky&Taludas)/[Gameplay] Municipal Theatre GU16",
-  "regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "102037222": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Colony01": [
+      "102037222"
+    ],
+    "Moderate": [
+      "102037222"
+    ]
+  },
   "relpath": "noblesse-oblige/[Gameplay] Municipal Theatre GU16",
   "removed_entries": {},
   "source_name": "Municipal Theatre",

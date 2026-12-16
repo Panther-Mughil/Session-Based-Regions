@@ -1,19 +1,80 @@
 {
-  "category_paths": {},
+  "category_paths": {
+    "Moderate:1500010817": [
+      [
+        "25000191",
+        "2015"
+      ]
+    ]
+  },
   "changes": {
     "ornament_regions": {},
-    "regions": {}
+    "regions": {
+      "Moderate": {
+        "added": [
+          "1500010817"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
   },
-  "conditional_changes": [],
-  "content_hash": null,
+  "conditional_changes": [
+    {
+      "affected_guids": [
+        "1500010817"
+      ],
+      "condition": "!/Values/ConstructionCategory/BuildingList[Item/Building='1500010817']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='3741']",
+      "type": "addnextsibling",
+      "unit_id": "jakob-small-post"
+    }
+  ],
+  "content_hash": "14c73a6e3557e0dba94219ba4846c77ae7aa8497da56afa8a94306429424c814",
   "mod_id": "jakob-small-post",
   "moved_entries": {},
-  "operations": [],
+  "operations": [
+    {
+      "affected_guids": [
+        "1500010817",
+        "1500011205"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "jakob-small-post"
+    },
+    {
+      "affected_guids": [
+        "1500010817"
+      ],
+      "condition": "!/Values/ConstructionCategory/BuildingList[Item/Building='1500010817']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='3741']",
+      "type": "addnextsibling",
+      "unit_id": "jakob-small-post"
+    }
+  ],
   "ornament_regions": {},
-  "outcome": "skipped_inactive_duplicate",
-  "provenance": {},
-  "reason": "Duplicate ModID is provided by active unit 3227009/[Addon] Industrial Cities (Jakob)/jakob-small-post",
-  "regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "1500010817": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Moderate": [
+      "1500010817"
+    ]
+  },
   "relpath": "jakobs-industrial-cities/jakob-small-post",
   "removed_entries": {},
   "source_name": "Small Post Office (Jakob)",

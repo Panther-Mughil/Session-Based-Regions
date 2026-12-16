@@ -12,7 +12,7 @@
   "ornament_regions": {},
   "outcome": "skipped_inactive_duplicate",
   "provenance": {},
-  "reason": "Duplicate ModID is provided by active unit 3227009/[Addon] Industrial Cities (Jakob)/models-railway-jakob",
+  "reason": "Duplicate ModID is provided by active unit merchants/models-railway-jakob",
   "regions": {},
   "relpath": "jakobs-industrial-cities/models-railway-jakob",
   "removed_entries": {},
