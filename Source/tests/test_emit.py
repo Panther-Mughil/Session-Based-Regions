@@ -81,8 +81,8 @@ class EmitTest(unittest.TestCase):
         emission = self.plan(include_placeholders=False)
         xml = emission.outputs["data/config/export/main/asset/assets.xml"]
         self.assertNotIn("9990000", xml)
-        # Two real sessions: Marudia and Iximil.
-        self.assertEqual(len(self.real), 2)
+        # Three real sessions: Marudia, Iximil and Manuhiva.
+        self.assertEqual(len(self.real), 3)
         # modinfo, dependency-guids, assets.xml, three shared scripts
         # + entered minter + the eleven texts.
         self.assertEqual(len(emission.outputs), 15)
@@ -167,7 +167,8 @@ class EmitTest(unittest.TestCase):
         # The retired restore/settle block and the consumer-side hide/entry
         # triggers are not emitted. Only 17 save-ID flags and one timer apply
         # trigger per real session remain.
-        session_guids = {MARUDIA_APPLY_GUID, IXIMIL_APPLY_GUID}
+        manuhiva_apply = 1405003575
+        session_guids = {MARUDIA_APPLY_GUID, IXIMIL_APPLY_GUID, manuhiva_apply}
         self.assertEqual(
             sorted(int(g) for g in guids if int(g) not in session_guids),
             list(range(2001229975, 2001229992)),
@@ -179,7 +180,7 @@ class EmitTest(unittest.TestCase):
                      IXIMIL_HIDE_GUID, IXIMIL_ENTRY_APPLY_GUID):
             self.assertNotIn(str(guid), guids)
             self.assertNotIn(f"<GUID>{guid}</GUID>", xml)
-        for guid in (MARUDIA_APPLY_GUID, IXIMIL_APPLY_GUID):
+        for guid in (MARUDIA_APPLY_GUID, IXIMIL_APPLY_GUID, manuhiva_apply):
             self.assertIn(guid, {int(g) for g in guids})
         # The obsolete consumer-owned Marudia hide trigger is not emitted.
         self.assertNotIn(str(MARUDIA_HIDE_TRIGGER), guids)
@@ -198,7 +199,7 @@ class EmitTest(unittest.TestCase):
         self.assertEqual(len(allocations), len(self.real))
         self.assertEqual(
             sorted(allocations),
-            ["apply:2001202000", "apply:2001204000"],
+            ["apply:1405000000", "apply:2001202000", "apply:2001204000"],
         )
         # The retired common machinery keys are recorded as retired, never
         # emitted and never reusable by first-fit.
@@ -216,6 +217,7 @@ class EmitTest(unittest.TestCase):
             allocations["apply:2001202000"], str(MARUDIA_APPLY_GUID))
         self.assertEqual(
             allocations["apply:2001204000"], str(IXIMIL_APPLY_GUID))
+        self.assertEqual(allocations["apply:1405000000"], "1405003575")
 
     def test_modop_targets_are_vanilla_anchors(self):
         emission = self.plan()
@@ -1038,11 +1040,12 @@ class EmitTest(unittest.TestCase):
                 self.never_block(text), {2100118243, 2100118246}, name)
 
     def test_a_region_without_an_emitted_session_still_reaches_never_unlock(self):
-        # Only Marudia (Colony01) is emitted; the Old World Moderate tier has
-        # no real session. Its never-unlock item must still reach both restore
-        # scripts, because the restore runs in the Old World too.
+        # The Old World Moderate tier now has Manuhiva, and Arctic, Africa,
+        # Mod2 and Mod3 still have no real session. The Moderate never-unlock
+        # item must still reach the restore script.
         emission = self.plan()
-        self.assertEqual({s.region for s in self.real}, {"Colony01"})
+        self.assertEqual(
+            {s.region for s in self.real}, {"Colony01", "Moderate"})
         for name in ("sbr.lua",):
             text = emission.outputs[f"data/script/{name}"]
             self.assertIn(2100118243, self.never_block(text), name)

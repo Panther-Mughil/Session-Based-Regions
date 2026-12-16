@@ -84,24 +84,54 @@ class SnapshotTest(unittest.TestCase):
         # The gate is a state check (sentinels), never timing: the pulse no
         # longer decides the capture branch.
         self.assertIn('apply_state.sact = "skipped_inside_load"', self.apply)
-        # The sentinel verdict is read once, before the rehide relock.
-        self.assertIn("local snap_sentinels_unlocked = sentinel_unlocked()",
+        # The sentinel verdict is read once, before the rehide relock,
+        # from the entered Enclave's own sentinel list.
+        self.assertIn("local snap_sentinels_unlocked = sentinel_unlocked(sid_num)",
                       self.apply)
         self.assertIn("elseif not snap_sentinels_unlocked then", self.apply)
         self.assertNotIn("elseif pulse_new then", self.apply)
 
     def test_sentinel_list_is_host_default_unlocked(self):
-        # Generated list: the Colony01 starter basics lead it, every entry is
-        # in the restore union, and none carries an unlock trigger row in the
-        # catch-up table (trigger-gated items are not default-unlocked).
-        sent = re.search(r"local SENTINELS = \{(.*?)\n\}", self.apply, re.S)
+        # Per Enclave: each list is generated from that Enclave's own hide
+        # set. Marudia and Iximil match the HEAD Colony01 list exactly;
+        # Manuhiva (Moderate) gets the Old World starter list. Every entry
+        # stays out of the catch-up table (no vanilla unlock trigger).
+        sent = re.search(r"local SENTINELS = \{\n(.*?)\n\}\n", self.apply, re.S)
         self.assertIsNotNone(sent)
-        guids = [int(g) for g in re.findall(r"\d+", sent.group(1))]
-        self.assertTrue(guids)
-        self.assertEqual(guids[:4], [101257, 101258, 101259, 101262])
+        blocks = dict(re.findall(
+            r"\[(\d+)\] = \{\n(.*?)\n    \},", sent.group(1), re.S))
+        self.assertEqual(
+            set(blocks), {"2001204000", "2001202000", "1405000000"})
+        marudia = [int(g) for g in re.findall(r"\d+", blocks["2001202000"])]
+        iximil = [int(g) for g in re.findall(r"\d+", blocks["2001204000"])]
+        manuhiva = [int(g) for g in re.findall(r"\d+", blocks["1405000000"])]
+        head_colony01 = [101257, 101258, 101259, 101262, 101270,
+                         101277, 101278, 635, 692, 906, 907, 908]
+        self.assertEqual(marudia, head_colony01)
+        self.assertEqual(iximil, head_colony01)
+        self.assertEqual(manuhiva, [454, 538, 636, 648, 924, 934,
+                                    935, 936, 937, 962, 964, 966])
         catchup_items = {int(i) for i, _l, _c in re.findall(
             r"\{ item = (\d+), level = (\d+), count = (\d+) \}", self.restore)}
-        self.assertFalse(set(guids) & catchup_items)
+        for guids in (marudia, iximil, manuhiva):
+            self.assertTrue(guids)
+            self.assertFalse(set(guids) & catchup_items)
+
+    def test_sentinel_calls_test_the_right_enclave(self):
+        # Entry/inside calls use the current Enclave (sid_num); departure
+        # restore calls use the Enclave in the record/token. No bare call.
+        self.assertIn("sentinel_unlocked(_snap_guard.session)", self.restore)
+        self.assertIn(
+            "sentinel_unlocked(snap and snap.session)", self.restore)
+        self.assertIn(
+            "sentinel_unlocked(\n"
+            "                (_hsnap and _hsnap.session) or _hg_tok_sess)",
+            self.apply)
+        self.assertIn("local snap_sentinels_unlocked = sentinel_unlocked(sid_num)",
+                      self.apply)
+        self.assertIn("pulse_new and not sentinel_unlocked(sid_num)", self.apply)
+        self.assertNotIn("sentinel_unlocked()", self.apply)
+        self.assertNotIn("sentinel_unlocked()", self.restore)
 
     def test_reader_matches_writer_header(self):
         # The pattern emitted into every script is built from
@@ -134,7 +164,7 @@ class SnapshotTest(unittest.TestCase):
         self.assertIn('apply_state.sact = "replaced_stale"', self.apply)
         self.assertIn("state == \"exists\" and snap_sentinels_unlocked", self.apply)
         self.assertIn("local SENTINELS = {", self.restore)
-        self.assertIn("local function sentinel_unlocked()", self.restore)
+        self.assertIn("local function sentinel_unlocked(session)", self.restore)
         normal_body = self.restore.split("local snap_stale = false", 1)[1]
         guard_at = normal_body.index(
             "snapshot_archive_stale(participant_key(), _snap_token)")
@@ -1244,7 +1274,9 @@ print("COLD-RESTART PASS")
         self.assertIn('"trip=" .. tostring(_trip)', restore)
         self.assertIn("|trip=", restore)
         # Verify-only suppression is same-departure only.
-        body = restore.split("local _same_departure = sentinel_unlocked()", 1)[1]
+        body = restore.split(
+            "local _same_departure = sentinel_unlocked(snap and snap.session)",
+            1)[1]
         self.assertIn("verify_retry_only_no_delete", body)
 
     def test_nw_return_net_and_early_return_logging(self):

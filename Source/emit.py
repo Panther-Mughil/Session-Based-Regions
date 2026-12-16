@@ -2529,7 +2529,7 @@ local snap_stale = false
 do
     local _snap_token = snapshot_fingerprint()
     local _snap_guard = snapshot_read(participant_key(), _snap_token)
-    if _snap_guard and sentinel_unlocked() and not _snap_guard.pending then
+    if _snap_guard and sentinel_unlocked(_snap_guard.session) and not _snap_guard.pending then
         local _, _cur = session_guid()
         local _enclave_left = _snap_guard.session
             and HIDE_SETS[tonumber(_snap_guard.session)] ~= nil
@@ -2764,7 +2764,7 @@ end
 if snap and snap.pending and not snap_stale and not snap_shrunk
         and not registry_changed then
     local _vskip = function(g) return never[g] or CONTENT_LOOKUP[g] end
-    local _same_departure = sentinel_unlocked()
+    local _same_departure = sentinel_unlocked(snap and snap.session)
     if _same_departure then
         -- Fix #4: same-departure pass. Keep the file (no verify-delete).
         -- When every written GUID reads back unlocked here, this pass
@@ -3214,12 +3214,13 @@ local RESTORE_THRESHOLDS = {
 __THRESHOLDS__
 }
 
--- Entry sentinels: host hide-set items unlocked by default at game start
--- (no unlock trigger, never DefaultLockedState 1). Generated at emit time
--- from the vanilla trigger index and the region membership (see
--- plan_emission); never hand-picked. Shared by apply (which decides
--- capture vs skip) and restore (which decides whether a snapshot is
--- still valid) so both scripts judge staleness by the same lock state.
+-- Entry sentinels, per Enclave: each list holds that Enclave's own
+-- hide-set items unlocked by default at game start (no unlock trigger,
+-- never DefaultLockedState 1). Generated at emit time from the vanilla
+-- trigger index and that Enclave's hide set (see plan_emission); never
+-- hand-picked. Shared by apply (which decides capture vs skip) and
+-- restore (which decides whether a snapshot is still valid) so both
+-- scripts judge staleness by the right Enclave's lock state.
 local SENTINELS = {
 __SENTINELS__
 }
@@ -3234,13 +3235,25 @@ __DEFAULT_UNLOCKED__
 local default_unlocked_lookup = {}
 for i = 1, #DEFAULT_UNLOCKED do default_unlocked_lookup[DEFAULT_UNLOCKED[i]] = true end
 
-local function sentinel_unlocked()
-    -- True when any default-unlocked sentinel still reads unlocked: the
-    -- hide set has not been applied, so an entry here is a fresh arrival
-    -- from outside, not a continuation inside the Enclave.
-    for i = 1, #SENTINELS do
-        local ok, v = pcall(function() return ts.Unlock.GetIsUnlocked(SENTINELS[i]) end)
-        if ok and (v == true or v == 1) then return true end
+local function sentinel_unlocked(session)
+    -- True when any default-unlocked sentinel of this Enclave still reads
+    -- unlocked: that Enclave's hide set has not been applied. Known
+    -- Enclaves test only their own list. When no Enclave is known (no
+    -- record/token), nothing is guessed: fall back to the old global
+    -- verdict, true if any listed Enclave has an unlocked sentinel.
+    local list = session and SENTINELS[tonumber(session)] or nil
+    if list then
+        for i = 1, #list do
+            local ok, v = pcall(function() return ts.Unlock.GetIsUnlocked(list[i]) end)
+            if ok and (v == true or v == 1) then return true end
+        end
+        return false
+    end
+    for _, slist in pairs(SENTINELS) do
+        for i = 1, #slist do
+            local ok, v = pcall(function() return ts.Unlock.GetIsUnlocked(slist[i]) end)
+            if ok and (v == true or v == 1) then return true end
+        end
     end
     return false
 end
@@ -3289,7 +3302,7 @@ local snap_stale = false
 local snap_token = snapshot_fingerprint()
 do
     local _snap = snapshot_read(participant_key(), snap_token)
-    if _snap and sentinel_unlocked() and not _snap.pending then
+    if _snap and sentinel_unlocked(_snap.session) and not _snap.pending then
         local _, _cur = session_guid()
         local _enclave_left = _snap.session
             and HIDE_SETS[tonumber(_snap.session)] ~= nil
@@ -3474,13 +3487,14 @@ local ALWAYS_UNLOCKED = {
 __ALWAYS__
 }
 
--- Entry sentinels: host hide-set items unlocked by default at game start
--- (no unlock trigger, never DefaultLockedState 1). Generated at emit time
--- from the vanilla trigger index and the region membership (see
--- plan_emission); never hand-picked. On entry, if any sentinel still reads
--- unlocked, the hide set has not been applied yet and the snapshot may be
--- captured; if all read locked, the save loaded directly inside the
--- Enclave and no capture happens (skipped_inside_load).
+-- Entry sentinels, per Enclave: each list holds that Enclave's own
+-- hide-set items unlocked by default at game start (no unlock trigger,
+-- never DefaultLockedState 1). Generated at emit time from the vanilla
+-- trigger index and that Enclave's hide set (see plan_emission); never
+-- hand-picked. On entry, if any sentinel of the entered Enclave still
+-- reads unlocked, its hide set has not been applied yet and the snapshot
+-- may be captured; if all read locked, the save loaded directly inside
+-- the Enclave and no capture happens (skipped_inside_load).
 local SENTINELS = {
 __SENTINELS__
 }
@@ -3495,12 +3509,26 @@ __DEFAULT_UNLOCKED__
 local default_unlocked_lookup = {}
 for i = 1, #DEFAULT_UNLOCKED do default_unlocked_lookup[DEFAULT_UNLOCKED[i]] = true end
 
-local function sentinel_unlocked()
-    -- True when any default-unlocked sentinel still reads unlocked: the
-    -- hide set has not been applied in this entry yet, so capture is safe.
-    for i = 1, #SENTINELS do
-        local ok, v = pcall(function() return ts.Unlock.GetIsUnlocked(SENTINELS[i]) end)
-        if ok and (v == true or v == 1) then return true end
+local function sentinel_unlocked(session)
+    -- True when any default-unlocked sentinel of this Enclave still reads
+    -- unlocked: that Enclave's hide set has not been applied in this entry
+    -- yet, so capture is safe. Known Enclaves test only their own list.
+    -- When no Enclave is known (no record/token), nothing is guessed: fall
+    -- back to the old global verdict, true if any listed Enclave has an
+    -- unlocked sentinel.
+    local list = session and SENTINELS[tonumber(session)] or nil
+    if list then
+        for i = 1, #list do
+            local ok, v = pcall(function() return ts.Unlock.GetIsUnlocked(list[i]) end)
+            if ok and (v == true or v == 1) then return true end
+        end
+        return false
+    end
+    for _, slist in pairs(SENTINELS) do
+        for i = 1, #slist do
+            local ok, v = pcall(function() return ts.Unlock.GetIsUnlocked(slist[i]) end)
+            if ok and (v == true or v == 1) then return true end
+        end
     end
     return false
 end
@@ -3607,6 +3635,7 @@ if not sid_num then return end
 -- does nothing (restore owns hosts). Inside, relock additionally
 -- requires the entered-token below — never session_guid() alone.
 if not HIDE_SETS[sid_num] then
+    local _hg_tok_sess = LOG_STATE.token_read()
     LOG_STATE.token_clear()
     -- Marker housekeeping moved to the host heartbeat: a host pass
     -- invalidates the Enclave apply marker even when no restore runs
@@ -3637,7 +3666,8 @@ if not HIDE_SETS[sid_num] then
             -- every host pass, NOT only when a snapshot exists. A missing,
             -- corrupt, evicted or foreign snapshot must still restore through
             -- the no-record fallback (default-unlocked + max-ever catch-up).
-            local _hide_in_effect = not sentinel_unlocked()
+            local _hide_in_effect = not sentinel_unlocked(
+                (_hsnap and _hsnap.session) or _hg_tok_sess)
             local _has_snap = _hstate == "exists"
             local _pending_verify = _has_snap and _hsnap ~= nil
                 and _hsnap.pending == true
@@ -3778,7 +3808,7 @@ else
     end
     -- Direct load inside an Enclave (no arrival event): the hide set is
     -- already applied in the save, so every sentinel reads locked.
-    if not _presence_ok and pulse_new and not sentinel_unlocked() then
+    if not _presence_ok and pulse_new and not sentinel_unlocked(sid_num) then
         _presence_ok = true _presence_src = "bootstrap_direct"
     end
 end
@@ -3846,7 +3876,7 @@ local transfering_tag = "transfering=deferred"
 -- The sentinel verdict for the snapshot decision below is read FIRST,
 -- before this relock: on a fresh entry the full relock would otherwise
 -- lock every sentinel and the capture would read skipped_inside_load.
-local snap_sentinels_unlocked = sentinel_unlocked()
+local snap_sentinels_unlocked = sentinel_unlocked(sid_num)
 -- Entry read set for the snapshot, taken BEFORE this rehide relock for
 -- the same reason: the capture below must record what the player had
 -- on arrival, not what survives the relock. Reads only; the write
@@ -5291,7 +5321,8 @@ def plan_emission(registry: dict, policy: "generate.Policy",
     # DefaultLockedState 1. Read from the extracted vanilla assets.xml --
     # the same source the hide sets derive from -- so a re-emit after a
     # game update regenerates the list instead of drifting.
-    sentinel_guids: list[str] = []
+    sentinel_by_session: dict[str, list[str]] = {
+        session.session_guid: [] for session in selected}
     try:
         import re as _re
         _assets = Path(
@@ -5334,46 +5365,46 @@ def plan_emission(registry: dict, policy: "generate.Policy",
         for _info in idx.values():
             if isinstance(_info, dict):
                 _unlocked_by_trigger.update(str(a) for a in (_info.get("unlock") or []))
-        # Order decides only which items lead the list. The sentinels lead
-        # with the starter cluster of the Enclaves' host regions (every
-        # region a selected session declares -- Colony01 today, Moderate/
-        # Africa/Arctic when an Enclave sits there): the low-numbered
-        # service and coastal buildings a fresh game starts with, in GUID
-        # order, then any remaining qualifying item by GUID. Membership,
-        # trigger absence and the lock chain above still decide inclusion;
-        # the cap of twelve keeps the probe cheap and decisive (any one
-        # sentinel true means "not yet applied"). With the shipped
-        # sessions the host set is exactly Colony01's, so the emitted
-        # list is unchanged.
-        _host_set: set[str] = set()
+        # Per Enclave: candidates are that Enclave's own hide-set items. The
+        # cap of twelve keeps each probe cheap and decisive (any one sentinel
+        # true means "not yet applied"). Order decides only which items lead
+        # the list: the starter cluster of that Enclave's host region
+        # (101250-101290), then the rest by GUID; membership, trigger absence
+        # and the lock chain above still decide inclusion. Every list is
+        # deterministic (sorted by (rank, int GUID)).
         for _sess in selected:
+            _hide = set(hide_sets.get(_sess.session_guid, ()))
             _hr = policy.regions.get(_sess.region)
-            if _hr is not None:
-                _host_set |= set(_hr.menu_items)
+            _host_set = set(_hr.menu_items) if _hr is not None else set()
 
-        def _sentinel_rank(gid: str) -> tuple[int, int]:
-            in_host = gid in _host_set
-            starter_band = 101250 <= int(gid) <= 101290
-            if in_host and starter_band:
-                return (0, int(gid))
-            if in_host:
-                return (1, int(gid))
-            return (2, int(gid))
+            def _sentinel_rank(gid: str) -> tuple[int, int]:
+                in_host = gid in _host_set
+                starter_band = 101250 <= int(gid) <= 101290
+                if in_host and starter_band:
+                    return (0, int(gid))
+                if in_host:
+                    return (1, int(gid))
+                return (2, int(gid))
 
-        for _item in sorted(restore_set, key=_sentinel_rank):
-            if _item in _unlocked_by_trigger or _item in never_set or _item in content_set:
-                continue
-            if not _chain_default_locked(_item):
-                sentinel_guids.append(_item)
-        # The list must stay small and decisive; a dozen sentinels is ample
-        # (any one true means "not yet applied"), and the shared basics lead.
-        sentinel_guids = sentinel_guids[:12]
+            _list: list[str] = []
+            for _item in sorted(_hide, key=_sentinel_rank):
+                if _item in _unlocked_by_trigger or _item in never_set or _item in content_set:
+                    continue
+                if not _chain_default_locked(_item):
+                    _list.append(_item)
+            sentinel_by_session[_sess.session_guid] = _list[:12]
     except (OSError, UnicodeDecodeError):
-        sentinel_guids = []
-    sentinels_lua = (
-        "\n".join("    %s," % g for g in sentinel_guids)
-        if sentinel_guids else "    -- (none)"
-    )
+        sentinel_by_session = {session.session_guid: [] for session in selected}
+    sentinels_lua = "\n".join(
+        "    [%s] = {\n%s\n    }," % (
+            session.session_guid,
+            "\n".join(
+                "        %s," % g
+                for g in sentinel_by_session.get(session.session_guid, ()))
+            or "        -- (none)",
+        )
+        for session in selected
+    ) if selected else "    -- (none)"
 
     # Default-unlocked table (fix #18, brief 210000 item 7): hide-set
     # items unlocked by default in a fresh game -- class a1 in the

@@ -61,7 +61,11 @@ class FragmentShapeTest(unittest.TestCase):
 
     def test_modder_folder_carries_the_real_fragments_only(self):
         json_files = sorted(p.name for p in SESSIONS.glob("*.json"))
-        self.assertEqual(json_files, ["iximil.json", "land_of_harvests.json"])
+        self.assertEqual(json_files, [
+            "iximil.json",
+            "land_of_harvests.json",
+            "natoncy_paradise_in_chains.json",
+        ])
         for path in SESSIONS.glob("*.json"):
             text = path.read_text(encoding="utf-8")
             self.assertNotIn("9990000", text)
@@ -114,11 +118,13 @@ class FragmentShapeTest(unittest.TestCase):
 
     def test_default_build_is_two_sessions_with_the_expected_tables(self):
         _data, policy, emission = plan([SESSIONS])
-        self.assertEqual(len(policy.sessions), 2)
+        self.assertEqual(len(policy.sessions), 3)
         marudia = next(
             s for s in policy.sessions if s.session_guid == "2001202000")
         iximil = next(
             s for s in policy.sessions if s.session_guid == "2001204000")
+        manuhiva = next(
+            s for s in policy.sessions if s.session_guid == "1405000000")
         self.assertEqual(len(emission.outputs), 15)
         xml = emission.outputs["data/config/export/main/asset/assets.xml"]
         root = ET.fromstring(xml)
@@ -128,12 +134,21 @@ class FragmentShapeTest(unittest.TestCase):
         }
         # 17 save-ID flags (Part A) + one timer apply trigger/session; the
         # hide/entry triggers and their GUIDs are retired.
-        self.assertEqual(len(guids), 17 + 1 * 2)
-        for guid in ("2001202006", "2001204900"):
+        self.assertEqual(len(guids), 17 + 1 * 3)
+        for guid in ("2001202006", "2001204900", "1405003575"):
             self.assertIn(guid, guids)
         for guid in ("2001202007", "2001202008",
-                     "2001204901", "2001204902"):
+                     "2001204901", "2001204902",
+                     "1405003576", "1405003577"):
             self.assertNotIn(guid, guids)
+        # Manuhiva (Paradise in Chains): Old World (Moderate) session.
+        self.assertEqual(manuhiva.region, "Moderate")
+        self.assertEqual(len(policy.hide_set(manuhiva)), 1634)
+        self.assertEqual(len(manuhiva.content_items), 50)
+        self.assertEqual(len(manuhiva.progression_items), 37)
+        self.assertEqual(len(manuhiva.always_on_entry), 4)
+        self.assertEqual(len(manuhiva.forced_content), 9)
+        self.assertFalse(policy.hide_set(manuhiva) & manuhiva.owned)
         # Real build (no fixtures): each session hides the region menu plus the
         # other session's content, minus the two streets.
         self.assertEqual(len(policy.hide_set(marudia)), 972)
@@ -444,7 +459,7 @@ class CanaryTest(unittest.TestCase):
         _data, policy, emission = plan([SESSIONS, CANARY])
         self.assertEqual(
             sorted(s.session_guid for s in policy.sessions),
-            ["2001202000", "2001204000", "2001229000"],
+            ["1405000000", "2001202000", "2001204000", "2001229000"],
         )
         xml = emission.outputs["data/config/export/main/asset/assets.xml"]
         root = ET.fromstring(xml)
@@ -581,7 +596,7 @@ class AllocationSafetyTest(unittest.TestCase):
         first = emit.anchor_session(policy.sessions)
         reversed_sessions = list(reversed(policy.sessions))
         self.assertEqual(first, emit.anchor_session(reversed_sessions))
-        self.assertEqual(first, "2001202000")
+        self.assertEqual(first, "1405000000")
 
     def test_the_ledger_is_written_to_the_base_registry_not_the_fragment(self):
         with tempfile.TemporaryDirectory() as raw:

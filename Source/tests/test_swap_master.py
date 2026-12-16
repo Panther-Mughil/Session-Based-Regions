@@ -51,8 +51,12 @@ class FrozenMasterHideSetTest(unittest.TestCase):
         self.assertTrue(expected <= set(master["hide_set"]))
         data = generate.load_registry_data(REGISTRY)
         policy = generate.build_policy(data, source=str(REGISTRY))
-        self.assertEqual(len(policy.sessions), 2)
+        self.assertEqual(len(policy.sessions), 3)
+        # The New World (Colony01) sessions carry those entries; Manuhiva is
+        # in the Old World and does not hide Colony01 menu items.
         for session in policy.sessions:
+            if session.region != "Colony01":
+                continue
             self.assertTrue(expected <= set(policy.hide_set(session)),
                             session.session_name)
 

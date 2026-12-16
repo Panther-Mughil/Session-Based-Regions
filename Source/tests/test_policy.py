@@ -390,11 +390,13 @@ class ShippedRegistryTest(unittest.TestCase):
         # only. It carries two real Colony01 sessions: Marudia (hide 323) and
         # Iximil (hide 290).
         policy = generate.load_registry(ROOT / "configs" / "registry.json")
-        self.assertEqual(len(policy.sessions), 2)
+        self.assertEqual(len(policy.sessions), 3)
         marudia = next(
             s for s in policy.sessions if s.session_guid == "2001202000")
         iximil = next(
             s for s in policy.sessions if s.session_guid == "2001204000")
+        manuhiva = next(
+            s for s in policy.sessions if s.session_guid == "1405000000")
         self.assertFalse(marudia.placeholder)
         self.assertEqual(len(policy.hide_set(marudia)), 972)
         self.assertEqual(len(marudia.content_items), 136)
@@ -408,14 +410,23 @@ class ShippedRegistryTest(unittest.TestCase):
         self.assertEqual(len(iximil.always_on_entry), 14)
         self.assertEqual(len(iximil.forced_content), 89)
         self.assertEqual(iximil.guid_range, (2001204900, 2001204929))
+        # Manuhiva, Paradise in Chains' Old World (Moderate) Enclave.
+        self.assertFalse(manuhiva.placeholder)
+        self.assertEqual(len(policy.hide_set(manuhiva)), 1634)
+        self.assertEqual(len(manuhiva.content_items), 50)
+        self.assertEqual(len(manuhiva.progression_items), 37)
+        self.assertEqual(len(manuhiva.always_on_entry), 4)
+        self.assertEqual(len(manuhiva.forced_content), 9)
+        self.assertEqual(manuhiva.guid_range, (1405003575, 1405003577))
 
     def test_registry_file_computes_expected_counts(self):
         policy, _data = shipped()
-        self.assertEqual(len(policy.sessions), 4)
+        self.assertEqual(len(policy.sessions), 5)
 
         sessions = by_guid(policy)
         marudia = sessions["2001202000"]
         iximil = sessions["2001204000"]
+        manuhiva = sessions["1405000000"]
         second = sessions["999000002"]
         old_world = sessions["999000003"]
 
@@ -458,8 +469,13 @@ class ShippedRegistryTest(unittest.TestCase):
         # fixture items - the two streets.
         self.assertEqual(len(policy.hide_set(iximil)), 972)
         # 150 Old World vanilla + the scanned and curated additions from the
-        # full installed-mod scan; no other session shares the region.
-        self.assertEqual(len(policy.hide_set(old_world)), 1634)
+        # full installed-mod scan + Manuhiva's 50 owned items in the same region.
+        self.assertEqual(len(policy.hide_set(old_world)), 1684)
+        # Manuhiva's own Old World hide set: the Moderate menu (1637) minus
+        # three global keeps, plus the Old World placeholder's 2 fixture items.
+        self.assertEqual(len(policy.hide_set(manuhiva)), 1636)
+        self.assertFalse(manuhiva.content_items & policy.hide_set(manuhiva))
+        self.assertFalse(manuhiva.own_items & policy.hide_set(marudia))
 
         # The region file holds base_items and curated; the scanner files hold
         # the per-mod contribution. The menu is their union. Four curated
@@ -582,11 +598,16 @@ class ShippedRegistryTest(unittest.TestCase):
         self.assertEqual(
             [str(g) for g in region_file("Moderate")["curated"]],
             [])
-        # No emitted session lives in the Old World, yet the plan still lists
-        # it: an emitted hide set is not what makes it never-unlock.
-        self.assertFalse(
-            any(s.region == "Moderate" and not s.placeholder
-                for s in policy.sessions))
+        # Manuhiva is the Old World (Moderate) session; its hide set still
+        # never unlocks the AI chain for the player (never_unlock is listed
+        # for every region, whether or not a session owns it).
+        moderate_sessions = [
+            s for s in policy.sessions
+            if s.region == "Moderate" and not s.placeholder
+        ]
+        self.assertEqual(
+            [s.session_guid for s in moderate_sessions], ["1405000000"])
+        self.assertIn("2100118243", policy.hide_set(moderate_sessions[0]))
         plan = policy.emission_plan()
         self.assertEqual(
             plan["regions"]["Moderate"]["never_unlock"], ["2100118243"])
@@ -746,7 +767,7 @@ class EmissionPlanTest(unittest.TestCase):
 
         self.assertEqual(plan["schema_version"], 1)
         self.assertEqual(plan["menu_asset"]["guid"], "25000035")
-        self.assertEqual(len(plan["sessions"]), 4)
+        self.assertEqual(len(plan["sessions"]), 5)
         self.assertEqual(
             plan["menu_asset"]["region_keys"],
             ["Moderate", "Colony01", "Arctic", "Africa", "Mod2", "Mod3"],
