@@ -440,7 +440,7 @@
       "condition": "!#military_attention",
       "conditional": true,
       "file": "data/config/export/main/asset/assets.xml",
-      "matches": 8,
+      "matches": 10,
       "path": "/Values",
       "type": "merge",
       "unit_id": "harbour_service_overhaul_kurila"
@@ -460,7 +460,7 @@
       "condition": "!#military_attention",
       "conditional": true,
       "file": "data/config/export/main/asset/assets.xml",
-      "matches": 2,
+      "matches": 3,
       "path": "/Values",
       "type": "merge",
       "unit_id": "harbour_service_overhaul_kurila"
@@ -1171,7 +1171,7 @@
       "condition": "!#military_attention",
       "conditional": true,
       "file": "data/config/export/main/asset/assets.xml",
-      "matches": 8,
+      "matches": 10,
       "path": "/Values",
       "type": "merge",
       "unit_id": "harbour_service_overhaul_kurila"
@@ -1191,7 +1191,7 @@
       "condition": "!#military_attention",
       "conditional": true,
       "file": "data/config/export/main/asset/assets.xml",
-      "matches": 2,
+      "matches": 3,
       "path": "/Values",
       "type": "merge",
       "unit_id": "harbour_service_overhaul_kurila"

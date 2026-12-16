@@ -1,96 +1,19 @@
 {
-  "category_paths": {
-    "Moderate:1500011465": [
-      [
-        "25000189"
-      ]
-    ]
-  },
+  "category_paths": {},
   "changes": {
     "ornament_regions": {},
-    "regions": {
-      "Moderate": {
-        "added": [
-          "1500011465"
-        ],
-        "categories_attached": [],
-        "categories_detached": [],
-        "moved": [],
-        "removed": []
-      }
-    }
+    "regions": {}
   },
-  "conditional_changes": [
-    {
-      "affected_guids": [
-        "1500011465"
-      ],
-      "condition": "!#production_works_kurila",
-      "conditional": true,
-      "file": "data/config/export/main/asset/assets.xml",
-      "matches": 1,
-      "path": "/Values/ConstructionCategory/BuildingList/Item[Farmer or Worker<=1][last()]",
-      "type": "addnextsibling",
-      "unit_id": "ow-clothes-jakob"
-    }
-  ],
-  "content_hash": "93639c9bb81d496c256f78fe9183ae75e8ac6d2f0b9e3c3daa2f4cb0046b8767",
+  "conditional_changes": [],
+  "content_hash": null,
   "mod_id": "ow-clothes-jakob",
   "moved_entries": {},
-  "operations": [
-    {
-      "affected_guids": [
-        "1500011460",
-        "1500011470",
-        "1500011471",
-        "1500011472",
-        "1500011475"
-      ],
-      "condition": null,
-      "conditional": false,
-      "file": "data/config/export/main/asset/assets.xml",
-      "matches": 1,
-      "path": ".",
-      "type": "addnextsibling",
-      "unit_id": "ow-clothes-jakob"
-    },
-    {
-      "affected_guids": [
-        "1500011458",
-        "1500011460",
-        "1500011465"
-      ],
-      "condition": null,
-      "conditional": false,
-      "file": "data/config/export/main/asset/assets.xml",
-      "matches": 1,
-      "path": ".",
-      "type": "addnextsibling",
-      "unit_id": "ow-clothes-jakob"
-    },
-    {
-      "affected_guids": [
-        "1500011465"
-      ],
-      "condition": "!#production_works_kurila",
-      "conditional": true,
-      "file": "data/config/export/main/asset/assets.xml",
-      "matches": 1,
-      "path": "/Values/ConstructionCategory/BuildingList/Item[Farmer or Worker<=1][last()]",
-      "type": "addnextsibling",
-      "unit_id": "ow-clothes-jakob"
-    }
-  ],
+  "operations": [],
   "ornament_regions": {},
-  "outcome": "applied",
-  "provenance": {
-    "1500011465": "data/config/export/main/asset/assets.xml"
-  },
-  "regions": {
-    "Moderate": [
-      "1500011465"
-    ]
-  },
+  "outcome": "skipped_inactive_duplicate",
+  "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit 3227009/[Addon] Industrial Cities (Jakob)/ow-clothes-jakob",
+  "regions": {},
   "relpath": "jakobs-industrial-cities/ow-clothes-jakob",
   "removed_entries": {},
   "source_name": "OW Clothes (Jakob)",

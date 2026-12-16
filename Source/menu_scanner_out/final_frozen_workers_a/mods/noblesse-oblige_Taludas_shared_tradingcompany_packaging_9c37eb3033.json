@@ -5,38 +5,14 @@
     "regions": {}
   },
   "conditional_changes": [],
-  "content_hash": "89d041f06f8d808baaec78cb020ba026a074bdfb0d630b58a768859f5a172106",
+  "content_hash": null,
   "mod_id": "Taludas_shared_tradingcompany_packaging",
   "moved_entries": {},
-  "operations": [
-    {
-      "affected_guids": [
-        "14443044",
-        "1999005388",
-        "1999005646"
-      ],
-      "condition": null,
-      "conditional": false,
-      "file": "data/config/export/main/asset/assets.xml",
-      "matches": 1,
-      "path": ".",
-      "type": "addnextsibling",
-      "unit_id": "Taludas_shared_tradingcompany_packaging"
-    },
-    {
-      "affected_guids": [],
-      "condition": null,
-      "conditional": false,
-      "file": "data/config/export/main/asset/assets.xml",
-      "matches": 1,
-      "path": "/Values/ModuleOwner/ConstructionOptions",
-      "type": "add",
-      "unit_id": "Taludas_shared_tradingcompany_packaging"
-    }
-  ],
+  "operations": [],
   "ornament_regions": {},
-  "outcome": "applied_no_menu_delta",
+  "outcome": "skipped_inactive_duplicate",
   "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit 4584455/[Addon] Noblesse oblige (Ricky&Taludas)/Taludas_shared_tradingcompany_packaging",
   "regions": {},
   "relpath": "noblesse-oblige/Taludas_shared_tradingcompany_packaging",
   "removed_entries": {},

@@ -26,7 +26,7 @@ OUT = SRC / "menu_scanner_out"
 CACHE = OUT / "cache"
 MENU_GUID = "25000035"
 PATCH_REL = "data/config/export/main/asset/assets.xml"
-SKIP_DIRS = {"_archives", ".git", "__pycache__", "node_modules"}
+SKIP_DIRS = {"_archives", "_untrusted", ".git", "__pycache__", "node_modules"}
 ASSET_PATH = re.compile(r"(?:^|/)data/config/export/main/asset/assets\.xml$", re.I)
 XML_MENU_SCAN_MARKERS = (b"include", b"modop", b"constructioncategory", b"constructionmenu",
                          b"regionmenu", b"buildinglist", b"ornamentsmode", b"baseassetguid")
@@ -176,11 +176,44 @@ def find_assets(root: Path) -> Path | None:
     return None
 
 
-def discover(library: Path) -> list[dict]:
-    units, top_seen = [], []
-    for top in sorted(library.iterdir(), key=lambda p: p.name.casefold()):
+def default_live_roots() -> list[Path]:
+    """The game's live mod folders, where installed copies outrank the library.
+
+    The library is a snapshot; the game loads the copy under mod.io or the
+    Documents mods folder. Scanning both lets the live copy supply newer
+    content than the library snapshot for the same ModID.
+    """
+    roots = []
+    home = Path.home()
+    candidates = []
+    if os.name == "nt":
+        candidates.append(Path(f"C:/users/Public/mod.io/{MODIO_APP_ID}/mods"))
+    for drive_c in (home / "Games").glob("*/drive_c") if (home / "Games").is_dir() else ():
+        candidates.append(drive_c / f"users/Public/mod.io/{MODIO_APP_ID}/mods")
+        users = drive_c / "users"
+        if users.is_dir():
+            candidates.extend(path / "Documents/Anno 1800/mods"
+                              for path in users.iterdir() if path.is_dir())
+    candidates.append(home / "Documents/Anno 1800/mods")
+    seen = set()
+    for path in candidates:
+        try:
+            key = str(path.resolve())
+        except OSError:
+            key = str(path)
+        if path.is_dir() and key not in seen:
+            seen.add(key)
+            roots.append(path)
+    return roots
+
+
+MODIO_APP_ID = 4169
+
+
+def _discover_root(root: Path, priority: int, prefix: str = "") -> list[dict]:
+    units = []
+    for top in sorted(root.iterdir(), key=lambda p: p.name.casefold()):
         if not top.is_dir() or top.name.startswith((".", "-")) or top.name.casefold() in SKIP_DIRS: continue
-        top_seen.append(top.name)
         for d, dirs, files in os.walk(top):
             dirs[:] = sorted([x for x in dirs if x.casefold() not in SKIP_DIRS and not x.startswith(".")], key=str.casefold)
             info_name = next((x for x in files if x.casefold() == "modinfo.jsonc"), None) or next((x for x in files if x.casefold() == "modinfo.json"), None)
@@ -194,27 +227,51 @@ def discover(library: Path) -> list[dict]:
             mid = info.get("ModID") or info.get("Mod_ID") or p.name
             name = info.get("ModName") or info.get("Mod_Name") or p.name
             if isinstance(name, dict): name = name.get("English", p.name)
-            units.append({"dir": p, "relpath": p.relative_to(library).as_posix(), "top": top.name,
+            rel = prefix + p.relative_to(root).as_posix()
+            units.append({"dir": p.resolve(), "relpath": rel, "top": top.name,
+                          "root": str(root), "priority": priority,
                           "mod_id": str(mid), "name": str(name), "version": str(info.get("Version", "0")),
                           "load_after": info.get("LoadAfterIds", []), "dependencies": info.get("ModDependencies", info.get("Dependencies", [])),
                           "modinfo_error": err})
     known = {u["relpath"] for u in units}
-    for top in [p for p in sorted(library.iterdir(), key=lambda p: p.name.casefold())
+    for top in [p for p in sorted(root.iterdir(), key=lambda p: p.name.casefold())
                 if p.is_dir() and not p.name.startswith((".", "-")) and p.name.casefold() not in SKIP_DIRS]:
         for d, dirs, _ in os.walk(top):
             dirs[:] = sorted([x for x in dirs if x.casefold() not in SKIP_DIRS and not x.startswith(".")], key=str.casefold)
-            p = Path(d); rel = p.relative_to(library).as_posix()
+            p = Path(d); rel = prefix + p.relative_to(root).as_posix()
             if rel not in known and case_resolve(p, p, PATCH_REL):
-                units.append({"dir": p, "relpath": rel, "top": top.name, "mod_id": p.name, "name": p.name,
+                units.append({"dir": p.resolve(), "relpath": rel, "top": top.name,
+                              "root": str(root), "priority": priority,
+                              "mod_id": p.name, "name": p.name,
                               "version": "0", "load_after": [], "dependencies": [], "modinfo_error": None,
                               "no_modinfo": True})
         # Metadata-free loader units are treated as explicit terminal outcomes.
+    return units
+
+
+def discover(library: Path, live_roots: list[Path] | tuple[Path, ...] = ()) -> list[dict]:
+    units = _discover_root(Path(library), priority=0)
+    used = {u["relpath"] for u in units}
+    for index, raw_root in enumerate(live_roots or ()):
+        root = Path(raw_root)
+        if not root.is_dir():
+            continue
+        prefix = ""
+        probe = _discover_root(root, priority=1)
+        if any(u["relpath"] in used for u in probe):
+            prefix = f"live{index}/"
+            probe = _discover_root(root, priority=1, prefix=prefix)
+        units.extend(probe)
+        used.update(u["relpath"] for u in probe)
     byid = defaultdict(list)
     for u in units: byid[u["mod_id"].casefold()].append(u)
-    # Duplicate IDs: loader keeps the highest version; ties use lexically later source path.
+    # Duplicate IDs: the game loads the live installed copy, so a live-root
+    # unit outranks the library snapshot even when the library copy is newer
+    # or carries a higher version. Within one root, keep the highest version;
+    # ties use the lexically later source path.
     selected = {}
     for mid, candidates in byid.items():
-        selected[mid] = sorted(candidates, key=lambda u: (version_key(u["version"]), u["relpath"]))[-1]
+        selected[mid] = sorted(candidates, key=lambda u: (u.get("priority", 0), version_key(u["version"]), u["relpath"]))[-1]
         for c in candidates:
             c["duplicate_active"] = c is selected[mid]
             c["duplicate_selected_relpath"] = selected[mid]["relpath"]
@@ -1512,8 +1569,10 @@ def diff_graph(before, after):
 
 
 class MenuScanner:
-    def __init__(self, library=LIBRARY, vanilla=VANILLA, out=OUT, cache=CACHE, workers=1):
+    def __init__(self, library=LIBRARY, vanilla=VANILLA, out=OUT, cache=CACHE, workers=1,
+                 live_roots=None):
         self.library, self.vanilla, self.out, self.cache = map(Path, (library, vanilla, out, cache))
+        self.live_roots = [Path(path) for path in (live_roots or [])]
         self.workers = max(1, min(int(workers), 4))
 
     def base(self):
@@ -1617,12 +1676,21 @@ class MenuScanner:
 
     def run(self, only=None, incremental=False, unit=None):
         started = time.monotonic(); base = self.base()
+        json_write(self.out / "roots.json", {
+            "library": str(self.library),
+            "live_roots": [str(path) for path in self.live_roots],
+        })
         if unit:
             selected_unit = discover_one(self.library, unit)
+            if selected_unit is None:
+                for root in self.live_roots:
+                    selected_unit = discover_one(root, unit)
+                    if selected_unit is not None:
+                        break
             units = [selected_unit] if selected_unit else []
             selected = units
         else:
-            units = discover(self.library)
+            units = discover(self.library, self.live_roots)
         if not unit and only:
             wanted = set(only)
             selected = [u for u in units if u["mod_id"] in wanted or u["relpath"] in wanted or u["name"] in wanted]
@@ -2256,12 +2324,20 @@ def scan_cli(argv=None):
     p = argparse.ArgumentParser(description="Fast menu-only ModOp scanner")
     p.add_argument("--library", type=Path, default=LIBRARY); p.add_argument("--vanilla", type=Path, default=VANILLA)
     p.add_argument("--out", type=Path, default=OUT); p.add_argument("--cache", type=Path, default=CACHE)
+    p.add_argument("--live-root", type=Path, action="append", default=[],
+                   help="extra live mod folder whose copies outrank the library snapshot; repeatable")
+    p.add_argument("--no-live-roots", action="store_true",
+                   help="do not auto-detect the game's live mod.io/Documents mod folders")
     p.add_argument("--only", action="append", help="ModID, source name or relpath; repeatable")
     p.add_argument("--unit", help="one ModID, source name or relpath")
     p.add_argument("--incremental", action="store_true")
     p.add_argument("--workers", type=int, default=4, help="1-4 low-priority extraction workers (default: 4)")
     a = p.parse_args(argv)
-    report = MenuScanner(a.library, a.vanilla, a.out, a.cache, workers=a.workers).run(a.only, a.incremental, a.unit)
+    live_roots = list(a.live_root)
+    if not live_roots and not a.no_live_roots and a.library.resolve() == LIBRARY.resolve():
+        live_roots = default_live_roots()
+    report = MenuScanner(a.library, a.vanilla, a.out, a.cache, workers=a.workers,
+                         live_roots=live_roots).run(a.only, a.incremental, a.unit)
     print(json.dumps(report, indent=2, sort_keys=True)); return 0
 
 

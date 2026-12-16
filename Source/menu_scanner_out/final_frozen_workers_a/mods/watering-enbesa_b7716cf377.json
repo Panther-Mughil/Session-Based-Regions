@@ -70,7 +70,7 @@
       "condition": "#extended_enbesa_kurila #enbesa_car_station_kurila",
       "conditional": true,
       "file": "data/config/export/main/asset/wm_compatibility.include.xml",
-      "matches": 1,
+      "matches": 2,
       "path": "/Values",
       "type": "merge",
       "unit_id": "Tisogno_WateringEnbesa"
@@ -197,7 +197,7 @@
       "condition": null,
       "conditional": false,
       "file": "data/config/export/main/asset/assets.xml",
-      "matches": 1,
+      "matches": 2,
       "path": "/Values",
       "type": "merge",
       "unit_id": "Tisogno_WateringEnbesa"
@@ -856,7 +856,7 @@
       "condition": "#extended_enbesa_kurila #enbesa_car_station_kurila",
       "conditional": true,
       "file": "data/config/export/main/asset/wm_compatibility.include.xml",
-      "matches": 1,
+      "matches": 2,
       "path": "/Values",
       "type": "merge",
       "unit_id": "Tisogno_WateringEnbesa"

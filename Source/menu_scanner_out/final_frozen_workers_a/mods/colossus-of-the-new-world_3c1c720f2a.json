@@ -1,156 +1,19 @@
 {
-  "category_paths": {
-    "Colony01:1999003391": [
-      [
-        "500949"
-      ]
-    ],
-    "Colony01:1999003393": [
-      [
-        "25000194"
-      ],
-      [
-        "500137"
-      ]
-    ],
-    "Colony01:1999003396": [
-      [
-        "25000193"
-      ],
-      [
-        "500950"
-      ]
-    ]
-  },
+  "category_paths": {},
   "changes": {
     "ornament_regions": {},
-    "regions": {
-      "Colony01": {
-        "added": [
-          "1999003391",
-          "1999003393",
-          "1999003396"
-        ],
-        "categories_attached": [],
-        "categories_detached": [],
-        "moved": [],
-        "removed": []
-      }
-    }
+    "regions": {}
   },
-  "conditional_changes": [
-    {
-      "affected_guids": [
-        "1999003339"
-      ],
-      "condition": "@1440134300",
-      "conditional": true,
-      "file": "data/config/export/main/asset/assets.xml",
-      "matches": 1,
-      "path": ".",
-      "type": "addnextsibling",
-      "unit_id": "Taludas_NewWorldExpanded_Mayabeque"
-    },
-    {
-      "affected_guids": [],
-      "condition": "@1440134300",
-      "conditional": true,
-      "file": "data/config/export/main/asset/assets.xml",
-      "matches": 1,
-      "path": "/Values/BusStop/ShowNeeds",
-      "type": "add",
-      "unit_id": "Taludas_NewWorldExpanded_Mayabeque"
-    }
-  ],
-  "content_hash": "c28b2ab90852870e8d7b79baef873eb934dfead1ffc5d2d4861d296eb0d9f85a",
+  "conditional_changes": [],
+  "content_hash": null,
   "mod_id": "Taludas_NewWorldExpanded_Mayabeque",
   "moved_entries": {},
-  "operations": [
-    {
-      "affected_guids": [
-        "1999003021"
-      ],
-      "condition": null,
-      "conditional": false,
-      "file": "data/config/export/main/asset/assets.xml",
-      "matches": 1,
-      "path": ".",
-      "type": "addnextsibling",
-      "unit_id": "Taludas_NewWorldExpanded_Mayabeque"
-    },
-    {
-      "affected_guids": [
-        "1999003339"
-      ],
-      "condition": "@1440134300",
-      "conditional": true,
-      "file": "data/config/export/main/asset/assets.xml",
-      "matches": 1,
-      "path": ".",
-      "type": "addnextsibling",
-      "unit_id": "Taludas_NewWorldExpanded_Mayabeque"
-    },
-    {
-      "affected_guids": [],
-      "condition": "@1440134300",
-      "conditional": true,
-      "file": "data/config/export/main/asset/assets.xml",
-      "matches": 1,
-      "path": "/Values/BusStop/ShowNeeds",
-      "type": "add",
-      "unit_id": "Taludas_NewWorldExpanded_Mayabeque"
-    },
-    {
-      "affected_guids": [
-        "1999003393"
-      ],
-      "condition": null,
-      "conditional": false,
-      "file": "data/config/export/main/asset/assets.xml",
-      "matches": 2,
-      "path": "/Values/ConstructionCategory/BuildingList/Item[Building = '500916']",
-      "type": "addnextsibling",
-      "unit_id": "Taludas_NewWorldExpanded_Mayabeque"
-    },
-    {
-      "affected_guids": [
-        "1999003391"
-      ],
-      "condition": null,
-      "conditional": false,
-      "file": "data/config/export/main/asset/assets.xml",
-      "matches": 1,
-      "path": "/Values/ConstructionCategory/BuildingList/Item[Building = '1361']",
-      "type": "addnextsibling",
-      "unit_id": "Taludas_NewWorldExpanded_Mayabeque"
-    },
-    {
-      "affected_guids": [
-        "1999003396"
-      ],
-      "condition": null,
-      "conditional": false,
-      "file": "data/config/export/main/asset/assets.xml",
-      "matches": 2,
-      "path": "/Values/ConstructionCategory/BuildingList/Item[Building = '501637']",
-      "type": "addnextsibling",
-      "unit_id": "Taludas_NewWorldExpanded_Mayabeque"
-    }
-  ],
+  "operations": [],
   "ornament_regions": {},
-  "outcome": "applied",
-  "provenance": {
-    "1999003391": "data/config/export/main/asset/assets.xml",
-    "1999003393": "data/config/export/main/asset/assets.xml",
-    "1999003396": "data/config/export/main/asset/assets.xml"
-  },
-  "regions": {
-    "Colony01": [
-      "1999003391",
-      "1999003393",
-      "1999003396"
-    ]
-  },
+  "outcome": "skipped_inactive_duplicate",
+  "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit 3529960/[Map] Colossus of the New World (Taludas)",
+  "regions": {},
   "relpath": "colossus-of-the-new-world",
   "removed_entries": {},
   "source_name": "Colossus of the New World: Finding Mayabeque (Taludas)",

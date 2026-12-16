@@ -63,7 +63,7 @@ REMOVE_TYPES = {"remove"}
 # An op that can put a new item into a menu: the add family plus `replace`,
 # which swaps one BuildingList entry for another (a mod category, usually).
 MENU_WRITE_TYPES = ADD_TYPES | REPLACE_TYPES
-SKIP_DIRS = {".git", "__pycache__", "node_modules", ".pytest_cache"}
+SKIP_DIRS = {"_untrusted", ".git", "__pycache__", "node_modules", ".pytest_cache"}
 MODIO_APP_ID = "4169"
 STEAM_APP_ID = "916440"
 

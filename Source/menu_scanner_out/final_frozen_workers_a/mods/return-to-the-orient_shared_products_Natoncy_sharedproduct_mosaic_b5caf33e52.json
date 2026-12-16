@@ -4,40 +4,15 @@
     "ornament_regions": {},
     "regions": {}
   },
-  "conditional_changes": [
-    {
-      "affected_guids": [
-        "1404000607"
-      ],
-      "condition": "!//FactoryBase[FactoryOutputs/Item/Product='1404000256']/IsMainFactory[text()='1']",
-      "conditional": true,
-      "file": "data/config/export/main/asset/assets.xml",
-      "matches": 1,
-      "path": ".",
-      "type": "addnextsibling",
-      "unit_id": "natoncy_sharedproduct_mosaic"
-    }
-  ],
-  "content_hash": "8b280f693d34e50e9fbbb6a43834ff992de20529a0c1e6e5e5d5bf35784b53c2",
+  "conditional_changes": [],
+  "content_hash": null,
   "mod_id": "natoncy_sharedproduct_mosaic",
   "moved_entries": {},
-  "operations": [
-    {
-      "affected_guids": [
-        "1404000607"
-      ],
-      "condition": "!//FactoryBase[FactoryOutputs/Item/Product='1404000256']/IsMainFactory[text()='1']",
-      "conditional": true,
-      "file": "data/config/export/main/asset/assets.xml",
-      "matches": 1,
-      "path": ".",
-      "type": "addnextsibling",
-      "unit_id": "natoncy_sharedproduct_mosaic"
-    }
-  ],
+  "operations": [],
   "ornament_regions": {},
-  "outcome": "applied_no_menu_delta",
+  "outcome": "skipped_inactive_duplicate",
   "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit 6129743/[Addon] Return to the Orient/shared_products/Natoncy_sharedproduct_mosaic",
   "regions": {},
   "relpath": "return-to-the-orient/shared_products/Natoncy_sharedproduct_mosaic",
   "removed_entries": {},

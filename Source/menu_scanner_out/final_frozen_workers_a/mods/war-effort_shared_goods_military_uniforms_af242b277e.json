@@ -5,26 +5,14 @@
     "regions": {}
   },
   "conditional_changes": [],
-  "content_hash": "b5414d30a07f4e6472cea5c864e9068b99340c4e8a3be8faca7fe977afd2d349",
+  "content_hash": null,
   "mod_id": "shared_goods_military_uniforms",
   "moved_entries": {},
-  "operations": [
-    {
-      "affected_guids": [
-        "1742101082"
-      ],
-      "condition": null,
-      "conditional": false,
-      "file": "data/config/export/main/asset/assets.xml",
-      "matches": 1,
-      "path": ".",
-      "type": "addnextsibling",
-      "unit_id": "shared_goods_military_uniforms"
-    }
-  ],
+  "operations": [],
   "ornament_regions": {},
-  "outcome": "applied_no_menu_delta",
+  "outcome": "skipped_inactive_duplicate",
   "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit 4057443/[DLC] Military Attention - L&P/shared_goods_military_uniforms",
   "regions": {},
   "relpath": "war-effort/shared_goods_military_uniforms",
   "removed_entries": {},

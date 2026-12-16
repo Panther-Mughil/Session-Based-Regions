@@ -4,40 +4,15 @@
     "ornament_regions": {},
     "regions": {}
   },
-  "conditional_changes": [
-    {
-      "affected_guids": [
-        "1404000604"
-      ],
-      "condition": "!//FactoryBase[FactoryOutputs/Item/Product='1404000241']/IsMainFactory[text()='1']",
-      "conditional": true,
-      "file": "data/config/export/main/asset/assets.xml",
-      "matches": 1,
-      "path": ".",
-      "type": "addnextsibling",
-      "unit_id": "natoncy_sharedproduct_chandeliers"
-    }
-  ],
-  "content_hash": "68ab6ba7e03f198780bc2d8920b7c7add03b0dfbe848cdeedef7139d5214cead",
+  "conditional_changes": [],
+  "content_hash": null,
   "mod_id": "natoncy_sharedproduct_chandeliers",
   "moved_entries": {},
-  "operations": [
-    {
-      "affected_guids": [
-        "1404000604"
-      ],
-      "condition": "!//FactoryBase[FactoryOutputs/Item/Product='1404000241']/IsMainFactory[text()='1']",
-      "conditional": true,
-      "file": "data/config/export/main/asset/assets.xml",
-      "matches": 1,
-      "path": ".",
-      "type": "addnextsibling",
-      "unit_id": "natoncy_sharedproduct_chandeliers"
-    }
-  ],
+  "operations": [],
   "ornament_regions": {},
-  "outcome": "applied_no_menu_delta",
+  "outcome": "skipped_inactive_duplicate",
   "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit 6129743/[Addon] Return to the Orient/shared_products/Natoncy_sharedproduct_chandeliers",
   "regions": {},
   "relpath": "return-to-the-orient/shared_products/Natoncy_sharedproduct_chandeliers",
   "removed_entries": {},

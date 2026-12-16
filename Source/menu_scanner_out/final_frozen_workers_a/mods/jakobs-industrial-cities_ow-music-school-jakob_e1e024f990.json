@@ -1,95 +1,19 @@
 {
-  "category_paths": {
-    "Moderate:1500010800": [
-      [
-        "25000191"
-      ],
-      [
-        "500094"
-      ]
-    ]
-  },
+  "category_paths": {},
   "changes": {
     "ornament_regions": {},
-    "regions": {
-      "Moderate": {
-        "added": [
-          "1500010800"
-        ],
-        "categories_attached": [],
-        "categories_detached": [],
-        "moved": [],
-        "removed": []
-      }
-    }
+    "regions": {}
   },
   "conditional_changes": [],
-  "content_hash": "c07be8b96b1052934613882bb0115c876cb1e4048e72cdda00b2beea1fda042a",
+  "content_hash": null,
   "mod_id": "ow-music-school-jakob",
   "moved_entries": {},
-  "operations": [
-    {
-      "affected_guids": [
-        "1500011485",
-        "1500011486",
-        "1500011552"
-      ],
-      "condition": null,
-      "conditional": false,
-      "file": "data/config/export/main/asset/unlocks.include.xml",
-      "matches": 1,
-      "path": ".",
-      "type": "addnextsibling",
-      "unit_id": "ow-music-school-jakob"
-    },
-    {
-      "affected_guids": [
-        "1500010800",
-        "1500010801"
-      ],
-      "condition": null,
-      "conditional": false,
-      "file": "data/config/export/main/asset/assets.xml",
-      "matches": 1,
-      "path": ".",
-      "type": "addnextsibling",
-      "unit_id": "ow-music-school-jakob"
-    },
-    {
-      "affected_guids": [
-        "1500010800"
-      ],
-      "condition": null,
-      "conditional": false,
-      "file": "data/config/export/main/asset/assets.xml",
-      "matches": 1,
-      "path": "/Values/ConstructionCategory/BuildingList/Item[Artisan<=900][last()]",
-      "type": "addnextsibling",
-      "unit_id": "ow-music-school-jakob"
-    },
-    {
-      "affected_guids": [
-        "1500010800"
-      ],
-      "condition": null,
-      "conditional": false,
-      "file": "data/config/export/main/asset/assets.xml",
-      "matches": 1,
-      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010360' or Building='1500010816'][last()]",
-      "type": "addnextsibling",
-      "unit_id": "ow-music-school-jakob"
-    }
-  ],
+  "operations": [],
   "ornament_regions": {},
-  "outcome": "applied",
-  "provenance": {
-    "1500010800": "data/config/export/main/asset/assets.xml"
-  },
-  "regions": {
-    "Moderate": [
-      "1500010800"
-    ]
-  },
+  "outcome": "skipped_inactive_duplicate",
+  "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit 3227009/[Addon] Industrial Cities (Jakob)/ow-music-school-jakob",
+  "regions": {},
   "relpath": "jakobs-industrial-cities/ow-music-school-jakob",
   "removed_entries": {},
   "source_name": "Music School (Jakob)",

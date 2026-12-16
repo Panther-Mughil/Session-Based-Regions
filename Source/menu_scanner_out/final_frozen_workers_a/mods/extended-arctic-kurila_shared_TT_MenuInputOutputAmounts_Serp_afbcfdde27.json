@@ -12,7 +12,7 @@
   "ornament_regions": {},
   "outcome": "skipped_inactive_duplicate",
   "provenance": {},
-  "reason": "Duplicate ModID is provided by active unit production-works-kurila/shared_TT_MenuInputOutputAmounts_Serp",
+  "reason": "Duplicate ModID is provided by active unit 5121313/[Fix] Community Bugfixes/shared/TT_MenuInputOutputAmounts",
   "regions": {},
   "relpath": "extended-arctic-kurila/shared_TT_MenuInputOutputAmounts_Serp",
   "removed_entries": {},

@@ -5,48 +5,14 @@
     "regions": {}
   },
   "conditional_changes": [],
-  "content_hash": "0bf9451751d54ad278682f2ff44dc97e53adfdfdcb847ec936aa3e23c4c150ae",
+  "content_hash": null,
   "mod_id": "MoreInfoTooltipsNew_Serp",
   "moved_entries": {},
-  "operations": [
-    {
-      "affected_guids": [],
-      "condition": null,
-      "conditional": false,
-      "file": "data/config/export/main/asset/assets.xml",
-      "matches": 2032,
-      "path": "//Values/Attackable[(AttackableType='HarbourBuilding' or AttackableType='IslandBuilding') and not(IslandWarFlag)]",
-      "type": "merge",
-      "unit_id": "MoreInfoTooltipsNew_Serp"
-    },
-    {
-      "affected_guids": [
-        "1500006074"
-      ],
-      "condition": null,
-      "conditional": false,
-      "file": "data/config/export/main/asset/assets.xml",
-      "matches": 1,
-      "path": ".",
-      "type": "addnextsibling",
-      "unit_id": "MoreInfoTooltipsNew_Serp"
-    },
-    {
-      "affected_guids": [
-        "1500006075"
-      ],
-      "condition": null,
-      "conditional": false,
-      "file": "data/config/export/main/asset/assets.xml",
-      "matches": 1,
-      "path": ".",
-      "type": "addnextsibling",
-      "unit_id": "MoreInfoTooltipsNew_Serp"
-    }
-  ],
+  "operations": [],
   "ornament_regions": {},
-  "outcome": "applied_no_menu_delta",
+  "outcome": "skipped_inactive_duplicate",
   "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit 5121313/[Fix] Community Bugfixes/shared/MoreInfoTooltips (Serp)",
   "regions": {},
   "relpath": "merchants/MoreInfoTooltipsNew_Serp",
   "removed_entries": {},

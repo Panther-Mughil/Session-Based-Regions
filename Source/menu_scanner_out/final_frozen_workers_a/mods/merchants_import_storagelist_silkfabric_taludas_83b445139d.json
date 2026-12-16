@@ -12,7 +12,7 @@
   "ornament_regions": {},
   "outcome": "skipped_inactive_duplicate",
   "provenance": {},
-  "reason": "Duplicate ModID is provided by active unit white-and-cold/import_storagelist_silkfabric_taludas",
+  "reason": "Duplicate ModID is provided by active unit 6129743/[Addon] Return to the Orient/shared_storagelist/import_storagelist_silkfabric_taludas",
   "regions": {},
   "relpath": "merchants/import_storagelist_silkfabric_taludas",
   "removed_entries": {},

@@ -5,48 +5,14 @@
     "regions": {}
   },
   "conditional_changes": [],
-  "content_hash": "8a433a127dc3099f47f272fba033587d4aeb64af1d5fd08c1761d1d0f7cd0214",
+  "content_hash": null,
   "mod_id": "Natoncy_shared_importdock_honey",
   "moved_entries": {},
-  "operations": [
-    {
-      "affected_guids": [
-        "1404000382"
-      ],
-      "condition": null,
-      "conditional": false,
-      "file": "data/config/export/main/asset/assets.xml",
-      "matches": 1,
-      "path": ".",
-      "type": "addnextsibling",
-      "unit_id": "Natoncy_shared_importdock_honey"
-    },
-    {
-      "affected_guids": [
-        "1404000382"
-      ],
-      "condition": null,
-      "conditional": false,
-      "file": "data/config/export/main/asset/assets.xml",
-      "matches": 1,
-      "path": "/Values/ItemEffectTargetPool/EffectTargetGUIDs",
-      "type": "add",
-      "unit_id": "Natoncy_shared_importdock_honey"
-    },
-    {
-      "affected_guids": [],
-      "condition": null,
-      "conditional": false,
-      "file": "data/config/export/main/asset/assets.xml",
-      "matches": 1,
-      "path": "/Values/ModuleOwner/ConstructionOptions",
-      "type": "add",
-      "unit_id": "Natoncy_shared_importdock_honey"
-    }
-  ],
+  "operations": [],
   "ornament_regions": {},
-  "outcome": "applied_no_menu_delta",
+  "outcome": "skipped_inactive_duplicate",
   "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit 6129743/[Addon] Return to the Orient/shared_importdock/Natoncy_shared_importdock_honey",
   "regions": {},
   "relpath": "return-to-the-orient/shared_importdock/Natoncy_shared_importdock_honey",
   "removed_entries": {},

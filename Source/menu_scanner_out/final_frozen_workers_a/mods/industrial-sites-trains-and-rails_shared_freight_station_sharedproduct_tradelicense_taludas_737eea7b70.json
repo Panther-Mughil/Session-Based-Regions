@@ -12,7 +12,7 @@
   "ornament_regions": {},
   "outcome": "skipped_inactive_duplicate",
   "provenance": {},
-  "reason": "Duplicate ModID is provided by active unit white-and-cold/Taludas_shared_tradingcompany/Taludas_sharedproduct_tradelicense",
+  "reason": "Duplicate ModID is provided by active unit 6129743/[Addon] Return to the Orient/shared_misc/Taludas_shared_tradingcompany/Taludas_sharedproduct_tradelicense",
   "regions": {},
   "relpath": "industrial-sites-trains-and-rails/shared_freight_station/sharedproduct_tradelicense_taludas",
   "removed_entries": {},

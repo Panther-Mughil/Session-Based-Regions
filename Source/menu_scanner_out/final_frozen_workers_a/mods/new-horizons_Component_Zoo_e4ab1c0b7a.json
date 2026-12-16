@@ -5,24 +5,14 @@
     "regions": {}
   },
   "conditional_changes": [],
-  "content_hash": "27c7f64ce71c41e0cbdcf2902024fc0e0af0afaa97161b4ab26f2684ad00b25e",
+  "content_hash": null,
   "mod_id": "new_horizons_cultural",
   "moved_entries": {},
-  "operations": [
-    {
-      "affected_guids": [],
-      "condition": null,
-      "conditional": false,
-      "file": "data/config/export/main/asset/assets.xml",
-      "matches": 2,
-      "path": "//Asset[Template='CultureModule']/Values/Building/AssociatedRegions",
-      "type": "add",
-      "unit_id": "new_horizons_cultural"
-    }
-  ],
+  "operations": [],
   "ornament_regions": {},
-  "outcome": "applied_no_menu_delta",
+  "outcome": "skipped_inactive_duplicate",
   "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit 4762489/1.0.0/[Component] Zoo",
   "regions": {},
   "relpath": "new-horizons/[Component] Zoo",
   "removed_entries": {},

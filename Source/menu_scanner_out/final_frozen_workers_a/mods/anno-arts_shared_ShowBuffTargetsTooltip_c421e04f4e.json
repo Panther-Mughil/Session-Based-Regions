@@ -12,7 +12,7 @@
   "ornament_regions": {},
   "outcome": "skipped_inactive_duplicate",
   "provenance": {},
-  "reason": "Duplicate ModID is provided by active unit mayan-treasures/shared_ShowBuffTargetsTooltip",
+  "reason": "Duplicate ModID is provided by active unit 5121313/[Fix] Community Bugfixes/shared/ShowBuffTargetsTooltip",
   "regions": {},
   "relpath": "anno-arts/shared_ShowBuffTargetsTooltip",
   "removed_entries": {},

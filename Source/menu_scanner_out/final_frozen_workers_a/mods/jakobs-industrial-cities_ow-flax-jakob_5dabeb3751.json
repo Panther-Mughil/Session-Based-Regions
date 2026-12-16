@@ -4,53 +4,15 @@
     "ornament_regions": {},
     "regions": {}
   },
-  "conditional_changes": [
-    {
-      "affected_guids": [],
-      "condition": "#disable-fertilities-jakob",
-      "conditional": true,
-      "file": "data/config/export/main/asset/assets.xml",
-      "matches": 1,
-      "path": "/Values/Factory7/NeededFertility",
-      "type": "replace",
-      "unit_id": "ow-flax-jakob"
-    }
-  ],
-  "content_hash": "d0e0cd88c74119e44c07d7fbe09b9e7405a4f03e4255f3fc73cbab4c4d7088ea",
+  "conditional_changes": [],
+  "content_hash": null,
   "mod_id": "ow-flax-jakob",
   "moved_entries": {},
-  "operations": [
-    {
-      "affected_guids": [
-        "1500011458",
-        "1500011459",
-        "1500011466",
-        "1500011467",
-        "1500011468",
-        "1500011469"
-      ],
-      "condition": null,
-      "conditional": false,
-      "file": "data/config/export/main/asset/assets.xml",
-      "matches": 1,
-      "path": ".",
-      "type": "addnextsibling",
-      "unit_id": "ow-flax-jakob"
-    },
-    {
-      "affected_guids": [],
-      "condition": "#disable-fertilities-jakob",
-      "conditional": true,
-      "file": "data/config/export/main/asset/assets.xml",
-      "matches": 1,
-      "path": "/Values/Factory7/NeededFertility",
-      "type": "replace",
-      "unit_id": "ow-flax-jakob"
-    }
-  ],
+  "operations": [],
   "ornament_regions": {},
-  "outcome": "applied_no_menu_delta",
+  "outcome": "skipped_inactive_duplicate",
   "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit 3227009/[Addon] Industrial Cities (Jakob)/ow-flax-jakob",
   "regions": {},
   "relpath": "jakobs-industrial-cities/ow-flax-jakob",
   "removed_entries": {},

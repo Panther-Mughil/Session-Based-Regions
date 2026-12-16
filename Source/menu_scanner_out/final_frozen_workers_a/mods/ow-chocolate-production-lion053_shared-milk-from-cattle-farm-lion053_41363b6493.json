@@ -1,89 +1,19 @@
 {
-  "category_paths": {
-    "Colony01:2100118246": [
-      [
-        "25000194"
-      ],
-      [
-        "500950"
-      ]
-    ],
-    "Moderate:2100118243": [
-      [
-        "25000191"
-      ],
-      [
-        "500945"
-      ]
-    ]
-  },
+  "category_paths": {},
   "changes": {
     "ornament_regions": {},
-    "regions": {
-      "Colony01": {
-        "added": [
-          "2100118246"
-        ],
-        "categories_attached": [],
-        "categories_detached": [],
-        "moved": [],
-        "removed": []
-      },
-      "Moderate": {
-        "added": [
-          "2100118243"
-        ],
-        "categories_attached": [],
-        "categories_detached": [],
-        "moved": [],
-        "removed": []
-      }
-    }
+    "regions": {}
   },
   "conditional_changes": [],
-  "content_hash": "6027d5ef5948e58ba36de36fb99d435066ef557abcf1b2539aaa0858e846bd62",
+  "content_hash": null,
   "mod_id": "shared-milk-from-cattle-farm-lion053",
   "moved_entries": {},
-  "operations": [
-    {
-      "affected_guids": [
-        "2100118243"
-      ],
-      "condition": null,
-      "conditional": false,
-      "file": "data/config/export/main/asset/assets.xml",
-      "matches": 2,
-      "path": "/Values/ConstructionCategory/BuildingList",
-      "type": "add",
-      "unit_id": "shared-milk-from-cattle-farm-lion053"
-    },
-    {
-      "affected_guids": [
-        "2100118246"
-      ],
-      "condition": null,
-      "conditional": false,
-      "file": "data/config/export/main/asset/assets.xml",
-      "matches": 2,
-      "path": "/Values/ConstructionCategory/BuildingList",
-      "type": "add",
-      "unit_id": "shared-milk-from-cattle-farm-lion053"
-    }
-  ],
+  "operations": [],
   "ornament_regions": {},
-  "outcome": "applied",
-  "provenance": {
-    "2100118243": "data/config/export/main/asset/assets.xml",
-    "2100118246": "data/config/export/main/asset/assets.xml"
-  },
-  "regions": {
-    "Colony01": [
-      "2100118246"
-    ],
-    "Moderate": [
-      "2100118243"
-    ]
-  },
+  "outcome": "skipped_inactive_duplicate",
+  "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit 4762489/1.0.0/shared-milk-from-cattle-farm-lion053",
+  "regions": {},
   "relpath": "ow-chocolate-production-lion053/shared-milk-from-cattle-farm-lion053",
   "removed_entries": {},
   "source_name": "Milk from Cattle Farm (Lion053)",

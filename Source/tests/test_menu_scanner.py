@@ -1262,3 +1262,98 @@ def test_inactive_duplicate_unit_is_skipped_from_combined_menu(tmp_path):
     assert "736" in leaves and "735" not in leaves
     assert report["units_processed"] == 2
 
+
+def test_version_drift_live_copy_lands_in_new_world_master_and_enclave_hide_sets(tmp_path):
+    fixture = FIX / "version_drift"
+    library = fixture / "library"
+    live = fixture / "live"
+    vanilla = fixture / "vanilla.xml"
+    out = tmp_path / "scan"
+    cache = tmp_path / "cache"
+    report = engine.MenuScanner(
+        library=library, vanilla=vanilla, out=out, cache=cache,
+        live_roots=[live],
+    ).run()
+
+    rows = {}
+    for path in (out / "mods").glob("*.json"):
+        row = json.loads(path.read_text())
+        rows[(row["mod_id"], row["relpath"])] = row
+    # The installed copy outranks the stale library copy even at the same
+    # version (the nested After Other Mods helper is 0.2.1 in both).
+    nested = [row for (mod_id, relpath), row in rows.items()
+              if mod_id == "natoncy_return_to_the_orient_after_other_mods"]
+    active = [row for row in nested if row.get("outcome") != "skipped_inactive_duplicate"]
+    assert len(active) == 1 and active[0]["relpath"] == (
+        "6129743/[Addon] Return to the Orient/Natoncy_orient_after_other_mods")
+    assert any(row.get("outcome") == "skipped_inactive_duplicate" for row in nested)
+    # The 0.7.0 root outranks the 0.6.2 library snapshot by version.
+    root = [row for (mod_id, _), row in rows.items()
+            if mod_id == "natoncy_return_to_the_orient"
+            and row.get("outcome") != "skipped_inactive_duplicate"]
+    assert len(root) == 1 and root[0]["version"] == "0.7.0"
+
+    expected = {"1500040200", "1500040201", "1500040202", "1404003215"}
+    combined = json.loads((out / "combined/build_regions.json").read_text())
+    assert expected <= {row["GUID"] for row in combined["Colony01"]}
+
+    master_dir = tmp_path / "master"
+    master.build(
+        out, master_dir, vanilla, library,
+        component_dir=tmp_path / "no_component",
+        colony_config=tmp_path / "no_colony.json",
+    )
+    master_doc = json.loads((master_dir / "Colony01.json").read_text())
+    assert expected <= set(master_doc["hide_set"])
+
+    if str(SRC) not in sys.path:
+        sys.path.insert(0, str(SRC))
+    import generate
+
+    registry = {
+        "schema_version": 1,
+        "library": {"mod_id": "test_lib", "version": "0.1.0"},
+        "menu_asset": {
+            "guid": "25000035",
+            "name": "ConstructionMenu",
+            "region_keys": ["Moderate", "Colony01", "Arctic", "Africa"],
+        },
+        "global_keep_unlocked": [],
+        "regions": {
+            "Moderate": {
+                "display_name": "Old World",
+                "menu_items": [],
+                "menu_items_complete": True,
+            },
+            "Colony01": {
+                "display_name": "New World",
+                "menu_items": sorted(master_doc["hide_set"], key=int),
+                "menu_items_complete": True,
+            },
+            "Arctic": {
+                "display_name": "Arctic",
+                "menu_items": [],
+                "menu_items_complete": True,
+            },
+            "Africa": {
+                "display_name": "Enbesa",
+                "menu_items": [],
+                "menu_items_complete": True,
+            },
+        },
+        "sessions": [
+            {
+                "mod_id": "enclave_" + guid, "mod_name": "Enclave " + guid,
+                "session_guid": guid, "session_name": "Enclave " + guid,
+                "region": "Colony01", "script_prefix": "e" + guid,
+                "categories": ["90000" + guid[-1]], "items": [],
+                "keep_unlocked": [], "placeholder": False,
+            }
+            for guid in ("101", "102")
+        ],
+    }
+    policy = generate.build_policy(registry, source="<fixture>")
+    assert len(policy.sessions) == 2
+    for session in policy.sessions:
+        assert expected <= set(policy.hide_set(session))
+

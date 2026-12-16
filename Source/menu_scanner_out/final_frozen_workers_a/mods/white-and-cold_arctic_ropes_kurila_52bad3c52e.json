@@ -1,93 +1,19 @@
 {
-  "category_paths": {
-    "Arctic:1500303161": [
-      [
-        "112791"
-      ],
-      [
-        "116342"
-      ]
-    ]
-  },
+  "category_paths": {},
   "changes": {
     "ornament_regions": {},
-    "regions": {
-      "Arctic": {
-        "added": [
-          "1500303161"
-        ],
-        "categories_attached": [],
-        "categories_detached": [],
-        "moved": [],
-        "removed": []
-      }
-    }
+    "regions": {}
   },
-  "conditional_changes": [
-    {
-      "affected_guids": [],
-      "condition": "#arctic_husky_sled_revision_kurila",
-      "conditional": true,
-      "file": "data/config/export/main/asset/assets.xml",
-      "matches": 1,
-      "path": "/Values",
-      "type": "merge",
-      "unit_id": "arctic_ropes_kurila"
-    }
-  ],
-  "content_hash": "ed5701683d84f079ce2d5bb0518aa96cb1f4c04ef275e4b639da00e9d031ef08",
+  "conditional_changes": [],
+  "content_hash": null,
   "mod_id": "arctic_ropes_kurila",
   "moved_entries": {},
-  "operations": [
-    {
-      "affected_guids": [
-        "112674",
-        "1500303160",
-        "1500303161",
-        "1500303162",
-        "1500303163"
-      ],
-      "condition": null,
-      "conditional": false,
-      "file": "data/config/export/main/asset/assets.xml",
-      "matches": 1,
-      "path": ".",
-      "type": "addnextsibling",
-      "unit_id": "arctic_ropes_kurila"
-    },
-    {
-      "affected_guids": [
-        "1500303161"
-      ],
-      "condition": null,
-      "conditional": false,
-      "file": "data/config/export/main/asset/assets.xml",
-      "matches": 2,
-      "path": "/Values/ConstructionCategory/BuildingList/Item[1]",
-      "type": "addnextsibling",
-      "unit_id": "arctic_ropes_kurila"
-    },
-    {
-      "affected_guids": [],
-      "condition": "#arctic_husky_sled_revision_kurila",
-      "conditional": true,
-      "file": "data/config/export/main/asset/assets.xml",
-      "matches": 1,
-      "path": "/Values",
-      "type": "merge",
-      "unit_id": "arctic_ropes_kurila"
-    }
-  ],
+  "operations": [],
   "ornament_regions": {},
-  "outcome": "applied",
-  "provenance": {
-    "1500303161": "data/config/export/main/asset/assets.xml"
-  },
-  "regions": {
-    "Arctic": [
-      "1500303161"
-    ]
-  },
+  "outcome": "skipped_inactive_duplicate",
+  "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit 5200281/[DLC] White and Cold/arctic_ropes_kurila",
+  "regions": {},
   "relpath": "white-and-cold/arctic_ropes_kurila",
   "removed_entries": {},
   "source_name": "Arctic Ropes (Kurila)",

@@ -4,36 +4,15 @@
     "ornament_regions": {},
     "regions": {}
   },
-  "conditional_changes": [
-    {
-      "affected_guids": [],
-      "condition": "#subway_network_lion053",
-      "conditional": true,
-      "file": "data/config/export/main/asset/assets.xml",
-      "matches": 1,
-      "path": "/Values/PublicService/PublicServiceOutputs",
-      "type": "add",
-      "unit_id": "new_horizons_subwaycompability"
-    }
-  ],
-  "content_hash": "1d95927c453dc7bc2ed164e124302825a100a51416343fc0e82a0d52aa002ad1",
+  "conditional_changes": [],
+  "content_hash": null,
   "mod_id": "new_horizons_subwaycompability",
   "moved_entries": {},
-  "operations": [
-    {
-      "affected_guids": [],
-      "condition": "#subway_network_lion053",
-      "conditional": true,
-      "file": "data/config/export/main/asset/assets.xml",
-      "matches": 1,
-      "path": "/Values/PublicService/PublicServiceOutputs",
-      "type": "add",
-      "unit_id": "new_horizons_subwaycompability"
-    }
-  ],
+  "operations": [],
   "ornament_regions": {},
-  "outcome": "applied_no_menu_delta",
+  "outcome": "skipped_inactive_duplicate",
   "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit 4762489/1.0.0/subway_integration",
   "regions": {},
   "relpath": "new-horizons/subway_integration",
   "removed_entries": {},

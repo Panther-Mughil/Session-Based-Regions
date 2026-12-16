@@ -43,6 +43,19 @@ class FrozenMasterHideSetTest(unittest.TestCase):
             }
             self.assertFalse((ornament - build) & hide, session.session_name)
 
+    def test_obrero_trading_company_entries_reach_the_new_world_master_and_enclave_hide_sets(self):
+        expected = {"1404003215", "1500040200", "1500040201", "1500040202"}
+        master = json.loads(
+            (MASTER / "Colony01.json").read_text(encoding="utf-8")
+        )
+        self.assertTrue(expected <= set(master["hide_set"]))
+        data = generate.load_registry_data(REGISTRY)
+        policy = generate.build_policy(data, source=str(REGISTRY))
+        self.assertEqual(len(policy.sessions), 2)
+        for session in policy.sessions:
+            self.assertTrue(expected <= set(policy.hide_set(session)),
+                            session.session_name)
+
     def test_streets_leaves_and_settings_building_are_global_keeps(self):
         registry = json.loads(REGISTRY.read_text(encoding="utf-8"))
         self.assertTrue(

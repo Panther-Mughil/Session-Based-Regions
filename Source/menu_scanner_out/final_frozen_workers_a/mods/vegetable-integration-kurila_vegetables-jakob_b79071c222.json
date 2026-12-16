@@ -4,40 +4,15 @@
     "ornament_regions": {},
     "regions": {}
   },
-  "conditional_changes": [
-    {
-      "affected_guids": [
-        "1500010949"
-      ],
-      "condition": "!@131764/.//TradeLevels/Item/Trades[Item/Good='1500010836'] !//FactoryBase[FactoryOutputs/Item/Product='1500010836']/IsMainFactory[text()='1']",
-      "conditional": true,
-      "file": "data/config/export/main/asset/assets.xml",
-      "matches": 1,
-      "path": ".",
-      "type": "addnextsibling",
-      "unit_id": "vegetables-jakob"
-    }
-  ],
-  "content_hash": "466012405213a27ce22d38c0a9c7bf98a5c805357d5ff1d644370089fbc914fe",
+  "conditional_changes": [],
+  "content_hash": null,
   "mod_id": "vegetables-jakob",
   "moved_entries": {},
-  "operations": [
-    {
-      "affected_guids": [
-        "1500010949"
-      ],
-      "condition": "!@131764/.//TradeLevels/Item/Trades[Item/Good='1500010836'] !//FactoryBase[FactoryOutputs/Item/Product='1500010836']/IsMainFactory[text()='1']",
-      "conditional": true,
-      "file": "data/config/export/main/asset/assets.xml",
-      "matches": 1,
-      "path": ".",
-      "type": "addnextsibling",
-      "unit_id": "vegetables-jakob"
-    }
-  ],
+  "operations": [],
   "ornament_regions": {},
-  "outcome": "applied_no_menu_delta",
+  "outcome": "skipped_inactive_duplicate",
   "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit 4584455/[Addon] Noblesse oblige (Ricky&Taludas)/[Gameplay] Vegetable Integration (Kurila)/vegetables-jakob",
   "regions": {},
   "relpath": "vegetable-integration-kurila/vegetables-jakob",
   "removed_entries": {},

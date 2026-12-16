@@ -4,40 +4,15 @@
     "ornament_regions": {},
     "regions": {}
   },
-  "conditional_changes": [
-    {
-      "affected_guids": [
-        "1400201043"
-      ],
-      "condition": "!//FactoryBase[FactoryOutputs/Item/Product='1400201040']/IsMainFactory[text()='1']",
-      "conditional": true,
-      "file": "data/config/export/main/asset/assets.xml",
-      "matches": 1,
-      "path": ".",
-      "type": "addnextsibling",
-      "unit_id": "Intetsch_sharedproduct_palm_wood"
-    }
-  ],
-  "content_hash": "0f662d84416c949efc42d05882145e1f7f48932e357c00d610c3fee45d145d88",
+  "conditional_changes": [],
+  "content_hash": null,
   "mod_id": "Intetsch_sharedproduct_palm_wood",
   "moved_entries": {},
-  "operations": [
-    {
-      "affected_guids": [
-        "1400201043"
-      ],
-      "condition": "!//FactoryBase[FactoryOutputs/Item/Product='1400201040']/IsMainFactory[text()='1']",
-      "conditional": true,
-      "file": "data/config/export/main/asset/assets.xml",
-      "matches": 1,
-      "path": ".",
-      "type": "addnextsibling",
-      "unit_id": "Intetsch_sharedproduct_palm_wood"
-    }
-  ],
+  "operations": [],
   "ornament_regions": {},
-  "outcome": "applied_no_menu_delta",
+  "outcome": "skipped_inactive_duplicate",
   "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit 6129743/[Addon] Return to the Orient/shared_products/Intetsch_sharedproduct_palm_wood",
   "regions": {},
   "relpath": "return-to-the-orient/shared_products/Intetsch_sharedproduct_palm_wood",
   "removed_entries": {},

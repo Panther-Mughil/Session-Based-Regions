@@ -5,50 +5,14 @@
     "regions": {}
   },
   "conditional_changes": [],
-  "content_hash": "b8bbdf758809c0a44005f7b92b7e94167595b867108f6514e174c9a2b9d0dfe6",
+  "content_hash": null,
   "mod_id": "new_horizons_vf",
   "moved_entries": {},
-  "operations": [
-    {
-      "affected_guids": [
-        "1337879",
-        "1441021",
-        "1441202",
-        "1441211",
-        "1441218",
-        "1441234",
-        "1441251",
-        "1441257",
-        "1441260",
-        "1441281",
-        "1441291",
-        "133700300",
-        "1414016095"
-      ],
-      "condition": null,
-      "conditional": false,
-      "file": "data/config/export/main/asset/assets.xml",
-      "matches": 1,
-      "path": ".",
-      "type": "addnextsibling",
-      "unit_id": "new_horizons_vf"
-    },
-    {
-      "affected_guids": [
-        "133700321"
-      ],
-      "condition": null,
-      "conditional": false,
-      "file": "data/config/export/main/asset/assets.xml",
-      "matches": 1,
-      "path": ".",
-      "type": "addnextsibling",
-      "unit_id": "new_horizons_vf"
-    }
-  ],
+  "operations": [],
   "ornament_regions": {},
-  "outcome": "applied_no_menu_delta",
+  "outcome": "skipped_inactive_duplicate",
   "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit 4762489/1.0.0/[Component] Visual Feedback",
   "regions": {},
   "relpath": "new-horizons/[Component] Visual Feedback",
   "removed_entries": {},

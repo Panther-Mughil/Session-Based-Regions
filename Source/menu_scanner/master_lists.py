@@ -124,6 +124,7 @@ def _entry_paths(raw_paths, fallback, guid, names, metadata):
 def build(scan_out: Path, out_dir: Path, vanilla_xml: Path, mod_library: Path,
           component_dir: Path = SBR_COMPONENT, colony_config: Path = SBR_COLONY_CONFIG):
     combined = scan_out / "combined"
+    roots_doc = _read_json(scan_out / "roots.json") if (scan_out / "roots.json").is_file() else {}
     build_rows = _read_json(combined / "build_regions.json")
     ornament_rows = _read_json(combined / "ornament_regions.json")
     categories_doc = _read_json(combined / "categories.json")
@@ -193,7 +194,14 @@ def build(scan_out: Path, out_dir: Path, vanilla_xml: Path, mod_library: Path,
     for unit_id, wanted in sorted(unit_needed.items()):
         remaining = {g for g in wanted if not (metadata.get(g, {}).get("name") and metadata.get(g, {}).get("template"))}
         for data in unit_by_id.get(unit_id, []):
-            unit_root = mod_library / str(data.get("relpath", ""))
+            rel = str(data.get("relpath", ""))
+            unit_root = mod_library / rel
+            if not unit_root.is_dir() and roots_doc:
+                for root in [roots_doc.get("library", "")] + list(roots_doc.get("live_roots", [])):
+                    candidate = Path(root) / rel
+                    if root and candidate.is_dir():
+                        unit_root = candidate
+                        break
             for xml_path in _xml_files(unit_root):
                 found = _asset_metadata(xml_path, remaining)
                 metadata.update(found)

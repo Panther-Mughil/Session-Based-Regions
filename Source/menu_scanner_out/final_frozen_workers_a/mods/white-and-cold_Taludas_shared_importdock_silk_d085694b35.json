@@ -5,48 +5,14 @@
     "regions": {}
   },
   "conditional_changes": [],
-  "content_hash": "527948d9c04b31dcf1a2f00a75fb70c40ee28e162556151ab5d26af9ca073733",
+  "content_hash": null,
   "mod_id": "Taludas_shared_importdock_silk",
   "moved_entries": {},
-  "operations": [
-    {
-      "affected_guids": [
-        "1999005407"
-      ],
-      "condition": null,
-      "conditional": false,
-      "file": "data/config/export/main/asset/assets.xml",
-      "matches": 1,
-      "path": ".",
-      "type": "addnextsibling",
-      "unit_id": "Taludas_shared_importdock_silk"
-    },
-    {
-      "affected_guids": [
-        "1999005407"
-      ],
-      "condition": null,
-      "conditional": false,
-      "file": "data/config/export/main/asset/assets.xml",
-      "matches": 1,
-      "path": "/Values/ItemEffectTargetPool/EffectTargetGUIDs",
-      "type": "add",
-      "unit_id": "Taludas_shared_importdock_silk"
-    },
-    {
-      "affected_guids": [],
-      "condition": null,
-      "conditional": false,
-      "file": "data/config/export/main/asset/assets.xml",
-      "matches": 1,
-      "path": "/Values/ModuleOwner/ConstructionOptions",
-      "type": "add",
-      "unit_id": "Taludas_shared_importdock_silk"
-    }
-  ],
+  "operations": [],
   "ornament_regions": {},
-  "outcome": "applied_no_menu_delta",
+  "outcome": "skipped_inactive_duplicate",
   "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit 5200281/[DLC] White and Cold/Taludas_shared_importdock_silk",
   "regions": {},
   "relpath": "white-and-cold/Taludas_shared_importdock_silk",
   "removed_entries": {},

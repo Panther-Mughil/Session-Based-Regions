@@ -5,27 +5,14 @@
     "regions": {}
   },
   "conditional_changes": [],
-  "content_hash": "d31a7571987f81e4f195607cf9256dfed0108f91f2ea38794dd268a093aca262",
+  "content_hash": null,
   "mod_id": "skin-post-jakob",
   "moved_entries": {},
-  "operations": [
-    {
-      "affected_guids": [
-        "1500011578",
-        "1500011609"
-      ],
-      "condition": null,
-      "conditional": false,
-      "file": "data/config/export/main/asset/assets.xml",
-      "matches": 1,
-      "path": ".",
-      "type": "addnextsibling",
-      "unit_id": "skin-post-jakob"
-    }
-  ],
+  "operations": [],
   "ornament_regions": {},
-  "outcome": "applied_no_menu_delta",
+  "outcome": "skipped_inactive_duplicate",
   "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit 3229836/[Addon] Jakob's City Variations/skin-post-jakob",
   "regions": {},
   "relpath": "city-variations/skin-post-jakob",
   "removed_entries": {},

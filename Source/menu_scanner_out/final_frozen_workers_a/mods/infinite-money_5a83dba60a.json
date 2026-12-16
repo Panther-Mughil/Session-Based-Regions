@@ -14,7 +14,7 @@
       "condition": null,
       "conditional": false,
       "file": "data/config/export/main/asset/assets.xml",
-      "matches": 1213,
+      "matches": 1223,
       "path": "//Values/Maintenance/Maintenances/Item[Product='1010017']/Amount",
       "type": "replace",
       "unit_id": "cheat-infinite-money"
@@ -24,7 +24,7 @@
       "condition": null,
       "conditional": false,
       "file": "data/config/export/main/asset/assets.xml",
-      "matches": 1119,
+      "matches": 1129,
       "path": "//Values/Maintenance/Maintenances/Item[Product='1010017']/InactiveAmount",
       "type": "replace",
       "unit_id": "cheat-infinite-money"

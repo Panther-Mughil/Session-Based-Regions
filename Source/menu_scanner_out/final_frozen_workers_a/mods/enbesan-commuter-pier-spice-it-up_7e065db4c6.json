@@ -1,82 +1,19 @@
 {
-  "category_paths": {
-    "Africa:1440133001": [
-      [
-        "114554",
-        "117897"
-      ],
-      [
-        "119014"
-      ]
-    ]
-  },
+  "category_paths": {},
   "changes": {
     "ornament_regions": {},
-    "regions": {
-      "Africa": {
-        "added": [
-          "1440133001"
-        ],
-        "categories_attached": [],
-        "categories_detached": [],
-        "moved": [],
-        "removed": []
-      }
-    }
+    "regions": {}
   },
   "conditional_changes": [],
-  "content_hash": "a42cc6823eb458953d1c967888509c6da6a92f5bb834a59e01bd1d2afe808c55",
+  "content_hash": null,
   "mod_id": "Spice_CommuterAfrica",
   "moved_entries": {},
-  "operations": [
-    {
-      "affected_guids": [
-        "1440133001"
-      ],
-      "condition": null,
-      "conditional": false,
-      "file": "data/config/export/main/asset/assets.xml",
-      "matches": 1,
-      "path": "/Values/ConstructionCategory/BuildingList",
-      "type": "add",
-      "unit_id": "Spice_CommuterAfrica"
-    },
-    {
-      "affected_guids": [
-        "1440133001"
-      ],
-      "condition": null,
-      "conditional": false,
-      "file": "data/config/export/main/asset/assets.xml",
-      "matches": 1,
-      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='117871']",
-      "type": "addnextsibling",
-      "unit_id": "Spice_CommuterAfrica"
-    },
-    {
-      "affected_guids": [
-        "1440133000",
-        "1440133002"
-      ],
-      "condition": null,
-      "conditional": false,
-      "file": "data/config/export/main/asset/assets.xml",
-      "matches": 1,
-      "path": ".",
-      "type": "addnextsibling",
-      "unit_id": "Spice_CommuterAfrica"
-    }
-  ],
+  "operations": [],
   "ornament_regions": {},
-  "outcome": "applied",
-  "provenance": {
-    "1440133001": "data/config/export/main/asset/assets.xml"
-  },
-  "regions": {
-    "Africa": [
-      "1440133001"
-    ]
-  },
+  "outcome": "skipped_inactive_duplicate",
+  "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit 3210573/[Gameplay] Commuter pier for Enbesa",
+  "regions": {},
   "relpath": "enbesan-commuter-pier-spice-it-up",
   "removed_entries": {},
   "source_name": "Commuter pier for Enbesa",

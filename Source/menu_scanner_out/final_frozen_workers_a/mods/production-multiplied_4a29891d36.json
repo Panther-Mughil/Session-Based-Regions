@@ -14,7 +14,7 @@
       "condition": null,
       "conditional": false,
       "file": "data/config/export/main/asset/production_multipliers.include.xml",
-      "matches": 578,
+      "matches": 593,
       "path": "//Values/FactoryBase/FactoryOutputs/Item[Amount='1']",
       "type": "merge",
       "unit_id": "Rivva_ProductionMultiplied"
@@ -24,7 +24,7 @@
       "condition": null,
       "conditional": false,
       "file": "data/config/export/main/asset/production_multipliers.include.xml",
-      "matches": 1188,
+      "matches": 1206,
       "path": "//Values/FactoryBase[FactoryOutputs]",
       "type": "merge",
       "unit_id": "Rivva_ProductionMultiplied"
@@ -84,7 +84,7 @@
       "condition": null,
       "conditional": false,
       "file": "data/config/export/main/asset/storage_multipliers.include.xml",
-      "matches": 479,
+      "matches": 480,
       "path": "//FactoryBase/FactoryInputs/Item[StorageAmount='10']",
       "type": "merge",
       "unit_id": "Rivva_ProductionMultiplied"
@@ -124,7 +124,7 @@
       "condition": null,
       "conditional": false,
       "file": "data/config/export/main/asset/storage_multipliers.include.xml",
-      "matches": 126,
+      "matches": 127,
       "path": "//FactoryBase/FactoryInputs/Item[StorageAmount='6']",
       "type": "merge",
       "unit_id": "Rivva_ProductionMultiplied"
@@ -144,7 +144,7 @@
       "condition": null,
       "conditional": false,
       "file": "data/config/export/main/asset/storage_multipliers.include.xml",
-      "matches": 406,
+      "matches": 410,
       "path": "//FactoryBase/FactoryInputs/Item[StorageAmount='4']",
       "type": "merge",
       "unit_id": "Rivva_ProductionMultiplied"
@@ -364,7 +364,7 @@
       "condition": null,
       "conditional": false,
       "file": "data/config/export/main/asset/storage_multipliers.include.xml",
-      "matches": 50,
+      "matches": 53,
       "path": "//FactoryBase/FactoryOutputs/Item[StorageAmount='6']",
       "type": "merge",
       "unit_id": "Rivva_ProductionMultiplied"
@@ -384,7 +384,7 @@
       "condition": null,
       "conditional": false,
       "file": "data/config/export/main/asset/storage_multipliers.include.xml",
-      "matches": 222,
+      "matches": 234,
       "path": "//FactoryBase/FactoryOutputs/Item[StorageAmount='4']",
       "type": "merge",
       "unit_id": "Rivva_ProductionMultiplied"
@@ -414,7 +414,7 @@
       "condition": null,
       "conditional": false,
       "file": "data/config/export/main/asset/storage_multipliers.include.xml",
-      "matches": 27,
+      "matches": 28,
       "path": "//FactoryBase/FactoryOutputs/Item[StorageAmount='1']",
       "type": "merge",
       "unit_id": "Rivva_ProductionMultiplied"
@@ -424,7 +424,7 @@
       "condition": null,
       "conditional": false,
       "file": "data/config/export/main/asset/storage_multipliers.include.xml",
-      "matches": 985,
+      "matches": 1003,
       "path": "//FactoryBase[FactoryOutputs and not(ClampedMaxTransporterLogisticCost) and not(ClampMaxTransporterLogisticCost)]",
       "type": "merge",
       "unit_id": "Rivva_ProductionMultiplied"

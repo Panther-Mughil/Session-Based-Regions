@@ -4,40 +4,15 @@
     "ornament_regions": {},
     "regions": {}
   },
-  "conditional_changes": [
-    {
-      "affected_guids": [
-        "1999005654"
-      ],
-      "condition": "!//FactoryBase[FactoryOutputs/Item/Product='1999005054']/IsMainFactory[text()='1']",
-      "conditional": true,
-      "file": "data/config/export/main/asset/assets.xml",
-      "matches": 1,
-      "path": ".",
-      "type": "addnextsibling",
-      "unit_id": "Taludas_sharedproduct_fishstew"
-    }
-  ],
-  "content_hash": "e587ec67889a9fe41169249a7e8f07018d46308b5a48af435a4aadcf919dfeba",
+  "conditional_changes": [],
+  "content_hash": null,
   "mod_id": "Taludas_sharedproduct_fishstew",
   "moved_entries": {},
-  "operations": [
-    {
-      "affected_guids": [
-        "1999005654"
-      ],
-      "condition": "!//FactoryBase[FactoryOutputs/Item/Product='1999005054']/IsMainFactory[text()='1']",
-      "conditional": true,
-      "file": "data/config/export/main/asset/assets.xml",
-      "matches": 1,
-      "path": ".",
-      "type": "addnextsibling",
-      "unit_id": "Taludas_sharedproduct_fishstew"
-    }
-  ],
+  "operations": [],
   "ornament_regions": {},
-  "outcome": "applied_no_menu_delta",
+  "outcome": "skipped_inactive_duplicate",
   "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit 4584455/[Addon] Noblesse oblige (Ricky&Taludas)/sharedproduct_fishstew_taludas",
   "regions": {},
   "relpath": "noblesse-oblige/sharedproduct_fishstew_taludas",
   "removed_entries": {},

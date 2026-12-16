@@ -5,36 +5,14 @@
     "regions": {}
   },
   "conditional_changes": [],
-  "content_hash": "7ad09c85e2bf018a03316064a8ce1ed4f3421890f345012d79001f7983f394c3",
+  "content_hash": null,
   "mod_id": "shared_herb_garden_kurila",
   "moved_entries": {},
-  "operations": [
-    {
-      "affected_guids": [
-        "1500301934",
-        "1500302200",
-        "1500302201",
-        "1500302202",
-        "1500302203",
-        "1500302204",
-        "1500302205",
-        "1500302206",
-        "1500302207",
-        "1500302208",
-        "1500302209"
-      ],
-      "condition": null,
-      "conditional": false,
-      "file": "data/config/export/main/asset/assets.xml",
-      "matches": 1,
-      "path": ".",
-      "type": "addnextsibling",
-      "unit_id": "shared_herb_garden_kurila"
-    }
-  ],
+  "operations": [],
   "ornament_regions": {},
-  "outcome": "applied_no_menu_delta",
+  "outcome": "skipped_inactive_duplicate",
   "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit 4584455/[Addon] Noblesse oblige (Ricky&Taludas)/shared_herb_garden_kurila",
   "regions": {},
   "relpath": "revival-of-the-low-tier-goods-kurila/shared_herb_garden_kurila",
   "removed_entries": {},
