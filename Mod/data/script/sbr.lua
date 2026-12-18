@@ -601,9 +601,9 @@ local SENTINELS = {
     },
 }
 
--- Default-unlocked hide items (fix #18): the no-snapshot fallback may
+-- Default-unlocked hide items (fix #18): the no-ledger fallback may
 -- directly unlock ONLY these (class a1: no Locked, no unlock trigger).
--- Everything else default-locked stays locked unless a snapshot or a
+-- Everything else default-locked stays locked unless a ledger line or a
 -- catch-up row says it was earned. Generated in plan_emission.
 local DEFAULT_UNLOCKED = {
     850146,
@@ -1051,7 +1051,7 @@ end
 -- Heartbeat restore tables are assigned after the log block.
 
 -- Every GUID the restore hands back on departure (the ITEMS union: all
--- Enclaves' hide sets). The entry snapshot reads these before relocking.
+-- Enclaves' hide sets). The entry ledger take reads these before relocking.
 local ITEMS = {
     403, 406, 454, 538, 625, 632, 635, 636, 648, 692, 736, 742,
     906, 907, 908, 915, 916, 924, 934, 935, 936, 937, 962, 963,
@@ -1784,7 +1784,7 @@ do
     LOG_STATE.debug_flag = LOG_STATE.dir .. "/SBR_debug.on"
 end
 
-LOG_STATE.rhash = "61a79ecd"
+LOG_STATE.rhash = "b808dd77"
 LOG_STATE.state_path = function(what)
     return LOG_STATE.dir .. "/SBR_state_" .. tostring(what) .. "_"
         .. participant_key() .. "_" .. LOG_STATE.rhash .. ".txt"
@@ -1944,14 +1944,15 @@ do
 end
 
 -- Ledger key: participant | save ID ONLY (never seed or company; both are
--- process-dependent and proved unstable across a cold restart). Read-only
--- here: apply's normal work pass calls saveid_ensure first.
+-- process-dependent and proved unstable across a cold restart). saveid_ensure
+-- runs here before the key is computed, so every mode (normal, creative and
+-- unknown) mints or reads this save's ID before any ledger use; two saves
+-- never share a key.
 LOG_STATE.ledger_token = function()
     if LOG_STATE.ledger_token_cached then return LOG_STATE.ledger_token_cached end
     local id = saveid_memory
     if id == nil then
-        local read_back, _complete, confirmed = saveid_read()
-        if read_back ~= 0 and confirmed then id = read_back end
+        id = saveid_ensure()
     end
     local idpart = id and string.format("%04x", id) or "none"
     local token = ledger_hash(participant_key() .. "|" .. idpart)
@@ -2186,10 +2187,10 @@ local KNOWN_SESSIONS = {
 -- emit time; SESSION_COUNT is the number of real sessions in the build.
 local BUILD = "0.1.0"
 local SESSION_COUNT = 3
-local REGISTRY_HASH = "61a79ecd"
+local REGISTRY_HASH = "b808dd77"
 
--- fails/note_fail and marker_exists moved up into the snapshot helpers
--- (before LOG_LUA); see SNAPSHOT_LUA_HELPERS. Do not redeclare them here.
+-- fails/note_fail and marker_exists moved up into the shared Lua helpers
+-- (before LOG_LUA). Do not redeclare them here.
 
 local function log_stamp()
     local ok, s = pcall(function() return os.date("!%Y-%m-%d %H:%M:%S") end)
@@ -2270,10 +2271,10 @@ LOG_STATE.debug_write = function(text)
 end
 
 -- ---------------------------------------------------------------- markers --
--- marker_exists moved up into the snapshot helpers (before LOG_LUA).
+-- marker_exists moved up into the shared Lua helpers (before LOG_LUA).
 
--- participant_id/participant_key moved up into the snapshot helpers
--- (before LOG_LUA); see SNAPSHOT_LUA_HELPERS.
+-- participant_id/participant_key moved up into the shared Lua helpers
+-- (before LOG_LUA).
 
 -- The log form names the accessor that answered, so a broken binding is
 -- visible in sbr.log instead of silently sharing a marker.
@@ -4048,7 +4049,8 @@ end
 
 -- Save-ID verify on EVERY normal pass (Part A): re-read the flags; if
 -- they match the in-memory ID this process minted/read, verified=1.
--- Creative never mints or verifies (skip capture in creative).
+-- Creative skips this per-pass verify; its ID is minted or read through
+-- ledger_token, before any ledger use.
 if mode == "normal" then
     local read_back, complete = saveid_read()
     if read_back ~= 0 then
@@ -4072,7 +4074,7 @@ local sig = tostring(sid_num) .. "|" .. tostring(total) .. "|" .. mode
 -- 2 s re-fires then re-latch it as usual.
 if pulse_new then marker_remove(APPLY_MARKER) end
 -- Diagnostics LAST (addendum §7.3): watch pre-block, travelling read
--- and the ts dump all run after snapshot capture and the hide relock
+-- and the ts dump all run after the ledger record and the hide relock
 -- below, so a probe error can never block the core. Each is pcall'd
 -- and its done-flags are set before the call.
 local _, watch_entry = pcall(watch_apply, sid_num, mode)
@@ -4181,7 +4183,8 @@ local apply_already = (mode == "normal"
     and marker_valid(APPLY_MARKER, sig, MARKER_AGE))
 if mode == "normal" and not apply_already
         and not (saveid_memory and saveid_verified == 1) then
-    -- Mint/read the save ID before the ledger key is used (normal mode only).
+    -- Mint/read the save ID before the ledger key is used (ledger_token
+    -- also mints or reads it in every mode before any ledger use).
     saveid_ensure()
 end
 
@@ -4505,7 +4508,7 @@ transfering_tag = watch_transfering_tag()
 -- level no population source answered for leaves apply_state.cmiss above zero;
 -- either way a partial apply is retried on the next fire instead of being
 -- latched. HARD RULE (brief fix 2): #fails holds CORE unlock/relock/registry
--- failures only; snapshot/archive/index/tries/log/marker-file/fingerprint
+-- failures only; ledger/archive/index/tries/log/marker-file/fingerprint
 -- housekeeping is note= and can never hold this latch. Pinned by
 -- test_marker_latch_depends_only_on_unlock_and_relock.
 -- Creative and unknown modes never write it, because their apply must run
