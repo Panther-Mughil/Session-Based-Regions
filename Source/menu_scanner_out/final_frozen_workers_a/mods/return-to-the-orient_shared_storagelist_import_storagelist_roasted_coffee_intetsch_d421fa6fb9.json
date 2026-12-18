@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "32a9876acd2c3bc2d1c4502d5cd5303b07fe8b1b648b987e840ef87d66b40719",
+  "mod_id": "import_storagelist_roasted_coffee_intetsch",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "return-to-the-orient/shared_storagelist/import_storagelist_roasted_coffee_intetsch",
+  "removed_entries": {},
+  "source_name": "import_storagelist_roasted_coffee_intetsch (Intetsch)",
+  "version": "1.0"
+}

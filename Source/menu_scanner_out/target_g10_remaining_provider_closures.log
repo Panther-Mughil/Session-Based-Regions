@@ -1,0 +1,70 @@
+{
+  "elapsed_seconds": 7.986,
+  "final_outcomes": [
+    {
+      "outcome": "applied",
+      "reason": "completed menu extraction",
+      "relpath": "new-horizons/[Component] Construction Menu"
+    },
+    {
+      "outcome": "applied_no_menu_delta",
+      "reason": "completed menu extraction",
+      "relpath": "new-horizons/[Component] Public Services"
+    },
+    {
+      "outcome": "applied",
+      "reason": "completed menu extraction",
+      "relpath": "production-works-kurila/horai_barrels_kurila"
+    },
+    {
+      "outcome": "applied",
+      "reason": "completed menu extraction",
+      "relpath": "the-wholesome-hacienda-overhaul-taludas"
+    },
+    {
+      "outcome": "applied",
+      "reason": "completed menu extraction",
+      "relpath": "rockefellers-dream-mu"
+    },
+    {
+      "outcome": "applied",
+      "reason": "completed menu extraction",
+      "relpath": "white-and-cold"
+    },
+    {
+      "outcome": "applied",
+      "reason": "completed menu extraction",
+      "relpath": "production-works-kurila/horai_schnapps_kurila"
+    },
+    {
+      "outcome": "applied",
+      "reason": "completed menu extraction",
+      "relpath": "production-works-kurila/drink_works_1_kurila"
+    },
+    {
+      "outcome": "applied",
+      "reason": "completed menu extraction",
+      "relpath": "production-works-kurila/horai_salt_kurila"
+    },
+    {
+      "outcome": "applied",
+      "reason": "completed menu extraction",
+      "relpath": "early-game-kurila/mod_adjustments"
+    },
+    {
+      "outcome": "applied",
+      "reason": "completed menu extraction",
+      "relpath": "public-service-overhaul-kurila"
+    }
+  ],
+  "outcomes": {
+    "applied": 10,
+    "applied_no_menu_delta": 1
+  },
+  "scanner": "menu_scanner",
+  "units_changed": 11,
+  "units_discovered": 2383,
+  "units_processed": 11,
+  "vanilla_changed": false,
+  "vanilla_sha256": "08b6cc7023aa1d834f2e6c2042848a3b3e2f13fcc44735a6248f6b6622d42c6a"
+}

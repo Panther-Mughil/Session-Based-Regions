@@ -1,0 +1,33 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "2cf27b24052be2e2b5c968b64b4f0be2dd2c2b647036f5ded1de2023a1228a34",
+  "mod_id": "Fleet_Admiral_Nutmeg,_Hunter_of_Baguettes",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1742009996"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Fleet_Admiral_Nutmeg,_Hunter_of_Baguettes"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "_replaced/2026-12-16/fleet-admiral-nutmeg-hunter-of-baguettes",
+  "removed_entries": {},
+  "source_name": "Fleet Admiral Nutmeg, Hunter of Baguettes",
+  "version": "1.3.6"
+}

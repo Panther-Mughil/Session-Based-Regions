@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "bb31030cdf7f75bf465cba3fdf19310f37e5c3cafee544a4cc43406266f89f7d",
+  "mod_id": "import_storagelist_chandeliers_natoncy",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "return-to-the-orient/shared_storagelist/import_storagelist_chandeliers_natoncy",
+  "removed_entries": {},
+  "source_name": "import_storagelist_chandeliers_natoncy (Natoncy)",
+  "version": "1.0"
+}

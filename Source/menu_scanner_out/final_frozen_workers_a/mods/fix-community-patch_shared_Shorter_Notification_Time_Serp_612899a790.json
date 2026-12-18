@@ -1,0 +1,21 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": null,
+  "mod_id": "Shorter_Notifications_Serp",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_inactive_duplicate",
+  "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit shorter-notification-time-serp",
+  "regions": {},
+  "relpath": "fix-community-patch/shared/Shorter Notification Time (Serp)",
+  "removed_entries": {},
+  "source_name": "Shorter Notification Time (Serp)",
+  "version": "1.001"
+}

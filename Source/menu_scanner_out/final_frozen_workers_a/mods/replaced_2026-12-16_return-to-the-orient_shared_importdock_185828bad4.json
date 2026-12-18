@@ -1,0 +1,21 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": null,
+  "mod_id": "natoncy_return_to_the_orient_shared_importdock",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_inactive_duplicate",
+  "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit return-to-the-orient/shared_importdock",
+  "regions": {},
+  "relpath": "_replaced/2026-12-16/return-to-the-orient/shared_importdock",
+  "removed_entries": {},
+  "source_name": "Return to the Orient - Shared Importdock",
+  "version": "1.0.0"
+}

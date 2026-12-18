@@ -808,7 +808,7 @@ class EmitTest(unittest.TestCase):
                 "for i = 1, #ALWAYS_UNLOCKED do", _main_at)])
         # Apply log lines: main + rehide + two verify + host_guard +
         # session_unconfirmed belt (013000). Marker only when resolved.
-        self.assertEqual(apply.count('gate_log, sid, "apply"'), 7)
+        self.assertEqual(apply.count('gate_log, sid, "apply"'), 5)
         self.assertIn('"rehide=" .. tostring(rehide_n)', apply)
         self.assertIn(
             'if mode == "normal" and apply_state.cmiss == 0\n'
@@ -1129,7 +1129,7 @@ class EmitTest(unittest.TestCase):
         # player: never/content items are skipped before any read.
         self.assertIn("if never[g] or content_lookup[g] then", restore)
         self.assertIn(
-            "    if not never[g] and ok and not (v == true or v == 1) then",
+            "            if not never[g] and ok and (ret_lookup[g] or not is_unlocked) then",
             restore)
         self.assertIn(
             "        local tok, t = pcall("
@@ -1142,14 +1142,16 @@ class EmitTest(unittest.TestCase):
         self.assertIn(
             "pcall(ts.Unlock.SetRelockNet, NEVER_UNLOCK[i])", restore)
         self.assertLess(
-            restore.index("for i = 1, #ITEMS do\n    local g = ITEMS[i]"),
+            restore.index("    for i = 1, #ITEMS do\n        local g = ITEMS[i]"),
             restore.index(
-                "for i = 1, #NEVER_UNLOCK do\n"
-                "    local ok, err = pcall(ts.Unlock.SetRelockNet"))
+                "    for i = 1, #NEVER_UNLOCK do\n"
+                "        local ok, err = pcall(ts.Unlock.SetRelockNet"))
         # The marker still lets a fully successful restore settle; skipped
         # never-unlock entries are not counted as failures.
         self.assertIn(
-            "if okc + never_skipped == #ITEMS and #fails == 0 and not pending_now then", restore)
+            "if okc + never_skipped == #ITEMS and #fails == 0\n"
+            "            and (pending_n == 0 or (ret_tries or 0) >= 5) then",
+            restore)
 
     def test_creative_restore_does_not_unlock_the_burrito_chain(self):
         creative = self.plan().outputs["data/script/sbr.lua"]
@@ -1166,7 +1168,9 @@ class EmitTest(unittest.TestCase):
         self.assertIn(
             "pcall(ts.Unlock.SetRelockNet, NEVER_UNLOCK[i])", creative)
         self.assertIn(
-            "if okc + never_skipped == #ITEMS and #fails == 0 then", creative)
+            "if okc + never_skipped == #ITEMS and #fails == 0\n"
+            "                and (cpending_n == 0 or (ctries or 0) >= 5) then",
+            creative)
 
     def test_apply_still_relocks_the_burrito_chain_without_a_second_path(self):
         apply = self.plan().outputs["data/script/sbr.lua"]

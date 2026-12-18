@@ -1,0 +1,21 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": null,
+  "mod_id": "Denches_Terrace",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_inactive_duplicate",
+  "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit terrace",
+  "regions": {},
+  "relpath": "_replaced/2026-12-16/terrace",
+  "removed_entries": {},
+  "source_name": "Terrace",
+  "version": "1.0.1"
+}

@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "2ef07bfdb6e38ca87fabcd589cdc639bfd125ef59ba83be24ef69a9081c54dd1",
+  "mod_id": "import_storagelist_kaftans_natoncy",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "return-to-the-orient/shared_storagelist/import_storagelist_kaftans_natoncy",
+  "removed_entries": {},
+  "source_name": "import_storagelist_kaftans_natoncy (Natoncy)",
+  "version": "1.0"
+}

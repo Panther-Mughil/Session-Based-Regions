@@ -80,7 +80,7 @@ class WatchTest(unittest.TestCase):
             # unlock_if_locked (read-before-write).
             direct = re.findall(
                 r"ts\.Unlock\.SetUnlockNet,\s*([^\n)]+)", text)
-            wanted = ["g", "SAVEID_FLAGS[i]", "SAVEID_CHECK"]
+            wanted = ["g", "SAVEID_FLAGS[i]", "SAVEID_CHECK", "e.guid"]
             # Restore body (shared with apply heartbeat): fix #11 second g.
             if name in ("restore", "apply", "restore_creative"):
                 wanted = wanted + ["g"]
@@ -137,8 +137,8 @@ class WatchTest(unittest.TestCase):
                         apply.index("marker_valid(APPLY_MARKER, sig, MARKER_AGE)"))
         for name in ("restore", "restore_creative"):
             text = self.scripts[name]
-            self.assertLess(text.index("pcall(watch_restore,"),
-                            text.index("for i = 1, #ALWAYS_UNLOCKED do"), name)
+            wr = text.index("pcall(watch_restore,")
+            self.assertLess(wr, text.index("unlock_if_locked(ALWAYS_UNLOCKED[i])", wr), name)
 
     @unittest.skipUnless(shutil.which("lua"), "requires Lua")
     def test_watch_events(self):

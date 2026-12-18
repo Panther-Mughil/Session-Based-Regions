@@ -1,0 +1,21 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": null,
+  "mod_id": "natoncy_sharedproduct_turbans",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_inactive_duplicate",
+  "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit return-to-the-orient/shared_products/Natoncy_sharedproduct_turbans",
+  "regions": {},
+  "relpath": "_replaced/2026-12-16/return-to-the-orient/shared_products/Natoncy_sharedproduct_turbans",
+  "removed_entries": {},
+  "source_name": "sharedproduct_turbans (Natoncy)",
+  "version": "1.2"
+}

@@ -1,0 +1,21 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": null,
+  "mod_id": "Natoncy_shared_importdock_honey",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_inactive_duplicate",
+  "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit return-to-the-orient/shared_importdock/Natoncy_shared_importdock_honey",
+  "regions": {},
+  "relpath": "_replaced/2026-12-16/return-to-the-orient/shared_importdock/Natoncy_shared_importdock_honey",
+  "removed_entries": {},
+  "source_name": "shared_importdock_honey_natoncy",
+  "version": "1.2"
+}

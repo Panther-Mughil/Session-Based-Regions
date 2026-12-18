@@ -1,0 +1,29 @@
+{
+  "elapsed_seconds": 7.893,
+  "final_outcomes": [
+    {
+      "outcome": "applied",
+      "reason": "completed menu extraction",
+      "relpath": "a-modified-ornaments-tab-mu"
+    },
+    {
+      "outcome": "applied",
+      "reason": "completed menu extraction",
+      "relpath": "military-clash-beta"
+    },
+    {
+      "outcome": "applied",
+      "reason": "completed menu extraction",
+      "relpath": "ornament-mania-mu"
+    }
+  ],
+  "outcomes": {
+    "applied": 3
+  },
+  "scanner": "menu_scanner",
+  "units_changed": 3,
+  "units_discovered": 2383,
+  "units_processed": 3,
+  "vanilla_changed": false,
+  "vanilla_sha256": "08b6cc7023aa1d834f2e6c2042848a3b3e2f13fcc44735a6248f6b6622d42c6a"
+}

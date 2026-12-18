@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "249397579e43fe4f49ec39360bdf22c5eb9691fce02f6c5c13eb0085c9ec9a02",
+  "mod_id": "import_storagelist_oud_perfume_intetsch",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "return-to-the-orient/shared_storagelist/import_storagelist_oud_perfume_intetsch",
+  "removed_entries": {},
+  "source_name": "import_storagelist_oud_perfume_intetsch (Intetsch)",
+  "version": "1.0"
+}

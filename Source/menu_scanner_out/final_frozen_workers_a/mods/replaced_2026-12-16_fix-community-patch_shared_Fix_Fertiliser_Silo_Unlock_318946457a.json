@@ -1,0 +1,21 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": null,
+  "mod_id": "Taludas_FixedFertiliserSiloUnlock",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_inactive_duplicate",
+  "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit fix-community-patch/shared/[Fix] Fertiliser Silo Unlock",
+  "regions": {},
+  "relpath": "_replaced/2026-12-16/fix-community-patch/shared/[Fix] Fertiliser Silo Unlock",
+  "removed_entries": {},
+  "source_name": "Fertiliser Silo Unlock fixed (Taludas)",
+  "version": "1.0.1"
+}

@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "77fe69c17edccbff74294b1324afdf266edaec5cbd67fb7835896273b6371e3a",
+  "mod_id": "import_storagelist_mushrooms_intetsch",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "return-to-the-orient/shared_storagelist/import_storagelist_mushrooms_intetsch",
+  "removed_entries": {},
+  "source_name": "import_storagelist_mushrooms_intetsch (Intetsch)",
+  "version": "1.0"
+}

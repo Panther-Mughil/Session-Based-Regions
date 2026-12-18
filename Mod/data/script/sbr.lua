@@ -554,9 +554,8 @@ local ALWAYS_UNLOCKED = {
 -- never DefaultLockedState 1). Generated at emit time from the vanilla
 -- trigger index and that Enclave's hide set (see plan_emission); never
 -- hand-picked. On entry, if any sentinel of the entered Enclave still
--- reads unlocked, its hide set has not been applied yet and the snapshot
--- may be captured; if all read locked, the save loaded directly inside
--- the Enclave and no capture happens (skipped_inside_load).
+-- reads unlocked, its hide set has not been applied yet; if all read locked,
+-- the save loaded directly inside the Enclave (bootstrap_direct).
 local SENTINELS = {
     [2001204000] = {
         101257,
@@ -1312,6 +1311,338 @@ local CONTENT_ITEMS_APPLY = {
 }
 local CONTENT_LOOKUP = {}
 for i = 1, #CONTENT_ITEMS_APPLY do CONTENT_LOOKUP[CONTENT_ITEMS_APPLY[i]] = true end
+local ALWAYS_LOOKUP = {}
+for i = 1, #ALWAYS_UNLOCKED do ALWAYS_LOOKUP[ALWAYS_UNLOCKED[i]] = true end
+-- Owner map for the SBR-30 ledger: GUID -> owning Enclave session GUID.
+-- Anything absent is owned by "host" (global keep list and never_unlock
+-- are excluded from recording entirely).
+local CONTENT_OWNERS = {
+    [1440200] = 2001202000,
+    [1405000066] = 1405000000,
+    [1405000072] = 1405000000,
+    [1405000087] = 1405000000,
+    [1405000089] = 1405000000,
+    [1405000105] = 1405000000,
+    [1405000116] = 1405000000,
+    [1405000118] = 1405000000,
+    [1405000120] = 1405000000,
+    [1405000121] = 1405000000,
+    [1405000122] = 1405000000,
+    [1405000129] = 1405000000,
+    [1405000130] = 1405000000,
+    [1405000614] = 1405000000,
+    [1405000618] = 1405000000,
+    [1405000619] = 1405000000,
+    [1405000620] = 1405000000,
+    [1405000621] = 1405000000,
+    [1405000622] = 1405000000,
+    [1405000623] = 1405000000,
+    [1405000624] = 1405000000,
+    [1405000625] = 1405000000,
+    [1405000626] = 1405000000,
+    [1405000707] = 1405000000,
+    [1405000711] = 1405000000,
+    [1405000712] = 1405000000,
+    [1405000713] = 1405000000,
+    [1405000714] = 1405000000,
+    [1405000715] = 1405000000,
+    [1405000716] = 1405000000,
+    [1405000717] = 1405000000,
+    [1405000718] = 1405000000,
+    [1405000719] = 1405000000,
+    [1405002896] = 1405000000,
+    [1405002908] = 1405000000,
+    [1405002909] = 1405000000,
+    [1405002910] = 1405000000,
+    [1405002911] = 1405000000,
+    [1405002912] = 1405000000,
+    [1405002913] = 1405000000,
+    [1405002941] = 1405000000,
+    [1405002942] = 1405000000,
+    [1405002943] = 1405000000,
+    [1405002944] = 1405000000,
+    [1405002945] = 1405000000,
+    [1405002946] = 1405000000,
+    [1405002947] = 1405000000,
+    [1405002952] = 1405000000,
+    [1405002953] = 1405000000,
+    [1405002954] = 1405000000,
+    [1405003500] = 1405000000,
+    [1888999915] = 2001202000,
+    [1900100246] = 2001202000,
+    [2001202020] = 2001202000,
+    [2001202027] = 2001202000,
+    [2001202028] = 2001202000,
+    [2001202029] = 2001202000,
+    [2001202030] = 2001202000,
+    [2001202037] = 2001202000,
+    [2001202038] = 2001202000,
+    [2001202039] = 2001202000,
+    [2001202040] = 2001202000,
+    [2001202060] = 2001202000,
+    [2001202061] = 2001202000,
+    [2001202062] = 2001202000,
+    [2001202063] = 2001202000,
+    [2001202064] = 2001202000,
+    [2001202066] = 2001202000,
+    [2001202067] = 2001202000,
+    [2001202068] = 2001202000,
+    [2001202069] = 2001202000,
+    [2001202070] = 2001202000,
+    [2001202071] = 2001202000,
+    [2001202072] = 2001202000,
+    [2001202073] = 2001202000,
+    [2001202075] = 2001202000,
+    [2001202076] = 2001202000,
+    [2001202077] = 2001202000,
+    [2001202078] = 2001202000,
+    [2001202079] = 2001202000,
+    [2001202080] = 2001202000,
+    [2001202081] = 2001202000,
+    [2001202082] = 2001202000,
+    [2001202083] = 2001202000,
+    [2001202084] = 2001202000,
+    [2001202085] = 2001202000,
+    [2001202086] = 2001202000,
+    [2001202087] = 2001202000,
+    [2001202088] = 2001202000,
+    [2001202089] = 2001202000,
+    [2001202090] = 2001202000,
+    [2001202091] = 2001202000,
+    [2001202092] = 2001202000,
+    [2001202093] = 2001202000,
+    [2001202094] = 2001202000,
+    [2001202095] = 2001202000,
+    [2001202096] = 2001202000,
+    [2001202097] = 2001202000,
+    [2001202098] = 2001202000,
+    [2001202099] = 2001202000,
+    [2001202102] = 2001202000,
+    [2001202104] = 2001202000,
+    [2001202108] = 2001202000,
+    [2001202109] = 2001202000,
+    [2001202110] = 2001202000,
+    [2001202111] = 2001202000,
+    [2001202112] = 2001202000,
+    [2001202113] = 2001202000,
+    [2001202114] = 2001202000,
+    [2001202115] = 2001202000,
+    [2001202116] = 2001202000,
+    [2001202117] = 2001202000,
+    [2001202118] = 2001202000,
+    [2001202120] = 2001202000,
+    [2001202121] = 2001202000,
+    [2001202122] = 2001202000,
+    [2001202123] = 2001202000,
+    [2001202124] = 2001202000,
+    [2001202125] = 2001202000,
+    [2001202126] = 2001202000,
+    [2001202127] = 2001202000,
+    [2001202128] = 2001202000,
+    [2001202129] = 2001202000,
+    [2001202130] = 2001202000,
+    [2001202131] = 2001202000,
+    [2001202132] = 2001202000,
+    [2001202133] = 2001202000,
+    [2001202134] = 2001202000,
+    [2001202135] = 2001202000,
+    [2001202136] = 2001202000,
+    [2001202137] = 2001202000,
+    [2001202138] = 2001202000,
+    [2001202139] = 2001202000,
+    [2001202140] = 2001202000,
+    [2001202141] = 2001202000,
+    [2001202142] = 2001202000,
+    [2001202143] = 2001202000,
+    [2001202144] = 2001202000,
+    [2001202145] = 2001202000,
+    [2001202146] = 2001202000,
+    [2001202147] = 2001202000,
+    [2001202148] = 2001202000,
+    [2001202149] = 2001202000,
+    [2001202150] = 2001202000,
+    [2001202151] = 2001202000,
+    [2001202152] = 2001202000,
+    [2001202153] = 2001202000,
+    [2001202154] = 2001202000,
+    [2001202155] = 2001202000,
+    [2001202156] = 2001202000,
+    [2001202157] = 2001202000,
+    [2001202158] = 2001202000,
+    [2001202159] = 2001202000,
+    [2001202160] = 2001202000,
+    [2001202161] = 2001202000,
+    [2001202162] = 2001202000,
+    [2001202163] = 2001202000,
+    [2001202164] = 2001202000,
+    [2001202166] = 2001202000,
+    [2001202167] = 2001202000,
+    [2001202168] = 2001202000,
+    [2001202169] = 2001202000,
+    [2001202170] = 2001202000,
+    [2001202171] = 2001202000,
+    [2001202172] = 2001202000,
+    [2001202173] = 2001202000,
+    [2001202174] = 2001202000,
+    [2001202175] = 2001202000,
+    [2001202176] = 2001202000,
+    [2001202177] = 2001202000,
+    [2001202178] = 2001202000,
+    [2001202179] = 2001202000,
+    [2001202180] = 2001202000,
+    [2001202181] = 2001202000,
+    [2001202182] = 2001202000,
+    [2001202183] = 2001202000,
+    [2001202184] = 2001202000,
+    [2001202185] = 2001202000,
+    [2001202186] = 2001202000,
+    [2001202187] = 2001202000,
+    [2001202200] = 2001202000,
+    [2001202242] = 2001202000,
+    [2001202472] = 2001202000,
+    [2001202494] = 2001202000,
+    [2001202495] = 2001202000,
+    [2001202496] = 2001202000,
+    [2001204010] = 2001204000,
+    [2001204011] = 2001204000,
+    [2001204012] = 2001204000,
+    [2001204013] = 2001204000,
+    [2001204020] = 2001204000,
+    [2001204021] = 2001204000,
+    [2001204022] = 2001204000,
+    [2001204025] = 2001204000,
+    [2001204026] = 2001204000,
+    [2001204027] = 2001204000,
+    [2001204050] = 2001204000,
+    [2001204051] = 2001204000,
+    [2001204052] = 2001204000,
+    [2001204053] = 2001204000,
+    [2001204054] = 2001204000,
+    [2001204055] = 2001204000,
+    [2001204056] = 2001204000,
+    [2001204057] = 2001204000,
+    [2001204058] = 2001204000,
+    [2001204059] = 2001204000,
+    [2001204060] = 2001204000,
+    [2001204061] = 2001204000,
+    [2001204062] = 2001204000,
+    [2001204063] = 2001204000,
+    [2001204064] = 2001204000,
+    [2001204065] = 2001204000,
+    [2001204066] = 2001204000,
+    [2001204067] = 2001204000,
+    [2001204068] = 2001204000,
+    [2001204069] = 2001204000,
+    [2001204070] = 2001204000,
+    [2001204071] = 2001204000,
+    [2001204072] = 2001204000,
+    [2001204073] = 2001204000,
+    [2001204074] = 2001204000,
+    [2001204075] = 2001204000,
+    [2001204100] = 2001204000,
+    [2001204101] = 2001204000,
+    [2001204102] = 2001204000,
+    [2001204103] = 2001204000,
+    [2001204104] = 2001204000,
+    [2001204105] = 2001204000,
+    [2001204106] = 2001204000,
+    [2001204107] = 2001204000,
+    [2001204108] = 2001204000,
+    [2001204109] = 2001204000,
+    [2001204110] = 2001204000,
+    [2001204111] = 2001204000,
+    [2001204112] = 2001204000,
+    [2001204113] = 2001204000,
+    [2001204114] = 2001204000,
+    [2001204115] = 2001204000,
+    [2001204116] = 2001204000,
+    [2001204117] = 2001204000,
+    [2001204118] = 2001204000,
+    [2001204120] = 2001204000,
+    [2001204121] = 2001204000,
+    [2001204122] = 2001204000,
+    [2001204123] = 2001204000,
+    [2001204124] = 2001204000,
+    [2001204125] = 2001204000,
+    [2001204126] = 2001204000,
+    [2001204127] = 2001204000,
+    [2001204128] = 2001204000,
+    [2001204129] = 2001204000,
+    [2001204130] = 2001204000,
+    [2001204131] = 2001204000,
+    [2001204132] = 2001204000,
+    [2001204133] = 2001204000,
+    [2001204134] = 2001204000,
+    [2001204135] = 2001204000,
+    [2001204137] = 2001204000,
+    [2001204140] = 2001204000,
+    [2001204141] = 2001204000,
+    [2001204142] = 2001204000,
+    [2001204143] = 2001204000,
+    [2001204144] = 2001204000,
+    [2001204145] = 2001204000,
+    [2001204146] = 2001204000,
+    [2001204147] = 2001204000,
+    [2001204148] = 2001204000,
+    [2001204149] = 2001204000,
+    [2001204150] = 2001204000,
+    [2001204151] = 2001204000,
+    [2001204152] = 2001204000,
+    [2001204153] = 2001204000,
+    [2001204155] = 2001204000,
+    [2001204160] = 2001204000,
+    [2001204161] = 2001204000,
+    [2001204162] = 2001204000,
+    [2001204165] = 2001204000,
+    [2001204166] = 2001204000,
+    [2001204167] = 2001204000,
+    [2001204168] = 2001204000,
+    [2001204169] = 2001204000,
+    [2001204170] = 2001204000,
+    [2001204171] = 2001204000,
+    [2001204172] = 2001204000,
+    [2001204174] = 2001204000,
+    [2001204175] = 2001204000,
+    [2001204176] = 2001204000,
+    [2001204177] = 2001204000,
+    [2001204178] = 2001204000,
+    [2001204180] = 2001204000,
+    [2001204181] = 2001204000,
+    [2001204182] = 2001204000,
+    [2001204183] = 2001204000,
+    [2001204184] = 2001204000,
+    [2001204185] = 2001204000,
+    [2001204186] = 2001204000,
+    [2001204187] = 2001204000,
+    [2001204188] = 2001204000,
+    [2001204189] = 2001204000,
+    [2001204231] = 2001204000,
+    [2001204232] = 2001204000,
+    [2001204250] = 2001204000,
+    [2001204251] = 2001204000,
+    [2001204252] = 2001204000,
+    [2001204259] = 2001204000,
+    [2001204600] = 2001204000,
+    [2001204601] = 2001204000,
+    [2001204602] = 2001204000,
+    [2001204603] = 2001204000,
+    [2001204604] = 2001204000,
+    [2001204605] = 2001204000,
+    [2001204606] = 2001204000,
+    [2001204610] = 2001204000,
+    [2001204611] = 2001204000,
+    [2001204612] = 2001204000,
+    [2001204613] = 2001204000,
+    [2001204614] = 2001204000,
+    [2001204615] = 2001204000,
+    [2001204616] = 2001204000,
+    [2001204617] = 2001204000,
+    [2001204618] = 2001204000,
+    [2001204619] = 2001204000,
+    [2001204620] = 2001204000,
+    [2001204621] = 2001204000,
+    [2001204622] = 2001204000,
+}
 
 -- Pulse file: the wall-clock time of the last sbr execution. A gap
 -- larger than PULSE_GAP means the previous run belonged to a different game
@@ -1327,21 +1658,20 @@ for i = 1, #CONTENT_ITEMS_APPLY do CONTENT_LOOKUP[CONTENT_ITEMS_APPLY[i]] = true
 -- per entry, per save, surviving chunk reloads within a process.
 local PULSE_GAP = 5
 
--- Save fingerprint: participant + seed + company name, hashed to a short
--- stable hex token. Deterministic across processes (own byte mix, no
--- table tostring, no runtime seed). Getters are pcall-guarded: a part
--- that fails writes "na" and logs, never aborting capture or restore.
--- note_fail/participant_key live here (the log block's copies were moved
--- up): snapshot_read runs before the log block, and Lua locals must be
--- declared before use in the chunk. The log block no longer defines them.
--- HARD RULE (brief 2026-12-14T234500): the run-once marker latch
--- depends ONLY on the unlock and relock API results (the core failures
--- in `fails`). Snapshot, archive, index, cursor, tries, log-rotation,
--- marker-file and fingerprint failures are HOUSEKEEPING: they are
--- logged as note= via note_probe, NEVER as fail=, and they can never
--- hold the marker back. Pinned by test_marker_latch_depends_only_on_
--- unlock_and_relock and the windows-rename harness leg in
--- tests/test_snapshot.py.
+-- ===========================================================================
+-- SBR-30 unlock ledger helpers (hand-written template, emitted into sbr.lua).
+-- One ledger per player per save: participant + save ID (the 16 save-ID
+-- flags 2001229975-2001229990, check flag 2001229991), flat in logs/:
+--   logs/SBR_state_ledger_<participant>_<token>.txt
+-- Header:  v1|participant|time|count|tries|token
+-- Body:    <guid>|<owner>|<taken>|<state>   (state t=taken, p=pending return)
+-- Checksum: sum=<hash> over the body (same style as the retired snapshot).
+-- Owner is "host" or the Enclave session GUID whose CONTENT_ITEMS hold the
+-- GUID. The global keep list and the never_unlock AI chains never enter it.
+-- HARD RULE (brief 2026-12-14T234500): the run-once marker latch depends ONLY on the unlock and relock API results (the core failures in `fails`).
+-- Ledger, archive, index, cursor, tries, log-rotation, marker-file and
+-- fingerprint failures are HOUSEKEEPING: logged as note= via note_probe,
+-- NEVER as fail=, and they can never hold the marker back.
 local fails = {}
 local notes = {}
 
@@ -1349,22 +1679,13 @@ local function note_fail(guid, err)
     fails[#fails + 1] = { guid, err }
 end
 
--- Housekeeping and optional-probe findings: fingerprint parts, the
--- travelling signal, snapshot/archive/index/tries/log file failures.
--- Logged as note=, NEVER fail=, and they never block the run-once
--- restore marker (HARD RULE above).
 local function note_probe(guid, err)
     notes[#notes + 1] = { guid, err }
 end
 
--- Portable replace rename (brief 2026-12-14T234500 fix 1): Windows
--- os.rename refuses to overwrite an existing target ("File exists"),
--- Linux overwrites. Try rename; if it fails and the target exists,
--- remove the target and rename again. Always remove the temp on the
--- caller's fallback path. Defined in the early helpers so the index
--- writer (also early) and every LOG_LUA/WATCH caller share one local.
--- For the archive the old .stale.txt is removed before the rename
--- onto it (see snapshot_archive_stale / the corrupt-archive path).
+-- Portable replace rename (Windows os.rename refuses to overwrite an
+-- existing target): try rename; if it fails and the target exists, remove
+-- the target and rename again. One local owns every atomic rename.
 local function portable_replace(src, dst)
     local r = os.rename(src, dst)
     if r then return true end
@@ -1383,14 +1704,10 @@ local function portable_replace(src, dst)
     return false
 end
 
--- Read-before-write unlock (hotfix §3.2): never SetUnlockNet an item
--- that already reads unlocked -- that is what fires the duplicate
--- "new building unlocked" notifications and the lag. Returns true when
--- the item is unlocked at return (already was, or was just granted).
--- Fix #7 (dead GUID): an unresolvable GUID (Get/Set throws) is a
--- note=, never a fail= -- it is dropped from the set and can never
--- hold the restore marker back. Returns (true, "dead") for dead GUIDs
--- so callers count them resolved; genuine failures still fail.
+-- Read-before-write unlock: never SetUnlockNet an item that already reads
+-- unlocked (that fires duplicate notifications and lag). The dead-GUID
+-- case is a note=, never a fail=; it returns (true, "dead") so callers can
+-- drop it from the record without blocking the marker.
 local function unlock_if_locked(g)
     local ok, v = pcall(function() return ts.Unlock.GetIsUnlocked(g) end)
     if ok and (v == true or v == 1) then return true end
@@ -1404,12 +1721,7 @@ local function unlock_if_locked(g)
     return true, "dead"
 end
 
--- Participant identity: the game company this client belongs to. A marker
--- keyed to it is never honoured by another participant sharing the same
--- installation log folder. Two accessors exist and either may answer: the
--- function alias is the double-Get name (A6 §2.10.1), and Participants also
--- exposes a GetCurrentParticipantID int property. A missing API leaves the
--- key at "?", the old shared behaviour.
+-- Participant identity: the game company this client belongs to.
 local function participant_id()
     local ok, id = pcall(function()
         if ts.Participants and ts.Participants.GetGetCurrentParticipantID then
@@ -1434,11 +1746,9 @@ local function participant_key()
     return "?"
 end
 
--- Log-folder resolution (fix #15 + flat final layout), defined early so
--- every reader below can use it: the game's existing logs/ folder first,
--- then Documents/Anno 1800/logs from USERPROFILE/HOME (all pcall'd). Both
--- failing latches no_write for the process: writes stop, the core still
--- runs, nothing loops. No subfolder is required or created.
+-- Log-folder resolution: the game's existing logs/ folder first, then
+-- Documents/Anno 1800/logs from USERPROFILE/HOME (all pcall'd). Both
+-- failing latches no_write for the process.
 local LOG_STATE = { dir = "logs", alt = nil, no_write = false }
 do
     local function try_dir(dir)
@@ -1466,8 +1776,6 @@ do
         LOG_STATE.dir = alt_root
         LOG_STATE.alt = "logs"
     else
-        -- Both failed: latch no-write. Reads still try both spellings
-        -- below via alt_path(); SBR never loops retrying the probe.
         LOG_STATE.no_write = true
         LOG_STATE.alt = alt_root
     end
@@ -1476,19 +1784,13 @@ do
     LOG_STATE.debug_flag = LOG_STATE.dir .. "/SBR_debug.on"
 end
 
--- Final state layout: every machine-state file is flat in logs/ named
--- SBR_state_<what>_<participant>_<hash>.txt. The hash is the build registry
--- digest, substituted at emit time; snapshots use their own save fingerprint
--- as the hash instead (see snapshot_file_for).
-LOG_STATE.rhash = "42acde45"
+LOG_STATE.rhash = "61a79ecd"
 LOG_STATE.state_path = function(what)
     return LOG_STATE.dir .. "/SBR_state_" .. tostring(what) .. "_"
         .. participant_key() .. "_" .. LOG_STATE.rhash .. ".txt"
 end
 
 local function alt_path(path)
-    -- The same relative file under the OTHER logs folder (fix #15
-    -- reader): a file written in one place is found from the other.
     if type(path) ~= "string" then return nil end
     if LOG_STATE.alt and path:sub(1, 5) == "logs/" then
         return LOG_STATE.alt .. path:sub(5)
@@ -1501,9 +1803,6 @@ local function alt_path(path)
 end
 
 local function write_path(path)
-    -- Writes always go to the resolved folder. The emitted constants
-    -- still spell "logs/..."; rewrite that prefix when the alternate
-    -- folder won. Reads use io_open_any below.
     if LOG_STATE.dir ~= "logs" and type(path) == "string"
             and path:sub(1, 5) == "logs/" then
         return LOG_STATE.dir .. path:sub(5)
@@ -1512,8 +1811,6 @@ local function write_path(path)
 end
 
 local function io_open_any(path, mode)
-    -- Read helper (fix #15): primary spelling first, then the other
-    -- folder. Returns (handle, actual_path) or nil.
     local ok, f = pcall(function() return io.open(path, mode or "r") end)
     if ok and f then return f, path end
     local alt = alt_path(path)
@@ -1542,12 +1839,7 @@ local function marker_exists(path)
     return false
 end
 
-local SNAPSHOT_MAX_FILES = 8
-local SNAPSHOT_FP_LEVELS = { 114330, 118745, 15000000, 15000001, 15000002, 15000003, 15000004, 15000005, 15000006 }
-
-local function snapshot_hash(text)
-    -- FNV-1a style byte mix over the concatenated key string, rendered as
-    -- eight hex digits. Identical input, identical token, every process.
+local function ledger_hash(text)
     local h = 2166136261
     for i = 1, #text do
         h = (h ~ text:byte(i)) * 16777619 % 4294967296
@@ -1555,13 +1847,13 @@ local function snapshot_hash(text)
     return string.format("%08x", h)
 end
 
-local function snapshot_seed_part()
+local function ledger_seed_part()
     local ok, v = pcall(function() return ts.GameSetup.GetRandomSeed() end)
     if ok and v ~= nil then return tostring(v) end
     return "na"
 end
 
-local function snapshot_company_part()
+local function ledger_company_part()
     local ok, v = pcall(function() return ts.GameSetup.GetCompanyName() end)
     if ok and v ~= nil and tostring(v) ~= "" then return tostring(v) end
     return "na"
@@ -1569,22 +1861,13 @@ end
 
 -- Per-save ID flags (Part A): 16 invisible FeatureUnlock assets in SBR's
 -- reserved band, one bit each, stored in the save's own unlock state.
--- They are in NO hide set, NEVER_UNLOCK, CONTENT_ITEMS or ALWAYS set:
--- any relock of any bit rewrites this save's ID. Read before written.
+-- They are in NO hide set, NEVER_UNLOCK, CONTENT_ITEMS or ALWAYS set.
 local SAVEID_FLAGS = { 2001229975, 2001229976, 2001229977, 2001229978, 2001229979, 2001229980, 2001229981, 2001229982, 2001229983, 2001229984, 2001229985, 2001229986, 2001229987, 2001229988, 2001229989, 2001229990 }
-local saveid_memory = nil -- ID drawn this pass; Net writes land late.
+local saveid_memory = nil
 local saveid_verified = nil
-
--- Checksum flag (fix #9): SAVEID_CHECK (2001229991) is set only after
--- all 16 data writes of a mint complete. Bit convention: data flags
--- 01..16 carry bits 0..15; the check flag is the written-marker/1-bit
--- confirmation beside them, never part of the value.
 local SAVEID_CHECK = 2001229991
 
 local function saveid_read()
-    -- All 16 flags read first, then the value. Returns (value, complete,
-    -- confirmed): confirmed means the checksum flag also reads unlocked,
-    -- i.e. the 16 bits are a whole written ID, not a half-write.
     local value = 0
     local complete = true
     for i = 1, #SAVEID_FLAGS do
@@ -1598,13 +1881,6 @@ local function saveid_read()
 end
 
 local function saveid_ensure()
-    -- Mint on first capture in this save: all locked -> draw 1..65535
-    -- (never 0), SetUnlockNet the 1-bits, then the checksum flag LAST,
-    -- keep the in-memory value for this pass and verify on a later
-    -- pass. Creative never calls this (Part A decision). Fix #9: an
-    -- ID is accepted only when the checksum confirms it; a half-written
-    -- ID (bits without checksum) is never adopted -- re-mint only when
-    -- a read-back confirms ALL 16 data flags locked.
     local read_back, complete, confirmed = saveid_read()
     if read_back ~= 0 and confirmed then
         saveid_memory = read_back
@@ -1612,15 +1888,11 @@ local function saveid_ensure()
         return read_back
     end
     if saveid_memory then
-        -- Drawn earlier this process; Net writes may not have landed.
         local again, complete2, confirmed2 = saveid_read()
         saveid_verified = (again == saveid_memory and complete2 and confirmed2) and 1 or 0
         return saveid_memory
     end
     if read_back ~= 0 and not confirmed then
-        -- Half-written from an interrupted mint: bits present, no
-        -- checksum. Never adopt; never re-mint over partial bits in
-        -- this pass (they may still be landing). Key on "none".
         note_probe("saveid", "half_written_unconfirmed")
         return nil
     end
@@ -1644,7 +1916,6 @@ local function saveid_ensure()
             if not ok then note_fail(SAVEID_FLAGS[i], "saveid_write:" .. tostring(err)) end
         end
     end
-    -- Checksum LAST (fix #9): only a completed mint sets it.
     do
         local ok, err = pcall(ts.Unlock.SetUnlockNet, SAVEID_CHECK)
         if not ok then note_fail(SAVEID_CHECK, "saveid_check_write:" .. tostring(err)) end
@@ -1657,191 +1928,213 @@ local function saveid_hex()
     return string.format("%04x", v)
 end
 
--- Token inputs, logged in short form on capture and on lookup so a
--- mismatch answers itself from the log (brief 2026-12-15T010000 fix 1):
--- seed and company hashes (8 hex) ride as note=token_inputs:... —
--- never the raw values. The seed getter is per-process in game (the
--- cold-restart loss: same saveid c3ec, different token), so neither
--- value may enter the key (fix 2 below). Stored as a LOG_STATE field
--- because sbr.lua is at Lua's 200-main-local limit: a new
--- top-level local there breaks chunk load (caught by the simulator).
+-- Token inputs logged short on capture and lookup so a mismatch answers
+-- itself from the log. Never the raw values.
 do
     LOG_STATE.token_note = function(where)
-        local seed = snapshot_seed_part()
-        local company = snapshot_company_part()
-        if seed == "na" then note_probe("snapshot", "fingerprint_seed:unavailable") end
-        if company == "na" then note_probe("snapshot", "fingerprint_company:unavailable") end
-        note_probe("snapshot", "token_inputs:"
+        local seed = ledger_seed_part()
+        local company = ledger_company_part()
+        if seed == "na" then note_probe("ledger", "fingerprint_seed:unavailable") end
+        if company == "na" then note_probe("ledger", "fingerprint_company:unavailable") end
+        note_probe("ledger", "token_inputs:"
             .. tostring(where)
-            .. " seed=" .. snapshot_hash(seed):sub(1, 8)
-            .. " company=" .. snapshot_hash(company):sub(1, 8))
+            .. " seed=" .. ledger_hash(seed):sub(1, 8)
+            .. " company=" .. ledger_hash(company):sub(1, 8))
     end
 end
 
-local function snapshot_fingerprint()
-    -- Key: participant | saveID ONLY (brief fix 2). Seed and company
-    -- are per-process/getter-dependent and proved unstable across a
-    -- cold restart (owner file 24897f73 never matched the fresh
-    -- process token despite saveid=c3ec matching): nothing
-    -- process-dependent may enter the key. The saveID is read
-    -- (never written) here so restore also keys right; only apply's
-    -- capture mints (saveid_ensure before capture). A half-written
-    -- ID keys as "none" (its own file, never another save's).
+-- Ledger key: participant | save ID ONLY (never seed or company; both are
+-- process-dependent and proved unstable across a cold restart). Read-only
+-- here: apply's normal work pass calls saveid_ensure first.
+LOG_STATE.ledger_token = function()
+    if LOG_STATE.ledger_token_cached then return LOG_STATE.ledger_token_cached end
     local id = saveid_memory
     if id == nil then
-        -- Fix #9: adopt a read-back ID only when the checksum confirms
-        -- it; a half-written ID keys as "none".
         local read_back, _complete, confirmed = saveid_read()
         if read_back ~= 0 and confirmed then id = read_back end
     end
     local idpart = id and string.format("%04x", id) or "none"
-    return snapshot_hash(participant_key() .. "|" .. idpart)
+    local token = ledger_hash(participant_key() .. "|" .. idpart)
+    LOG_STATE.ledger_token_cached = token
+    return token
 end
 
-local function snapshot_fp_levels()
-    -- Max-ever population per host level right now, read-only. A level
-    -- the game will not answer for is omitted (never invented as 0).
-    local out = {}
-    for i = 1, #SNAPSHOT_FP_LEVELS do
-        local lvl = SNAPSHOT_FP_LEVELS[i]
-        local ok, v = pcall(function()
-            return ts.Economy.GetMaxReachedPopulationCount(lvl) end)
-        if ok and type(v) == "number" then out[lvl] = v end
-    end
-    return out
+LOG_STATE.ledger_now = function()
+    local ok, t = pcall(function() return os.time() end)
+    if ok and type(t) == "number" then return t end
+    return 0
 end
 
-local function snapshot_fp_line(levels)
-    -- "fp=<level>=<count>,..." in emitted level order, deterministic.
-    local parts = {}
-    for i = 1, #SNAPSHOT_FP_LEVELS do
-        local lvl = SNAPSHOT_FP_LEVELS[i]
-        local v = levels[lvl]
-        if v ~= nil then parts[#parts + 1] = tostring(lvl) .. "=" .. tostring(v) end
-    end
-    return "fp=" .. table.concat(parts, ",")
+LOG_STATE.ledger_path = function(token)
+    return LOG_STATE.dir .. "/SBR_state_ledger_" .. participant_key()
+        .. "_" .. tostring(token) .. ".txt"
 end
 
-local function snapshot_fp_parse(line)
-    -- Inverse of snapshot_fp_line. Unknown or malformed entries drop out.
-    local out = {}
-    if type(line) ~= "string" then return out end
-    local body = line:match("^fp=(.*)$")
-    if not body then return out end
-    for pair in body:gmatch("[^,]+") do
-        local lvl, cnt = pair:match("^(%d+)=(%-?%d+)$")
-        if lvl then out[tonumber(lvl)] = tonumber(cnt) end
-    end
-    return out
+-- Owner of a GUID SBR is about to lock: the Enclave whose CONTENT_ITEMS
+-- hold it, otherwise "host". Emitted from the same fragments that build
+-- the hide sets (CONTENT_OWNERS). Never hand-picked.
+LOG_STATE.ledger_owner_of = function(g)
+    local o = CONTENT_OWNERS[g]
+    if o then return tostring(o) end
+    return "host"
 end
 
-local function snapshot_fp_shrunk(recorded, current)
-    -- True when any current max-ever count is lower than recorded: the
-    -- file belongs to a different save (max-ever only grows within one).
-    -- Cold-restart guard (brief 2026-12-15T010000): a level that reads
-    -- 0 or is absent on a just-loaded pass is NOT trusted as "shrank"
-    -- when the file's token already matches this save: saveid, seed
-    -- and company all feed the token; a different save cannot collide
-    -- into it. The caller defers on shrink (never consuming the
-    -- departure as snapshot=none while this save's file exists) and
-    -- logs snapshot_rejected:<reason> for every rejection.
-    for lvl, cnt in pairs(recorded) do
-        local now = current[lvl]
-        if now ~= nil and now < cnt then return true end
-    end
-    return false
-end
-
--- Cold-restart deferral verdict lives in RESTORE_LUA only (its sole
--- caller): sbr.lua is at Lua's 200-main-local limit, and one
--- more top-level helper there breaks chunk load. See
--- snapshot_defer_verdict in the restore body.
-
-local function snapshot_file_for(key, token)
-    return LOG_STATE.dir .. "/SBR_state_snapshot_" .. tostring(key) .. "_" .. tostring(token) .. ".txt"
-end
-
-local SNAPSHOT_INDEX = LOG_STATE.state_path("snapshot_index")
-
-local function snapshot_list(key)
-    -- (defined early; reads the index file -- see SNAPSHOT_LUA_HELPERS_LATE
-    -- spliced after the log block for the cap and re-hide passes)
-    -- Every snapshot file for this participant (any fingerprint), with
-    -- its header time, for the oldest-first cap. Anno Lua has no
-    -- directory listing and io.popen is nil in game, so the writer
-    -- keeps an index file (one fingerprint token per line, newest last)
-    -- and this reads that. Lines whose files vanished drop out.
-    local out = {}
-    local ikey = tostring(key)
-    local f = io_open_any(SNAPSHOT_INDEX, "r")
-    if not f then return out end
-    local data = f:read("*a") f:close()
-    if type(data) ~= "string" then return out end
-    for line in data:gmatch("[^\r\n]+") do
-        local k, token = line:match("^(.-)|([^|]*)|?.*$")
-        if k == ikey and token and token ~= "" then
-            local path = snapshot_file_for(ikey, token)
-            if marker_exists(path) then
-                local at = 0
-                local head = io_read_head(path)
-                if head then at = tonumber(head:match("|(%-?%d+)|")) or 0 end
-                out[#out + 1] = { path = path, at = at, token = token }
-            end
-        end
-    end
-    table.sort(out, function(a, b) return a.at < b.at end)
-    return out
-end
-
-local function snapshot_index_add(key, token)
-    -- Append this capture's token to the index (newest last), stamped
-    -- with last-touched time (fix #5): lines are "key|token|touched".
-    -- Old two-field lines read touched=0. Deduped so a recapture of
-    -- the same save refreshes its position and timestamp.
-    local ikey = tostring(key)
-    local _nok, now = pcall(function() return os.time() end)
-    if not _nok or type(now) ~= "number" then now = 0 end
+LOG_STATE.ledger_remove = function(path)
     if LOG_STATE.no_write then return end
-    local kept = {}
-    local seen = {}
-    local f = io_open_any(SNAPSHOT_INDEX, "r")
-    if f then
-        local data = f:read("*a") f:close()
-        if type(data) == "string" then
-            for line in data:gmatch("[^\r\n]+") do
-                local k, tk = line:match("^(.-)|([^|]*)|?.*$")
-                local id = (k or "") .. "|" .. (tk or "")
-                if k == ikey and tk ~= token and not seen[id] then
-                    seen[id] = true
-                    kept[#kept + 1] = line
-                end
+    if not marker_exists(path) then return end
+    local ok, err = pcall(function()
+        local rok, rerr = os.remove(write_path(path))
+        if not rok then error(tostring(rerr or "remove failed")) end
+    end)
+    if ok then return end
+    note_probe(path, "ledger_remove:" .. tostring(err))
+    pcall(function()
+        local out = io.open(write_path(path), "w")
+        if out then out:write("v0|invalidated|0\n") out:close() end
+    end)
+end
+
+LOG_STATE.ledger_archive_garbage = function(path)
+    pcall(function()
+        local stale = path:gsub("%.txt$", ".stale.txt")
+        if stale == path then return end
+        pcall(function() os.remove(stale) end)
+        if not portable_replace(path, stale) then
+            local out = io.open(write_path(path), "w")
+            if out then out:write("v0|invalidated|0\n") out:close() end
+        end
+    end)
+end
+
+-- Read this save's ledger. Returns (ledger, path) where ledger is
+-- { file, at, tries, entries = { {guid,owner,at,state}, ... } } or nil when
+-- no usable ledger exists. A corrupt file is archived (.stale.txt) and
+-- logged note=ledger_corrupt; a token mismatch is never adopted.
+LOG_STATE.ledger_read = function(token)
+    local path = LOG_STATE.ledger_path(token)
+    if not marker_exists(path) then
+        LOG_STATE.ledger_lines = 0
+        return nil, path
+    end
+    local f, actual = io_open_any(path, "r")
+    if not f then LOG_STATE.ledger_lines = 0 return nil, path end
+    path = actual
+    local rok, data = pcall(function() return f:read("*a") end)
+    pcall(function() f:close() end)
+    if not (rok and type(data) == "string") then return nil, path end
+    local lines = {}
+    for line in data:gmatch("[^\r\n]+") do lines[#lines + 1] = line end
+    local head = lines[1] or ""
+    local part, at, count, tries, tok = head:match(
+        "^v1|([^|]*)|(%-?%d+)|(%-?%d+)|(%-?%d+)|([^|]*)$")
+    if not part then
+        note_probe(path, "ledger_corrupt:header")
+        LOG_STATE.ledger_archive_garbage(path)
+        LOG_STATE.ledger_lines = 0
+        return nil, path
+    end
+    if part ~= participant_key() then
+        note_probe(path, "ledger_corrupt:participant")
+        LOG_STATE.ledger_archive_garbage(path)
+        LOG_STATE.ledger_lines = 0
+        return nil, path
+    end
+    if tostring(tok) ~= tostring(token) then
+        note_probe(path, "ledger_rejected:token_mismatch file=" .. tostring(tok)
+            .. " now=" .. tostring(token))
+        LOG_STATE.ledger_lines = 0
+        return nil, path
+    end
+    local entries = {}
+    local corrupt = nil
+    local sumline = data:match("\nsum=([0-9a-f]+)%s*$")
+    for i = 2, #lines do
+        local line = lines[i]
+        if not line:find("^sum=", 1, false) then
+            local g, owner, taken, state = line:match(
+                "^(%d+)|([^|]+)|(%-?%d+)|([tp])$")
+            if not g then
+                corrupt = corrupt or ("body:" .. tostring(i))
+            else
+                entries[#entries + 1] = {
+                    guid = tonumber(g), owner = owner,
+                    at = tonumber(taken) or 0, state = state,
+                }
             end
         end
     end
-    kept[#kept + 1] = ikey .. "|" .. token .. "|" .. tostring(now)
-    -- Brief fix 1: index through the portable replace (temp + rename,
-    -- remove-target retry, direct write last resort). Housekeeping:
-    -- a failure here is note= only (HARD RULE), never fail=.
-    local body = table.concat(kept, "\n") .. "\n"
-    local tmp = SNAPSHOT_INDEX .. ".tmp"
+    local declared = tonumber(count)
+    if declared and #entries ~= declared then
+        corrupt = corrupt or ("count:" .. tostring(declared) .. "~" .. tostring(#entries))
+    end
+    if sumline then
+        local body = data:match("^(.*)\nsum=[0-9a-f]+%s*$")
+        if body and ledger_hash(body .. "\n") ~= sumline then
+            corrupt = corrupt or "checksum"
+        end
+    end
+    if corrupt then
+        note_probe(path, "ledger_corrupt:" .. corrupt)
+        LOG_STATE.ledger_archive_garbage(path)
+        LOG_STATE.ledger_lines = 0
+        return nil, path
+    end
+    LOG_STATE.ledger_lines = #entries
+    return { file = path, at = tonumber(at) or 0, tries = tonumber(tries) or 0,
+        entries = entries }, path
+end
+
+-- Atomic ledger write (temp + portable replace; Windows-safe). An empty
+-- entry list removes the file (nothing left to remember). Returns
+-- (true) or (false, err); failures are housekeeping note= only.
+LOG_STATE.ledger_write = function(token, entries, tries)
+    local path = LOG_STATE.ledger_path(token)
+    if #entries == 0 then
+        LOG_STATE.ledger_remove(path)
+        LOG_STATE.ledger_lines = 0
+        return true
+    end
+    if LOG_STATE.no_write then
+        LOG_STATE.ledger_lines = #entries
+        return false, "no_write_latched"
+    end
+    local now = LOG_STATE.ledger_now()
+    local lines = {
+        "v1|" .. participant_key() .. "|" .. tostring(now) .. "|"
+            .. tostring(#entries) .. "|" .. tostring(tries or 0) .. "|"
+            .. tostring(token),
+    }
+    for i = 1, #entries do
+        local e = entries[i]
+        lines[#lines + 1] = tostring(e.guid) .. "|" .. tostring(e.owner)
+            .. "|" .. tostring(e.at or 0) .. "|" .. tostring(e.state or "t")
+    end
+    local body = table.concat(lines, "\n") .. "\n"
+    local full = body .. "sum=" .. ledger_hash(body) .. "\n"
+    path = write_path(path)
+    local tmp = path .. ".tmp"
     local ok, err = pcall(function()
         local out = io.open(tmp, "w")
-        if not out then error("cannot open index temp") end
-        out:write(body)
+        if not out then error("cannot open temp for write") end
+        out:write(full)
         out:close()
-        if portable_replace(tmp, SNAPSHOT_INDEX) then return end
-        local direct = io.open(SNAPSHOT_INDEX, "w")
-        if not direct then error("cannot open index for write") end
-        direct:write(body)
+        if portable_replace(tmp, path) then return end
+        local direct = io.open(path, "w")
+        if not direct then error("cannot open path for write") end
+        direct:write(full)
         direct:close()
         pcall(function() os.remove(tmp) end)
     end)
-    if not ok then note_probe(SNAPSHOT_INDEX, "snapshot_index:" .. tostring(err)) end
+    if not ok then
+        pcall(function() os.remove(tmp) end)
+        return false, err
+    end
+    LOG_STATE.ledger_lines = #entries
+    return true
 end
 
--- (SNAPSHOT_LUA_HELPERS_LATE follows: re-hide pass spliced after LOG_LUA so
--- marker_now/note_fail/marker_exists are already declared. Only apply
--- defines REHIDE_WATCH non-empty; restore/creative emit an empty list.)
+LOG_STATE.ledger_stats = { taken = 0, returned = 0 }
+
 -- ---------------------------------------------------------------------------
 -- Runtime log and file helpers (flat final public layout, Aveline 2026-12-16).
 --   logs/SBR.log            main log: append-only, no cap, no rotation, never
@@ -1893,7 +2186,7 @@ local KNOWN_SESSIONS = {
 -- emit time; SESSION_COUNT is the number of real sessions in the build.
 local BUILD = "0.1.0"
 local SESSION_COUNT = 3
-local REGISTRY_HASH = "42acde45"
+local REGISTRY_HASH = "61a79ecd"
 
 -- fails/note_fail and marker_exists moved up into the snapshot helpers
 -- (before LOG_LUA); see SNAPSHOT_LUA_HELPERS. Do not redeclare them here.
@@ -2398,6 +2691,12 @@ local function gate_log(sid, branch, via, marker, items, okc, extra)
             parts[#parts + 1] = extra[i]
         end
     end
+    -- SBR-30: every branch line carries the pass's ledger counters and
+    -- the ledger's line count after the pass (defaults 0 when untouched).
+    local _lstats = LOG_STATE.ledger_stats or {}
+    parts[#parts + 1] = "ledger_taken=" .. tostring(_lstats.taken or 0)
+    parts[#parts + 1] = "ledger_returned=" .. tostring(_lstats.returned or 0)
+    parts[#parts + 1] = "ledger_lines=" .. tostring(LOG_STATE.ledger_lines or 0)
     local shown = 0
     for i = 1, #fails do
         if fails[i] and fails[i][1] ~= nil then
@@ -2427,416 +2726,6 @@ local function gate_log(sid, branch, via, marker, items, okc, extra)
     -- Only remember the line once it was actually appended, so a failed append
     -- cannot suppress the next report.
     if wrote and now then log_state_write(now, key) end
-end
-
--- ---------------------------------------------------------------------------
--- Entry snapshot. Written by sbr (normal mode only) before this entry's
--- first relock, read by sbr_restore on departure. It records every restore
--- ITEMS GUID that read unlocked on entry, so departure can hand back exactly
--- what the player had instead of re-registering completed one-shot triggers
--- (which never refire). File: logs/SBR_state_snapshot_<participant>_<fingerprint>.txt
--- (one per save; no count cap, removed only after verification or proven stale) --
--- header "v1|participant|registry|session|time|count|fingerprint", then
--- "tries=", then "fp=<level>=<count>,..." (max-ever per host level at
--- capture), then GUIDs the same way.
--- The header pattern and both header writers are generated in emit.py from
--- one field list (SNAPSHOT_HEADER_FIELDS), so reader and writer cannot drift.
--- A stale copy is archived next to it as .stale.txt (one copy kept); a
--- fingerprint mismatch is never archived, deleted or overwritten.
--- ---------------------------------------------------------------------------
-local function snapshot_dir()
-    return LOG_STATE.dir
-end
-
-local function snapshot_file(key)
-    -- Tokenless fallback path, flat new-layout spelling. Live snapshots always
-    -- use snapshot_file_for (SBR_state_snapshot_<participant>_<fingerprint>.txt).
-    return LOG_STATE.dir .. "/SBR_state_snapshot_" .. tostring(key) .. "_legacy.txt"
-end
-
--- The pattern is emitted from SNAPSHOT_HEADER_FIELDS in emit.py: it matches
--- exactly the header both writers below produce.
-local SNAPSHOT_HEADER_PATTERN = "^v1|([^|\r\n]*)|([^|\r\n]*)|([^|\r\n]*)|(%-?%d+)|(%-?%d+)|([^|\r\n]*)%s*\n?"
-local SNAPSHOT_STALE_SUFFIX = ".stale"
-
--- Atomic snapshot write (fix #14 + brief 2026-12-14T234500 fix 1):
--- body to <path>.tmp, portable-replace into place (Windows rename
--- refuses to overwrite: rename, else remove target + rename again,
--- else write path directly as a last resort; always remove the temp).
--- A crash mid-write leaves the old file intact; a torn temp is
--- ignored. `body` is the full file text (header..checksum line).
-local function snapshot_write_atomic(path, body)
-    if LOG_STATE.no_write then return false, "no_write_latched" end
-    path = write_path(path)
-    local tmp = path .. ".tmp"
-    local ok, err = pcall(function()
-        local out = io.open(tmp, "w")
-        if not out then error("cannot open temp for write") end
-        out:write(body)
-        out:close()
-        if portable_replace(tmp, path) then return end
-        -- Last resort (brief fix 1): write path directly.
-        local direct = io.open(path, "w")
-        if not direct then error("cannot open path for write") end
-        direct:write(body)
-        direct:close()
-        pcall(function() os.remove(tmp) end)
-    end)
-    if not ok then
-        pcall(function() os.remove(tmp) end)
-        return false, err
-    end
-    return true
-end
-
--- Trailing checksum line (fix #14): "sum=<hash>\n" over everything
--- before it. Hash reuse: the same FNV-1a mix as the fingerprint.
-local function snapshot_checksum(body)
-    return snapshot_hash(body)
-end
-
-local function snapshot_read(key, token)
-    -- `token` selects this save's file. With no token (legacy callers and
-    -- the tries rewrite of an already-located file) the bare name is
-    -- tried; a fingerprinted file is found through its header field.
-    -- A file for this participant that does not match the current
-    -- token is NEVER adopted (owner ruling 2026-12-15: old-token
-    -- files stay untouched); it is logged as token_mismatch instead.
-    local path = token and snapshot_file_for(key, token) or snapshot_file(key)
-    if not marker_exists(path) and token then
-        -- Fall back to scanning this participant's files for the header
-        -- fingerprint, so a renamed or retimestamped file still matches.
-        for _, entry in ipairs(snapshot_list(key)) do
-            local head = io_read_head(entry.path)
-            -- head has no newline with *l; take the last field.
-            local last = head and head:match(".*|([^|]*)$")
-            if last == tostring(token) then path = entry.path break end
-        end
-    end
-    if not marker_exists(path) then
-        if token then
-            local _any = snapshot_list(key)
-            if #_any > 0 then
-                note_probe("snapshot",
-                    "snapshot_rejected:token_mismatch file=" .. tostring(_any[1].token or "?")
-                    .. " now=" .. tostring(token))
-            end
-        end
-        return nil
-    end
-    local f, actual = io_open_any(path, "r")
-    if not f then return nil end
-    path = actual
-    local rok, data = pcall(function() return f:read("*a") end)
-    pcall(function() f:close() end)
-    if not (rok and type(data) == "string") then return nil end
-    local part, reg, sess, at, count, token = data:match(SNAPSHOT_HEADER_PATTERN)
-    if not part or part ~= tostring(key) then return nil end
-    if token and token ~= "" and tostring(token) ~= snapshot_fingerprint() then
-        -- Another save's file that happens to share this path: never
-        -- use it, never delete it; log the mismatch.
-        note_probe("snapshot",
-            "snapshot_rejected:token_mismatch file=" .. tostring(token)
-            .. " now=" .. tostring(snapshot_fingerprint()))
-        return nil
-    end
-    local lines = {}
-    for line in data:gmatch("[^\r\n]+") do lines[#lines + 1] = line end
-    local guids = {}
-    local seen = {}
-    -- Line 1 header, line 2 tries=, line 3 fp= (when present), then GUIDs.
-    local body_at = 3
-    local fp_line = nil
-    if lines[3] and lines[3]:find("^fp=", 1, false) then
-        fp_line = lines[3]
-        body_at = 4
-    end
-    for i = body_at, #lines do
-        local tok = lines[i]
-        if tok:match("^%d+$") and not seen[tok] then
-            seen[tok] = true
-            guids[#guids + 1] = tonumber(tok)
-        end
-    end
-    local tries = tonumber(data:match("\ntries=(%d+)")) or 0
-    local pending = data:find("\npending=1", 1, true) ~= nil
-    -- Earned-inside GUIDs ride as one trailing line (brief 100000 Part B):
-    -- "earned_inside=<g>,<g>,..." after the recorded GUIDs. Absent = none.
-    local earned = {}
-    local eline = data:match("\nearned_inside=([^\r\n]*)")
-    if eline then
-        for tok in eline:gmatch("%d+") do earned[#earned + 1] = tonumber(tok) end
-    end
-    -- Fix #14 validation: count vs body, and the trailing checksum.
-    -- A damaged file is corrupt: note=snapshot_corrupt, archive it,
-    -- and the caller falls back (fallback= tells the truth).
-    local declared = tonumber(count)
-    local corrupt = nil
-    if declared and #guids ~= declared then
-        corrupt = "count:" .. tostring(declared) .. "~" .. tostring(#guids)
-    end
-    local sumline = data:match("\nsum=([0-9a-f]+)%s*$")
-    if sumline then
-        local body = data:match("^(.*)\nsum=[0-9a-f]+%s*$")
-        if body and snapshot_checksum(body .. "\n") ~= sumline then
-            corrupt = corrupt or "checksum"
-        end
-    end
-    if corrupt then
-        note_probe(path, "snapshot_corrupt:" .. corrupt)
-        pcall(function()
-            local stale = path:gsub("%.txt$", SNAPSHOT_STALE_SUFFIX .. ".txt")
-            if stale ~= path then
-                -- Archive (brief fix 1): remove the old .stale.txt
-                -- before renaming onto it (Windows rename refuses).
-                pcall(function() os.remove(stale) end)
-                portable_replace(path, stale)
-            end
-        end)
-        return nil
-    end
-    return { file = path, registry = reg, session = sess, at = tonumber(at) or 0,
-        fingerprint = token, fp = snapshot_fp_parse(fp_line),
-        pending = pending,
-        guids = guids, earned = earned, tries = tries }
-end
-
--- Move the live snapshot to its stale archive: logs/SBR_state_snapshot_<p>_<hash>.stale.txt
--- (or the fingerprinted twin), replacing the one previous stale copy. Used
--- only when the sentinel state proves the hide set is not applied, so the
--- recorded unlocks belong to a different context (another save or an
--- aborted trip). Never called on a snapshot the current entry still owns,
--- and never on a fingerprint-mismatching file (restore guards that).
-local function snapshot_archive_stale(key, token)
-    local path = token and snapshot_file_for(key, token) or snapshot_file(key)
-    if not marker_exists(path) then return end
-    local ok, err = pcall(function()
-        local stale = path:gsub("%.txt$", SNAPSHOT_STALE_SUFFIX .. ".txt")
-        if stale == path then error("stale path unchanged") end
-        -- Brief fix 1: remove the old .stale.txt before renaming onto
-        -- it (Windows os.rename refuses to overwrite), then the
-        -- portable replace (second rename attempt after remove).
-        pcall(function() os.remove(stale) end)
-        if not portable_replace(path, stale) then error("rename failed") end
-    end)
-    if not ok then note_probe(path, "snapshot_archive:" .. tostring(err)) end
-end
-
-local function snapshot_header_line(key, reg, sess, at, count, token)
-    -- One writer for every header: the fields are exactly the ones
-    -- SNAPSHOT_HEADER_FIELDS names in emit.py, joined the same way.
-    return "v1|" .. tostring(key) .. "|" .. tostring(reg) .. "|"
-        .. tostring(sess) .. "|" .. tostring(at) .. "|" .. tostring(count)
-        .. "|" .. tostring(token or "") .. "\n"
-end
-
--- Body builder shared by every writer (fix #14): header, tries, fp,
--- GUIDs, earned_inside, pending, then the trailing sum= checksum line.
--- Writers go through snapshot_write_atomic (temp + rename).
-local function snapshot_body(key, reg, sess, at, token, tries, fp, guids, earned, pending)
-    local lines = {}
-    lines[#lines + 1] = snapshot_header_line(key, reg, sess, at, #guids, token):gsub("\n$", "")
-    lines[#lines + 1] = "tries=" .. tostring(tries or 0)
-    lines[#lines + 1] = snapshot_fp_line(fp or snapshot_fp_levels())
-    for i = 1, #guids do lines[#lines + 1] = tostring(guids[i]) end
-    if earned and #earned > 0 then
-        lines[#lines + 1] = "earned_inside=" .. table.concat(earned, ",")
-    end
-    if pending then lines[#lines + 1] = "pending=1" end
-    local body = table.concat(lines, "\n") .. "\n"
-    return body .. "sum=" .. snapshot_checksum(body) .. "\n"
-end
-
-local function snapshot_write(key, sess, guids)
-    LOG_STATE.token_note("capture")
-    local token = snapshot_fingerprint()
-    local path = snapshot_file_for(key, token)
-    local now = marker_now() or 0
-    local body = snapshot_body(key, REGISTRY_HASH, sess, now, token, 0,
-        snapshot_fp_levels(), guids, nil, false)
-    local ok, err = snapshot_write_atomic(path, body)
-    if not ok then note_probe(path, "snapshot_write:" .. tostring(err)) end
-    if ok then
-        snapshot_index_add(key, token)
-        -- snapshot_enforce_cap is defined in the late helpers (after
-        -- LOG_LUA), so the caller (apply body) runs it. See APPLY_LUA.
-    end
-    return ok
-end
-
-local function snapshot_remove(key, token)
-    if LOG_STATE.no_write then return end
-    local path = token and snapshot_file_for(key, token) or snapshot_file(key)
-    if not marker_exists(path) then return end
-    local ok, err = pcall(function()
-        local rok, rerr = os.remove(write_path(path))
-        if not rok then error(tostring(rerr or "remove failed")) end
-    end)
-    if ok then return end
-    note_probe(path, "snapshot_remove:" .. tostring(err))
-    -- Invalidate in place so a stale file never replays twice.
-    pcall(function()
-        local out = io.open(write_path(path), "w")
-        if out then out:write("v0|invalidated|0\n") out:close() end
-    end)
-end
-
--- Pending-write latch (fix #3): after restore writes unlocks, the
--- snapshot file gains "pending=1". The restore marker is written only
--- on a LATER pass that reads every written GUID back unlocked (the
--- verify pass). The flag lives in the file, so it survives a reload:
--- a save taken while writes are in flight keeps pending=1, the marker
--- stays absent, and the next arrival retries instead of latching a
--- lost unlock for hours.
-local function snapshot_set_pending(key, pending)
-    local snap = snapshot_read(key, snapshot_fingerprint())
-    if not snap then return end
-    local path = snap.file or snapshot_file_for(key, snapshot_fingerprint())
-    local now = marker_now() or snap.at or 0
-    local body = snapshot_body(key, snap.registry, snap.session, now,
-        snap.fingerprint, snap.tries or 0, snap.fp or {}, snap.guids,
-        snap.earned, pending)
-    local ok, err = snapshot_write_atomic(path, body)
-    if not ok then note_probe(path, "snapshot_pending:" .. tostring(err)) end
-end
-
-local function snapshot_write_tries(key, tries)
-    -- Rewrite the header's tries counter in place, GUIDs untouched, so the
-    -- verify budget survives a reload. A missing file is a no-op. The
-    -- fingerprint line rides along untouched in its recorded form.
-    local path = snapshot_file_for(key, snapshot_fingerprint())
-    local snap = snapshot_read(key, snapshot_fingerprint())
-    if not snap then return end
-    path = snap.file or path
-    local now = marker_now() or snap.at or 0
-    local body = snapshot_body(key, snap.registry, snap.session, now,
-        snap.fingerprint, tries, snap.fp or {}, snap.guids, snap.earned,
-        snap.pending)
-    local ok, err = snapshot_write_atomic(path, body)
-    if not ok then note_probe(path, "snapshot_tries:" .. tostring(err)) end
-end
-
-local function snapshot_append_earned(key, guids)
-    -- Append earned_inside GUIDs (unlocked by game triggers during the
-    -- stay, found by the re-hide/full-relock passes) to this save's
-    -- snapshot, deduped against the recorded set. Rewrite-in-place like
-    -- snapshot_write_tries: header fields and fp line ride along in
-    -- recorded form. No snapshot yet: nothing to append to (the entry
-    -- capture owns creation); a missing file is a no-op.
-    if not guids or #guids == 0 then return end
-    local snap = snapshot_read(key, snapshot_fingerprint())
-    if not snap then return end
-    local seen = {}
-    for i = 1, #snap.guids do seen[snap.guids[i]] = true end
-    local merged = { (table.unpack or unpack)(snap.earned or {}) }
-    for i = 1, #merged do seen[merged[i]] = true end
-    local added = 0
-    for i = 1, #guids do
-        if not seen[guids[i]] then
-            seen[guids[i]] = true
-            merged[#merged + 1] = guids[i]
-            added = added + 1
-        end
-    end
-    if added == 0 then return end
-    local path = snap.file or snapshot_file_for(key, snapshot_fingerprint())
-    local now = marker_now() or snap.at or 0
-    local body = snapshot_body(key, snap.registry, snap.session, now,
-        snap.fingerprint, snap.tries or 0, snap.fp or {}, snap.guids,
-        merged, snap.pending)
-    local ok, err = snapshot_write_atomic(path, body)
-    if not ok then note_probe(path, "snapshot_earned:" .. tostring(err)) end
-end
-
-local function snapshot_guids(items)
-    local got = {}
-    for i = 1, #items do
-        local ok, v = pcall(function() return ts.Unlock.GetIsUnlocked(items[i]) end)
-        if ok and (v == true or v == 1) then got[#got + 1] = items[i] end
-    end
-    return got
-end
-
--- Next-pass verification (cleanup brief 170000 §2). Runs on the next
--- apply, or the next restore arrival, whichever comes first -- never
--- in the pass that wrote the unlocks. Reads recorded + earned_inside
--- back: all true -> delete the file, return verified count. Else retry
--- the missing (read-before-write) up to 3 arrivals, keep the file, and
--- return (verified, missing_count, up to 10 names). Never/content are
--- the caller's lookups, passed in as predicates via `skip(g)`.
-local function snapshot_verify_pass(key, skip)
-    local snap = snapshot_read(key, snapshot_fingerprint())
-    if not snap then return 0, 0, {} end
-    local replay = {}
-    for i = 1, #snap.guids do replay[#replay + 1] = snap.guids[i] end
-    for i = 1, #(snap.earned or {}) do replay[#replay + 1] = snap.earned[i] end
-    local verified, still = 0, {}
-    for i = 1, #replay do
-        local g = replay[i]
-        if not (skip and skip(g)) then
-            local ok, v = pcall(function() return ts.Unlock.GetIsUnlocked(g) end)
-            if ok and (v == true or v == 1) then verified = verified + 1
-            else still[#still + 1] = g end
-        end
-    end
-    if #still == 0 then
-        -- Fix #3: every written GUID reads back unlocked on this later
-        -- pass. Clear pending first (the file is rewritten), then the
-        -- caller may latch the restore marker; delete the snapshot.
-        snapshot_set_pending(key, false)
-        snapshot_remove(key, snap.fingerprint)
-        return verified, 0, {}
-    end
-    local tries = snap.tries or 0
-    if tries < 3 then
-        for i = 1, #still do
-            local ok, err = unlock_if_locked(still[i])
-            if not ok then note_fail(still[i], "verify_retry:" .. tostring(err)) end
-        end
-        snapshot_write_tries(key, tries + 1)
-    end
-    local names = {}
-    for i = 1, math.min(#still, 10) do names[#names + 1] = tostring(still[i]) end
-    return verified, #still, names
-end
-
--- Registry-compare verdict for a read snapshot (edge #6):
---   "current"  same build: replay as designed.
---   "changed"  build changed but the save-ID fingerprint matched (the
---              token already embeds participant|saveID|seed|company):
---              still this save's record -- replay only GUIDs present
---              in the current ITEMS, log note=registry_changed.
---   "foreign"  the fingerprint itself mismatched (different save):
---              snapshot_read already refused it (nil). Kept here for
---              the session-field mismatch case below.
-local function snapshot_registry_verdict(snap)
-    if not snap then return "foreign" end
-    if snap.registry ~= REGISTRY_HASH then return "changed" end
-    return "current"
-end
-
-local function snapshot_state()
-    -- "none" with no usable snapshot for THIS save's fingerprint,
-    -- "exists" with a parseable one. Never reads lock state: this is the
-    -- cheap probe that decides capture vs skip. Another save's file is
-    -- invisible here (different name, different token) and untouched.
-    local key = participant_key()
-    LOG_STATE.token_note("lookup")
-    local token = snapshot_fingerprint()
-    local snap = snapshot_read(key, token)
-    if snap then return "exists", snap end
-    return "none", nil
-end
-
-local function snapshot_foreign_exists(key)
-    -- True when a snapshot file for this participant exists that is NOT
-    -- this save's: another save quit inside an Enclave and its file was
-    -- kept. Used only to decide archive-vs-keep in apply; never deletes.
-    local mine = snapshot_file_for(key, snapshot_fingerprint())
-    for _, entry in ipairs(snapshot_list(key)) do
-        if entry.path ~= mine then return true end
-    end
-    return false
 end
 
 local function session_guid()
@@ -2947,17 +2836,9 @@ end
 LOG_STATE.migrate_old()
 startup_log()
 LOG_STATE.native_probe()
-local function snapshot_enforce_cap(key)
-    -- Count cap removed (brief 2026-12-15T000000 amendment): a snapshot is
-    -- removed only after it is verified (snapshot_verify_pass) or when it is
-    -- proven stale (snapshot_archive_stale). Nothing is evicted by count or
-    -- by mere header age; every save keeps its own small record.
-    return 0
-end
-
--- Watch list for SBR-21 re-hide (see APPLY_LUA): hide-set GUIDs a third
--- party trigger can unlock, generated offline in plan_emission. Read
--- first, right after a write never. Empty means no re-hide pass.
+-- Watch list for SBR-21 re-hide: hide-set GUIDs a third party trigger can
+-- unlock, generated offline in plan_emission. Read first, right after a
+-- write never. Empty means no re-hide pass.
 local REHIDE_WATCH = { 403, 406, 625, 632, 736, 742, 2015, 2280, 3700, 4797, 5405, 6086, 6121, 7286, 7305, 7427, 24792, 24793, 24798, 24801, 25003, 25005, 25006, 25009, 25019, 25020, 25064, 25126, 25128, 25350, 25508, 100415, 100519, 100586, 101254, 101255, 101274, 101275, 101276, 101284, 101285, 101286, 101311, 102282, 102283, 102284, 110935, 114141, 114445, 118736, 118938, 118940, 120286, 120287, 120288, 120289, 120290, 127050, 132765, 132770, 132780, 132781, 132782, 133004, 133030, 133031, 133496, 134614, 137596, 137607, 137608, 137609, 249947, 269602, 500013, 601326, 601445, 601470, 601882, 601883, 601884, 601886, 601888, 601889, 601890, 601891, 1010333, 1010339, 1010343, 1010344, 1010345, 1010346, 1010347, 1010462, 1010463, 1010464, 1010470, 1010471, 1010489, 1010492, 1010516, 1010522, 1010523, 1010524, 1010525, 1742004391 }
 local REHIDE_INTERVAL = 10
 local REHIDE_FULL_INTERVAL = 60
@@ -2967,11 +2848,6 @@ local function rehide_stamp()
 end
 
 local function rehide_due(path, interval)
-    -- Elapsed check via the stamp file at `path` (last run's wall
-    -- clock): due when no stamp exists or at least `interval` seconds
-    -- passed since it. Anchored to the last run, not a wall bucket, so
-    -- a pass entering at any second still runs once promptly and then
-    -- at most every `interval`. No clock: due.
     local now = marker_now()
     if not now then return true end
     local f = io_open_any(path, "r")
@@ -2993,46 +2869,177 @@ local function rehide_due(path, interval)
     return true
 end
 
--- SBR's own unlock grants this pass, for the earned-inside guard (Part B):
--- an item SBR itself unlocked in the same pass, or the pass before, must
--- never be recorded as earned. Net writes land late, so a grant from the
--- previous pass can still read unlocked now. Set by apply before grants;
--- rotated each pass.
+-- SBR's own unlock grants this pass, for the record guard: an item SBR
+-- itself unlocked in the same pass, or the pass before, must never be
+-- written into the ledger as taken. Net writes land late, so a grant from
+-- the previous pass can still read unlocked now.
 local sbr_granted_now = {}
 local sbr_granted_prev = {}
 
-local function rehide_pass(hide_items)
-    -- SBR-21 + Part B: relock watch-list items a third-party trigger
-    -- unlocked while the player sits inside the Enclave. Full hide-set
-    -- relock at most every 60 s; watch items every 10 s. Read BEFORE
-    -- write in each pass. Every hide-set item found unlocked is a
-    -- genuine earn (a game trigger fired during the stay): append it
-    -- to this save's snapshot as earned_inside, then relock it so it
-    -- stays hidden inside. Restore replays recorded + earned_inside.
-    -- Guard: never record an item SBR itself granted this pass or the
-    -- pass before (late Net writes), and never NEVER_UNLOCK/CONTENT.
-    if not hide_items then return 0 end
-    local n = 0
-    local earned = {}
-    local function relock_if_unlocked(g)
-        local ok, v = pcall(function() return ts.Unlock.GetIsUnlocked(g) end)
-        if ok and (v == true or v == 1) then
-            if not sbr_granted_now[g] and not sbr_granted_prev[g]
-                    and not NEVER_UNLOCK_LOOKUP[g]
-                    and not CONTENT_LOOKUP[g] then
-                earned[#earned + 1] = g
-            end
-            local wok, werr = pcall(ts.Unlock.SetRelockNet, g)
-            if wok then n = n + 1 else note_fail(g, "rehide:" .. tostring(werr)) end
+-- Append unlocked GUIDs to this save's ledger, deduped against every line
+-- already present (any owner or state), and write the file once. Owner is
+-- resolved per GUID (Enclave ID or "host"). Never adds a never_unlock GUID.
+LOG_STATE.ledger_add = function(unlocked_guids)
+    if not unlocked_guids or #unlocked_guids == 0 then return 0 end
+    local token = LOG_STATE.ledger_token()
+    local led = LOG_STATE.ledger_read(token)
+    local entries = led and led.entries or {}
+    local seen = {}
+    for i = 1, #entries do seen[entries[i].guid] = true end
+    local now = LOG_STATE.ledger_now()
+    local added = 0
+    for i = 1, #unlocked_guids do
+        local g = unlocked_guids[i]
+        if not seen[g] and not (NEVER_UNLOCK_LOOKUP and NEVER_UNLOCK_LOOKUP[g]) then
+            seen[g] = true
+            entries[#entries + 1] = {
+                guid = g, owner = LOG_STATE.ledger_owner_of(g),
+                at = now, state = "t",
+            }
+            added = added + 1
         end
     end
-    -- Fix #13 (leak window): a detected third-party unlock on the
-    -- 10 s watch pass relocks that item AND runs the full hide-set
-    -- pass at once, instead of waiting for the 60 s cadence. The
-    -- periodic cadence is unchanged otherwise. The full pass re-stamps
-    -- via rehide_due below so the next 60 s slot still bounds cost.
+    if added == 0 then return 0 end
+    local tries = led and led.tries or 0
+    local ok, err = LOG_STATE.ledger_write(token, entries, tries)
+    if not ok then note_probe(LOG_STATE.ledger_path(token),
+        "ledger_write:" .. tostring(err)) end
+    LOG_STATE.ledger_stats.taken =
+        (LOG_STATE.ledger_stats.taken or 0) + added
+    LOG_STATE.ledger_lines = #entries
+    return added
+end
+
+-- Read the state of each GUID SBR is about to relock; any GUID that reads
+-- unlocked (read call: ts.Unlock.GetIsUnlocked, the same call the old entry
+-- snapshot used) is added to the ledger BEFORE the caller locks anything.
+-- Never records the keep list (ALWAYS_LOOKUP), never_unlock chains, or an
+-- item SBR itself just granted. Returns the number of new lines written.
+LOG_STATE.ledger_take = function(guids)
+    if not guids or #guids == 0 then return 0 end
+    local unlocked = {}
+    for i = 1, #guids do
+        local g = guids[i]
+        if not (NEVER_UNLOCK_LOOKUP and NEVER_UNLOCK_LOOKUP[g])
+                and not (ALWAYS_LOOKUP and ALWAYS_LOOKUP[g])
+                and not sbr_granted_now[g] and not sbr_granted_prev[g] then
+            local ok, v = pcall(function() return ts.Unlock.GetIsUnlocked(g) end)
+            if ok and (v == true or v == 1) then
+                unlocked[#unlocked + 1] = g
+            end
+        end
+    end
+    if #unlocked == 0 then return 0 end
+    return LOG_STATE.ledger_add(unlocked)
+end
+
+-- Give back every ledger line owned by `owner` ("host" or an Enclave ID).
+-- An item that already reads unlocked needs no write and its line drops
+-- at once. A locked item gets SetUnlockNet and its line becomes pending
+-- (p) until a later pass reads it back unlocked (Net writes land late;
+-- this is the deferred retry the old snapshot verified with). Returns
+-- (returned_n, pending_n, lookup) where lookup marks the GUIDs handled.
+LOG_STATE.ledger_return = function(owner)
+    local want = tostring(owner)
+    local token = LOG_STATE.ledger_token()
+    local led = LOG_STATE.ledger_read(token)
+    if not led then
+        LOG_STATE.ledger_lines = 0
+        return 0, 0, {}, 0, 0
+    end
+    local entries = led.entries
+    local kept = {}
+    local returned, pending, fresh = 0, 0, 0
+    local lookup = {}
+    for i = 1, #entries do
+        local e = entries[i]
+        if tostring(e.owner) == want then
+            if e.state == "t" then fresh = fresh + 1 end
+            local ok, v = pcall(function() return ts.Unlock.GetIsUnlocked(e.guid) end)
+            if ok and (v == true or v == 1) then
+                returned = returned + 1
+                lookup[e.guid] = true
+            else
+                local wok, werr = pcall(ts.Unlock.SetUnlockNet, e.guid)
+                if wok then
+                    returned = returned + 1
+                    lookup[e.guid] = true
+                    e.state = "p"
+                    kept[#kept + 1] = e
+                    pending = pending + 1
+                else
+                    note_probe(e.guid, "dead_guid:" .. tostring(werr))
+                    returned = returned + 1
+                    lookup[e.guid] = true
+                end
+            end
+        else
+            kept[#kept + 1] = e
+        end
+    end
+    local tries = 0
+    if pending > 0 then
+        if fresh > 0 then tries = 1 else tries = (led.tries or 0) + 1 end
+    end
+    if returned > 0 then
+        local ok, err = LOG_STATE.ledger_write(token, kept, tries)
+        if not ok then note_probe(LOG_STATE.ledger_path(token),
+            "ledger_write:" .. tostring(err)) end
+    end
+    LOG_STATE.ledger_lines = #kept
+    LOG_STATE.ledger_stats.returned =
+        (LOG_STATE.ledger_stats.returned or 0) + returned
+    return returned, pending, lookup, tries, fresh
+end
+
+-- Cheap owner probe used by the host heartbeat guard: true when this
+-- save's ledger has any line owned by `owner`.
+LOG_STATE.ledger_has_owner = function(owner)
+    local token = LOG_STATE.ledger_token()
+    local led = LOG_STATE.ledger_read(token)
+    if not led then return false end
+    local want = tostring(owner)
+    for i = 1, #led.entries do
+        if tostring(led.entries[i].owner) == want then return true end
+    end
+    return false
+end
+
+local function rehide_pass(hide_items)
+    -- SBR-21 + SBR-30: relock watch-list items a third-party trigger
+    -- unlocked while the player sits inside the Enclave. Full hide-set
+    -- relock at most every 60 s; watch items every 10 s. Read BEFORE
+    -- write in each pass. Every item found unlocked is recorded in the
+    -- ledger first (written to disk before the relock) with its owner,
+    -- so the owning Enclave or host gets it back on arrival; then it is
+    -- relocked so it stays hidden inside. Guard: never record an item SBR
+    -- itself granted this pass or the pass before, never NEVER_UNLOCK.
+    if not hide_items then return 0 end
+    local n = 0
+    local function scan(list, acc)
+        for i = 1, #list do
+            local g = list[i]
+            local ok, v = pcall(function() return ts.Unlock.GetIsUnlocked(g) end)
+            if ok and (v == true or v == 1) then
+                if not sbr_granted_now[g] and not sbr_granted_prev[g]
+                        and not NEVER_UNLOCK_LOOKUP[g] then
+                    acc[#acc + 1] = g
+                end
+            end
+        end
+    end
+    local function relock_list(list)
+        for i = 1, #list do
+            local g = list[i]
+            local ok, err = pcall(ts.Unlock.SetRelockNet, g)
+            if ok then n = n + 1 else note_fail(g, "rehide:" .. tostring(err)) end
+        end
+    end
     local function full_pass()
-        for i = 1, #hide_items do relock_if_unlocked(hide_items[i]) end
+        local acc = {}
+        scan(hide_items, acc)
+        if #acc > 0 then LOG_STATE.ledger_add(acc) end
+        relock_list(acc)
         local _stamp = LOG_STATE.state_path("rehide_full_stamp")
         if not LOG_STATE.no_write then
             local _now = marker_now()
@@ -3049,11 +3056,11 @@ local function rehide_pass(hide_items)
         full_pass()
     elseif rehide_due(LOG_STATE.state_path("rehide_watch_stamp"), REHIDE_INTERVAL) then
         local before = n
-        for i = 1, #REHIDE_WATCH do relock_if_unlocked(REHIDE_WATCH[i]) end
+        local acc = {}
+        scan(REHIDE_WATCH, acc)
+        if #acc > 0 then LOG_STATE.ledger_add(acc) end
+        relock_list(acc)
         if n > before then full_pass() end
-    end
-    if #earned > 0 then
-        snapshot_append_earned(participant_key(), earned)
     end
     return n
 end
@@ -3587,14 +3594,19 @@ LOG_STATE.thresholds = {
 
 do
     local function restore_decision_body(via_override)
+    LOG_STATE.ledger_stats = { taken = 0, returned = 0 }
+    -- Fresh harmony with the save currently loaded: a stale closure must
+    -- not keep a previous save's minted ID or cached ledger token.
+    saveid_memory = nil
+    saveid_verified = nil
+    LOG_STATE.ledger_token_cached = nil
     local watch_ctx = watch_ctx
     local watch_pairs = watch_pairs or {}
     local transfering_tag = transfering_tag or "transfering=deferred"
     local RESTORE_THRESHOLDS = RESTORE_THRESHOLDS or LOG_STATE.thresholds or {}
     -- Canonical restore/creative marker signatures: fixed script prefix so the
-    -- apply event/heartbeat path and the standalone restore scripts agree on
-    -- the same marker (IDENT would make an apply-written marker unreadable
-    -- from the restore script).
+    -- apply event/heartbeat path and any standalone restore script agree on
+    -- the same marker.
     local SIG = "sbr_restore|" .. tostring(#ITEMS) .. "|" .. participant_key()
     local SIG_CREATIVE = "sbr_restore_creative|" .. tostring(#ITEMS)
         .. "|" .. participant_key()
@@ -3606,9 +3618,10 @@ do
     if via_path ~= "event" and via_path ~= "heartbeat" then
         via_path = "heartbeat"
     end
-    -- Creative restore lives in this one shared routine now. The event
-    -- callback (OnSessionEnter) and the apply heartbeat both call it in a
-    -- host; the old per-host creative triggers are retired.
+    -- Creative restore lives in this one shared routine. The event callback
+    -- (OnSessionEnter) and the apply heartbeat both call it in a host.
+    local content_lookup = {}
+    for i = 1, #CONTENT_ITEMS do content_lookup[CONTENT_ITEMS[i]] = true end
     local _cvok, _creative = pcall(function() return ts.GameSetup.GetIsCreativeMode() end)
     if _cvok and _creative == true then
         if sid_num == 180039 then return end
@@ -3629,6 +3642,15 @@ do
             })
             return
         end
+        -- SBR-30: give back every host-owned ledger line before today's grants.
+        local cret_n, cpending_n, cret_lookup, ctries, cfresh_n =
+            LOG_STATE.ledger_return("host")
+        if cfresh_n == 0 and cret_n > 0 and cpending_n == 0 then
+            local _now = marker_now()
+            if _now then marker_write(MARKER_CREATIVE, SIG_CREATIVE, _now) end
+            if type(watch_repeat) == "function" then pcall(watch_repeat, cwatch_ctx) end
+            return
+        end
         for i = 1, #ALWAYS_UNLOCKED do
             local ok, err = unlock_if_locked(ALWAYS_UNLOCKED[i])
             if not ok then note_fail(ALWAYS_UNLOCKED[i], "keep_unlocked:" .. tostring(err)) end
@@ -3639,17 +3661,21 @@ do
             local g = ITEMS[i]
             if never[g] then
                 never_skipped = never_skipped + 1
+            elseif cret_lookup[g] or content_lookup[g] then
+                okc = okc + 1
             else
                 local ok, err = unlock_if_locked(g)
                 if ok then okc = okc + 1 else note_fail(g, err) end
             end
         end
         -- Never-unlock items stay locked for the current participant even in
-        -- creative, and custom-session content is relocked outside its session.
+        -- creative, and custom-session content is recorded then relocked
+        -- outside its session.
         for i = 1, #NEVER_UNLOCK do
             local ok, err = pcall(ts.Unlock.SetRelockNet, NEVER_UNLOCK[i])
             if not ok then note_fail(NEVER_UNLOCK[i], "never_unlock:" .. tostring(err)) end
         end
+        LOG_STATE.ledger_take(CONTENT_ITEMS)
         for i = 1, #CONTENT_ITEMS do
             local ok, err = pcall(ts.Unlock.SetRelockNet, CONTENT_ITEMS[i])
             if not ok then note_fail(CONTENT_ITEMS[i], "content_relock:" .. tostring(err)) end
@@ -3657,7 +3683,8 @@ do
         if type(watch_write) == "function" then
             pcall(watch_write, cwatch_ctx, "restore:post", nil, nil, watch_pairs)
         end
-        if okc + never_skipped == #ITEMS and #fails == 0 then
+        if okc + never_skipped == #ITEMS and #fails == 0
+                and (cpending_n == 0 or (ctries or 0) >= 5) then
             local now = marker_now()
             if now then marker_write(MARKER_CREATIVE, SIG_CREATIVE, now) end
         end
@@ -3672,597 +3699,182 @@ do
         })
         return
     end
--- F4 (audit): live normal host restore writes watch restore:pre / :post.
-if watch_ctx == nil and type(watch_restore) == "function" then
-    local _, _wctx = pcall(watch_restore, "normal", ITEMS, never, CONTENT_ITEMS)
-    watch_ctx = _wctx
-end
--- F2 (audit): the stale-snapshot guard lives here in the live shared routine
--- (moved from the retired sbr_restore.lua). If THIS save's snapshot sits
--- here while any sentinel reads unlocked, the hide set is not applied: the
--- file is an aborted trip and is archived before ANY write; snap_stale then
--- forces the fallback path. A foreign file is never archived or read.
-local snap_stale = false
-do
-    local _snap_token = snapshot_fingerprint()
-    local _snap_guard = snapshot_read(participant_key(), _snap_token)
-    if _snap_guard and sentinel_unlocked(_snap_guard.session) and not _snap_guard.pending then
-        local _, _cur = session_guid()
-        local _enclave_left = _snap_guard.session
-            and HIDE_SETS[tonumber(_snap_guard.session)] ~= nil
-            and tostring(_cur) ~= _snap_guard.session
-        if _enclave_left or not _snap_guard.session then
-            snapshot_archive_stale(participant_key(), _snap_token)
-            snap_stale = true
-        end
-    end
-end
-for i = 1, #ALWAYS_UNLOCKED do
-    local ok, err = unlock_if_locked(ALWAYS_UNLOCKED[i])
-    if not ok then note_fail(ALWAYS_UNLOCKED[i], "keep_unlocked:" .. tostring(err)) end
-end
 
--- The client that runs ActionExecuteScript answers for its own session. If the
--- API is unavailable this stays nil and the script takes the restore path; the
--- hide trigger still re-locks the session every 2 s.
-
--- Only a run that leaves the session invalidates the apply marker. The hide
--- branch above returns first, so the 2 s hide re-fire inside the session can
--- never clear it; otherwise the apply trigger redoes its full pass every tick
--- instead of once per entry. This sits below the hide branch and above the
--- restore-marker early return, so a departure always clears it even when the
--- restore marker is still valid.
-marker_remove(APPLY_MARKER)
-LOG_STATE.token_clear()
-
-if marker_valid(MARKER, SIG, MARKER_AGE) then
-    local _apply_live = marker_exists(APPLY_MARKER)
-    if _apply_live then
-        LOG_STATE.apply_live = true
-        marker_remove(MARKER)
-    else
-        pcall(watch_repeat, watch_ctx)
-        -- Req 3: one logged line per trip for this early return.
-        pcall(gate_log, sid, "restore", via_path, "present", #ITEMS, 0, {
-            "reason=marker_valid",
-            "snapshot=none",
-            transfering_tag,
-        })
-        return
+    -- Normal host arrival.
+    if watch_ctx == nil and type(watch_restore) == "function" then
+        local _, _wctx = pcall(watch_restore, "normal", ITEMS, never, CONTENT_ITEMS)
+        watch_ctx = _wctx
     end
-end
-
--- Entry snapshot, when present, is the authority: unlock exactly the
--- recorded GUIDs (minus never/content). Trigger re-registration below is
--- kept for items the snapshot does not cover and for triggers that have
--- not fired yet. With no snapshot, the old behaviour plus the max-ever
--- catch-up below applies. Success counters feed the new log keys; the
--- flat ok= count is kept only for the marker latch test.
--- Cold-restart deferral verdict (brief fix 2; restore-only helper —
--- sbr.lua is at Lua's 200-main-local limit and cannot take
--- another top-level helper): "ok" replay as designed; "defer" an
--- identity input this pass cannot trust yet (a recorded max-ever
--- level reads 0/absent, or the economy has not answered): take NO
--- fallback and NO replay this pass, the file stays; "foreign"
--- genuinely shrank with loaded values: another save's record.
-local function snapshot_defer_verdict(dsnap, current)
-    if not dsnap or not dsnap.fp then return "ok" end
-    local any_answered = false
-    for _lvl in pairs(current or {}) do any_answered = true break end
-    if not any_answered then return "defer" end
-    for lvl, cnt in pairs(dsnap.fp) do
-        local now = current[lvl]
-        if now == nil or now == 0 then
-            if cnt and cnt > 0 then return "defer" end
-        end
-    end
-    if snapshot_fp_shrunk(dsnap.fp, current) then return "foreign" end
-    return "ok"
-end
-
--- The stale guard above already archived this save's aborted file
--- before any write; snap_stale forces the fallback path here. The
--- max-ever shrink check (§5 step 3) runs next: a current count lower
--- than recorded means this file belongs to a different save -- ignore
--- it, take the fallback, and never use, delete or overwrite it.
-local snap_state, snap = snapshot_state()
-if snap_stale then snap_state, snap = "none", nil end
-local snap_shrunk = false
-local snap_deferred = false
-if snap then
-    -- Brief fix 2/3 (cold restart): the token already matched this
-    -- save (same saveid/seed/company). A shrink verdict on unloaded
-    -- values (0/absent) must DEFER, never consume the departure as
-    -- snapshot=none while this save's file exists. A genuine shrink
-    -- on loaded values is still foreign. Every rejection logs why.
-    local _verdict = snapshot_defer_verdict(snap, snapshot_fp_levels())
-    if _verdict == "defer" then
-        snap_deferred = true
-        note_probe("snapshot", "snapshot_rejected:cold_restart_unloaded_deferred")
-    elseif _verdict == "foreign" then
-        snap_shrunk = true
-        snap_state, snap = "none", nil
-        note_probe("snapshot", "snapshot_rejected:maxever_shrunk")
-    end
-end
--- Fix #6 (registry/build change mid-trip, owner's case): compare the
--- header registry hash before using the file. Fingerprint already
--- matched (same save ID), so this is still this save's record:
--- replay only GUIDs in the CURRENT ITEMS (the record wins for what
--- it holds); items newer than the record are not in snap_lookup and
--- take only catch-up/trigger paths below -- never blind-unlocked.
-local registry_changed = false
-if snap then
-    local verdict = snapshot_registry_verdict(snap)
-    if verdict == "changed" then
-        registry_changed = true
-        note_probe("snapshot", "registry_changed")
-    elseif verdict == "foreign" then
-        snap_state, snap = "none", nil
-        note_probe("snapshot", "snapshot_rejected:registry_foreign")
-    end
-end
--- A foreign fingerprint held by this save's own token happens only on a
--- header/path collision; snapshot_read already refused it. Nothing more
--- to do here: foreign files are kept, never used, never deleted.
--- Leftover verification from a previous arrival (cleanup §2): if this
--- save's file still exists and was NOT just consumed above, verify it
--- now (this arrival is a later pass). A file this pass just replayed
--- is verified next arrival instead -- never in the writing pass.
--- Brief fix 3 (verify ordering): this runs BEFORE any relock of this
--- pass, so its reads see host state, never an Enclave after the hide
--- set. The host-arrival pass is a later pass by construction. The
--- burst guard below (one verify per arrival) plus the 60 s gate_log
--- dedupe on the identical line (failed= is part of the key) stop the
--- same-second multi-pass bursts; the count also rides in the line.
-local verify_n, verify_missing, verify_names = 0, 0, {}
-local verify_stamp = LOG_STATE.state_path("verify_stamp")
-local verify_now = marker_now() or 0
-local verify_done_this_tick = false
-do
-    local vf = io_open_any(verify_stamp, "r")
-    if vf then
-        local vok, vdata = pcall(function() return vf:read("*a") end)
-        pcall(function() vf:close() end)
-        if vok and type(vdata) == "string" then
-            local vlast = tonumber(vdata:match("^%s*(%-?%d+)"))
-            if vlast and verify_now - vlast >= 0 and verify_now - vlast < 10 then
-                verify_done_this_tick = true
-            end
-        end
-    end
-end
-local function verify_stamp_write()
-    if LOG_STATE.no_write then return end
-    pcall(function()
-        local out = io.open(verify_stamp, "w")
-        if out then out:write(tostring(verify_now) .. "\n") out:close() end
-    end)
-end
--- Host-arrival verification of a PENDING snapshot (brief fix 3, fix #4
--- guard): the previous pass replayed it and set pending=1. Read every
--- written GUID back NOW, before any relock of this pass (host state
--- only). Fix #4 (same departure keeps the file): "verified" means
--- every written GUID above reads back unlocked, including the
--- sentinels -- but on a same-departure second pass the game sets the
--- sentinel unlocked (host state) while the file is still the record
--- of THIS departure. A pass that reads the sentinel unlocked while
--- the snapshot's own session is an Enclave we just left and the file
--- is pending is still THIS departure's second pass, not a new
--- arrival's verify: keep the file, do not latch, do not replay again
--- (snap_consumed; the verify retries already covered the missing).
--- Only a verify where the sentinels read locked (the stay inside
--- pattern, or a later arrival after a fresh hide application) may
--- delete the file and latch. Still missing -> retries issued above,
--- pending stays, marker stays open.
--- WHY no-delete on same-departure: snapshot_verify_pass deletes the
--- file on success (clear pending, snapshot_remove). Before the
--- hotfix a pending file was only verified on the NEXT arrival, so a
--- same-departure second pass always found it pending and kept it.
--- The host-arrival verify below runs in-pass on the very next pass:
--- the writes land immediately, every GUID reads back unlocked, and
--- the verify deletes the record the leg (and a game reload) still
--- needs. So the same-departure branch reads and retries only.
-local function verify_retry_only_no_delete(key, skip)
-    -- Read + retry without the verify pass's delete-on-success.
-    local vsnap = snapshot_read(key, snapshot_fingerprint())
-    if not vsnap then return 0, 0, {} end
-    local replay = {}
-    for i = 1, #vsnap.guids do replay[#replay + 1] = vsnap.guids[i] end
-    for i = 1, #(vsnap.earned or {}) do replay[#replay + 1] = vsnap.earned[i] end
-    local verified, still = 0, {}
-    for i = 1, #replay do
-        local g = replay[i]
-        if not (skip and skip(g)) then
-            local ok, v = pcall(function() return ts.Unlock.GetIsUnlocked(g) end)
-            if ok and (v == true or v == 1) then verified = verified + 1
-            else still[#still + 1] = g end
-        end
-    end
-    if #still > 0 then
-        local tries = vsnap.tries or 0
-        if tries < 3 then
-            for i = 1, #still do
-                local ok, err = unlock_if_locked(still[i])
-                if not ok then note_fail(still[i], "verify_retry:" .. tostring(err)) end
-            end
-            snapshot_write_tries(key, tries + 1)
-        end
-    end
-    local names = {}
-    for i = 1, math.min(#still, 10) do names[#names + 1] = tostring(still[i]) end
-    return verified, #still, names
-end
-local snap_consumed = false
--- Brief fix 2 (cold restart deferral): this pass cannot trust the
--- identity values yet (max-ever levels read 0/absent, or the economy
--- has not answered). Take NO fallback and NO replay this pass; the
--- marker stays absent so the 2 s re-fire retries once loaded. The
--- file is never archived, consumed or fallen-back past while this
--- save's own token exists. Logged every pass (deduped 60 s).
-if snap_deferred then
-    local _extra = {
-        "snapshot=deferred",
-        "recorded=0",
-        "unlocked=0",
-        "catchup=0",
-        "fallback=0",
-        "skipped=0",
-        "verified=0",
-        "missing=0",
-    }
-    _extra[#_extra + 1] = transfering_tag
-    pcall(gate_log, sid, "restore", via_path, "absent", #ITEMS, 0, _extra)
-    return
-end
--- The pending branch ignores the stamp: host arrival is the trigger,
--- and a verify pass here either latches (quiet return) or deletes
--- nothing. The stamp still bounds the leftover/apply verify bursts.
-if snap and snap.pending and not snap_stale and not snap_shrunk
-        and not registry_changed then
-    local _vskip = function(g) return never[g] or CONTENT_LOOKUP[g] end
-    local _same_departure = sentinel_unlocked(snap and snap.session)
-    if _same_departure then
-        -- Fix #4: same-departure pass. Keep the file (no verify-delete).
-        -- When every written GUID reads back unlocked here, this pass
-        -- verified without writing: latch the marker and return
-        -- quietly NOW (the departure pass already did the work and
-        -- logged it; running the item loop again would repeat the
-        -- grants through the trigger/default branches). The file
-        -- stays pending for a reload's next real arrival, which
-        -- re-reads unlocked and re-latches without replaying. While
-        -- anything is still missing, the retries above issued and
-        -- snap_consumed suppresses the replay; marker stays open.
-        verify_n, verify_missing, verify_names =
-            verify_retry_only_no_delete(participant_key(), _vskip)
-        verify_stamp_write()
-        if verify_missing == 0 then
-            local _now = marker_now()
-            if _now then marker_write(MARKER, SIG, _now) end
-            pcall(watch_repeat, watch_ctx)
-            return
-        end
-        snap_consumed = true
-    else
-        -- Req 2 (second-trip loss): a NEW departure (sentinels locked
-        -- by the hide) always replays the record. Verify-only with
-        -- snap_consumed on missing>0 suppressed the whole replay, so
-        -- the departure unlocked nothing and never latched. Retry
-        -- the missing here (read-back, then unlock_if_locked), record
-        -- the verify counts for the line, and FALL THROUGH to the
-        -- replay below — snap_consumed stays false, so record +
-        -- earned_inside unlock again via unlock_if_locked. A fully
-        -- verified new departure still latches and returns quietly.
-        local _retry_n, _retry_m, _retry_names =
-            verify_retry_only_no_delete(participant_key(), _vskip)
-        verify_n, verify_missing, verify_names = _retry_n, _retry_m, _retry_names
-        verify_stamp_write()
-        if verify_missing == 0 then
-            local _now = marker_now()
-            if _now then marker_write(MARKER, SIG, _now) end
-            pcall(watch_repeat, watch_ctx)
-            return
-        end
-        -- Missing still > 0: pending_now (below) keeps the marker
-        -- open this pass; the replay below re-issues the grants
-        -- (read-before-write, so no duplicate notification).
-    end
-elseif not snap and not snap_stale and not snap_shrunk
-        and not verify_done_this_tick then
-    local _vskip = function(g) return never[g] end
-    verify_n, verify_missing, verify_names = snapshot_verify_pass(
-        participant_key(), _vskip)
-    verify_stamp_write()
-end
-local recorded_n = 0
-local unlocked_n = 0
-local catchup_n = 0
-local fallback = (snap_state ~= "exists") and "1" or "0"
-local content_lookup = {}
-for i = 1, #CONTENT_ITEMS do content_lookup[CONTENT_ITEMS[i]] = true end
-local snap_lookup = {}
-local items_now = {}
-for i = 1, #ITEMS do items_now[ITEMS[i]] = true end
-if snap and not snap_consumed then
-    for i = 1, #snap.guids do
-        -- Fix #6: on a changed build, replay only GUIDs the current
-        -- ITEMS still knows; the rest are dropped, never granted.
-        if not registry_changed or items_now[snap.guids[i]] then
-            snap_lookup[snap.guids[i]] = true
-        end
-    end
-    -- Earned inside (Part B): unlocked by game triggers during the
-    -- stay, replayed exactly like recorded items (never/content out).
-    for i = 1, #(snap.earned or {}) do
-        if not registry_changed or items_now[snap.earned[i]] then
-            snap_lookup[snap.earned[i]] = true
-        end
-    end
-end
-
--- Hotfix §3.3 + fix #11: one pre-pass reads lock state AND trigger
--- lookup together (read before any write below). Already-unlocked
--- items need nothing; registering ~1100 triggers per repeat is the
--- lag. Trigger results are cached for the main loop (no second lookup).
-local locked_now = {}
-local unlocked_now = {}
-local trigger_first = {}
-local triggers = {}
-for i = 1, #ITEMS do
-    local g = ITEMS[i]
-    if never[g] or content_lookup[g] then
-        -- Never/content: relocked after the pass regardless; no read,
-        -- no registration (fix #11 cost).
-    else
-    local ok, v = pcall(function() return ts.Unlock.GetIsUnlocked(g) end)
-    if ok and (v == true or v == 1) then unlocked_now[g] = true end
-    if not never[g] and ok and not (v == true or v == 1) then
-        locked_now[g] = true
-        local tok, t = pcall(ts.ToolOneDataHelper.GetUnlockTriggerForAsset, g)
-        trigger_first[g] = { tok, t }
-        if watch_pairs[g] then
-            pcall(function() watch_pairs[g][1] = watch_value(tok, t) end)
-        end
-        if tok and t and tonumber(t) and tonumber(t) ~= 0 then
-            triggers[tonumber(t)] = true
-        end
-    end
-    end
-end
-
-local reg_ok, reg_err = {}, {}
-for t in pairs(triggers) do
-    local ok, err = pcall(ts.Conditions.RegisterTriggerForCurrentParticipant, t)
-    reg_ok[t] = ok
-    if not ok then reg_err[t] = err end
-end
-
-local okc = 0
-local never_skipped = 0
-for i = 1, #ITEMS do
-    local g = ITEMS[i]
-    if never[g] then
-        -- Never unlocked for the player: skip the trigger lookup and the
-        -- direct-unlock fallback. It is relocked after the pass.
-        never_skipped = never_skipped + 1
-    else
-        -- Reuse the pre-pass lookup where it ran (locked, non-never);
-        -- unlocked items skip straight to the branches below.
-        local qok, t = true, nil
-        if trigger_first[g] then qok, t = trigger_first[g][1], trigger_first[g][2] end
-        if watch_pairs[g] then
-            pcall(function() watch_pairs[g][2] = watch_value(qok, t) end)
-        end
-        if not qok then
-            -- An exception is NOT "no progression trigger". Never fall through
-            -- to a direct unlock after a failed lookup: that grants an unearned
-            -- item.
-            note_fail(g, "lookup:" .. tostring(t))
-        elseif snap_lookup[g] and not content_lookup[g] then
-            -- Recorded on entry: hand it back directly. A re-registered
-            -- one-shot trigger never refires, and some items (the pump)
-            -- only expose a creative trigger that can never fire here.
-            -- Fix #11: already read unlocked in the pre-pass -- no
-            -- second read, no write (unlock_if_locked would re-read).
-            recorded_n = recorded_n + 1
-            local ok, err = unlocked_now[g] and true or unlock_if_locked(g)
-            if ok then unlocked_n = unlocked_n + 1 okc = okc + 1 else note_fail(g, err) end
-        elseif unlocked_now[g] then
-            -- Already reads unlocked (read before any write): nothing
-            -- to register, nothing to grant. Success without a write.
-            okc = okc + 1
-        elseif t and tonumber(t) and tonumber(t) ~= 0 then
-            local tt = tonumber(t)
-            -- Success is counted only for a trigger this run actually
-            -- registered. A trigger first seen on this second lookup was never
-            -- registered.
-            if reg_ok[tt] == true then
-                okc = okc + 1
-            else
-                note_fail(g, reg_err[tt] or "trigger not registered")
-            end
-        elseif default_unlocked_lookup[g] then
-            -- Fix #18: the no-snapshot fallback may directly unlock
-            -- only default-unlocked items (class a1). Default-locked
-            -- items (e.g. Hacienda (24768)) fall through to locked:
-            -- a snapshot or catch-up row must say they were earned.
-            -- Fix #11: locked_now already read it locked this pass --
-            -- one write, no second read.
-            local ok, err = locked_now[g]
-                and pcall(ts.Unlock.SetUnlockNet, g)
-                or unlock_if_locked(g)
-            if ok then okc = okc + 1 else note_fail(g, err) end
+    marker_remove(APPLY_MARKER)
+    LOG_STATE.token_clear()
+    if marker_valid(MARKER, SIG, MARKER_AGE) then
+        local _apply_live = marker_exists(APPLY_MARKER)
+        if _apply_live then
+            LOG_STATE.apply_live = true
+            marker_remove(MARKER)
         else
-            -- Default-locked, no snapshot record, no trigger, no
-            -- catch-up row: stays locked. Counted resolved so the
-            -- marker can still latch (nothing was granted wrongly).
-            okc = okc + 1
+            pcall(watch_repeat, watch_ctx)
+            pcall(gate_log, sid, "restore", via_path, "present", #ITEMS, 0, {
+                "reason=marker_valid",
+                transfering_tag,
+            })
+            return
         end
     end
-end
-
--- Max-ever catch-up for plain PopulationByLevel host items. Covers items
--- earned while inside, and the no-snapshot fallback. GetMaxReachedPopulationCount
--- survives a later population fall, unlike the live counter, so an earned
--- item is handed back even at 60/624. Rows are pre-filtered at build time:
--- no creative, DLC or extra conditions, never a preview-only item.
-do
-    local level_counts = {}
-    -- Fix #4 companion: a consumed pass (pending snapshot verified
-    -- or retried above, replay suppressed) must not re-run catch-up:
-    -- its rows would re-read locked (the departure writes are still
-    -- landing) and repeat the unlocks the departure pass already
-    -- issued. Catch-up runs on the writing pass and on a genuine
-    -- later arrival (no pending record), never here.
-    for i = 1, #RESTORE_THRESHOLDS do
-        local row = RESTORE_THRESHOLDS[i]
-        if not snap_consumed and not never[row.item] and not content_lookup[row.item] then
-            local cached = level_counts[row.level]
-            if not cached then
-                local ok, v = pcall(function() return ts.Economy.GetMaxReachedPopulationCount(row.level) end)
-                if ok and type(v) == "number" then cached = v else cached = -1 end
-                level_counts[row.level] = cached
-            end
-            if cached >= row.count then
-                local ok, err = unlock_if_locked(row.item)
-                if ok then catchup_n = catchup_n + 1 else note_fail(row.item, "catchup_unlock:" .. tostring(err)) end
-            end
-        end
+    -- SBR-30: give back host-owned ledger lines, then run today's grants.
+    local ret_n, pending_n, ret_lookup, ret_tries, fresh_n =
+        LOG_STATE.ledger_return("host")
+    local pure_verify = (fresh_n == 0 and ret_n > 0 and pending_n == 0)
+    if pending_n > 0 and (ret_tries or 0) >= 5 then
+        note_probe("ledger", "restore_gave_up pending=" .. tostring(pending_n))
     end
-end
-
--- Verification deferred to the NEXT pass that runs anyway (cleanup
--- brief 170000): this pass never reads back what it just wrote -- those
--- same-pass reads were stale and logged ~200 false missing= entries.
--- The next apply, or the next restore arrival, runs snapshot_verify_pass
--- (defined with the snapshot helpers): all true -> delete + verified=<n>;
--- else retry missing up to 3 arrivals, missing=<count> + at most 10
--- names. This restore pass only replays (recorded=/unlocked= above).
-local verified_n = 0
-local missing_n = 0
-local missing_names = {}
--- Whether the snapshot was used this pass, for the log line.
-local snap_present = snap ~= nil
-
--- Never-unlock items are held locked for the current participant. Locked is
--- participant-scoped, so an AI participant keeps its own unlocked state.
-for i = 1, #NEVER_UNLOCK do
-    local ok, err = pcall(ts.Unlock.SetRelockNet, NEVER_UNLOCK[i])
-    if not ok then note_fail(NEVER_UNLOCK[i], "never_unlock:" .. tostring(err)) end
-end
-
--- Custom-session content never appears in a vanilla or unknown session.
--- Inside another registered session the hide-set branch above already
--- relocked it, because HIDE_SETS includes every other session's content.
-for i = 1, #CONTENT_ITEMS do
-    local ok, err = pcall(ts.Unlock.SetRelockNet, CONTENT_ITEMS[i])
-    if not ok then note_fail(CONTENT_ITEMS[i], "content_relock:" .. tostring(err)) end
-end
-
-pcall(watch_write, watch_ctx, "restore:post", nil, nil, watch_pairs)
-
--- Fix #3 (pending write): this pass wrote unlocks. Mark the snapshot
--- pending=1 (survives a reload) and latch the marker ONLY when a later
--- pass has verified every written GUID back unlocked -- never in the
--- writing pass. A save taken now keeps pending=1 and the marker stays
--- absent, so the next arrival retries instead of losing the unlock.
--- Brief fix 2 (HARD RULE): a pending-write file failure is
--- housekeeping (note=, see snapshot_set_pending) and never holds the
--- latch: should the file write fail, pending_now still gates this
--- pass (this pass wrote the unlocks), but no housekeeping failure
--- counts toward #fails. A later host-arrival verify confirms and the
--- marker latches there; nothing re-runs unlocked in the meantime
--- because the snapshot replay is read-before-write.
-local pending_now = false
-if snap_present and (recorded_n > 0 or verify_missing > 0) then
-    -- Already pending from last pass and only re-verified this pass:
-    -- the file already carries pending=1 (verify wrote tries only);
-    -- rewriting it back here would re-mark every idle pass. Only the
-    -- writing pass (recorded work) re-marks. A consumed pass that
-    -- verified everything (verify_missing == 0, recorded_n == 0)
-    -- does not enter here: it wrote nothing, pending stays on disk,
-    -- and the marker latches below — idle then takes the quiet path
-    -- while the file survives for the next real arrival (fix #4).
-    if not snap_consumed then snapshot_set_pending(participant_key(), true) end
-    pending_now = true
-end
--- Req 3 (no endless loop): bound unlatchable departures. tries= in
--- the snapshot counts verify arrivals; after 5 departure passes that
--- still cannot latch (pending_now with missing>0), latch anyway and
--- log restore_gave_up once — the 2 s re-fire then takes the quiet
--- marker-valid path forever. The file stays pending on disk; the
--- next real arrival re-verifies from scratch.
-do
-    local _tries = snap and snap.tries or 0
-    if snap_present and pending_now and verify_missing > 0 and _tries >= 5 then
-        note_probe("snapshot",
-            "restore_gave_up missing=" .. tostring(verify_missing)
-            .. " guids=" .. table.concat(verify_names, ","))
+    if pure_verify then
+        -- A later pass confirmed the pending returns; latch and stay quiet
+        -- (the arrival pass already did the work).
         local _now = marker_now()
         if _now then marker_write(MARKER, SIG, _now) end
-        pending_now = false
+        if type(watch_repeat) == "function" then pcall(watch_repeat, watch_ctx) end
+        return
     end
-end
--- Invariant (req 4): a departure that ends with a snapshot present,
--- unlocked=0 and missing>0 is a bug — it can only repeat forever.
--- The give-up latch above bounds it; this line names it when it
--- somehow still happens (tests assert it never appears).
-if snap_present and unlocked_n == 0 and verify_missing > 0 and not pending_now then
-    note_probe("snapshot",
-        "restore_invariant_broken missing=" .. tostring(verify_missing))
-end
--- The marker is written only when every item succeeded AND no write
--- is pending: a failure is retried on the next visit instead of being
--- latched. It carries the signature and os.time so a survivor of a
--- failed removal expires (MARKER_AGE) and a change in the item list
--- invalidates it. HARD RULE (brief fix 2): #fails now holds CORE
--- failures only (unlock/relock/registry/trigger API); every
--- housekeeping failure is note=. Pinned by
--- test_marker_latch_depends_only_on_unlock_and_relock.
-if okc + never_skipped == #ITEMS and #fails == 0 and not pending_now then
-    local now = marker_now()
-    if now then marker_write(MARKER, SIG, now) end
-end
+    for i = 1, #ALWAYS_UNLOCKED do
+        local ok, err = unlock_if_locked(ALWAYS_UNLOCKED[i])
+        if not ok then note_fail(ALWAYS_UNLOCKED[i], "keep_unlocked:" .. tostring(err)) end
+    end
+    local catchup_n = 0
+    local okc = 0
+    local never_skipped = 0
 
--- Diagnostics last (addendum §7.3): travelling read after the core pass.
-transfering_tag = watch_transfering_tag()
+    -- One pre-pass reads lock state AND trigger lookup together (read before
+    -- any write below). Already-unlocked items need nothing.
+    local locked_now = {}
+    local unlocked_now = {}
+    local trigger_first = {}
+    local triggers = {}
+    for i = 1, #ITEMS do
+        local g = ITEMS[i]
+        if never[g] or content_lookup[g] then
+        else
+            local ok, v = pcall(function() return ts.Unlock.GetIsUnlocked(g) end)
+            local is_unlocked = ok and (v == true or v == 1)
+            if is_unlocked then unlocked_now[g] = true end
+            if not never[g] and ok and (ret_lookup[g] or not is_unlocked) then
+                locked_now[g] = not is_unlocked
+                local tok, t = pcall(ts.ToolOneDataHelper.GetUnlockTriggerForAsset, g)
+                trigger_first[g] = { tok, t }
+                if watch_pairs[g] then
+                    pcall(function() watch_pairs[g][1] = watch_value(tok, t) end)
+                end
+                if tok and t and tonumber(t) and tonumber(t) ~= 0 then
+                    triggers[tonumber(t)] = true
+                end
+            end
+        end
+    end
+    local reg_ok, reg_err = {}, {}
+    for t in pairs(triggers) do
+        local ok, err = pcall(ts.Conditions.RegisterTriggerForCurrentParticipant, t)
+        reg_ok[t] = ok
+        if not ok then reg_err[t] = err end
+    end
+    for i = 1, #ITEMS do
+        local g = ITEMS[i]
+        if never[g] then
+            never_skipped = never_skipped + 1
+        else
+            local qok, t = true, nil
+            if trigger_first[g] then qok, t = trigger_first[g][1], trigger_first[g][2] end
+            if watch_pairs[g] then
+                pcall(function() watch_pairs[g][2] = watch_value(qok, t) end)
+            end
+            if not qok then
+                note_fail(g, "lookup:" .. tostring(t))
+            elseif ret_lookup[g] then
+                -- Handed back directly by the ledger above this pass.
+                okc = okc + 1
+            elseif unlocked_now[g] then
+                okc = okc + 1
+            elseif t and tonumber(t) and tonumber(t) ~= 0 then
+                local tt = tonumber(t)
+                if reg_ok[tt] == true then
+                    okc = okc + 1
+                else
+                    note_fail(g, reg_err[tt] or "trigger not registered")
+                end
+            elseif content_lookup[g] then
+                -- Enclave content is never a host restore grant; the
+                -- CONTENT_ITEMS relock below records any that are unlocked.
+                okc = okc + 1
+            elseif default_unlocked_lookup[g] then
+                local ok, err = locked_now[g]
+                    and pcall(ts.Unlock.SetUnlockNet, g)
+                    or unlock_if_locked(g)
+                if ok then okc = okc + 1 else note_fail(g, err) end
+            else
+                okc = okc + 1
+            end
+        end
+    end
 
--- Extra list built by append (no holes): the missing_guids entry is
--- added only when something is missing. A nil inside a constructor
--- crashed table.concat in gate_log on every missing=0 restore.
-local restore_extra = {
-    "snapshot=" .. (snap_shrunk and "foreign" or (snap_stale and "stale"
-        or (snap_present and "present" or "none"))),
-    "recorded=" .. tostring(recorded_n),
-    "unlocked=" .. tostring(unlocked_n),
-    -- No verified=/missing= here (cleanup §1): verification is deferred
-    -- to the next apply or restore arrival (snapshot_verify_pass).
-    "catchup=" .. tostring(catchup_n),
-    "fallback=" .. tostring(fallback),
-    "skipped=" .. tostring(never_skipped),
-    "verified=" .. tostring(verify_n),
-    "missing=" .. tostring(verify_missing),
-}
-if verify_missing > 0 then
-    restore_extra[#restore_extra + 1] =
-        "missing_guids=" .. table.concat(verify_names, ",")
-end
-restore_extra[#restore_extra + 1] = "path=" .. via_path
-restore_extra[#restore_extra + 1] = "reason=" .. via_path
-restore_extra[#restore_extra + 1] = transfering_tag
--- Fix #4 companion (lag-free idle): a consumed pass that verified
--- everything wrote nothing new (the departure pass already logged
--- recorded=/unlocked=). Its line would differ from the departure
--- line only by verified=128, defeating the 60 s dedupe for exactly
--- one extra line per departure — the "exactly one restore" leg
--- counts it. The marker latched above makes every later pass take
--- the quiet marker-valid path, so suppress this pass's line; a
--- still-missing consumed pass keeps its line (missing= is news).
-if not (snap_consumed and verify_missing == 0 and recorded_n == 0) then
-    pcall(gate_log, sid, "restore", via_path, "absent", #ITEMS, okc,
-        restore_extra)
-end
-end
+    -- Max-ever catch-up for plain PopulationByLevel host items (covers
+    -- progress made while away; survives a later population fall).
+    do
+        local level_counts = {}
+        for i = 1, #RESTORE_THRESHOLDS do
+            local row = RESTORE_THRESHOLDS[i]
+            if not never[row.item] and not content_lookup[row.item] then
+                local cached = level_counts[row.level]
+                if not cached then
+                    local ok, v = pcall(function() return ts.Economy.GetMaxReachedPopulationCount(row.level) end)
+                    if ok and type(v) == "number" then cached = v else cached = -1 end
+                    level_counts[row.level] = cached
+                end
+                if cached >= row.count then
+                    local ok, err = unlock_if_locked(row.item)
+                    if ok then catchup_n = catchup_n + 1
+                    else note_fail(row.item, "catchup_unlock:" .. tostring(err)) end
+                end
+            end
+        end
+    end
+
+    -- Never-unlock items are held locked for the current participant.
+    for i = 1, #NEVER_UNLOCK do
+        local ok, err = pcall(ts.Unlock.SetRelockNet, NEVER_UNLOCK[i])
+        if not ok then note_fail(NEVER_UNLOCK[i], "never_unlock:" .. tostring(err)) end
+    end
+    -- SBR-30: record every content item that reads unlocked BEFORE relocking
+    -- it (owner = its Enclave), so returning to that Enclave gives it back.
+    LOG_STATE.ledger_take(CONTENT_ITEMS)
+    for i = 1, #CONTENT_ITEMS do
+        local ok, err = pcall(ts.Unlock.SetRelockNet, CONTENT_ITEMS[i])
+        if not ok then note_fail(CONTENT_ITEMS[i], "content_relock:" .. tostring(err)) end
+    end
+
+    pcall(watch_write, watch_ctx, "restore:post", nil, nil, watch_pairs)
+
+    -- Latch the marker only when every item succeeded, no write failed, and
+    -- no returned line is still waiting for its late Net write (bounded by
+    -- 5 retries, then give up and latch so the 2 s re-fire cannot loop).
+    if okc + never_skipped == #ITEMS and #fails == 0
+            and (pending_n == 0 or (ret_tries or 0) >= 5) then
+        local now = marker_now()
+        if now then marker_write(MARKER, SIG, now) end
+    end
+
+    transfering_tag = watch_transfering_tag()
+
+    if not pure_verify then
+        local restore_extra = {
+            "catchup=" .. tostring(catchup_n),
+            "skipped=" .. tostring(never_skipped),
+            "path=" .. via_path,
+            "reason=" .. via_path,
+            transfering_tag,
+        }
+        pcall(gate_log, sid, "restore", via_path, "absent", #ITEMS, okc,
+            restore_extra)
+    end
+    end
 LOG_STATE.restore_body = restore_decision_body
 end
 do
@@ -4315,6 +3927,10 @@ local function pulse_new_process()
 end
 
 local function apply_entry(via_override)
+LOG_STATE.ledger_stats = { taken = 0, returned = 0 }
+saveid_memory = nil
+saveid_verified = nil
+LOG_STATE.ledger_token_cached = nil
 local via_path = (via_override == "event") and "event" or "timer"
 -- Pulse every run, including outside runs that return below: the gap tells
 -- the next entry whether this process has been ticking outside (arrived
@@ -4353,20 +3969,19 @@ if not HIDE_SETS[sid_num] then
                 return
             end
         else
-            local _hstate, _hsnap = snapshot_state()
-            -- F1 (audit): decide "hide in effect" from the host sentinels on
-            -- every host pass, NOT only when a snapshot exists. A missing,
-            -- corrupt, evicted or foreign snapshot must still restore through
-            -- the no-record fallback (default-unlocked + max-ever catch-up).
-            local _hide_in_effect = not sentinel_unlocked(
-                (_hsnap and _hsnap.session) or _hg_tok_sess)
-            local _has_snap = _hstate == "exists"
-            local _pending_verify = _has_snap and _hsnap ~= nil
-                and _hsnap.pending == true
-            if (_hide_in_effect or _pending_verify or _has_snap)
-                    and not marker_valid(MARKER, _sig, MARKER_AGE) then
-                LOG_STATE.restore_body("heartbeat")
-                return
+            if not marker_valid(MARKER, _sig, MARKER_AGE) then
+                -- SBR-30: the heartbeat restores when the hide set is in
+                -- effect (sentinels locked) or when this save's ledger still
+                -- carries a host-owned line (pending return or unreturned).
+                local _hide_in_effect = not sentinel_unlocked(_hg_tok_sess)
+                local _ledger_host = false
+                if not _hide_in_effect then
+                    _ledger_host = LOG_STATE.ledger_has_owner("host")
+                end
+                if _hide_in_effect or _ledger_host then
+                    LOG_STATE.restore_body("heartbeat")
+                    return
+                end
             end
         end
     end
@@ -4557,103 +4172,17 @@ if hide_items and not _confirmed then
 end
 local transfering_tag = "transfering=deferred"
 
--- SBR-21 re-hide, BEFORE the marker return: on every apply pass inside
--- the Enclave, relock watch-list items a third-party trigger unlocked
--- during the stay (read first, write after; watch items at most every
--- 10 s, full hide set at most every 60 s). Part B (100000) corrects the
--- old rule: an item found unlocked here was genuinely earned inside,
--- so it is appended to the snapshot as earned_inside (guarded against
--- SBR's own grants, same/previous pass) and replayed on departure.
--- Logged only when non-zero.
--- The sentinel verdict for the snapshot decision below is read FIRST,
--- before this relock: on a fresh entry the full relock would otherwise
--- lock every sentinel and the capture would read skipped_inside_load.
-local snap_sentinels_unlocked = sentinel_unlocked(sid_num)
--- Entry read set for the snapshot, taken BEFORE this rehide relock for
--- the same reason: the capture below must record what the player had
--- on arrival, not what survives the relock. Reads only; the write
--- (snapshot_write) stays below the grants, before the hide relock.
--- Fix #11: when the apply marker is valid this pass is a re-fire, not
--- an arrival -- skip the ~1,100-call entry read entirely (the marker
--- return below already skips the work; the read was the idle cost).
+-- SBR-21 + SBR-30 re-hide, BEFORE the marker return: on every apply pass
+-- inside the Enclave, record and relock watch-list items a third-party
+-- trigger unlocked during the stay (read first, ledger write, relock).
+-- When the apply marker is valid this pass is a re-fire, not an arrival --
+-- the marker return below skips the work.
 local apply_already = (mode == "normal"
     and marker_valid(APPLY_MARKER, sig, MARKER_AGE))
-local snap_entry_got = nil
-if mode == "normal" and not apply_already then
-    local _nl = {}
-    for i = 1, #NEVER_UNLOCK_APPLY do _nl[NEVER_UNLOCK_APPLY[i]] = true end
-    local got = {}
-    for i = 1, #ITEMS do
-        if not _nl[ITEMS[i]] then
-            local ok, v = pcall(function() return ts.Unlock.GetIsUnlocked(ITEMS[i]) end)
-            if ok and (v == true or v == 1) then got[#got + 1] = ITEMS[i] end
-        end
-    end
-    snap_entry_got = got
-end
-
--- Next-pass verification (cleanup §2), BEFORE the rehide relock: a
--- snapshot left by the last departure is read back on this apply pass
--- (which runs anyway). Running it before ANY relock of this entry
--- means its reads see host/pre-relock state -- exactly what the entry
--- read saw -- and its retries are then hidden by the relock below as
--- designed. All true -> deleted (never later called stale). Only when
--- no fresh capture happens this pass (a capture just wrote the file).
--- Brief fix 3 (verify ordering + bursts): no verify pass may read
--- inside an Enclave after the relock. Verify runs on host arrival
--- (the restore arrival above, also before any relock), or here in
--- apply before any relock of that entry. The _vmid_trip guard keeps a
--- mid-trip record (Marudia -> Iximil in the same trip) untouched:
--- verify only when back in the snapshot's own session or outside
--- every Enclave. One verify per 10 s stamp (the rehide cadence shape)
--- plus the 60 s gate_log dedupe on the identical line stop the
--- same-second multi-pass bursts: the second entry/timer pass inside
--- the window skips the read entirely.
-local verify_n, verify_missing, verify_names = 0, 0, {}
-local snap_record_state, snap_record_unlocked = nil, false
-if mode == "normal" and not apply_already then
-    local _vstate, _vsnap = snapshot_state()
-    snap_record_state = _vstate
-    if _vstate == "exists" and _vsnap then
-        -- Read BEFORE the rehide relock: the record's own Enclave decides
-        -- replacement, not the entered Enclave (cross-host chains keep it).
-        snap_record_unlocked = sentinel_unlocked(_vsnap.session)
-    end
-    local _vmid_trip = false
-    if _vsnap and _vsnap.session then
-        local _ss = tonumber(_vsnap.session)
-        if _ss and HIDE_SETS[_ss] ~= nil and tostring(sid_num) ~= _vsnap.session then
-            _vmid_trip = true
-        end
-    end
-    local _vstamp = LOG_STATE.state_path("verify_stamp")
-    local _vnow = marker_now() or 0
-    local _vdone = false
-    do
-        local vf = io_open_any(_vstamp, "r")
-        if vf then
-            local vok, vdata = pcall(function() return vf:read("*a") end)
-            pcall(function() vf:close() end)
-            if vok and type(vdata) == "string" then
-                local vlast = tonumber(vdata:match("^%s*(%-?%d+)"))
-                if vlast and _vnow - vlast >= 0 and _vnow - vlast < 10 then
-                    _vdone = true
-                end
-            end
-        end
-    end
-    if _vstate == "exists" and not _vmid_trip and not _vdone
-            and HIDE_SETS[sid_num] == nil then
-        local _vskip = function(g) return NEVER_UNLOCK_LOOKUP[g] end
-        verify_n, verify_missing, verify_names = snapshot_verify_pass(
-            participant_key(), _vskip)
-        if not LOG_STATE.no_write then
-            pcall(function()
-                local out = io.open(_vstamp, "w")
-                if out then out:write(tostring(_vnow) .. "\n") out:close() end
-            end)
-        end
-    end
+if mode == "normal" and not apply_already
+        and not (saveid_memory and saveid_verified == 1) then
+    -- Mint/read the save ID before the ledger key is used (normal mode only).
+    saveid_ensure()
 end
 
 local rehide_n = 0
@@ -4676,6 +4205,13 @@ if mode == "normal" and marker_valid(APPLY_MARKER, sig, MARKER_AGE) then return 
 -- this pass starts empty and records its own grants below.
 sbr_granted_prev = sbr_granted_now
 sbr_granted_now = {}
+
+-- SBR-30: give back every ledger line owned by this Enclave before today's
+-- grants. A mode that could not be read defers every grant (and every
+-- unlock), so it does not return lines either.
+if mode ~= "unknown" then
+    LOG_STATE.ledger_return(sid_num)
+end
 
 -- The keep-unlocked grant belongs to a resolved mode. With an unknown mode the
 -- apply defers: it must not grant progression, so it leaves the keep-unlocked
@@ -4704,8 +4240,7 @@ local okc = 0
 local no_trigger = 0
 -- Catch-up counters, reported in the apply line. They stay zero in creative
 -- mode, where the apply force-unlocks everything.
-local apply_state = { caught = 0, csrc = "none", cmiss = 0,
-    sact = "none", scount = 0, sforeign = false }
+local apply_state = { caught = 0, csrc = "none", cmiss = 0 }
 apply_state.rows = PROGRESSION_THRESHOLDS[sid_num]
 apply_state.rcount = apply_state.rows and #apply_state.rows or 0
 apply_state.caught = 0
@@ -4931,88 +4466,6 @@ else
     deferred = "creative_unknown"
 end
 
--- Entry snapshot (normal mode only), taken before this entry's first
--- relock. Re-registered one-shot triggers never refire, so departure needs
--- the record of what was unlocked on entry instead. Capture runs only when
--- arriving from outside with no live snapshot: an existing snapshot with
--- sentinels locked means Enclave-to-Enclave or a re-fire (skip_existing);
--- an existing snapshot with sentinels unlocked is stale (from another
--- save or an aborted trip) and is archived to .stale.txt before a fresh
--- capture (replaced_stale). A save that loaded directly inside an
--- Enclave has nothing unlocked to record (skipped_inside_load, decided
--- by the sentinel state check, never by timing). The
--- apply marker latches this pass, so the 2 s re-fire never recaptures; the
--- snapshot file itself also guards a second capture. Reads never follow a
--- write in the same pass.
--- Cross-host rule (2026-12-16T220000): whether an existing record is
--- replaced is decided by the record's OWN session, not by the entered
--- Enclave. If that record Enclave's sentinels are still locked, its hide
--- set is still applied: this is Enclave-to-Enclave (same or different
--- host, or via the world map) or a restart inside the later Enclave, so
--- the record is kept. Only when that record Enclave's sentinels read
--- unlocked (back in host state since the record was taken) is this a new
--- departure from a host that may replace it.
--- Fingerprint rule (§5): only THIS save's file short-circuits or archives.
--- A foreign fingerprint file is kept untouched -- never archived, deleted
--- or overwritten -- so another save quit inside an Enclave keeps its own
--- snapshot for when it loads again. The sentinel archive below applies
--- only to this save's own file left by an aborted trip.
-apply_state.sact = "none"
-apply_state.scount = 0
-apply_state.sforeign = false
-if mode == "normal" then
-    local state = snap_record_state
-    if state == nil then
-        local snap_rec
-        state, snap_rec = snapshot_state()
-        if state == "exists" and snap_rec then
-            snap_record_unlocked = sentinel_unlocked(snap_rec.session)
-        end
-    end
-    -- Req 1 (second-trip loss): this save's OWN stale file replaces
-    -- regardless of any other save's file. The foreign check guards
-    -- only the foreign file (kept untouched below); it never gates
-    -- this save's own replace/recapture.
-    if state == "exists" and snap_record_unlocked then
-        snapshot_archive_stale(participant_key(), snapshot_fingerprint())
-        state = "none"
-        apply_state.sact = "replaced_stale"
-    end
-    if snapshot_foreign_exists(participant_key()) then
-        apply_state.sforeign = true
-        -- Brief fix 3 (owner's log had no reason): a foreign file kept
-        -- is never used this pass; say so. The save's OWN file is
-        -- never foreign (token matched), so this names a truly
-        -- different save's record kept untouched.
-        note_probe("snapshot", "snapshot_rejected:foreign_kept_apply")
-    end
-    if state == "exists" then
-        apply_state.sact = "skip_existing"
-    elseif not snap_sentinels_unlocked then
-        -- All sentinels read locked: the hide set is already applied, so
-        -- this save loaded directly inside an Enclave and nothing is worth
-        -- recording. A timing signal (the pulse) cannot decide this: a
-        -- travel loading screen exceeds any gap. The relock below still
-        -- runs as today.
-        apply_state.sact = "skipped_inside_load"
-    else
-        -- Recorded set read before the rehide relock (snap_entry_got);
-        -- grants above may have added content, which is also recorded
-        -- when it read unlocked on arrival via the entry read.
-        -- Part A: mint/read the save ID BEFORE the fingerprint keys the
-        -- file (all 16 flags read, then written; normal mode only --
-        -- this whole block is normal-mode, creative never captures).
-        saveid_ensure()
-        local got = snap_entry_got or {}
-        snapshot_write(participant_key(), sid_num, got)
-        snapshot_enforce_cap(participant_key())
-        apply_state.scount = #got
-        if apply_state.sact ~= "replaced_stale" then
-            apply_state.sact = "captured"
-        end
-    end
-end
-
 -- Relock the hide set last — ONLY with the entered-token for this
 -- trip (minted on this pass's genuine entry outcome; cleared by
 -- every host pass). Never on session_guid() alone.
@@ -5025,6 +4478,9 @@ do
         and _trip ~= nil and _trip == (LOG_STATE.trip or 0)
         and LOG_STATE.session_confirm[sid_num] == true)
     if hide_items and _token_ok then
+        -- SBR-30: read state, write any newly taken GUID into the ledger
+        -- BEFORE relocking the hide set (owner host or owning Enclave).
+        LOG_STATE.ledger_take(hide_items)
         for i = 1, #hide_items do
             local ok, err = pcall(ts.Unlock.SetRelockNet, hide_items[i])
             if not ok then note_fail(hide_items[i], err) end
@@ -5039,17 +4495,6 @@ end
 
 -- Diagnostics, after capture and relock (addendum §7.3): dump, watch
 -- post-block, travelling read. Each pcall'd; dump sets its flag first.
-if verify_missing > 0 then
-    pcall(gate_log, sid, "apply", "verify", "absent", total, verify_n, {
-        "verified=" .. tostring(verify_n),
-        "missing=" .. tostring(verify_missing),
-        "missing_guids=" .. table.concat(verify_names, ","),
-    })
-elseif verify_n > 0 then
-    pcall(gate_log, sid, "apply", "verify", "absent", total, verify_n, {
-        "verified=" .. tostring(verify_n),
-    })
-end
 pcall(ts_dump_probe)
 pcall(watch_write, watch_entry, "apply:post")
 transfering_tag = watch_transfering_tag()
@@ -5072,11 +4517,8 @@ if mode == "normal" and apply_state.cmiss == 0
 end
 
 pcall(gate_log, sid, "apply", via_path, marker_before and "present" or "absent", total, okc, {
-    "snapshot=" .. tostring(apply_state.sact),
-    "snapshot_count=" .. tostring(apply_state.scount),
     "saveid=" .. saveid_hex(),
     "verified=" .. tostring(saveid_verified or 0),
-    "snapshot_foreign=" .. tostring(apply_state.sforeign and "kept" or "none"),
     "progression=" .. tostring(progression_count),
     "forced=" .. tostring(forced_count),
     "always=" .. tostring(always_count),

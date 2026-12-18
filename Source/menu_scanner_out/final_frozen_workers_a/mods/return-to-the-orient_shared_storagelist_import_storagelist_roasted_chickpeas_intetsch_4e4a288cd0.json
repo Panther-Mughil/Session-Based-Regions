@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "21e63c0537dc6e3c69f1232420eb72d87c1ff3484261e1bb39f472c77c713b35",
+  "mod_id": "import_storagelist_roasted_chickpeas_intetsch",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "return-to-the-orient/shared_storagelist/import_storagelist_roasted_chickpeas_intetsch",
+  "removed_entries": {},
+  "source_name": "import_storagelist_roasted_chickpeas_intetsch (Intetsch)",
+  "version": "1.0"
+}
