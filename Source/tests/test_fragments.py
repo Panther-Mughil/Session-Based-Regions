@@ -112,9 +112,11 @@ class FragmentShapeTest(unittest.TestCase):
         for dead in ("sbr_restore.lua", "sbr_restore_creative.lua",
                      "sbr_entered.lua"):
             self.assertNotIn(f"data/script/{dead}", emission.outputs)
-        self.assertIn("2001209006",  # its apply trigger GUID
-                      emission.outputs[
-                          "data/config/export/main/asset/assets.xml"])
+        # The fixture's own guid_range no longer allocates a trigger: SBR
+        # emits its single reserved timer trigger instead.
+        xml = emission.outputs["data/config/export/main/asset/assets.xml"]
+        self.assertNotIn("2001209006", xml)
+        self.assertIn(emission.allocation["timer"], xml)
 
     def test_default_build_is_two_sessions_with_the_expected_tables(self):
         _data, policy, emission = plan([SESSIONS])
@@ -132,12 +134,13 @@ class FragmentShapeTest(unittest.TestCase):
             (node.findtext("GUID") or "").strip()
             for node in root.iter("Standard")
         }
-        # 17 save-ID flags (Part A) + one timer apply trigger/session; the
-        # hide/entry triggers and their GUIDs are retired.
-        self.assertEqual(len(guids), 17 + 1 * 3)
-        for guid in ("2001202006", "2001204900", "1405003575"):
-            self.assertIn(guid, guids)
-        for guid in ("2001202007", "2001202008",
+        # 17 save-ID flags (Part A) + one SBR-owned timer trigger; the
+        # per-Enclave apply triggers, hide/entry triggers and their GUIDs are
+        # retired.
+        self.assertEqual(len(guids), 17 + 1)
+        self.assertIn(emission.allocation["timer"], guids)
+        for guid in ("2001202006", "2001204900", "1405003575",
+                     "2001202007", "2001202008",
                      "2001204901", "2001204902",
                      "1405003576", "1405003577"):
             self.assertNotIn(guid, guids)
@@ -463,21 +466,19 @@ class CanaryTest(unittest.TestCase):
         )
         xml = emission.outputs["data/config/export/main/asset/assets.xml"]
         root = ET.fromstring(xml)
-        # 17 save-ID flags (Part A), plus one timer apply trigger per real
-        # session; the hide/entry and restore/settle triggers are retired.
-        self.assertEqual(
-            len(root.findall("ModOp")), 17 + len(policy.sessions))
+        # 17 save-ID flags (Part A), plus one SBR-owned timer trigger; the
+        # per-Enclave apply and hide/entry triggers are retired.
+        self.assertEqual(len(root.findall("ModOp")), 17 + 1)
         guids = {
             (node.findtext("GUID") or "").strip()
             for node in root.iter("Standard")
         }
-        self.assertEqual(len(guids), 17 + len(policy.sessions))
-        self.assertIn(emission.allocation["apply:2001229000"], guids)
-        self.assertTrue(
-            2001229001 <= int(emission.allocation["apply:2001229000"]) <= 2001229009
-        )
-        self.assertNotIn("hide:2001229000", emission.allocation)
-        self.assertNotIn("entry_apply:2001229000", emission.allocation)
+        self.assertEqual(len(guids), 17 + 1)
+        self.assertEqual(sorted(emission.allocation), ["timer"])
+        self.assertIn(emission.allocation["timer"], guids)
+        for key in ("hide:2001229000", "entry_apply:2001229000",
+                    "apply:2001229000"):
+            self.assertNotIn(key, emission.allocation)
 
     def test_a_bad_canary_fails_only_itself(self):
         # The good build is unchanged. Adding the deliberately broken fixture
@@ -533,18 +534,32 @@ class AllocationSafetyTest(unittest.TestCase):
         data = merged(list(dirs))
         return data, generate.build_policy(data, source=str(REGISTRY))
 
-    def test_two_sessions_cannot_claim_one_apply_guid(self):
+    def test_guid_range_is_ignored_by_emission_and_optional(self):
+        # Two sessions may declare the same legacy guid_range (and one may
+        # omit it): emission allocates only SBR's single timer trigger.
         data, policy = self.base()
-        # Marudia's apply trigger is pinned at 2001202006. A second session
-        # whose one-slot range is the same GUID cannot allocate it.
-        extra = {
-            "mod_id": "collision_mod",
-            "mod_name": "Collision",
+        entry = json.loads(
+            (CANARY / "canary_second_session.json").read_text(encoding="utf-8"))
+        entry["session_guid"] = "2001229010"
+        entry["script_prefix"] = "range_collision"
+        entry["guid_range"] = {"start": "2001202006", "end": "2001202006"}
+        entry["categories"] = ["2001229040"]
+        entry["items"] = []
+        entry["content_items"] = ["2001229041"]
+        entry["progression_items"] = []
+        entry["always_on_entry"] = []
+        data["sessions"].append(entry)
+        policy = generate.build_policy(data, source=str(REGISTRY))
+        emission = emit.plan_emission(data, policy, vanilla_guids=set())
+        self.assertEqual(sorted(emission.allocation), ["timer"])
+        # A real fragment without guid_range passes validation.
+        entry_without = {
+            "mod_id": "no_range_mod",
+            "mod_name": "No Range",
             "session_guid": "2001229060",
-            "session_name": "Collision",
+            "session_name": "No Range",
             "region": "Colony01",
-            "script_prefix": "collision",
-            "guid_range": {"start": "2001202006", "end": "2001202006"},
+            "script_prefix": "no_range",
             "categories": ["2001229061"],
             "items": [],
             "keep_unlocked": [],
@@ -554,30 +569,38 @@ class AllocationSafetyTest(unittest.TestCase):
             "progression_items": [],
             "always_on_entry": [],
         }
-        data["sessions"].append(extra)
+        self.assertEqual(
+            generate._fragment_errors(entry_without, "no_range.json"), [])
+
+    def test_the_timer_trigger_emits_with_zero_enclaves(self):
+        import dataclasses
+        data = merged([SESSIONS])
         policy = generate.build_policy(data, source=str(REGISTRY))
-        with self.assertRaises(emit.EmitError):
-            emit.plan_emission(data, policy, vanilla_guids=set())
+        policy = dataclasses.replace(policy, sessions=())
+        emission = emit.plan_emission(
+            data, policy, vanilla_guids=set())
+        self.assertEqual(policy.sessions, ())
+        root = ET.fromstring(
+            emission.outputs["data/config/export/main/asset/assets.xml"])
+        self.assertEqual(len(root.findall("ModOp")), 17 + 1)
+        self.assertEqual(sorted(emission.allocation), ["timer"])
+        self.assertIn(emission.allocation["timer"],
+                      emission.outputs[
+                          "data/config/export/main/asset/assets.xml"])
 
     def test_a_retired_key_is_not_reallocated(self):
         data, policy = self.base()
         library = data["guid_library"]
-        # Free the live apply slot, then retire the GUID it used to hold. The
-        # hide trigger pins 2001202007 and the entry apply trigger pins
-        # 2001202008, so the freed apply slot first-fits past the retired
-        # 2001202006 and both pinned GUIDs.
-        del library["allocations"]["apply:2001202000"]
-        library.setdefault("retired", {})["apply:old_marudia"] = "2001202006"
+        # Free the live timer slot, then retire the GUID it used to hold. The
+        # freed timer first-fits past the retired 2001229992.
+        library["allocations"].pop("timer", None)
+        library.setdefault("retired", {})["timer:old"] = "2001229992"
         emission = emit.plan_emission(data, policy, vanilla_guids=set())
-        chosen = int(emission.allocation["apply:2001202000"])
-        self.assertNotEqual(chosen, 2001202006)
-        self.assertNotEqual(chosen, 2001202007)
-        self.assertNotEqual(chosen, 2001202008)
-        self.assertEqual(chosen, 2001202009)
+        chosen = int(emission.allocation["timer"])
+        self.assertNotEqual(chosen, 2001229992)
+        self.assertEqual(chosen, 2001229993)
         retired = data["guid_library"]["retired"]
-        self.assertEqual(retired["apply:old_marudia"], "2001202006")
-        self.assertEqual(retired["hide:2001202000"], "2001202007")
-        self.assertEqual(retired["entry_apply:2001202000"], "2001202008")
+        self.assertEqual(retired["timer:old"], "2001229992")
 
     def test_a_stale_live_allocation_is_automatically_retired(self):
         data, policy = self.base()
@@ -635,7 +658,7 @@ class AllocationSafetyTest(unittest.TestCase):
                 self.assertEqual(emit.run(args), 0)
             written = json.loads(registry_copy.read_text(encoding="utf-8"))
             self.assertIn(
-                "apply:2001202000", written["guid_library"]["allocations"])
+                "timer", written["guid_library"]["allocations"])
             self.assertEqual(fragment_copy.read_text(encoding="utf-8"),
                              fragment_before)
             fragment = json.loads(fragment_copy.read_text(encoding="utf-8"))

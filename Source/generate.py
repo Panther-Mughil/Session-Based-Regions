@@ -180,9 +180,9 @@ class Session:
     keep_unlocked: frozenset[str] = frozenset()
     placeholder: bool = False
     note: str = ""
-    # Slice of the session mod's own GUID band that the emitter may allocate
-    # this session's runtime trigger from. None means the session declares no
-    # band; the emitter refuses to emit an apply trigger for it.
+    # Optional, legacy slice of the session mod's own GUID band. Emission no
+    # longer allocates a per-session trigger, so this is read only so old
+    # fragments keep loading (full removal comes with SBR-31).
     guid_range: tuple[int, int] | None = None
     # Optional catch-up rows. Each row says: when population level `level` is at
     # least `count`, the apply may unlock `item` directly. This restores an
@@ -1090,10 +1090,10 @@ def _fragment_errors(entry: object, source: str,
 
     raw_range = entry.get("guid_range")
     if raw_range is None:
-        if not entry.get("placeholder", False):
-            add("guid_range", "is required for a real session; declare the "
-                "slice of your own GUID band SBR may allocate the apply "
-                "trigger from")
+        # Optional since SBR-31: SBR owns its one timer trigger now, so a
+        # fragment without guid_range is valid. Old fragments that still
+        # declare one are validated below and read without error.
+        pass
     elif not isinstance(raw_range, dict):
         add("guid_range", "must be an object with start and end")
     else:

@@ -34,22 +34,18 @@ BLOCK_END = 2001229999
 MARUDIA_HIDE_TRIGGER = 2001202255
 STREETS_START = 2001229950
 STREETS_RESERVED_END = 2001229959
-# Marudia's apply trigger comes from Land of Harvests' own Sessions band
-# (2001202000-2001202019). 2001202000-2001202005 are live assets, so the
-# registry's session guid_range starts at 2001202006.
-MARUDIA_APPLY_GUID = 2001202006
-MARUDIA_HIDE_GUID = 2001202007
-MARUDIA_ENTRY_APPLY_GUID = 2001202008
-MARUDIA_RANGE_START = 2001202006
-MARUDIA_RANGE_END = 2001202019
-# Iximil is the second real Colony01 session; it declares its own SBR slice
-# (2001204900-2001204929) in its fragment.
+# SBR's one timer trigger comes from its own reserved block. The per-Enclave
+# apply triggers (Marudia 2001202006, Iximil 2001204900, Manuhiva 1405003575)
+# and the hide/entry triggers are retired.
+TIMER_GUID = 2001229992
+TIMER_KEY = "timer"
+RETIRED_APPLY_GUIDS = {
+    "2001202006", "2001202007", "2001202008",
+    "2001204900", "2001204901", "2001204902",
+    "1405003575", "1405003576", "1405003577",
+}
+# Iximil is the second real Colony01 session.
 IXIMIL_SESSION_GUID = 2001204000
-IXIMIL_APPLY_GUID = 2001204900
-IXIMIL_HIDE_GUID = 2001204901
-IXIMIL_ENTRY_APPLY_GUID = 2001204902
-IXIMIL_RANGE_START = 2001204900
-IXIMIL_RANGE_END = 2001204929
 
 
 def fresh_policy():
@@ -205,11 +201,10 @@ class EmitTest(unittest.TestCase):
         emission = self.plan()
         root = ET.fromstring(emission.outputs["data/config/export/main/asset/assets.xml"])
         self.assertEqual(root.tag, "ModOps")
-        # No common restore/settle triggers remain and the hide/entry triggers
-        # are retired: 17 save-ID flags (Part A) plus one timer apply trigger
-        # per real session.
-        self.assertEqual(len(root.findall("ModOp")),
-                         17 + len(self.real))
+        # No common restore/settle triggers remain and the hide/entry plus
+        # per-Enclave apply triggers are retired: 17 save-ID flags (Part A)
+        # plus one SBR-owned timer trigger.
+        self.assertEqual(len(root.findall("ModOp")), 17 + 1)
 
     def test_every_emitted_guid_is_allocated_once(self):
         emission = self.plan()
@@ -220,47 +215,37 @@ class EmitTest(unittest.TestCase):
             guid = (standard.findtext("GUID") or "").strip()
             if guid:
                 guids.append(guid)
-        self.assertEqual(len(guids), 17 + len(self.real))
-        self.assertEqual(len(set(guids)), 17 + len(self.real))
-        # The retired restore/settle block and the consumer-side hide/entry
-        # triggers are not emitted. Only 17 save-ID flags and one timer apply
-        # trigger per real session remain.
-        manuhiva_apply = 1405003575
-        session_guids = {MARUDIA_APPLY_GUID, IXIMIL_APPLY_GUID, manuhiva_apply}
+        self.assertEqual(len(guids), 17 + 1)
+        self.assertEqual(len(set(guids)), 17 + 1)
+        # The retired restore/settle block, the per-Enclave apply triggers and
+        # the consumer-side hide/entry triggers are not emitted. Only 17
+        # save-ID flags and the one SBR-owned timer trigger remain.
         self.assertEqual(
-            sorted(int(g) for g in guids if int(g) not in session_guids),
-            list(range(2001229975, 2001229992)),
+            sorted(int(g) for g in guids),
+            list(range(2001229975, 2001229992)) + [TIMER_GUID],
         )
         for guid in range(2001229960, 2001229975):
             self.assertNotIn(str(guid), guids)
             self.assertNotIn(f"<GUID>{guid}</GUID>", xml)
-        for guid in (MARUDIA_HIDE_GUID, MARUDIA_ENTRY_APPLY_GUID,
-                     IXIMIL_HIDE_GUID, IXIMIL_ENTRY_APPLY_GUID):
-            self.assertNotIn(str(guid), guids)
+        for guid in RETIRED_APPLY_GUIDS:
+            self.assertNotIn(guid, guids)
             self.assertNotIn(f"<GUID>{guid}</GUID>", xml)
-        for guid in (MARUDIA_APPLY_GUID, IXIMIL_APPLY_GUID, manuhiva_apply):
-            self.assertIn(guid, {int(g) for g in guids})
+        self.assertIn(str(TIMER_GUID), guids)
         # The obsolete consumer-owned Marudia hide trigger is not emitted.
         self.assertNotIn(str(MARUDIA_HIDE_TRIGGER), guids)
 
-    def test_library_allocations_are_session_triggers_only(self):
+    def test_library_allocations_are_the_one_sbr_timer_trigger(self):
         registry, policy = fresh_policy()
         emit.plan_emission(registry, policy, vanilla_guids=set())
         allocations = registry["guid_library"]["allocations"]
-        # One timer apply trigger per real session, from that session's own
-        # band; hide and entry apply triggers are retired.
-        self.assertEqual(
-            sorted(key for key in allocations if key.startswith("hide:")), [])
-        self.assertEqual(
-            sorted(key for key in allocations if key.startswith("entry_apply:")),
-            [])
-        self.assertEqual(len(allocations), len(self.real))
-        self.assertEqual(
-            sorted(allocations),
-            ["apply:1405000000", "apply:2001202000", "apply:2001204000"],
-        )
-        # The retired common machinery keys are recorded as retired, never
-        # emitted and never reusable by first-fit.
+        # One SBR-owned timer trigger; no per-session apply/hide/entry keys.
+        self.assertEqual(allocations, {TIMER_KEY: str(TIMER_GUID)})
+        for prefix in ("apply:", "hide:", "entry_apply:"):
+            self.assertEqual(
+                sorted(key for key in allocations if key.startswith(prefix)),
+                [])
+        # The retired common machinery keys and old per-session triggers are
+        # recorded as retired, never emitted and never reusable by first-fit.
         retired = registry["guid_library"]["retired"]
         retired_guids = {int(v) for v in retired.values()}
         self.assertTrue(
@@ -269,13 +254,10 @@ class EmitTest(unittest.TestCase):
                     "generic_restore", "generic_restore_creative",
                     "settle_flag", "settle_restore", "settle_restore_creative",
                     "hide:2001202000", "hide:2001204000",
-                    "entry_apply:2001202000", "entry_apply:2001204000"):
+                    "entry_apply:2001202000", "entry_apply:2001204000",
+                    "apply:2001202000", "apply:2001204000",
+                    "apply:1405000000"):
             self.assertIn(key, retired)
-        self.assertEqual(
-            allocations["apply:2001202000"], str(MARUDIA_APPLY_GUID))
-        self.assertEqual(
-            allocations["apply:2001204000"], str(IXIMIL_APPLY_GUID))
-        self.assertEqual(allocations["apply:1405000000"], "1405003575")
 
     def test_modop_targets_are_vanilla_anchors(self):
         emission = self.plan()
@@ -461,7 +443,7 @@ class EmitTest(unittest.TestCase):
         # Only the timer apply script is trigger-referenced now.
         self.assertEqual(scripts, {"data/script/sbr.lua"})
 
-    def test_one_session_hide_trigger_and_one_apply_trigger(self):
+    def test_one_sbr_timer_trigger_replaces_the_per_session_triggers(self):
         emission = self.plan()
         xml = emission.outputs["data/config/export/main/asset/assets.xml"]
         root = ET.fromstring(xml)
@@ -469,37 +451,27 @@ class EmitTest(unittest.TestCase):
             op.findtext(".//Standard/Name")
             for op in root.findall("ModOp")
         }
-        # The hide and entry apply triggers are retired: entry runs from the
-        # Lua OnSessionEnter event, the timer apply trigger is bootstrap/backup.
+        # No per-session hide, entry or per-Enclave apply trigger remains;
+        # one SBR-owned timer trigger is emitted.
         self.assertFalse(any((n or "").startswith("Hide Session Based Regions menus in ")
                              for n in names))
         self.assertFalse(any(" on entry " in (n or "") for n in names))
-        self.assertEqual(
-            sum(1 for key in emission.allocation if key.startswith("apply:")),
-            len(self.real))
-        self.assertEqual(
-            sum(1 for key in emission.allocation if key.startswith("hide:")), 0)
-        self.assertEqual(
-            sum(1 for key in emission.allocation
-                if key.startswith("entry_apply:")), 0)
-        self.assertEqual(len(emission.allocation), len(self.real))
-        self.assertIn(
-            "Apply Session Based Regions content in Marudia", xml)
-        self.assertIn(
-            "Apply Session Based Regions content in Iximil", xml)
+        self.assertFalse(any((n or "").startswith(
+            "Apply Session Based Regions content in ") for n in names))
+        self.assertEqual(len(emission.allocation), 1)
+        self.assertEqual(emission.allocation, {TIMER_KEY: str(TIMER_GUID)})
+        self.assertIn("Run Session Based Regions", xml)
+        self.assertIn(f"<GUID>{TIMER_GUID}</GUID>", xml)
 
-    def test_apply_trigger_fires_on_a_timer_not_a_session_condition(self):
+    def test_timer_trigger_fires_on_a_timer_not_a_session_condition(self):
         emission = self.plan()
         xml = emission.outputs["data/config/export/main/asset/assets.xml"]
         root = ET.fromstring(xml)
-        # The entry apply trigger also starts with "Apply "; exclude it so this
-        # test keeps describing only the 2 s timer trigger.
         apply_ops = [
             op for op in root.findall("ModOp")
-            if op.findtext(".//Standard/Name", "").startswith("Apply ")
-            and " on entry " not in op.findtext(".//Standard/Name", "")
+            if op.findtext(".//Standard/Name", "") == "Run Session Based Regions"
         ]
-        self.assertEqual(len(apply_ops), len(self.real))
+        self.assertEqual(len(apply_ops), 1)
         for op in apply_ops:
             _scripts = [n.text.strip() for n in op.iter("ScriptFileName")]
             self.assertEqual(_scripts, ["data/script/sbr.lua"])
@@ -720,34 +692,30 @@ class EmitTest(unittest.TestCase):
         second = self.plan().allocation
         self.assertEqual(first, second)
 
-    def test_session_apply_allocates_inside_its_own_guid_range(self):
+    def test_timer_trigger_allocates_inside_sbr_reserved_block(self):
         emission = self.plan()
-        chosen = int(emission.allocation["apply:2001202000"])
-        self.assertEqual(chosen, MARUDIA_APPLY_GUID)
-        self.assertTrue(MARUDIA_RANGE_START <= chosen <= MARUDIA_RANGE_END)
+        chosen = int(emission.allocation[TIMER_KEY])
+        self.assertEqual(chosen, TIMER_GUID)
+        self.assertTrue(BLOCK_START <= chosen <= BLOCK_END)
 
-    def test_session_apply_pinned_at_range_end_is_accepted(self):
+    def test_timer_pinned_inside_block_is_accepted(self):
         registry, policy = fresh_policy()
-        registry["guid_library"]["allocations"]["apply:2001202000"] = str(
-            MARUDIA_RANGE_END)
+        registry["guid_library"]["allocations"][TIMER_KEY] = "2001229997"
         emission = emit.plan_emission(registry, policy, vanilla_guids=set())
-        self.assertEqual(
-            emission.allocation["apply:2001202000"], str(MARUDIA_RANGE_END))
+        self.assertEqual(emission.allocation[TIMER_KEY], "2001229997")
 
-    def test_apply_allocation_outside_the_session_range_is_refused(self):
+    def test_timer_allocation_on_a_saveid_flag_is_refused(self):
         registry, policy = fresh_policy()
-        # 2001229975 was the old shared-block slot; it is outside Marudia's own
-        # band, so a pinned value there must be refused.
-        registry["guid_library"]["allocations"]["apply:2001202000"] = "2001229975"
+        # 2001229975 is save-ID flag 01; a pinned trigger there must fail.
+        registry["guid_library"]["allocations"][TIMER_KEY] = "2001229975"
         with self.assertRaises(emit.EmitError):
             emit.plan_emission(registry, policy, vanilla_guids=set())
 
     def test_retired_and_vanilla_guid_slots_stay_reserved(self):
         registry, policy = fresh_policy()
-        # A session apply pinned onto a retired common GUID must still be
-        # refused: retired allocations stay reserved forever.
-        registry["guid_library"]["allocations"]["apply:2001202000"] = (
-            str(BLOCK_START))
+        # The timer pinned onto a retired common GUID must still be refused:
+        # retired allocations stay reserved forever.
+        registry["guid_library"]["allocations"][TIMER_KEY] = str(BLOCK_START)
         registry["guid_library"]["retired"]["probe_retired"] = str(BLOCK_START)
         with self.assertRaises(emit.EmitError):
             emit.plan_emission(registry, policy, vanilla_guids=set())
@@ -769,11 +737,11 @@ class EmitTest(unittest.TestCase):
             for guid in range(BLOCK_START, BLOCK_START + 15):
                 self.assertNotIn(str(guid), text, (rel, guid))
 
-    def test_session_apply_in_streets_reserve_is_refused(self):
-        # 2001229959 is the last GUID reserved for Streets Unified; a session
-        # allocation there is outside its own band and the block overlap guard.
+    def test_timer_in_streets_reserve_is_refused(self):
+        # 2001229959 is the last GUID reserved for Streets Unified; the timer
+        # allocation must stay inside SBR's own block.
         registry, policy = fresh_policy()
-        registry["guid_library"]["allocations"]["apply:2001202000"] = "2001229959"
+        registry["guid_library"]["allocations"][TIMER_KEY] = "2001229959"
         with self.assertRaises(emit.EmitError):
             emit.plan_emission(registry, policy, vanilla_guids=set())
 
