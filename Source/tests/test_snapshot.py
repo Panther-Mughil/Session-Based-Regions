@@ -251,7 +251,7 @@ print("WATCH-CAP PASS")
         # the guard — membership in the emitted HIDE_SETS table,
         # which plan_emission builds from every registered session
         # fragment + policy regions/hide sets. A new Enclave (new
-        # configs/sessions/<mod>.json) gets the guard with no edit.
+        # configs/enclaves/<mod>.json) gets the guard with no edit.
         guard = "if not HIDE_SETS[sid_num] then"
         self.assertIn(guard, apply)
         for guid in ("2001202000", "2001204000", "180025", "180023",

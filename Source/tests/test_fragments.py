@@ -26,7 +26,7 @@ import generate  # noqa: E402
 import scan  # noqa: E402
 
 REGISTRY = ROOT / "configs" / "registry.json"
-SESSIONS = ROOT / "configs" / "sessions"
+SESSIONS = ROOT / "configs" / "enclaves"
 FIXTURE_SESSIONS = ROOT / "tests" / "fixtures" / "sessions"
 CANARY = ROOT / "tests" / "fixtures" / "canary"
 CANARY_BROKEN = ROOT / "tests" / "fixtures" / "canary_broken"
@@ -630,7 +630,7 @@ class AllocationSafetyTest(unittest.TestCase):
             # it, so copy them next to the temporary registry too.
             shutil.copytree(ROOT / "configs" / "regions", temp / "regions")
             shutil.copytree(ROOT / "configs" / "mods", temp / "mods")
-            sessions_copy = temp / "sessions"
+            sessions_copy = temp / "enclaves"
             sessions_copy.mkdir()
             fragment_copy = sessions_copy / REAL_FRAGMENT.name
             shutil.copyfile(REAL_FRAGMENT, fragment_copy)
@@ -663,6 +663,20 @@ class AllocationSafetyTest(unittest.TestCase):
                              fragment_before)
             fragment = json.loads(fragment_copy.read_text(encoding="utf-8"))
             self.assertNotIn("guid_library", fragment)
+
+
+class LegacyFolderTest(unittest.TestCase):
+    def test_the_retired_sessions_folder_fails_generation(self):
+        with tempfile.TemporaryDirectory() as raw:
+            temp = Path(raw)
+            registry_copy = temp / "registry.json"
+            shutil.copyfile(REGISTRY, registry_copy)
+            (temp / "sessions").mkdir()
+            with self.assertRaises(generate.PolicyError) as caught:
+                generate.load_registry_data(registry_copy)
+            message = str(caught.exception)
+            self.assertIn("still exists", message)
+            self.assertIn("configs/enclaves", message)
 
 
 if __name__ == "__main__":

@@ -33,7 +33,7 @@ A consumer (for example Land of Harvests) declares `session_based_regions` in
 its own `ModDependencies` and `LoadAfterIds`; SBR never names a consumer.
 
 Placeholder sessions are refused unless --include-placeholders is passed. The
-placeholder fixtures live under tests/fixtures/, never in configs/sessions/, so
+placeholder fixtures live under tests/fixtures/, never in configs/enclaves/, so
 that switch is test-only: it changes nothing in a real build. The build report
 marks every included placeholder explicitly.
 
@@ -96,7 +96,7 @@ CREATOR = "Panther"
 # Session GUID -> display name. This is the single source of truth for the
 # runtime log's `session=` field and for the README table. The two registered
 # consumer sessions (Marudia 2001202000 and Iximil 2001204000) are not listed
-# here: they are read from their configs/sessions/*.json fragments at emit time
+# here: they are read from their configs/enclaves/*.json fragments at emit time
 # and merged into the emitted table, so a new consumer never goes stale.
 KNOWN_SESSION_NAMES: dict[str, str] = {
     "180023": "Old World",
@@ -4517,7 +4517,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
                         help=f"emitted mod folder (default: {DEFAULT_OUT})")
     parser.add_argument("--include-placeholders", action="store_true",
                         help="emit placeholder sessions too (test-only; placeholders "
-                             "live under tests/fixtures, never configs/sessions)")
+                             "live under tests/fixtures, never configs/enclaves)")
     parser.add_argument("--dry-run", action="store_true",
                         help="print the plan and write nothing")
     parser.add_argument("--no-write-registry", action="store_true",

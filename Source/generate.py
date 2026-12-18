@@ -16,7 +16,7 @@ where R is the session's region menu key. The data files are the source:
     sessions. `menu_items` is DERIVED here, never stored.
   * configs/mods/<mod_id>.json - scanner output, one file per source mod:
     its per-region scanned additions and the GUID - source path provenance.
-    Session-owned items never appear; they live in configs/sessions/*.json.
+    Session-owned items never appear; they live in configs/enclaves/*.json.
 
 The base registry holds only shared data: schema_version, library, menu_asset,
 global_keep_unlocked, guid_library and notes.
@@ -70,7 +70,8 @@ VANILLA_SESSION_ORDER = ("180023", "180025", "112132", "180045", "110934")
 DEFAULT_REGISTRY = Path(__file__).resolve().parent / "configs" / "registry.json"
 # A session descriptor lives in its own fragment, not in the base registry.
 # The default folder sits beside the registry it feeds.
-DEFAULT_SESSIONS_DIR_NAME = "sessions"
+DEFAULT_SESSIONS_DIR_NAME = "enclaves"
+LEGACY_SESSIONS_DIR_NAME = "sessions"
 # Region metadata and the scanner's per-mod attribution sit beside the
 # registry too. One file per region, one file per source mod.
 DEFAULT_REGIONS_DIR_NAME = "regions"
@@ -929,8 +930,24 @@ def read_registry_file(path: str | Path) -> dict:
 
 
 def default_sessions_dirs(registry_path: str | Path) -> list[Path]:
-    """The fragment folder beside a registry: `<registry dir>/sessions`."""
+    """The Enclave fragment folder beside a registry: `<registry dir>/enclaves`."""
     return [Path(registry_path).parent / DEFAULT_SESSIONS_DIR_NAME]
+
+
+def refuse_legacy_sessions_dir(registry_path: str | Path) -> None:
+    """Fail clearly if the retired `configs/sessions/` folder still exists.
+
+    There is no compatibility shim: every descriptor must live in
+    `configs/enclaves/`, and a leftover old folder would otherwise be ignored
+    silently.
+    """
+    legacy = Path(registry_path).parent / LEGACY_SESSIONS_DIR_NAME
+    if legacy.is_dir():
+        raise PolicyError(
+            f"{legacy} still exists: the Enclave fragments moved to "
+            f"configs/{DEFAULT_SESSIONS_DIR_NAME}/. Move the files there and "
+            f"remove {legacy.name}/ before generating."
+        )
 
 
 def _session_dirs(value: object) -> list[Path]:
@@ -1164,7 +1181,7 @@ def merge_session_fragments(registry: object, sessions_dir: object = None,
     """Merge the base registry with every session fragment.
 
     The base registry keeps no session descriptor: its `sessions` list is
-    empty. Every descriptor lives in `configs/sessions/*.json`, the only source
+    empty. Every descriptor lives in `configs/enclaves/*.json`, the only source
     of truth. A legacy descriptor still present in the base list merges too.
 
     Fragments are merged in sorted filename order, which keeps the output
@@ -1181,7 +1198,7 @@ def merge_session_fragments(registry: object, sessions_dir: object = None,
     origins.extend(load_session_fragments(sessions_dir, regions))
     if not origins:
         raise PolicyError(
-            "no session descriptors: add configs/sessions/*.json."
+            "no session descriptors: add configs/enclaves/*.json."
         )
 
     seen_guids: dict[str, str] = {}
@@ -1228,6 +1245,7 @@ def load_registry_data(
     for `build_policy`.
     """
     data = read_registry_file(path)
+    refuse_legacy_sessions_dir(path)
     if sessions_dir is None:
         sessions_dir = default_sessions_dirs(path)
     if regions_dir is None:
@@ -1731,6 +1749,7 @@ def import_registry(
     if mods_dir is None:
         mods_dir = default_mods_dirs(path)
     registry = read_registry_file(path)
+    refuse_legacy_sessions_dir(path)
     region_entries = load_region_files(regions_dir)
     presets = load_presets(presets_dir)
     missing = [region for region in presets if region not in region_entries]

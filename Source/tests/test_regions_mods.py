@@ -23,7 +23,7 @@ import scan  # noqa: E402
 REGISTRY = ROOT / "configs" / "registry.json"
 REGIONS = ROOT / "configs" / "regions"
 MODS = ROOT / "configs" / "mods"
-SESSIONS = ROOT / "configs" / "sessions"
+SESSIONS = ROOT / "configs" / "enclaves"
 OUT = ROOT.parent / "Mod"
 MENU_TOTALS = {
     "Moderate": 1637,
@@ -53,7 +53,7 @@ def temp_tree(tmp: str) -> Path:
     shutil.copyfile(REGISTRY, root / "registry.json")
     shutil.copytree(REGIONS, root / "regions")
     shutil.copytree(MODS, root / "mods")
-    shutil.copytree(SESSIONS, root / "sessions")
+    shutil.copytree(SESSIONS, root / "enclaves")
     return root
 
 

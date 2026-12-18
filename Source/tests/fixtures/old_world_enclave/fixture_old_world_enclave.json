@@ -28,5 +28,5 @@
   ],
   "keep_unlocked": [],
   "placeholder": false,
-  "note": "TEST FIXTURE (SBR-12): a fake Enclave hosted in the Old World (Moderate). Kept under tests/fixtures/ only, never in configs/sessions/, so the live Mod/ build is unaffected. Its hide set must be the Moderate menu list minus its own content."
+  "note": "TEST FIXTURE (SBR-12): a fake Enclave hosted in the Old World (Moderate). Kept under tests/fixtures/ only, never in configs/enclaves/, so the live Mod/ build is unaffected. Its hide set must be the Moderate menu list minus its own content."
 }

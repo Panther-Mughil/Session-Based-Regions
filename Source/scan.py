@@ -2289,8 +2289,8 @@ def write_mod_files(
 
 
 def default_fragment_dirs(registry_path: str | Path) -> list[Path]:
-    """The session-fragment folder beside a registry: `<dir>/sessions`."""
-    return [Path(registry_path).parent / "sessions"]
+    """The Enclave fragment folder beside a registry: `<dir>/enclaves`."""
+    return [Path(registry_path).parent / "enclaves"]
 
 
 def apply_to_fragments(sessions_dir: object, result: dict) -> dict[Path, str]:

@@ -24,7 +24,7 @@ import emit  # noqa: E402
 import generate  # noqa: E402
 
 REGISTRY = ROOT / "configs" / "registry.json"
-SESSIONS = ROOT / "configs" / "sessions"
+SESSIONS = ROOT / "configs" / "enclaves"
 FIXTURE_SESSIONS = ROOT / "tests" / "fixtures" / "sessions"
 ALL_SESSIONS = [SESSIONS, FIXTURE_SESSIONS]
 PRESETS = Path(
@@ -51,7 +51,7 @@ IXIMIL_SESSION_GUID = 2001204000
 def fresh_policy():
     # Merge the real fragment plus the placeholder fixtures, so the existing
     # two-session assertions keep their meaning. A real build passes only
-    # configs/sessions/.
+    # configs/enclaves/.
     data = generate.load_registry_data(REGISTRY, sessions_dir=ALL_SESSIONS)
     return data, generate.build_policy(data, source=str(REGISTRY))
 

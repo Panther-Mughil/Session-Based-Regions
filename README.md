@@ -18,7 +18,7 @@ registry.
 Session Based Regions/
   README.md            this document - the only README
   Source/              the developer side
-    configs/           registry, regions/, mods/, sessions/
+    configs/           registry, regions/, mods/, enclaves/
     scan.py            the offline scanner
     generate.py        the offline policy generator
     emit.py            the offline emitter (writes Mod/)
@@ -107,9 +107,9 @@ The base registry, `configs/registry.json`, holds only the shared data:
 `schema_version`, `library`, `menu_asset`, `global_keep_unlocked`, `guid_library`
 and `notes`. The regions live in `configs/regions/<key>.json`, the scanner output
 in `configs/mods/<mod_id>.json`, and every **session descriptor** in its own file
-under `configs/sessions/`, named after the consumer's ModID
+under `configs/enclaves/`, named after the consumer's ModID
 (`land_of_harvests.json`). The generator merges the base registry with the region
-files, the mods files and every `configs/sessions/*.json` before it validates the
+files, the mods files and every `configs/enclaves/*.json` before it validates the
 policy.
 
 A fragment is **one JSON object holding one session descriptor**. It contains no
@@ -145,7 +145,7 @@ real session must also declare `guid_range`. At least one of `categories`,
 ### Fragment merge rules
 
 - The base registry's `sessions` list is normally empty. The generator reads
-  every `configs/sessions/*.json` and merges them in sorted filename order.
+  every `configs/enclaves/*.json` and merges them in sorted filename order.
 - Each fragment is **validated on its own first**. A malformed fragment is
   reported with its filename and field path, and the validation reports **all**
   its errors, not just the first.
@@ -161,7 +161,7 @@ real session must also declare `guid_range`. At least one of `categories`,
   read-only Land of Harvests gates (`Scratch/anno_lint.py` and
   `Scratch/test_loh.py`) read the fragments directly.
 
-A literal example is `configs/sessions/land_of_harvests.json`; the short shape
+A literal example is `configs/enclaves/land_of_harvests.json`; the short shape
 is:
 
 ```json
@@ -190,7 +190,7 @@ outside the modder-facing folder and outside `configs/`, under
 `tests/fixtures/sessions/`. They are merged only by the tests, never by a real
 build. The offline canary (a second real-shaped session) lives in
 `tests/fixtures/canary/`. The real in-game canary is now The Golden Fibre
-(`iximil`), which ships `configs/sessions/iximil.json` and depends on SBR.
+(`iximil`), which ships `configs/enclaves/iximil.json` and depends on SBR.
 
 A session that owns its **own** region (its own construction-menu key) does not
 need SBR at all: it has no shared menu to hide. SBR is for a custom session that
@@ -313,8 +313,8 @@ own content.
 
 These are the counts of the committed snapshot, scanned from the game's own
 mod roots with auto-detection. The shipped build merges two real fragments:
-`configs/sessions/land_of_harvests.json` (Marudia) and
-`configs/sessions/iximil.json` (Iximil, the session inside The Golden Fibre).
+`configs/enclaves/land_of_harvests.json` (Marudia) and
+`configs/enclaves/iximil.json` (Iximil, the session inside The Golden Fibre).
 The two `999...` placeholder fixtures are merged by the tests only, never by a
 real build.
 
@@ -554,7 +554,7 @@ adding a session never changes another consumer's triggers.
 This is the reason the registry is central.
 
 - **Add a session in an existing region.** Drop one file into
-  `configs/sessions/` named after the consumer's ModID. Every other session in
+  `configs/enclaves/` named after the consumer's ModID. Every other session in
   that same region grows its hide set by the new session's owned items. The
   generator recomputes all sets on every run; there is nothing to hand-edit.
   Declare its `content_items`, its `progression_items` and `always_on_entry`,
@@ -562,7 +562,7 @@ This is the reason the registry is central.
 - **Add a session in a new region.** Sessions in the other regions are
   unchanged.
 - **Run the offline canary.** Merge `tests/fixtures/canary/` as well as
-  `configs/sessions/` in a test. The good canary emits a second real session;
+  `configs/enclaves/` in a test. The good canary emits a second real session;
   the deliberately broken `tests/fixtures/canary_broken/` must fail with its
   own filename and leave the good build byte-identical. Neither fixture is ever
   shipped. The real second consumer now exists: The Golden Fibre (`iximil`)
@@ -742,7 +742,7 @@ python3 -I emit.py
 python3 -I emit.py --dry-run --no-write-registry
 
 # Test-only preview that includes the 999... placeholder sessions. Placeholders
-# live under tests/fixtures/, never in configs/sessions/, so this flag does
+# live under tests/fixtures/, never in configs/enclaves/, so this flag does
 # nothing in a real build.
 python3 -I emit.py --include-placeholders --out /tmp/sbr-preview
 
@@ -854,7 +854,7 @@ The emitted `sbr.lua` writes one header line per game launch to
 session=<guid(name)> | participant=<id(source)> | paths=event,heartbeat`.
 The hash is a digest of the merged registry the build was emitted from (the
 base registry, the `configs/regions/*.json` files and every
-`configs/sessions/*.json`). In the current emit it is `ab8396d2` with
+`configs/enclaves/*.json`). In the current emit it is `ab8396d2` with
 `sessions=2`; it is not a schema version, and it changes whenever the merged
 registry does. See "Logs and state files (final layout)" above for the folder,
 the state files and every log key.
@@ -864,7 +864,7 @@ looking up a GUID. A known session prints `session=180023(Old World)`; a GUID
 the table does not hold prints `session=1720000000(unregistered)` and still
 carries its number. The table is the `KNOWN_SESSION_NAMES` dict in `emit.py`;
 the two registered consumer sessions are appended from their
-`configs/sessions/*.json` fragments at emit time, so a new session never goes
+`configs/enclaves/*.json` fragments at emit time, so a new session never goes
 stale.
 
 | Session GUID | Name |
@@ -895,7 +895,7 @@ component.
 
 **Placeholders.** Sessions with `"placeholder": true` are not emitted unless
 `--include-placeholders` is passed. The placeholder fixtures live under
-`tests/fixtures/sessions/`, never in `configs/sessions/`, so the switch is
+`tests/fixtures/sessions/`, never in `configs/enclaves/`, so the switch is
 **test-only**: it affects nothing in a real build. It exists so the tests can
 emit the fixtures for an offline inspection; the build report and every
 placeholder session's trigger name mark it explicitly.
@@ -952,7 +952,7 @@ authority for them.
 
 ## What this project deliberately does not do
 
-- No placeholder session ships, and none is in `configs/sessions/`. The two
+- No placeholder session ships, and none is in `configs/enclaves/`. The two
   `999...` fixtures live under `tests/fixtures/sessions/` and are merged only by
   the tests; `--include-placeholders` is a test-only switch.
 - No edits to `Projects/Anno-Forge/`, the archived SessionMenuGate, the

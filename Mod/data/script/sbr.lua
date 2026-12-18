@@ -1784,7 +1784,7 @@ do
     LOG_STATE.debug_flag = LOG_STATE.dir .. "/SBR_debug.on"
 end
 
-LOG_STATE.rhash = "5df5fa0d"
+LOG_STATE.rhash = "1e2f74a7"
 LOG_STATE.state_path = function(what)
     return LOG_STATE.dir .. "/SBR_state_" .. tostring(what) .. "_"
         .. participant_key() .. "_" .. LOG_STATE.rhash .. ".txt"
@@ -2187,7 +2187,7 @@ local KNOWN_SESSIONS = {
 -- emit time; SESSION_COUNT is the number of real sessions in the build.
 local BUILD = "0.1.0"
 local SESSION_COUNT = 3
-local REGISTRY_HASH = "5df5fa0d"
+local REGISTRY_HASH = "1e2f74a7"
 
 -- fails/note_fail and marker_exists moved up into the shared Lua helpers
 -- (before LOG_LUA). Do not redeclare them here.

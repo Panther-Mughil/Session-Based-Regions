@@ -33,7 +33,7 @@ REGIONS_DIR = ROOT / "configs" / "regions"
 MODS_DIR = ROOT / "configs" / "mods"
 # The real fragment folder is what the modder submits. The placeholder fixtures
 # live outside it, so only tests that exercise two sessions merge them.
-SESSIONS = ROOT / "configs" / "sessions"
+SESSIONS = ROOT / "configs" / "enclaves"
 FIXTURE_SESSIONS = ROOT / "tests" / "fixtures" / "sessions"
 ALL_SESSIONS = [SESSIONS, FIXTURE_SESSIONS]
 # Land of Harvests owns Marudia's construction tabs. Its Uzhavar category
@@ -386,7 +386,7 @@ class ModdedRegionTest(unittest.TestCase):
 
 class ShippedRegistryTest(unittest.TestCase):
     def test_the_real_fragment_build_is_two_sessions_and_hides_278(self):
-        # The shipped build merges the base registry with configs/sessions/*.json
+        # The shipped build merges the base registry with configs/enclaves/*.json
         # only. It carries two real Colony01 sessions: Marudia (hide 323) and
         # Iximil (hide 290).
         policy = generate.load_registry(ROOT / "configs" / "registry.json")
