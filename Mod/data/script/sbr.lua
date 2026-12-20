@@ -3219,6 +3219,15 @@ if not hide_items then
     -- invalidates the Enclave apply marker even when no restore runs
     -- (the retired restore trigger used to clear it on every host arrival).
     marker_remove(APPLY_MARKER)
+    -- Keep the always-unlocked set unlocked on every host tick. A third-party
+    -- SessionEnter trigger can relock one of these after the restore pass
+    -- (for example AncientShores' Session Lock Controller(Old World) (2001200902)
+    -- locks Paved Street (1010035) when entering Old World (180023)), and a
+    -- latched marker stops the restore from running again until the next
+    -- arrival. ALWAYS_UNLOCKED is vanilla plus Streets Unified data only.
+    for i = 1, #ALWAYS_UNLOCKED do
+        unlock_if_locked(ALWAYS_UNLOCKED[i])
+    end
     -- Heartbeat backup (2026-12-15 owner decision): the event callback is
     -- the primary restore path and the old per-host restore triggers are
     -- retired. This timer apply still fires in every session and is proven
