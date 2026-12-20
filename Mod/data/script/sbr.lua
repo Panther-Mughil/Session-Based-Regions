@@ -4734,3 +4734,155 @@ if not _G.SBR_PROBE_DONE then
         pcall(function() pf:close() end)
     end)
 end
+
+-- ===== SBR_RUNTIME_SCAN probe 2: full mod scan timing (test copy only, 2026-12-20) =====
+-- Once per game process. Reads every loaded mod's assets.xml, follows Include files,
+-- counts menu words and times it. Writes SBR_scan2.log beside SBR's own log.
+if not _G.SBR_SCAN2_DONE then
+    _G.SBR_SCAN2_DONE = true
+    pcall(function()
+        if LOG_STATE.no_write then return end
+        local okf, pf = pcall(function() return io.open(LOG_STATE.dir .. "/SBR_scan2.log", "w") end)
+        if not (okf and pf) then return end
+        local function plog(msg)
+            pcall(function() pf:write(tostring(msg) .. "\n") end)
+        end
+        local function read_all(p)
+            local ok, f = pcall(function() return io.open(p, "rb") end)
+            if not (ok and f) then return nil end
+            local okr, s = pcall(function() return f:read("a") end)
+            pcall(function() f:close() end)
+            if okr and type(s) == "string" then return s end
+            return nil
+        end
+        local function slash(p) return (string.gsub(p, "\\", "/")) end
+        local function dirname(p) return string.match(p, "^(.*)/[^/]*$") or "." end
+        local function collapse(p)
+            local parts = {}
+            for seg in string.gmatch(p, "[^/]+") do
+                if seg == ".." and #parts > 0 and parts[#parts] ~= ".." then
+                    parts[#parts] = nil
+                elseif seg ~= "." then
+                    parts[#parts + 1] = seg
+                end
+            end
+            return table.concat(parts, "/")
+        end
+        local function count(text, word)
+            local n, pos = 0, 1
+            while true do
+                local s = string.find(text, word, pos, true)
+                if not s then return n end
+                n = n + 1
+                pos = s + #word
+            end
+        end
+
+        local t_clock0, t_wall0 = os.clock(), os.time()
+        plog("== SBR_scan2 start os.time=" .. tostring(t_wall0))
+
+        local loader = read_all("C:\\users\\steamuser/Documents/Anno 1800/log/mod-loader.log")
+        if not loader then
+            plog("mod-loader.log not opened")
+            pcall(function() pf:close() end)
+            return
+        end
+        local lines = {}
+        for raw in string.gmatch(loader, "[^\n]+") do
+            lines[#lines + 1] = (string.gsub(raw, "\r$", ""))
+        end
+        local block_start = 1
+        for i = 1, #lines do
+            if string.find(lines[i], "Load mods", 1, true) then block_start = i end
+        end
+        local roots, seen_root = {}, {}
+        for i = block_start, #lines do
+            if string.find(lines[i], "] Load [", 1, true) then
+                local fp = string.match(lines[i], " from (.+)$")
+                if fp then
+                    fp = slash(fp)
+                    if not seen_root[fp] then
+                        seen_root[fp] = true
+                        roots[#roots + 1] = fp
+                    end
+                end
+            end
+        end
+
+        local tot = { mods = 0, with_assets = 0, files = 0, bytes = 0, missing = 0, cc = 0, bl = 0, rm = 0 }
+        local results, missing_lines = {}, {}
+        for _, root in ipairs(roots) do
+            local okm, errm = pcall(function()
+                local r = { root = root, files = 0, bytes = 0, missing = 0, cc = 0, bl = 0, rm = 0 }
+                local c0 = os.clock()
+                local seen = {}
+                local function scan(path, depth)
+                    local key = string.lower(path)
+                    if seen[key] or depth > 12 then return end
+                    seen[key] = true
+                    local text = read_all(path)
+                    if not text then
+                        if depth > 0 then
+                            r.missing = r.missing + 1
+                            if #missing_lines < 60 then missing_lines[#missing_lines + 1] = root .. " -> " .. path end
+                        end
+                        return
+                    end
+                    r.files = r.files + 1
+                    r.bytes = r.bytes + #text
+                    r.cc = r.cc + count(text, "ConstructionCategory")
+                    r.bl = r.bl + count(text, "BuildingList")
+                    r.rm = r.rm + count(text, "RegionMenu")
+                    local here = dirname(path)
+                    for raw_file in string.gmatch(text, "<Include%s+File%s*=%s*[\"']([^\"']+)[\"']") do
+                        local file = slash(raw_file)
+                        local target
+                        if string.sub(file, 1, 1) == "/" then
+                            target = root .. file
+                        else
+                            target = here .. "/" .. file
+                        end
+                        local drive = string.match(target, "^(%a:)/")
+                        if drive then
+                            target = drive .. "/" .. collapse(string.sub(target, 4))
+                        else
+                            target = collapse(target)
+                        end
+                        scan(target, depth + 1)
+                    end
+                end
+                scan(root .. "/data/config/export/main/asset/assets.xml", 0)
+                r.secs = os.clock() - c0
+                tot.mods = tot.mods + 1
+                if r.files > 0 then tot.with_assets = tot.with_assets + 1 end
+                tot.files = tot.files + r.files
+                tot.bytes = tot.bytes + r.bytes
+                tot.missing = tot.missing + r.missing
+                tot.cc = tot.cc + r.cc
+                tot.bl = tot.bl + r.bl
+                tot.rm = tot.rm + r.rm
+                results[#results + 1] = r
+            end)
+            if not okm then plog("MOD ERROR " .. root .. " " .. tostring(errm)) end
+        end
+
+        local clock_s = os.clock() - t_clock0
+        local wall_s = os.time() - t_wall0
+        plog(string.format("SUMMARY mods=%d with_assets=%d files=%d bytes=%d missing_includes=%d ConstructionCategory=%d BuildingList=%d RegionMenu=%d clock_s=%.3f wall_s=%d",
+            tot.mods, tot.with_assets, tot.files, tot.bytes, tot.missing, tot.cc, tot.bl, tot.rm, clock_s, wall_s))
+        plog("-- missing includes (max 60)")
+        for _, m in ipairs(missing_lines) do plog("MISSING " .. m) end
+        plog("-- per mod: files bytes CC BL RM secs root")
+        for _, r in ipairs(results) do
+            plog(string.format("MOD %d %d %d %d %d %.4f %s", r.files, r.bytes, r.cc, r.bl, r.rm, r.secs, r.root))
+        end
+        table.sort(results, function(a, b) return a.secs > b.secs end)
+        plog("-- 10 slowest")
+        for i = 1, math.min(10, #results) do
+            local r = results[i]
+            plog(string.format("SLOW %.4f %d bytes %s", r.secs, r.bytes, r.root))
+        end
+        plog("== SBR_scan2 end ==")
+        pcall(function() pf:close() end)
+    end)
+end
