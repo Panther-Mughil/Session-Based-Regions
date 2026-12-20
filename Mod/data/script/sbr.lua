@@ -4552,3 +4552,185 @@ do
 end
 -- Timer trigger: bootstrap (register the listener) and backup entry/restore.
 apply_entry("timer")
+
+-- ===== SBR_RUNTIME_SCAN one-time probe (test copy only, 2026-12-20) =====
+-- Once per game process. Every step is pcall-wrapped, so nothing here can break SBR.
+-- Writes SBR_probe.log into the same folder SBR uses for its own logs (LOG_STATE.dir).
+if not _G.SBR_PROBE_DONE then
+    _G.SBR_PROBE_DONE = true
+    pcall(function()
+        if LOG_STATE.no_write then return end
+        local okf, pf = pcall(function() return io.open(LOG_STATE.dir .. "/SBR_probe.log", "a") end)
+        if not (okf and pf) then return end
+        local function plog(msg)
+            pcall(function() pf:write(tostring(msg) .. "\n") pf:flush() end)
+        end
+        local function section(name, fn)
+            local ok, err = pcall(fn)
+            if not ok then plog(name .. " ERROR " .. tostring(err)) end
+        end
+        local GAME_ROOT = "/mnt/G/Games/Anno 1800"
+        local function norm(p) return (string.gsub(p, "\\", "/")) end
+        local function read_all(p)
+            local ok, f = pcall(function() return io.open(p, "rb") end)
+            if not (ok and f) then return nil end
+            local okr, s = pcall(function() return f:read("*a") end)
+            pcall(function() f:close() end)
+            if okr and type(s) == "string" then return s end
+            return nil
+        end
+
+        plog("== SBR_probe start os.time=" .. tostring(os.time()) .. " dir=" .. tostring(LOG_STATE.dir))
+
+        -- Probe 1: mod-loader.log, from the same Documents logic as SBR, then the known path, then SettingsFileName.
+        local loader_lines, loader_path = nil, nil
+        section("P1", function()
+            local home = nil
+            local okh, hv = pcall(function() return os.getenv("USERPROFILE") end)
+            if okh and type(hv) == "string" and hv ~= "" then home = hv end
+            if not home then
+                local okh2, hv2 = pcall(function() return os.getenv("HOME") end)
+                if okh2 and type(hv2) == "string" and hv2 ~= "" then home = hv2 end
+            end
+            local candidates = {}
+            if home then candidates[#candidates + 1] = home .. "/Documents/Anno 1800/log/mod-loader.log" end
+            candidates[#candidates + 1] = "/home/mughil/Games/anno-1800/drive_c/users/steamuser/Documents/Anno 1800/log/mod-loader.log"
+            local oks, setf = pcall(function() return ts.GameSetup.SettingsFileName end)
+            if oks and type(setf) == "string" then
+                local folder = string.match(setf, "^(.*)[/\\][^/\\]*$")
+                if folder then candidates[#candidates + 1] = folder .. "/log/mod-loader.log" end
+            end
+            local text = nil
+            for _, p in ipairs(candidates) do
+                local t = read_all(p)
+                if t then
+                    plog("P1 try " .. p .. " -> opened")
+                    text = t
+                    loader_path = p
+                    break
+                else
+                    plog("P1 try " .. p .. " -> not opened")
+                end
+            end
+            if not text then return end
+            plog("P1 size_bytes=" .. #text .. " path=" .. tostring(loader_path))
+            local lines = {}
+            local pos = 1
+            while pos <= #text do
+                local e = string.find(text, "\n", pos, true)
+                local raw
+                if e then
+                    raw = string.sub(text, pos, e - 1)
+                    pos = e + 1
+                else
+                    raw = string.sub(text, pos)
+                    pos = #text + 1
+                end
+                lines[#lines + 1] = (string.gsub(raw, "\r$", ""))
+            end
+            local block_start = nil
+            for i = 1, #lines do
+                if string.find(lines[i], "Load mods", 1, true) then block_start = i end
+            end
+            if not block_start then
+                plog("P1 no Load mods block found")
+                return
+            end
+            local load_count = 0
+            for i = block_start, #lines do
+                if string.find(lines[i], "] Load [", 1, true) then load_count = load_count + 1 end
+            end
+            plog("P1 last_block_start_line=" .. block_start .. " total_lines=" .. #lines .. " load_lines_in_last_block=" .. load_count)
+            loader_lines = { first = block_start, all = lines }
+        end)
+
+        if not loader_lines then
+            plog("== SBR_probe end (no loader block) ==")
+            pcall(function() pf:close() end)
+            return
+        end
+        local lines = loader_lines.all
+        local block_start = loader_lines.first
+
+        -- Probe 2: first 3 "from <path>" entries of the last block.
+        local from_paths = {}
+        section("P2", function()
+            for i = block_start, #lines do
+                local fp = string.match(lines[i], ".* from (.+)$")
+                if fp and #from_paths < 3 then from_paths[#from_paths + 1] = fp end
+            end
+            local suffixes = {
+                { "\\modinfo.json", "/modinfo.json" },
+                { "\\data\\config\\export\\main\\asset\\assets.xml", "/data/config/export/main/asset/assets.xml" },
+            }
+            for _, fp in ipairs(from_paths) do
+                for _, s in ipairs(suffixes) do
+                    local tries = { fp .. s[1], GAME_ROOT .. "/" .. norm(fp) .. s[2] }
+                    for _, p in ipairs(tries) do
+                        local t = read_all(p)
+                        plog("P2 " .. p .. " -> " .. (t and "yes" or "no") .. (t and (" bytes=" .. #t) or ""))
+                    end
+                end
+            end
+        end)
+
+        -- Probe 3: Land of Harvests assets.xml, whole, and a timed ConstructionCategory count.
+        section("P3", function()
+            local loh_fp = nil
+            for i = block_start, #lines do
+                if string.find(lines[i], "land_of_harvests", 1, true) then
+                    loh_fp = string.match(lines[i], ".* from (.+)$")
+                    break
+                end
+            end
+            if not loh_fp then
+                plog("P3 no land_of_harvests line in last block")
+                return
+            end
+            local suffix_win = "\\data\\config\\export\\main\\asset\\assets.xml"
+            local suffix_posix = "/data/config/export/main/asset/assets.xml"
+            local text, used = read_all(loh_fp .. suffix_win), loh_fp .. suffix_win
+            if not text then
+                used = GAME_ROOT .. "/" .. norm(loh_fp) .. suffix_posix
+                text = read_all(used)
+            end
+            if not text then
+                plog("P3 assets.xml not opened: " .. loh_fp)
+                return
+            end
+            plog("P3 opened=" .. used .. " bytes=" .. #text)
+            local t0 = os.clock()
+            local cnt, p3 = 0, 1
+            while true do
+                local s = string.find(text, "ConstructionCategory", p3, true)
+                if not s then break end
+                cnt = cnt + 1
+                p3 = s + 1
+            end
+            local dt = os.clock() - t0
+            plog("P3 ConstructionCategory_matches=" .. cnt .. " os_clock_seconds=" .. tostring(dt))
+        end)
+
+        -- Probe 4: which Lua and OS calls are allowed in this runtime.
+        local function p4(label, fn)
+            local ok, res = pcall(fn)
+            if ok then
+                plog("P4 " .. label .. " OK result_type=" .. type(res))
+                if type(res) == "userdata" then pcall(function() res:close() end) end
+                if type(res) == "string" and label == "os.tmpname" then pcall(function() os.remove(res) end) end
+            else
+                plog("P4 " .. label .. " ERROR " .. tostring(res))
+            end
+        end
+        section("P4", function()
+            p4("io.popen", function() return io.popen("cmd /c echo hi") end)
+            p4("os.execute", function() return os.execute() end)
+            p4("os.tmpname", function() return os.tmpname() end)
+            p4("load", function() return load("return 1") end)
+            p4("dofile", function() return type(dofile) end)
+        end)
+
+        plog("== SBR_probe end ==")
+        pcall(function() pf:close() end)
+    end)
+end
