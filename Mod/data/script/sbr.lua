@@ -1558,6 +1558,58 @@ local function marker_remove(path)
     marker_write(path, "invalidated", 0)
 end
 
+-- Right-click menu switch: turned off inside an Enclave, restored to the
+-- player's own setting on every host path. The remembered original value is
+-- stored in a state file so a crash or reload inside an Enclave still
+-- restores it when the player next reaches a host session.
+LOG_STATE.rightclick_path = LOG_STATE.state_path("rightclick")
+LOG_STATE.rightclick_read = function()
+    local f = io_open_any(LOG_STATE.rightclick_path, "r")
+    if not f then return nil end
+    local ok, data = pcall(function() return f:read("*a") end)
+    pcall(function() f:close() end)
+    if not (ok and type(data) == "string") then return nil end
+    local v = data:match("^(%d+)")
+    if v == "0" then return false end
+    if v == "1" then return true end
+    return nil
+end
+LOG_STATE.rightclick_remember = function()
+    local saved = LOG_STATE.rightclick_read()
+    if saved ~= nil then return saved end
+    local ok, v = pcall(function() return ts.Options.GetRightclickMenuEnabled() end)
+    if not ok or v == nil then return nil end
+    saved = (v == true or v == 1)
+    if not LOG_STATE.no_write then
+        pcall(function()
+            local out = io.open(write_path(LOG_STATE.rightclick_path), "w")
+            if out then
+                out:write(saved and "1\n" or "0\n")
+                out:close()
+            end
+        end)
+    end
+    return saved
+end
+LOG_STATE.rightclick_disable = function()
+    LOG_STATE.rightclick_remember()
+    pcall(function() ts.Options.SetRightclickMenuEnabled(false) end)
+end
+LOG_STATE.rightclick_forget = function()
+    if LOG_STATE.no_write then return end
+    pcall(function()
+        if marker_exists(LOG_STATE.rightclick_path) then
+            os.remove(write_path(LOG_STATE.rightclick_path))
+        end
+    end)
+end
+LOG_STATE.rightclick_restore = function()
+    local saved = LOG_STATE.rightclick_read()
+    if saved == nil then return end
+    pcall(function() ts.Options.SetRightclickMenuEnabled(saved) end)
+    LOG_STATE.rightclick_forget()
+end
+
 -- -------------------------------------------------------------------- log --
 -- Cursor: one "epoch|ident|session|branch|marker|failed=N" line per distinct
 -- key, so two modules alternating every 2 s do not overwrite each other's
@@ -2844,6 +2896,14 @@ LOG_STATE.thresholds = {
 do
     local function restore_decision_body(via_override)
     LOG_STATE.ledger_stats = { taken = 0, returned = 0 }
+    -- Any host restore path (event or heartbeat) puts the player's own
+    -- right-click menu setting back before the early returns below. Never
+    -- inside a registered Enclave.
+    local _rc_sid = session_guid()
+    local _rc_n = tonumber(_rc_sid)
+    if not (_rc_n and _G.SBR_RT and _G.SBR_RT.is_session(_rc_n)) then
+        LOG_STATE.rightclick_restore()
+    end
     local ITEMS = _G.SBR_RT and _G.SBR_RT.items()
     if not ITEMS then
         local rsid = session_guid()
@@ -3213,6 +3273,8 @@ local hide_items = _G.SBR_RT.hide(sid_num)
 -- does nothing (restore owns hosts). Inside, relock additionally
 -- requires the entered-token below — never session_guid() alone.
 if not hide_items then
+    -- Host path (heartbeat included): restore the right-click menu setting.
+    LOG_STATE.rightclick_restore()
     local _hg_tok_sess = LOG_STATE.token_read()
     LOG_STATE.token_clear()
     -- Marker housekeeping moved to the host heartbeat: a host pass
@@ -3448,6 +3510,10 @@ if hide_items and not _confirmed then
     })
     return
 end
+-- Enclave entry (confirmed): remember the player's right-click menu setting
+-- once and switch the menu off while inside the Enclave.
+LOG_STATE.rightclick_disable()
+
 local transfering_tag = "transfering=deferred"
 
 -- SBR-21 + SBR-30 re-hide, BEFORE the marker return: on every apply pass
