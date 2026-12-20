@@ -2307,43 +2307,6 @@ def default_fragment_dirs(registry_path: str | Path) -> list[Path]:
     return [Path(registry_path).parent / "enclaves"]
 
 
-def apply_to_fragments(sessions_dir: object, result: dict) -> dict[Path, str]:
-    """Render every fragment whose `session_additions` changed.
-
-    The base registry holds no session descriptors once fragments are in use,
-    so the modder's fragment is the source of truth for `session_additions`.
-    Only that field is replaced; the rest of the fragment is re-serialised with
-    the same pretty-print the registry uses, so an unchanged fragment is
-    byte-identical and is not returned here.
-    """
-    directories = (
-        sessions_dir
-        if isinstance(sessions_dir, (list, tuple))
-        else [sessions_dir]
-    )
-    scanned_sessions = result.get("sessions", {})
-    changed: dict[Path, str] = {}
-    for directory in directories:
-        folder = Path(directory)
-        if not folder.is_dir():
-            continue
-        for path in sorted(folder.glob("*.json")):
-            try:
-                data = json.loads(path.read_text(encoding="utf-8"))
-            except (OSError, json.JSONDecodeError):
-                continue
-            if not isinstance(data, dict):
-                continue
-            guid = as_digits(data.get("session_guid"))
-            scanned = scanned_sessions.get(guid or "", {})
-            additions = list(scanned.get("session_additions", []))
-            if data.get("session_additions") == additions:
-                continue
-            data["session_additions"] = additions
-            changed[path] = json.dumps(data, indent=2, ensure_ascii=False) + "\n"
-    return changed
-
-
 def write_scan_outputs(
     registry_path: str | Path,
     result: dict,
@@ -2351,10 +2314,9 @@ def write_scan_outputs(
 ) -> str:
     """Write the scanner output: one mods file per source mod.
 
-    The base registry, the region files and the session fragments are never
+    The base registry, the region files and the Enclave files are never
     written here. Region `curated` is hand-maintained, so the scanner does not
-    prune it. A session fragment's `session_additions` is a separate write
-    (`apply_to_fragments`) and is not part of this attribution job.
+    prune it.
     """
     path = Path(registry_path)
     if mods_dir is None:
@@ -2465,7 +2427,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument(
         "--write",
         action="store_true",
-        help="Write configs/mods/*.json and session_additions to the fragments",
+        help="Write configs/mods/*.json",
     )
     parser.add_argument("--strict", action="store_true",
                         help="Exit 1 when there are warnings")

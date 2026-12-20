@@ -25,8 +25,7 @@ registry's `guid_library.allocations` map. The trigger runs the generic
 `data/script/sbr.lua` on a 2 s timer, which unlocks the session's content and
 relocks its hide set at runtime; entry and restore also run from the Lua
 `OnSessionEnter` event, so the timer is the bootstrap and heartbeat backup. A
-session fragment's `guid_range` is no longer used by emission (kept readable
-until SBR-31). A second run is byte-identical.
+second run is byte-identical.
 
 Dependency direction: SBR is a shared library and depends on no consumer mod.
 A consumer (for example Land of Harvests) declares `session_based_regions` in
@@ -34,8 +33,7 @@ its own `ModDependencies` and `LoadAfterIds`; SBR never names a consumer.
 
 Placeholder sessions are refused unless --include-placeholders is passed. The
 placeholder fixtures live under tests/fixtures/, never in configs/enclaves/, so
-that switch is test-only: it changes nothing in a real build. The build report
-marks every included placeholder explicitly.
+that switch is test-only: it changes nothing in a real build.
 
 Usage:
   python3 -I emit.py --dry-run
@@ -3769,7 +3767,7 @@ def _registry_guids(registry: dict) -> set[str]:
             continue
         for field in ("session_guid",):
             add(entry.get(field))
-        for field in ("categories", "items", "session_additions",
+        for field in ("categories", "items",
                       "content_items", "progression_items", "always_on_entry",
                       "keep_unlocked"):
             for item in entry.get(field, []) or []:
@@ -3984,11 +3982,22 @@ def plan_emission(registry: dict, policy: "generate.Policy",
     for values in hide_sets.values():
         restore_items |= set(values)
     restore_items = guid_sort(restore_items)
-    content_sets = {s.session_guid: s.content_items for s in selected}
-    progression_sets = {s.session_guid: s.progression_items for s in selected}
-    always_sets = {s.session_guid: s.always_on_entry for s in selected}
-    forced_sets = {s.session_guid: s.forced_content for s in selected}
-    tier_sets = {s.session_guid: s.tier_goods for s in selected}
+    # Placeholder sessions are offline fixtures; even in an inspection build
+    # their owned GUIDs must never reach a content table, owner map or relock
+    # list. They keep their session entry (and hide set) for the report.
+    def emitted_set(session, values):
+        return frozenset() if session.placeholder else values
+
+    content_sets = {
+        s.session_guid: emitted_set(s, s.content_items) for s in selected}
+    progression_sets = {
+        s.session_guid: emitted_set(s, s.progression_items) for s in selected}
+    always_sets = {
+        s.session_guid: emitted_set(s, s.always_on_entry) for s in selected}
+    forced_sets = {
+        s.session_guid: emitted_set(s, s.forced_content) for s in selected}
+    tier_sets = {
+        s.session_guid: emitted_set(s, s.tier_goods) for s in selected}
     content_union: set[str] = set()
     for values in content_sets.values():
         content_union |= set(values)
@@ -4239,6 +4248,8 @@ def plan_emission(registry: dict, policy: "generate.Policy",
     # content item of every selected session; everything else is "host".
     _owners: dict[str, str] = {}
     for _sess in selected:
+        if _sess.placeholder:
+            continue
         for _g in _sess.content_items:
             _owners[str(_g)] = str(_sess.session_guid)
     content_owners_lua = "\n".join(

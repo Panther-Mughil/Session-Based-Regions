@@ -166,13 +166,6 @@ def merged_from_scan(registry=None, cache=None, roots=None):
         for entry in scan.build_mod_files(result).values()
     ]
     data = json.loads(json.dumps(reg))
-    # In a real build scan.write_scan_outputs() writes each session's scanned
-    # additions back to its fragment; mirror that here so build_policy sees
-    # the same session ownership.
-    for entry in data.get("sessions", []):
-        guid = str(entry.get("session_guid", ""))
-        scanned = result.get("sessions", {}).get(guid, {})
-        entry["session_additions"] = list(scanned.get("session_additions", []))
     merged = generate.merge_region_sources(
         data, region_entries_for(reg, cache), mod_files, source="<scan>"
     )
@@ -311,9 +304,12 @@ class ScannedPolicyTest(unittest.TestCase):
         alpha_hide = policy.hide_set(sessions["10"])
         beta_hide = policy.hide_set(sessions["20"])
 
-        self.assertIn("7770012", sessions["10"].session_additions)
+        # The scanner reports the addition in its own result; the Enclave
+        # files are the only ownership source, so an undeclared scanned
+        # addition is in neither hide set.
+        self.assertIn("7770012", result["sessions"]["10"]["session_additions"])
         self.assertNotIn("7770012", alpha_hide)
-        self.assertIn("7770012", beta_hide)
+        self.assertNotIn("7770012", beta_hide)
 
         # The scanned region contribution still reaches both sessions.
         self.assertIn("7770002", alpha_hide)

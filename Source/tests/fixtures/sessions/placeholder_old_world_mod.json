@@ -1,18 +1,17 @@
 {
-  "mod_id": "PLACEHOLDER_old_world_mod",
+  "format_version": 1,
+  "mod_id": "placeholder_old_world_mod",
   "mod_name": "PLACEHOLDER - Old World session",
-  "session_guid": "999000003",
-  "session_name": "PLACEHOLDER Old World Session",
-  "region": "Moderate",
-  "script_prefix": "placeholder_old_world",
-  "categories": [
-    "999000020"
+  "name": "PLACEHOLDER Old World Session",
+  "session": 999000003,
+  "host": "old_world",
+  "about": "PLACEHOLDER: a session in a different region. It must not affect either Colony01 session. Replace it before use.",
+  "tiers": {},
+  "tabs": [
+    { "guid": 999000020, "unlock": "entry" }
   ],
-  "items": [
-    "999000021"
+  "menu": [
+    { "guid": 999000021, "unlock": "entry" }
   ],
-  "keep_unlocked": [],
-  "placeholder": true,
-  "note": "PLACEHOLDER: a session in a different region. It must not affect either Colony01 session. Replace it before use.",
-  "session_additions": []
+  "other": []
 }

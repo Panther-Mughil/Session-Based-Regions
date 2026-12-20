@@ -26,7 +26,10 @@ import scan  # noqa: E402
 REGISTRY = ROOT / "configs" / "registry.json"
 REGIONS = ROOT / "configs" / "regions"
 ENCLAVES = ROOT / "configs" / "enclaves"
-ENCLAVES_V1 = ROOT / "configs" / "enclaves_v1"
+ENCLAVES_V1 = ENCLAVES
+ARCHIVED_V0 = (
+    ROOT.parents[2] / "Archives" / "sbr_enclave_files_v0_2026_12_20"
+)
 MODS = ROOT / "configs" / "mods"
 ADDON_FIXTURE = (
     ROOT / "tests" / "fixtures" / "addons" / "land_of_harvests"
@@ -61,7 +64,7 @@ class ConverterTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as raw:
             out = Path(raw) / "enclaves_v1"
             with contextlib.redirect_stdout(io.StringIO()):
-                code = CONVERTER.main(["--out", str(out), str(ENCLAVES)])
+                code = CONVERTER.main(["--out", str(out), str(ARCHIVED_V0)])
             self.assertEqual(code, 0)
             self.assertEqual(
                 sorted(p.name for p in out.glob("*.json")),
@@ -74,7 +77,7 @@ class ConverterTest(unittest.TestCase):
                 self.assertEqual(doc["mod_id"], path.stem)
 
     def test_converter_refuses_progression_threshold_mismatch(self):
-        old = json.loads((ENCLAVES / "land_of_harvests.json").read_text())
+        old = json.loads((ARCHIVED_V0 / "land_of_harvests.json").read_text())
         broken = copy.deepcopy(old)
         broken["progression_thresholds"] = broken["progression_thresholds"][:-1]
         with self.assertRaises(CONVERTER.FormatError):
@@ -87,7 +90,7 @@ class ConverterTest(unittest.TestCase):
                 REGISTRY.read_text(encoding="utf-8")
             )["global_keep_unlocked"]
         }
-        for old_path in sorted(ENCLAVES.glob("*.json")):
+        for old_path in sorted(ARCHIVED_V0.glob("*.json")):
             old = json.loads(old_path.read_text(encoding="utf-8"))
             new_path = ENCLAVES_V1 / old_path.name
             new = json.loads(new_path.read_text(encoding="utf-8"))
@@ -134,7 +137,15 @@ class IdentityTest(unittest.TestCase):
         )
 
     def test_new_format_emits_all_15_files_identical_apart_from_hash(self):
+        # "Before" is the archived v0 files converted on the fly; "after" is
+        # the shipped format-1 files in configs/enclaves.
         before = emission(ROOT / "configs")
+        global_keep = {
+            str(guid)
+            for guid in json.loads(
+                REGISTRY.read_text(encoding="utf-8")
+            )["global_keep_unlocked"]
+        }
         with tempfile.TemporaryDirectory(prefix="sbr31_identity_") as raw:
             temp = Path(raw)
             (temp / "configs").mkdir()
@@ -142,8 +153,12 @@ class IdentityTest(unittest.TestCase):
             shutil.copytree(REGIONS, temp / "configs" / "regions")
             shutil.copytree(MODS, temp / "configs" / "mods")
             (temp / "configs" / "enclaves").mkdir()
-            for path in ENCLAVES_V1.glob("*.json"):
-                shutil.copyfile(path, temp / "configs" / "enclaves" / path.name)
+            for path in sorted(ARCHIVED_V0.glob("*.json")):
+                old = json.loads(path.read_text(encoding="utf-8"))
+                new = CONVERTER.convert_old(old, {}, global_keep)
+                (temp / "configs" / "enclaves" / path.name).write_text(
+                    CONVERTER.dumps(new), encoding="utf-8"
+                )
             after = emission(temp / "configs")
         self.assertEqual(sorted(before), sorted(after))
         self.assertEqual(len(after), 15)
@@ -159,8 +174,11 @@ class IdentityTest(unittest.TestCase):
             else:
                 different.append(rel)
         self.assertEqual(different, [])
-        self.assertEqual(list(hash_only), ["data/script/sbr.lua"])
-        self.assertEqual(hash_only["data/script/sbr.lua"], (2, 2))
+        # The two compiled records are equal, so even the hash matches; if a
+        # label differs it may only be the two registry-hash lines.
+        self.assertIn(list(hash_only), ([], ["data/script/sbr.lua"]))
+        if hash_only:
+            self.assertEqual(hash_only["data/script/sbr.lua"], (2, 2))
 
 
 class AddonTest(unittest.TestCase):
@@ -340,20 +358,17 @@ class AddonTest(unittest.TestCase):
             generate.compile_enclave(bad, self.base_path, [], self.regions)
         self.assertIn("2001229960-2001229999", str(caught.exception))
 
-    def test_new_loader_reads_old_and_new_files_side_by_side(self):
+    def test_t13_v0_file_is_refused_naming_the_converter(self):
         mixed = self.dir / "mixed"
         mixed.mkdir()
-        shutil.copyfile(ENCLAVES / "land_of_harvests.json",
+        shutil.copyfile(ARCHIVED_V0 / "land_of_harvests.json",
                         mixed / "land_of_harvests.json")
-        shutil.copyfile(ENCLAVES_V1 / "iximil.json", mixed / "iximil.json")
-        entries = generate.load_enclaves(
-            mixed, regions=self.regions, addons_dir=[]
-        )
-        self.assertEqual(len(entries), 2)
-        self.assertEqual(
-            {entry["mod_id"] for _, entry in entries},
-            {"land_of_harvests", "iximil"},
-        )
+        with self.assertRaises(generate.PolicyError) as caught:
+            generate.load_enclaves(mixed, regions=self.regions, addons_dir=[])
+        message = str(caught.exception)
+        self.assertEqual(len(message.splitlines()), 1)
+        self.assertIn("tools/convert_enclave_v0_to_v1.py", message)
+        self.assertIn("land_of_harvests.json", message)
 
     def test_t2_addon_ownership_reaches_hide_sets_and_host_menu(self):
         with tempfile.TemporaryDirectory() as raw:
@@ -384,6 +399,108 @@ class AddonTest(unittest.TestCase):
         self.assertEqual(len(marudia.content_items), 144)
         self.assertEqual(len(marudia.progression_items), 43)
         self.assertEqual(len(marudia.progression_thresholds), 43)
+
+
+class OwnTriggerTest(unittest.TestCase):
+    OWN_MENU = 1999000200
+    OWN_OTHER = 1999000201
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.dir = Path(self.tmp.name)
+        self.base_path = ENCLAVES / "land_of_harvests.json"
+        self.base = json.loads(self.base_path.read_text(encoding="utf-8"))
+        self.regions = generate.load_region_files(REGIONS)
+
+    def test_own_trigger_in_menu_and_other_never_entry_or_catchup_and_relocked(self):
+        base = copy.deepcopy(self.base)
+        base["menu"].append({
+            "guid": self.OWN_MENU, "name": "Menu Own Trigger",
+            "unlock": "own_trigger", "trigger": 2001202285,
+        })
+        base["other"].append({
+            "guid": self.OWN_OTHER, "name": "Other Own Trigger",
+            "unlock": "own_trigger",
+        })
+        compiled, _origins = generate.compile_enclave(
+            base, self.base_path, [], regions=self.regions
+        )
+        self.assertIn(str(self.OWN_MENU), compiled["items"])
+        self.assertIn(str(self.OWN_OTHER), compiled["content_items"])
+        self.assertIn(str(self.OWN_MENU), compiled["content_items"])
+        self.assertIn(str(self.OWN_MENU), compiled["tier_goods"])
+        self.assertIn(str(self.OWN_OTHER), compiled["tier_goods"])
+        self.assertNotIn(str(self.OWN_MENU), compiled["always_on_entry"])
+        self.assertNotIn(str(self.OWN_OTHER), compiled["always_on_entry"])
+        self.assertNotIn(str(self.OWN_MENU), compiled["progression_items"])
+        self.assertNotIn(str(self.OWN_OTHER), compiled["progression_items"])
+        self.assertNotIn(
+            str(self.OWN_MENU),
+            {row["item"] for row in compiled["progression_thresholds"]},
+        )
+        # Now build the real policy in a temp configs tree and emit.
+        configs = self.dir / "configs"
+        configs.mkdir()
+        shutil.copyfile(REGISTRY, configs / "registry.json")
+        shutil.copytree(REGIONS, configs / "regions")
+        shutil.copytree(MODS, configs / "mods")
+        (configs / "enclaves").mkdir()
+        for path in ENCLAVES.glob("*.json"):
+            shutil.copyfile(path, configs / "enclaves" / path.name)
+        (configs / "enclaves" / self.base_path.name).write_text(
+            json.dumps(base, indent=2) + "\n", encoding="utf-8"
+        )
+        data = generate.load_registry_data(configs / "registry.json")
+        policy = generate.build_policy(data, source=str(configs))
+        by = {s.session_guid: s for s in policy.sessions}
+        marudia = by["2001202000"]
+        iximil = by["2001204000"]
+        self.assertNotIn(str(self.OWN_MENU), marudia.always_on_entry)
+        self.assertNotIn(str(self.OWN_OTHER), marudia.always_on_entry)
+        self.assertNotIn(str(self.OWN_MENU), marudia.forced_content)
+        self.assertNotIn(str(self.OWN_OTHER), marudia.forced_content)
+        self.assertIn(str(self.OWN_MENU), marudia.content_items)
+        self.assertIn(str(self.OWN_OTHER), marudia.content_items)
+        # Another Enclave in the same host hides them (relocked outside).
+        self.assertIn(str(self.OWN_MENU), policy.hide_set(iximil))
+        self.assertIn(str(self.OWN_OTHER), policy.hide_set(iximil))
+        emission = emit.plan_emission(data, policy, vanilla_guids=set())
+        lua = emission.outputs["data/script/sbr.lua"]
+        forced = lua.split("local FORCED = {", 1)[1].split("\n}", 1)[0]
+        always = lua.split("local ALWAYS_ON_ENTRY = {", 1)[1].split("\n}", 1)[0]
+        tier_goods = lua.split("local TIER_GOODS = {", 1)[1].split("\n}", 1)[0]
+        thresholds = lua.split(
+            "local PROGRESSION_THRESHOLDS = {", 1)[1].split("\n}", 1)[0]
+        content = lua.split("local CONTENT_ITEMS_APPLY = {", 1)[1].split(
+            "\n}", 1)[0]
+        for guid in (str(self.OWN_MENU), str(self.OWN_OTHER)):
+            self.assertNotIn(guid, forced)
+            self.assertNotIn(guid, always)
+            self.assertNotIn(guid, thresholds)
+            self.assertIn(guid, tier_goods)
+            self.assertIn(guid, content)
+
+    def test_trigger_is_allowed_only_with_own_trigger(self):
+        bad = copy.deepcopy(self.base)
+        bad["menu"][0]["trigger"] = 2001202285
+        with self.assertRaises(generate.PolicyError) as caught:
+            generate.compile_enclave(bad, self.base_path, [], self.regions)
+        message = str(caught.exception)
+        self.assertIn("trigger", message)
+        self.assertIn("own_trigger", message)
+
+    def test_own_trigger_allowed_in_tabs_without_trigger(self):
+        base = copy.deepcopy(self.base)
+        base["tabs"].append({
+            "guid": 1999000202, "unlock": "own_trigger",
+            "trigger": 2001202285,
+        })
+        compiled, _origins = generate.compile_enclave(
+            base, self.base_path, [], regions=self.regions
+        )
+        self.assertIn("1999000202", compiled["categories"])
+        self.assertIn("1999000202", compiled["tier_goods"])
 
 
 class OwnershipAgreementTest(unittest.TestCase):

@@ -51,13 +51,15 @@ def plan(dirs, include_placeholders=False):
 class FragmentShapeTest(unittest.TestCase):
     def test_the_real_fragment_is_one_descriptor_with_no_runtime_state(self):
         entry = json.loads(REAL_FRAGMENT.read_text(encoding="utf-8"))
-        self.assertEqual(set(entry), set(generate.SESSION_FIELDS))
+        self.assertLessEqual(set(entry), set(generate.ENCLAVE_FIELDS))
+        for field in ("format_version", "mod_id", "name", "session", "host"):
+            self.assertIn(field, entry)
         for banned in ("guid_library", "lua", "trigger", "items_to_hide"):
             self.assertNotIn(banned, entry)
-        self.assertEqual(entry["session_guid"], "2001202000")
-        self.assertEqual(entry["script_prefix"], "loh")
-        self.assertEqual(entry["guid_range"],
-                         {"start": "2001202006", "end": "2001202019"})
+        self.assertEqual(entry["format_version"], 1)
+        self.assertEqual(entry["session"], 2001202000)
+        self.assertEqual(entry["host"], "new_world")
+        self.assertEqual(entry["mod_id"], "land_of_harvests")
 
     def test_modder_folder_carries_the_real_fragments_only(self):
         json_files = sorted(p.name for p in SESSIONS.glob("*.json"))
@@ -228,10 +230,18 @@ class FragmentShapeTest(unittest.TestCase):
 
     def test_real_fragment_declares_a_threshold_for_every_progression_item(self):
         entry = json.loads(REAL_FRAGMENT.read_text(encoding="utf-8"))
-        rows = entry["progression_thresholds"]
+        tiers = entry["tiers"]
+        rows = []
+        for section in ("tabs", "menu", "other"):
+            for row in entry.get(section, []):
+                rule = row["unlock"]
+                if isinstance(rule, dict):
+                    rows.append({
+                        "item": str(row["guid"]),
+                        "level": str(tiers[rule["tier"]]),
+                        "count": rule["count"],
+                    })
         self.assertEqual(len(rows), 38)
-        self.assertEqual({row["item"] for row in rows},
-                         set(entry["progression_items"]))
         expected = {
             "2001202160": ("2001202021", 50),
             "2001202161": ("2001202021", 50),
@@ -320,16 +330,15 @@ class MergeValidationTest(unittest.TestCase):
         path.write_text(json.dumps(entry, indent=2) + "\n", encoding="utf-8")
         return path
 
-    def canary_entry(self):
-        return json.loads(
+    def canary_entry(self, mod_id="canary_second_session"):
+        entry = json.loads(
             (CANARY / "canary_second_session.json").read_text(encoding="utf-8"))
+        entry["mod_id"] = mod_id
+        return entry
 
     def test_duplicate_session_guid_names_both_files(self):
-        first = self.canary_entry()
-        second = self.canary_entry()
-        second["script_prefix"] = "canary_other"
-        self.write("a_good.json", first)
-        self.write("b_duplicate.json", second)
+        self.write("a_good.json", self.canary_entry("a_good"))
+        self.write("b_duplicate.json", self.canary_entry("b_duplicate"))
         with self.assertRaises(generate.PolicyError) as caught:
             merged([SESSIONS, self.dir])
         message = str(caught.exception)
@@ -337,28 +346,10 @@ class MergeValidationTest(unittest.TestCase):
         self.assertIn("a_good.json", message)
         self.assertIn("b_duplicate.json", message)
 
-    def test_duplicate_script_prefix_names_both_files(self):
-        first = self.canary_entry()
-        second = self.canary_entry()
-        second["session_guid"] = "2001229004"
-        second["guid_range"] = {"start": "2001229005", "end": "2001229009"}
-        second["categories"] = ["2001229040"]
-        second["items"] = []
-        second["content_items"] = ["2001229041"]
-        second["progression_items"] = []
-        self.write("a_good.json", first)
-        self.write("b_duplicate.json", second)
-        with self.assertRaises(generate.PolicyError) as caught:
-            merged([SESSIONS, self.dir])
-        message = str(caught.exception)
-        self.assertIn("duplicate script_prefix 'canary'", message)
-        self.assertIn("a_good.json", message)
-        self.assertIn("b_duplicate.json", message)
-
     def test_unknown_field_is_rejected_with_file_and_field(self):
         entry = self.canary_entry()
         entry["itemz"] = ["2001229099"]
-        path = self.write("typo.json", entry)
+        path = self.write("canary_second_session.json", entry)
         with self.assertRaises(generate.PolicyError) as caught:
             merged([SESSIONS, self.dir])
         message = str(caught.exception)
@@ -368,26 +359,43 @@ class MergeValidationTest(unittest.TestCase):
     def test_every_error_is_reported_not_only_the_first(self):
         entry = self.canary_entry()
         entry["itemz"] = ["2001229099"]
-        entry["content_items"] = ["2001229020"]
-        entry["progression_items"] = ["2001229098"]
-        path = self.write("many_errors.json", entry)
+        entry["menu"][0]["unlock"] = "later"
+        path = self.write("canary_second_session.json", entry)
         with self.assertRaises(generate.PolicyError) as caught:
             merged([SESSIONS, self.dir])
         message = str(caught.exception)
         self.assertIn(str(path), message)
         self.assertIn("itemz", message)
-        self.assertIn("progression_items", message)
+        self.assertIn("unknown unlock word", message)
 
     def test_a_fragment_is_validated_against_the_registry_regions(self):
         entry = self.canary_entry()
-        entry["region"] = "Nowhere"
-        path = self.write("bad_region.json", entry)
+        entry["host"] = "Nowhere"
+        path = self.write("canary_second_session.json", entry)
         with self.assertRaises(generate.PolicyError) as caught:
             merged([SESSIONS, self.dir])
         message = str(caught.exception)
         self.assertIn(str(path), message)
-        self.assertIn("bad_region.json", message)
+        self.assertIn("canary_second_session.json", message)
         self.assertIn("Nowhere", message)
+
+    def test_old_format_file_is_refused_with_converter_hint(self):
+        old = {
+            "mod_id": "legacy_mod",
+            "session_guid": "2001229050",
+            "session_name": "Legacy",
+            "region": "Colony01",
+            "script_prefix": "legacy",
+            "categories": [],
+            "items": ["2001229051"],
+        }
+        path = self.write("legacy_mod.json", old)
+        with self.assertRaises(generate.PolicyError) as caught:
+            merged([SESSIONS, self.dir])
+        message = str(caught.exception)
+        self.assertIn(str(path), message)
+        self.assertIn("tools/convert_enclave_v0_to_v1.py", message)
+        self.assertEqual(len(message.splitlines()), 1)
 
     def test_bad_json_names_the_file(self):
         path = self.dir / "not_json.json"
@@ -397,45 +405,26 @@ class MergeValidationTest(unittest.TestCase):
         self.assertIn(str(path), str(caught.exception))
         self.assertIn("not valid JSON", str(caught.exception))
 
-    def test_a_threshold_row_outside_progression_items_fails_only_its_fragment(self):
+    def test_bad_unlock_row_fails_only_its_fragment(self):
         good = plan([SESSIONS, CANARY])[2].outputs
         entry = self.canary_entry()
-        # 2001229021 is in content_items but NOT in progression_items.
-        entry["progression_thresholds"] = [
-            {"item": "2001229021", "level": "2001229022", "count": 1}
-        ]
-        path = self.write("bad_threshold.json", entry)
+        entry["other"][0]["unlock"] = {"tier": "canary_tier", "count": 0}
+        path = self.write("canary_second_session.json", entry)
         with self.assertRaises(generate.PolicyError) as caught:
             merged([SESSIONS, CANARY, self.dir])
         message = str(caught.exception)
         self.assertIn(str(path), message)
-        self.assertIn("progression_thresholds", message)
-        self.assertIn("not in progression_items", message)
+        self.assertIn("count", message)
+        self.assertIn("positive whole number", message)
         self.assertNotIn("land_of_harvests.json", message)
-        self.assertNotIn("canary_second_session.json", message)
         # The good build is unchanged after the failure.
         again = plan([SESSIONS, CANARY])[2].outputs
         self.assertEqual(good, again)
 
-    def test_a_threshold_row_with_a_bad_count_is_named(self):
+    def test_a_row_unknown_field_is_named(self):
         entry = self.canary_entry()
-        entry["progression_thresholds"] = [
-            {"item": "2001229020", "level": "2001229022", "count": 0}
-        ]
-        path = self.write("bad_count.json", entry)
-        with self.assertRaises(generate.PolicyError) as caught:
-            merged([SESSIONS, self.dir])
-        message = str(caught.exception)
-        self.assertIn(str(path), message)
-        self.assertIn("count", message)
-        self.assertIn("positive integer", message)
-
-    def test_a_threshold_row_unknown_field_is_named(self):
-        entry = self.canary_entry()
-        entry["progression_thresholds"] = [
-            {"item": "2001229020", "level": "2001229022", "counter": 1}
-        ]
-        path = self.write("bad_threshold_field.json", entry)
+        entry["menu"][0]["counter"] = 1
+        path = self.write("canary_second_session.json", entry)
         with self.assertRaises(generate.PolicyError) as caught:
             merged([SESSIONS, self.dir])
         message = str(caught.exception)
@@ -443,18 +432,16 @@ class MergeValidationTest(unittest.TestCase):
         self.assertIn("counter", message)
         self.assertIn("unknown field", message)
 
-    def test_a_duplicate_threshold_item_is_named(self):
+    def test_a_duplicate_row_guid_is_named(self):
         entry = self.canary_entry()
-        entry["progression_thresholds"] = [
-            {"item": "2001229020", "level": "2001229022", "count": 1},
-            {"item": "2001229020", "level": "2001229022", "count": 2},
-        ]
-        path = self.write("dup_threshold.json", entry)
+        entry["menu"].append({"guid": 2001229020, "unlock": "entry"})
+        path = self.write("canary_second_session.json", entry)
         with self.assertRaises(generate.PolicyError) as caught:
             merged([SESSIONS, self.dir])
         message = str(caught.exception)
         self.assertIn(str(path), message)
-        self.assertIn("lists item 2001229020 twice", message)
+        self.assertIn("2001229020", message)
+        self.assertIn("also listed", message)
 
 
 class CanaryTest(unittest.TestCase):
@@ -496,81 +483,10 @@ class CanaryTest(unittest.TestCase):
         self.assertEqual(good, again)
 
 
-class ScanFragmentWriteTest(unittest.TestCase):
-    def test_scan_writes_session_additions_into_the_fragment(self):
-        with tempfile.TemporaryDirectory() as raw:
-            folder = Path(raw)
-            fragment = folder / REAL_FRAGMENT.name
-            shutil.copyfile(REAL_FRAGMENT, fragment)
-            result = {
-                "sessions": {
-                    "2001202000": {"session_additions": ["2001229070"]}
-                }
-            }
-            changed = scan.apply_to_fragments(folder, result)
-            self.assertEqual(list(changed), [fragment])
-            self.assertIn("2001229070", changed[fragment])
-            self.assertNotIn("2001229070",
-                             fragment.read_text(encoding="utf-8"))
-            fragment.write_text(changed[fragment], encoding="utf-8")
-            written = json.loads(fragment.read_text(encoding="utf-8"))
-            self.assertEqual(written["session_additions"], ["2001229070"])
-            # Re-serialising the fragment keeps the consumer-owned thresholds.
-            self.assertEqual(len(written["progression_thresholds"]), 38)
-            self.assertNotIn("guid_library", written)
-
-    def test_scan_leaves_an_unchanged_fragment_alone(self):
-        with tempfile.TemporaryDirectory() as raw:
-            folder = Path(raw)
-            fragment = folder / REAL_FRAGMENT.name
-            shutil.copyfile(REAL_FRAGMENT, fragment)
-            changed = scan.apply_to_fragments(
-                folder, {"sessions": {"2001202000": {"session_additions": []}}})
-            self.assertEqual(changed, {})
-
-
 class AllocationSafetyTest(unittest.TestCase):
     def base(self, dirs=(SESSIONS,)):
         data = merged(list(dirs))
         return data, generate.build_policy(data, source=str(REGISTRY))
-
-    def test_guid_range_is_ignored_by_emission_and_optional(self):
-        # Two sessions may declare the same legacy guid_range (and one may
-        # omit it): emission allocates only SBR's single timer trigger.
-        data, policy = self.base()
-        entry = json.loads(
-            (CANARY / "canary_second_session.json").read_text(encoding="utf-8"))
-        entry["session_guid"] = "2001229010"
-        entry["script_prefix"] = "range_collision"
-        entry["guid_range"] = {"start": "2001202006", "end": "2001202006"}
-        entry["categories"] = ["2001229040"]
-        entry["items"] = []
-        entry["content_items"] = ["2001229041"]
-        entry["progression_items"] = []
-        entry["always_on_entry"] = []
-        data["sessions"].append(entry)
-        policy = generate.build_policy(data, source=str(REGISTRY))
-        emission = emit.plan_emission(data, policy, vanilla_guids=set())
-        self.assertEqual(sorted(emission.allocation), ["timer"])
-        # A real fragment without guid_range passes validation.
-        entry_without = {
-            "mod_id": "no_range_mod",
-            "mod_name": "No Range",
-            "session_guid": "2001229060",
-            "session_name": "No Range",
-            "region": "Colony01",
-            "script_prefix": "no_range",
-            "categories": ["2001229061"],
-            "items": [],
-            "keep_unlocked": [],
-            "placeholder": False,
-            "session_additions": [],
-            "content_items": ["2001229062"],
-            "progression_items": [],
-            "always_on_entry": [],
-        }
-        self.assertEqual(
-            generate._fragment_errors(entry_without, "no_range.json"), [])
 
     def test_the_timer_trigger_emits_with_zero_enclaves(self):
         import dataclasses

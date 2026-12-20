@@ -49,10 +49,18 @@ IXIMIL_SESSION_GUID = 2001204000
 
 
 def fresh_policy():
-    # Merge the real fragment plus the placeholder fixtures, so the existing
-    # two-session assertions keep their meaning. A real build passes only
-    # configs/enclaves/.
-    data = generate.load_registry_data(REGISTRY, sessions_dir=ALL_SESSIONS)
+    # Merge the real Enclave files plus the placeholder fixtures, so the
+    # existing two-session assertions keep their meaning. A real build passes
+    # only configs/enclaves/. The fixtures are compiled with the test-only
+    # placeholder argument.
+    data = generate.load_registry_data(REGISTRY, sessions_dir=SESSIONS)
+    regions = generate.load_region_files(ROOT / "configs" / "regions")
+    for path in sorted(FIXTURE_SESSIONS.glob("*.json")):
+        doc = json.loads(path.read_text(encoding="utf-8"))
+        compiled, _origins = generate.compile_enclave(
+            doc, path, regions=regions, placeholder=True
+        )
+        data["sessions"].append(compiled)
     return data, generate.build_policy(data, source=str(REGISTRY))
 
 
@@ -672,6 +680,8 @@ class EmitTest(unittest.TestCase):
         emission = self.plan()
         expected = set()
         for session in self.policy.sessions:
+            if session.placeholder:
+                continue
             expected |= set(session.content_items)
         for name in ("sbr.lua",):
             text = emission.outputs[f"data/script/{name}"]

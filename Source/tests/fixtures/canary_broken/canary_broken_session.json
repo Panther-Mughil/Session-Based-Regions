@@ -1,29 +1,16 @@
 {
+  "format_version": 1,
   "mod_id": "canary_broken_session",
   "mod_name": "Canary Broken Session",
-  "session_guid": "2001229003",
-  "session_name": "Canary Broken",
-  "guid_range": {
-    "start": "2001229004",
-    "end": "2001229009"
-  },
-  "region": "Colony01",
-  "script_prefix": "canary_broken",
-  "categories": [
-    "2001229030"
+  "name": "Canary Broken",
+  "session": 2001229003,
+  "host": "new_world",
+  "about": "Deliberately broken offline fixture: menu[0] uses an unknown unlock word, so the build must name this file and this field.",
+  "tabs": [],
+  "menu": [
+    { "guid": 2001229031, "unlock": "later" }
   ],
-  "items": [
-    "2001229031"
-  ],
-  "keep_unlocked": [],
-  "placeholder": false,
-  "note": "Deliberately broken offline fixture: progression_items is not a subset of content_items, so the build must name this file and this field.",
-  "session_additions": [],
-  "content_items": [
-    "2001229032"
-  ],
-  "progression_items": [
-    "2001229033"
-  ],
-  "always_on_entry": []
+  "other": [
+    { "guid": 2001229032, "unlock": "entry" }
+  ]
 }

@@ -1,355 +1,68 @@
 {
+  "format_version": 1,
   "mod_id": "natoncy_paradise_in_chains",
   "mod_name": "Paradise in Chains",
-  "session_guid": "1405000000",
-  "session_name": "Manuhiva",
-  "guid_range": {
-    "start": "1405003575",
-    "end": "1405003577"
+  "name": "Manuhiva",
+  "session": 1405000000,
+  "host": "old_world",
+  "tiers": {
+    "tier_1405000051": 1405000051,
+    "tier_1405000056": 1405000056
   },
-  "region": "Moderate",
-  "script_prefix": "pic",
-  "categories": [
-    "1405000129",
-    "1405000130",
-    "1405002941",
-    "1405002942",
-    "1405002943",
-    "1405002944",
-    "1405002945",
-    "1405002946",
-    "1405002947"
+  "tabs": [
+    { "guid": 1405000129, "unlock": "entry" },
+    { "guid": 1405000130, "unlock": "entry" },
+    { "guid": 1405002941, "unlock": "entry" },
+    { "guid": 1405002942, "unlock": "entry" },
+    { "guid": 1405002943, "unlock": "entry" },
+    { "guid": 1405002944, "unlock": "entry" },
+    { "guid": 1405002945, "unlock": "entry" },
+    { "guid": 1405002946, "unlock": "entry" },
+    { "guid": 1405002947, "unlock": "entry" }
   ],
-  "items": [
-    "1405000066",
-    "1405000072",
-    "1405000087",
-    "1405000089",
-    "1405000105",
-    "1405000116",
-    "1405000118",
-    "1405000120",
-    "1405000121",
-    "1405000122",
-    "1405000614",
-    "1405000618",
-    "1405000619",
-    "1405000620",
-    "1405000621",
-    "1405000622",
-    "1405000623",
-    "1405000624",
-    "1405000625",
-    "1405000626",
-    "1405000707",
-    "1405000711",
-    "1405000712",
-    "1405000713",
-    "1405000714",
-    "1405000715",
-    "1405000716",
-    "1405000717",
-    "1405000718",
-    "1405000719",
-    "1405002896",
-    "1405002908",
-    "1405002909",
-    "1405002910",
-    "1405002911",
-    "1405002912",
-    "1405002913",
-    "1405002952",
-    "1405002953",
-    "1405002954",
-    "1405003500"
+  "menu": [
+    { "guid": 1405000066, "unlock": "start" },
+    { "guid": 1405000614, "unlock": "start" },
+    { "guid": 1405002896, "unlock": "start" },
+    { "guid": 1405002952, "unlock": "start" },
+    { "guid": 1405000116, "unlock": { "tier": "tier_1405000051", "count": 50 } },
+    { "guid": 1405000618, "unlock": { "tier": "tier_1405000051", "count": 50 } },
+    { "guid": 1405000087, "unlock": { "tier": "tier_1405000051", "count": 100 } },
+    { "guid": 1405000118, "unlock": { "tier": "tier_1405000051", "count": 100 } },
+    { "guid": 1405000621, "unlock": { "tier": "tier_1405000051", "count": 100 } },
+    { "guid": 1405000623, "unlock": { "tier": "tier_1405000051", "count": 100 } },
+    { "guid": 1405000626, "unlock": { "tier": "tier_1405000051", "count": 100 } },
+    { "guid": 1405002953, "unlock": { "tier": "tier_1405000051", "count": 100 } },
+    { "guid": 1405000072, "unlock": { "tier": "tier_1405000051", "count": 250 } },
+    { "guid": 1405000089, "unlock": { "tier": "tier_1405000051", "count": 250 } },
+    { "guid": 1405000619, "unlock": { "tier": "tier_1405000051", "count": 250 } },
+    { "guid": 1405000620, "unlock": { "tier": "tier_1405000051", "count": 250 } },
+    { "guid": 1405000622, "unlock": { "tier": "tier_1405000051", "count": 250 } },
+    { "guid": 1405000624, "unlock": { "tier": "tier_1405000051", "count": 250 } },
+    { "guid": 1405000625, "unlock": { "tier": "tier_1405000051", "count": 250 } },
+    { "guid": 1405000707, "unlock": { "tier": "tier_1405000051", "count": 250 } },
+    { "guid": 1405002908, "unlock": { "tier": "tier_1405000051", "count": 250 } },
+    { "guid": 1405002954, "unlock": { "tier": "tier_1405000051", "count": 250 } },
+    { "guid": 1405000121, "unlock": { "tier": "tier_1405000056", "count": 100 } },
+    { "guid": 1405000122, "unlock": { "tier": "tier_1405000056", "count": 100 } },
+    { "guid": 1405000711, "unlock": { "tier": "tier_1405000056", "count": 100 } },
+    { "guid": 1405000716, "unlock": { "tier": "tier_1405000056", "count": 100 } },
+    { "guid": 1405000719, "unlock": { "tier": "tier_1405000056", "count": 100 } },
+    { "guid": 1405002909, "unlock": { "tier": "tier_1405000056", "count": 100 } },
+    { "guid": 1405000105, "unlock": { "tier": "tier_1405000056", "count": 300 } },
+    { "guid": 1405000120, "unlock": { "tier": "tier_1405000056", "count": 300 } },
+    { "guid": 1405000714, "unlock": { "tier": "tier_1405000056", "count": 300 } },
+    { "guid": 1405000712, "unlock": { "tier": "tier_1405000056", "count": 600 } },
+    { "guid": 1405000715, "unlock": { "tier": "tier_1405000056", "count": 600 } },
+    { "guid": 1405000717, "unlock": { "tier": "tier_1405000056", "count": 600 } },
+    { "guid": 1405000718, "unlock": { "tier": "tier_1405000056", "count": 600 } },
+    { "guid": 1405002910, "unlock": { "tier": "tier_1405000056", "count": 600 } },
+    { "guid": 1405002911, "unlock": { "tier": "tier_1405000056", "count": 600 } },
+    { "guid": 1405003500, "unlock": { "tier": "tier_1405000056", "count": 600 } },
+    { "guid": 1405000713, "unlock": { "tier": "tier_1405000056", "count": 1000 } },
+    { "guid": 1405002912, "unlock": { "tier": "tier_1405000056", "count": 1000 } },
+    { "guid": 1405002913, "unlock": { "tier": "tier_1405000056", "count": 1000 } }
   ],
-  "session_additions": [],
-  "content_items": [
-    "1405000066",
-    "1405000072",
-    "1405000087",
-    "1405000089",
-    "1405000105",
-    "1405000116",
-    "1405000118",
-    "1405000120",
-    "1405000121",
-    "1405000122",
-    "1405000129",
-    "1405000130",
-    "1405000614",
-    "1405000618",
-    "1405000619",
-    "1405000620",
-    "1405000621",
-    "1405000622",
-    "1405000623",
-    "1405000624",
-    "1405000625",
-    "1405000626",
-    "1405000707",
-    "1405000711",
-    "1405000712",
-    "1405000713",
-    "1405000714",
-    "1405000715",
-    "1405000716",
-    "1405000717",
-    "1405000718",
-    "1405000719",
-    "1405002896",
-    "1405002908",
-    "1405002909",
-    "1405002910",
-    "1405002911",
-    "1405002912",
-    "1405002913",
-    "1405002941",
-    "1405002942",
-    "1405002943",
-    "1405002944",
-    "1405002945",
-    "1405002946",
-    "1405002947",
-    "1405002952",
-    "1405002953",
-    "1405002954",
-    "1405003500"
-  ],
-  "progression_items": [
-    "1405000072",
-    "1405000087",
-    "1405000089",
-    "1405000105",
-    "1405000116",
-    "1405000118",
-    "1405000120",
-    "1405000121",
-    "1405000122",
-    "1405000618",
-    "1405000619",
-    "1405000620",
-    "1405000621",
-    "1405000622",
-    "1405000623",
-    "1405000624",
-    "1405000625",
-    "1405000626",
-    "1405000707",
-    "1405000711",
-    "1405000712",
-    "1405000713",
-    "1405000714",
-    "1405000715",
-    "1405000716",
-    "1405000717",
-    "1405000718",
-    "1405000719",
-    "1405002908",
-    "1405002909",
-    "1405002910",
-    "1405002911",
-    "1405002912",
-    "1405002913",
-    "1405002953",
-    "1405002954",
-    "1405003500"
-  ],
-  "progression_thresholds": [
-    {
-      "item": "1405000072",
-      "level": "1405000051",
-      "count": 250
-    },
-    {
-      "item": "1405000087",
-      "level": "1405000051",
-      "count": 100
-    },
-    {
-      "item": "1405000089",
-      "level": "1405000051",
-      "count": 250
-    },
-    {
-      "item": "1405000105",
-      "level": "1405000056",
-      "count": 300
-    },
-    {
-      "item": "1405000116",
-      "level": "1405000051",
-      "count": 50
-    },
-    {
-      "item": "1405000118",
-      "level": "1405000051",
-      "count": 100
-    },
-    {
-      "item": "1405000120",
-      "level": "1405000056",
-      "count": 300
-    },
-    {
-      "item": "1405000121",
-      "level": "1405000056",
-      "count": 100
-    },
-    {
-      "item": "1405000122",
-      "level": "1405000056",
-      "count": 100
-    },
-    {
-      "item": "1405000618",
-      "level": "1405000051",
-      "count": 50
-    },
-    {
-      "item": "1405000619",
-      "level": "1405000051",
-      "count": 250
-    },
-    {
-      "item": "1405000620",
-      "level": "1405000051",
-      "count": 250
-    },
-    {
-      "item": "1405000621",
-      "level": "1405000051",
-      "count": 100
-    },
-    {
-      "item": "1405000622",
-      "level": "1405000051",
-      "count": 250
-    },
-    {
-      "item": "1405000623",
-      "level": "1405000051",
-      "count": 100
-    },
-    {
-      "item": "1405000624",
-      "level": "1405000051",
-      "count": 250
-    },
-    {
-      "item": "1405000625",
-      "level": "1405000051",
-      "count": 250
-    },
-    {
-      "item": "1405000626",
-      "level": "1405000051",
-      "count": 100
-    },
-    {
-      "item": "1405000707",
-      "level": "1405000051",
-      "count": 250
-    },
-    {
-      "item": "1405000711",
-      "level": "1405000056",
-      "count": 100
-    },
-    {
-      "item": "1405000712",
-      "level": "1405000056",
-      "count": 600
-    },
-    {
-      "item": "1405000713",
-      "level": "1405000056",
-      "count": 1000
-    },
-    {
-      "item": "1405000714",
-      "level": "1405000056",
-      "count": 300
-    },
-    {
-      "item": "1405000715",
-      "level": "1405000056",
-      "count": 600
-    },
-    {
-      "item": "1405000716",
-      "level": "1405000056",
-      "count": 100
-    },
-    {
-      "item": "1405000717",
-      "level": "1405000056",
-      "count": 600
-    },
-    {
-      "item": "1405000718",
-      "level": "1405000056",
-      "count": 600
-    },
-    {
-      "item": "1405000719",
-      "level": "1405000056",
-      "count": 100
-    },
-    {
-      "item": "1405002908",
-      "level": "1405000051",
-      "count": 250
-    },
-    {
-      "item": "1405002909",
-      "level": "1405000056",
-      "count": 100
-    },
-    {
-      "item": "1405002910",
-      "level": "1405000056",
-      "count": 600
-    },
-    {
-      "item": "1405002911",
-      "level": "1405000056",
-      "count": 600
-    },
-    {
-      "item": "1405002912",
-      "level": "1405000056",
-      "count": 1000
-    },
-    {
-      "item": "1405002913",
-      "level": "1405000056",
-      "count": 1000
-    },
-    {
-      "item": "1405002953",
-      "level": "1405000051",
-      "count": 100
-    },
-    {
-      "item": "1405002954",
-      "level": "1405000051",
-      "count": 250
-    },
-    {
-      "item": "1405003500",
-      "level": "1405000056",
-      "count": 600
-    }
-  ],
-  "always_on_entry": [
-    "1405000066",
-    "1405000614",
-    "1405002896",
-    "1405002952"
-  ],
-  "tier_goods": [],
-  "keep_unlocked": [],
-  "placeholder": false,
-  "note": "Source: Paradise in Chains 0.6.0 _dev/sbr_fragment.json (clone HEAD f4648c46, 2026-12-15), mapped into SBR's current fragment format. Manuhiva session 1405000000 in the Moderate region (Old World). The old fragment's forced list (9 ConstructionCategory tabs/submenus) is categories; its always_on_entry (4) and progression (37) menu entries are items; content_items is the union (50). progression_thresholds carries all 37 population rows (two levels: 1405000051 Prisoners, 1405000056 Wayfinders). guid_range is his old SBR trigger slice (1405003575-1405003577); the emitter allocates the apply trigger at 1405003575, the same GUID his old apply trigger carried. His old triggers hide 1405003576 and entry 1405003577 have no equivalent in the current design and are not emitted. His old region_menu (159 Old World entries) is not a fragment field: the hide set is derived from the Moderate region menu minus his content (and the global keep list). His tier_goods and keep_unlocked are empty: the old format had no equivalent. All 50 own GUIDs resolve in his clone's assets (457 asset files); the 159 old region_menu GUIDs are vanilla Old World menu entries, not defined by his mod."
+  "other": [
+  ]
 }

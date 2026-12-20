@@ -4,7 +4,7 @@ Reads the base registry and its per-region and per-mod data files, validates
 them, and computes the hide set for every registered session:
 
     menu_items(R) = base_items(R) + curated(R) + every mod's regions[R]
-    own_items(S)  = categories + items + scanned session_additions(S)
+    own_items(S)  = categories + items
 
     hide_set(S) = menu_items(R) + every other session's own items in R
                   - keep_unlocked(S) - global_keep_unlocked
@@ -76,46 +76,12 @@ LEGACY_SESSIONS_DIR_NAME = "sessions"
 # registry too. One file per region, one file per source mod.
 DEFAULT_REGIONS_DIR_NAME = "regions"
 DEFAULT_MODS_DIR_NAME = "mods"
-# Every field a session fragment may declare. A fragment is the modder-facing
-# unit: one JSON object holding one session descriptor, with no Lua, no trigger
-# and no guid_library. Anything outside this set is a typo the build must name.
-SESSION_FIELDS = (
-    "mod_id",
-    "mod_name",
-    "session_guid",
-    "session_name",
-    "region",
-    "script_prefix",
-    "guid_range",
-    "categories",
-    "items",
-    "session_additions",
-    "content_items",
-    "progression_items",
-    "progression_thresholds",
-    "always_on_entry",
-    "tier_goods",
-    "keep_unlocked",
-    "placeholder",
-    "note",
-)
-SESSION_REQUIRED_FIELDS = ("mod_id", "session_guid", "region", "script_prefix")
-SESSION_GUID_LIST_FIELDS = (
-    "categories",
-    "items",
-    "session_additions",
-    "content_items",
-    "progression_items",
-    "always_on_entry",
-    "tier_goods",
-    "keep_unlocked",
-)
-# SBR-31 new Enclave and add-on file format (v1). The old fragment loader
-# stays below and keeps working beside it until the switch-over.
+# SBR-31 Enclave and add-on file format (v1). The old v0 fragment format is
+# refused with a one-line converter hint.
 DEFAULT_ADDONS_DIR_NAME = "addons"
 ENCLAVE_FORMAT_VERSION = 1
 ROW_SECTIONS = ("tabs", "menu", "other")
-UNLOCK_WORDS = ("start", "entry", "tier_good")
+UNLOCK_WORDS = ("start", "entry", "tier_good", "own_trigger")
 ENCLAVE_FIELDS = (
     "format_version",
     "mod_id",
@@ -143,7 +109,7 @@ ADDON_FIELDS = (
     "about",
 )
 ADDON_REQUIRED_FIELDS = ("format_version", "mod_id", "adds_to")
-ROW_FIELDS = ("guid", "name", "unlock")
+ROW_FIELDS = ("guid", "name", "unlock", "trigger")
 SBR_GUID_BLOCK = (2001229960, 2001229999)
 # Plain host name -> today's construction-menu region key. Each region file
 # also declares `host_name`; this map is the fallback for standalone calls.
@@ -209,10 +175,8 @@ class Session:
     session_guid: str
     session_name: str
     region: str
-    script_prefix: str
     categories: frozenset[str]
     items: frozenset[str]
-    session_additions: frozenset[str]
     content_items: frozenset[str]
     progression_items: frozenset[str]
     always_on_entry: frozenset[str]
@@ -224,14 +188,12 @@ class Session:
     # still relocks it outside the session and another session still hides it.
     # Creative mode grants it like everything else. Empty when a session
     # declares no tier goods (for example Iximil).
+    # `own_trigger` rows compile into this same list: SBR never unlocks them
+    # and never catches them up, relocks them outside, and the ledger restores
+    # them, which is exactly the tier-good runtime behaviour.
     tier_goods: frozenset[str] = frozenset()
     keep_unlocked: frozenset[str] = frozenset()
     placeholder: bool = False
-    note: str = ""
-    # Optional, legacy slice of the session mod's own GUID band. Emission no
-    # longer allocates a per-session trigger, so this is read only so old
-    # fragments keep loading (full removal comes with SBR-31).
-    guid_range: tuple[int, int] | None = None
     # Optional catch-up rows. Each row says: when population level `level` is at
     # least `count`, the apply may unlock `item` directly. This restores an
     # already-earned item that a one-shot trigger does not replay after a
@@ -241,10 +203,9 @@ class Session:
     @property
     def own_items(self) -> frozenset[str]:
         """Everything this session owns in the construction menu: declared
-        tabs, declared items and anything scan.py attributed to one of its
-        tabs. Content items are deliberately kept out of this set so the menu
-        ownership count stays honest."""
-        return self.categories | self.items | self.session_additions
+        tabs and declared items. Content items are deliberately kept out of
+        this set so the menu ownership count stays honest."""
+        return self.categories | self.items
 
     @property
     def own_content(self) -> frozenset[str]:
@@ -324,11 +285,8 @@ class Policy:
                     "session_guid": session.session_guid,
                     "session_name": session.session_name,
                     "region": session.region,
-                    "script_prefix": session.script_prefix,
-                    "placeholder": session.placeholder,
                     "categories": guid_sort(session.categories),
                     "items": guid_sort(session.items),
-                    "session_additions": guid_sort(session.session_additions),
                     "content_items": guid_sort(session.content_items),
                     "progression_items": guid_sort(session.progression_items),
                     "progression_thresholds": [
@@ -551,14 +509,14 @@ def ownership_conflicts(sessions: object, regions: dict) -> list[str]:
                 if first_owned is None:
                     first_owned = frozenset(
                         value
-                        for name in ("categories", "items", "session_additions", "content_items")
+                        for name in ("categories", "items", "content_items")
                         for value in (field(members[first], name, ()) or ())
                     )
                 second_owned = getattr(members[second], "owned", None)
                 if second_owned is None:
                     second_owned = frozenset(
                         value
-                        for name in ("categories", "items", "session_additions", "content_items")
+                        for name in ("categories", "items", "content_items")
                         for value in (field(members[second], name, ()) or ())
                     )
                 shared = set(first_owned) & set(second_owned)
@@ -583,7 +541,7 @@ def ownership_conflicts(sessions: object, regions: dict) -> list[str]:
             if owned is None:
                 owned = frozenset(
                     value
-                    for name in ("categories", "items", "session_additions", "content_items")
+                    for name in ("categories", "items", "content_items")
                     for value in (field(session, name, ()) or ())
                 )
             clash = set(owned) & set(menu_items)
@@ -771,7 +729,6 @@ def build_policy(data: object, source: str = "<memory>") -> Policy:
 
     sessions: list[Session] = []
     seen_guids: set[str] = set()
-    seen_prefixes: set[str] = set()
     for index, raw in enumerate(sessions_data):
         label = f"sessions[{index}]"
         entry = _require_object(raw, label)
@@ -782,16 +739,6 @@ def build_policy(data: object, source: str = "<memory>") -> Policy:
                 "each session must have its own GUID"
             )
         seen_guids.add(session_guid)
-
-        script_prefix = _as_identifier(
-            entry.get("script_prefix"), f"{label}.script_prefix"
-        )
-        if script_prefix in seen_prefixes:
-            raise PolicyError(
-                f"script_prefix {script_prefix!r} is registered twice; script "
-                "and marker names would collide"
-            )
-        seen_prefixes.add(script_prefix)
 
         region = str(entry.get("region", "")).strip()
         if region not in regions:
@@ -804,11 +751,6 @@ def build_policy(data: object, source: str = "<memory>") -> Policy:
             _guid_list(entry.get("categories", []), f"{label}.categories")
         )
         items = frozenset(_guid_list(entry.get("items", []), f"{label}.items"))
-        session_additions = frozenset(
-            _guid_list(
-                entry.get("session_additions", []), f"{label}.session_additions"
-            )
-        )
         content_items = frozenset(
             _guid_list(entry.get("content_items", []), f"{label}.content_items")
         )
@@ -901,43 +843,11 @@ def build_policy(data: object, source: str = "<memory>") -> Policy:
                 f"{label} lists {guid_sort(overlap)} as both a category and an "
                 "item; list each GUID in one role only"
             )
-        declared = categories | items
-        repeated = declared & session_additions
-        if repeated:
+        if not categories and not items and not content_items:
             raise PolicyError(
-                f"{label} lists {guid_sort(repeated)} in both its declared items "
-                "and session_additions; scan.py writes only additions that are "
-                "not already declared"
+                f"{label} owns nothing: give it categories, items or "
+                "content_items"
             )
-        if not categories and not items and not session_additions and not content_items:
-            raise PolicyError(
-                f"{label} owns nothing: give it categories, items, scanned "
-                "session_additions or content_items"
-            )
-
-        guid_range_raw = entry.get("guid_range")
-        guid_range: tuple[int, int] | None = None
-        if guid_range_raw is not None:
-            range_label = f"{label}.guid_range"
-            range_obj = _require_object(guid_range_raw, range_label)
-            range_start = int(
-                _as_guid(range_obj.get("start"), f"{range_label}.start")
-            )
-            range_end = int(
-                _as_guid(range_obj.get("end"), f"{range_label}.end")
-            )
-            if range_start > range_end:
-                raise PolicyError(
-                    f"{range_label} start {range_start} is greater than end "
-                    f"{range_end}"
-                )
-            if range_start <= int(session_guid) <= range_end:
-                raise PolicyError(
-                    f"{range_label} {range_start}-{range_end} contains the "
-                    f"session's own GUID {session_guid}; the range must hold "
-                    "only GUIDs the session mod has not used yet"
-                )
-            guid_range = (range_start, range_end)
 
         session = Session(
             mod_id=_as_identifier(entry.get("mod_id"), f"{label}.mod_id"),
@@ -947,10 +857,8 @@ def build_policy(data: object, source: str = "<memory>") -> Policy:
                 entry.get("session_name", entry.get("session_guid", ""))
             ).strip(),
             region=region,
-            script_prefix=script_prefix,
             categories=categories,
             items=items,
-            session_additions=session_additions,
             content_items=content_items,
             progression_items=progression_items,
             always_on_entry=always_on_entry,
@@ -958,9 +866,9 @@ def build_policy(data: object, source: str = "<memory>") -> Policy:
             keep_unlocked=frozenset(
                 _guid_list(entry.get("keep_unlocked", []), f"{label}.keep_unlocked")
             ),
+            # Test-only flag: the fixture placeholders under tests/fixtures
+            # carry it; no Enclave file may declare it (ENCLAVE_FIELDS).
             placeholder=_as_bool(entry.get("placeholder", False), f"{label}.placeholder"),
-            note=str(entry.get("note", "")),
-            guid_range=guid_range,
             progression_thresholds=progression_thresholds,
         )
         sessions.append(session)
@@ -1054,185 +962,6 @@ def _session_dirs(value: object) -> list[Path]:
     if isinstance(value, (str, Path)):
         return [Path(value)]
     return [Path(item) for item in value]  # type: ignore[arg-type]
-
-
-def _fragment_errors(entry: object, source: str,
-                     regions: dict | None = None) -> list[str]:
-    """Every problem with one session fragment, as `file: field: message`.
-
-    This runs before the merge, so a bad fragment is named by its own file and
-    can never quietly enlarge or shrink another session's hide set. It reports
-    every problem it finds, not just the first, so one submission can be fixed
-    in one pass.
-    """
-    if not isinstance(entry, dict):
-        return [f"{source}: a session fragment must be a JSON object"]
-
-    errors: list[str] = []
-
-    def add(field: str, message: str) -> None:
-        errors.append(f"{source}: {field}: {message}")
-
-    for field in sorted(set(entry) - set(SESSION_FIELDS)):
-        add(
-            field,
-            "unknown field; a session fragment may declare only "
-            + ", ".join(SESSION_FIELDS),
-        )
-
-    for field in SESSION_REQUIRED_FIELDS:
-        value = entry.get(field)
-        if value is None or str(value).strip() == "":
-            add(field, "is required")
-
-    def identifier(field: str) -> None:
-        raw = entry.get(field)
-        if raw is None:
-            return
-        text = str(raw).strip()
-        if not text:
-            add(field, "must not be empty")
-        elif "-" in text:
-            add(field, "must use underscores, not dashes")
-        elif re.search(r"\s", text):
-            add(field, "must not contain whitespace")
-
-    identifier("mod_id")
-    identifier("script_prefix")
-
-    def guid(field: str, required: bool = False) -> str | None:
-        if field not in entry:
-            if required:
-                add(field, "is required")
-            return None
-        raw = entry[field]
-        text = str(raw).strip()
-        if not re.fullmatch(r"[0-9]+", text):
-            add(field, f"must be a decimal GUID, got {raw!r}")
-            return None
-        return str(int(text))
-
-    session_guid = guid("session_guid", required=True)
-
-    for field in SESSION_GUID_LIST_FIELDS:
-        if field not in entry:
-            continue
-        raw_list = entry[field]
-        if not isinstance(raw_list, list):
-            add(field, "must be a list of GUIDs")
-            continue
-        seen: set[str] = set()
-        for index, item in enumerate(raw_list):
-            text = str(item).strip()
-            if not re.fullmatch(r"[0-9]+", text):
-                add(f"{field}[{index}]", f"must be a decimal GUID, got {item!r}")
-                continue
-            number = str(int(text))
-            if number in seen:
-                add(f"{field}[{index}]", f"lists {number} twice")
-            seen.add(number)
-
-    def values(field: str) -> set[str]:
-        raw_list = entry.get(field)
-        if not isinstance(raw_list, list):
-            return set()
-        result: set[str] = set()
-        for item in raw_list:
-            text = str(item).strip()
-            if re.fullmatch(r"[0-9]+", text):
-                result.add(str(int(text)))
-        return result
-
-    categories = values("categories")
-    items = values("items")
-    additions = values("session_additions")
-    content = values("content_items")
-    progression = values("progression_items")
-    always = values("always_on_entry")
-    tier_goods = values("tier_goods")
-
-    overlap = categories & items
-    if overlap:
-        add("items", f"lists {guid_sort(overlap)} also in categories; "
-            "a GUID has one role only")
-    repeated = (categories | items) & additions
-    if repeated:
-        add("session_additions", f"lists {guid_sort(repeated)} also declared "
-            "in categories or items")
-    outside = progression - content
-    if outside:
-        add("progression_items", "must be a subset of content_items; "
-            f"not in content_items: {guid_sort(outside)}")
-    always_outside = always - content
-    if always_outside:
-        add("always_on_entry", "must be a subset of content_items; "
-            f"not in content_items: {guid_sort(always_outside)}")
-    always_overlap = always & progression
-    if always_overlap:
-        add("always_on_entry", "must be disjoint from progression_items; "
-            f"listed in both: {guid_sort(always_overlap)}")
-    tier_outside = tier_goods - content
-    if tier_outside:
-        add("tier_goods", "must be a subset of content_items; "
-            f"not in content_items: {guid_sort(tier_outside)}")
-    tier_overlap = tier_goods & progression
-    if tier_overlap:
-        add("tier_goods", "must be disjoint from progression_items; "
-            f"listed in both: {guid_sort(tier_overlap)}")
-    tier_always_overlap = tier_goods & always
-    if tier_always_overlap:
-        add("tier_goods", "must be disjoint from always_on_entry; "
-            f"listed in both: {guid_sort(tier_always_overlap)}")
-    # Threshold rows are validated here too, before the merge, so a bad row is
-    # named by its own fragment and cannot affect another session's build.
-    try:
-        _threshold_rows(entry.get("progression_thresholds"),
-                        "progression_thresholds", progression)
-    except PolicyError as error:
-        errors.append(f"{source}: {error}")
-    if not categories and not items and not additions and not content:
-        add("content_items", "the session owns nothing; give it categories, "
-            "items, session_additions or content_items")
-
-    if "placeholder" in entry and not isinstance(entry["placeholder"], bool):
-        add("placeholder", "must be true or false")
-
-    region = str(entry.get("region", "")).strip()
-    if regions is not None and region and region not in regions:
-        add("region", f"{region!r} is not declared in the registry regions; "
-            f"use one of {list(regions)}")
-
-    raw_range = entry.get("guid_range")
-    if raw_range is None:
-        # Optional since SBR-31: SBR owns its one timer trigger now, so a
-        # fragment without guid_range is valid. Old fragments that still
-        # declare one are validated below and read without error.
-        pass
-    elif not isinstance(raw_range, dict):
-        add("guid_range", "must be an object with start and end")
-    else:
-        start_raw = raw_range.get("start")
-        end_raw = raw_range.get("end")
-        start_text = str(start_raw).strip()
-        end_text = str(end_raw).strip()
-        start: int | None = None
-        end: int | None = None
-        if not re.fullmatch(r"[0-9]+", start_text):
-            add("guid_range.start", f"must be a decimal GUID, got {start_raw!r}")
-        else:
-            start = int(start_text)
-        if not re.fullmatch(r"[0-9]+", end_text):
-            add("guid_range.end", f"must be a decimal GUID, got {end_raw!r}")
-        else:
-            end = int(end_text)
-        if start is not None and end is not None:
-            if start > end:
-                add("guid_range", f"start {start} is greater than end {end}")
-            if session_guid is not None and start <= int(session_guid) <= end:
-                add("guid_range", f"{start}-{end} contains the session's own "
-                    f"GUID {session_guid}; it must hold only unused GUIDs")
-
-    return errors
 
 
 def _host_map(regions: dict | None) -> dict[str, str]:
@@ -1368,7 +1097,8 @@ def _validate_new_rows(doc: dict, source: str, errors: list[str],
                 continue
             for field in sorted(set(row) - set(ROW_FIELDS)):
                 errors.append(
-                    f"{where}: {field}: unknown field; a row has guid, name, unlock"
+                    f"{where}: {field}: unknown field; a row has guid, name, "
+                    "unlock"
                 )
             guid = None
             if "guid" not in row:
@@ -1389,6 +1119,17 @@ def _validate_new_rows(doc: dict, source: str, errors: list[str],
                 errors.append(f"{where}: unlock: is required")
             else:
                 _check_unlock(row["unlock"], known_tiers, where, errors)
+            if "trigger" in row:
+                unlock = row.get("unlock")
+                if unlock != "own_trigger":
+                    errors.append(
+                        f"{where}: trigger: is allowed only with unlock "
+                        "own_trigger"
+                    )
+                else:
+                    _validate_enclave_guid(
+                        row["trigger"], f"{where}.trigger", errors
+                    )
 
 
 def _enclave_errors(doc: object, source: str,
@@ -1512,12 +1253,14 @@ def _addon_errors(doc: object, source: str, folder: str | None) -> list[str]:
 
 
 def compile_enclave(base: object, base_path: object, addons: object = (),
-                    regions: dict | None = None) -> tuple[dict, dict[str, str]]:
+                    regions: dict | None = None,
+                    placeholder: bool = False) -> tuple[dict, dict[str, str]]:
     """Compile one new-format Enclave plus its add-ons to the old session dict.
 
     Returns `(session_dict, origins)`. `origins` maps GUID text to the file
     that declared it. Raises PolicyError listing every problem found, each
-    line naming the file and field.
+    line naming the file and field. `placeholder` is a test-only argument; the
+    fixture placeholders under tests/fixtures use it.
     """
     errors: list[str] = []
     base_source = str(base_path)
@@ -1621,23 +1364,25 @@ def compile_enclave(base: object, base_path: object, addons: object = (),
         "session_guid": _normalise_enclave_guid(base["session"]),
         "session_name": base["name"],
         "region": host_map[base["host"]],
-        "script_prefix": base["mod_id"],
         "categories": sorted((g for g, _ in rows["tabs"]), key=int),
         "items": sorted((g for g, _ in rows["menu"]), key=int),
-        "session_additions": [],
         "content_items": sorted((g for g, _ in all_rows), key=int),
         "progression_items": sorted((t["item"] for t in thresholds), key=int),
         "progression_thresholds": sorted(thresholds, key=lambda t: int(t["item"])),
         "always_on_entry": sorted(
             (g for g, u in all_rows if u == "start"), key=int
         ),
+        # own_trigger joins the tier_goods list: SBR never unlocks it and
+        # never catches it up, relocks it outside the Enclave, and the ledger
+        # restores it — the same runtime behaviour as tier_good.
         "tier_goods": sorted(
-            (g for g, u in all_rows if u == "tier_good"), key=int
+            (g for g, u in all_rows if u in ("tier_good", "own_trigger")),
+            key=int,
         ),
         "keep_unlocked": [
             str(int(str(value))) for value in base.get("keep_visible", []) or []
         ],
-        "placeholder": False,
+        "placeholder": placeholder,
     }
     return old, origins
 
@@ -1704,14 +1449,14 @@ def load_enclaves(enclaves_dir: object = None,
                   regions: dict | None = None,
                   addons_dir: object = None
                   ) -> list[tuple[str, dict]]:
-    """Read old-format fragments and new-format Enclave files side by side.
+    """Read every format-1 Enclave file from one or more folders.
 
-    A document carrying `format_version` is the new format; it is validated,
-    merged with its add-ons and compiled to the old session record, so every
-    caller after this function sees one shape. Old fragments keep loading.
+    Each file is validated, merged with its add-ons and compiled to the
+    internal session record. A v0 file is refused with a one-line hint naming
+    the converter `tools/convert_enclave_v0_to_v1.py`.
     """
     errors: list[str] = []
-    entries: list[tuple[str, object, object]] = []  # (source, kind, doc)
+    entries: list[tuple[str, dict]] = []
     directories = _session_dirs(enclaves_dir)
     for directory in directories:
         if not directory.is_dir():
@@ -1728,48 +1473,33 @@ def load_enclaves(enclaves_dir: object = None,
             except json.JSONDecodeError as error:
                 errors.append(f"{source}: not valid JSON: {error}")
                 continue
-            if isinstance(entry, dict) and "format_version" in entry:
-                problems = _enclave_errors(entry, source, regions)
-                if problems:
-                    errors.extend(problems)
-                else:
-                    entries.append((source, "new", entry))
+            if not isinstance(entry, dict):
+                errors.append(f"{source}: an Enclave file must be a JSON object")
+                continue
+            if "format_version" not in entry:
+                errors.append(
+                    f"{source}: old-format (v0) Enclave file is no longer read; "
+                    "convert it with tools/convert_enclave_v0_to_v1.py"
+                )
+                continue
+            problems = _enclave_errors(entry, source, regions)
+            if problems:
+                errors.extend(problems)
             else:
-                problems = _fragment_errors(entry, source, regions)
-                if problems:
-                    errors.extend(problems)
-                else:
-                    entries.append((source, "old", entry))
+                entries.append((source, entry))
 
     if addons_dir is None:
         addons_dir = [
             directory.parent / DEFAULT_ADDONS_DIR_NAME for directory in directories
         ]
     enclave_mod_ids = {
-        str(doc.get("mod_id", "")).strip()
-        for _, kind, doc in entries
-        if kind == "new" and isinstance(doc, dict)
+        str(doc.get("mod_id", "")).strip() for _, doc in entries
     }
-    old_mod_ids = {
-        str(doc.get("mod_id", "")).strip()
-        for _, kind, doc in entries
-        if kind == "old" and isinstance(doc, dict)
-    }
-    by_base, addon_errors = _read_addon_docs(
-        addons_dir, enclave_mod_ids | old_mod_ids
-    )
+    by_base, addon_errors = _read_addon_docs(addons_dir, enclave_mod_ids)
     errors.extend(addon_errors)
-    if old_mod_ids & set(by_base):
-        for mod_id in sorted(old_mod_ids & set(by_base)):
-            errors.append(
-                f"{mod_id}: an add-on targets an old-format Enclave file; "
-                "convert the Enclave file to format 1 before adding add-ons"
-            )
 
     compiled: dict[str, dict] = {}
-    for source, kind, doc in entries:
-        if kind != "new":
-            continue
+    for source, doc in entries:
         mod_id = str(doc.get("mod_id", "")).strip()
         addon_docs = by_base.get(mod_id, [])
         try:
@@ -1782,24 +1512,14 @@ def load_enclaves(enclaves_dir: object = None,
             compiled[source] = old
     if errors:
         raise PolicyError("\n".join(errors))
-    result: list[tuple[str, dict]] = []
-    for source, kind, doc in entries:
-        if kind == "new":
-            result.append((source, compiled[source]))
-        else:
-            result.append((source, doc))  # type: ignore[arg-type]
-    return result
+    return [(source, compiled[source]) for source, _doc in entries]
 
 
 def load_session_fragments(sessions_dir: object = None,
                            regions: dict | None = None,
                            addons_dir: object = None
                            ) -> list[tuple[str, dict]]:
-    """Read every `*.json` Enclave file from one or more folders.
-
-    Old fragments and new format-1 Enclave files both load; a new file is
-    compiled to the same record the old loader produces.
-    """
+    """Read every `*.json` Enclave file from one or more folders."""
     return load_enclaves(sessions_dir, regions, addons_dir)
 
 
@@ -1807,15 +1527,14 @@ def merge_session_fragments(registry: object, sessions_dir: object = None,
                             source: str = "<memory>",
                             regions: dict | None = None,
                             addons_dir: object = None) -> dict:
-    """Merge the base registry with every session fragment.
+    """Merge the base registry with every Enclave file.
 
     The base registry keeps no session descriptor: its `sessions` list is
     empty. Every descriptor lives in `configs/enclaves/*.json`, the only source
     of truth. A legacy descriptor still present in the base list merges too.
 
-    Fragments are merged in sorted filename order, which keeps the output
-    deterministic. A duplicate `session_guid` or `script_prefix` is fatal and
-    names both files.
+    Files are merged in sorted filename order, which keeps the output
+    deterministic. A duplicate `session_guid` is fatal and names both files.
     """
     merged = copy.deepcopy(_require_object(registry, "registry"))
     base_sessions = merged.get("sessions", [])
@@ -1831,11 +1550,9 @@ def merge_session_fragments(registry: object, sessions_dir: object = None,
         )
 
     seen_guids: dict[str, str] = {}
-    seen_prefixes: dict[str, str] = {}
     errors: list[str] = []
     for file_source, entry in origins:
         guid = str(entry.get("session_guid", "")).strip()
-        prefix = str(entry.get("script_prefix", "")).strip()
         if guid:
             if guid in seen_guids:
                 errors.append(
@@ -1844,14 +1561,6 @@ def merge_session_fragments(registry: object, sessions_dir: object = None,
                 )
             else:
                 seen_guids[guid] = file_source
-        if prefix:
-            if prefix in seen_prefixes:
-                errors.append(
-                    f"duplicate script_prefix {prefix!r}: "
-                    f"{seen_prefixes[prefix]} and {file_source}"
-                )
-            else:
-                seen_prefixes[prefix] = file_source
     if errors:
         raise PolicyError("\n".join(errors))
 
@@ -2263,16 +1972,16 @@ def merge_region_sources(
             "menu_asset.region_keys does not name them"
         )
 
-    # A registered session owns its tabs, its items and the additions scanned
-    # inside them. Those GUIDs must never enter the region menu, so the merge
-    # subtracts them defensively even if a mod file listed one.
+    # A registered session owns its tabs, its items and its content. Those
+    # GUIDs must never enter the region menu, so the merge subtracts them
+    # defensively even if a mod file listed one.
     session_owned: dict[str, set[str]] = {}
     for entry in merged.get("sessions", []) or []:
         if not isinstance(entry, dict):
             continue
         region_key = str(entry.get("region", "")).strip()
         owned = session_owned.setdefault(region_key, set())
-        for field in ("categories", "items", "session_additions"):
+        for field in ("categories", "items", "content_items"):
             for raw in entry.get(field, []) or []:
                 text = str(raw).strip()
                 if re.fullmatch(r"[0-9]+", text):
@@ -2510,16 +2219,13 @@ def render_report(policy: Policy) -> str:
 
     for session in policy.sessions:
         hide_set = policy.hide_set(session)
-        tag = "  [PLACEHOLDER]" if session.placeholder else ""
         out.append(
             f"{session.session_name} ({session.session_guid}) - "
-            f"mod {session.mod_id}, region {session.region}{tag}"
+            f"mod {session.mod_id}, region {session.region}"
         )
-        out.append(f"  script prefix: {session.script_prefix}")
         out.append(
             f"  own: {len(session.own_items)} GUIDs "
-            f"({len(session.categories)} categories + {len(session.items)} items "
-            f"+ {len(session.session_additions)} scanned additions)"
+            f"({len(session.categories)} categories + {len(session.items)} items)"
         )
         out.append(
             f"  keep unlocked: "
@@ -2527,16 +2233,6 @@ def render_report(policy: Policy) -> str:
         )
         out.append(f"  hide set: {len(hide_set)} GUIDs")
         out.append(_format_guids(hide_set))
-        out.append("")
-
-    placeholders = [session for session in policy.sessions if session.placeholder]
-    if placeholders:
-        out.append(
-            "PLACEHOLDER sessions (replace before any generated output ships): "
-            f"{len(placeholders)}"
-        )
-        for session in placeholders:
-            out.append(f"  {session.session_name} ({session.session_guid})")
         out.append("")
 
     restore = restore_plan(policy)
@@ -2568,6 +2264,14 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         help="print the emission plan as JSON instead of the report",
     )
     parser.add_argument(
+        "--content-json",
+        action="store_true",
+        help=(
+            "print { mod_id: [content GUIDs] } so other tools (the Anno gate "
+            "scripts) read the Enclave files through this generator"
+        ),
+    )
+    parser.add_argument(
         "--import-presets",
         action="store_true",
         help=(
@@ -2597,7 +2301,13 @@ def main(argv: list[str] | None = None) -> int:
         print(f"error: {error}", file=sys.stderr)
         return 2
 
-    if args.json:
+    if args.content_json:
+        content = {
+            session.mod_id: guid_sort(session.content_items)
+            for session in policy.sessions
+        }
+        print(json.dumps(content, indent=2))
+    elif args.json:
         print(json.dumps(policy.emission_plan(), indent=2))
     else:
         print(render_report(policy), end="")

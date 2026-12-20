@@ -55,18 +55,30 @@ MENU_TOTALS = {
 }
 
 
+def load_with_placeholders(registry_path=ROOT / "configs" / "registry.json",
+                           sessions_dir=None):
+    """Load the registry plus the fixture placeholders (test-only flag)."""
+    data = generate.load_registry_data(registry_path, sessions_dir=sessions_dir)
+    regions = generate.load_region_files(REGIONS_DIR)
+    for path in sorted(FIXTURE_SESSIONS.glob("*.json")):
+        doc = json.loads(path.read_text(encoding="utf-8"))
+        compiled, _origins = generate.compile_enclave(
+            doc, path, regions=regions, placeholder=True
+        )
+        data["sessions"].append(compiled)
+    return data
+
+
 def shipped():
     """The shipped policy plus the merged data its files produce.
 
-    The real registry, its region files and scanner output, its one real
-    fragment, plus the two placeholder fixtures that the two-session tests
-    need. Fixtures are never part of a real build; they are merged here only
-    because these tests assert the offline two-session policy rules.
+    The real registry, its region files and scanner output, its three real
+    Enclave files, plus the two placeholder fixtures that the two-session
+    tests need. Fixtures are never part of a real build; they are merged here
+    only because these tests assert the offline two-session policy rules.
     """
-    policy = generate.load_registry(
-        ROOT / "configs" / "registry.json", sessions_dir=ALL_SESSIONS)
-    data = generate.load_registry_data(
-        ROOT / "configs" / "registry.json", sessions_dir=ALL_SESSIONS)
+    data = load_with_placeholders()
+    policy = generate.build_policy(data, source=str(ROOT / "configs" / "registry.json"))
     return policy, data
 
 
@@ -147,7 +159,6 @@ def session(
     categories,
     items,
     keep=None,
-    prefix=None,
     placeholder=False,
 ):
     return {
@@ -156,7 +167,6 @@ def session(
         "session_guid": guid,
         "session_name": name,
         "region": region,
-        "script_prefix": prefix or ("p" + guid),
         "categories": list(categories),
         "items": list(items),
         "keep_unlocked": list(keep or []),
@@ -403,13 +413,11 @@ class ShippedRegistryTest(unittest.TestCase):
         self.assertEqual(len(marudia.progression_items), 38)
         self.assertEqual(len(marudia.always_on_entry), 12)
         self.assertEqual(len(marudia.forced_content), 55)
-        self.assertEqual(marudia.guid_range, (2001202006, 2001202019))
         self.assertEqual(len(policy.hide_set(iximil)), 969)
         self.assertEqual(len(iximil.content_items), 139)
         self.assertEqual(len(iximil.progression_items), 36)
         self.assertEqual(len(iximil.always_on_entry), 14)
         self.assertEqual(len(iximil.forced_content), 89)
-        self.assertEqual(iximil.guid_range, (2001204900, 2001204929))
         # Manuhiva, Paradise in Chains' Old World (Moderate) Enclave.
         self.assertFalse(manuhiva.placeholder)
         self.assertEqual(len(policy.hide_set(manuhiva)), 1634)
@@ -417,7 +425,6 @@ class ShippedRegistryTest(unittest.TestCase):
         self.assertEqual(len(manuhiva.progression_items), 37)
         self.assertEqual(len(manuhiva.always_on_entry), 4)
         self.assertEqual(len(manuhiva.forced_content), 9)
-        self.assertEqual(manuhiva.guid_range, (1405003575, 1405003577))
 
     def test_registry_file_computes_expected_counts(self):
         policy, _data = shipped()
@@ -674,8 +681,7 @@ class SourcesAndOverlapTest(unittest.TestCase):
         self.path = ROOT / "configs" / "registry.json"
         # The base registry has no session descriptors; the synthetic edits
         # below need at least one, so merge the fragments for this fixture.
-        self.data = generate.load_registry_data(
-            self.path, sessions_dir=ALL_SESSIONS)
+        self.data = load_with_placeholders(self.path)
         self.policy = generate.build_policy(self.data, source=str(self.path))
         self.regions = region_files()
 
@@ -761,8 +767,9 @@ class SourcesAndOverlapTest(unittest.TestCase):
 
 class EmissionPlanTest(unittest.TestCase):
     def test_emission_plan_is_ready_for_a_later_emitter(self):
-        policy = generate.load_registry(
-            ROOT / "configs" / "registry.json", sessions_dir=ALL_SESSIONS)
+        data = load_with_placeholders()
+        policy = generate.build_policy(
+            data, source=str(ROOT / "configs" / "registry.json"))
         plan = policy.emission_plan()
 
         self.assertEqual(plan["schema_version"], 1)
@@ -826,7 +833,6 @@ class EmissionPlanTest(unittest.TestCase):
             "natoncy_return_to_the_orient",
         )
         for entry in plan["sessions"]:
-            self.assertIn("script_prefix", entry)
             self.assertIn("region", entry)
             self.assertEqual(entry["hide_set_size"], len(entry["hide_set"]))
             self.assertEqual(entry["hide_set"], sorted(entry["hide_set"], key=lambda g: (int(g), g)))
@@ -840,7 +846,7 @@ class ValidationTest(unittest.TestCase):
         data = registry(
             [
                 session("10", "Alpha", "Colony01", ["110"], ["111"]),
-                session("10", "Beta", "Colony01", ["120"], ["121"], prefix="other"),
+                session("10", "Beta", "Colony01", ["120"], ["121"]),
             ]
         )
         with self.assertRaises(generate.PolicyError):
@@ -863,7 +869,7 @@ class ValidationTest(unittest.TestCase):
 
     def test_validation_rejects_dashes_in_identifiers(self):
         data = registry([session("10", "Alpha", "Colony01", ["110"], ["111"])])
-        data["sessions"][0]["script_prefix"] = "with-dash"
+        data["sessions"][0]["mod_id"] = "with-dash"
         with self.assertRaises(generate.PolicyError):
             generate.build_policy(data)
 

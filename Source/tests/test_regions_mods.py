@@ -256,8 +256,9 @@ class MergeTest(unittest.TestCase):
         session = json.loads(
             (SESSIONS / "land_of_harvests.json").read_text(encoding="utf-8"))
         owned = {
-            str(g) for field in ("categories", "items")
-            for g in session[field]
+            str(row["guid"])
+            for section in ("tabs", "menu")
+            for row in session.get(section, [])
         }
         # The committed scanner output carries none of them.
         for path in MODS.glob("*.json"):
