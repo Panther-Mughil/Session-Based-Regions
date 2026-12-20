@@ -53,10 +53,7 @@ def emission(configs_dir):
     reg = Path(configs_dir) / "registry.json"
     registry = generate.load_registry_data(reg)
     policy = generate.build_policy(registry, source=str(reg))
-    return emit.plan_emission(
-        registry, policy,
-        vanilla_guids=emit.load_vanilla_guids(emit.DEFAULT_VANILLA_INDEX),
-    ).outputs
+    return emit.plan_emission(registry, policy).outputs
 
 
 class ConverterTest(unittest.TestCase):
@@ -465,7 +462,7 @@ class OwnTriggerTest(unittest.TestCase):
         # Another Enclave in the same host hides them (relocked outside).
         self.assertIn(str(self.OWN_MENU), policy.hide_set(iximil))
         self.assertIn(str(self.OWN_OTHER), policy.hide_set(iximil))
-        emission = emit.plan_emission(data, policy, vanilla_guids=set())
+        emission = emit.plan_emission(data, policy)
         lua = emission.outputs["data/script/sbr.lua"]
         forced = lua.split("local FORCED = {", 1)[1].split("\n}", 1)[0]
         always = lua.split("local ALWAYS_ON_ENTRY = {", 1)[1].split("\n}", 1)[0]

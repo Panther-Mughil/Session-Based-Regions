@@ -354,15 +354,13 @@ class EmittedBehaviourTest(unittest.TestCase):
     def test_two_emissions_are_byte_identical(self):
         first_data, first_policy = self.fresh()
         second_data, second_policy = self.fresh()
-        first = emit.plan_emission(
-            first_data, first_policy, vanilla_guids=set())
-        second = emit.plan_emission(
-            second_data, second_policy, vanilla_guids=set())
+        first = emit.plan_emission(first_data, first_policy)
+        second = emit.plan_emission(second_data, second_policy)
         self.assertEqual(first.outputs, second.outputs)
 
     def test_the_emitted_mod_differs_only_in_the_registry_hash(self):
         data, policy = self.fresh()
-        emission = emit.plan_emission(data, policy, vanilla_guids=set())
+        emission = emit.plan_emission(data, policy)
         for relative, text in emission.outputs.items():
             committed = (OUT / relative).read_text(encoding="utf-8")
             current = [

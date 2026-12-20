@@ -29,8 +29,8 @@ assets.xml only. It writes no XML or Lua and allocates no GUIDs.
 
 Usage:
   python3 -I scan.py --registry configs/registry.json \
-      --game-dir "/mnt/G/Games/Anno 1800" \
-      --assets "/mnt/F/Anno-Modding/Extracted/vanilla/data/config/export/main/asset/assets.xml"
+      --game-dir "<Anno 1800 install>" \
+      --assets "<extracted vanilla>/data/config/export/main/asset/assets.xml"
 
   python3 -I scan.py ... --json     # machine-readable report
   python3 -I scan.py ... --write    # write configs/mods/*.json (offline)
@@ -68,9 +68,6 @@ MODIO_APP_ID = "4169"
 STEAM_APP_ID = "916440"
 
 DEFAULT_REGISTRY = Path(__file__).resolve().parent / "configs" / "registry.json"
-DEFAULT_ASSETS = Path(
-    "/mnt/F/Anno-Modding/Extracted/vanilla/data/config/export/main/asset/assets.xml"
-)
 
 SELECTOR_RE = re.compile(r"(?:Category|Building)\s*=\s*['\"]?(\d+)", re.I)
 # A selector element that names a parent list entry: `Item[Building='1234']`.
@@ -2415,7 +2412,11 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
     parser.add_argument("--registry", default=str(DEFAULT_REGISTRY))
-    parser.add_argument("--assets", default=str(DEFAULT_ASSETS))
+    parser.add_argument(
+        "--assets",
+        required=True,
+        help="extracted vanilla assets.xml; required, no default path",
+    )
     parser.add_argument("--game-dir", help="Anno 1800 install; <game-dir>/mods is scanned")
     parser.add_argument("--mods-root", action="append", help="Extra mod folder; repeatable")
     parser.add_argument("--documents", help="Documents/Anno 1800/mods folder")

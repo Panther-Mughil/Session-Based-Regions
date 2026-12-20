@@ -29,7 +29,6 @@ from pathlib import Path
 PROJECT = Path(__file__).resolve().parent.parent
 MOD = PROJECT / "Mod"
 DIST = PROJECT / "dist"
-BANNER = Path("/mnt/F/Anno-Modding/Assets/Source/Banners/SessionBasedRegionsBanner.png")
 PACKAGE_NAME = "Session Based Regions"
 COMPONENT = "[Component] Streets Unified"
 SKIP = {".git", "__pycache__", ".modcache"}
@@ -109,7 +108,11 @@ def build(version: str, banner: Path, keep_mod_version: bool, out: Path | None =
 def main(argv: list[str]) -> int:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--version", default="0.1.0-beta.1")
-    p.add_argument("--banner", default=str(BANNER))
+    p.add_argument(
+        "--banner",
+        required=True,
+        help="banner PNG to package; required, no default path",
+    )
     p.add_argument(
         "--keep-mod-version",
         action="store_true",

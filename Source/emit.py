@@ -46,7 +46,6 @@ Exit codes: 0 success, 2 a registry, argument or GUID-range error (stderr).
 from __future__ import annotations
 
 import argparse
-import csv as _csv
 import hashlib
 import json
 import re
@@ -71,7 +70,20 @@ LANGS = [
 DEFAULT_REGISTRY = HERE / "configs" / "registry.json"
 # The emitted mod lives beside Source/, at the project root: Source/../Mod.
 DEFAULT_OUT = HERE.parent / "Mod"
-DEFAULT_VANILLA_INDEX = Path("/mnt/F/Anno-Modding/Scratch/vanilla-index.json")
+# Base-game facts ship inside SBR (SBR-31 step 6); emit.py reads only from
+# here and refuses a missing, empty or mismatched file.
+VANILLA_DATA_DIR = HERE / "data" / "vanilla"
+VANILLA_REGENERATE_COMMAND = (
+    "python3 -I tools/build_vanilla_data.py <extracted-vanilla-folder>"
+)
+VANILLA_DATA_FILES = (
+    "unlock_triggers.json",
+    "default_locked.json",
+    "default_unlocked_census.json",
+)
+# The largest GUID in the vanilla corpus. SBR's block must start above it, so
+# the old 96,102-GUID vanilla index collision check is a fixed assertion now.
+VANILLA_MAX_GUID = 25000244
 
 BLOCK_START = 2001229960
 BLOCK_END = 2001229999
@@ -3816,11 +3828,19 @@ def _slot_order(vanilla_sessions: list[dict],
     return [(TRIGGER_ALLOCATION_KEY, TRIGGER_NAME)]
 
 def allocate(registry: dict, vanilla_sessions: list[dict],
-             vanilla_guids: set[str], sessions: list | None = None
+             sessions: list | None = None
              ) -> dict[str, str]:
     library = _alloc_library(registry)
     block_start = int(str(library["start"]))
     block_end = int(str(library["end"]))
+    # SBR-31 step 6: replaces the removed vanilla GUID index. Every vanilla
+    # GUID is at or below VANILLA_MAX_GUID, so a block starting above it can
+    # never collide with a vanilla asset.
+    if block_start <= VANILLA_MAX_GUID:
+        raise EmitError(
+            f"guid_library.start {block_start} must be above the largest "
+            f"vanilla GUID {VANILLA_MAX_GUID}"
+        )
     allocations = library["allocations"]
     retired = library["retired"]
 
@@ -3840,7 +3860,7 @@ def allocate(registry: dict, vanilla_sessions: list[dict],
     for key in [k for k in allocations if k not in live_keys]:
         retired.setdefault(key, allocations.pop(key))
 
-    reserved = _registry_guids(registry) | set(vanilla_guids)
+    reserved = _registry_guids(registry)
     # The save-ID flags and the two TextExport LineIDs sit in the same block
     # as the trigger but are fixed assets of their own; reserve them so the
     # trigger's first-fit can never land on one.
@@ -3881,7 +3901,7 @@ def allocate(registry: dict, vanilla_sessions: list[dict],
         if str(chosen) in reserved:
             raise EmitError(
                 f"allocated GUID {chosen} for {key} is already used by the "
-                "registry, a vanilla asset or a retired allocation"
+                "registry or a retired allocation"
             )
         if chosen in used:
             raise EmitError(
@@ -3945,18 +3965,114 @@ def anchor_session(sessions: list) -> str:
     )
 
 
+def _vanilla_error(filename: str, reason: str) -> EmitError:
+    return EmitError(
+        f"vanilla data file {filename} {reason}; regenerate with: "
+        f"{VANILLA_REGENERATE_COMMAND}"
+    )
+
+
+def _vanilla_count(filename: str, doc: object) -> int:
+    """Validate one data file's shape and return its row count."""
+    if filename == "unlock_triggers.json":
+        if not isinstance(doc, dict):
+            raise _vanilla_error(filename, "is not a JSON object")
+        return len(doc)
+    if filename == "default_locked.json":
+        if not isinstance(doc, dict):
+            raise _vanilla_error(filename, "is not a JSON object")
+        return len(doc)
+    if filename == "default_unlocked_census.json":
+        if not isinstance(doc, dict) or not isinstance(doc.get("guids"), list):
+            raise _vanilla_error(filename, "has no 'guids' list")
+        return len(doc["guids"])
+    raise _vanilla_error(filename, "is not a known vanilla data file")
+
+
+def load_vanilla_data(data_dir: str | Path = VANILLA_DATA_DIR) -> dict:
+    """Load and verify the shipped base-game data, never falling back.
+
+    Raises EmitError naming the file and the regenerate command when a file is
+    missing, empty, invalid JSON, or its count or SHA-256 differs from
+    MANIFEST.json.
+    """
+    root = Path(data_dir)
+    manifest_name = "MANIFEST.json"
+    manifest_path = root / manifest_name
+    if not manifest_path.is_file():
+        raise _vanilla_error(manifest_name, f"is missing at {manifest_path}")
+    try:
+        manifest_raw = manifest_path.read_bytes()
+        if not manifest_raw.strip():
+            raise _vanilla_error(manifest_name, "is empty")
+        manifest = json.loads(manifest_raw.decode("utf-8"))
+    except EmitError:
+        raise
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as error:
+        raise _vanilla_error(manifest_name, f"is not valid JSON ({error})")
+    if not isinstance(manifest, dict) or not isinstance(
+        manifest.get("files"), dict
+    ):
+        raise _vanilla_error(manifest_name, "has no 'files' object")
+
+    loaded: dict[str, object] = {}
+    for name in VANILLA_DATA_FILES:
+        spec = manifest["files"].get(name)
+        if not isinstance(spec, dict):
+            raise _vanilla_error(
+                manifest_name, f"has no entry for {name}"
+            )
+        path = root / name
+        if not path.is_file():
+            raise _vanilla_error(name, f"is missing at {path}")
+        try:
+            raw = path.read_bytes()
+        except OSError as error:
+            raise _vanilla_error(name, f"cannot be read ({error})")
+        if not raw.strip():
+            raise _vanilla_error(name, "is empty")
+        actual_sha = hashlib.sha256(raw).hexdigest()
+        try:
+            doc = json.loads(raw.decode("utf-8"))
+        except (UnicodeDecodeError, json.JSONDecodeError) as error:
+            raise _vanilla_error(name, f"is not valid JSON ({error})")
+        count = _vanilla_count(name, doc)
+        expected_count = spec.get("count")
+        if count != expected_count:
+            raise _vanilla_error(
+                name,
+                f"has {count} entries but MANIFEST.json says {expected_count}",
+            )
+        expected_sha = spec.get("sha256")
+        if actual_sha != expected_sha:
+            raise _vanilla_error(
+                name,
+                f"SHA-256 {actual_sha} does not match MANIFEST.json "
+                f"{expected_sha}",
+            )
+        loaded[name] = doc
+    return {
+        "unlock_triggers": loaded["unlock_triggers.json"],
+        "default_locked": loaded["default_locked.json"],
+        "default_unlocked_guids": [
+            str(g) for g in loaded["default_unlocked_census.json"]["guids"]
+        ],
+    }
+
+
 def plan_emission(registry: dict, policy: "generate.Policy",
-                  include_placeholders: bool = False,
-                  vanilla_guids: set[str] | None = None) -> Emission:
+                  include_placeholders: bool = False) -> Emission:
     """Build every output in memory. Never writes a file."""
-    vanilla_guids = set(vanilla_guids or ())
+    vanilla = load_vanilla_data()
+    vanilla_idx = vanilla["unlock_triggers"]
+    default_locked = vanilla["default_locked"]
     real = [s for s in policy.sessions if not s.placeholder]
     selected = list(policy.sessions) if include_placeholders else real
     if not include_placeholders and any(s.placeholder for s in selected):
         raise EmitError("placeholder sessions leaked into the emission")
     vanilla_sessions = [dict(entry) for entry in policy.vanilla_sessions]
     # One SBR-owned timer trigger, emitted even when no Enclave is registered.
-    allocation = allocate(registry, vanilla_sessions, vanilla_guids, real)
+    allocation = allocate(registry, vanilla_sessions, real)
 
     # The digest is taken after allocation so it is identical on a re-emit
     # that reads the recorded registry back in.
@@ -4023,12 +4139,7 @@ def plan_emission(registry: dict, policy: "generate.Policy",
     content_set = set(content_union)
     restore_set = set(restore_items)
     plain_rows: dict[str, tuple[str, int]] = {}
-    idx_path = Path("/mnt/F/Anno-Modding/Scratch/sbr_issues_2026_12_14/vanilla_unlock_triggers.json")
-    try:
-        idx = json.loads(idx_path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
-        idx = {}
-    for _tg, info in idx.items():
+    for _tg, info in vanilla_idx.items():
         if not isinstance(info, dict):
             continue
         conds = [str(c) for c in (info.get("conds") or [])]
@@ -4068,83 +4179,47 @@ def plan_emission(registry: dict, policy: "generate.Policy",
     # Generated, never hand-picked: an item qualifies when (a) it sits in a
     # hide set, (b) no vanilla unlock trigger names it (the same index the
     # catch-up rows read), and (c) its vanilla asset chain never sets
-    # DefaultLockedState 1. Read from the extracted vanilla assets.xml --
-    # the same source the hide sets derive from -- so a re-emit after a
-    # game update regenerates the list instead of drifting.
+    # DefaultLockedState 1 (default_locked.json; an absent GUID counts as
+    # locked, as the unknown-asset case always did).
+    _unlocked_by_trigger: set[str] = set()
+    for _info in vanilla_idx.values():
+        if isinstance(_info, dict):
+            _unlocked_by_trigger.update(
+                str(a) for a in (_info.get("unlock") or []))
+
+    def _chain_default_locked(gid: str) -> bool:
+        return bool(default_locked.get(str(gid), True))
+
     sentinel_by_session: dict[str, list[str]] = {
         session.session_guid: [] for session in selected}
-    try:
-        import re as _re
-        _assets = Path(
-            "/mnt/F/Anno-Modding/Extracted/vanilla/data/config/export/main/asset/assets.xml"
-        ).read_text(encoding="utf-8", errors="replace")
-        # One pass: index every <Standard><GUID> to its asset span once, so
-        # the chain walk below is dict lookups, not a rescan per candidate.
-        _spans: dict[str, tuple[int, int]] = {}
-        for _m in _re.finditer(r"<Standard>\s*<GUID>(\d+)</GUID>", _assets):
-            _s = _assets.rfind("<Asset>", 0, _m.start())
-            _e = _assets.find("</Asset>", _m.end())
-            if _s >= 0 and _e > _s:
-                _spans.setdefault(_m.group(1), (_s, _e))
-        _blocks: dict[str, str] = {}
+    # Per Enclave: candidates are that Enclave's own hide-set items. The
+    # cap of twelve keeps each probe cheap and decisive (any one sentinel
+    # true means "not yet applied"). Order decides only which items lead
+    # the list: the starter cluster of that Enclave's host region
+    # (101250-101290), then the rest by GUID; membership, trigger absence
+    # and the lock chain above still decide inclusion. Every list is
+    # deterministic (sorted by (rank, int GUID)).
+    for _sess in selected:
+        _hide = set(hide_sets.get(_sess.session_guid, ()))
+        _hr = policy.regions.get(_sess.region)
+        _host_set = set(_hr.menu_items) if _hr is not None else set()
 
-        def _block_of(gid: str) -> str:
-            if gid in _blocks:
-                return _blocks[gid]
-            span = _spans.get(gid)
-            if not span:
-                _blocks[gid] = ""
-                return ""
-            _blocks[gid] = _assets[span[0]:span[1]]
-            return _blocks[gid]
+        def _sentinel_rank(gid: str) -> tuple[int, int]:
+            in_host = gid in _host_set
+            starter_band = 101250 <= int(gid) <= 101290
+            if in_host and starter_band:
+                return (0, int(gid))
+            if in_host:
+                return (1, int(gid))
+            return (2, int(gid))
 
-        def _chain_default_locked(gid: str, depth: int = 0) -> bool:
-            block = _block_of(gid)
-            if not block:
-                return True  # unknown asset: never trust it as a sentinel
-            if "<DefaultLockedState>1</DefaultLockedState>" in block:
-                return True
-            if "<DefaultLockedState>0</DefaultLockedState>" in block:
-                return False
-            base = _re.search(r"<BaseAssetGUID>(\d+)</BaseAssetGUID>", block[:800])
-            if base and depth < 6:
-                return _chain_default_locked(base.group(1), depth + 1)
-            return False
-
-        _unlocked_by_trigger: set[str] = set()
-        for _info in idx.values():
-            if isinstance(_info, dict):
-                _unlocked_by_trigger.update(str(a) for a in (_info.get("unlock") or []))
-        # Per Enclave: candidates are that Enclave's own hide-set items. The
-        # cap of twelve keeps each probe cheap and decisive (any one sentinel
-        # true means "not yet applied"). Order decides only which items lead
-        # the list: the starter cluster of that Enclave's host region
-        # (101250-101290), then the rest by GUID; membership, trigger absence
-        # and the lock chain above still decide inclusion. Every list is
-        # deterministic (sorted by (rank, int GUID)).
-        for _sess in selected:
-            _hide = set(hide_sets.get(_sess.session_guid, ()))
-            _hr = policy.regions.get(_sess.region)
-            _host_set = set(_hr.menu_items) if _hr is not None else set()
-
-            def _sentinel_rank(gid: str) -> tuple[int, int]:
-                in_host = gid in _host_set
-                starter_band = 101250 <= int(gid) <= 101290
-                if in_host and starter_band:
-                    return (0, int(gid))
-                if in_host:
-                    return (1, int(gid))
-                return (2, int(gid))
-
-            _list: list[str] = []
-            for _item in sorted(_hide, key=_sentinel_rank):
-                if _item in _unlocked_by_trigger or _item in never_set or _item in content_set:
-                    continue
-                if not _chain_default_locked(_item):
-                    _list.append(_item)
-            sentinel_by_session[_sess.session_guid] = _list[:12]
-    except (OSError, UnicodeDecodeError):
-        sentinel_by_session = {session.session_guid: [] for session in selected}
+        _list: list[str] = []
+        for _item in sorted(_hide, key=_sentinel_rank):
+            if _item in _unlocked_by_trigger or _item in never_set or _item in content_set:
+                continue
+            if not _chain_default_locked(_item):
+                _list.append(_item)
+        sentinel_by_session[_sess.session_guid] = _list[:12]
     sentinels_lua = "\n".join(
         "    [%s] = {\n%s\n    }," % (
             session.session_guid,
@@ -4163,20 +4238,9 @@ def plan_emission(registry: dict, policy: "generate.Policy",
     # scanner. The no-ledger fallback may directly unlock ONLY these;
     # everything else default-locked (e.g. Hacienda (24768), class c)
     # stays locked unless a ledger line or catch-up row says it was earned.
-    default_unlocked: list[str] = []
-    try:
-        _census = Path(
-            "/mnt/F/Anno-Modding/Scratch/sbr_rule_audit_2026_12_14/"
-            "laneA_census/census_items.csv")
-        _a1 = set()
-        for _row in _csv.DictReader(
-                _census.read_text(encoding="utf-8").splitlines()):
-            if _row.get("class") == "a1":
-                _a1.add(str(_row.get("guid", "")).strip())
-        default_unlocked = sorted(
-            (g for g in _a1 if g in restore_set), key=lambda g: int(g))
-    except (OSError, ValueError):
-        default_unlocked = []
+    _a1 = set(vanilla["default_unlocked_guids"])
+    default_unlocked = sorted(
+        (g for g in _a1 if g in restore_set), key=lambda g: int(g))
     default_unlocked_lua = (
         "\n".join("    %s," % g for g in default_unlocked)
         if default_unlocked else "    -- (none)")
@@ -4187,21 +4251,17 @@ def plan_emission(registry: dict, policy: "generate.Policy",
     # indexed vanilla triggers, plus the White and Cold unlocks the
     # 2026-12-14 evidence names). Generated offline, never hand-picked:
     # apply relocks only these between full relocks, every 10 s at most.
-    rehide_watch_set: set[str] = set()
-    try:
-        _unlocked_by_trigger21: set[str] = set()
-        for _info in idx.values():
-            if isinstance(_info, dict):
-                _unlocked_by_trigger21.update(
-                    str(a) for a in (_info.get("unlock") or []))
-                _unlocked_by_trigger21.update(
-                    str(a) for a in (_info.get("unhide") or []))
-        rehide_watch_set = {g for g in _unlocked_by_trigger21
-                            if g in restore_set} | {
-            "1742004391",  # Ice Building Menu (NW), White and Cold evidence
-        } & set(restore_set)
-    except Exception:
-        rehide_watch_set = set()
+    _unlocked_by_trigger21: set[str] = set()
+    for _info in vanilla_idx.values():
+        if isinstance(_info, dict):
+            _unlocked_by_trigger21.update(
+                str(a) for a in (_info.get("unlock") or []))
+            _unlocked_by_trigger21.update(
+                str(a) for a in (_info.get("unhide") or []))
+    rehide_watch_set = {g for g in _unlocked_by_trigger21
+                        if g in restore_set} | {
+        "1742004391",  # Ice Building Menu (NW), White and Cold evidence
+    } & set(restore_set)
     rehide_watch = sorted(rehide_watch_set, key=lambda g: int(g))
 
 
@@ -4506,17 +4566,6 @@ def write_outputs(out_dir: str | Path, outputs: dict[str, str]) -> None:
                     pass
 
 
-def load_vanilla_guids(path: str | Path) -> set[str]:
-    try:
-        data = json.loads(Path(path).read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
-        return set()
-    guids = data.get("guids") if isinstance(data, dict) else None
-    if not isinstance(guids, dict):
-        return set()
-    return {str(int(g)) for g in guids if str(g).isdigit()}
-
-
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description=__doc__,
@@ -4538,8 +4587,6 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
                         help="leave the session fragment with this mod_id out "
                              "of the emit (repeatable); also skips the registry "
                              "write")
-    parser.add_argument("--vanilla-index", default=str(DEFAULT_VANILLA_INDEX),
-                        help=f"vanilla GUID index used for the collision check (default: {DEFAULT_VANILLA_INDEX})")
     return parser.parse_args(argv)
 
 
@@ -4605,11 +4652,9 @@ def run(args: argparse.Namespace) -> int:
     except generate.PolicyError as error:
         raise EmitError(str(error))
 
-    vanilla_guids = load_vanilla_guids(args.vanilla_index)
     emission = plan_emission(
         registry, policy,
         include_placeholders=args.include_placeholders,
-        vanilla_guids=vanilla_guids,
     )
     print(emission.report)
     if skip_fragments:

@@ -122,9 +122,6 @@ HOST_NAMES_BY_REGION = {
     "Mod3": "return_to_the_orient",
 }
 HOST_TO_REGION = {host: key for key, host in HOST_NAMES_BY_REGION.items()}
-DEFAULT_PRESETS_DIR = Path(
-    "/mnt/F/Anno-Modding/Projects/Public/Anno_Session_Regions/presets/items"
-)
 # The four curated presets this importer reads. The region key comes from each
 # file's own region_node, so the file order here is not a region mapping.
 PRESET_FILES = (
@@ -2142,7 +2139,12 @@ def import_registry(
 def run_import(args: argparse.Namespace) -> int:
     """--import-presets: rewrite each region file's base_items, report changes."""
     registry_path = Path(args.registry)
-    rendered, presets = import_registry(registry_path, args.presets_dir)
+    presets_dir = getattr(args, "presets_dir", None)
+    if not presets_dir:
+        raise PolicyError(
+            "--import-presets requires --presets-dir DIR (no default path)"
+        )
+    rendered, presets = import_registry(registry_path, presets_dir)
     changed = 0
     for raw_path, text in sorted(rendered.items()):
         path = Path(raw_path)
@@ -2281,8 +2283,8 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     )
     parser.add_argument(
         "--presets-dir",
-        default=str(DEFAULT_PRESETS_DIR),
-        help=f"preset directory (default: {DEFAULT_PRESETS_DIR})",
+        default=None,
+        help="preset directory; required with --import-presets (no default)",
     )
     return parser.parse_args(argv)
 

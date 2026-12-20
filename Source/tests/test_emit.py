@@ -27,8 +27,7 @@ REGISTRY = ROOT / "configs" / "registry.json"
 SESSIONS = ROOT / "configs" / "enclaves"
 FIXTURE_SESSIONS = ROOT / "tests" / "fixtures" / "sessions"
 ALL_SESSIONS = [SESSIONS, FIXTURE_SESSIONS]
-PRESETS = Path(
-    "/mnt/F/Anno-Modding/Projects/Public/Anno_Session_Regions/presets/items")
+PRESETS = ROOT / "tests" / "fixtures" / "presets" / "items"
 BLOCK_START = 2001229960
 BLOCK_END = 2001229999
 MARUDIA_HIDE_TRIGGER = 2001202255
@@ -74,7 +73,6 @@ class EmitTest(unittest.TestCase):
         return emit.plan_emission(
             registry, policy,
             include_placeholders=include_placeholders,
-            vanilla_guids=set(),
         )
 
     def write(self, emission):
@@ -244,7 +242,7 @@ class EmitTest(unittest.TestCase):
 
     def test_library_allocations_are_the_one_sbr_timer_trigger(self):
         registry, policy = fresh_policy()
-        emit.plan_emission(registry, policy, vanilla_guids=set())
+        emit.plan_emission(registry, policy)
         allocations = registry["guid_library"]["allocations"]
         # One SBR-owned timer trigger; no per-session apply/hide/entry keys.
         self.assertEqual(allocations, {TIMER_KEY: str(TIMER_GUID)})
@@ -711,7 +709,7 @@ class EmitTest(unittest.TestCase):
     def test_timer_pinned_inside_block_is_accepted(self):
         registry, policy = fresh_policy()
         registry["guid_library"]["allocations"][TIMER_KEY] = "2001229997"
-        emission = emit.plan_emission(registry, policy, vanilla_guids=set())
+        emission = emit.plan_emission(registry, policy)
         self.assertEqual(emission.allocation[TIMER_KEY], "2001229997")
 
     def test_timer_allocation_on_a_saveid_flag_is_refused(self):
@@ -719,7 +717,7 @@ class EmitTest(unittest.TestCase):
         # 2001229975 is save-ID flag 01; a pinned trigger there must fail.
         registry["guid_library"]["allocations"][TIMER_KEY] = "2001229975"
         with self.assertRaises(emit.EmitError):
-            emit.plan_emission(registry, policy, vanilla_guids=set())
+            emit.plan_emission(registry, policy)
 
     def test_retired_and_vanilla_guid_slots_stay_reserved(self):
         registry, policy = fresh_policy()
@@ -728,7 +726,7 @@ class EmitTest(unittest.TestCase):
         registry["guid_library"]["allocations"][TIMER_KEY] = str(BLOCK_START)
         registry["guid_library"]["retired"]["probe_retired"] = str(BLOCK_START)
         with self.assertRaises(emit.EmitError):
-            emit.plan_emission(registry, policy, vanilla_guids=set())
+            emit.plan_emission(registry, policy)
 
     def test_two_emissions_are_byte_identical(self):
         first = self.plan().outputs
@@ -753,7 +751,7 @@ class EmitTest(unittest.TestCase):
         registry, policy = fresh_policy()
         registry["guid_library"]["allocations"][TIMER_KEY] = "2001229959"
         with self.assertRaises(emit.EmitError):
-            emit.plan_emission(registry, policy, vanilla_guids=set())
+            emit.plan_emission(registry, policy)
 
     def test_no_session_carries_stale_hide_trigger_metadata(self):
         # SBR owns the session's runtime now: the obsolete per-session hide

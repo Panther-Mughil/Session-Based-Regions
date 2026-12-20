@@ -44,7 +44,6 @@ def plan(dirs, include_placeholders=False):
     return data, policy, emit.plan_emission(
         data, policy,
         include_placeholders=include_placeholders,
-        vanilla_guids=set(),
     )
 
 
@@ -494,7 +493,7 @@ class AllocationSafetyTest(unittest.TestCase):
         policy = generate.build_policy(data, source=str(REGISTRY))
         policy = dataclasses.replace(policy, sessions=())
         emission = emit.plan_emission(
-            data, policy, vanilla_guids=set())
+            data, policy)
         self.assertEqual(policy.sessions, ())
         root = ET.fromstring(
             emission.outputs["data/config/export/main/asset/assets.xml"])
@@ -511,7 +510,7 @@ class AllocationSafetyTest(unittest.TestCase):
         # freed timer first-fits past the retired 2001229992.
         library["allocations"].pop("timer", None)
         library.setdefault("retired", {})["timer:old"] = "2001229992"
-        emission = emit.plan_emission(data, policy, vanilla_guids=set())
+        emission = emit.plan_emission(data, policy)
         chosen = int(emission.allocation["timer"])
         self.assertNotEqual(chosen, 2001229992)
         self.assertEqual(chosen, 2001229993)
@@ -521,7 +520,7 @@ class AllocationSafetyTest(unittest.TestCase):
     def test_a_stale_live_allocation_is_automatically_retired(self):
         data, policy = self.base()
         data["guid_library"]["allocations"]["obsolete:hide"] = "2001229975"
-        emission = emit.plan_emission(data, policy, vanilla_guids=set())
+        emission = emit.plan_emission(data, policy)
         retired = data["guid_library"]["retired"]
         self.assertEqual(retired["obsolete:hide"], "2001229975")
         self.assertNotIn("obsolete:hide", data["guid_library"]["allocations"])
@@ -560,7 +559,6 @@ class AllocationSafetyTest(unittest.TestCase):
                 include_placeholders=False,
                 dry_run=False,
                 no_write_registry=True,
-                vanilla_index=str(temp / "missing-vanilla-index.json"),
             )
             with contextlib.redirect_stdout(io.StringIO()):
                 self.assertEqual(emit.run(args), 0)

@@ -18,11 +18,9 @@ sys.path.insert(0, str(ROOT))
 
 import generate  # noqa: E402
 
-# The curated per-region presets the importer reads. They live in the
-# Anno_Session_Regions repository under Projects/Public and are read only,
-# never written by this suite.
-PRESETS = Path(
-    "/mnt/F/Anno-Modding/Projects/Public/Anno_Session_Regions/presets/items")
+# The curated per-region presets the importer reads, kept as small test
+# fixtures inside the repo and read only, never written by this suite.
+PRESETS = ROOT / "tests" / "fixtures" / "presets" / "items"
 PRESET_COUNTS = {
     "Moderate": 150,
     "Colony01": 123,

@@ -37,14 +37,25 @@ COVERAGE_MODS = FIXTURES / "coverage_mods"
 ASSETS = FIXTURES / "vanilla" / "assets.xml"
 WHITELIST = FIXTURES / "unattributed_live.json"
 
-# The roots the committed scanner output was written from.
+# The roots the committed scanner output was written from. The workspace
+# Mod-Library sits relative to this checkout; the game folders come from the
+# user's home and the optional SBR_ANNO_MODS override, so no path names a
+# specific machine. The live test skips with a printed reason when a root or
+# the extracted vanilla assets.xml is missing.
+WORKSPACE = ROOT.parents[2]
 LIVE_ROOTS = [
-    Path("/mnt/F/Anno-Modding/Mod-Library"),
-    Path("/mnt/G/Games/Anno 1800/mods"),
-    Path("/home/mughil/Games/anno-1800/drive_c/users/Public/mod.io/4169/mods"),
-    Path("/home/mughil/Games/anno-1800/drive_c/users/steamuser/"
-         "Documents/Anno 1800/mods"),
+    WORKSPACE / "Mod-Library",
+    Path.home() / "Games/anno-1800/drive_c/users/Public/mod.io/4169/mods",
+    Path.home() / "Games/anno-1800/drive_c/users/steamuser/"
+                 "Documents/Anno 1800/mods",
 ]
+_env_mods = os.environ.get("SBR_ANNO_MODS")
+if _env_mods:
+    LIVE_ROOTS.append(Path(_env_mods))
+LIVE_ASSETS = (
+    WORKSPACE / "Extracted" / "vanilla" / "data" / "config" / "export"
+    / "main" / "asset" / "assets.xml"
+)
 
 # The causes the fixture set is expected to exercise. Every one must be in
 # scan.EXCLUDED_CAUSES, i.e. documented, not an unexplained gap.
@@ -187,10 +198,12 @@ class LiveLibraryCoverageTest(unittest.TestCase):
             self.skipTest("set SBR_LIVE_COVERAGE=1 to run the full scan")
         if not all(root.is_dir() for root in LIVE_ROOTS):
             self.skipTest("the live Mod-Library roots are not present")
+        if not LIVE_ASSETS.is_file():
+            self.skipTest(f"the extracted vanilla assets.xml is not present: {LIVE_ASSETS}")
 
         result = scan.scan(
             generate.load_registry_data(ROOT / "configs" / "registry.json"),
-            scan.DEFAULT_ASSETS,
+            LIVE_ASSETS,
             LIVE_ROOTS,
             cache=scan.load_region_presets(
                 scan.default_regions_dir(ROOT / "configs" / "registry.json")),
