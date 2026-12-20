@@ -2322,6 +2322,515 @@ def write_scan_outputs(
 
 
 # ---------------------------------------------------------------------------
+# Population unlock derivation and check (SBR-31 step 8)
+
+PLAIN_TRIGGER_CONDITIONS = {
+    "ConditionPlayerCounter",
+    "ConditionTimer",
+    "ConditionActiveSession",
+}
+
+
+def _is_test_xml(path: Path, root: Path) -> bool:
+    """True for XML fixtures under a test/fixtures folder or named like a test."""
+    try:
+        relative = path.relative_to(root)
+    except ValueError:
+        relative = Path(path.name)
+    dir_parts = {part.lower() for part in relative.parts[:-1]}
+    if dir_parts & {"test", "tests", "fixtures"}:
+        return True
+    name = relative.name.lower()
+    return (
+        name.startswith("test_")
+        or name.endswith("_test.xml")
+        or name == "tests.xml"
+    )
+
+
+def derive_population_rules(
+    mod_folder: str | Path,
+) -> tuple[dict[str, list[tuple[str, int, str]]], list[dict]]:
+    """Read a mod folder and derive its plain population unlock triggers.
+
+    A plain trigger is a `Trigger` asset whose action is `ActionUnlockAsset`
+    with `UnlockAssets`, and whose only conditions are one
+    `ConditionPlayerCounter` of kind `PopulationByLevel` plus optional
+    `ConditionTimer` and `ConditionActiveSession`. The counter may sit at the
+    top level or inside a `SubTrigger`.
+
+    Returns `(rules, skipped)`:
+      * `rules` maps an unlocked item GUID to a list of
+        `(level_guid, count, trigger_guid)` rows, one per naming trigger.
+      * `skipped` records triggers that unlock assets but are not plain, each a
+        dict with `trigger`, `reason`, `items` and `file`. Creative-only
+        triggers, multi-counter or other-condition triggers are recorded.
+        Unhide-only preview triggers have no `UnlockAssets` and are ignored.
+    """
+    root_dir = Path(mod_folder)
+    rows: dict[str, list[tuple[str, int, str]]] = {}
+    skipped: list[dict] = []
+    if not root_dir.is_dir():
+        return rows, skipped
+    for path in sorted(root_dir.rglob("*.xml")):
+        name = path.name.lower()
+        if "assets" not in name and "include" not in name:
+            continue
+        if _is_test_xml(path, root_dir):
+            continue
+        try:
+            root = ET.parse(path).getroot()
+        except (ET.ParseError, OSError):
+            continue
+        for asset in root.iter("Asset"):
+            if (asset.findtext("Template") or "").strip() != "Trigger":
+                continue
+            tguid = (asset.findtext("Values/Standard/GUID") or "").strip()
+            unlocks = [
+                element.text.strip()
+                for element in asset.iterfind(
+                    ".//ActionUnlockAsset/UnlockAssets/Item/Asset"
+                )
+                if element.text and element.text.strip()
+            ]
+            if not unlocks:
+                # Unhide-only preview triggers land here too.
+                continue
+            templates = [
+                (element.text or "").strip()
+                for element in asset.iter("Template")
+                if element.text and element.text.strip()
+            ]
+            if "ConditionIsCreativeMode" in templates:
+                skipped.append(
+                    {
+                        "trigger": tguid,
+                        "reason": "creative-only trigger (ConditionIsCreativeMode)",
+                        "items": unlocks,
+                        "file": str(path),
+                    }
+                )
+                continue
+            counters: list[tuple[str, int]] = []
+            counter_error: str | None = None
+            for counter in asset.iter("ConditionPlayerCounter"):
+                kind = (counter.findtext("PlayerCounter") or "").strip()
+                if kind != "PopulationByLevel":
+                    continue
+                level = (counter.findtext("Context") or "").strip()
+                amount_text = (counter.findtext("CounterAmount") or "").strip()
+                try:
+                    amount = int(amount_text)
+                except ValueError:
+                    counter_error = f"invalid CounterAmount {amount_text!r}"
+                    break
+                counters.append((level, amount))
+            if counter_error is not None:
+                skipped.append(
+                    {
+                        "trigger": tguid,
+                        "reason": counter_error,
+                        "items": unlocks,
+                        "file": str(path),
+                    }
+                )
+                continue
+            others = sorted(
+                {
+                    template
+                    for template in templates
+                    if template.startswith("Condition")
+                    and template not in PLAIN_TRIGGER_CONDITIONS
+                }
+            )
+            if len(counters) != 1:
+                skipped.append(
+                    {
+                        "trigger": tguid,
+                        "reason": f"{len(counters)} population counters",
+                        "items": unlocks,
+                        "file": str(path),
+                    }
+                )
+                continue
+            if others:
+                skipped.append(
+                    {
+                        "trigger": tguid,
+                        "reason": "other conditions: " + ",".join(others),
+                        "items": unlocks,
+                        "file": str(path),
+                    }
+                )
+                continue
+            level, count = counters[0]
+            for item in unlocks:
+                rows.setdefault(item, []).append((level, count, tguid))
+    return rows, skipped
+
+
+def _iter_population_rows(
+    path: object,
+    doc: object,
+    addons: object = (),
+):
+    """Yield every row of an Enclave file and its add-ons.
+
+    Each yielded tuple is `(source_path, row, guid, unlock, tiers)` where
+    `tiers` is the merged base-plus-add-on tier-name to GUID map.
+    """
+    sources: list[tuple[Path, dict]] = []
+    if isinstance(doc, dict):
+        sources.append((Path(str(path)), doc))
+    for addon in addons or ():
+        if isinstance(addon, (tuple, list)) and len(addon) == 2:
+            addon_path, addon_doc = addon
+            if isinstance(addon_doc, dict):
+                sources.append((Path(str(addon_path)), addon_doc))
+    tiers: dict[str, str] = {}
+    for _source_path, source_doc in sources:
+        raw_tiers = source_doc.get("tiers") or {}
+        if not isinstance(raw_tiers, dict):
+            continue
+        for name, value in raw_tiers.items():
+            guid = as_digits(value)
+            if (
+                isinstance(name, str)
+                and name.strip()
+                and guid is not None
+                and name not in tiers
+            ):
+                tiers[name] = guid
+    for source_path, source_doc in sources:
+        for section in ("tabs", "menu", "other"):
+            raw_rows = source_doc.get(section) or []
+            if not isinstance(raw_rows, list):
+                continue
+            for row in raw_rows:
+                if not isinstance(row, dict):
+                    continue
+                guid = as_digits(row.get("guid"))
+                if guid is None:
+                    continue
+                yield source_path, row, guid, row.get("unlock"), tiers
+
+
+def check_population_rows(
+    enclave_entries: object,
+    rules: dict[str, list[tuple[str, int, str]]],
+    skipped: object = (),
+) -> dict:
+    """Compare Enclave population rows with derived XML rules.
+
+    `enclave_entries` is a list of `(path, doc)` or `(path, doc, addons)` where
+    `addons` is a list of `(path, doc)` pairs, or a single such entry.
+    `rules` and `skipped` are the two values returned by
+    `derive_population_rules(mod_folder)`.
+
+    A row whose tier and count match the earliest (lowest-count) plain trigger
+    is a silent MATCH. A mismatch is CONFLICT (error), a row with no plain
+    trigger is UNCONFIRMED (warning with its reason), and an undefined tier is
+    UNKNOWN_TIER (error). A start/entry/tier_good row that a plain trigger also
+    unlocks is an INFO line, never a failure.
+    """
+    findings: list[dict] = []
+    summary = {
+        "rows": 0,
+        "matches": 0,
+        "conflicts": 0,
+        "unconfirmed": 0,
+        "unknown_tiers": 0,
+        "infos": 0,
+        "findings": findings,
+    }
+    skipped_by_item: dict[str, list[str]] = {}
+    for entry in skipped or ():
+        if isinstance(entry, dict):
+            trigger = str(entry.get("trigger", "")).strip()
+            reason = str(entry.get("reason", "")).strip()
+            items = entry.get("items", []) or []
+            label = f"trigger {trigger}: {reason}" if trigger else reason
+            for item in items:
+                skipped_by_item.setdefault(str(item), []).append(label)
+        elif isinstance(entry, (tuple, list)) and len(entry) >= 2:
+            label = f"trigger {entry[0]}: {entry[1]}"
+            if len(entry) >= 3:
+                for item in entry[2] or ():
+                    skipped_by_item.setdefault(str(item), []).append(label)
+
+    if isinstance(enclave_entries, (tuple, list)):
+        if (
+            len(enclave_entries) == 2
+            and isinstance(enclave_entries[0], (str, Path))
+            and isinstance(enclave_entries[1], dict)
+        ):
+            entries = [enclave_entries]
+        else:
+            entries = list(enclave_entries)
+    else:
+        entries = [enclave_entries]
+
+    for entry in entries:
+        if isinstance(entry, (tuple, list)) and entry:
+            path = entry[0]
+            doc = entry[1] if len(entry) > 1 else {}
+            addons = entry[2] if len(entry) > 2 else ()
+        elif isinstance(entry, dict):
+            path = entry.get("path", "<memory>")
+            doc = entry
+            addons = ()
+        else:
+            continue
+        for source_path, row, guid, unlock, tiers in _iter_population_rows(
+            path, doc, addons
+        ):
+            if (
+                isinstance(unlock, dict)
+                and "tier" in unlock
+                and "count" in unlock
+            ):
+                summary["rows"] += 1
+                tier_name = unlock.get("tier")
+                count = unlock.get("count")
+                level = (
+                    tiers.get(tier_name)
+                    if isinstance(tier_name, str)
+                    else None
+                )
+                if level is None:
+                    summary["unknown_tiers"] += 1
+                    findings.append(
+                        {
+                            "kind": "UNKNOWN_TIER",
+                            "file": str(source_path),
+                            "guid": guid,
+                            "tier": tier_name,
+                            "count": count,
+                            "message": (
+                                f"{source_path}: row {guid}: unknown tier "
+                                f"{tier_name!r} (known: "
+                                f"{', '.join(sorted(tiers)) or 'none'})"
+                            ),
+                        }
+                    )
+                    continue
+                got = rules.get(guid) or []
+                if not got:
+                    summary["unconfirmed"] += 1
+                    reasons = skipped_by_item.get(guid) or []
+                    because = (
+                        "; ".join(reasons)
+                        if reasons
+                        else "no plain population trigger names this item "
+                        "(compound condition, creative-only trigger, quest "
+                        "unlock, or a trigger in a file the scanner cannot read)"
+                    )
+                    findings.append(
+                        {
+                            "kind": "UNCONFIRMED",
+                            "file": str(source_path),
+                            "guid": guid,
+                            "declared_level": level,
+                            "declared_count": count,
+                            "message": (
+                                f"{source_path}: row {guid}: no plain "
+                                f"population trigger for {tier_name} ({level}) "
+                                f"count {count}; {because}"
+                            ),
+                        }
+                    )
+                    continue
+                best = min(got, key=lambda item: (item[1], item[2]))
+                xml_level, xml_count, trigger = best
+                if (xml_level, xml_count) == (level, count):
+                    summary["matches"] += 1
+                    continue
+                summary["conflicts"] += 1
+                findings.append(
+                    {
+                        "kind": "CONFLICT",
+                        "file": str(source_path),
+                        "guid": guid,
+                        "declared_level": level,
+                        "declared_count": count,
+                        "xml_level": xml_level,
+                        "xml_count": xml_count,
+                        "trigger": trigger,
+                        "message": (
+                            f"{source_path}: row {guid}: declares tier "
+                            f"{tier_name} ({level}) count {count}, but XML "
+                            f"trigger {trigger} has level {xml_level} count "
+                            f"{xml_count}"
+                        ),
+                    }
+                )
+            elif isinstance(unlock, str) and unlock in (
+                "start",
+                "entry",
+                "tier_good",
+            ):
+                got = rules.get(guid) or []
+                if not got:
+                    continue
+                best = min(got, key=lambda item: (item[1], item[2]))
+                summary["infos"] += 1
+                findings.append(
+                    {
+                        "kind": "INFO",
+                        "file": str(source_path),
+                        "guid": guid,
+                        "unlock": unlock,
+                        "xml_level": best[0],
+                        "xml_count": best[1],
+                        "trigger": best[2],
+                        "message": (
+                            f"{source_path}: row {guid}: declared {unlock}, "
+                            f"but trigger {best[2]} unlocks it at level "
+                            f"{best[0]} count {best[1]}"
+                        ),
+                    }
+                )
+    return summary
+
+
+def load_population_enclaves(
+    registry_path: str | Path,
+) -> list[tuple[Path, dict, list[tuple[Path, dict]]]]:
+    """Read Enclave files and their add-ons beside a registry for the check."""
+    base_dir = Path(registry_path).parent
+    enclaves_dir = base_dir / generate.DEFAULT_SESSIONS_DIR_NAME
+    addons_dir = base_dir / generate.DEFAULT_ADDONS_DIR_NAME
+    entries: list[tuple[Path, dict, list[tuple[Path, dict]]]] = []
+    if not enclaves_dir.is_dir():
+        return entries
+    for path in sorted(enclaves_dir.glob("*.json")):
+        try:
+            doc = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        if not isinstance(doc, dict):
+            continue
+        addons: list[tuple[Path, dict]] = []
+        mod_id = str(doc.get("mod_id") or "").strip()
+        addon_folder = addons_dir / mod_id if mod_id else None
+        if addon_folder is not None and addon_folder.is_dir():
+            for addon_path in sorted(addon_folder.glob("*.json")):
+                try:
+                    addon_doc = json.loads(addon_path.read_text(encoding="utf-8"))
+                except (OSError, json.JSONDecodeError):
+                    continue
+                if isinstance(addon_doc, dict):
+                    addons.append((addon_path, addon_doc))
+        entries.append((path, doc, addons))
+    return entries
+
+
+def check_enclave_population(
+    enclave_entries: object,
+    mod_folders: object,
+) -> dict:
+    """Run the population check for every Enclave whose mod folder is known.
+
+    `mod_folders` is a mapping of mod_id to folder path, or the scanner's mod
+    record list. A missing mod folder is skipped with one line, never a
+    failure (a public CI runner has no mods). Findings from every Enclave are
+    merged into one summary.
+    """
+    by_id: dict[str, Path] = {}
+    if isinstance(mod_folders, dict):
+        for mod_id, path in mod_folders.items():
+            by_id[str(mod_id)] = Path(str(path))
+    else:
+        for mod in mod_folders or ():
+            if (
+                isinstance(mod, dict)
+                and mod.get("mod_id")
+                and mod.get("path")
+            ):
+                by_id.setdefault(str(mod["mod_id"]), Path(str(mod["path"])))
+    combined = {
+        "rows": 0,
+        "matches": 0,
+        "conflicts": 0,
+        "unconfirmed": 0,
+        "unknown_tiers": 0,
+        "infos": 0,
+        "findings": [],
+        "enclaves": {},
+    }
+    for path, doc, addons in enclave_entries or ():
+        name = str(path)
+        mod_id = str(doc.get("mod_id") or "").strip() if isinstance(doc, dict) else ""
+        folder = by_id.get(mod_id)
+        if folder is None or not folder.is_dir():
+            line = (
+                f"{path}: population check skipped: mod folder for "
+                f"{mod_id!r} is not available"
+            )
+            combined["enclaves"][name] = {
+                "mod_id": mod_id,
+                "skipped": line,
+            }
+            continue
+        rules, skipped = derive_population_rules(folder)
+        result = check_population_rows([(path, doc, addons)], rules, skipped)
+        for key in (
+            "rows",
+            "matches",
+            "conflicts",
+            "unconfirmed",
+            "unknown_tiers",
+            "infos",
+        ):
+            combined[key] += result[key]
+        combined["findings"].extend(result["findings"])
+        combined["enclaves"][name] = {
+            "mod_id": mod_id,
+            "mod_folder": str(folder),
+            "rows": result["rows"],
+            "matches": result["matches"],
+            "conflicts": result["conflicts"],
+            "unconfirmed": result["unconfirmed"],
+            "unknown_tiers": result["unknown_tiers"],
+            "infos": result["infos"],
+            "skipped_triggers": [
+                {
+                    "trigger": entry.get("trigger"),
+                    "reason": entry.get("reason"),
+                }
+                for entry in skipped
+            ],
+        }
+    return combined
+
+
+def suggest_population_rows(
+    mod_folder: str | Path,
+    tier_names: dict[str, str],
+) -> tuple[list[dict], list[dict]]:
+    """Build ready-to-paste rows from a mod folder's plain population triggers.
+
+    `tier_names` maps a level GUID to its name in an Enclave file. Returns
+    `(rows, skipped)`; each row is `{"guid": int, "unlock": {"tier": name,
+    "count": int}}`. When a level has no tier name, the placeholder
+    `tier_<guid>` is used so the caller can report it.
+    """
+    derived, skipped = derive_population_rules(mod_folder)
+    rows: list[dict] = []
+    for item in sorted(derived, key=int):
+        best = min(derived[item], key=lambda entry: (entry[1], entry[2]))
+        level, count = best[0], best[1]
+        tier_name = tier_names.get(level) or f"tier_{level}"
+        rows.append(
+            {
+                "guid": int(item),
+                "unlock": {"tier": tier_name, "count": count},
+            }
+        )
+    return rows, skipped
+
+
+# ---------------------------------------------------------------------------
 # Reporting
 
 
@@ -2397,6 +2906,29 @@ def render_report(result: dict, registry_path: str | None) -> str:
             f"    e.g. {example['name'] or '(unnamed)'} ({example['guid']}) "
             f"from {example['mod_id']} at {example['file']}:{example['line']}"
         )
+    population = result.get("population")
+    if isinstance(population, dict):
+        out.append("")
+        out.append("population check:")
+        for name, entry in population.get("enclaves", {}).items():
+            if entry.get("skipped"):
+                out.append(f"  {entry['skipped']}")
+                continue
+            out.append(
+                f"  {Path(name).name}: rows {entry.get('rows', 0)}  "
+                f"match {entry.get('matches', 0)}  "
+                f"conflict {entry.get('conflicts', 0)}  "
+                f"unconfirmed {entry.get('unconfirmed', 0)}  "
+                f"unknown_tier {entry.get('unknown_tiers', 0)}  "
+                f"info {entry.get('infos', 0)}"
+            )
+            for skipped in entry.get("skipped_triggers", []):
+                out.append(
+                    f"    skipped trigger {skipped.get('trigger')}: "
+                    f"{skipped.get('reason')}"
+                )
+        for finding in population.get("findings", []):
+            out.append(f"  {finding.get('kind')}: {finding.get('message')}")
     out.append(f"warnings: {len(result['warnings'])}")
     for warning in result["warnings"]:
         out.append(f"  - {warning}")
@@ -2414,8 +2946,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--registry", default=str(DEFAULT_REGISTRY))
     parser.add_argument(
         "--assets",
-        required=True,
-        help="extracted vanilla assets.xml; required, no default path",
+        help="extracted vanilla assets.xml; required for a scan, no default path",
     )
     parser.add_argument("--game-dir", help="Anno 1800 install; <game-dir>/mods is scanned")
     parser.add_argument("--mods-root", action="append", help="Extra mod folder; repeatable")
@@ -2430,14 +2961,83 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         action="store_true",
         help="Write configs/mods/*.json",
     )
+    parser.add_argument(
+        "--suggest-population",
+        nargs="+",
+        metavar=("MOD_FOLDER", "ENCLAVE_FILE"),
+        help=(
+            "Print ready-made {guid, unlock} population rows derived from "
+            "MOD_FOLDER's triggers. Pass the Enclave file to map tier names; "
+            "without it, the tier names come from configs/enclaves beside "
+            "--registry."
+        ),
+    )
     parser.add_argument("--strict", action="store_true",
                         help="Exit 1 when there are warnings")
     return parser.parse_args(argv)
 
 
+def _suggest_population_main(args: argparse.Namespace) -> int:
+    targets = list(args.suggest_population or [])
+    if len(targets) not in (1, 2):
+        raise ScanError(
+            "--suggest-population takes <mod_folder> [<enclave_file>]"
+        )
+    mod_folder = Path(targets[0])
+    if not mod_folder.is_dir():
+        raise ScanError(f"mod folder not found: {mod_folder}")
+    tier_names: dict[str, str] = {}
+    docs: list[dict] = []
+    if len(targets) == 2:
+        enclave_path = Path(targets[1])
+        try:
+            doc = json.loads(enclave_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as error:
+            raise ScanError(f"cannot read Enclave file {enclave_path}: {error}")
+        if isinstance(doc, dict):
+            docs.append(doc)
+    else:
+        for _path, doc, addons in load_population_enclaves(args.registry):
+            docs.append(doc)
+            for _addon_path, addon_doc in addons:
+                docs.append(addon_doc)
+    for doc in docs:
+        raw_tiers = doc.get("tiers") or {}
+        if not isinstance(raw_tiers, dict):
+            continue
+        for name, value in raw_tiers.items():
+            guid = as_digits(value)
+            if isinstance(name, str) and name.strip() and guid is not None:
+                tier_names.setdefault(guid, name)
+    rows, skipped = suggest_population_rows(mod_folder, tier_names)
+    for row in rows:
+        unlock = row["unlock"]
+        if str(unlock.get("tier", "")).startswith("tier_"):
+            print(
+                f"note: no Enclave tier name maps level {unlock['tier'][5:]}; "
+                f"using {unlock['tier']}",
+                file=sys.stderr,
+            )
+        print("  " + json.dumps(row, ensure_ascii=False))
+    for entry in skipped:
+        print(
+            f"-- skipped trigger {entry.get('trigger')}: {entry.get('reason')}",
+            file=sys.stderr,
+        )
+    print(
+        f"-- {len(rows)} population rows from {mod_folder}",
+        file=sys.stderr,
+    )
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
     try:
+        if args.suggest_population:
+            return _suggest_population_main(args)
+        if not args.assets:
+            raise ScanError("--assets is required for a scan")
         registry_path = Path(args.registry)
         try:
             # The base registry carries no regions or sessions: merge the
@@ -2469,6 +3069,22 @@ def main(argv: list[str] | None = None) -> int:
         )
         for path in missing:
             result["warnings"].append(f"mod folder not found: {path}")
+
+        enclave_entries = load_population_enclaves(registry_path)
+        if enclave_entries:
+            population = check_enclave_population(enclave_entries, result["mods"])
+            result["population"] = population
+            errors: list[str] = []
+            for finding in population["findings"]:
+                kind = finding.get("kind")
+                if kind in ("CONFLICT", "UNKNOWN_TIER"):
+                    errors.append(f"{kind}: {finding.get('message')}")
+                elif kind == "UNCONFIRMED":
+                    result["warnings"].append(
+                        f"UNCONFIRMED: {finding.get('message')}"
+                    )
+            if errors:
+                raise ScanError("\n".join(errors))
 
         if args.write:
             message = write_scan_outputs(registry_path, result)
