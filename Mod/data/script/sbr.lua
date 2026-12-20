@@ -4391,17 +4391,62 @@ local SCAN3 = {
 -- process.
 if not _G.SBR_SCAN3_DONE then
     _G.SBR_SCAN3_DONE = true
-    pcall(function()
+    local scan3_out_dir = nil
+    local scan3_pf = nil
+    local function scan3_plog(msg)
+        if scan3_pf then
+            pcall(function()
+                scan3_pf:write(tostring(msg) .. "\n")
+                scan3_pf:flush()
+            end)
+        end
+    end
+    local function scan3_trace(err)
+        local msg = tostring(err)
+        if type(debug) == "table" and type(debug.traceback) == "function" then
+            local okt, tb = pcall(debug.traceback, msg, 2)
+            if okt and type(tb) == "string" then return tb end
+        end
+        return msg
+    end
+    local function scan3_log_error(text)
+        local flat = tostring(text):gsub("[\r\n]+", "\\n")
+        local stamp = nil
+        if type(log_stamp) == "function" then
+            local oks, s = pcall(log_stamp)
+            if oks and type(s) == "string" and s ~= "" then stamp = s end
+        end
+        if not stamp then
+            local oks, s = pcall(os.date, "!%Y-%m-%d %H:%M:%S")
+            if oks and type(s) == "string" and s ~= "" then stamp = s end
+        end
+        if not stamp then stamp = "0000-00-00 00:00:00" end
+        local line = stamp .. " | sbr | scan3_error | " .. flat
+        pcall(function()
+            if LOG_STATE and LOG_STATE.log_write then
+                LOG_STATE.log_write(line)
+            else
+                local dir = scan3_out_dir or ((LOG_STATE and LOG_STATE.dir) or "logs")
+                local f = io.open(dir .. "/SBR.log", "a")
+                if f then
+                    f:write(line .. "\n")
+                    f:flush()
+                    f:close()
+                end
+            end
+        end)
+    end
+    local ok3, err3 = xpcall(function()
         local OUT_DIR = os.getenv("SBR_SCAN3_OUT_DIR")
         if not OUT_DIR then
             if LOG_STATE and LOG_STATE.no_write then return end
             OUT_DIR = (LOG_STATE and LOG_STATE.dir) or "logs"
         end
+        scan3_out_dir = OUT_DIR
         local okf, pf = pcall(function() return io.open(OUT_DIR .. "/SBR_scan3.log", "w") end)
         if not (okf and pf) then return end
-        local function plog(msg)
-            pcall(function() pf:write(tostring(msg) .. "\n") end)
-        end
+        scan3_pf = pf
+        local plog = scan3_plog
         local function read_all(p)
             local ok, f = pcall(function() return io.open(p, "rb") end)
             if not (ok and f) then return nil end
@@ -4503,10 +4548,24 @@ if not _G.SBR_SCAN3_DONE then
         end
 
         -- ---------------- minimal XML reader (ModOp subtrees + Include) ----
+        local function encode_utf8(n)
+            if type(n) ~= "number" or n < 0 or n > 0x10FFFF or n ~= math.floor(n) then return "" end
+            if n < 0x80 then return string.char(n) end
+            if n < 0x800 then
+                return string.char(0xC0 + math.floor(n / 0x40), 0x80 + (n % 0x40))
+            end
+            if n < 0x10000 then
+                return string.char(0xE0 + math.floor(n / 0x1000),
+                    0x80 + (math.floor(n / 0x40) % 0x40), 0x80 + (n % 0x40))
+            end
+            return string.char(0xF0 + math.floor(n / 0x40000),
+                0x80 + (math.floor(n / 0x1000) % 0x40),
+                0x80 + (math.floor(n / 0x40) % 0x40), 0x80 + (n % 0x40))
+        end
         local function decode_entities(s)
             if not s:find("&", 1, true) then return s end
-            s = s:gsub("&#x(%x+);", function(h) local n = tonumber(h, 16) return n and utf8.char(n) or "" end)
-            s = s:gsub("&#(%d+);", function(d) local n = tonumber(d) return n and utf8.char(n) or "" end)
+            s = s:gsub("&#x(%x+);", function(h) local n = tonumber(h, 16) return n and encode_utf8(n) or "" end)
+            s = s:gsub("&#(%d+);", function(d) local n = tonumber(d) return n and encode_utf8(n) or "" end)
             s = s:gsub("&lt;", "<"):gsub("&gt;", ">"):gsub("&quot;", '"'):gsub("&apos;", "'"):gsub("&amp;", "&")
             return s
         end
@@ -5725,7 +5784,14 @@ if not _G.SBR_SCAN3_DONE then
         end
         plog("== SBR_scan3 end ==")
         pcall(function() pf:close() end)
-    end)
+    end, scan3_trace)
+    if not ok3 then
+        scan3_plog("== SBR_scan3 ERROR ==\n" .. tostring(err3))
+        scan3_log_error(err3)
+        if scan3_pf then
+            pcall(function() scan3_pf:flush() scan3_pf:close() end)
+        end
+    end
 end
 -- END SBR_SCAN3
 
