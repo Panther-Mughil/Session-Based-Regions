@@ -4398,7 +4398,60 @@ local SCAN3 = {
 -- and caches them in LOG_STATE.dir/SBR_scan3_cache.txt. Apply and restore read
 -- that result; if it is not ready they lock nothing and log it. Once per
 -- process.
-if not _G.SBR_SCAN3_DONE then
+-- Cheap pass probe (runs on every timer tick). Reads only the file size on
+-- the fast path, then the last "Load mods" pass timestamp from mod-loader.log
+-- when the file grew. It never parses a mod. When the timestamp differs from
+-- the pass the current result came from, it flags a rescan. All state is in
+-- _G so the whole chunk can re-run every 2 s without new main-chunk locals.
+if not _G.SBR_SCAN3_PROBE then
+    _G.SBR_SCAN3_PROBE = function()
+        pcall(function()
+            local loader_path = os.getenv("SBR_SCAN3_LOADER_LOG")
+                or "C:\\users\\steamuser/Documents/Anno 1800/log/mod-loader.log"
+            local OFF_GAME = os.getenv("SBR_SCAN3_GAME_ROOT")
+            local function slash(p) return (p:gsub("\\", "/")) end
+            local function physical(p)
+                if not OFF_GAME then return p end
+                p = slash(p)
+                if p:sub(1, 1) == "/" then return p end
+                if p:sub(1, 3):lower() == "c:/" then
+                    return (os.getenv("SBR_SCAN3_DRIVE_C")
+                        or "/home/mughil/Games/anno-1800/drive_c") .. "/" .. p:sub(4)
+                end
+                return OFF_GAME .. "/" .. p
+            end
+            local f = io.open(physical(loader_path), "rb")
+            if not f then return end
+            local size = f:seek("end")
+            pcall(function() f:close() end)
+            if type(size) ~= "number" then return end
+            if _G.SBR_SCAN3_PROBE_SIZE == size then return end
+            _G.SBR_SCAN3_PROBE_SIZE = size
+            local f2 = io.open(physical(loader_path), "rb")
+            if not f2 then return end
+            local text = f2:read("*a")
+            pcall(function() f2:close() end)
+            if type(text) ~= "string" then return end
+            local last_ts = nil
+            for line in text:gmatch("[^\n]+") do
+                if line:find("Load mods", 1, true) then
+                    local ts = line:match("%[([^%]]+)%]")
+                    if ts then last_ts = ts end
+                end
+            end
+            if last_ts and _G.SBR_SCAN3_DONE and _G.SBR_SCAN3_PASS
+                    and last_ts ~= _G.SBR_SCAN3_PASS then
+                if _G.SBR_SCAN3_RELOAD then
+                    _G.SBR_SCAN3_RELOAD.new = last_ts
+                else
+                    _G.SBR_SCAN3_RELOAD = { old = _G.SBR_SCAN3_PASS, new = last_ts }
+                end
+            end
+        end)
+    end
+end
+_G.SBR_SCAN3_PROBE()
+if (not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD then
     _G.SBR_SCAN3_DONE = true
     local scan3_out_dir = nil
     local scan3_pf = nil
@@ -4452,6 +4505,26 @@ if not _G.SBR_SCAN3_DONE then
             OUT_DIR = (LOG_STATE and LOG_STATE.dir) or "logs"
         end
         scan3_out_dir = OUT_DIR
+        local rescan = _G.SBR_SCAN3_RELOAD
+        local rescan_old = rescan and rescan.old or nil
+        local old_cache_text = nil
+        do
+            local okc, cf0 = pcall(function()
+                return io.open(OUT_DIR .. "/SBR_scan3_cache.txt", "rb")
+            end)
+            if okc and cf0 then
+                pcall(function() old_cache_text = cf0:read("*a") end)
+                pcall(function() cf0:close() end)
+            end
+        end
+        if rescan then
+            -- No fallback to the old list: drop the in-memory result and the
+            -- cache before the new scan writes them. Apply locks nothing while
+            -- the result is absent.
+            _G.SBR_RUNTIME_SCAN = nil
+            _G.SBR_SCAN3_TOKEN = nil
+            pcall(function() os.remove(OUT_DIR .. "/SBR_scan3_cache.txt") end)
+        end
         local okf, pf = pcall(function() return io.open(OUT_DIR .. "/SBR_scan3.log", "w") end)
         if not (okf and pf) then return end
         scan3_pf = pf
@@ -5770,6 +5843,12 @@ if not _G.SBR_SCAN3_DONE then
         local runtime_items_list = {}
         for g in pairs(runtime_items) do runtime_items_list[#runtime_items_list + 1] = g end
         table.sort(runtime_items_list)
+        local pass_ts = nil
+        do
+            local hdr = lines[block_start]
+            if hdr then pass_ts = hdr:match("%[([^%]]+)%]") end
+        end
+        if not pass_ts and rescan then pass_ts = rescan.new end
         local token = tostring(os.time()) .. "-" .. tostring(os.clock())
         _G.SBR_SCAN3_TOKEN = token
         _G.SBR_RUNTIME_SCAN = {
@@ -5781,6 +5860,7 @@ if not _G.SBR_SCAN3_DONE then
         end)
         if okcf and cf then
             cf:write("# token " .. token .. "\n")
+            cf:write("# pass " .. tostring(pass_ts) .. "\n")
             for sid, nums in pairs(runtime_sessions) do
                 local parts = {}
                 for i = 1, #nums do parts[i] = tostring(nums[i]) end
@@ -5790,6 +5870,96 @@ if not _G.SBR_SCAN3_DONE then
             for i = 1, #runtime_items_list do parts[i] = tostring(runtime_items_list[i]) end
             cf:write("ITEMS " .. table.concat(parts, " ") .. "\n")
             cf:close()
+        end
+        -- If SBR's Lua state was reset by a mod reload, the _G probe above
+        -- cannot see the old pass. The cache written before the reload still
+        -- holds the old result and pass timestamp, so compare against it and
+        -- treat a difference as a reload too.
+        if not rescan and old_cache_text then
+            local old_sessions, old_items = {}, {}
+            local old_pass = old_cache_text:match("# pass ([^\n]*)")
+            for line in old_cache_text:gmatch("[^\n]+") do
+                local sid_text, body = line:match("^HIDE (%d+)%s*(.*)$")
+                if sid_text then
+                    local list = {}
+                    for g in body:gmatch("%d+") do list[#list + 1] = tonumber(g) end
+                    old_sessions[tonumber(sid_text)] = list
+                end
+                local items_line = line:match("^ITEMS%s*(.*)$")
+                if items_line then
+                    for g in items_line:gmatch("%d+") do old_items[tonumber(g)] = true end
+                end
+            end
+            local changed = false
+            if old_pass and pass_ts and old_pass ~= pass_ts then changed = true end
+            local old_item_count = 0
+            for g in pairs(old_items) do
+                old_item_count = old_item_count + 1
+                if not runtime_items[g] then changed = true end
+            end
+            if old_item_count ~= #runtime_items_list then changed = true end
+            local old_sid_count = 0
+            for sid, old_list in pairs(old_sessions) do
+                old_sid_count = old_sid_count + 1
+                local new_list = runtime_sessions[sid]
+                if not new_list or #new_list ~= #old_list then
+                    changed = true
+                else
+                    for i = 1, #new_list do
+                        if new_list[i] ~= old_list[i] then changed = true break end
+                    end
+                end
+            end
+            local new_sid_count = 0
+            for _ in pairs(runtime_sessions) do new_sid_count = new_sid_count + 1 end
+            if old_sid_count ~= new_sid_count then changed = true end
+            if changed then
+                rescan_old = old_pass or "unknown"
+                rescan = { old = rescan_old, new = pass_ts }
+            end
+        end
+        _G.SBR_SCAN3_PASS = pass_ts
+        _G.SBR_SCAN3_MODS = #mods_list
+        _G.SBR_SCAN3_RELOAD = nil
+        if rescan then
+            -- Force the normal apply/restore path on this same tick with the
+            -- new result. No global unlock runs here; the Enclave hide set is
+            -- relocked by the normal apply pass below, and a host is restored
+            -- by its normal heartbeat path.
+            pcall(marker_remove, APPLY_MARKER)
+            pcall(marker_remove, MARKER)
+            pcall(marker_remove, MARKER_CREATIVE)
+            local hide_counts = {}
+            for sid, nums in pairs(runtime_sessions) do
+                hide_counts[#hide_counts + 1] = tostring(sid) .. ":" .. tostring(#nums)
+            end
+            table.sort(hide_counts)
+            local stamp = nil
+            if type(log_stamp) == "function" then
+                local oks, s = pcall(log_stamp)
+                if oks and type(s) == "string" and s ~= "" then stamp = s end
+            end
+            if not stamp then
+                local oks, s = pcall(os.date, "!%Y-%m-%d %H:%M:%S")
+                if oks and type(s) == "string" and s ~= "" then stamp = s end
+            end
+            if not stamp then stamp = "0000-00-00 00:00:00" end
+            local line = stamp .. " | sbr | rescan reason=mod_reload old_pass="
+                .. tostring(rescan_old) .. " new_pass=" .. tostring(pass_ts)
+                .. " mods=" .. tostring(#mods_list)
+                .. " hide=" .. table.concat(hide_counts, ",")
+            if LOG_STATE and LOG_STATE.log_write then
+                pcall(LOG_STATE.log_write, line)
+            else
+                pcall(function()
+                    local lf = io.open(OUT_DIR .. "/SBR.log", "a")
+                    if lf then
+                        lf:write(line .. "\n")
+                        lf:flush()
+                        lf:close()
+                    end
+                end)
+            end
         end
         plog("== SBR_scan3 end ==")
         pcall(function() pf:close() end)
