@@ -581,6 +581,66 @@
             </Values>
         </Asset>
     </ModOp>
+    <!-- 2001229993 - Fast always-unlocked guard. Same Trigger block as
+         2001229992, with a 1 s ConditionTimer (the shortest vanilla timer
+         value) and a tiny script that only re-asserts ALWAYS_UNLOCKED, so a
+         third-party SessionEnter lock on Paved Street (1010035) is undone
+         within a second of entering the Old World instead of waiting for the
+         main apply pass. -->
+    <ModOp Type="addNextSibling" GUID="130248">
+        <Asset>
+            <Template>Trigger</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001229993</GUID>
+                    <Name>Keep always unlocked streets</Name>
+                </Standard>
+                <Trigger>
+                    <TriggerCondition>
+                        <Template>ConditionTimer</Template>
+                        <Values>
+                            <Condition />
+                            <ConditionTimer>
+                                <TimeLimit>1000</TimeLimit>
+                            </ConditionTimer>
+                        </Values>
+                    </TriggerCondition>
+                    <TriggerActions>
+                        <Item>
+                            <TriggerAction>
+                                <Template>ActionExecuteScript</Template>
+                                <Values>
+                                    <Action />
+                                    <ActionExecuteScript>
+                                        <ScriptFileName>data/script/sbr_always.lua</ScriptFileName>
+                                    </ActionExecuteScript>
+                                </Values>
+                            </TriggerAction>
+                        </Item>
+                    </TriggerActions>
+                    <ResetTrigger>
+                        <Template>AutoCreateTrigger</Template>
+                        <Values>
+                            <Trigger>
+                                <TriggerCondition>
+                                    <Template>ConditionTimer</Template>
+                                    <Values>
+                                        <Condition />
+                                        <ConditionTimer>
+                                            <TimeLimit>1000</TimeLimit>
+                                        </ConditionTimer>
+                                    </Values>
+                                </TriggerCondition>
+                            </Trigger>
+                        </Values>
+                    </ResetTrigger>
+                </Trigger>
+                <TriggerSetup>
+                    <AutoRegisterTrigger>1</AutoRegisterTrigger>
+                </TriggerSetup>
+            </Values>
+        </Asset>
+    </ModOp>
     <!-- Quick-build bar pin defaults: replace each region's residence pin with
          that region's second street (Paved Street / its Streets Unified road):
          Moderate Farmer Residence (1010343) -> Paved Street (1010035),

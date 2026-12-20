@@ -926,6 +926,19 @@ local function io_open_any(path, mode)
     return nil, path
 end
 
+-- Re-assert the always-unlocked set (vanilla roads plus Streets Unified data
+-- only). Used by the host heartbeat, by the SessionEnter callback and by the
+-- 1 s guard script (sbr_always.lua, trigger 2001229993), because a
+-- third-party SessionEnter lock (AncientShores' Session Lock Controller
+-- (Old World) 2001200902 locks Paved Street 1010035) can land after SBR's
+-- own event pass.
+LOG_STATE.unlock_always = function()
+    if not (ts and ts.Unlock) then return end
+    for i = 1, #ALWAYS_UNLOCKED do
+        unlock_if_locked(ALWAYS_UNLOCKED[i])
+    end
+end
+
 -- BEGIN SBR_RUNTIME_LOCK_SET
 -- Runtime scan result. Scan3 computes the per-region and per-session sets on
 -- first entry and caches them in LOG_STATE.dir (SBR_scan3_cache.txt). Nothing
@@ -1413,8 +1426,11 @@ local REGISTRY_HASH = "88fdb22c"
 -- fails/note_fail and marker_exists moved up into the shared Lua helpers
 -- (before LOG_LUA). Do not redeclare them here.
 
+-- Local clock time (the player's timezone, matching the game's own log file
+-- and the file mtimes). Lines written before 2026-12-20 23:35 were UTC via
+-- os.date("!..."), 5 h 30 min behind local time.
 local function log_stamp()
-    local ok, s = pcall(function() return os.date("!%Y-%m-%d %H:%M:%S") end)
+    local ok, s = pcall(function() return os.date("%Y-%m-%d %H:%M:%S") end)
     if ok and type(s) == "string" and s ~= "" then return s end
     return "0000-00-00 00:00:00"
 end
@@ -1574,26 +1590,47 @@ LOG_STATE.rightclick_read = function()
     if v == "1" then return true end
     return nil
 end
+LOG_STATE.rightclick_write = function(saved, confirm_at)
+    if LOG_STATE.no_write then return end
+    pcall(function()
+        local out = io.open(write_path(LOG_STATE.rightclick_path), "w")
+        if out then
+            out:write(saved and "1\n" or "0\n")
+            if confirm_at then out:write(tostring(confirm_at) .. "\n") end
+            out:close()
+        end
+    end)
+end
+LOG_STATE.rightclick_confirm_at = function()
+    local f = io_open_any(LOG_STATE.rightclick_path, "r")
+    if not f then return nil end
+    local ok, data = pcall(function() return f:read("*a") end)
+    pcall(function() f:close() end)
+    if not (ok and type(data) == "string") then return nil end
+    local ts = data:match("^%d+\r?\n(%d+)")
+    return tonumber(ts)
+end
 LOG_STATE.rightclick_remember = function()
     local saved = LOG_STATE.rightclick_read()
     if saved ~= nil then return saved end
     local ok, v = pcall(function() return ts.Options.GetRightclickMenuEnabled() end)
     if not ok or v == nil then return nil end
     saved = (v == true or v == 1)
-    if not LOG_STATE.no_write then
-        pcall(function()
-            local out = io.open(write_path(LOG_STATE.rightclick_path), "w")
-            if out then
-                out:write(saved and "1\n" or "0\n")
-                out:close()
-            end
-        end)
-    end
+    LOG_STATE.rightclick_write(saved, nil)
     return saved
 end
 LOG_STATE.rightclick_disable = function()
-    LOG_STATE.rightclick_remember()
-    pcall(function() ts.Options.SetRightclickMenuEnabled(false) end)
+    local saved = LOG_STATE.rightclick_remember()
+    if saved == nil then return end
+    local ok, cur = pcall(function() return ts.Options.GetRightclickMenuEnabled() end)
+    if ok and (cur == true or cur == 1) then
+        pcall(function() ts.Options.SetRightclickMenuEnabled(false) end)
+    end
+    -- A new Enclave stay starts a fresh restore cycle: drop any earlier
+    -- host confirmation stamp so the next host restore re-verifies the value.
+    if LOG_STATE.rightclick_confirm_at() ~= nil then
+        LOG_STATE.rightclick_write(saved, nil)
+    end
 end
 LOG_STATE.rightclick_forget = function()
     if LOG_STATE.no_write then return end
@@ -1603,11 +1640,32 @@ LOG_STATE.rightclick_forget = function()
         end
     end)
 end
+-- Put the player's remembered setting back and verify it stuck. The option
+-- is a profile option: Set(true) can land before the game reloads the option
+-- store on a session switch, and an early forget() then left the menu off
+-- for good (the next Enclave entry remembered SBR's own false). Retry until
+-- the getter agrees with the saved value, then only forget after it has
+-- agreed for 5 seconds.
 LOG_STATE.rightclick_restore = function()
     local saved = LOG_STATE.rightclick_read()
     if saved == nil then return end
-    pcall(function() ts.Options.SetRightclickMenuEnabled(saved) end)
-    LOG_STATE.rightclick_forget()
+    local ok, cur = pcall(function() return ts.Options.GetRightclickMenuEnabled() end)
+    if not ok then return end
+    local cur_b = (cur == true or cur == 1)
+    if cur_b ~= saved then
+        pcall(function() ts.Options.SetRightclickMenuEnabled(saved) end)
+        if LOG_STATE.rightclick_confirm_at() ~= nil then
+            LOG_STATE.rightclick_write(saved, nil)
+        end
+        return
+    end
+    local now = marker_now()
+    local conf = LOG_STATE.rightclick_confirm_at()
+    if conf == nil then
+        if now then LOG_STATE.rightclick_write(saved, now) end
+    elseif now and (now - conf) >= 5 then
+        LOG_STATE.rightclick_forget()
+    end
 end
 
 -- -------------------------------------------------------------------- log --
@@ -1851,6 +1909,12 @@ LOG_STATE.native_probe = function()
                                 pcall(_P.restore, "event")
                             elseif type(LOG_STATE.restore_body) == "function" then
                                 pcall(LOG_STATE.restore_body, "event")
+                            end
+                            -- A third-party SessionEnter lock can land after
+                            -- our event pass; re-assert the always-unlocked
+                            -- set once more before leaving the callback.
+                            if type(LOG_STATE.unlock_always) == "function" then
+                                pcall(LOG_STATE.unlock_always)
                             end
                         end
                     else
@@ -2110,33 +2174,40 @@ end
 LOG_STATE.migrate_old()
 startup_log()
 LOG_STATE.native_probe()
--- Watch list for SBR-21 re-hide: scanned hide-set GUIDs a third party trigger
--- can unlock. Built at runtime from scan3's union and the game's trigger
--- lookup; read first, right after a write never. Empty means no re-hide pass.
-local function rehide_watch_runtime()
+-- Watch list for SBR-21 re-hide: the CURRENT session's hide-set GUIDs a third
+-- party trigger can unlock. Built at runtime from the session's own hide set
+-- (never the union, which also holds this Enclave's own content through the
+-- other Enclaves' hide sets) and the game's trigger lookup; read first, right
+-- after a write never. Empty means no re-hide pass.
+local function rehide_watch_runtime(hide_items)
     local rt = _G.SBR_RT and _G.SBR_RT.get()
     if not rt then return {} end
-    if rt.rehide_watch then return rt.rehide_watch end
+    local items = hide_items or {}
+    if rt.rehide_watch_list == items and rt.rehide_watch then
+        return rt.rehide_watch
+    end
     local out = {}
-    local items = rt.items or {}
     local has_api = ts and ts.ToolOneDataHelper
         and ts.ToolOneDataHelper.GetUnlockTriggerForAsset
     if has_api then
+        local special = false
         for i = 1, #items do
             local g = items[i]
+            if g == 1742004391 then special = true end
             local ok, t = pcall(ts.ToolOneDataHelper.GetUnlockTriggerForAsset, g)
             if ok and t and tonumber(t) and tonumber(t) ~= 0 then
                 out[#out + 1] = g
             end
         end
-        if rt.item_lookup and rt.item_lookup[1742004391] then
+        if special then
             local seen = false
             for i = 1, #out do if out[i] == 1742004391 then seen = true break end end
             if not seen then out[#out + 1] = 1742004391 end
         end
     else
-        out = items
+        for i = 1, #items do out[i] = items[i] end
     end
+    rt.rehide_watch_list = items
     rt.rehide_watch = out
     return out
 end
@@ -2357,7 +2428,7 @@ local function rehide_pass(hide_items)
     elseif rehide_due(LOG_STATE.state_path("rehide_watch_stamp"), REHIDE_INTERVAL) then
         local before = n
         local acc = {}
-        scan(rehide_watch_runtime(), acc)
+        scan(rehide_watch_runtime(hide_items), acc)
         if #acc > 0 then LOG_STATE.ledger_add(acc) end
         relock_list(acc)
         if n > before then full_pass() end
@@ -2587,7 +2658,7 @@ local function watch_write(ctx, phase, extra, plan, lookups)
         end
     end
     local header = phase .. " | at=" .. tostring(log_now() or ctx.now) .. " | " .. ctx.key
-        .. " | utc=" .. log_stamp() .. (extra or "") .. "\n"
+        .. " | time=" .. log_stamp() .. (extra or "") .. "\n"
     local block = header .. body(phase)
     -- Final debug log: one shared writer owns the 512 KB cap, the single
     -- rotation to SBR_debug.prev.log and the in-memory size tracking.
@@ -3287,9 +3358,7 @@ if not hide_items then
     -- locks Paved Street (1010035) when entering Old World (180023)), and a
     -- latched marker stops the restore from running again until the next
     -- arrival. ALWAYS_UNLOCKED is vanilla plus Streets Unified data only.
-    for i = 1, #ALWAYS_UNLOCKED do
-        unlock_if_locked(ALWAYS_UNLOCKED[i])
-    end
+    LOG_STATE.unlock_always()
     -- Heartbeat backup (2026-12-15 owner decision): the event callback is
     -- the primary restore path and the old per-host restore triggers are
     -- retired. This timer apply still fires in every session and is proven
@@ -3823,12 +3892,30 @@ do
         and _trip ~= nil and _trip == (LOG_STATE.trip or 0)
         and LOG_STATE.session_confirm[sid_num] == true)
     if hide_items and _token_ok then
-        -- SBR-30: read state, write any newly taken GUID into the ledger
-        -- BEFORE relocking the hide set (owner host or owning Enclave).
-        LOG_STATE.ledger_take(hide_items)
+        -- SBR-30: read state, record every unlocked hide-set GUID in the
+        -- ledger BEFORE relocking it (owner host or owning Enclave), and
+        -- relock only the GUIDs that read unlocked. Repeating SetRelockNet on
+        -- an already locked GUID every timer tick did nothing to the lock
+        -- state but made the creative-mode apply (which never latches a
+        -- marker) issue 300+ relock calls per tick against the menu UI.
+        local unlocked = {}
         for i = 1, #hide_items do
-            local ok, err = pcall(ts.Unlock.SetRelockNet, hide_items[i])
-            if not ok then note_fail(hide_items[i], err) end
+            local g = hide_items[i]
+            if not (NEVER_UNLOCK_LOOKUP and NEVER_UNLOCK_LOOKUP[g])
+                    and not (ALWAYS_LOOKUP and ALWAYS_LOOKUP[g])
+                    and not sbr_granted_now[g] and not sbr_granted_prev[g] then
+                local ok, v = pcall(function() return ts.Unlock.GetIsUnlocked(g) end)
+                if ok and (v == true or v == 1) then
+                    unlocked[#unlocked + 1] = g
+                end
+            end
+        end
+        if #unlocked > 0 then
+            LOG_STATE.ledger_add(unlocked)
+            for i = 1, #unlocked do
+                local ok, err = pcall(ts.Unlock.SetRelockNet, unlocked[i])
+                if not ok then note_fail(unlocked[i], err) end
+            end
         end
     elseif hide_items then
         pcall(gate_log, sid, "apply", "host_guard", "absent", total, 0, {
@@ -4545,7 +4632,7 @@ if (not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD then
             if oks and type(s) == "string" and s ~= "" then stamp = s end
         end
         if not stamp then
-            local oks, s = pcall(os.date, "!%Y-%m-%d %H:%M:%S")
+            local oks, s = pcall(os.date, "%Y-%m-%d %H:%M:%S")
             if oks and type(s) == "string" and s ~= "" then stamp = s end
         end
         if not stamp then stamp = "0000-00-00 00:00:00" end
@@ -6006,7 +6093,7 @@ if (not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD then
                 if oks and type(s) == "string" and s ~= "" then stamp = s end
             end
             if not stamp then
-                local oks, s = pcall(os.date, "!%Y-%m-%d %H:%M:%S")
+                local oks, s = pcall(os.date, "%Y-%m-%d %H:%M:%S")
                 if oks and type(s) == "string" and s ~= "" then stamp = s end
             end
             if not stamp then stamp = "0000-00-00 00:00:00" end
