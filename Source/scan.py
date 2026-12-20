@@ -787,6 +787,16 @@ def build_context(
                     for value in (as_digits(g) for g in raw.get("items", []))
                     if value
                 ),
+                "session_additions": frozenset(
+                    value
+                    for value in (as_digits(g) for g in raw.get("session_additions", []))
+                    if value
+                ),
+                "content_items": frozenset(
+                    value
+                    for value in (as_digits(g) for g in raw.get("content_items", []))
+                    if value
+                ),
             }
         )
 
@@ -855,6 +865,10 @@ def build_context(
             "curated_items": curated_items,
             "menu_items_complete": bool(raw.get("menu_items_complete", True)),
         }
+
+    conflicts = generate.ownership_conflicts(sessions, regions)
+    if conflicts:
+        raise ScanError("\n".join(conflicts))
 
     cat_region: dict[str, str] = {}
     ambiguous: set[str] = set()

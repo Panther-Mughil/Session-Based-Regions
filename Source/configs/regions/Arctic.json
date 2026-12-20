@@ -1,5 +1,6 @@
 {
   "menu_key": "Arctic",
+  "host_name": "arctic",
   "kind": "vanilla",
   "region_asset": "160001",
   "source_mod": null,

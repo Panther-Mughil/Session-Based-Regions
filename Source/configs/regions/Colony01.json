@@ -1,5 +1,6 @@
 {
   "menu_key": "Colony01",
+  "host_name": "new_world",
   "kind": "vanilla",
   "region_asset": "5000001",
   "source_mod": null,

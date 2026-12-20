@@ -110,6 +110,52 @@ SESSION_GUID_LIST_FIELDS = (
     "tier_goods",
     "keep_unlocked",
 )
+# SBR-31 new Enclave and add-on file format (v1). The old fragment loader
+# stays below and keeps working beside it until the switch-over.
+DEFAULT_ADDONS_DIR_NAME = "addons"
+ENCLAVE_FORMAT_VERSION = 1
+ROW_SECTIONS = ("tabs", "menu", "other")
+UNLOCK_WORDS = ("start", "entry", "tier_good")
+ENCLAVE_FIELDS = (
+    "format_version",
+    "mod_id",
+    "mod_name",
+    "name",
+    "session",
+    "host",
+    "tiers",
+    "tabs",
+    "menu",
+    "other",
+    "keep_visible",
+    "about",
+)
+ENCLAVE_REQUIRED_FIELDS = ("format_version", "mod_id", "name", "session", "host")
+ADDON_FIELDS = (
+    "format_version",
+    "mod_id",
+    "mod_name",
+    "adds_to",
+    "tiers",
+    "tabs",
+    "menu",
+    "other",
+    "about",
+)
+ADDON_REQUIRED_FIELDS = ("format_version", "mod_id", "adds_to")
+ROW_FIELDS = ("guid", "name", "unlock")
+SBR_GUID_BLOCK = (2001229960, 2001229999)
+# Plain host name -> today's construction-menu region key. Each region file
+# also declares `host_name`; this map is the fallback for standalone calls.
+HOST_NAMES_BY_REGION = {
+    "Moderate": "old_world",
+    "Colony01": "new_world",
+    "Africa": "enbesa",
+    "Arctic": "arctic",
+    "Mod2": "new_horizons_asia",
+    "Mod3": "return_to_the_orient",
+}
+HOST_TO_REGION = {host: key for key, host in HOST_NAMES_BY_REGION.items()}
 DEFAULT_PRESETS_DIR = Path(
     "/mnt/F/Anno-Modding/Projects/Public/Anno_Session_Regions/presets/items"
 )
@@ -142,6 +188,7 @@ class Region:
     never_unlock: frozenset[str]
     menu_items_complete: bool
     note: str = ""
+    host_name: str = ""
 
 
 @dataclass(frozen=True)
@@ -480,6 +527,78 @@ def _threshold_rows(value: object, label: str,
     return tuple(rows)
 
 
+def ownership_conflicts(sessions: object, regions: dict) -> list[str]:
+    """Return every ownership conflict between sessions, and with region menus.
+
+    Shared by generate.build_policy and scan.build_context so the two tools
+    refuse the same collision with the same text (design 4.4). Accepts either
+    Session objects or the plain dicts the scanner builds.
+    """
+    def field(session: object, name: str, default: object = None) -> object:
+        if isinstance(session, dict):
+            return session.get(name, default)
+        return getattr(session, name, default)
+
+    by_region: dict[str, list] = {}
+    for session in sessions:  # type: ignore[union-attr]
+        region_key = str(field(session, "region", "") or "").strip()
+        by_region.setdefault(region_key, []).append(session)
+    errors: list[str] = []
+    for region_key, members in by_region.items():
+        for first in range(len(members)):
+            for second in range(first + 1, len(members)):
+                first_owned = getattr(members[first], "owned", None)
+                if first_owned is None:
+                    first_owned = frozenset(
+                        value
+                        for name in ("categories", "items", "session_additions", "content_items")
+                        for value in (field(members[first], name, ()) or ())
+                    )
+                second_owned = getattr(members[second], "owned", None)
+                if second_owned is None:
+                    second_owned = frozenset(
+                        value
+                        for name in ("categories", "items", "session_additions", "content_items")
+                        for value in (field(members[second], name, ()) or ())
+                    )
+                shared = set(first_owned) & set(second_owned)
+                if shared:
+                    errors.append(
+                        f"{field(members[first], 'session_name', '')} "
+                        f"({field(members[first], 'session_guid', '')}) "
+                        f"and {field(members[second], 'session_name', '')} "
+                        f"({field(members[second], 'session_guid', '')}) both own "
+                        f"{guid_sort(shared)} in {region_key}; ownership is by tab, "
+                        "so their tabs and content must not overlap"
+                    )
+        region_entry = regions.get(region_key)
+        if region_entry is None:
+            continue
+        menu_items = (
+            region_entry.get("menu_items", ()) if isinstance(region_entry, dict)
+            else getattr(region_entry, "menu_items", ())
+        )
+        for session in members:
+            owned = getattr(session, "owned", None)
+            if owned is None:
+                owned = frozenset(
+                    value
+                    for name in ("categories", "items", "session_additions", "content_items")
+                    for value in (field(session, name, ()) or ())
+                )
+            clash = set(owned) & set(menu_items)
+            if clash:
+                errors.append(
+                    f"{field(session, 'session_name', '')} "
+                    f"({field(session, 'session_guid', '')}) owns "
+                    f"{guid_sort(clash)}, which is also in {region_key} "
+                    "menu_items; a session must not hide its own content. "
+                    "scan.py reconciles scanned ownership to the session, so "
+                    "this is usually a hand-edited registry."
+                )
+    return errors
+
+
 def build_policy(data: object, source: str = "<memory>") -> Policy:
     """Validate a registry object and build its policy."""
     registry = _require_object(data, "registry")
@@ -643,6 +762,7 @@ def build_policy(data: object, source: str = "<memory>") -> Policy:
                 f"regions.{key}.menu_items_complete",
             ),
             note=str(entry.get("note", "")),
+            host_name=str(entry.get("host_name", "")).strip(),
         )
 
     sessions_data = registry.get("sessions")
@@ -848,32 +968,9 @@ def build_policy(data: object, source: str = "<memory>") -> Policy:
     # Ownership is by tab: within one region, no two sessions may own the same
     # GUID, and no session may own a GUID that the region's base list already
     # contains (that would make the base list hide the session's own content).
-    by_region: dict[str, list[Session]] = {}
-    for session in sessions:
-        by_region.setdefault(session.region, []).append(session)
-    for region_key, members in by_region.items():
-        for first in range(len(members)):
-            for second in range(first + 1, len(members)):
-                shared = members[first].owned & members[second].owned
-                if shared:
-                    raise PolicyError(
-                        f"{members[first].session_name} ({members[first].session_guid}) "
-                        f"and {members[second].session_name} "
-                        f"({members[second].session_guid}) both own "
-                        f"{guid_sort(shared)} in {region_key}; ownership is by tab, "
-                        "so their tabs and content must not overlap"
-                    )
-        menu_items = regions[region_key].menu_items
-        for session in members:
-            clash = session.owned & menu_items
-            if clash:
-                raise PolicyError(
-                    f"{session.session_name} ({session.session_guid}) owns "
-                    f"{guid_sort(clash)}, which is also in {region_key} "
-                    "menu_items; a session must not hide its own content. "
-                    "scan.py reconciles scanned ownership to the session, so "
-                    "this is usually a hand-edited registry."
-                )
+    conflicts = ownership_conflicts(sessions, regions)
+    if conflicts:
+        raise PolicyError("\n".join(conflicts))
 
     vanilla_raw = registry.get("vanilla_sessions", [])
     if not isinstance(vanilla_raw, list):
@@ -1138,19 +1235,485 @@ def _fragment_errors(entry: object, source: str,
     return errors
 
 
-def load_session_fragments(sessions_dir: object = None,
-                           regions: dict | None = None
-                           ) -> list[tuple[str, dict]]:
-    """Read every `*.json` fragment from one or more folders.
+def _host_map(regions: dict | None) -> dict[str, str]:
+    """Plain host name -> region key, read from the region files."""
+    if not regions:
+        return dict(HOST_TO_REGION)
+    mapping: dict[str, str] = {}
+    for key, entry in regions.items():
+        if isinstance(entry, dict):
+            host = entry.get("host_name") or HOST_NAMES_BY_REGION.get(key, "")
+        else:
+            host = getattr(entry, "host_name", "") or HOST_NAMES_BY_REGION.get(key, "")
+        if host:
+            mapping[str(host)] = str(key)
+    return mapping or dict(HOST_TO_REGION)
 
-    Each fragment is validated on its own first. Every error from every
-    fragment is collected into one `PolicyError`, each line naming the file
-    and the field, so a bad submission cannot pass unnoticed and the fix is a
-    single pass.
+
+def _normalise_enclave_guid(value: object) -> str | None:
+    """A 7 to 10 digit GUID, outside SBR's own block, as text; else None."""
+    if isinstance(value, bool):
+        return None
+    if isinstance(value, int):
+        text = str(value)
+    elif isinstance(value, str):
+        text = value.strip()
+    else:
+        return None
+    if not re.fullmatch(r"[0-9]{7,10}", text):
+        return None
+    number = int(text)
+    if SBR_GUID_BLOCK[0] <= number <= SBR_GUID_BLOCK[1]:
+        return None
+    return str(number)
+
+
+def _validate_enclave_guid(value: object, where: str, errors: list[str]) -> str | None:
+    text = None
+    if isinstance(value, bool):
+        pass
+    elif isinstance(value, int):
+        text = str(value)
+    elif isinstance(value, str):
+        text = value.strip()
+    if text is None or not re.fullmatch(r"[0-9]{7,10}", text):
+        errors.append(
+            f"{where}: must be a whole number of 7 to 10 digits, got {value!r}"
+        )
+        return None
+    number = int(text)
+    if SBR_GUID_BLOCK[0] <= number <= SBR_GUID_BLOCK[1]:
+        errors.append(
+            f"{where}: {number} is inside SBR's own GUID block "
+            f"{SBR_GUID_BLOCK[0]}-{SBR_GUID_BLOCK[1]}"
+        )
+        return None
+    return str(number)
+
+
+def _validate_tiers(doc: dict, source: str, errors: list[str]) -> dict[str, str]:
+    raw = doc.get("tiers", {})
+    if raw is None:
+        return {}
+    if not isinstance(raw, dict):
+        errors.append(f"{source}: tiers: must be an object mapping names to GUIDs")
+        return {}
+    tiers: dict[str, str] = {}
+    for name, value in raw.items():
+        if (
+            not isinstance(name, str)
+            or not name.strip()
+            or "-" in name
+            or re.search(r"\s", name)
+        ):
+            errors.append(
+                f"{source}: tiers: tier name {name!r} must use underscores, "
+                "not dashes or spaces"
+            )
+            continue
+        guid = _validate_enclave_guid(value, f"{source}: tiers.{name}", errors)
+        if guid is not None:
+            tiers[name] = guid
+    return tiers
+
+
+def _check_unlock(rule: object, known_tiers: set[str] | None, where: str,
+                  errors: list[str]) -> None:
+    if isinstance(rule, str):
+        if rule not in UNLOCK_WORDS:
+            errors.append(
+                f"{where}: unlock: unknown unlock word {rule!r}; use one of "
+                f"{', '.join(UNLOCK_WORDS)} or a tier and count"
+            )
+        return
+    if not isinstance(rule, dict):
+        errors.append(
+            f"{where}: unlock: must be one of {', '.join(UNLOCK_WORDS)} "
+            "or a tier and count"
+        )
+        return
+    if set(rule) != {"tier", "count"}:
+        errors.append(f"{where}: unlock: a population rule has exactly tier and count")
+        return
+    tier = rule.get("tier")
+    count = rule.get("count")
+    if not isinstance(tier, str) or not tier.strip():
+        errors.append(f"{where}: unlock.tier: must be a tier name")
+    elif known_tiers is not None and tier not in known_tiers:
+        errors.append(
+            f"{where}: unlock.tier: tier {tier!r} is not defined "
+            f"(known: {', '.join(sorted(known_tiers)) or 'none'})"
+        )
+    if isinstance(count, bool) or not isinstance(count, int) or count <= 0:
+        errors.append(f"{where}: unlock.count: must be a positive whole number")
+
+
+def _validate_new_rows(doc: dict, source: str, errors: list[str],
+                       known_tiers: set[str] | None,
+                       require_tabs_menu: bool) -> None:
+    seen: dict[str, str] = {}
+    for section in ROW_SECTIONS:
+        if section not in doc:
+            if require_tabs_menu and section in ("tabs", "menu"):
+                errors.append(f"{source}: {section}: is required")
+            continue
+        rows = doc[section]
+        if not isinstance(rows, list):
+            errors.append(f"{source}: {section}: must be a list of rows")
+            continue
+        for index, row in enumerate(rows):
+            where = f"{source}: {section}[{index}]"
+            if not isinstance(row, dict):
+                errors.append(f"{where}: a row must be an object")
+                continue
+            for field in sorted(set(row) - set(ROW_FIELDS)):
+                errors.append(
+                    f"{where}: {field}: unknown field; a row has guid, name, unlock"
+                )
+            guid = None
+            if "guid" not in row:
+                errors.append(f"{where}: guid: is required")
+            else:
+                guid = _validate_enclave_guid(row["guid"], f"{where}.guid", errors)
+            if guid is not None:
+                if guid in seen:
+                    errors.append(
+                        f"{where}: guid {guid} is also listed in {seen[guid]}; "
+                        "each GUID may appear once"
+                    )
+                else:
+                    seen[guid] = section
+            if "name" in row and not isinstance(row["name"], str):
+                errors.append(f"{where}: name: must be a string")
+            if "unlock" not in row:
+                errors.append(f"{where}: unlock: is required")
+            else:
+                _check_unlock(row["unlock"], known_tiers, where, errors)
+
+
+def _enclave_errors(doc: object, source: str,
+                    regions: dict | None = None) -> list[str]:
+    if not isinstance(doc, dict):
+        return [f"{source}: an Enclave file must be a JSON object"]
+    errors: list[str] = []
+    for field in sorted(set(doc) - set(ENCLAVE_FIELDS)):
+        errors.append(
+            f"{source}: {field}: unknown field; an Enclave file may declare "
+            "only " + ", ".join(ENCLAVE_FIELDS)
+        )
+    for field in ENCLAVE_REQUIRED_FIELDS:
+        if field not in doc or doc[field] is None or (
+            isinstance(doc[field], str) and not doc[field].strip()
+        ):
+            errors.append(f"{source}: {field}: is required")
+    if "format_version" in doc:
+        version = doc["format_version"]
+        if isinstance(version, bool) or version != ENCLAVE_FORMAT_VERSION:
+            errors.append(
+                f"{source}: format_version: must be "
+                f"{ENCLAVE_FORMAT_VERSION}, got {version!r}"
+            )
+    mod_id = doc.get("mod_id")
+    if mod_id is not None:
+        text = str(mod_id).strip()
+        if not text or "-" in text or re.search(r"\s", text):
+            errors.append(
+                f"{source}: mod_id: must be an identifier using underscores, "
+                f"not dashes or spaces, got {mod_id!r}"
+            )
+        elif Path(source).suffix == ".json" and Path(source).stem != text:
+            errors.append(
+                f"{source}: mod_id: {text!r} must equal the file name "
+                f"{Path(source).stem!r}"
+            )
+    if "name" in doc and (
+        not isinstance(doc["name"], str) or not doc["name"].strip()
+    ):
+        errors.append(f"{source}: name: must be a non-empty string")
+    if "session" in doc:
+        _validate_enclave_guid(doc["session"], f"{source}: session", errors)
+    host_map = _host_map(regions)
+    if "host" in doc:
+        host = doc["host"]
+        if not isinstance(host, str) or host not in host_map:
+            errors.append(
+                f"{source}: host: {host!r} is not a known host; use one of "
+                + ", ".join(sorted(host_map))
+            )
+    tiers = _validate_tiers(doc, source, errors)
+    _validate_new_rows(doc, source, errors, set(tiers), True)
+    if "keep_visible" in doc:
+        raw = doc["keep_visible"]
+        if not isinstance(raw, list):
+            errors.append(f"{source}: keep_visible: must be a list of GUIDs")
+        else:
+            for index, value in enumerate(raw):
+                _validate_enclave_guid(
+                    value, f"{source}: keep_visible[{index}]", errors
+                )
+    for field in ("mod_name", "about"):
+        if field in doc and not isinstance(doc[field], str):
+            errors.append(f"{source}: {field}: must be a string")
+    return errors
+
+
+def _addon_errors(doc: object, source: str, folder: str | None) -> list[str]:
+    if not isinstance(doc, dict):
+        return [f"{source}: an add-on file must be a JSON object"]
+    errors: list[str] = []
+    for field in sorted(set(doc) - set(ADDON_FIELDS)):
+        errors.append(
+            f"{source}: {field}: unknown field; an add-on may only add"
+        )
+    for field in ADDON_REQUIRED_FIELDS:
+        if field not in doc or doc[field] is None or (
+            isinstance(doc[field], str) and not doc[field].strip()
+        ):
+            errors.append(f"{source}: {field}: is required")
+    if "format_version" in doc:
+        version = doc["format_version"]
+        if isinstance(version, bool) or version != ENCLAVE_FORMAT_VERSION:
+            errors.append(
+                f"{source}: format_version: must be "
+                f"{ENCLAVE_FORMAT_VERSION}, got {version!r}"
+            )
+    mod_id = doc.get("mod_id")
+    if mod_id is not None:
+        text = str(mod_id).strip()
+        if not text or "-" in text or re.search(r"\s", text):
+            errors.append(
+                f"{source}: mod_id: must be an identifier using underscores, "
+                f"not dashes or spaces, got {mod_id!r}"
+            )
+        elif Path(source).suffix == ".json" and Path(source).stem != text:
+            errors.append(
+                f"{source}: mod_id: {text!r} must equal the file name "
+                f"{Path(source).stem!r}"
+            )
+    adds_to = doc.get("adds_to")
+    if adds_to is not None:
+        text = str(adds_to).strip()
+        if not text or "-" in text or re.search(r"\s", text):
+            errors.append(
+                f"{source}: adds_to: must be an identifier using underscores, "
+                f"got {adds_to!r}"
+            )
+        elif folder is not None and text != folder:
+            errors.append(
+                f"{source}: adds_to: {text!r} must equal the folder name "
+                f"{folder!r}"
+            )
+    _validate_tiers(doc, source, errors)
+    _validate_new_rows(doc, source, errors, None, False)
+    for field in ("mod_name", "about"):
+        if field in doc and not isinstance(doc[field], str):
+            errors.append(f"{source}: {field}: must be a string")
+    return errors
+
+
+def compile_enclave(base: object, base_path: object, addons: object = (),
+                    regions: dict | None = None) -> tuple[dict, dict[str, str]]:
+    """Compile one new-format Enclave plus its add-ons to the old session dict.
+
+    Returns `(session_dict, origins)`. `origins` maps GUID text to the file
+    that declared it. Raises PolicyError listing every problem found, each
+    line naming the file and field.
     """
     errors: list[str] = []
-    fragments: list[tuple[str, dict]] = []
-    for directory in _session_dirs(sessions_dir):
+    base_source = str(base_path)
+    addon_list: list[tuple[object, object]] = []
+    for item in addons:  # type: ignore[union-attr]
+        if isinstance(item, (tuple, list)) and len(item) == 2:
+            addon_list.append((item[0], item[1]))
+        else:
+            raise PolicyError(f"{base_source}: add-on entries are (path, object) pairs")
+    addon_list.sort(
+        key=lambda pair: (
+            str(pair[1].get("mod_id", "")) if isinstance(pair[1], dict) else "",
+            str(pair[0]),
+        )
+    )
+    errors.extend(_enclave_errors(base, base_source, regions))
+    for path, doc in addon_list:
+        errors.extend(_addon_errors(doc, str(path), Path(path).parent.name))
+
+    tiers: dict[str, str] = {}
+    tier_origins: dict[str, str] = {}
+    if isinstance(base, dict):
+        for name, value in (base.get("tiers", {}) or {}).items():
+            if isinstance(name, str) and isinstance(value, (dict, list)):
+                continue
+            if isinstance(name, str) and _normalise_enclave_guid(value) is not None:
+                tiers[name] = _normalise_enclave_guid(value)  # type: ignore[assignment]
+                tier_origins[name] = base_source
+    for path, doc in addon_list:
+        if not isinstance(doc, dict):
+            continue
+        raw = doc.get("tiers", {}) or {}
+        if not isinstance(raw, dict):
+            continue
+        for name, value in raw.items():
+            if isinstance(value, (dict, list)) or _normalise_enclave_guid(value) is None:
+                continue
+            if name in tiers:
+                errors.append(
+                    f"{path}: tiers: {name!r} already exists "
+                    f"(declared in {tier_origins.get(name, 'another add-on')}); "
+                    "an add-on may not redefine a tier"
+                )
+            else:
+                tiers[name] = _normalise_enclave_guid(value)  # type: ignore[assignment]
+                tier_origins[name] = str(path)
+    host_map = _host_map(regions)
+    if isinstance(base, dict) and base.get("host") not in host_map:
+        pass  # already reported by _enclave_errors
+
+    rows: dict[str, list[tuple[str, object]]] = {s: [] for s in ROW_SECTIONS}
+    origins: dict[str, str] = {}
+    all_sources = [(base_source, base)] + [
+        (str(path), doc) for path, doc in addon_list
+    ]
+    for path, doc in all_sources:
+        if not isinstance(doc, dict):
+            continue
+        for section in ROW_SECTIONS:
+            raw_rows = doc.get(section, [])
+            if not isinstance(raw_rows, list):
+                continue
+            for row in raw_rows:
+                if not isinstance(row, dict):
+                    continue
+                guid = _normalise_enclave_guid(row.get("guid"))
+                if guid is None:
+                    continue
+                where = f"{path}: {section}: {guid}"
+                if guid in origins:
+                    errors.append(f"{where}: also declared in {origins[guid]}")
+                    continue
+                origins[guid] = path
+                rule = row.get("unlock")
+                if (
+                    path != base_source
+                    and isinstance(rule, dict)
+                    and isinstance(rule.get("tier"), str)
+                    and rule["tier"] not in tiers
+                ):
+                    errors.append(
+                        f"{where}: unlock.tier: tier {rule['tier']!r} is not "
+                        "defined (known: "
+                        f"{', '.join(sorted(tiers)) or 'none'})"
+                    )
+                rows[section].append((guid, rule))
+    if errors:
+        raise PolicyError("\n".join(errors))
+    if not isinstance(base, dict):
+        raise PolicyError(f"{base_source}: an Enclave file must be a JSON object")
+
+    all_rows = [(guid, rule) for section in ROW_SECTIONS for guid, rule in rows[section]]
+    thresholds = [
+        {"item": guid, "level": tiers[rule["tier"]], "count": rule["count"]}
+        for guid, rule in all_rows
+        if isinstance(rule, dict)
+    ]
+    old = {
+        "mod_id": base["mod_id"],
+        "mod_name": base.get("mod_name", base["mod_id"]),
+        "session_guid": _normalise_enclave_guid(base["session"]),
+        "session_name": base["name"],
+        "region": host_map[base["host"]],
+        "script_prefix": base["mod_id"],
+        "categories": sorted((g for g, _ in rows["tabs"]), key=int),
+        "items": sorted((g for g, _ in rows["menu"]), key=int),
+        "session_additions": [],
+        "content_items": sorted((g for g, _ in all_rows), key=int),
+        "progression_items": sorted((t["item"] for t in thresholds), key=int),
+        "progression_thresholds": sorted(thresholds, key=lambda t: int(t["item"])),
+        "always_on_entry": sorted(
+            (g for g, u in all_rows if u == "start"), key=int
+        ),
+        "tier_goods": sorted(
+            (g for g, u in all_rows if u == "tier_good"), key=int
+        ),
+        "keep_unlocked": [
+            str(int(str(value))) for value in base.get("keep_visible", []) or []
+        ],
+        "placeholder": False,
+    }
+    return old, origins
+
+
+def default_addons_dirs(registry_path: str | Path) -> list[Path]:
+    """The add-on folder beside a registry: `<dir>/addons`."""
+    return [Path(registry_path).parent / DEFAULT_ADDONS_DIR_NAME]
+
+
+def _read_addon_docs(addons_dir: object,
+                     enclave_mod_ids: set[str] | None
+                     ) -> tuple[dict[str, list[tuple[Path, dict]]], list[str]]:
+    errors: list[str] = []
+    by_base: dict[str, list[tuple[Path, dict]]] = {}
+    seen_folders: set[str] = set()
+    for folder_root in _dir_list(addons_dir):
+        if not folder_root.is_dir():
+            continue
+        for folder in sorted(p for p in folder_root.iterdir() if p.is_dir()):
+            folder_name = folder.name
+            seen_folders.add(folder_name)
+            files = sorted(folder.glob("*.json"))
+            if not files:
+                continue
+            if enclave_mod_ids is not None and folder_name not in enclave_mod_ids:
+                errors.append(
+                    f"ADDON_ORPHAN: {folder}: adds to Enclave {folder_name!r} "
+                    "but no Enclave file declares that mod_id"
+                )
+                continue
+            for path in files:
+                source = str(path)
+                try:
+                    text = path.read_text(encoding="utf-8")
+                except OSError as error:
+                    errors.append(f"{source}: cannot read: {error}")
+                    continue
+                try:
+                    doc = json.loads(text)
+                except json.JSONDecodeError as error:
+                    errors.append(f"{source}: not valid JSON: {error}")
+                    continue
+                problems = _addon_errors(doc, source, folder_name)
+                if problems:
+                    errors.extend(problems)
+                else:
+                    by_base.setdefault(folder_name, []).append((path, doc))
+    for folder_name, entries in by_base.items():
+        entries.sort(key=lambda pair: (str(pair[1].get("mod_id", "")), str(pair[0])))
+    return by_base, errors
+
+
+def load_addons(addons_dir: object = None,
+                enclave_mod_ids: set[str] | None = None
+                ) -> dict[str, list[tuple[Path, dict]]]:
+    """Read `configs/addons/<enclave_mod_id>/<addon_mod_id>.json`."""
+    by_base, errors = _read_addon_docs(addons_dir, enclave_mod_ids)
+    if errors:
+        raise PolicyError("\n".join(errors))
+    return by_base
+
+
+def load_enclaves(enclaves_dir: object = None,
+                  regions: dict | None = None,
+                  addons_dir: object = None
+                  ) -> list[tuple[str, dict]]:
+    """Read old-format fragments and new-format Enclave files side by side.
+
+    A document carrying `format_version` is the new format; it is validated,
+    merged with its add-ons and compiled to the old session record, so every
+    caller after this function sees one shape. Old fragments keep loading.
+    """
+    errors: list[str] = []
+    entries: list[tuple[str, object, object]] = []  # (source, kind, doc)
+    directories = _session_dirs(enclaves_dir)
+    for directory in directories:
         if not directory.is_dir():
             continue
         for path in sorted(directory.glob("*.json")):
@@ -1165,19 +1728,85 @@ def load_session_fragments(sessions_dir: object = None,
             except json.JSONDecodeError as error:
                 errors.append(f"{source}: not valid JSON: {error}")
                 continue
-            problems = _fragment_errors(entry, source, regions)
-            if problems:
-                errors.extend(problems)
+            if isinstance(entry, dict) and "format_version" in entry:
+                problems = _enclave_errors(entry, source, regions)
+                if problems:
+                    errors.extend(problems)
+                else:
+                    entries.append((source, "new", entry))
             else:
-                fragments.append((source, entry))
+                problems = _fragment_errors(entry, source, regions)
+                if problems:
+                    errors.extend(problems)
+                else:
+                    entries.append((source, "old", entry))
+
+    if addons_dir is None:
+        addons_dir = [
+            directory.parent / DEFAULT_ADDONS_DIR_NAME for directory in directories
+        ]
+    enclave_mod_ids = {
+        str(doc.get("mod_id", "")).strip()
+        for _, kind, doc in entries
+        if kind == "new" and isinstance(doc, dict)
+    }
+    old_mod_ids = {
+        str(doc.get("mod_id", "")).strip()
+        for _, kind, doc in entries
+        if kind == "old" and isinstance(doc, dict)
+    }
+    by_base, addon_errors = _read_addon_docs(
+        addons_dir, enclave_mod_ids | old_mod_ids
+    )
+    errors.extend(addon_errors)
+    if old_mod_ids & set(by_base):
+        for mod_id in sorted(old_mod_ids & set(by_base)):
+            errors.append(
+                f"{mod_id}: an add-on targets an old-format Enclave file; "
+                "convert the Enclave file to format 1 before adding add-ons"
+            )
+
+    compiled: dict[str, dict] = {}
+    for source, kind, doc in entries:
+        if kind != "new":
+            continue
+        mod_id = str(doc.get("mod_id", "")).strip()
+        addon_docs = by_base.get(mod_id, [])
+        try:
+            old, _origins = compile_enclave(
+                doc, source, addon_docs, regions=regions
+            )
+        except PolicyError as error:
+            errors.extend(str(error).splitlines())
+        else:
+            compiled[source] = old
     if errors:
         raise PolicyError("\n".join(errors))
-    return fragments
+    result: list[tuple[str, dict]] = []
+    for source, kind, doc in entries:
+        if kind == "new":
+            result.append((source, compiled[source]))
+        else:
+            result.append((source, doc))  # type: ignore[arg-type]
+    return result
+
+
+def load_session_fragments(sessions_dir: object = None,
+                           regions: dict | None = None,
+                           addons_dir: object = None
+                           ) -> list[tuple[str, dict]]:
+    """Read every `*.json` Enclave file from one or more folders.
+
+    Old fragments and new format-1 Enclave files both load; a new file is
+    compiled to the same record the old loader produces.
+    """
+    return load_enclaves(sessions_dir, regions, addons_dir)
 
 
 def merge_session_fragments(registry: object, sessions_dir: object = None,
                             source: str = "<memory>",
-                            regions: dict | None = None) -> dict:
+                            regions: dict | None = None,
+                            addons_dir: object = None) -> dict:
     """Merge the base registry with every session fragment.
 
     The base registry keeps no session descriptor: its `sessions` list is
@@ -1195,7 +1824,7 @@ def merge_session_fragments(registry: object, sessions_dir: object = None,
     origins: list[tuple[str, dict]] = [
         (source, entry) for entry in base_sessions if isinstance(entry, dict)
     ]
-    origins.extend(load_session_fragments(sessions_dir, regions))
+    origins.extend(load_session_fragments(sessions_dir, regions, addons_dir))
     if not origins:
         raise PolicyError(
             "no session descriptors: add configs/enclaves/*.json."
@@ -1235,6 +1864,7 @@ def load_registry_data(
     sessions_dir: object = None,
     regions_dir: object = None,
     mods_dir: object = None,
+    addons_dir: object = None,
 ) -> dict:
     """Read and merge a registry with its fragments, regions and mods files.
 
@@ -1252,9 +1882,12 @@ def load_registry_data(
         regions_dir = default_regions_dirs(path)
     if mods_dir is None:
         mods_dir = default_mods_dirs(path)
+    if addons_dir is None:
+        addons_dir = default_addons_dirs(path)
     region_entries = load_region_files(regions_dir)
     merged = merge_session_fragments(
-        data, sessions_dir, source=str(path), regions=region_entries
+        data, sessions_dir, source=str(path), regions=region_entries,
+        addons_dir=addons_dir,
     )
     return merge_region_sources(
         merged, region_entries, load_mod_files(mods_dir), source=str(path)
@@ -1336,6 +1969,7 @@ def load_presets(presets_dir: str | Path) -> dict[str, PresetItems]:
 
 REGION_FILE_FIELDS = (
     "menu_key",
+    "host_name",
     "kind",
     "region_asset",
     "source_mod",
@@ -1459,9 +2093,18 @@ def load_region_files(regions_dir: object) -> dict[str, dict]:
                             "name": str(item.get("name", raw_guid)),
                         }
                     )
+            host_name = str(data.get("host_name", "")).strip()
+            if not host_name:
+                host_name = HOST_NAMES_BY_REGION.get(menu_key, "")
+            if not re.fullmatch(r"[A-Za-z0-9_]+", host_name):
+                errors.append(
+                    f"{source}: host_name: must be a plain host name, got "
+                    f"{host_name!r}"
+                )
             source_mod = data.get("source_mod")
             entry = {
                 "menu_key": menu_key,
+                "host_name": host_name,
                 "kind": str(data.get("kind", "vanilla")),
                 "region_asset": str(data.get("region_asset", "")),
                 "source_mod": (
