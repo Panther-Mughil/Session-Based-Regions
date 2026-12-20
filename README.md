@@ -16,9 +16,13 @@ registry.
 
 ```
 Session Based Regions/
-  README.md            this document - the only README
+  README.md            this document - main overview
+  docs/
+    enclave_file.md    how to write an Enclave file (format 1)
+    addon_file.md      how to write an add-on file (format 1)
   Source/              the developer side
-    configs/           registry, regions/, mods/, enclaves/
+    configs/           registry, regions/, mods/, enclaves/, addons/
+    tools/             helper scripts, including the v0 Enclave converter
     scan.py            the offline scanner
     generate.py        the offline policy generator
     emit.py            the offline emitter (writes Mod/)
@@ -27,6 +31,11 @@ Session Based Regions/
     [Component] Streets Unified/
                        hand-placed submod: its own modinfo.json + data/
 ```
+
+An **Enclave file** describes one custom region (for example Marudia) and lives in
+`Source/configs/enclaves/<mod_id>.json`. An **add-on file** lets another mod add
+content to an Enclave and lives in `Source/configs/addons/<enclave_mod_id>/<addon_mod_id>.json`.
+Both use format 1; the old format 0 fragment is no longer read.
 
 `Mod/` is the finished mod, not a nested build folder. The game symlinks it as
 `mods/Session Based Regions`; the ModID stays `session_based_regions`. The
@@ -89,101 +98,106 @@ of being hand-maintained by every consumer mod.
 - **Own items** — a session's own categories plus the building GUIDs inside
   them. Ownership is **by tab**: anything inside a session's own category
   belongs to that session.
-- **Owned** — a session's own items plus its `content_items`. That is the set
+- **Owned** — a session's own items plus its non-menu content. That is the set
   another session in the same region must hide.
 - **Keep unlocked** — GUIDs that must never be locked, whatever else is
   happening. The Colony01 streets `Simple Street Colony01 (101308)` and
   `Fast Street Colony01 (101309)` are always in this list.
 - **Hide set** — the concrete list of GUIDs that a session locks while the
   player is inside it.
-- **Script prefix** — the short name a later emitter uses for that session's
-  generated Lua files, e.g. `loh`. Underscores only, never dashes.
+- **Enclave file** — `Source/configs/enclaves/<mod_id>.json`: the hand-written
+  description of one custom region (format 1). See `docs/enclave_file.md`.
+- **Add-on file** — `Source/configs/addons/<enclave_mod_id>/<addon_mod_id>.json`:
+  a separate mod's file that adds content to someone else's Enclave. See
+  `docs/addon_file.md`.
 
 ---
 
-## What a session config declares
+## What an Enclave file declares
 
 The base registry, `configs/registry.json`, holds only the shared data:
 `schema_version`, `library`, `menu_asset`, `global_keep_unlocked`, `guid_library`
 and `notes`. The regions live in `configs/regions/<key>.json`, the scanner output
-in `configs/mods/<mod_id>.json`, and every **session descriptor** in its own file
-under `configs/enclaves/`, named after the consumer's ModID
-(`land_of_harvests.json`). The generator merges the base registry with the region
-files, the mods files and every `configs/enclaves/*.json` before it validates the
-policy.
+in `configs/mods/<mod_id>.json`, every **Enclave file** in
+`configs/enclaves/<mod_id>.json`, and every add-on file in
+`configs/addons/<enclave_mod_id>/<addon_mod_id>.json`. The generator merges the
+base registry with the region files, the mods files, every Enclave file and its
+add-ons before it validates the policy.
 
-A fragment is **one JSON object holding one session descriptor**. It contains no
-Lua, no trigger and no `guid_library`; SBR emits the trigger and owns the
-allocations. A modder submits one file and adds one dependency line.
+An Enclave file is **one JSON object holding one custom region**. It describes
+the files, tabs and content that belong to that region and when each one
+unlocks. It contains no Lua and no trigger GUID; SBR owns its one timer trigger.
 
-| Field | Meaning |
-|---|---|
-| `mod_id` | The consumer mod's ModID, e.g. `land_of_harvests` |
-| `mod_name` | Human-readable name, for the report |
-| `session_guid` | The session's own GUID, e.g. Marudia (`2001202000`) |
-| `session_name` | Human-readable session name |
-| `region` | Its region menu key, one of the keys the registry declares |
-| `script_prefix` | A unique prefix for the session (labelling only; no session-named script is emitted) |
-| `guid_range` | The slice of the session mod's own GUID band the emitter may allocate this session's timer apply trigger from. Required for a real session; the emitter refuses one without it. Never inside SBR's `2001229960`-`2001229999` block |
-| `categories` | The tab GUIDs the session owns |
-| `items` | The building GUIDs inside those tabs |
-| `session_additions` | Scanned additions a mod puts inside this session's tabs |
-| `content_items` | The session's own non-menu content (products, residences, modules, chains). SBR unlocks these inside the session and relocks them everywhere else |
-| `progression_items` | The `content_items` that the session's own unlock triggers gate. SBR replays those triggers on entry instead of forcing the item |
-| `progression_thresholds` | Optional catch-up rows `{item, level, count}`. On entry SBR reads the highest population the participant reached for `level`, then the current count; if it is at least `count`, it unlocks `item` directly. This keeps an earned item across a session round trip even though the one-shot trigger cannot re-fire. Every `item` must be in `progression_items` |
-| `always_on_entry` | The `content_items` available the moment the player enters the session: no trigger, no timer. SBR unlocks them directly. Must be a subset of `content_items` and disjoint from `progression_items` |
-| `keep_unlocked` | GUIDs this session must never lock |
-| `placeholder` | `true` marks an example entry that must be replaced before use |
-| `note` | Free-text owner documentation |
-
-`mod_id`, `session_guid`, `region` and `script_prefix` are required, and a
-real session must also declare `guid_range`. At least one of `categories`,
-`items`, `session_additions` or `content_items` must be non-empty. A file is
-**one JSON object holding one session descriptor**: no Lua, no trigger and no
-`guid_library`.
-
-### Fragment merge rules
-
-- The base registry's `sessions` list is normally empty. The generator reads
-  every `configs/enclaves/*.json` and merges them in sorted filename order.
-- Each fragment is **validated on its own first**. A malformed fragment is
-  reported with its filename and field path, and the validation reports **all**
-  its errors, not just the first.
-- Unknown fields are rejected with the file path.
-- A duplicate `session_guid` or `script_prefix` is fatal and names **both**
-  files.
-- A bad fragment fails the whole build. It can never quietly enlarge or shrink
-  another session's hide set.
-- Fragments never write `guid_library`. Allocation is a single writer in
-  `emit.py`, after the merge, into the base registry.
-- The base registry's `sessions` list is empty. Every descriptor lives in a
-  fragment; the base registry carries no derived session view. The two
-  read-only Land of Harvests gates (`Scratch/anno_lint.py` and
-  `Scratch/test_loh.py`) read the fragments directly.
-
-A literal example is `configs/enclaves/land_of_harvests.json`; the short shape
-is:
+The full rules and field table are in [`docs/enclave_file.md`](docs/enclave_file.md).
+The short shape is:
 
 ```json
 {
+  "format_version": 1,
   "mod_id": "land_of_harvests",
   "mod_name": "Land of Harvests",
-  "session_guid": "2001202000",
-  "session_name": "Marudia",
-  "guid_range": { "start": "2001202006", "end": "2001202019" },
-  "region": "Colony01",
-  "script_prefix": "loh",
-  "categories": ["2001202150", "2001202151"],
-  "items": ["2001202102", "2001202104"],
-  "keep_unlocked": ["101308", "101309"],
-  "placeholder": false,
-  "note": "One sentence of owner documentation.",
-  "session_additions": [],
-  "content_items": ["2001202020", "2001202060"],
-  "progression_items": ["2001202135"],
-  "always_on_entry": ["2001202102"]
+  "name": "Marudia",
+  "session": 2001202000,
+  "host": "new_world",
+  "tiers": {
+    "uzhavar": 2001202021,
+    "vanigar": 2001202031
+  },
+  "tabs": [
+    { "guid": 2001202150, "name": "Uzhavar", "unlock": "start" },
+    { "guid": 2001202151, "name": "Vanigar", "unlock": { "tier": "vanigar", "count": 1 } }
+  ],
+  "menu": [
+    { "guid": 2001202104, "name": "Uzhavar Residence", "unlock": "start" },
+    { "guid": 2001202160, "name": "Koozh chain", "unlock": { "tier": "uzhavar", "count": 50 } }
+  ],
+  "other": [
+    { "guid": 2001202027, "name": "Uzhavar Workforce", "unlock": "entry" },
+    { "guid": 2001202060, "name": "Koozh", "unlock": "tier_good" }
+  ]
 }
 ```
+
+The real file is `Source/configs/enclaves/land_of_harvests.json`. It has three
+row sections: `tabs` (your own construction tabs), `menu` (your entries in the
+build menu) and `other` (everything else SBR owns: workers, fields, modules,
+storage lists, products). Each row has a `guid`, an optional `name`, and one
+`unlock` rule:
+
+- `"start"` — part of the starting menu; unlocked the moment the player arrives.
+- `"entry"` — also unlocked on arrival, but background content such as workers,
+  fields and modules.
+- `{ "tier": "<name>", "count": <number> }` — unlocked by your own trigger at
+  that population; SBR keeps a catch-up copy for a player who earned it earlier.
+- `"tier_good"` — a product. SBR never unlocks or catches it up; the tier's own
+  goods list does.
+- `"own_trigger"` — unlocked by a trigger of yours with no population count,
+  such as a quest. SBR leaves it to your trigger and your ledger restores it.
+
+The five rules replace all the old overlapping lists in one line per GUID. A
+row has no `unlock` only if the count helper made a mistake, and that is
+refused instead of silently unlocking on arrival.
+
+### Enclave and add-on merge rules
+
+- The base registry's `sessions` list is normally empty. The generator reads
+  every `configs/enclaves/*.json` and merges them in sorted filename order.
+- Each Enclave file is **validated on its own first**. A malformed file is
+  reported with its filename and field path, and the validation reports **all**
+  its errors, not just the first.
+- Unknown fields are rejected with the file path. `mod_id` must use underscores
+  and must equal the file name.
+- Every GUID may appear only once across an Enclave and its add-ons. A reused
+  GUID is a hard error and the message names the files that claim it.
+- An add-on file may only add. It has no way to name a base row, so it cannot
+  change or remove one; see [`docs/addon_file.md`](docs/addon_file.md).
+- A bad file fails the whole build. It can never quietly enlarge or shrink
+  another session's hide set.
+- Enclave files never write `guid_library`. Allocation is a single writer in
+  `emit.py`, after the merge, into the base registry.
+- A duplicate `session` GUID across two Enclave files is fatal and names both
+  files. A **v0** file (one without `format_version`) is refused with a one-line
+  hint naming `tools/convert_enclave_v0_to_v1.py`.
 
 The two placeholder fixtures that exercise two sessions in one region live
 outside the modder-facing folder and outside `configs/`, under
@@ -196,28 +210,38 @@ A session that owns its **own** region (its own construction-menu key) does not
 need SBR at all: it has no shared menu to hide. SBR is for a custom session that
 reuses a vanilla or another mod's region menu.
 
-`content_items` splits three ways, and the three sets are pairwise disjoint:
+Each row lands in one of three compiled groups, and the groups are pairwise
+disjoint:
 
-- `progression_items` — threshold-gated through the session's own unlock
+- **progression** — a tier-and-count row, gated by the session's own unlock
   triggers. SBR replays those triggers on entry, so progression still decides
   what becomes available.
-- `always_on_entry` — available the moment the player enters: **no trigger, no
-  timer.** SBR unlocks these directly, in normal and creative mode.
-- everything else — forced content, unlocked directly and with no gate.
+- **always on entry** — a `start` row, available the moment the player enters:
+  **no trigger, no timer.** SBR unlocks these directly, in normal and creative
+  mode.
+- **forced / background** — an `entry` row, unlocked directly and with no gate.
 
-There is no SBR unhide path, so `always_on_entry` is **unlock-only**. An item
-that should appear greyed out in the build menu but not be buildable cannot be
-declared here — it is not an unlock, and SBR has no way to express it.
+`tier_good` and `own_trigger` rows are never unlocked by SBR on entry. They stay
+in the Enclave's content so SBR still relocks them outside it and another
+Enclave in the same host still hides them.
+
+There is no SBR unhide path, so `start` is **unlock-only**. An item that should
+appear greyed out in the build menu but not be buildable cannot be declared
+here — it is not an unlock, and SBR has no way to express it.
 
 ### For session developers
 
-A session mod declares content in the registry, not in a trigger. Put the
-entry baseline in `always_on_entry`, threshold-gated content in
-`progression_items`, and everything else in `content_items`; declare the slice
-of your own GUID band in `guid_range`. The emitter allocates the session's
-apply trigger from that range and runs the shared `sbr.lua`, so the
-session ships no hand-written session-entry trigger. A session that owns its own region (its own menu key)
-does not need SBR at all: it has no shared menu to hide.
+A session mod declares its files, tabs and content in its Enclave file, not in a
+trigger table. Put the entry baseline on `start`, population-gated content on a
+tier-and-count rule, background helpers on `entry`, and products on `tier_good`.
+Your own triggers still do the unlocking in game; the Enclave file is SBR's
+lock list and catch-up copy. A session that owns its own region (its own menu
+key) does not need SBR at all: it has no shared menu to hide.
+
+To add content to someone else's Enclave, write an add-on file under
+`configs/addons/<enclave_mod_id>/<addon_mod_id>.json`. It may only add rows and
+new tiers that do not collide with the base; see
+[`docs/addon_file.md`](docs/addon_file.md).
 
 A region file (`configs/regions/<key>.json`) declares:
 
@@ -281,11 +305,11 @@ For a session S whose region is R:
 ```
 menu_items(R) = the region's one derived menu list
               = base_items(R) ∪ curated(R) ∪ Σ mods[m].regions[R]
-own_items(S)  = categories ∪ items ∪ session_additions(S)
-owned(S)      = own_items(S) ∪ content_items(S)
+own_items(S)  = tabs ∪ menu entries
+owned(S)      = own_items(S) ∪ all other rows S declares
 
 hide_set(S) = menu_items(R) ∪ (owned(every other session in R))
-              − keep_unlocked(S) − global_keep_unlocked
+              − keep_visible(S) − global_keep_unlocked
 ```
 
 Read it in ordinary words:
@@ -293,26 +317,25 @@ Read it in ordinary words:
 1. Start with the region's whole menu: one derived list, recomputed from the
    region file's base and curated lists and every mod file's contribution.
 2. Add everything owned by every *other* session in that same region — its
-   tabs, their building items and its `content_items` — including what
-   `scan.py` found they add to their own tabs.
-3. Remove anything S is told to keep unlocked, and anything in the global
+   tabs, their building items and its non-menu content — plus anything its
+   add-on files contribute.
+3. Remove anything S lists in `keep_visible`, and anything in the global
    keep-unlocked list.
 
-If a scanned GUID is declared by a session (in `categories` or `items`), the
+If a scanned GUID is declared by a session (in its `tabs` or `menu` rows), the
 scanner attributes it to that session and never to the region base. That keeps
 the invariant below intact even when a mod's tab is anchored on a vanilla tier
 tab.
 
 A session's own content is never in its own hide set, but it is in every other
 same-region session's hide set. The generator enforces the first half by
-refusing a registry where a session's own items or `content_items` appear in
-its region's `menu_items` — otherwise the region list would hide the session's
-own content.
+refusing a registry where a session's own rows appear in its region's
+`menu_items` — otherwise the region list would hide the session's own content.
 
 ### Worked example (the shipped registry)
 
 These are the counts of the committed snapshot, scanned from the game's own
-mod roots with auto-detection. The shipped build merges two real fragments:
+mod roots with auto-detection. The shipped build merges two real Enclave files:
 `configs/enclaves/land_of_harvests.json` (Marudia) and
 `configs/enclaves/iximil.json` (Iximil, the session inside The Golden Fibre).
 The two `999...` placeholder fixtures are merged by the tests only, never by a
@@ -321,12 +344,11 @@ real build.
 `Colony01` `menu_items` is **186** = **123** base + **58** scanner files +
 **5** curated. The other regions are **383** (`Moderate` = 150 + 232 + 1),
 **125** (`Arctic` = 36 + 89 + 0) and **87** (`Africa` = 65 + 22 + 0).
-Two real sessions share `Colony01`. Marudia owns seven categories (the two
-Tier tabs plus five sorted-view tabs) and 30 items, 37 menu GUIDs in all, plus
-106 `content_items`. Iximil owns ten categories and 41 items, 51 menu GUIDs
-in all, plus 101 `content_items`. A registered session's owned menu GUIDs are
-subtracted from `menu_items`, so the `186` already excludes both. The two
-streets are keep-unlocked.
+Two real sessions share `Colony01`. Marudia owns seven tabs (the two
+Tier tabs plus five sorted-view tabs) and 38 menu entries, plus 91 rows in
+`other`. Iximil owns ten tabs and 41 menu entries, plus its non-menu content.
+A registered session's owned menu GUIDs are subtracted from `menu_items`, so
+the `186` already excludes both. The streets are keep-unlocked.
 
 - Marudia (Session): `186` menu items + Iximil's 101 content GUIDs − the two
   kept streets = **285 locked**. Marudia's own content is unlocked separately
@@ -354,9 +376,8 @@ The dry run prints these sets, sorted, with their counts.
 with no `--write` it only reports; with `--write` it writes one
 `configs/mods/<mod_id>.json` per source mod from the current per-item
 attribution, and removes a stale scanner file when its provider disappears.
-It never writes the base registry, the region files or the session fragments:
-`curated` is hand-maintained, and `session_additions` is a separate write
-(`apply_to_fragments`). It expands nested categories to their leaves. A GUID is
+It never writes the base registry, the region files or the Enclave files:
+`curated` is hand-maintained. It expands nested categories to their leaves. A GUID is
 deduped **per owner**,
 so the same building or chain inserted into two regions' tabs is recorded in
 both; a category definition anchored in one region still expands only once,
@@ -460,7 +481,7 @@ emitted any more.
   `via=timer`. The emitted `sbr.lua` startup line ends with
   `paths=event,heartbeat`.
 
-The shared routine also relocks the union of every session's `content_items`,
+The shared routine also relocks the union of every session's non-menu content,
 so a custom-session product or building never appears outside its session. A
 region's `never_unlock` entries (the AI-only chains) are skipped by the
 restore and relocked for the current participant only. The data behind the
@@ -518,19 +539,14 @@ The 17 save-ID flags (`2001229975`–`2001229990` plus the checksum check
 `2001229991`) are Part A data assets, not restore triggers, and remain
 emitted.
 
-**Per-session triggers SBR emits — one per session, from the session's own
-`guid_range` (bootstrap/backup timer only):**
-
-| Session | Arm | Timer apply (2 s) | Retired consumer GUIDs |
-|---|---|---|---|
-| Marudia | Land of Harvests | `2001202006` | hide `2001202007`, entry `2001202008` |
-| Iximil | The Golden Fibre | `2001204900` | hide `2001204901`, entry `2001204902` |
-
-The timer trigger runs `data/script/sbr.lua`; entry and return are driven
-by the Lua `OnSessionEnter` event. The four retired consumer GUIDs are freed
-for their owning mods (recorded in `guid_library.retired` by SBR, never
-reused by SBR). The session is read at runtime from the active-session GUID,
-so the script is shared and only the trigger GUID differs.
+**SBR's one timer trigger (history: per-session triggers are retired).**
+Since 2026-12-19 SBR ships a single timer trigger, Timer Trigger
+(`2001229992`), from its own reserved block. It runs `data/script/sbr.lua` for
+every Enclave; entry and return are driven by the Lua `OnSessionEnter` event.
+Earlier builds allocated one timer apply trigger per session from that
+session's own band (Marudia `2001202006`, Iximil `2001204900`). Those
+per-session triggers and their hide/entry twin GUIDs are retired and recorded
+in `guid_library.retired`; Enclave files need no trigger GUID at all.
 
 **Consumer-owned progression triggers are not SBR's.** They live in each
 consumer mod's `[Component] Triggers`, which is the authority for their
@@ -553,12 +569,16 @@ adding a session never changes another consumer's triggers.
 
 This is the reason the registry is central.
 
-- **Add a session in an existing region.** Drop one file into
-  `configs/enclaves/` named after the consumer's ModID. Every other session in
-  that same region grows its hide set by the new session's owned items. The
-  generator recomputes all sets on every run; there is nothing to hand-edit.
-  Declare its `content_items`, its `progression_items` and `always_on_entry`,
-  and its `guid_range`.
+- **Add a session in an existing region.** Drop one Enclave file into
+  `configs/enclaves/` named after the consumer's ModID, in format 1. Every other
+  session in that same region grows its hide set by the new session's owned
+  rows. The generator recomputes all sets on every run; there is nothing to
+  hand-edit. Put `start` on the entry baseline, a tier-and-count rule on
+  population-gated rows, `entry` on background helpers, and `tier_good` on
+  products. The full field list is in [`docs/enclave_file.md`](docs/enclave_file.md).
+- **Add content to an existing Enclave without touching its file.** Drop an
+  add-on file into `configs/addons/<enclave_mod_id>/`; see
+  [`docs/addon_file.md`](docs/addon_file.md). It may only add rows and tiers.
 - **Add a session in a new region.** Sessions in the other regions are
   unchanged.
 - **Run the offline canary.** Merge `tests/fixtures/canary/` as well as
@@ -770,6 +790,25 @@ registry validated and the policy was computed; `2` means a registry or
 argument error, printed to stderr. `scan.py --strict` exits `1` when it has
 warnings.
 
+### Converting an old Enclave file (v0 to format 1)
+
+The old format 0 fragment is refused by the loader and names this converter:
+
+```bash
+cd "/mnt/F/Anno-Modding/Projects/Session Based Regions/Source"
+python3 -I tools/convert_enclave_v0_to_v1.py \
+    --names names.json --out configs/enclaves_v1 configs/enclaves/*.json
+```
+
+The converter turns each old file into one format-1 Enclave file. `--names` is
+optional and takes a JSON map of GUID to display name. `--registry` points at
+the registry file (by default it looks for a sibling `registry.json`).
+`--out` sets the output folder; without it, the files go to a sibling
+`enclaves_v1/` folder, so the hand-written input files are left alone. The
+converter refuses a file whose old lists cannot be expressed with the five
+unlock rules. Review the output and move the files into `configs/enclaves/`
+yourself.
+
 ---
 
 ## The emitter
@@ -864,7 +903,7 @@ looking up a GUID. A known session prints `session=180023(Old World)`; a GUID
 the table does not hold prints `session=1720000000(unregistered)` and still
 carries its number. The table is the `KNOWN_SESSION_NAMES` dict in `emit.py`;
 the two registered consumer sessions are appended from their
-`configs/enclaves/*.json` fragments at emit time, so a new session never goes
+`configs/enclaves/*.json` files at emit time, so a new session never goes
 stale.
 
 | Session GUID | Name |
@@ -893,12 +932,13 @@ is no load-order cycle. Its own `[Component] Streets Unified` submod (ModID
 consumer's dependency on `Streets_Unified` is satisfied by that bundled
 component.
 
-**Placeholders.** Sessions with `"placeholder": true` are not emitted unless
-`--include-placeholders` is passed. The placeholder fixtures live under
+**Placeholders.** Placeholder sessions are test fixtures only and are not
+emitted unless `--include-placeholders` is passed. They live under
 `tests/fixtures/sessions/`, never in `configs/enclaves/`, so the switch is
-**test-only**: it affects nothing in a real build. It exists so the tests can
-emit the fixtures for an offline inspection; the build report and every
-placeholder session's trigger name mark it explicitly.
+**test-only**: it affects nothing in a real build. An Enclave file has no
+placeholder field in format 1; the placeholder flag is set by the test loader.
+It exists so the tests can emit the fixtures for an offline inspection; the
+build report and every placeholder session's trigger name mark it explicitly.
 
 **Reserved GUID block.** The last 50 GUIDs of Panther's
 `2001200000`-`2001229999` band are a shared pool split between the
@@ -917,18 +957,15 @@ before allocation; the emitter refuses a session allocation that overlaps the
 block (including anything at or below `2001229959`), or one that the registry,
 a vanilla GUID or a retired/current allocation already uses.
 
-**A session mod owns its session band.** Each real session's one timer
-trigger is allocated from that session mod's own `guid_range`, declared on
-its registry entry. Land of Harvests reserves `2001202000`-`2001202019` for
-Sessions; `2001202000`-`2001202005` are live assets, so Marudia declares
-`2001202006`-`2001202019` and takes `2001202006` (`2001202007` and
-`2001202008`, the retired hide/entry GUIDs, are freed). The Golden Fibre
-reserves `2001204000`-`2001204999`; Iximil declares `2001204900`-`2001204929`
-and takes `2001204900` (`2001204901` and `2001204902` freed). The emitter
-refuses a session range that overlaps SBR's machinery block, and a pinned
-allocation that falls outside the range it belongs to. A session mod defines
-no trigger shape: it declares its session, its `content_items`, its optional
-`progression_items` and `always_on_entry`, and its `guid_range`.
+**A session mod owns its session band.** An Enclave file declares no trigger
+GUID. SBR's single timer trigger is allocated once from SBR's own reserved
+block (Timer Trigger `2001229992`, recorded as `timer` in
+`guid_library.allocations`). A consumer mod still keeps its own assets and its
+own triggers inside its own GUID band, and an Enclave GUID may not sit in
+SBR's `2001229960`-`2001229999` block. The emitter refuses any session GUID
+that overlaps SBR's block or collides with the registry or another session.
+An Enclave file defines no trigger shape: it lists its rows and their unlock
+rules, and the consumer's own triggers do the unlocking in game.
 
 ---
 
