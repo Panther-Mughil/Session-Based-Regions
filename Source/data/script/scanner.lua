@@ -403,23 +403,85 @@ local SCAN3 = {
 -- when the file grew. It never parses a mod. When the timestamp differs from
 -- the pass the current result came from, it flags a rescan. All state is in
 -- _G so the whole chunk can re-run every 2 s without new main-chunk locals.
+
+-- Shared finder for mod-loader.log: one place, used by the fast probe and by
+-- the scan. Tries the candidates in order, each inside pcall, first that opens
+-- wins. Forward slashes are used on the Windows candidates (Windows fopen
+-- accepts them) so the offline Linux harness can exercise the same list.
+local function sbr_find_mod_loader_log(physical)
+    local function getenv(name)
+        local ok, v = pcall(function() return os.getenv(name) end)
+        if ok and type(v) == "string" and v ~= "" then return v end
+        return nil
+    end
+    local candidates = {}
+    local env_log = getenv("SBR_SCAN3_LOADER_LOG")
+    if env_log then candidates[#candidates + 1] = env_log end
+    local userprofile = getenv("USERPROFILE")
+    if userprofile then
+        local base = userprofile:gsub("[/\\]+$", "")
+        candidates[#candidates + 1] = base .. "/Documents/Anno 1800/log/mod-loader.log"
+        candidates[#candidates + 1] = base .. "/OneDrive/Documents/Anno 1800/log/mod-loader.log"
+    end
+    local onedrive = getenv("OneDrive")
+    if onedrive then
+        local base = onedrive:gsub("[/\\]+$", "")
+        candidates[#candidates + 1] = base .. "/Documents/Anno 1800/log/mod-loader.log"
+    end
+    candidates[#candidates + 1] = "C:\\users\\steamuser/Documents/Anno 1800/log/mod-loader.log"
+    candidates[#candidates + 1] = "C:\\Users\\Public/Documents/Anno 1800/log/mod-loader.log"
+    local tried = {}
+    local used = nil
+    for _, path in ipairs(candidates) do
+        tried[#tried + 1] = path
+        local ok, f = pcall(function()
+            local fp = path
+            if physical then fp = physical(path) end
+            return io.open(fp, "rb")
+        end)
+        if ok and f then
+            pcall(function() f:close() end)
+            used = path
+            break
+        end
+    end
+    local sig = tostring(used) .. "\n" .. table.concat(tried, "\n")
+    if _G.SBR_SCAN3_LOADER_FINDER_SIG ~= sig then
+        _G.SBR_SCAN3_LOADER_FINDER_SIG = sig
+        pcall(function()
+            if not (LOG_STATE and LOG_STATE.log_write) then return end
+            local stamp = log_stamp()
+            if used then
+                LOG_STATE.log_write(stamp .. " | sbr | scan3_loader_log tried="
+                    .. table.concat(tried, " ; ") .. " used=" .. used)
+            else
+                LOG_STATE.log_write(stamp
+                    .. " | sbr | enclave_scan: mod-loader.log not found, tried "
+                    .. table.concat(tried, " ; "))
+            end
+        end)
+    end
+    return used, tried
+end
+
 if not _G.SBR_SCAN3_PROBE then
     _G.SBR_SCAN3_PROBE = function()
         pcall(function()
-            local loader_path = os.getenv("SBR_SCAN3_LOADER_LOG")
-                or "C:\\users\\steamuser/Documents/Anno 1800/log/mod-loader.log"
             local OFF_GAME = os.getenv("SBR_SCAN3_GAME_ROOT")
             local function slash(p) return (p:gsub("\\", "/")) end
-            local function physical(p)
-                if not OFF_GAME then return p end
-                p = slash(p)
+            local function physical(raw)
+                if not OFF_GAME then return raw end
+                local p = slash(raw)
                 if p:sub(1, 1) == "/" then return p end
                 if p:sub(1, 3):lower() == "c:/" then
-                    return (os.getenv("SBR_SCAN3_DRIVE_C")
-                        or "/home/mughil/Games/anno-1800/drive_c") .. "/" .. p:sub(4)
+                    local drive_c = os.getenv("SBR_SCAN3_DRIVE_C")
+                    if not drive_c or drive_c == "" then return raw end
+                    return drive_c .. "/" .. p:sub(4)
                 end
                 return OFF_GAME .. "/" .. p
             end
+            local loader_path = sbr_find_mod_loader_log(physical)
+            if not loader_path then return end
             local f = io.open(physical(loader_path), "rb")
             if not f then return end
             local size = f:seek("end")
@@ -609,12 +671,13 @@ if (not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD then
                 CASEMAP[low] = real
             end
         end
-        local function physical(p)
-            if not OFF_GAME then return p end
-            p = slash(p)
+        local function physical(raw)
+            if not OFF_GAME then return raw end
+            local p = slash(raw)
             if p:sub(1, 1) == "/" then return p end
             if lower(p:sub(1, 3)) == "c:/" then
-                return (OFF_DRIVE or "/home/mughil/Games/anno-1800/drive_c") .. "/" .. p:sub(4)
+                if not OFF_DRIVE or OFF_DRIVE == "" then return raw end
+                return OFF_DRIVE .. "/" .. p:sub(4)
             end
             return OFF_GAME .. "/" .. p
         end
@@ -1818,11 +1881,15 @@ if (not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD then
         end
 
         -- ---------------- mod discovery from mod-loader.log ---------------
-        local loader_path = os.getenv("SBR_SCAN3_LOADER_LOG")
-            or "C:\\users\\steamuser/Documents/Anno 1800/log/mod-loader.log"
-        local loader_text = open_read(loader_path)
+        local loader_path, loader_tried = sbr_find_mod_loader_log(physical)
+        local loader_text = loader_path and open_read(loader_path) or nil
         if not loader_text then
-            plog("mod-loader.log not opened: " .. tostring(loader_path))
+            if not loader_path then
+                plog("enclave_scan: mod-loader.log not found, tried "
+                    .. table.concat(loader_tried or {}, " ; "))
+            else
+                plog("mod-loader.log not opened: " .. tostring(loader_path))
+            end
             pcall(function() pf:close() end)
             return
         end
