@@ -1,8 +1,0 @@
-<ModOps>
-    <!-- 25000499 is defined by no mod and is not vanilla, so the op does nothing. -->
-    <ModOp Type="add" GUID="25000499" Path="/Values/ConstructionCategory/BuildingList">
-        <Item>
-            <Building>25000421</Building>
-        </Item>
-    </ModOp>
-</ModOps>
