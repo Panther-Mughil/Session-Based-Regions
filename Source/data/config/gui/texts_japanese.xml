@@ -8,5 +8,21 @@
             <GUID>2001229999</GUID>
             <Text>Shared session-based region menu gate. Locks each registered session's construction menu while the player is inside another session, and restores progression everywhere else.</Text>
         </Text>
+        <Text>
+            <GUID>2001229950</GUID>
+            <Text>Streets</Text>
+        </Text>
+        <Text>
+            <GUID>2001229951</GUID>
+            <Text>Streets</Text>
+        </Text>
+        <Text>
+            <GUID>2001229952</GUID>
+            <Text>Streets</Text>
+        </Text>
+        <Text>
+            <GUID>2001229953</GUID>
+            <Text>Streets</Text>
+        </Text>
     </ModOp>
 </ModOps>
