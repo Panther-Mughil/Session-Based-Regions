@@ -11,6 +11,14 @@ All notable changes to this project are listed here. The format follows [Keep a 
 - The desktop Enclave Builder and the pull-request submission flow are retired (see `docs/app.md`).
 - The previous long design document is kept as `docs/reference_pre_runtime.md`.
 
+### Runtime scan (in testing)
+
+- `Mod/` is now the runtime-scan build (replacing the pre-built hide lists), imported with its nine-commit history: the hide set is scanned at runtime from the live menu (scan3, with a guarded fallback), the baked hide sets are removed, the scan repeats when mods reload mid-game, always-unlocked streets stay unlocked on the host heartbeat, quick-bar street pins and a right-click menu switch were added, and the re-hide watch list is scoped to stop the relock storm.
+- Streets Unified ships inside `Mod/` as `[Component] Streets Unified`.
+- The mod name in `modinfo.json` is currently `SBR Runtime Scan (test)`. This is a test label and must be set back to `Session Based Regions` before a release.
+- `Source/` (scanner, generator, emitter) no longer produces `Mod/`. It is kept as the offline reference and test base.
+- Not proven in game. Entry, restore, re-hide and mid-game reload still need an owner test.
+
 ## [Unreleased, earlier entries]
 
 ### Added
