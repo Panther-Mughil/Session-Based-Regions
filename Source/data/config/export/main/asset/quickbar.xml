@@ -4,8 +4,7 @@
          Moderate Farmer Residence (1010343) -> Paved Street (1010035),
          Colony01 Jornalero Residence (101254) -> Paved Street (101309),
          Africa Shepherd Residence (114436) -> Paved Street (119029).
-         Merge is idempotent on an existing node. The Arctic pin removal stays
-         in sbr.xml. -->
+         Merge is idempotent on an existing node. -->
     <ModOp Type="merge" GUID="25000035"
         Path="/Values/ConstructionMenu/PinButtonRegions/Moderate/PinButtonListLeft/Item[2]/Config/Values/CustomizableButtonConfig">
         <CustomizableBuilding>1010035</CustomizableBuilding>
@@ -18,4 +17,10 @@
         Path="/Values/ConstructionMenu/PinButtonRegions/Africa/PinButtonListLeft/Item[4]/Config/Values/CustomizableButtonConfig">
         <CustomizableBuilding>119029</CustomizableBuilding>
     </ModOp>
+    <!-- Arctic quick-build bar pin: vanilla Item 1 already pins Snow Street
+         (112113), and the Arctic has only that one road type, so the Item 2
+         Explorer Shelter (112091) pin is removed, leaving Item 2 as a vanilla
+         empty slot. All other pins stay. -->
+    <ModOp Type="remove" GUID="25000035"
+        Path="/Values/ConstructionMenu/PinButtonRegions/Arctic/PinButtonListLeft/Item[2]/Config/Values/CustomizableButtonConfig/CustomizableBuilding" />
 </ModOps>

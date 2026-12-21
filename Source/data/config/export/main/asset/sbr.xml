@@ -641,13 +641,6 @@
             </Values>
         </Asset>
     </ModOp>
-    <!-- Arctic quick-build bar pin: vanilla Item 1 already pins Snow Street
-         (112113), and the Arctic has only that one road type, so the Item 2
-         Explorer Shelter (112091) pin is removed, leaving Item 2 as a vanilla
-         empty slot. All other pins stay. The three road-region pin merges
-         live in quickbar.xml. -->
-    <ModOp Type="remove" GUID="25000035"
-        Path="/Values/ConstructionMenu/PinButtonRegions/Arctic/PinButtonListLeft/Item[2]/Config/Values/CustomizableButtonConfig/CustomizableBuilding" />
     <!-- SBR scanner module: same Trigger shape as Run Session Based Regions
          (2001229992), 2 s ConditionTimer, auto-registered, running the
          scanner module data/script/scanner.lua. GUID 2001229994 is the first
