@@ -68,15 +68,22 @@ local function run_section(name, fn)
 end
 
 -- ===========================================================================
--- Section: roads. Keep the always-unlocked set unlocked (vanilla roads plus
--- Streets Unified data only: 101308, 101309, 112113, 114523, 119029, 1000178,
--- 1010035, 1500005200). Trigger 2001229993 runs this every second in every
--- session, so a third-party SessionEnter lock (AncientShores' Session Lock
--- Controller (Old World) 2001200902 locks Paved Street 1010035 when entering
--- the Old World 180023) is undone at once instead of waiting for the main
--- sbr.lua pass. Lock state stays in Lua (AGENTS.md ruling 3).
+-- Section: roads. The single owner of the Streets tabs and every vanilla
+-- street in every region. Trigger 2001229993 runs this every second in every
+-- session, so the set appears from the first features tick in a new game and
+-- any relock (for example AncientShores' Session Lock Controller (Old World)
+-- 2001200902 locks Paved Street 1010035 when entering the Old World 180023)
+-- is undone within about 1 s instead of waiting for the main sbr.lua pass.
+-- Lock state stays in Lua (AGENTS.md ruling 3).
+-- Streets: Dirt Street 1000178 and Stone Street 1010035 (Moderate),
+-- Simple Street Colony01 101308 and Fast Street Colony01 101309 (Colony01),
+-- AF | Dirt Street 114523 and AF | Fast Street 119029 (Africa),
+-- Snow Street 112113 (Arctic).
+-- Tabs: Streets Moderate 2001229950, Colony01 2001229951, Africa 2001229952,
+-- Arctic 2001229953.
 local ALWAYS_UNLOCKED = {
-    101308, 101309, 112113, 114523, 119029, 1000178, 1010035, 1500005200
+    1000178, 1010035, 101308, 101309, 112113, 114523, 119029,
+    2001229950, 2001229951, 2001229952, 2001229953
 }
 
 local function section_roads()
