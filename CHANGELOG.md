@@ -6,16 +6,18 @@ All notable changes to this project are listed here. The format follows [Keep a 
 
 ### Changed
 
+- 2026-12-21 (owner): the runtime-scan build is not a test. It is the official rebuild of Session Based Regions with an in-game scanner. Test labels removed from the docs, and the old GitHub workflows (`ci.yml`, `app-build.yml`, which pointed at the archived `pyproject.toml`, `src` and `tests`) moved to `archive/2026_12_21_pre_sbr_import/github_workflows/`. Known untested in game: re-hide watch list scope, right-click restore, fast street guard.
+
 - 2026-12-21: this repository is now the one official home of Session Based Regions. The full history of the private SBR project (131 commits, generated scanner output stripped) is merged in, and `Source/`, `Mod/` and `docs/` are the current SBR. The previous public code (`app/`, `configs/`, `Mod/`, `menu_scanner_out/`, `src/`, `tests/`, `presets/`, `packaging/`, `companions/`, `examples/`, `run_app.py`, `pyproject.toml`, `requirements-dev.txt`) is moved, not deleted, to `archive/2026_12_21_pre_sbr_import/`.
 - All documentation rewritten to match the current SBR: Enclave file format 1, add-on files, SBR-owned timer trigger, Streets Unified inside `Mod/`.
 - The desktop Enclave Builder and the pull-request submission flow are retired (see `docs/app.md`).
 - The previous long design document is kept as `docs/reference_pre_runtime.md`.
 
-### Runtime scan (in testing)
+### Runtime scan
 
 - `Mod/` is now the runtime-scan build (replacing the pre-built hide lists), imported with its nine-commit history: the hide set is scanned at runtime from the live menu (scan3, with a guarded fallback), the baked hide sets are removed, the scan repeats when mods reload mid-game, always-unlocked streets stay unlocked on the host heartbeat, quick-bar street pins and a right-click menu switch were added, and the re-hide watch list is scoped to stop the relock storm.
 - Streets Unified ships inside `Mod/` as `[Component] Streets Unified`.
-- The mod name in `modinfo.json` is currently `SBR Runtime Scan (test)`. This is a test label and must be set back to `Session Based Regions` before a release.
+- The mod name in `modinfo.json` was the test label `SBR Runtime Scan (test)` and is set to `Session Based Regions` (2026-12-21).
 - `Source/` (scanner, generator, emitter) no longer produces `Mod/`. It is kept as the offline reference and test base.
 - Not proven in game. Entry, restore, re-hide and mid-game reload still need an owner test.
 

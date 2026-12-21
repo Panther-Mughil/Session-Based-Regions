@@ -6,15 +6,12 @@ What changed and why.
 
 - [ ] Bug fix
 - [ ] New feature
-- [ ] New host region
-- [ ] Scanner improvement
+- [ ] Scanner or Lua improvement
+- [ ] Enclave file format
 - [ ] Documentation
-- [ ] Test or CI change
 
 ## Tests
 
-- [ ] `python -m pytest` passes
-- [ ] The four example gates generate without errors
 - [ ] Lua syntax check passes (`luac -p`)
 - [ ] Tested in game (say which region and mode)
 

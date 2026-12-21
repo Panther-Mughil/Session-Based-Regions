@@ -6,16 +6,17 @@ This repository is the one home of SBR: the mod itself, the tools that built it,
 
 ## Status
 
-- Mod ID `session_based_regions`, version `0.1.0`. The mod is in testing and is not a final release.
+- Mod ID `session_based_regions`, version `0.1.0`. Pre-1.0: the official Session Based Regions, rebuilt with an in-game scanner.
 - The official build up to 2026-12-20 pre-computed one hide list per Enclave (`Source/` generator and emitter).
-- `Mod/` is now the runtime-scan build (name `SBR Runtime Scan (test)` in `modinfo.json`, to be renamed before release). `Source/` no longer emits it.
-- From 2026-12-20 SBR becomes one stable shared mod that **scans at runtime** (`scanner.lua` beside `sbr.lua`) and reads each Enclave's own file. The runtime-scan build is in testing; see [docs/how_it_works.md](docs/how_it_works.md) and the [CHANGELOG](CHANGELOG.md).
-- No claim here is proof of in-game behaviour. Entry, restore and re-hide behaviour must be tested in game, in each host region.
+- `Mod/` is the official Session Based Regions rebuild (mod name `Session Based Regions`). `Source/` no longer emits it.
+- Since 2026-12-20 SBR is one shared mod that **scans the menu in game** (`scanner.lua` beside `sbr.lua`) and reads each Enclave's own file. See [docs/how_it_works.md](docs/how_it_works.md) and the [CHANGELOG](CHANGELOG.md).
+- Known untested in game: the scoped re-hide watch list (relock storm fix), right-click restore, the fast street guard, and entry, restore and mid-game reload in each host region.
+- No claim here is proof of in-game behaviour.
 
 ## Layout
 
 ```
-Mod/                the mod itself (runtime-scan build, in testing): modinfo.json, data/, and the
+Mod/                the mod itself (the official build): modinfo.json, data/, and the
                     "[Component] Streets Unified" submod (its own modinfo.json)
 Source/             the pre-built generator side
   configs/          registry, regions/, mods/, enclaves/, addons/
