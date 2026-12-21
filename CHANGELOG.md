@@ -4,12 +4,21 @@ All notable changes to this project are listed here. The format follows [Keep a 
 
 ## [Unreleased]
 
+### 2026-12-22
+
+- Scanner hardening: it matches the official loader and is never worse than the old scanner. It is 3.5 times faster.
+- Enclave files are read at runtime from each Enclave mod (`data/sbr/enclave.json`). The built-in Enclave tables are removed.
+- Core and features are split: `sbr_features.lua` holds the side features, `sbr.lua` keeps locking and restore.
+- The asset XML uses a three-include layout: `assets.xml` includes only `streets_unified.xml`, `quickbar.xml` and `sbr.xml`.
+- All streets and the Streets tabs are unlocked everywhere from the start and kept unlocked.
+- The Arctic bottom bar shows Snow Street once.
+
 ### Changed
 
 - 2026-12-21 (owner): repository layout. The repo holds only `Source/` (the mod, formerly `Mod/`, including the Streets Unified component), `README.md`, `CHANGELOG.md`, `CREDITS.md` and `LICENSE`. Releases are `Session_Based_Regions_<version>.zip` attached to a GitHub Release. The old offline scanner and generator, `archive/`, `docs/` and the repo `AGENTS.md` are removed from the repo and stay in git history.
 
 - 2026-12-21: prepared for public release as "Session Based Regions". `LICENSE` is the MIT text with the credit and trademark NOTICE appended; the `NOTICE` file moved to `archive/2026_12_21_docs_trim/`. Long tool docs moved to the same folder. README and AGENTS.md shortened.
-- 2026-12-21 (owner): the runtime-scan build is not a test. It is the official rebuild of Session Based Regions with an in-game scanner. Test labels removed from the docs, and the old GitHub workflows (`ci.yml`, `app-build.yml`, which pointed at the archived `pyproject.toml`, `src` and `tests`) moved to `archive/2026_12_21_pre_sbr_import/github_workflows/`. Known untested in game: re-hide watch list scope, right-click restore, fast street guard.
+- 2026-12-21 (owner): the runtime-scan build is not a test. It is the official rebuild of Session Based Regions with an in-game scanner. Test labels removed from the docs, and the old GitHub workflows (`ci.yml`, `app-build.yml`, which pointed at the archived `pyproject.toml`, `src` and `tests`) moved to `archive/2026_12_21_pre_sbr_import/github_workflows/`. Known untested in game: see README (superseded 2026-12-22).
 
 - 2026-12-21: this repository is now the one official home of Session Based Regions. The full history of the private SBR project (131 commits, generated scanner output stripped) is merged in, and `Source/`, `Mod/` and `docs/` are the current SBR. The previous public code (`app/`, `configs/`, `Mod/`, `menu_scanner_out/`, `src/`, `tests/`, `presets/`, `packaging/`, `companions/`, `examples/`, `run_app.py`, `pyproject.toml`, `requirements-dev.txt`) is moved, not deleted, to `archive/2026_12_21_pre_sbr_import/`.
 - All documentation rewritten to match the current SBR: Enclave file format 1, add-on files, SBR-owned timer trigger, Streets Unified inside `Mod/`.

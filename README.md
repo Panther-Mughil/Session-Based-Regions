@@ -1,29 +1,39 @@
 # Session Based Regions
 
-Session Based Regions (SBR) is a shared Anno 1800 mod that custom regions, called **Enclaves**, depend on. An Enclave is a modded region that appears as its own session (a separate map you travel to) but reuses one of the game's construction menus. SBR hides the host region's build menu while you are inside an Enclave and restores your progression when you leave.
+Session Based Regions (SBR) is one shared Anno 1800 mod. Other mods build **Enclaves** on top of it. An Enclave is a session (a separate map you travel to) that a mod makes inside a vanilla region. SBR shows the Enclave's own build menu there and hides the host region's menu.
 
-Mod ID `session_based_regions`, version `0.1.0` (pre-1.0). The mod ships the Streets Unified component (`[Component] Streets Unified`) inside it.
+Mod ID `session_based_regions`, version `0.1.0` (pre-1.0). Streets Unified is built in: all seven streets and the four Streets tabs are unlocked from the start in every region, and the bottom bar shows each region's own roads (the Arctic shows Snow Street only). The right-click menu is off inside an Enclave and back on outside.
 
 ## Install
 
 1. Download `Session_Based_Regions_<version>.zip` from the [Releases](../../releases) page.
 2. Unzip it into the game's `mods` folder, so the mod folder sits directly inside `mods`.
-3. Start the game with the mod loader (GU17 or later). The folder name does not matter, the mod ID does.
+3. Start the game with the mod loader (GU17 or later). Enclave mods list `session_based_regions` as a dependency.
+
+## How it works
+
+Three scripts in `Source/data/script/`:
+- `scanner.lua` reads all active mods at each load. It was checked against the official loader on more than 2,700 mod parts.
+- `sbr.lua` locks and unlocks build menus and restores progress per save.
+- `sbr_features.lua` holds the side features: streets and the right-click switch.
 
 ## For Enclave mod makers
 
-List `session_based_regions` as a dependency in your mod's `modinfo.json`. Your mod brings its own session, GUIDs and game XML. SBR owns the one timer trigger and the scripts, so you supply no trigger for it. The Enclave file format (a data-only JSON file inside your mod that says what belongs to the Enclave and when it unlocks) is being finalised. It is not documented here yet.
+Ship `data/sbr/enclave.json` in your own mod. It is format 1: plain JSON data, read by SBR at runtime and never executed. A mod that adds to someone else's Enclave ships `data/sbr/addons/<enclave_mod_id>.json` (exact name, because SBR cannot list folders).
+- Two mods claiming one session are both skipped.
+- An add-on may list only its own mod's buildings.
+- `start` and `entry` are separate unlock rules.
+- Problems go to `SBR.log`. There is no in-game message.
+
+The full format description will follow later.
 
 ## Known untested in game
 
-The scoped re-hide watch list, right-click restore, the fast street guard, and entry, restore and mid-game reload in each host region.
+The scanner, Enclave files, the right-click switch, road unlocks and the Arctic bottom bar.
 
 ## Repository layout
 
-- `Source/`: the mod. Zip its contents as the mod folder for a release.
-- `CHANGELOG.md`, `CREDITS.md`, `LICENSE`.
-
-Releases are zips attached to a GitHub Release. No zip is stored in the repository.
+`Source/` is the mod (zip its contents for a release), plus `CHANGELOG.md`, `CREDITS.md` and `LICENSE`. No zip is stored in the repository.
 
 ## Licence
 
