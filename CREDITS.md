@@ -8,13 +8,13 @@
 
 ## Attribution when you publish a mod
 
-**If you publish a mod that uses this project, credit Panther and link to the [Anno_Session_Regions](https://github.com/Panther-Mughil/Anno_Session_Regions) repository.**
+**If you publish a mod that uses this project, credit Panther and link to the Session Based Regions repository.**
 
 A clear line in your mod description is enough, for example:
 
-> Session menu gate built with [Session Based Regions](https://github.com/Panther-Mughil/Anno_Session_Regions) by Panther.
+> Session menu gate built with Session Based Regions by Panther.
 
-This is a request for credit for Panther. The request is not an extra condition of the MIT license. The license already requires you to keep the copyright notice and license text with copies of the project.
+This is a request for credit. It is not an extra condition of the MIT License. The NOTICE section of `LICENSE` holds the wording.
 
 ## Streets Unified
 

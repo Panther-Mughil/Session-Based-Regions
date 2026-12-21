@@ -19,3 +19,20 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+
+NOTICE
+
+Session Based Regions
+
+If you publish a mod that uses this project, please credit Panther and name the
+project "Session Based Regions" in your mod description. This is a request for
+credit. It is not an extra condition of the MIT License above. The MIT License
+requires you to keep the copyright notice and license text with copies of the
+project.
+
+Anno 1800 is a trademark of Ubisoft. This project is not affiliated with or
+endorsed by Ubisoft. It contains no game assets. Mod files in this repository
+(Mod/) are original work that refer to game assets only by their GUIDs (the
+numbers that name them).
+

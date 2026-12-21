@@ -4,7 +4,7 @@ Anno 1800 builds construction menus from a region. A custom session inherits its
 
 ## Two builds
 
-- **Pre-built (official until 2026-12-20).** A generator computed one hide list per Enclave offline and an emitter wrote it into `Mod/`. The full design is in [reference_pre_runtime.md](reference_pre_runtime.md).
+- **Pre-built (official until 2026-12-20).** A generator computed one hide list per Enclave offline and an emitter wrote it into `Mod/`. The old design is archived under `archive/2026_12_21_docs_trim/docs/`.
 - **Runtime scan (the official design from 2026-12-20).** `scanner.lua` reads the live menu when a save loads and again on a mid-game mod reload, so there are no pre-built hide lists. Each Enclave mod carries its own Enclave file, read as data only. `sbr.lua` keeps the lock, relock and restore logic. The single-script rule is retired, so the scanner is its own script. Streets Unified ships inside `Mod/` as a component.
 
 ## Entry, hiding, restore, snapshot

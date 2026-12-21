@@ -2,11 +2,8 @@
 
 ## Read first
 
-- `docs/step-by-step.md` is the beginner setup walkthrough.
-- `docs/troubleshooting.md` lists the common symptoms and the approaches that do not work.
-- `docs/configuration.md` describes Enclave files and GUID ownership.
 - `docs/how_it_works.md` explains the mechanism.
-- `docs/app.md` explains what became of the desktop app.
+- `docs/enclave_file.md` describes the Enclave file.
 
 ## Ask a question or report a problem
 
