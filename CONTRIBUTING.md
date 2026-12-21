@@ -1,18 +1,17 @@
 # Contributing
 
-Contributions to the public SBR tools, docs, scanner fixtures, and Enclave examples are welcome.
+Contributions to the SBR docs, tests, scanner fixtures and Enclave examples are welcome.
 
-Read `README.md`, `AGENTS.md`, and the relevant page under `docs/` first. Keep each change focused. Do not import from a private SBR checkout at runtime, add personal paths or secrets, or copy third-party mod content without permission.
+Read `README.md`, `AGENTS.md` and the relevant page under `docs/` first. Keep each change focused. Do not add personal paths or secrets, and do not copy third-party mod content without permission.
 
-Run from the repository root:
+Run the tests from `Source/`:
 
 ```sh
-python -m pytest
-python -m compileall -q src app tests
+python3 -I -m unittest discover -s tests
 ```
 
-Set `QT_QPA_PLATFORM=offscreen` for the GUI smoke test. It skips only when PySide6 is missing. Scanner tests use fixtures and never scan an installed mod library.
+Scanner tests use small fixtures and never scan an installed mod library. Add a test for each new validation or output rule. Update `CHANGELOG.md` and the matching page under `docs/` when behaviour changes.
 
-Keep app validation and output handling in `app/core.py`; keep the GUI layer small. Add tests for new fragment fields and validation rules. Update `CHANGELOG.md` and the matching documentation when behavior changes.
+Anything that edits the shipped `Mod/` (XML, Lua, `modinfo.json`) needs the owner's review before it is merged.
 
-Use the project co-author line on commits: `Co-Authored-By: Aveline (AI) <358026186+Panther-Aveline@users.noreply.github.com>`. Do not push, tag, publish, or upload without explicit owner approval.
+Use the project co-author line on commits: `Co-Authored-By: Aveline (AI) <358026186+Panther-Aveline@users.noreply.github.com>`. Do not push, tag, publish or upload without explicit owner approval.

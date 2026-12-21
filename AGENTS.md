@@ -1,19 +1,18 @@
 # Repository guide
 
-This repository contains the public SBR policy generator, menu-only scanner, Enclave examples, and optional desktop app. Read `README.md` and `docs/step-by-step.md` before changing the public interface.
+This repository is the official home of Session Based Regions (SBR): the shared mod (`Mod/`), the pre-built generator tools (`Source/`), the format-1 Enclave file docs and the project history. Read `README.md` and `docs/how_it_works.md` before changing the interface.
 
 ## Architecture
 
-- A consumer submits one full session fragment in `configs/sessions/<mod_id>.json`.
-- `configs/registry.json` holds shared library data, not session descriptors.
-- Region data lives in `configs/regions/`; frozen build-only lists are in `menu_scanner_out/master/`.
-- Gate trigger GUIDs belong to the Enclave's modder and come from that modder's own declared range. The SBR machinery range is reserved for SBR only.
-- Do not import this repository from a private SBR checkout at runtime.
-- The app's file/validation/generation logic belongs in `app/core.py`; keep the PySide6 layer thin.
-- Ornaments are excluded from hide sets. Streets and Settings-Building (1500005200) stay visible.
+- `Mod/` is the mod. `Mod/data/script/sbr.lua` holds the lock, relock and restore logic. The runtime-scan build adds `sbr_always.lua`; the scanner is its own script.
+- The Enclave file is data only. It is never executed.
+- Gate GUIDs belong to the Enclave's modder. SBR's reserved block is for SBR's own machinery only.
+- Locking and unlocking stay in Lua. XML triggers only start a Lua script.
+- Hide sets are build-mode only. Ornaments are never hidden. Streets and Settings-Building (1500005200) stay visible.
+- `Source/` holds the pre-built generator (`scan.py`, `generate.py`, `emit.py`), its configs and tests. `archive/` holds older code; do not import from it.
 
 ## Development
 
-Python 3.10+ is required for the policy generator. The GUI dependency is optional: `python -m pip install '.[app]'`. Run `python -m pytest` from the repository root. The menu scanner tests use fixtures and do not scan a user's full mod library.
+Python 3.10 or newer. From `Source/`: `python3 -I -m unittest discover -s tests`. Tests use fixtures and never scan a full mod library.
 
-Do not commit game data, personal paths, credentials, generated private mods, or third-party mod content. Do not push, tag, release, or upload unless the owner explicitly authorizes publishing. Never use destructive git commands.
+Do not commit game data, personal paths, credentials, generated scanner output (`Source/scan_annomod_out/`, `Source/menu_scanner_out/cache_*`), or third-party mod content. Do not push, tag, release or upload unless the owner authorizes it. Never use destructive git commands. Never rewrite published history.

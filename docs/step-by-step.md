@@ -1,28 +1,16 @@
 # Create an Enclave
 
-An **Enclave** is a custom session inside a host region. It keeps its own buildings and unlock progression while SBR hides the host region's build menu during that session.
+An **Enclave** is a custom session inside a host region. It keeps its own buildings and unlock progression while SBR hides the host's build menu during that session.
 
 ## Before you start
 
-You need a custom session asset, its GUID, a host menu key, and a free GUID band owned by your mod. SBR allocates the Enclave's apply trigger from that band. Do not use SBR's reserved machinery range for your own session.
+You need a custom session asset and its GUID, a host key from [regions.md](regions.md), and a GUID band owned by your mod for the Enclave's categories, buildings and products. You do not need a trigger GUID: SBR owns the one timer trigger.
 
-## Use the app
+## Steps
 
-Install the optional GUI dependency and start the app:
+1. Build your session, region and buildings as normal Anno assets in your own mod, with GUIDs from your own band.
+2. Write the Enclave file (format 1), see [enclave_file.md](enclave_file.md). List each tab, menu entry and other item with its unlock rule.
+3. Make your mod depend on `session_based_regions`.
+4. Test on a fresh save: enter the Enclave, leave it, and enter again. Check that your menu appears inside and the host menu is back outside.
 
-```sh
-python -m pip install '.[app]'
-python -m app.main
-```
-
-Choose a host region, enter your mod and session names, session GUID, script prefix, and your unused GUID band. Add category and building GUIDs, content GUIDs, and threshold rows as `item_guid level_guid count`. Every GUID must be a decimal string; each threshold item must also appear in `content_items`.
-
-Choose an output folder. The app writes your session fragment, validates it with the policy generator, saves `generated/policy.json`, and emits the complete game mod under `Mod/`.
-
-## Use the Marudia example
-
-Click **Load Marudia example** to populate the form from the public example fragment. Then choose a temporary output folder and run **Validate and generate**. Marudia uses the New World menu key `Colony01`; its host region asset is New World region (`5000001`). This is a reference example: replace its mod identity and GUID band before creating your own Enclave.
-
-## After generation
-
-Review the fragment, policy report, and emitted mod. Confirm the host region, item ownership, hide-set size, and that your trigger band does not overlap another mod's assets. Generated output is not proof of in-game behavior. Test a fresh save and a round trip through the Enclave in game.
+The pre-built generator can check an Enclave file offline from `Source/` (`python3 -I generate.py --dry-run`). Generator output is not proof of in-game behaviour.

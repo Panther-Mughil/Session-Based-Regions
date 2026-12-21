@@ -1,23 +1,15 @@
-# Session fragments and GUID ownership
+# Enclave files and GUID ownership
 
-Each consumer contributes one complete JSON object at `configs/sessions/<mod_id>.json`. A fragment declares `mod_id`, `mod_name`, `session_guid`, `session_name`, `region`, `script_prefix`, `guid_range`, and the categories, items, content, and progression owned by that Enclave. Optional fields are listed in `src/generate.py` as `SESSION_FIELDS`; unknown fields are validation errors.
+An Enclave file is one JSON object in format 1: one entry per GUID, each with one unlock rule (`start`, `entry`, population `{tier, count}`, `tier_good`, `own_trigger`), in the sections `tabs`, `menu` and `other`. See [enclave_file.md](enclave_file.md). Other mods add to an Enclave with add-on files, see [addon_file.md](addon_file.md). Old-format files are refused; the converter is `Source/tools/convert_enclave_v0_to_v1.py`.
 
-The base `configs/registry.json` contains the shared menu asset, global keep-visible GUIDs, and SBR's own machinery allocation. It contains no Enclave descriptors. Fragments are merged at build time.
+The pre-built generator reads these files from `Source/configs/enclaves/` and `Source/configs/addons/`. The runtime redesign reads an Enclave file from the Enclave mod's own folder, as data only. The fixed path and shape are still awaiting the owner's confirmation.
 
-## GUID bands
+## GUID ownership
 
-The Enclave modder supplies `guid_range`, a slice of the modder's own band reserved for that Enclave's apply trigger. For example, the Land of Harvests example's apply-trigger band is `2001202006`–`2001202019`; those GUIDs are allocated by the Land of Harvests modder. The SBR machinery band is `2001229960`–`2001229999`, reserved for SBR restore, creative, and settle assets. Do not use it for an Enclave.
+- SBR needs no trigger GUID from an Enclave modder. SBR owns one timer trigger that runs its script for every Enclave.
+- SBR's reserved block `2001229960` to `2001229999` is for SBR's own machinery only. Do not use it for an Enclave.
+- Everything an Enclave adds (categories, buildings, products) uses GUIDs from the Enclave modder's own band.
+- Never give your own asset a vanilla GUID, and never put a vanilla building GUID into your Enclave's lists.
+- Upgrade-only assets are not SBR gates.
 
-The session GUID belongs to the session asset; the trigger band must be unused and must not contain that session GUID. Check GUID ownership in your mod before building. Do not copy example GUIDs into a real mod.
-
-## Ownership fields
-
-- `categories`: Enclave-owned menu tabs.
-- `items`: menu leaves such as buildings.
-- `content_items`: every owned runtime item that SBR may need to hide or restore.
-- `progression_items` and `progression_thresholds`: gated content and its population thresholds.
-- `always_on_entry`: entry baseline items; these must be content and must not overlap progression items.
-- `tier_goods`: goods restored by their own game unlock rules.
-- `keep_unlocked`: host items this Enclave leaves visible.
-
-The generator validates decimal GUIDs, duplicates, field names, threshold rows, subset relationships, region keys, and the declared GUID band.
+Check GUID ownership in your mod before building. Do not copy example GUIDs into a real mod.

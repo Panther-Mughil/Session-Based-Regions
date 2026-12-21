@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Only the latest release is supported. The current version is `0.1.0-beta.8`.
+Only the latest release is supported. The current version is `0.1.0` (in testing).
 
 ## What counts as a security issue
 
@@ -33,4 +33,4 @@ This is a volunteer project. Reports are read as time allows. There is no guaran
 
 ## Scope
 
-The scope covers the Python tools, the optional app, generated game files when the emitter is synced, and the Streets Unified companion in this repository. The Anno 1800 game itself and third-party mods are outside the scope.
+The scope covers the Python tools under `Source/`, the shipped `Mod/` files and the Streets Unified component in this repository. The Anno 1800 game itself and third-party mods are outside the scope.

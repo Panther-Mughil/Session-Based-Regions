@@ -1,11 +1,11 @@
 # Troubleshooting
 
-- **Unknown region:** use one of the keys in `docs/regions.md` exactly.
-- **GUID validation error:** use decimal GUID strings, remove duplicates, and confirm the GUID belongs to your mod or is intentionally referenced.
-- **Progression validation error:** each threshold item must be present in `content_items` and `progression_items`.
-- **GUID band error:** use an unused range from your mod's own allocation. Do not use SBR's reserved machinery band.
-- **Emission failed:** check the app error message and preserve the output path; the app reports failure before moving its staged project into place.
-- **A preview item remains hidden:** preview-only state cannot currently be restored separately from unlock state.
+- **Unknown region:** use one of the keys in [regions.md](regions.md) exactly.
+- **GUID validation error:** use whole-number GUIDs, remove duplicates, and confirm each belongs to your mod or is intentionally referenced.
+- **Old-format Enclave file refused:** convert it with `Source/tools/convert_enclave_v0_to_v1.py`.
+- **A menu entry is greyed out with no icon and a blank tooltip:** a shared product's main factory claim clashes with yours. Set `IsMainFactory` to 0 on your own building and use the shared product only.
+- **A preview item remains hidden:** preview-only state cannot be restored separately from unlock state.
 - **A partner sees a different session:** split co-op across regions is unsupported because unlock state is shared.
+- **Where to look:** the mod loader log and the SBR log in the game's `log` folder.
 
-The menu, snapshot, and re-hide behavior still need in-game testing in each supported host region.
+Menu, snapshot and re-hide behaviour still need in-game testing in each host region.

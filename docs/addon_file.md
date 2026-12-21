@@ -1,3 +1,5 @@
+> Format 1 is the pre-built generator format kept in `Source/configs/`. The runtime redesign reads an Enclave file from the Enclave mod's own folder instead; the format-1 shape is recommended there but still awaiting the owner's confirmation.
+
 # Writing an add-on file
 
 An **add-on file** lets another mod add content to someone else's Enclave

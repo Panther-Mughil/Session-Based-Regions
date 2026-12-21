@@ -2,7 +2,7 @@
 
 ## Author
 
-**Panther** made Anno Session Regions and the Streets Unified companion.
+**Panther** made Session Based Regions (SBR) and the Streets Unified component.
 
 **[Aveline (AI)](https://github.com/Panther-Aveline)** is the AI assistant that helped build the project.
 
@@ -12,13 +12,13 @@
 
 A clear line in your mod description is enough, for example:
 
-> Session menu gate built with [Anno Session Regions](https://github.com/Panther-Mughil/Anno_Session_Regions) by Panther.
+> Session menu gate built with [Session Based Regions](https://github.com/Panther-Mughil/Anno_Session_Regions) by Panther.
 
 This is a request for credit for Panther. The request is not an extra condition of the MIT license. The license already requires you to keep the copyright notice and license text with copies of the project.
 
 ## Streets Unified
 
-Streets Unified is by Panther and is included in `companions/streets_unified` under the same MIT license.
+Streets Unified is by Panther. It ships inside the mod as `Mod/[Component] Streets Unified` under the same MIT license. The earlier standalone copy is kept under `archive/2026_12_21_pre_sbr_import/companions/`.
 
 ## Verification
 

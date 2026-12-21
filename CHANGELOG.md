@@ -4,6 +4,15 @@ All notable changes to this project are listed here. The format follows [Keep a 
 
 ## [Unreleased]
 
+### Changed
+
+- 2026-12-21: this repository is now the one official home of Session Based Regions. The full history of the private SBR project (131 commits, generated scanner output stripped) is merged in, and `Source/`, `Mod/` and `docs/` are the current SBR. The previous public code (`app/`, `configs/`, `Mod/`, `menu_scanner_out/`, `src/`, `tests/`, `presets/`, `packaging/`, `companions/`, `examples/`, `run_app.py`, `pyproject.toml`, `requirements-dev.txt`) is moved, not deleted, to `archive/2026_12_21_pre_sbr_import/`.
+- All documentation rewritten to match the current SBR: Enclave file format 1, add-on files, SBR-owned timer trigger, Streets Unified inside `Mod/`.
+- The desktop Enclave Builder and the pull-request submission flow are retired (see `docs/app.md`).
+- The previous long design document is kept as `docs/reference_pre_runtime.md`.
+
+## [Unreleased, earlier entries]
+
 ### Added
 
 - Synced the finalized XML/Lua emitter, snapshot and re-hide tests, and generated SBR mod with the public tool.
