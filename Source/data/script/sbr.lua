@@ -366,7 +366,7 @@ end
 
 -- Re-assert the always-unlocked set (vanilla roads plus Streets Unified data
 -- only). Used by the host heartbeat, by the SessionEnter callback and by the
--- 1 s guard script (sbr_always.lua, trigger 2001229993), because a
+-- 1 s guard script (sbr_features.lua, trigger 2001229993), because a
 -- third-party SessionEnter lock (AncientShores' Session Lock Controller
 -- (Old World) 2001200902 locks Paved Street 1010035) can land after SBR's
 -- own event pass.
@@ -1058,100 +1058,6 @@ local function marker_remove(path)
     marker_write(path, "invalidated", 0)
 end
 
--- Right-click menu switch: turned off inside an Enclave, restored to the
--- player's own setting on every host path. The remembered original value is
--- stored in a state file so a crash or reload inside an Enclave still
--- restores it when the player next reaches a host session.
-LOG_STATE.rightclick_path = LOG_STATE.state_path("rightclick")
-LOG_STATE.rightclick_read = function()
-    local f = io_open_any(LOG_STATE.rightclick_path, "r")
-    if not f then return nil end
-    local ok, data = pcall(function() return f:read("*a") end)
-    pcall(function() f:close() end)
-    if not (ok and type(data) == "string") then return nil end
-    local v = data:match("^(%d+)")
-    if v == "0" then return false end
-    if v == "1" then return true end
-    return nil
-end
-LOG_STATE.rightclick_write = function(saved, confirm_at)
-    if LOG_STATE.no_write then return end
-    pcall(function()
-        local out = io.open(write_path(LOG_STATE.rightclick_path), "w")
-        if out then
-            out:write(saved and "1\n" or "0\n")
-            if confirm_at then out:write(tostring(confirm_at) .. "\n") end
-            out:close()
-        end
-    end)
-end
-LOG_STATE.rightclick_confirm_at = function()
-    local f = io_open_any(LOG_STATE.rightclick_path, "r")
-    if not f then return nil end
-    local ok, data = pcall(function() return f:read("*a") end)
-    pcall(function() f:close() end)
-    if not (ok and type(data) == "string") then return nil end
-    local ts = data:match("^%d+\r?\n(%d+)")
-    return tonumber(ts)
-end
-LOG_STATE.rightclick_remember = function()
-    local saved = LOG_STATE.rightclick_read()
-    if saved ~= nil then return saved end
-    local ok, v = pcall(function() return ts.Options.GetRightclickMenuEnabled() end)
-    if not ok or v == nil then return nil end
-    saved = (v == true or v == 1)
-    LOG_STATE.rightclick_write(saved, nil)
-    return saved
-end
-LOG_STATE.rightclick_disable = function()
-    local saved = LOG_STATE.rightclick_remember()
-    if saved == nil then return end
-    local ok, cur = pcall(function() return ts.Options.GetRightclickMenuEnabled() end)
-    if ok and (cur == true or cur == 1) then
-        pcall(function() ts.Options.SetRightclickMenuEnabled(false) end)
-    end
-    -- A new Enclave stay starts a fresh restore cycle: drop any earlier
-    -- host confirmation stamp so the next host restore re-verifies the value.
-    if LOG_STATE.rightclick_confirm_at() ~= nil then
-        LOG_STATE.rightclick_write(saved, nil)
-    end
-end
-LOG_STATE.rightclick_forget = function()
-    if LOG_STATE.no_write then return end
-    pcall(function()
-        if marker_exists(LOG_STATE.rightclick_path) then
-            os.remove(write_path(LOG_STATE.rightclick_path))
-        end
-    end)
-end
--- Put the player's remembered setting back and verify it stuck. The option
--- is a profile option: Set(true) can land before the game reloads the option
--- store on a session switch, and an early forget() then left the menu off
--- for good (the next Enclave entry remembered SBR's own false). Retry until
--- the getter agrees with the saved value, then only forget after it has
--- agreed for 5 seconds.
-LOG_STATE.rightclick_restore = function()
-    local saved = LOG_STATE.rightclick_read()
-    if saved == nil then return end
-    local ok, cur = pcall(function() return ts.Options.GetRightclickMenuEnabled() end)
-    if not ok then return end
-    local cur_b = (cur == true or cur == 1)
-    if cur_b ~= saved then
-        pcall(function() ts.Options.SetRightclickMenuEnabled(saved) end)
-        if LOG_STATE.rightclick_confirm_at() ~= nil then
-            LOG_STATE.rightclick_write(saved, nil)
-        end
-        return
-    end
-    local now = marker_now()
-    local conf = LOG_STATE.rightclick_confirm_at()
-    if conf == nil then
-        if now then LOG_STATE.rightclick_write(saved, now) end
-    elseif now and (now - conf) >= 5 then
-        LOG_STATE.rightclick_forget()
-    end
-end
-
 -- -------------------------------------------------------------------- log --
 -- Cursor: one "epoch|ident|session|branch|marker|failed=N" line per distinct
 -- key, so two modules alternating every 2 s do not overwrite each other's
@@ -1556,6 +1462,40 @@ local function session_guid()
     local n = tonumber(active)
     if n then return tostring(n), n end
     return "unknown", nil
+end
+
+-- Read-only state for the side features in sbr_features.lua. sbr.lua is the
+-- only writer; features read these fields and never call lock functions.
+--   session  current session GUID number, or nil when unknown
+--   enclave  current registered Enclave GUID number, else nil
+--   entries  process-lifetime Enclave entry count
+--   exits    process-lifetime Enclave exit count
+LOG_STATE.publish_state = function()
+    local _, sid_num = session_guid()
+    local enclave = nil
+    if sid_num and _G.SBR_RT and _G.SBR_RT.is_session(sid_num) then
+        enclave = sid_num
+    end
+    local prev = _G.SBR_STATE
+    local entries = (type(prev) == "table" and type(prev.entries) == "number")
+        and prev.entries or 0
+    local exits = (type(prev) == "table" and type(prev.exits) == "number")
+        and prev.exits or 0
+    local prev_enclave = type(prev) == "table" and prev.enclave or nil
+    if enclave and not prev_enclave then
+        entries = entries + 1
+    elseif prev_enclave and not enclave then
+        exits = exits + 1
+    end
+    local state = {}
+    rawset(state, "session", sid_num)
+    rawset(state, "enclave", enclave)
+    rawset(state, "entries", entries)
+    rawset(state, "exits", exits)
+    setmetatable(state, { __newindex = function()
+        error("SBR_STATE is read-only", 2)
+    end })
+    _G.SBR_STATE = state
 end
 
 local function via_for(sid_num)
@@ -2451,14 +2391,7 @@ LOG_STATE.thresholds = {
 do
     local function restore_decision_body(via_override)
     LOG_STATE.ledger_stats = { taken = 0, returned = 0 }
-    -- Any host restore path (event or heartbeat) puts the player's own
-    -- right-click menu setting back before the early returns below. Never
-    -- inside a registered Enclave.
-    local _rc_sid = session_guid()
-    local _rc_n = tonumber(_rc_sid)
-    if not (_rc_n and _G.SBR_RT and _G.SBR_RT.is_session(_rc_n)) then
-        LOG_STATE.rightclick_restore()
-    end
+    LOG_STATE.publish_state()
     local ITEMS = _G.SBR_RT and _G.SBR_RT.items()
     if not ITEMS then
         local rsid = session_guid()
@@ -2810,6 +2743,7 @@ local via_path = (via_override == "event") and "event" or "timer"
 -- from outside) or is fresh (loaded directly inside).
 local pulse_new = pulse_new_process()
 local sid, sid_num = session_guid()
+LOG_STATE.publish_state()
 if not sid_num then return end
 
 -- Runtime scan gate: if scan3 has not finished, lock nothing and log it.
@@ -2828,8 +2762,6 @@ local hide_items = _G.SBR_RT.hide(sid_num)
 -- does nothing (restore owns hosts). Inside, relock additionally
 -- requires the entered-token below — never session_guid() alone.
 if not hide_items then
-    -- Host path (heartbeat included): restore the right-click menu setting.
-    LOG_STATE.rightclick_restore()
     local _hg_tok_sess = LOG_STATE.token_read()
     LOG_STATE.token_clear()
     -- Marker housekeeping moved to the host heartbeat: a host pass
@@ -3064,10 +2996,6 @@ if hide_items and not _confirmed then
     })
     return
 end
--- Enclave entry (confirmed): remember the player's right-click menu setting
--- once and switch the menu off while inside the Enclave.
-LOG_STATE.rightclick_disable()
-
 local transfering_tag = "transfering=deferred"
 
 -- SBR-21 + SBR-30 re-hide, BEFORE the marker return: on every apply pass

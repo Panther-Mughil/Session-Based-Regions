@@ -1,0 +1,21 @@
+<ModOps>
+    <!-- Quick-build bar pin defaults: replace each region's residence pin with
+         that region's second street (Paved Street / its Streets Unified road):
+         Moderate Farmer Residence (1010343) -> Paved Street (1010035),
+         Colony01 Jornalero Residence (101254) -> Paved Street (101309),
+         Africa Shepherd Residence (114436) -> Paved Street (119029).
+         Merge is idempotent on an existing node. The Arctic pin removal stays
+         in sbr.xml. -->
+    <ModOp Type="merge" GUID="25000035"
+        Path="/Values/ConstructionMenu/PinButtonRegions/Moderate/PinButtonListLeft/Item[2]/Config/Values/CustomizableButtonConfig">
+        <CustomizableBuilding>1010035</CustomizableBuilding>
+    </ModOp>
+    <ModOp Type="merge" GUID="25000035"
+        Path="/Values/ConstructionMenu/PinButtonRegions/Colony01/PinButtonListLeft/Item[2]/Config/Values/CustomizableButtonConfig">
+        <CustomizableBuilding>101309</CustomizableBuilding>
+    </ModOp>
+    <ModOp Type="merge" GUID="25000035"
+        Path="/Values/ConstructionMenu/PinButtonRegions/Africa/PinButtonListLeft/Item[4]/Config/Values/CustomizableButtonConfig">
+        <CustomizableBuilding>119029</CustomizableBuilding>
+    </ModOp>
+</ModOps>
