@@ -2,7 +2,7 @@
 
 Session Based Regions (SBR) is one shared Anno 1800 mod. Other mods build **Enclaves** on top of it. An Enclave is a session (a separate map you travel to) that a mod makes inside a vanilla region. SBR shows the Enclave's own build menu there and hides the host region's menu.
 
-Mod ID `session_based_regions`, version `0.1.0` (pre-1.0). Streets Unified is built in: all seven streets and the four Streets tabs are unlocked from the start in every region, and the bottom bar shows each region's own roads (the Arctic shows Snow Street only). The right-click menu is off inside an Enclave and back on outside.
+Mod ID `session_based_regions`, version `1.0.0`. Streets Unified is built in: all seven streets and the four Streets tabs are unlocked from the start in every region, and the bottom bar shows each region's own roads (the Arctic shows Snow Street only). The right-click menu is off inside an Enclave and back on outside.
 
 ## Install
 
