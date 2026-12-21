@@ -610,9 +610,8 @@ if (not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD then
             if not OFF_CASEMAP_PATH then return end
             local text = read_all(OFF_CASEMAP_PATH)
             if not text then return end
-            for line in text:gmatch("[^\n]+") do
-                local low, real = line:match("^([^\t]+)\t(.+)$")
-                if low and real then CASEMAP[low] = real end
+            for low, real in text:gmatch("([^\t\n]+)\t([^\n]+)") do
+                CASEMAP[low] = real
             end
         end
         local function physical(p)
@@ -672,6 +671,9 @@ if (not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD then
             s = s:gsub("&lt;", "<"):gsub("&gt;", ">"):gsub("&quot;", '"'):gsub("&apos;", "'"):gsub("&amp;", "&")
             return s
         end
+        local WS_BYTE = { [32] = true, [9] = true, [10] = true, [13] = true, [11] = true, [12] = true }
+        local EMPTY_ATTRS = {}
+        local EMPTY_CHILDREN = {}
         local function parse_start_tag(text, pos)
             local i = pos + 1
             local name = text:match("^([%w_%-%.:]+)", i)
@@ -682,31 +684,40 @@ if (not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD then
             local bad = false
             local n = #text
             while i <= n do
-                local c = text:sub(i, i)
-                if c == ">" then i = i + 1 break
-                elseif c == "/" and text:sub(i + 1, i + 1) == ">" then selfclose = true i = i + 2 break
-                elseif c:match("%s") then i = i + 1
+                local b = text:byte(i)
+                if b == 62 then i = i + 1 break
+                elseif b == 47 and text:byte(i + 1) == 62 then selfclose = true i = i + 2 break
+                elseif WS_BYTE[b] then i = i + 1
                 else
-                    local a = text:match("^([%w_%-%.:]+)", i)
-                    if not a then i = i + 1
+                    local _, ee, an, aq, av = text:find("^([%w_%-%.:]+)%s*=%s*([\"'])(.-)%2", i)
+                    if an then
+                        if av:find("<", 1, true) then bad = true end
+                        if av:find("&", 1, true) then av = decode_entities(av) end
+                        attrs[an] = av
+                        i = ee + 1
                     else
-                        i = i + #a
-                        while text:sub(i, i):match("%s") do i = i + 1 end
-                        if text:sub(i, i) == "=" then
-                            i = i + 1
-                            while text:sub(i, i):match("%s") do i = i + 1 end
-                            local q = text:sub(i, i)
-                            if q == '"' or q == "'" then
-                                local j = text:find(q, i + 1, true)
-                                if not j then bad = true j = n end
-                                local val = text:sub(i + 1, j - 1)
-                                if val:find("<", 1, true) then bad = true end
-                                attrs[a] = decode_entities(val)
-                                i = j + 1
-                            else
-                                local v = text:match("^[^%s>]+", i) or ""
-                                attrs[a] = decode_entities(v)
-                                i = i + #v
+                        local a = text:match("^([%w_%-%.:]+)", i)
+                        if not a then i = i + 1
+                        else
+                            i = i + #a
+                            while WS_BYTE[text:byte(i)] do i = i + 1 end
+                            if text:byte(i) == 61 then
+                                i = i + 1
+                                while WS_BYTE[text:byte(i)] do i = i + 1 end
+                                local qb = text:byte(i)
+                                if qb == 34 or qb == 39 then
+                                    local q = qb == 34 and "\"" or "'"
+                                    local j = text:find(q, i + 1, true)
+                                    if not j then bad = true j = n end
+                                    local val = text:sub(i + 1, j - 1)
+                                    if val:find("<", 1, true) then bad = true end
+                                    attrs[a] = decode_entities(val)
+                                    i = j + 1
+                                else
+                                    local v = text:match("^[^%s>]+", i) or ""
+                                    attrs[a] = decode_entities(v)
+                                    i = i + #v
+                                end
                             end
                         end
                     end
@@ -742,70 +753,119 @@ if (not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD then
             end
             return table.concat(out)
         end
-        local EMPTY_ATTRS = {}
+        local TAG_SPECIAL = "[\"'>]"
+        local DQUOTE = "\""
+        local SQUOTE = "'"
+        local TAG_SIMPLE = "^[^\"'>]*>"
         local function scan_tag_end(text, i)
-            local n = #text
-            local quote = nil
-            local last_non_ws = 0
-            while i <= n do
-                local b = text:byte(i)
-                if quote then
-                    if b == quote then quote = nil end
-                    last_non_ws = b
-                elseif b == 34 or b == 39 then
-                    quote = b
-                    last_non_ws = b
-                elseif b == 62 then
-                    return i + 1, last_non_ws == 47
-                elseif b ~= 32 and b ~= 9 and b ~= 10 and b ~= 13 then
-                    last_non_ws = b
+            local _, k = text:find(TAG_SIMPLE, i)
+            if k then
+                local m = k - 1
+                while m >= i do
+                    local c = text:byte(m)
+                    if not WS_BYTE[c] then return k + 1, c == 47 end
+                    m = m - 1
                 end
-                i = i + 1
+                return k + 1, false
             end
-            return n + 1, false
+            local n = #text
+            while i <= n do
+                local j = text:find(TAG_SPECIAL, i)
+                if not j then return n + 1, false end
+                local b = text:byte(j)
+                if b == 62 then
+                    local k = j - 1
+                    while k >= i do
+                        local c = text:byte(k)
+                        if not WS_BYTE[c] then
+                            return j + 1, c == 47
+                        end
+                        k = k - 1
+                    end
+                    return j + 1, false
+                end
+                local e = text:find(b == 34 and DQUOTE or SQUOTE, j + 1, true)
+                if not e then return n + 1, false end
+                i = e + 1
+            end
         end
         local function skip_element_body(text, i, selfclose, detect_asset)
-            if selfclose then return i, false end
+            if selfclose then return i, false, false end
             local depth = 1
             local n = #text
             local found_asset = false
+            local found_direct = false
             while i <= n do
                 local lt = text:find("<", i, true)
-                if not lt then return n + 1, found_asset end
-                if text:sub(lt, lt + 3) == "<!--" then
-                    local e = text:find("-->", lt + 4, true)
-                    if not e then return n + 1, found_asset end
-                    i = e + 3
-                elseif text:sub(lt, lt + 8) == "<![CDATA[" then
-                    local e = text:find("]]>", lt + 9, true)
-                    if not e then return n + 1, found_asset end
-                    i = e + 3
-                elseif text:sub(lt, lt + 1) == "<?" or text:sub(lt, lt + 1) == "<!" then
+                if not lt then return n + 1, found_asset, found_direct end
+                local b1 = text:byte(lt + 1)
+                if b1 == 33 then
+                    local b2 = text:byte(lt + 2)
+                    if b2 == 45 and text:byte(lt + 3) == 45 then
+                        local e = text:find("-->", lt + 4, true)
+                        if not e then return n + 1, found_asset, found_direct end
+                        i = e + 3
+                    elseif b2 == 91 and text:sub(lt + 2, lt + 8) == "[CDATA[" then
+                        local e = text:find("]]>", lt + 9, true)
+                        if not e then return n + 1, found_asset, found_direct end
+                        i = e + 3
+                    else
+                        local e = text:find(">", lt + 2, true)
+                        if not e then return n + 1, found_asset, found_direct end
+                        i = e + 1
+                    end
+                elseif b1 == 63 then
                     local e = text:find(">", lt + 2, true)
-                    if not e then return n + 1, found_asset end
+                    if not e then return n + 1, found_asset, found_direct end
                     i = e + 1
-                elseif text:byte(lt + 1) == 47 then
+                elseif b1 == 47 then
                     local e = text:find(">", lt + 2, true)
-                    if not e then return n + 1, found_asset end
+                    if not e then return n + 1, found_asset, found_direct end
                     i = e + 1
                     depth = depth - 1
-                    if depth == 0 then return i, found_asset end
+                    if depth == 0 then return i, found_asset, found_direct end
                 else
+                    local _, te = text:find(TAG_SIMPLE, lt + 1)
+                    local ni, selfc
+                    if te then
+                        ni = te + 1
+                        local m = te - 1
+                        selfc = false
+                        while m >= lt + 1 do
+                            local c = text:byte(m)
+                            if not WS_BYTE[c] then selfc = (c == 47) break end
+                            m = m - 1
+                        end
+                    else
+                        ni, selfc = scan_tag_end(text, lt + 1)
+                    end
                     if detect_asset then
-                        local b = text:byte(lt + 1)
-                        if b == 65 or b == 97 then
-                            local seg = text:sub(lt + 1, lt + 8)
-                            if seg:match("^[Aa]ssets?[%s>]") then found_asset = true end
+                        if b1 == 65 or b1 == 97 then
+                            if text:byte(lt + 2) == 115 and text:byte(lt + 3) == 115
+                                    and text:byte(lt + 4) == 101 and text:byte(lt + 5) == 116 then
+                                local c6 = text:byte(lt + 6)
+                                local okend = false
+                                if c6 == 115 then
+                                    local c7 = text:byte(lt + 7)
+                                    okend = c7 == 62 or WS_BYTE[c7] == true
+                                else
+                                    okend = c6 == 62 or WS_BYTE[c6] == true
+                                end
+                                if okend then
+                                    found_asset = true
+                                    if depth == 1 then found_direct = true end
+                                end
+                            end
                         end
                     end
-                    local ni, selfc = scan_tag_end(text, lt + 1)
                     i = ni
                     if not selfc then depth = depth + 1 end
                 end
             end
-            return n + 1, found_asset
+            return n + 1, found_asset, found_direct
         end
-        local function parse_element(text, pos, p_name, p_attrs, p_selfclose, p_i)
+        local function parse_element(text, pos, p_name, p_attrs, p_selfclose, p_i, base_off)
+            local base = base_off or 0
             local start_pos = pos
             local name, attrs, selfclose, i
             if p_name ~= nil then
@@ -813,10 +873,10 @@ if (not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD then
             else
                 name, attrs, selfclose, i = parse_start_tag(text, pos)
             end
-            local root = { name = name or "", attrs = attrs or EMPTY_ATTRS, children = {}, text = "" }
+            local root = { name = name or "", attrs = attrs or EMPTY_ATTRS, children = EMPTY_CHILDREN, text = "" }
             if name and lower(name) == "asset" then
-                root._s = start_pos
-                root._e = i
+                root._s = start_pos + base
+                root._e = i + base
             end
             if selfclose or not name then return root, i end
             local stack_nodes, stack_bufs = { root }, { {} }
@@ -831,43 +891,74 @@ if (not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD then
                     break
                 end
                 if lt > i then frame_buf[#frame_buf + 1] = text:sub(i, lt - 1) end
-                if text:sub(lt, lt + 3) == "<!--" then
-                    local e = text:find("-->", lt + 4, true)
-                    if not e then i = n + 1 break end
-                    i = e + 3
-                elseif text:sub(lt, lt + 8) == "<![CDATA[" then
-                    local e = text:find("]]>", lt + 9, true)
-                    if not e then i = n + 1 break end
-                    frame_buf[#frame_buf + 1] = text:sub(lt + 9, e - 1)
-                    i = e + 3
-                elseif text:sub(lt, lt + 1) == "<?" or text:sub(lt, lt + 1) == "<!" then
+                local b1 = text:byte(lt + 1)
+                if b1 == 33 then
+                    local b2 = text:byte(lt + 2)
+                    if b2 == 45 and text:byte(lt + 3) == 45 then
+                        local e = text:find("-->", lt + 4, true)
+                        if not e then i = n + 1 break end
+                        i = e + 3
+                    elseif b2 == 91 and text:sub(lt + 2, lt + 8) == "[CDATA[" then
+                        local e = text:find("]]>", lt + 9, true)
+                        if not e then i = n + 1 break end
+                        frame_buf[#frame_buf + 1] = text:sub(lt + 9, e - 1)
+                        i = e + 3
+                    else
+                        local e = text:find(">", lt + 2, true)
+                        if not e then i = n + 1 break end
+                        i = e + 1
+                    end
+                elseif b1 == 63 then
                     local e = text:find(">", lt + 2, true)
                     if not e then i = n + 1 break end
                     i = e + 1
-                elseif text:sub(lt, lt + 1) == "</" then
+                elseif b1 == 47 then
                     local e = text:find(">", lt + 2, true)
                     if not e then i = n + 1 break end
                     i = e + 1
                     frame_node.text = table.concat(frame_buf)
-                    if frame_node._s then frame_node._e = i end
+                    if frame_node._s then frame_node._e = i + base end
                     stack_nodes[depth] = nil
                     stack_bufs[depth] = nil
                     depth = depth - 1
                 else
-                    local child_name = text:match("^([%w_%-%.:]+)", lt + 1)
-                    local ni, child_self = scan_tag_end(text, lt + 1)
-                    local child = { name = child_name or "", attrs = EMPTY_ATTRS,
-                        children = {}, text = "" }
-                    if child_name and lower(child_name) == "asset" then
-                        child._s = lt
-                        child._e = ni
-                    end
-                    frame_node.children[#frame_node.children + 1] = child
-                    i = ni
-                    if child_name and not child_self then
-                        depth = depth + 1
-                        stack_nodes[depth] = child
-                        stack_bufs[depth] = {}
+                    local lstart, lend, lname, ltext = text:find(
+                        "^([%w_%-%.:]+)>([^<]*)</%1%s*>", lt + 1)
+                    if lname then
+                        local child = { name = lname, attrs = EMPTY_ATTRS,
+                            children = EMPTY_CHILDREN, text = ltext }
+                        if #lname == 5 and lower(lname) == "asset" then
+                            child._s = lt + base
+                            child._e = lend + 1 + base
+                        end
+                        local fc = frame_node.children
+                        if fc == EMPTY_CHILDREN then
+                            fc = {}
+                            frame_node.children = fc
+                        end
+                        fc[#fc + 1] = child
+                        i = lend + 1
+                    else
+                        local child_name = text:match("^([%w_%-%.:]+)", lt + 1)
+                        local ni, child_self = scan_tag_end(text, lt + 1)
+                        local child = { name = child_name or "", attrs = EMPTY_ATTRS,
+                            children = EMPTY_CHILDREN, text = "" }
+                        if child_name and #child_name == 5 and lower(child_name) == "asset" then
+                            child._s = lt + base
+                            child._e = ni + base
+                        end
+                        local fc = frame_node.children
+                        if fc == EMPTY_CHILDREN then
+                            fc = {}
+                            frame_node.children = fc
+                        end
+                        fc[#fc + 1] = child
+                        i = ni
+                        if child_name and not child_self then
+                            depth = depth + 1
+                            stack_nodes[depth] = child
+                            stack_bufs[depth] = {}
+                        end
                     end
                 end
             end
@@ -877,7 +968,7 @@ if (not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD then
                 stack_bufs[depth] = nil
                 depth = depth - 1
             end
-            if root._s then root._e = i end
+            if root._s then root._e = i + base end
             return root, i
         end
         local preorder_depth = 0
@@ -934,9 +1025,122 @@ if (not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD then
         end
 
         local parse_op_record
+        local build_op_header
         local SEEN_INCLUDES = {}
 
-        local function op_skip_end(text, lt, attrs, selfclose, ni)
+        local function has_asset_tag(body)
+            local p = 1
+            local nb = #body
+            while p <= nb do
+                local a = body:find("<Asset", p, true)
+                local b = body:find("<asset", p, true)
+                local s = a and b and (a < b and a or b) or a or b
+                if not s then return false end
+                local nxt = body:byte(s + 6)
+                if nxt == 62 or nxt == 47 or WS_BYTE[nxt] then return true end
+                if nxt == 115 then
+                    local n2 = body:byte(s + 7)
+                    if n2 == 62 or n2 == 47 or WS_BYTE[n2] then return true end
+                end
+                p = s + 6
+            end
+            return false
+        end
+        local function slice_has_direct_asset(body)
+            local n = #body
+            local lt = body:find("<", 1, true)
+            while lt do
+                local b = body:byte(lt + 1)
+                if b == 33 or b == 63 then
+                    if b == 33 and body:byte(lt + 2) == 45 and body:byte(lt + 3) == 45 then
+                        local e = body:find("-->", lt + 4, true)
+                        if not e then return false end
+                        lt = body:find("<", e + 3, true)
+                    elseif b == 33 and body:byte(lt + 2) == 91 then
+                        local e = body:find("]]>", lt + 9, true)
+                        if not e then return false end
+                        lt = body:find("<", e + 3, true)
+                    else
+                        local e = body:find(">", lt + 2, true)
+                        if not e then return false end
+                        lt = body:find("<", e + 1, true)
+                    end
+                elseif b == 47 then
+                    return false
+                else
+                    local s = lt + 1
+                    local c1 = body:byte(s)
+                    if c1 == 65 or c1 == 97 then
+                        -- Asset / Assets (case as in parse_op_record)
+                        if body:sub(s, s + 4) == "Asset" or body:sub(s, s + 4) == "asset" then
+                            local c6 = body:byte(s + 5)
+                            if c6 == 62 or c6 == 47 or WS_BYTE[c6] then return true end
+                            if c6 == 115 then
+                                local c7 = body:byte(s + 6)
+                                if c7 == 62 or c7 == 47 or WS_BYTE[c7] then return true end
+                            end
+                        end
+                        return false
+                    end
+                    return false
+                end
+            end
+            return false
+        end
+        local function fast_modop_end(text, ni, name, selfclose, want_asset)
+            if selfclose then return ni, false, false end
+            local close = "</" .. name .. ">"
+            local cs = text:find(close, ni, true)
+            if not cs then return nil end
+            local body = text:sub(ni, cs - 1)
+            if body:find("<!", 1, true) or body:find("<?", 1, true) then
+                local pos = 1
+                local nb = body:find("<!", 1, true)
+                local nq = body:find("<?", 1, true)
+                while nb or nq do
+                    local sp, kind
+                    if nb and (not nq or nb < nq) then sp = nb kind = "b"
+                    else sp = nq kind = "q" end
+                    if kind == "b" and body:byte(sp + 2) == 45 and body:byte(sp + 3) == 45 then
+                        local e = body:find("-->", sp + 4, true)
+                        if not e then return nil end
+                        pos = e + 3
+                    elseif kind == "b" and body:byte(sp + 2) == 91 then
+                        local e = body:find("]]>", sp + 9, true)
+                        if not e then return nil end
+                        pos = e + 3
+                    elseif kind == "q" then
+                        local e = body:find("?>", sp + 2, true)
+                        if not e then return nil end
+                        pos = e + 2
+                    else
+                        local e = body:find(">", sp + 2, true)
+                        if not e then return nil end
+                        pos = e + 1
+                    end
+                    if nb and nb < pos then nb = body:find("<!", pos, true) end
+                    if nq and nq < pos then nq = body:find("<?", pos, true) end
+                end
+            end
+            local open = "<" .. name
+            local p = 1
+            local blen = #body
+            local olen = #open
+            while p <= blen do
+                local s = body:find(open, p, true)
+                if not s then break end
+                local nxt = body:byte(s + olen)
+                if nxt == 62 or nxt == 47 or WS_BYTE[nxt] then return nil end
+                p = s + olen
+            end
+            local direct, any_asset = false, false
+            if want_asset then
+                direct = slice_has_direct_asset(body)
+                any_asset = direct or has_asset_tag(body)
+            end
+            return cs + #close, any_asset, direct
+        end
+        local function op_skip_end(text, lt, attrs, selfclose, ni, name, allow_fast)
             local raw_type = attr_get(attrs, "Type")
             local path = attr_get(attrs, "Path") or ""
             if not raw_type or trim(raw_type) == "" then
@@ -947,15 +1151,27 @@ if (not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD then
                 end
             end
             local pl = lower(slash(path))
-            if pl == "" or pl:find("constructionmenu", 1, true)
+            local hint = pl:find("constructionmenu", 1, true)
                     or pl:find("constructioncategory", 1, true)
                     or pl:find("buildinglist", 1, true)
-                    or pl:find("self::buildinglist", 1, true) then
-                return nil
+                    or pl:find("self::buildinglist", 1, true)
+            if hint then return nil, nil, nil, true end
+            local empty_path = pl == ""
+            local fast_end, fast_asset, fast_direct = nil, false, false
+            if allow_fast then
+                fast_end, fast_asset, fast_direct = fast_modop_end(text, ni, name, selfclose, not empty_path)
             end
-            local stop, has_asset = skip_element_body(text, ni, selfclose, true)
-            if has_asset then return nil end
-            return stop
+            if empty_path then
+                if not fast_end then fast_end = skip_element_body(text, ni, selfclose, false) end
+                return nil, fast_end, nil
+            end
+            if fast_end then
+                if fast_asset then return nil, fast_end, fast_direct end
+                return fast_end, fast_end, false
+            end
+            local stop, has_asset, direct_asset = skip_element_body(text, ni, selfclose, true)
+            if has_asset then return nil, stop, direct_asset end
+            return stop, stop, false
         end
         local function parse_program_file(text, file_path, mod, root_path, include_depth)
             local top = { kind = "root", kids = {} }
@@ -963,6 +1179,67 @@ if (not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD then
             local i = 1
             local n = #text
             local bad = false
+            local file_modop_ok = true
+            do
+                local nopen, p = 0, 1
+                local tlen = #text
+                while p <= tlen do
+                    local s = text:find("<ModOp", p, true)
+                    if not s then break end
+                    local nxt = text:byte(s + 6)
+                    if nxt == 62 then
+                        nopen = nopen + 1
+                    elseif WS_BYTE[nxt] then
+                        local gt = text:find(">", s + 6, true) or tlen
+                        local k = gt - 1
+                        while k > s + 5 and WS_BYTE[text:byte(k)] do k = k - 1 end
+                        if text:byte(k) ~= 47 then nopen = nopen + 1 end
+                    end
+                    p = s + 6
+                end
+                local nclose, q = 0, 1
+                while q <= tlen do
+                    local s = text:find("</ModOp>", q, true)
+                    if not s then break end
+                    nclose = nclose + 1 q = s + 8
+                end
+                if nopen ~= nclose or text:find("<!---", 1, true) then file_modop_ok = false end
+            end
+            local file_has_marker = false
+            if text:find("ConstructionCategory", 1, true) or text:find("constructioncategory", 1, true)
+                    or text:lower():find("constructioncategory", 1, true) then
+                file_has_marker = true
+            end
+            local function handle_op(cur, lname, name, attrs, selfclose, ni, lt, skip_to, body_end, direct_asset, eager)
+                if skip_to then return skip_to end
+                local bare = (lname ~= "modop")
+                if selfclose then
+                    local node = { name = name or "", attrs = attrs or EMPTY_ATTRS,
+                        children = {}, text = "" }
+                    if lower(name or "") == "asset" then node._s = lt node._e = ni end
+                    local op = parse_op_record(node, mod, file_path, bare)
+                    if op then cur.kids[#cur.kids + 1] = op end
+                    return ni
+                end
+                if eager then
+                    local node, ni2 = parse_element(text, lt, name, attrs, selfclose, ni)
+                    local op = parse_op_record(node, mod, file_path, bare)
+                    if op then cur.kids[#cur.kids + 1] = op end
+                    return ni2
+                end
+                local end_pos = body_end
+                if not end_pos then
+                    end_pos = skip_element_body(text, ni, false, false)
+                end
+                local hdr = build_op_header(name, attrs, mod, file_path, bare, lt, end_pos, nil)
+                if hdr then
+                    local would_parse = bare or hdr._path_rel or hdr.path_low == "" or direct_asset == true
+                    cur.kids[#cur.kids + 1] = { __lazy = true, header = hdr, name = name, attrs = attrs,
+                        bare = bare, mod = mod, file = file_path, s = lt, e = end_pos, ni = ni,
+                        would_parse = would_parse, cat_file = file_has_marker }
+                end
+                return end_pos
+            end
             if text:sub(1, 3) == "\239\187\191" then i = 4 end
             while i <= n and not bad do
                 local lt = text:find("<", i, true)
@@ -1016,19 +1293,11 @@ if (not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD then
                                 local skip_attr = attr_get(attrs, "Skip")
                                 if lname == "modop" or lname == "asset" or lname == "assets" then
                                     if skip_attr == nil then
-                                        local skip_to = nil
+                                        local skip_to, body_end, direct_asset, eager = nil, nil, nil, false
                                         if lname == "modop" then
-                                            skip_to = op_skip_end(text, lt, attrs, selfclose, ni)
+                                            skip_to, body_end, direct_asset, eager = op_skip_end(text, lt, attrs, selfclose, ni, name, file_modop_ok)
                                         end
-                                        if skip_to then
-                                            i = skip_to
-                                        else
-                                            local bare = (lname ~= "modop")
-                                            local node, ni2 = parse_element(text, lt, name, attrs, selfclose, ni)
-                                            i = ni2
-                                            local op = parse_op_record(node, mod, file_path, bare)
-                                            if op then cur.kids[#cur.kids + 1] = op end
-                                        end
+                                        i = handle_op(cur, lname, name, attrs, selfclose, ni, lt, skip_to, body_end, direct_asset, eager)
                                     elseif not selfclose then
                                         i = skip_element_body(text, ni, false)
                                     end
@@ -1076,19 +1345,11 @@ if (not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD then
                             local skip_attr = attr_get(attrs, "Skip")
                             if lname == "modop" or lname == "asset" or lname == "assets" then
                                 if skip_attr == nil then
-                                    local skip_to = nil
+                                    local skip_to, body_end, direct_asset, eager = nil, nil, nil, false
                                     if lname == "modop" then
-                                        skip_to = op_skip_end(text, lt, attrs, selfclose, ni)
+                                        skip_to, body_end, direct_asset, eager = op_skip_end(text, lt, attrs, selfclose, ni, name, file_modop_ok)
                                     end
-                                    if skip_to then
-                                        i = skip_to
-                                    else
-                                        local bare = (lname ~= "modop")
-                                        local node, ni2 = parse_element(text, lt, name, attrs, selfclose, ni)
-                                        i = ni2
-                                        local op = parse_op_record(node, mod, file_path, bare)
-                                        if op then cur.kids[#cur.kids + 1] = op end
-                                    end
+                                    i = handle_op(cur, lname, name, attrs, selfclose, ni, lt, skip_to, body_end, direct_asset, eager)
                                 elseif not selfclose then
                                     i = skip_element_body(text, ni, false)
                                 end
@@ -1369,15 +1630,16 @@ if (not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD then
             if not ad then ad = {} op.asset_defs = ad end
             ad[#ad + 1] = def
         end
-        parse_op_record = function(node, mod, file_path, bare_asset)
-            local attrs = node.attrs or {}
+        build_op_header = function(node_name, attrs, mod, file_path, bare_asset,
+                start_pos, end_pos, children)
+            attrs = attrs or {}
             local raw_type = attr_get(attrs, "Type")
             local guidattr = attr_get(attrs, "GUID") or ""
             local path = attr_get(attrs, "Path") or ""
             local short_form = false
             local type_norm
             if bare_asset then
-                type_norm = (lower(node.name or "") == "asset") and "asset" or "assets"
+                type_norm = (lower(node_name or "") == "asset") and "asset" or "assets"
             elseif raw_type and trim(raw_type) ~= "" then
                 local t = lower(trim(raw_type))
                 if t == "addafter" then t = "addnextsibling"
@@ -1408,9 +1670,9 @@ if (not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD then
                     or path_low:find("buildinglist", 1, true) ~= nil
                     or path_low:find("self::buildinglist", 1, true) ~= nil
             local any_hint = menu_hint or cat_hint
-            if not bare_asset and path_low ~= "" and not any_hint then
+            if children ~= nil and not bare_asset and path_low ~= "" and not any_hint then
                 local has_asset = false
-                for _, child in ipairs(node.children or {}) do
+                for _, child in ipairs(children) do
                     local n = child.name or ""
                     if n == "Asset" or n == "asset" or n == "Assets" or n == "assets" then
                         has_asset = true
@@ -1435,7 +1697,7 @@ if (not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD then
             local op = {
                 mod_id = mod.mod_id,
                 package_mod = mod.package_mod or mod.mod_id,
-                file = file_path, s = node._s, e = node._e,
+                file = file_path, s = start_pos, e = end_pos,
                 type = type_norm, guids = guids,
                 guid = (#guids == 1 and guids[1] or nil),
                 path = slashed_path, path_low = path_low, short = short_form,
@@ -1445,7 +1707,15 @@ if (not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD then
                 template_attr = tmpl_attr and trim(tmpl_attr) or nil,
                 property_attr = prop_attr and trim(prop_attr) or nil,
                 kids = nil,
+                _path_rel = any_hint,
             }
+            return op
+        end
+        parse_op_record = function(node, mod, file_path, bare_asset)
+            local op = build_op_header(node.name, node.attrs, mod, file_path, bare_asset,
+                node._s, node._e, node.children or {})
+            if not op then return nil end
+            local path_low = op.path_low
             local menu_hint = path_low:find("constructionmenu", 1, true) ~= nil
             for _, g in ipairs(op.guids) do
                 if g == "25000035" then menu_hint = true break end
@@ -1603,35 +1873,51 @@ if (not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD then
         end
         local function strip_jsonc(t)
             if t:sub(1, 3) == "\239\187\191" then t = t:sub(4) end
+            if not t:find("//", 1, true) and not t:find("/*", 1, true) then
+                return t
+            end
             local out = {}
             local i, n = 1, #t
-            local inq = nil
             while i <= n do
-                local c = t:sub(i, i)
-                if inq then
-                    out[#out + 1] = c
-                    if c == "\\" then
-                        out[#out + 1] = t:sub(i + 1, i + 1)
-                        i = i + 2
-                    elseif c == inq then
-                        inq = nil
-                        i = i + 1
+                local j = t:find("[\"'/]", i)
+                if not j then
+                    out[#out + 1] = t:sub(i)
+                    break
+                end
+                if j > i then out[#out + 1] = t:sub(i, j - 1) end
+                local b = t:byte(j)
+                if b == 47 then
+                    local b2 = t:byte(j + 1)
+                    if b2 == 47 then
+                        local e = t:find("\n", j + 2, true)
+                        i = e or (n + 1)
+                    elseif b2 == 42 then
+                        local e = t:find("*/", j + 2, true)
+                        i = e and (e + 2) or (n + 1)
                     else
-                        i = i + 1
+                        out[#out + 1] = "/"
+                        i = j + 1
                     end
-                elseif c == '"' or c == "'" then
-                    inq = c
-                    out[#out + 1] = c
-                    i = i + 1
-                elseif c == "/" and t:sub(i + 1, i + 1) == "/" then
-                    local e = t:find("\n", i + 2, true)
-                    i = e or (n + 1)
-                elseif c == "/" and t:sub(i + 1, i + 1) == "*" then
-                    local e = t:find("*/", i + 2, true)
-                    i = e and (e + 2) or (n + 1)
                 else
-                    out[#out + 1] = c
-                    i = i + 1
+                    local q = b == 34 and "\"" or "'"
+                    local k = t:find(q, j + 1, true)
+                    while k do
+                        local bs = 0
+                        local p = k - 1
+                        while p > j and t:byte(p) == 92 do
+                            bs = bs + 1
+                            p = p - 1
+                        end
+                        if bs % 2 == 0 then break end
+                        k = t:find(q, k + 1, true)
+                    end
+                    if k then
+                        out[#out + 1] = t:sub(j, k)
+                        i = k + 1
+                    else
+                        out[#out + 1] = t:sub(j)
+                        i = n + 1
+                    end
                 end
             end
             return table.concat(out)
@@ -1704,6 +1990,7 @@ if (not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD then
         -- ---------------- collect op programs (include closure per mod) ---
         local mod_programs = {}
         local ops = {}
+        local dropped_cond_ops = {}
         for _, mod in ipairs(mods_list) do
             local root = slash(mod.path)
             local current_file = root .. "/data/config/export/main/asset/assets.xml"
@@ -1727,6 +2014,200 @@ if (not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD then
                     .. " error=" .. skip_msg)
                 scan3_log_error("scanner skipped mod=" .. tostring(mod.mod_id)
                     .. " file=" .. current_file .. " error=" .. skip_msg)
+            end
+        end
+
+        -- ---------------- resolve lazy ops (skip bodies that cannot matter) --
+        do
+            local cand_need = {}
+            local known_cat = {}
+            for _, pair in ipairs(SCAN3.vanilla_categories) do known_cat[pair[1]] = true end
+            local function add_def_cats(op)
+                for _, def in ipairs(op.asset_defs or {}) do
+                    if def.template == "ConstructionCategory" or def.cat_children then
+                        known_cat[def.guid] = true
+                    end
+                end
+            end
+            local function scan_conds(kids)
+                for _, el in ipairs(kids or {}) do
+                    if el.kind == "group" then
+                        local c = el.cond or ""
+                        if c ~= "" then
+                            for g in c:gmatch("@(%d+)") do cand_need[g] = true end
+                            for g in c:gmatch("GUID%s*=%s*['\"]?(%d+)") do cand_need[g] = true end
+                        end
+                        scan_conds(el.kids)
+                    else
+                        if el.__lazy then
+                            local op = el.header
+                            if op.condition and op.condition ~= "" then
+                                for g in op.condition:gmatch("@(%d+)") do cand_need[g] = true end
+                                for g in op.condition:gmatch("GUID%s*=%s*['\"]?(%d+)") do cand_need[g] = true end
+                            end
+                            if op.content_attr and op.content_attr ~= "" then
+                                local g = op.content_attr:match("@(%d+)")
+                                if g then cand_need[g] = true end
+                            end
+                        else
+                            if el.condition and el.condition ~= "" then
+                                for g in el.condition:gmatch("@(%d+)") do cand_need[g] = true end
+                                for g in el.condition:gmatch("GUID%s*=%s*['\"]?(%d+)") do cand_need[g] = true end
+                            end
+                            if el.content_attr and el.content_attr ~= "" then
+                                local g = el.content_attr:match("@(%d+)")
+                                if g then cand_need[g] = true end
+                            end
+                            add_def_cats(el)
+                        end
+                    end
+                end
+            end
+            for _, prog in ipairs(mod_programs) do scan_conds(prog.kids) end
+            local function header_relevant(hdr)
+                if hdr._path_rel then return true end
+                for _, g in ipairs(hdr.guids or {}) do
+                    if g == "25000035" or known_cat[g] or cand_need[g] then return true end
+                end
+                if hdr.guid and (hdr.guid == "25000035" or known_cat[hdr.guid] or cand_need[hdr.guid]) then
+                    return true
+                end
+                local ag = (hdr.path or ""):match("^@(%d+)")
+                if ag and (known_cat[ag] or cand_need[ag]) then return true end
+                local pg = (hdr.path or ""):match("GUID%s*=%s*['\"]?(%d+)")
+                if pg and (known_cat[pg] or cand_need[pg]) then return true end
+                return false
+            end
+            local function has_cat_marker(slice)
+                if slice:find("ConstructionCategory", 1, true) then return true end
+                if slice:find("constructioncategory", 1, true) then return true end
+                return slice:lower():find("constructioncategory", 1, true) ~= nil
+            end
+            local NEEDLE_GUID = "<GUID"
+            local NEEDLE_guid = "<guid"
+            local function guid_token_match(tok)
+                if cand_need[tok] or known_cat[tok] then return true end
+                if tok:byte(1) == 48 then
+                    local t = tok:match("^0*(%d+)$")
+                    if t and (cand_need[t] or known_cat[t]) then return true end
+                end
+                return false
+            end
+            local function body_guid_match(text, from, to)
+                local limit = to and (to - 1) or #text
+                for _, needle in ipairs({ NEEDLE_GUID, NEEDLE_guid }) do
+                    local p = from or 1
+                    while p <= limit do
+                        local s = text:find(needle, p, true)
+                        if not s or s > limit then break end
+                        local _, me, tok = text:find("^%s*>%s*(%d+)", s + 5)
+                        if tok and (not to or me < to) and guid_token_match(tok) then return true end
+                        p = s + 5
+                    end
+                end
+                return false
+            end
+            local function parse_lazy(lz, text)
+                local slice = text:sub(lz.s, lz.e - 1)
+                local node = parse_element(slice, 1, lz.name, lz.attrs, false,
+                    lz.ni - lz.s + 1, lz.s - 1)
+                if not node then return nil end
+                local op = parse_op_record(node, lz.mod, lz.file, lz.bare)
+                if op then add_def_cats(op) end
+                return op
+            end
+            local lazy_by_file = {}
+            local function collect_lazy(kids)
+                for _, el in ipairs(kids or {}) do
+                    if el.kind == "group" then
+                        collect_lazy(el.kids)
+                    elseif el.__lazy then
+                        local f = el.file
+                        local b = lazy_by_file[f]
+                        if not b then b = {} lazy_by_file[f] = b end
+                        b[#b + 1] = el
+                    end
+                end
+            end
+            for _, prog in ipairs(mod_programs) do collect_lazy(prog.kids) end
+            local resolved = {}
+            local files = {}
+            for f in pairs(lazy_by_file) do files[#files + 1] = f end
+            table.sort(files)
+            -- Phase A: parse only ops that may define a ConstructionCategory,
+            -- so known_cat is complete before any relevance decision.
+            for _, f in ipairs(files) do
+                local list = lazy_by_file[f]
+                if list and list[1] and list[1].cat_file then
+                    local text = open_read(f)
+                    if text then
+                        for _, lz in ipairs(list) do
+                            if resolved[lz] == nil then
+                                local slice = text:sub(lz.s, lz.e - 1)
+                                if has_cat_marker(slice) then
+                                    local op = parse_lazy(lz, text)
+                                    resolved[lz] = op or false
+                                end
+                            end
+                        end
+                    end
+                end
+            end
+            -- Phase B: parse ops whose header or a def GUID can matter; drop the rest.
+            for _, f in ipairs(files) do
+                local list = lazy_by_file[f]
+                local any = false
+                if list then
+                    for _, lz in ipairs(list) do
+                        if resolved[lz] == nil then any = true break end
+                    end
+                end
+                if any then
+                    local text = open_read(f)
+                    if text then
+                        for _, lz in ipairs(list) do
+                            if resolved[lz] == nil then
+                                local parsed = false
+                                local op = nil
+                                if header_relevant(lz.header) then
+                                    op = parse_lazy(lz, text)
+                                    resolved[lz] = op or false
+                                    parsed = true
+                                else
+                                    if body_guid_match(text, lz.s, lz.e) then
+                                        op = parse_lazy(lz, text)
+                                        resolved[lz] = op or false
+                                        parsed = true
+                                    end
+                                end
+                                if not parsed then
+                                    resolved[lz] = false
+                                    if lz.would_parse then
+                                        dropped_cond_ops[#dropped_cond_ops + 1] = lz.header
+                                    end
+                                end
+                            end
+                        end
+                    end
+                end
+            end
+            local function apply_lazy(kids)
+                local out = {}
+                for _, el in ipairs(kids or {}) do
+                    if el.kind == "group" then
+                        el.kids = apply_lazy(el.kids)
+                        out[#out + 1] = el
+                    elseif el.__lazy then
+                        local op = resolved[el]
+                        if op then out[#out + 1] = op end
+                    else
+                        out[#out + 1] = el
+                    end
+                end
+                return out
+            end
+            for _, prog in ipairs(mod_programs) do
+                prog.kids = apply_lazy(prog.kids)
             end
         end
 
@@ -2484,32 +2965,53 @@ if (not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD then
         state.created["25000035"] = "ConstructionMenu"
         state.templates["25000035"] = "ConstructionMenu"
 
+        local STRUCT_PAT = "['\"()%[%]]"
+        local function is_word_byte(b)
+            return (b >= 48 and b <= 57) or (b >= 65 and b <= 90) or (b >= 97 and b <= 122)
+                or b == 95 or b == 45 or b == 46
+        end
         local function split_top_kw(s, kw)
             local out = {}
             local start = 1
             local depth = 0
             local quote = nil
-            local i = 1
+            local pos = 1
             local n = #s
             local klen = #kw
-            while i <= n do
-                local c = s:sub(i, i)
-                if quote then
-                    if c == quote then quote = nil end
-                elseif c == "'" or c == '"' then
-                    quote = c
-                elseif c == "(" or c == "[" then
-                    depth = depth + 1
-                elseif c == ")" or c == "]" then
-                    depth = depth - 1
-                elseif depth == 0 and s:sub(i, i + klen - 1) == kw
-                        and (i == 1 or not s:sub(i - 1, i - 1):match("[%w_%-%.]"))
-                        and (i + klen > n or not s:sub(i + klen, i + klen):match("[%w_%-%.]")) then
-                    out[#out + 1] = trim(s:sub(start, i - 1))
-                    start = i + klen
-                    i = i + klen
+            local kpos = s:find(kw, 1, true) or false
+            if not kpos then return out end
+            while pos <= n do
+                if kpos and kpos < pos then kpos = s:find(kw, pos, true) or false end
+                local st = s:find(STRUCT_PAT, pos)
+                if not st and not kpos then break end
+                if st and (not kpos or st < kpos) then
+                    local b = s:byte(st)
+                    if quote then
+                        if b == quote then quote = nil end
+                    elseif b == 39 or b == 34 then
+                        quote = b
+                    elseif b == 40 or b == 91 then
+                        depth = depth + 1
+                    elseif b == 41 or b == 93 then
+                        depth = depth - 1
+                    end
+                    pos = st + 1
+                elseif quote then
+                    pos = kpos + 1
+                elseif depth ~= 0 then
+                    pos = kpos + 1
+                else
+                    local okb = kpos == 1 or not is_word_byte(s:byte(kpos - 1))
+                    local epos = kpos + klen
+                    local oka = epos > n or not is_word_byte(s:byte(epos))
+                    if okb and oka then
+                        out[#out + 1] = trim(s:sub(start, kpos - 1))
+                        start = epos
+                        pos = epos
+                    else
+                        pos = kpos + 1
+                    end
                 end
-                i = i + 1
             end
             if #out > 0 then out[#out + 1] = trim(s:sub(start)) end
             return out
@@ -2517,18 +3019,26 @@ if (not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD then
         local function strip_outer_parens(s)
             s = trim(s)
             while s:byte(1) == 40 do
-                local depth, quote, match_end = 0, nil, nil
-                for i = 1, #s do
-                    local c = s:sub(i, i)
-                    if quote then
-                        if c == quote then quote = nil end
-                    elseif c == "'" or c == '"' then
-                        quote = c
-                    elseif c == "(" then
+                local depth, match_end = 0, nil
+                local i = 1
+                local n = #s
+                while i <= n do
+                    local b = s:byte(i)
+                    if b == 39 or b == 34 then
+                        local e = s:find(b == 39 and "'" or "\"", i + 1, true)
+                        if not e then break end
+                        i = e + 1
+                    elseif b == 40 then
                         depth = depth + 1
-                    elseif c == ")" then
+                        i = i + 1
+                    elseif b == 41 then
                         depth = depth - 1
                         if depth == 0 then match_end = i break end
+                        i = i + 1
+                    else
+                        local j = s:find("[\"'()]", i)
+                        if not j then break end
+                        i = j
                     end
                 end
                 if match_end == #s then s = trim(s:sub(2, -2)) else break end
@@ -2550,29 +3060,38 @@ if (not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD then
             end
             return inner
         end
+        local CMP_SPECIAL = "[\"'%(%)%[%]!<>=]"
         local function find_cmp(s)
-            local depth, quote = 0, nil
+            local depth = 0
             local i = 1
             local n = #s
             while i <= n do
-                local c = s:sub(i, i)
-                if quote then
-                    if c == quote then quote = nil end
-                elseif c == "'" or c == '"' then
-                    quote = c
-                elseif c == "(" or c == "[" then
+                local b = s:byte(i)
+                if b == 39 or b == 34 then
+                    local e = s:find(b == 39 and "'" or "\"", i + 1, true)
+                    if not e then return nil end
+                    i = e + 1
+                elseif b == 40 or b == 91 then
                     depth = depth + 1
-                elseif c == ")" or c == "]" then
+                    i = i + 1
+                elseif b == 41 or b == 93 then
                     depth = depth - 1
-                elseif depth == 0 then
-                    local two = s:sub(i, i + 1)
-                    if two == "!=" or two == "<=" or two == ">=" then
-                        return two, s:sub(1, i - 1), s:sub(i + 2)
+                    i = i + 1
+                elseif depth == 0 and (b == 61 or b == 60 or b == 62 or b == 33) then
+                    local c2 = s:byte(i + 1)
+                    if (b == 33 and c2 == 61) or (b == 60 and c2 == 61) or (b == 62 and c2 == 61) then
+                        return s:sub(i, i + 1), s:sub(1, i - 1), s:sub(i + 2)
                     end
-                    if c == "=" then return "=", s:sub(1, i - 1), s:sub(i + 1) end
-                    if c == "<" or c == ">" then return c, s:sub(1, i - 1), s:sub(i + 1) end
+                    if b == 61 then return "=", s:sub(1, i - 1), s:sub(i + 1) end
+                    if b == 60 or b == 62 then
+                        return s:sub(i, i), s:sub(1, i - 1), s:sub(i + 1)
+                    end
+                    i = i + 1
+                else
+                    local j = s:find(CMP_SPECIAL, i + 1)
+                    if not j then return nil end
+                    i = j
                 end
-                i = i + 1
             end
             return nil
         end
@@ -4128,6 +4647,17 @@ if (not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD then
                     end
                 end
             end)
+        end
+        for _, op in ipairs(dropped_cond_ops) do
+            if op.condition and op.condition ~= "" then
+                for g in op.condition:gmatch("@(%d+)") do cand_need[g] = true end
+                for g in op.condition:gmatch("GUID%s*=%s*['\"]?(%d+)") do cand_need[g] = true end
+                for g in op.condition:gmatch("@(%d+)/") do state.need_tree[g] = true end
+            end
+            if op.content_attr and op.content_attr ~= "" then
+                local g = op.content_attr:match("@(%d+)")
+                if g then cand_need[g] = true end
+            end
         end
         do
             local function scan_conds(kids)
