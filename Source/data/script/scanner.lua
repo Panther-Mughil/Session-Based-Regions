@@ -544,7 +544,8 @@ if (not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD then
         end
         local function trim(s)
             if type(s) ~= "string" then return "" end
-            return (s:gsub("^%s+", ""):gsub("%s+$", ""))
+            local r = s:match("^%s*(.-)%s*$")
+            return r or ""
         end
         local function as_digits(v)
             if type(v) ~= "string" then v = tostring(v) end
@@ -589,7 +590,15 @@ if (not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD then
             if i == 1 then return "/" end
             return p:sub(1, i - 1)
         end
-        local function lower(s) return (s:gsub("%u", string.lower)) end
+        local LOWER_CACHE = {}
+        local function lower(s)
+            local v = LOWER_CACHE[s]
+            if v == nil then
+                v = s:gsub("%u", string.lower)
+                if #s <= 64 then LOWER_CACHE[s] = v end
+            end
+            return v
+        end
 
         -- Offline harness path mapping (unset in game: paths open as written).
         local OFF_GAME = os.getenv("SBR_SCAN3_GAME_ROOT")
@@ -730,9 +739,82 @@ if (not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD then
             end
             return table.concat(out)
         end
-        local function parse_element(text, pos)
-            local name, attrs, selfclose, i = parse_start_tag(text, pos)
-            local root = { name = name or "", attrs = attrs or {}, children = {}, text = "" }
+        local EMPTY_ATTRS = {}
+        local function scan_tag_end(text, i)
+            local n = #text
+            local quote = nil
+            local last_non_ws = 0
+            while i <= n do
+                local b = text:byte(i)
+                if quote then
+                    if b == quote then quote = nil end
+                    last_non_ws = b
+                elseif b == 34 or b == 39 then
+                    quote = b
+                    last_non_ws = b
+                elseif b == 62 then
+                    return i + 1, last_non_ws == 47
+                elseif b ~= 32 and b ~= 9 and b ~= 10 and b ~= 13 then
+                    last_non_ws = b
+                end
+                i = i + 1
+            end
+            return n + 1, false
+        end
+        local function skip_element_body(text, i, selfclose, detect_asset)
+            if selfclose then return i, false end
+            local depth = 1
+            local n = #text
+            local found_asset = false
+            while i <= n do
+                local lt = text:find("<", i, true)
+                if not lt then return n + 1, found_asset end
+                if text:sub(lt, lt + 3) == "<!--" then
+                    local e = text:find("-->", lt + 4, true)
+                    if not e then return n + 1, found_asset end
+                    i = e + 3
+                elseif text:sub(lt, lt + 8) == "<![CDATA[" then
+                    local e = text:find("]]>", lt + 9, true)
+                    if not e then return n + 1, found_asset end
+                    i = e + 3
+                elseif text:sub(lt, lt + 1) == "<?" or text:sub(lt, lt + 1) == "<!" then
+                    local e = text:find(">", lt + 2, true)
+                    if not e then return n + 1, found_asset end
+                    i = e + 1
+                elseif text:byte(lt + 1) == 47 then
+                    local e = text:find(">", lt + 2, true)
+                    if not e then return n + 1, found_asset end
+                    i = e + 1
+                    depth = depth - 1
+                    if depth == 0 then return i, found_asset end
+                else
+                    if detect_asset then
+                        local b = text:byte(lt + 1)
+                        if b == 65 or b == 97 then
+                            local seg = text:sub(lt + 1, lt + 8)
+                            if seg:match("^[Aa]ssets?[%s>]") then found_asset = true end
+                        end
+                    end
+                    local ni, selfc = scan_tag_end(text, lt + 1)
+                    i = ni
+                    if not selfc then depth = depth + 1 end
+                end
+            end
+            return n + 1, found_asset
+        end
+        local function parse_element(text, pos, p_name, p_attrs, p_selfclose, p_i)
+            local start_pos = pos
+            local name, attrs, selfclose, i
+            if p_name ~= nil then
+                name, attrs, selfclose, i = p_name, p_attrs, p_selfclose, p_i
+            else
+                name, attrs, selfclose, i = parse_start_tag(text, pos)
+            end
+            local root = { name = name or "", attrs = attrs or EMPTY_ATTRS, children = {}, text = "" }
+            if name and lower(name) == "asset" then
+                root._s = start_pos
+                root._e = i
+            end
             if selfclose or not name then return root, i end
             local stack_nodes, stack_bufs = { root }, { {} }
             local depth = 1
@@ -764,13 +846,19 @@ if (not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD then
                     if not e then i = n + 1 break end
                     i = e + 1
                     frame_node.text = table.concat(frame_buf)
+                    if frame_node._s then frame_node._e = i end
                     stack_nodes[depth] = nil
                     stack_bufs[depth] = nil
                     depth = depth - 1
                 else
-                    local child_name, child_attrs, child_self, ni = parse_start_tag(text, lt)
-                    local child = { name = child_name or "", attrs = child_attrs or {},
+                    local child_name = text:match("^([%w_%-%.:]+)", lt + 1)
+                    local ni, child_self = scan_tag_end(text, lt + 1)
+                    local child = { name = child_name or "", attrs = EMPTY_ATTRS,
                         children = {}, text = "" }
+                    if child_name and lower(child_name) == "asset" then
+                        child._s = lt
+                        child._e = ni
+                    end
                     frame_node.children[#frame_node.children + 1] = child
                     i = ni
                     if child_name and not child_self then
@@ -786,6 +874,7 @@ if (not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD then
                 stack_bufs[depth] = nil
                 depth = depth - 1
             end
+            if root._s then root._e = i end
             return root, i
         end
         local preorder_depth = 0
@@ -822,9 +911,52 @@ if (not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD then
             end
             return nil
         end
-        local function scan_xml(text)
-            local ops = {}
-            local includes = {}
+        local function attr_get(attrs, name)
+            if not attrs then return nil end
+            local v = attrs[name]
+            if v ~= nil then return v end
+            return attrs[lower(name)]
+        end
+        local function find_child_ci(node, name)
+            local nl = lower(name)
+            for _, c in ipairs(node.children or {}) do
+                if c.name == name or lower(c.name or "") == nl then return c end
+            end
+            return nil
+        end
+        local function child_text_ci(node, name)
+            local c = find_child_ci(node, name)
+            if c then return trim(c.text or "") end
+            return ""
+        end
+
+        local parse_op_record
+        local SEEN_INCLUDES = {}
+
+        local function op_skip_end(text, lt, attrs, selfclose, ni)
+            local raw_type = attr_get(attrs, "Type")
+            local path = attr_get(attrs, "Path") or ""
+            if not raw_type or trim(raw_type) == "" then
+                local SH = { "Add", "Append", "Prepend", "Remove", "Replace", "Merge" }
+                for _, nm in ipairs(SH) do
+                    local v = attr_get(attrs, nm)
+                    if v ~= nil then path = v break end
+                end
+            end
+            local pl = lower(slash(path))
+            if pl == "" or pl:find("constructionmenu", 1, true)
+                    or pl:find("constructioncategory", 1, true)
+                    or pl:find("buildinglist", 1, true)
+                    or pl:find("self::buildinglist", 1, true) then
+                return nil
+            end
+            local stop, has_asset = skip_element_body(text, ni, selfclose, true)
+            if has_asset then return nil end
+            return stop
+        end
+        local function parse_program_file(text, file_path, mod, root_path, include_depth)
+            local top = { kind = "root", kids = {} }
+            local stack = { top }
             local i = 1
             local n = #text
             if text:sub(1, 3) == "\239\187\191" then i = 4 end
@@ -843,24 +975,150 @@ if (not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD then
                     local e = text:find(">", lt + 2, true)
                     if not e then break end
                     i = e + 1
+                elseif text:sub(lt, lt + 1) == "</" then
+                    local e = text:find(">", lt + 2, true) or n
+                    local cname = lower(trim(text:sub(lt + 2, e - 1)))
+                    i = e + 1
+                    while #stack > 1 do
+                        local g = stack[#stack]
+                        stack[#stack] = nil
+                        if g.tag == cname then break end
+                    end
                 else
-                    local name = text:match("^<([%w_%-%.:]+)", lt)
+                    local name, attrs, selfclose, ni = parse_start_tag(text, lt)
                     if not name then
                         i = lt + 1
-                    elseif name == "ModOp" then
-                        local node, ni = parse_element(text, lt)
-                        ops[#ops + 1] = node
-                        i = ni
                     else
-                        local _, attrs, _, ni = parse_start_tag(text, lt)
-                        if name == "Include" and attrs and attrs.File then
-                            includes[#includes + 1] = attrs.File
-                        end
+                        local lname = lower(name)
                         i = ni
+                        local cur = stack[#stack]
+                        if cur.kind == "ignore" then
+                            if not selfclose then
+                                i = skip_element_body(text, ni, false)
+                            end
+                        elseif cur.kind == "root" then
+                            if lname == "modops" then
+                                if not selfclose then
+                                    stack[#stack + 1] = { kind = "root", tag = lname, kids = cur.kids }
+                                end
+                            elseif lname == "modop" or lname == "asset" or lname == "assets"
+                                    or lname == "group" or lname == "include" then
+                                -- root element is itself an operation wrapper: reuse the group handling below
+                                cur = { kind = "group", kids = cur.kids }
+                                -- fall through with cur as group context
+                                local skip_attr = attr_get(attrs, "Skip")
+                                if lname == "modop" or lname == "asset" or lname == "assets" then
+                                    if skip_attr == nil then
+                                        local skip_to = nil
+                                        if lname == "modop" then
+                                            skip_to = op_skip_end(text, lt, attrs, selfclose, ni)
+                                        end
+                                        if skip_to then
+                                            i = skip_to
+                                        else
+                                            local bare = (lname ~= "modop")
+                                            local node, ni2 = parse_element(text, lt, name, attrs, selfclose, ni)
+                                            i = ni2
+                                            local op = parse_op_record(node, mod, file_path, bare)
+                                            if op then cur.kids[#cur.kids + 1] = op end
+                                        end
+                                    elseif not selfclose then
+                                        i = skip_element_body(text, ni, false)
+                                    end
+                                elseif lname == "group" then
+                                    if skip_attr ~= nil then
+                                        if not selfclose then i = skip_element_body(text, ni, false) end
+                                    else
+                                        local g = { kind = "group", tag = "group", cond = attr_get(attrs, "Condition"),
+                                            maxrepeat = attr_get(attrs, "MaxRepeat"), kids = {}, file = file_path }
+                                        cur.kids[#cur.kids + 1] = g
+                                        if not selfclose then stack[#stack + 1] = g end
+                                    end
+                                else
+                                    if skip_attr == nil then
+                                        local file = attr_get(attrs, "File") or ""
+                                        local g = { kind = "group", tag = "include", cond = attr_get(attrs, "Condition"),
+                                            kids = {}, file = file_path, include_file = file }
+                                        local fpath = slash(file)
+                                        local target
+                                        if fpath:sub(1, 1) == "/" then target = root_path .. fpath
+                                        else target = dirname(file_path) .. "/" .. fpath end
+                                        target = collapse(target)
+                                        local ikey = lower(target)
+                                        if not SEEN_INCLUDES[ikey] then
+                                            SEEN_INCLUDES[ikey] = true
+                                            local t = open_read(target)
+                                            if t and #t > 0 and include_depth < 100 then
+                                                g.kids = parse_program_file(t, target, mod, root_path, include_depth + 1)
+                                            end
+                                        end
+                                        cur.kids[#cur.kids + 1] = g
+                                    end
+                                end
+                            elseif not selfclose then
+                                i = skip_element_body(text, ni, false)
+                            end
+                        else
+                            -- inside a group / include frame
+                            local skip_attr = attr_get(attrs, "Skip")
+                            if lname == "modop" or lname == "asset" or lname == "assets" then
+                                if skip_attr == nil then
+                                    local skip_to = nil
+                                    if lname == "modop" then
+                                        skip_to = op_skip_end(text, lt, attrs, selfclose, ni)
+                                    end
+                                    if skip_to then
+                                        i = skip_to
+                                    else
+                                        local bare = (lname ~= "modop")
+                                        local node, ni2 = parse_element(text, lt, name, attrs, selfclose, ni)
+                                        i = ni2
+                                        local op = parse_op_record(node, mod, file_path, bare)
+                                        if op then cur.kids[#cur.kids + 1] = op end
+                                    end
+                                elseif not selfclose then
+                                    i = skip_element_body(text, ni, false)
+                                end
+                            elseif lname == "group" then
+                                if skip_attr ~= nil then
+                                    if not selfclose then i = skip_element_body(text, ni, false) end
+                                else
+                                    local g = { kind = "group", tag = "group", cond = attr_get(attrs, "Condition"),
+                                        maxrepeat = attr_get(attrs, "MaxRepeat"), kids = {}, file = file_path }
+                                    cur.kids[#cur.kids + 1] = g
+                                    if not selfclose then stack[#stack + 1] = g end
+                                end
+                            elseif lname == "include" then
+                                if skip_attr ~= nil then
+                                    if not selfclose then stack[#stack + 1] = { kind = "ignore", tag = lname } end
+                                else
+                                    local file = attr_get(attrs, "File") or ""
+                                    local g = { kind = "group", tag = "include", cond = attr_get(attrs, "Condition"),
+                                        kids = {}, file = file_path, include_file = file }
+                                    local fpath = slash(file)
+                                    local target
+                                    if fpath:sub(1, 1) == "/" then target = root_path .. fpath
+                                    else target = dirname(file_path) .. "/" .. fpath end
+                                    target = collapse(target)
+                                    local ikey = lower(target)
+                                    if not SEEN_INCLUDES[ikey] then
+                                        SEEN_INCLUDES[ikey] = true
+                                        local t = open_read(target)
+                                        if t and #t > 0 and include_depth < 100 then
+                                            g.kids = parse_program_file(t, target, mod, root_path, include_depth + 1)
+                                        end
+                                    end
+                                    cur.kids[#cur.kids + 1] = g
+                                    if not selfclose then stack[#stack + 1] = { kind = "ignore", tag = lname } end
+                                end
+                            elseif not selfclose then
+                                stack[#stack + 1] = { kind = "ignore", tag = lname }
+                            end
+                        end
                     end
                 end
             end
-            return ops, includes
+            return top.kids
         end
 
         -- ---------------- patterns used by scan.py ------------------------
@@ -978,111 +1236,294 @@ if (not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD then
         end
 
         -- ---------------- XML op parse -----------------------------------
-        local ADD_TYPES = { add = true, addnextsibling = true, addprevsibling = true, insert = true, merge = true }
+        local ADD_TYPES = { add = true, addnextsibling = true, addprevsibling = true, assets = true, asset = true, merge = true }
         local REPLACE_TYPES = { replace = true }
         local REMOVE_TYPES = { remove = true }
         local function is_menu_write(t) return ADD_TYPES[t] or REPLACE_TYPES[t] end
 
-        local function parse_op(node, mod, file_path)
+        local function slim_node(n)
+            local kids = {}
+            for _, c in ipairs(n.children or {}) do
+                kids[#kids + 1] = slim_node(c)
+            end
+            return { name = n.name or "", lname = lower(n.name or ""),
+                text = trim(n.text or ""), kids = kids }
+        end
+        local function parse_category_children(anode)
+            local vals = find_child_ci(anode, "Values")
+            local cc = vals and find_child_ci(vals, "ConstructionCategory")
+            local bl = cc and find_child_ci(cc, "BuildingList")
+            local out = {}
+            if bl then
+                for _, it in ipairs(bl.children or {}) do
+                    local l = lower(it.name or "")
+                    if l == "item" then
+                        local b = find_child_ci(it, "Building")
+                        if b then
+                            local v = as_digits(b.text)
+                            if v then out[#out + 1] = v end
+                        end
+                    elseif l == "building" then
+                        local v = as_digits(it.text)
+                        if v then out[#out + 1] = v end
+                    end
+                end
+            end
+            return out
+        end
+        local function extract_item_record(child)
+            local rec = { building = nil, category = nil, fields = {} }
+            local cl = lower(child.name or "")
+            if cl == "building" then
+                local v = as_digits(child.text)
+                if v then rec.building = v end
+            elseif cl == "category" then
+                local v = as_digits(child.text)
+                if v then rec.category = v end
+            elseif cl == "item" then
+                for _, g in ipairs(child.children or {}) do
+                    local gl = lower(g.name or "")
+                    if gl == "building" then
+                        local v = as_digits(g.text)
+                        if v then rec.building = v end
+                    elseif gl == "category" then
+                        local v = as_digits(g.text)
+                        if v then rec.category = v end
+                    else
+                        local t = trim(g.text or "")
+                        rec.fields[gl] = (t ~= "") and t or "1"
+                    end
+                end
+            end
+            return rec
+        end
+        local function collect_content_items(children)
+            local items = {}
+            local wrapper = nil
+            for _, ch in ipairs(children or {}) do
+                local l = lower(ch.name or "")
+                if l == "buildinglist" or l == "categories" or l == "constructioncategory" then
+                    wrapper = wrapper or l
+                    local sub = collect_content_items(ch.children)
+                    for _, it in ipairs(sub) do items[#items + 1] = it end
+                elseif l == "item" or l == "building" or l == "category" then
+                    local r = extract_item_record(ch)
+                    if r.building or r.category or next(r.fields) then
+                        items[#items + 1] = r
+                    end
+                end
+            end
+            return items, wrapper
+        end
+        local function add_asset_def(op, anode, file_path)
+            local tmpl, base, vals = "", "", nil
+            for _, c in ipairs(anode.children or {}) do
+                local n = c.name or ""
+                if n == "Template" or n == "template" or n == "TEMPLATE" then
+                    tmpl = trim(c.text or "")
+                elseif n == "BaseAssetGUID" or n == "baseassetguid" then
+                    base = trim(c.text or "")
+                elseif n == "Values" or n == "values" then
+                    vals = c
+                end
+            end
+            if not vals then return end
+            local std = nil
+            for _, c in ipairs(vals.children or {}) do
+                local n = c.name or ""
+                if n == "Standard" or n == "standard" then std = c break end
+            end
+            if not std then return end
+            local g = nil
+            for _, c in ipairs(std.children or {}) do
+                local n = c.name or ""
+                if n == "GUID" or n == "guid" then g = as_digits(c.text) break end
+            end
+            if not g then return end
+            local def = { guid = g, template = tmpl, base_guid = base,
+                file = file_path, s = anode._s, e = anode._e }
+            if tmpl == "ConstructionCategory"
+                    or (tmpl == "" and find_child_ci(vals, "ConstructionCategory")) then
+                def.cat_children = parse_category_children(anode)
+            end
+            local ad = op.asset_defs
+            if not ad then ad = {} op.asset_defs = ad end
+            ad[#ad + 1] = def
+        end
+        parse_op_record = function(node, mod, file_path, bare_asset)
             local attrs = node.attrs or {}
+            local raw_type = attr_get(attrs, "Type")
+            local guidattr = attr_get(attrs, "GUID") or ""
+            local path = attr_get(attrs, "Path") or ""
+            local short_form = false
+            local type_norm
+            if bare_asset then
+                type_norm = (lower(node.name or "") == "asset") and "asset" or "assets"
+            elseif raw_type and trim(raw_type) ~= "" then
+                local t = lower(trim(raw_type))
+                if t == "addafter" then t = "addnextsibling"
+                elseif t == "addbefore" then t = "addprevsibling" end
+                if t == "add" or t == "assets" or t == "addnextsibling" or t == "addprevsibling"
+                        or t == "remove" or t == "replace" or t == "merge" then
+                    type_norm = t
+                else
+                    type_norm = "none"
+                end
+            else
+                local SH = { { "Add", "add" }, { "Append", "addnextsibling" }, { "Prepend", "addprevsibling" },
+                    { "Remove", "remove" }, { "Replace", "replace" }, { "Merge", "merge" } }
+                for _, pair in ipairs(SH) do
+                    local v = attr_get(attrs, pair[1])
+                    if v ~= nil then
+                        type_norm = pair[2]
+                        path = v
+                        short_form = true
+                        break
+                    end
+                end
+                if not type_norm then type_norm = "none" end
+            end
+            local path_low = lower(slash(path))
+            local menu_hint = path_low:find("constructionmenu", 1, true) ~= nil
+            local cat_hint = path_low:find("constructioncategory", 1, true) ~= nil
+                    or path_low:find("buildinglist", 1, true) ~= nil
+                    or path_low:find("self::buildinglist", 1, true) ~= nil
+            local any_hint = menu_hint or cat_hint
+            if not bare_asset and path_low ~= "" and not any_hint then
+                local has_asset = false
+                for _, child in ipairs(node.children or {}) do
+                    local n = child.name or ""
+                    if n == "Asset" or n == "asset" or n == "Assets" or n == "assets" then
+                        has_asset = true
+                        break
+                    end
+                end
+                if not has_asset then return nil end
+            end
+            local guids = {}
+            for part in (guidattr or ""):gmatch("[^,]+") do
+                local t = trim(part)
+                if t ~= "" then guids[#guids + 1] = t end
+            end
+            if type_norm == "add" and not short_form and trim(path) == "" and #guids == 0
+                    and attr_get(attrs, "Property") == nil and attr_get(attrs, "Template") == nil then
+                type_norm = "assets"
+            end
+            local tmpl_attr = attr_get(attrs, "Template")
+            local prop_attr = attr_get(attrs, "Property")
+            local slashed_path = slash(path)
+            path_low = lower(slashed_path)
             local op = {
                 mod_id = mod.mod_id,
                 package_mod = mod.package_mod or mod.mod_id,
-                file = file_path,
-                type = lower(trim(attrs.Type or "")),
-                guid = trim(attrs.GUID or ""),
-                path = slash(attrs.Path or ""),
-                condition = trim(attrs.Condition or ""),
-                items = {},
-                assets = {},
-                menu_categories = {},
-                menu_tree = {},
+                file = file_path, s = node._s, e = node._e,
+                type = type_norm, guids = guids,
+                guid = (#guids == 1 and guids[1] or nil),
+                path = slashed_path, path_low = path_low, short = short_form,
+                condition = trim(attr_get(attrs, "Condition") or ""),
+                content_attr = trim(attr_get(attrs, "Content") or ""),
+                allow_no_match = attr_get(attrs, "AllowNoMatch") ~= nil,
+                template_attr = tmpl_attr and trim(tmpl_attr) or nil,
+                property_attr = prop_attr and trim(prop_attr) or nil,
+                kids = nil,
             }
-            op.guids = {}
-            for part in op.guid:gmatch("[^,]+") do
-                local t = trim(part)
-                if t ~= "" then op.guids[#op.guids + 1] = t end
+            local menu_hint = path_low:find("constructionmenu", 1, true) ~= nil
+            for _, g in ipairs(op.guids) do
+                if g == "25000035" then menu_hint = true break end
             end
-            local found = {}
-            local function collect_key(key_node, key)
-                local bucket = found[key]
-                if not bucket then bucket = { categories = {}, ornaments = {} } found[key] = bucket end
-                for _, child in ipairs(key_node.children) do
-                    local target = (child.name == "OrnamentsMode") and "ornaments" or "categories"
-                    preorder(child, function(item)
-                        if item.name == "Category" then
-                            local v = as_digits(item.text)
-                            if v then bucket[target][v] = true end
+            local cat_hint = path_low:find("constructioncategory", 1, true) ~= nil
+                or path_low:find("buildinglist", 1, true) ~= nil
+            local want_content = menu_hint or cat_hint
+            if cat_hint then op.items = {} end
+            if bare_asset then
+                if lower(node.name or "") == "asset" then
+                    add_asset_def(op, node, file_path)
+                else
+                    for _, child in ipairs(node.children or {}) do
+                        local l = lower(child.name or "")
+                        if l == "asset" then
+                            if find_child_ci(child, "Values")
+                                    and (find_child_ci(child, "Template") or find_child_ci(child, "BaseAssetGUID")) then
+                                add_asset_def(op, child, file_path)
+                            end
+                        elseif l == "assets" then
+                            for _, sub in ipairs(child.children or {}) do
+                                if lower(sub.name or "") == "asset" and find_child_ci(sub, "Values")
+                                        and (find_child_ci(sub, "Template") or find_child_ci(sub, "BaseAssetGUID")) then
+                                    add_asset_def(op, sub, file_path)
+                                end
+                            end
                         end
-                    end)
+                    end
                 end
-            end
-            preorder(node, function(n)
-                if n.name == "RegionMenu" then
-                    for _, child in ipairs(n.children) do collect_key(child, child.name) end
+            elseif want_content then
+                local non_asset = {}
+                for _, child in ipairs(node.children or {}) do
+                    local l = lower(child.name or "")
+                    if l == "asset" then
+                        if find_child_ci(child, "Values")
+                                and (find_child_ci(child, "Template") or find_child_ci(child, "BaseAssetGUID")) then
+                            add_asset_def(op, child, file_path)
+                        else
+                            non_asset[#non_asset + 1] = child
+                        end
+                    elseif l == "assets" then
+                        local any = false
+                        for _, sub in ipairs(child.children or {}) do
+                            if lower(sub.name or "") == "asset" and find_child_ci(sub, "Values")
+                                    and (find_child_ci(sub, "Template") or find_child_ci(sub, "BaseAssetGUID")) then
+                                add_asset_def(op, sub, file_path)
+                                any = true
+                            end
+                        end
+                        if not any then non_asset[#non_asset + 1] = child end
+                    else
+                        non_asset[#non_asset + 1] = child
+                    end
                 end
-            end)
-            local ptrim = op.path:gsub("/+$", "")
-            if lower(ptrim):sub(-10) == "regionmenu" then
-                for _, child in ipairs(node.children) do
-                    local key = child.name
-                    if key ~= "Item" and key ~= "Config" and key ~= "Values" then
-                        collect_key(child, key)
+                if menu_hint then
+                    op.kids = {}
+                    for _, ch in ipairs(non_asset) do
+                        op.kids[#op.kids + 1] = slim_node(ch)
+                    end
+                end
+                if cat_hint then
+                    local items, wrapper = collect_content_items(non_asset)
+                    op.items = items
+                    op.wrapper = wrapper
+                    local flds = {}
+                    for _, ch in ipairs(non_asset) do
+                        local l = lower(ch.name or "")
+                        if l ~= "item" and l ~= "building" and l ~= "category"
+                                and l ~= "buildinglist" and l ~= "categories"
+                                and l ~= "constructioncategory" and l ~= "regionmenu"
+                                and l ~= "categorymode" and l ~= "ornamentsmode"
+                                and l ~= "tier" and l ~= "buildingcategory"
+                                and l ~= "ornamentssource" and l ~= "ornamentscategory" then
+                            local t = trim(ch.text or "")
+                            flds[l] = (t ~= "") and t or "1"
+                        end
+                    end
+                    op.fields = flds
+                end
+            else
+                for _, child in ipairs(node.children or {}) do
+                    local l = lower(child.name or "")
+                    if l == "asset" then
+                        if find_child_ci(child, "Values")
+                                and (find_child_ci(child, "Template") or find_child_ci(child, "BaseAssetGUID")) then
+                            add_asset_def(op, child, file_path)
+                        end
+                    elseif l == "assets" then
+                        for _, sub in ipairs(child.children or {}) do
+                            if lower(sub.name or "") == "asset" and find_child_ci(sub, "Values")
+                                    and (find_child_ci(sub, "Template") or find_child_ci(sub, "BaseAssetGUID")) then
+                                add_asset_def(op, sub, file_path)
+                            end
+                        end
                     end
                 end
             end
-            for key, bucket in pairs(found) do
-                local cl, ol = {}, {}
-                for g in pairs(bucket.categories) do cl[#cl + 1] = g end
-                for g in pairs(bucket.ornaments) do ol[#ol + 1] = g end
-                table.sort(cl, function(a, b) return tonumber(a) < tonumber(b) end)
-                table.sort(ol, function(a, b) return tonumber(a) < tonumber(b) end)
-                if #cl > 0 or #ol > 0 then
-                    op.menu_categories[key] = { categories = cl, ornaments = ol }
-                end
-            end
-            for _, child in ipairs(node.children) do
-                if child.name == "OrnamentsMode" or child.name == "CategoryMode" then
-                    local vals, seen = {}, {}
-                    preorder(child, function(n)
-                        if n.name == "Category" then
-                            local v = as_digits(n.text)
-                            if v and not seen[v] then seen[v] = true vals[#vals + 1] = v end
-                        end
-                    end)
-                    if #vals > 0 then op.menu_tree[child.name] = vals end
-                end
-            end
-            for _, child in ipairs(node.children) do
-                if child.name == "Item" then
-                    preorder(child, function(n)
-                        if n.name == "Building" or n.name == "Category" then
-                            local v = as_digits(n.text)
-                            if v then op.items[#op.items + 1] = { kind = lower(n.name), guid = v } end
-                        end
-                    end)
-                elseif child.name == "Building" or child.name == "Category" then
-                    local v = as_digits(child.text)
-                    if v then op.items[#op.items + 1] = { kind = lower(child.name), guid = v } end
-                end
-            end
-            preorder(node, function(n)
-                if n.name ~= "Asset" then return end
-                if child_text(n, "Template") ~= "ConstructionCategory" then return end
-                local values = find_child(n, "Values")
-                local standard = values and find_child(values, "Standard")
-                if not standard then return end
-                local g = as_digits(child_text(standard, "GUID"))
-                if not g then return end
-                local ch, seen = {}, {}
-                preorder(n, function(x)
-                    if x.name == "Building" or x.name == "Category" then
-                        local v = as_digits(x.text)
-                        if v and not seen[v] then seen[v] = true ch[#ch + 1] = v end
-                    end
-                end)
-                op.assets[#op.assets + 1] = { guid = g, children = ch }
-            end)
             return op
         end
 
@@ -1141,13 +1582,55 @@ if (not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD then
             p = slash(p):gsub("/+$", "")
             return p:match("([^/]+)$") or p
         end
+        local function strip_jsonc(t)
+            if t:sub(1, 3) == "\239\187\191" then t = t:sub(4) end
+            local out = {}
+            local i, n = 1, #t
+            local inq = nil
+            while i <= n do
+                local c = t:sub(i, i)
+                if inq then
+                    out[#out + 1] = c
+                    if c == "\\" then
+                        out[#out + 1] = t:sub(i + 1, i + 1)
+                        i = i + 2
+                    elseif c == inq then
+                        inq = nil
+                        i = i + 1
+                    else
+                        i = i + 1
+                    end
+                elseif c == '"' or c == "'" then
+                    inq = c
+                    out[#out + 1] = c
+                    i = i + 1
+                elseif c == "/" and t:sub(i + 1, i + 1) == "/" then
+                    local e = t:find("\n", i + 2, true)
+                    i = e or (n + 1)
+                elseif c == "/" and t:sub(i + 1, i + 1) == "*" then
+                    local e = t:find("*/", i + 2, true)
+                    i = e and (e + 2) or (n + 1)
+                else
+                    out[#out + 1] = c
+                    i = i + 1
+                end
+            end
+            return table.concat(out)
+        end
         local function read_mod_id(root)
-            local t = open_read(root .. "/modinfo.json")
-            if not t then return folder_name(root), "0" end
+            local t = open_read(root .. "/modinfo.jsonc")
+            if not t then t = open_read(root .. "/modinfo.json") end
+            if not t then return folder_name(root), "0", {} end
+            t = strip_jsonc(t)
             local mid = t:match('"ModID"%s*:%s*"([^"]*)"')
             local ver = t:match('"Version"%s*:%s*"([^"]*)"') or "0"
             if not mid or mid == "" then mid = folder_name(root) end
-            return mid, ver
+            local deps = {}
+            local block = t:match('"ModDependencies"%s*:%s*%[(.-)%]')
+            if block then
+                for id in block:gmatch('"([^"]+)"') do deps[#deps + 1] = id end
+            end
+            return mid, ver, deps
         end
         local function version_key(v)
             local out = {}
@@ -1164,10 +1647,11 @@ if (not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD then
         end
         local mods_list, mods_by_id = {}, {}
         for _, root in ipairs(roots) do
-            local mid, ver = read_mod_id(root)
+            local mid, ver, deps = read_mod_id(root)
             if mid then
                 local existing = mods_by_id[mid]
-                local rec = { path = root, root = root, mod_id = mid, version = ver, disabled = false }
+                local rec = { path = root, root = root, mod_id = mid, version = ver,
+                    deps = deps or {}, disabled = false }
                 if not existing then
                     mods_by_id[mid] = rec
                     mods_list[#mods_list + 1] = rec
@@ -1198,47 +1682,22 @@ if (not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD then
             end
         end
 
-        -- ---------------- collect ops (include closure per mod) -----------
+        -- ---------------- collect op programs (include closure per mod) ---
+        local mod_programs = {}
         local ops = {}
-        local seen_file = {}
         for _, mod in ipairs(mods_list) do
-            local mod_ops = {}
-            local current_file = "(mod)"
+            local root = slash(mod.path)
+            local current_file = root .. "/data/config/export/main/asset/assets.xml"
+            local rkey = lower(current_file)
             local ok_mod, err_mod = pcall(function()
-                local root = slash(mod.path)
-                local stack = { root .. "/data/config/export/main/asset/assets.xml" }
-                local seen_local = {}
-                while #stack > 0 do
-                    local path = table.remove(stack)
-                    path = collapse(path)
-                    local key = lower(path)
-                    if not seen_local[key] and not seen_file[key] then
-                        seen_local[key] = true
-                        seen_file[key] = true
-                        current_file = path
-                        local text = open_read(path)
-                        if text then
-                            local file_ops, includes = scan_xml(text)
-                            for _, node in ipairs(file_ops) do
-                                mod_ops[#mod_ops + 1] = parse_op(node, mod, path)
-                            end
-                            local here = dirname(path)
-                            local targets = {}
-                            for _, raw_file in ipairs(includes) do
-                                local f = slash(raw_file)
-                                local target
-                                if f:sub(1, 1) == "/" then target = root .. f
-                                else target = here .. "/" .. f end
-                                targets[#targets + 1] = target
-                            end
-                            for i = #targets, 1, -1 do stack[#stack + 1] = targets[i] end
-                        end
-                    end
-                end
+                if SEEN_INCLUDES[rkey] then return end
+                SEEN_INCLUDES[rkey] = true
+                local text = open_read(current_file)
+                if not text then return end
+                local kids = parse_program_file(text, current_file, mod, root, 0)
+                mod_programs[#mod_programs + 1] = { mod = mod, kids = kids, file = current_file }
             end)
-            if ok_mod then
-                for _, op in ipairs(mod_ops) do ops[#ops + 1] = op end
-            else
+            if not ok_mod then
                 local skip_msg = tostring(err_mod):gsub("[\r\n]+", " ")
                 plog("SKIP mod=" .. tostring(mod.mod_id) .. " file=" .. current_file
                     .. " error=" .. skip_msg)
@@ -1247,6 +1706,7 @@ if (not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD then
             end
         end
 
+        if false then
         -- ---------------- context ----------------------------------------
         local defs_map = {}
         local defs_order = {}
@@ -1898,6 +2358,1938 @@ if (not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD then
             end
         end
 
+        end
+
+        -- ================= menu-graph document model =========================
+        local base_sets = {}
+        local loaded_mod_ids = {}
+        local declared_deps = {}
+        local van_hi = {}
+        local van_low = {}
+        do
+            local low_rle = "0-49 51-74 76-206 208-211 213-260 265 295 304-307 330 356 371-372 415-416 420 503-505 508 511-512 800-802 1000-1059 1096-1102 1104-1112 1114-1200 1202-1211 1215-1217 1219-1224 1226-1255 1268-1401 1403-1442 1450 1500-1533 1540 1587 1600 1630-1631 1800 1900-1940 2000-2024 2026 2029 2032-2051 2054-2056 2062-2065 2075 2085 2087 2091-2092 2107-2128 2140-2142 2146-2148 2150-2161 2163-2168 2170-2180 2182-2183 2187-2188 2204-2218 2222-2237 2240-2241 2244 2252 2265-2267 2270 2276 2278 2295-2315 2321-2322 2327-2345 2348 2351 2354-2358 2361-2366 2369 2377-2383 2392-2400 2405 2407-2408 2424 2427 2430-2431 2435 2438-2439 2443 2445-2457 2469-2471 2499-2507 2509-2549 2553-2574 2576-2585 2597-2606 2608-2622 2638-2704 2736-2746 2749-2816 2821-2825 3000 4000-4001 4100-4101 5000-5024 6000-6001 6003 6006 6010-6011 6013-6014 6018-6019 7000-7001 8000-8011 8015-8041 9990-9992"
+            for tok in low_rle:gmatch("%S+") do
+                local a, b = tok:match("^(%d+)%-(%d+)$")
+                if a then
+                    for n = tonumber(a), tonumber(b) do van_low[n] = true end
+                else
+                    van_low[tonumber(tok)] = true
+                end
+            end
+        end
+        do
+            local rle = "1000002-1000008 1000011-1000012 1000014 1000026 1000028-1000034 1000038-1000045 1000047 1000049-1000050 1000052-1000058 1000060-1000064 1000067-1000074 1000076-1000077 1000079-1000081 1000083 1000089-1000095 1000099-1000104 1000107-1000130 1000132-1000137 1000139-1000150 1000154-1000170 1000174-1000180 1000183-1000193 1000197-1000198 1000202-1000203 1000205-1000209 1000212-1000213 1000216 1000219-1000222 1000226 1000228-1000229 1000235-1000240 1000246 1000250-1000251 1000253-1000254 1000271 1000302 1000330 1000938 1001460 1001475 1001521 1001607-1001608 1001712 1001789 1001792 1001799 1001908 1002784 1002818-1002819 1002845 1002864 1002982-1002984 1003003 1003055-1003056 1003224-1003229 1003231-1003232 1003234 1003237-1003238 1003240-1003241 1003248 1003250 1003272 1003283-1003285 1003288 1003294 1003352 1003540 1003571-1003572 1003594 1003735 1003762 1003910-1003925 1010000 1010017 1010035 1010052 1010061-1010062 1010066 1010104-1010106 1010115-1010117 1010128 1010136 1010147-1010148 1010151 1010156 1010158 1010162-1010165 1010174-1010175 1010180 1010183 1010185-1010186 1010189-1010190 1010192-1010211 1010213-1010219 1010221-1010243 1010245-1010259 1010262-1010267 1010269-1010275 1010277-1010278 1010280-1010286 1010288-1010289 1010291-1010305 1010307-1010321 1010323-1010356 1010358-1010362 1010364-1010367 1010371-1010372 1010462-1010464 1010470-1010471 1010474 1010477 1010479 1010481-1010484 1010489-1010492 1010500-1010501 1010503-1010505 1010507 1010516-1010517 1010519-1010525 1010540 1010542-1010543 1010545-1010547 1010549 1010558-1010561 1010566-1010567 1010569-1010577 1010581-1010582 1010584 2001000 2001005-2001006 2001012-2001014 2001019 2001023 2001025-2001031 2001034-2001038 2001040-2001044 2001054 2001059 2001079-2001080 2001084-2001085 2001088-2001092 2001095-2001096 2001098-2001102 2001104-2001105 2001117-2001128 2001130-2001142 2001146-2001149 2001152-2001155 2001164-2001167 2001173-2001175 2001179-2001180 2001185-2001187 2001189-2001191 2001193-2001197 2001199-2001212 2001215 2001217-2001218 2001241 2001244 2001270-2001271 2001289 2001292 2001294 2001296-2001299 2001303 2001352 2001370-2001372 2001383-2001386 2001534 2001544 2001558 2001560 2001562 2001564 2001576 2001579 2001744 2001747-2001748 2001766 2001768 2001775-2001778 2001781 2001783-2001784 2001801 2001805-2001806 2001837 2001840 2001864-2001868 2001879-2001881 2001884-2001887 2001893-2001899 2001901 2001906 2001908-2001912 2001917-2001918 2001920 2001942 2001946-2001947 2001976 2001993 2002003-2002004 2002022 2002064-2002065 2002085-2002088 2002219 2002225-2002226 2002250-2002251 2002267-2002272 2002281 2002294-2002295 2002301-2002302 2002330 2002338-2002340 2002397-2002401 2002435 2002447 2002450 2002538 4100010 4100025-4100030 4100033-4100035 4100037 5000000-5000001 5000005 5100028 6000005 6000017-6000018 6000032 9800112-9800113 9800124-9800127 9800132-9800133 9800142 9800147-9800165 9800168-9800175 9800184-9800190 9800192 9800194-9800222 9800311-9800315 9800331-9800332 9818358 9818368 9818371 9818373-9818377 9818379-9818384 9818387-9818389 9818392 9818484-9818504 9818514-9818533 9818538-9818557 9818572-9818573 9818575 9818581 9818615-9818618 9818650-9818651 9818654 9818686-9818692 9818701-9818702 9818706-9818709 9818722-9818723 9818744 9818749-9818750 9818752-9818756 9818758-9818766 9818768-9818771 9818783 9818785-9818786 9899002-9899006 9899009 10000003 10000020-10000021 10000024 10000038-10000039 10000046-10000047 10000049-10000053 10000055-10000061 10000063-10000071 10000074-10000077 10000081 10000085-10000096 10000098-10000108 10000110-10000138 15000000-15000006 15000082-15000083 22000002-22000004 22000016-22000017 22000020 25000014-25000015 25000020 25000035 25000040 25000042-25000046 25000052-25000053 25000056-25000065 25000067 25000083-25000084 25000087 25000090 25000101-25000105 25000107-25000108 25000118 25000121-25000125 25000128-25000129 25000131 25000136 25000141-25000146 25000148-25000151 25000160-25000162 25000164 25000168 25000170 25000176 25000180-25000181 25000187-25000195 25000199-25000200 25000202 25000204-25000209 25000220 25000226-25000227 25000231 25000236-25000237 25000240 25000243-25000244"
+            for tok in rle:gmatch("%S+") do
+                local a, b = tok:match("^(%d+)%-(%d+)$")
+                if a then
+                    for n = tonumber(a), tonumber(b) do van_hi[tostring(n)] = true end
+                else
+                    van_hi[tok] = true
+                end
+            end
+        end
+        local state = { cats = {}, created = {}, templates = {}, menu = {},
+            asset_trees = {}, overlay = {}, need = {}, need_tree = {}, bidx = {} }
+        local function bidx_add(building, cat)
+            if not building or building == "" or not cat then return end
+            local s = state.bidx[building]
+            if not s then s = {} state.bidx[building] = s end
+            s[cat] = true
+        end
+        for _, pair in ipairs(SCAN3.vanilla_categories) do
+            local g = pair[1]
+            if not state.cats[g] then
+                local items = {}
+                for _, ch in ipairs(pair[2]) do
+                    items[#items + 1] = { building = ch, fields = {} }
+                    bidx_add(ch, g)
+                end
+                state.cats[g] = { items = items }
+                state.templates[g] = "ConstructionCategory"
+            end
+        end
+        do
+            local VM = {
+                Moderate = {
+                    CategoryMode = {
+                        Tier = { "25000189", "25000190", "25000191", "25000192", "132779", "500447", "502107" },
+                        BuildingCategory = { "500943", "500092", "500094", "500945", "500111", "500116" },
+                    },
+                    OrnamentsMode = {
+                        OrnamentsSource = { "500069", "500070", "500078", "6577", "10140", "17914" },
+                        OrnamentsCategory = { "500067", "500068", "500059", "10140", "17914" },
+                    },
+                },
+                Colony01 = {
+                    CategoryMode = {
+                        Tier = { "25000193", "25000194", "5466" },
+                        BuildingCategory = { "500949", "500137", "500138", "500950", "500149", "500150" },
+                    },
+                    OrnamentsMode = {
+                        OrnamentsSource = { "500079", "500151", "500078", "6621", "10166", "17914" },
+                        OrnamentsCategory = { "500053", "500055", "500058", "10166", "17914" },
+                    },
+                },
+                Arctic = {
+                    CategoryMode = {
+                        Tier = { "112790", "112791", "10272" },
+                        BuildingCategory = { "116342", "116343", "116344", "116345", "10272" },
+                    },
+                },
+                Africa = {
+                    CategoryMode = {
+                        Tier = { "114553", "114554", "10245" },
+                        BuildingCategory = { "119011", "119012", "119024", "119014", "119015", "10245" },
+                    },
+                },
+            }
+            for region, modes in pairs(VM) do
+                local rm = {}
+                for mode, groups in pairs(modes) do
+                    local mm = {}
+                    for group, cats in pairs(groups) do
+                        local list = {}
+                        for _, c in ipairs(cats) do list[#list + 1] = c end
+                        mm[group] = { cats = list, has_cats = true }
+                    end
+                    rm[mode] = mm
+                end
+                state.menu[region] = rm
+            end
+        end
+        state.created["25000035"] = "ConstructionMenu"
+        state.templates["25000035"] = "ConstructionMenu"
+
+        local function split_top_kw(s, kw)
+            local out = {}
+            local start = 1
+            local depth = 0
+            local quote = nil
+            local i = 1
+            local n = #s
+            local klen = #kw
+            while i <= n do
+                local c = s:sub(i, i)
+                if quote then
+                    if c == quote then quote = nil end
+                elseif c == "'" or c == '"' then
+                    quote = c
+                elseif c == "(" or c == "[" then
+                    depth = depth + 1
+                elseif c == ")" or c == "]" then
+                    depth = depth - 1
+                elseif depth == 0 and s:sub(i, i + klen - 1) == kw
+                        and (i == 1 or not s:sub(i - 1, i - 1):match("[%w_%-%.]"))
+                        and (i + klen > n or not s:sub(i + klen, i + klen):match("[%w_%-%.]")) then
+                    out[#out + 1] = trim(s:sub(start, i - 1))
+                    start = i + klen
+                    i = i + klen
+                end
+                i = i + 1
+            end
+            if #out > 0 then out[#out + 1] = trim(s:sub(start)) end
+            return out
+        end
+        local function strip_outer_parens(s)
+            s = trim(s)
+            while s:byte(1) == 40 do
+                local depth, quote, match_end = 0, nil, nil
+                for i = 1, #s do
+                    local c = s:sub(i, i)
+                    if quote then
+                        if c == quote then quote = nil end
+                    elseif c == "'" or c == '"' then
+                        quote = c
+                    elseif c == "(" then
+                        depth = depth + 1
+                    elseif c == ")" then
+                        depth = depth - 1
+                        if depth == 0 then match_end = i break end
+                    end
+                end
+                if match_end == #s then s = trim(s:sub(2, -2)) else break end
+            end
+            return s
+        end
+        local function find_cmp(s)
+            local depth, quote = 0, nil
+            local i = 1
+            local n = #s
+            while i <= n do
+                local c = s:sub(i, i)
+                if quote then
+                    if c == quote then quote = nil end
+                elseif c == "'" or c == '"' then
+                    quote = c
+                elseif c == "(" or c == "[" then
+                    depth = depth + 1
+                elseif c == ")" or c == "]" then
+                    depth = depth - 1
+                elseif depth == 0 then
+                    local two = s:sub(i, i + 1)
+                    if two == "!=" or two == "<=" or two == ">=" then
+                        return two, s:sub(1, i - 1), s:sub(i + 2)
+                    end
+                    if c == "=" then return "=", s:sub(1, i - 1), s:sub(i + 1) end
+                    if c == "<" or c == ">" then return c, s:sub(1, i - 1), s:sub(i + 1) end
+                end
+                i = i + 1
+            end
+            return nil
+        end
+        local function item_field(item, name)
+            local l = lower(name)
+            if l == "building" then return item.building end
+            if l == "category" then return item.category end
+            if item.fields then
+                if item.fields[l] ~= nil then return item.fields[l] end
+                if item.fields[name] ~= nil then return item.fields[name] end
+            end
+            return nil
+        end
+        local function slim_child(node, name)
+            local l = lower(name)
+            for _, k in ipairs(node.kids or {}) do
+                if k.lname == l then return k end
+            end
+            return nil
+        end
+        local eval_expr, resolve_operand
+        local function cell_value(v)
+            if v == nil then return nil end
+            if type(v) == "table" then return nil end
+            return tostring(v)
+        end
+        local function compare_values(op, lv, lk, rv, rk)
+            local ls = lk == "set" and lv or { lv }
+            local rs = rk == "set" and rv or { rv }
+            local function one(a, b)
+                if op == "=" then return tostring(a) == tostring(b) end
+                if op == "!=" then return tostring(a) ~= tostring(b) end
+                local na, nb = tonumber(a), tonumber(b)
+                if na == nil or nb == nil then return false end
+                if op == "<" then return na < nb end
+                if op == "<=" then return na <= nb end
+                if op == ">" then return na > nb end
+                if op == ">=" then return na >= nb end
+                return false
+            end
+            if op == "!=" then
+                for _, a in ipairs(ls) do
+                    for _, b in ipairs(rs) do
+                        if one(a, b) then return true end
+                    end
+                end
+                return false
+            end
+            for _, a in ipairs(ls) do
+                for _, b in ipairs(rs) do
+                    if one(a, b) then return true end
+                end
+            end
+            return false
+        end
+        resolve_operand = function(expr, ctx)
+            expr = trim(expr)
+            if expr == "" then return nil end
+            local q1, q2 = expr:sub(1, 1), expr:sub(-1)
+            if #expr >= 2 and (q1 == "'" or q1 == '"') and q2 == q1 then
+                return expr:sub(2, -2), "scalar"
+            end
+            if expr:match("^%-?%d+%.?%d*$") then return expr, "scalar" end
+            if expr == "true()" then return "true", "scalar" end
+            if expr == "false()" then return "false", "scalar" end
+            if expr == "position()" then return tostring(ctx.idx or 1), "scalar" end
+            if expr == "last()" then return tostring(ctx.total or 1), "scalar" end
+            local mode = ctx.mode
+            if mode == "node" then
+                if expr == "text()" then return ctx.node.text or "", "scalar" end
+                if expr:find("/", 1, true) then
+                    local parts = {}
+                    for p in expr:gmatch("[^/]+") do parts[#parts + 1] = trim(p) end
+                    local nodes = { ctx.node }
+                    for _, p in ipairs(parts) do
+                        local nextn = {}
+                        local pn = p:match("^([^%[]+)") or p
+                        for _, nd in ipairs(nodes) do
+                            for _, k in ipairs(nd.kids or {}) do
+                                if lower(k.name) == lower(pn) then nextn[#nextn + 1] = k end
+                            end
+                        end
+                        nodes = nextn
+                    end
+                    if #nodes == 0 then return nil end
+                    local vals = {}
+                    for _, nd in ipairs(nodes) do vals[#vals + 1] = nd.text or "" end
+                    return vals, "set"
+                end
+                local ch = slim_child(ctx.node, expr)
+                if ch then return ch.text or "", "scalar" end
+                return nil
+            end
+            if expr:match("^preceding%-sibling::Item/([%w_]+)$") then
+                local fld = expr:match("^preceding%-sibling::Item/([%w_]+)$")
+                local list = ctx.list or {}
+                local idx = ctx.orig_idx or ctx.idx or 1
+                if idx <= 1 or not list[idx - 1] then return "", "scalar" end
+                local v = item_field(list[idx - 1], fld)
+                if v == nil then return nil end
+                return v, "scalar"
+            end
+            if expr:match("^%.%./Item/([%w_]+)$") or expr:match("^Item/([%w_]+)$") then
+                local fld = expr:match("^%.%./Item/([%w_]+)$") or expr:match("^Item/([%w_]+)$")
+                local list = ctx.list or {}
+                local vals = {}
+                for _, it in ipairs(list) do
+                    local v = item_field(it, fld)
+                    if v ~= nil then vals[#vals + 1] = v end
+                end
+                if ctx.mode == "node" then return nil end
+                return vals, "set"
+            end
+            local itemPred = expr:match("^Item%[(.*)%]$")
+            if itemPred and ctx.mode == "list" then
+                for _, it in ipairs(ctx.list or {}) do
+                    local r = eval_expr(itemPred, { mode = "item", item = it, idx = 1,
+                        orig_idx = 1, total = 1, list = ctx.list })
+                    if r ~= false then return "true", "scalar" end
+                end
+                return "false", "scalar"
+            end
+            local baseField, subPred = expr:match("^([%w_%-]+)%[(.*)%]$")
+            if baseField and ctx.mode == "item" then
+                local v = item_field(ctx.item, baseField)
+                if v == nil then return nil end
+                if subPred == "text()" then return v, "scalar" end
+                local op, ls, rs = find_cmp(subPred)
+                if op then
+                    local lv = trim(ls)
+                    if lv == "text()" then lv = v end
+                    local r = eval_expr("'" .. tostring(v):gsub("'", "") .. "'" .. op .. rs, ctx)
+                    return r == true and "true" or "false", "scalar"
+                end
+                return v, "scalar"
+            end
+            if mode == "list" then
+                local fld = expr:match("^([%w_%-]+)$")
+                if fld and (lower(fld) == "building" or lower(fld) == "category" or fld == "Product") then
+                    local vals = {}
+                    for _, it in ipairs(ctx.list or {}) do
+                        local v = item_field(it, fld)
+                        if v ~= nil then vals[#vals + 1] = v end
+                    end
+                    return vals, "set"
+                end
+                return nil
+            end
+            if mode == "item" then
+                local simple = expr:match("^([%w_%-%.]+)$")
+                if simple then
+                    local v = item_field(ctx.item, simple)
+                    if v ~= nil then return v, "scalar" end
+                    local l = lower(simple)
+                    if l == "building" or l == "category" then return "", "scalar" end
+                    return nil
+                end
+                return nil
+            end
+            if mode == "node" then return nil end
+            return nil
+        end
+        eval_expr = function(s, ctx)
+            s = strip_outer_parens(trim(s))
+            if s == "" then return true end
+            local ors = split_top_kw(s, "or")
+            if #ors > 1 then
+                local unk = false
+                for _, part in ipairs(ors) do
+                    local r = eval_expr(part, ctx)
+                    if r == true then return true end
+                    if r == nil then unk = true end
+                end
+                if unk then return nil end
+                return false
+            end
+            local ands = split_top_kw(s, "and")
+            if #ands > 1 then
+                local unk = false
+                for _, part in ipairs(ands) do
+                    local r = eval_expr(part, ctx)
+                    if r == false then return false end
+                    if r == nil then unk = true end
+                end
+                if unk then return nil end
+                return true
+            end
+            if s:sub(1, 4) == "not(" and s:sub(-1) == ")" then
+                local inner = s:sub(5, -2)
+                -- only if the closing paren matches the opening not call
+                local ok = true
+                local depth = 1
+                for i = 1, #inner do
+                    local c = inner:sub(i, i)
+                    if c == "(" then depth = depth + 1
+                    elseif c == ")" then depth = depth - 1
+                        if depth == 0 and i < #inner then ok = false break end
+                    end
+                end
+                if ok then
+                    local r = eval_expr(inner, ctx)
+                    if r == nil then return nil end
+                    return not r
+                end
+            end
+            if s == "true()" then return true end
+            if s == "false()" then return false end
+            local op, ls, rs = find_cmp(s)
+            if op then
+                local lv, lk = resolve_operand(ls, ctx)
+                local rv, rk = resolve_operand(rs, ctx)
+                if lv == nil or rv == nil then return nil end
+                return compare_values(op, lv, lk, rv, rk)
+            end
+            local v, k = resolve_operand(s, ctx)
+            if v == nil then return false end
+            if k == "set" then return #v > 0 end
+            return v ~= false and v ~= nil and tostring(v) ~= "" and tostring(v) ~= "false"
+        end
+        local BUILDING_PRED_CACHE = {}
+        local function pure_building_values(pred)
+            local cached = BUILDING_PRED_CACHE[pred]
+            if cached ~= nil then return cached or nil end
+            local parts = split_top_kw(pred, "or")
+            if #parts == 0 then parts = { trim(pred) } end
+            local vals = {}
+            for _, p in ipairs(parts) do
+                p = strip_outer_parens(trim(p))
+                local v = p:match("^Building%s*=%s*['\"]?(%d+)['\"]?$")
+                if not v then
+                    if #pred <= 200 then BUILDING_PRED_CACHE[pred] = false end
+                    return nil
+                end
+                vals[#vals + 1] = v
+            end
+            if #vals > 0 then
+                if #pred <= 200 then BUILDING_PRED_CACHE[pred] = vals end
+                return vals
+            end
+            return nil
+        end
+        local function apply_preds_to_items(base_list, preds, strict)
+            local cands = {}
+            for i = 1, #base_list do
+                cands[#cands + 1] = { idx = i, item = base_list[i] }
+            end
+            for _, pred in ipairs(preds or {}) do
+                local p = trim(pred)
+                local total = #cands
+                local keep = {}
+                local num = p:match("^%d+$")
+                if num then
+                    local n = tonumber(num)
+                    if cands[n] then keep[1] = cands[n] end
+                elseif p == "last()" then
+                    if cands[total] then keep[1] = cands[total] end
+                else
+                    local bvals = pure_building_values(p)
+                    if bvals then
+                        local bset = {}
+                        for _, v in ipairs(bvals) do bset[v] = true end
+                        for k = 1, total do
+                            local c = cands[k]
+                            local b = c.item.building
+                            if b ~= nil and bset[b] then
+                                keep[#keep + 1] = { idx = c.idx, item = c.item }
+                            end
+                        end
+                    else
+                        for k = 1, total do
+                            local c = cands[k]
+                            local ctx = { mode = "item", item = c.item, idx = k, orig_idx = c.idx,
+                                total = total, list = base_list }
+                            local r = eval_expr(p, ctx)
+                            if r == true or ((not strict) and r ~= false) then
+                                keep[#keep + 1] = { idx = c.idx, item = c.item }
+                            end
+                        end
+                    end
+                end
+                cands = keep
+            end
+            return cands
+        end
+        local function match_bracket(s, pos)
+            -- s:sub(pos,pos) == '['
+            local depth, quote = 0, nil
+            local i = pos
+            while i <= #s do
+                local c = s:sub(i, i)
+                if quote then
+                    if c == quote then quote = nil end
+                elseif c == "'" or c == '"' then
+                    quote = c
+                elseif c == "[" then
+                    depth = depth + 1
+                elseif c == "]" then
+                    depth = depth - 1
+                    if depth == 0 then return i end
+                end
+                i = i + 1
+            end
+            return nil
+        end
+        local function parse_step_token(tok)
+            local name = tok:match("^([^%[]*)") or ""
+            local preds = {}
+            local i = #name + 1
+            while i <= #tok do
+                if tok:sub(i, i) == "[" then
+                    local e = match_bracket(tok, i)
+                    if not e then break end
+                    preds[#preds + 1] = trim(tok:sub(i + 1, e - 1))
+                    i = e + 1
+                else
+                    i = i + 1
+                end
+            end
+            return { name = name, lname = lower(name), preds = preds }
+        end
+        local STEPS_CACHE = {}
+        local STEPS_CACHE_N = 0
+        local function split_steps(s)
+            local cached = STEPS_CACHE[s]
+            if cached then return cached end
+            local steps = {}
+            local cur = {}
+            local i = 1
+            local n = #s
+            while i <= n do
+                local c = s:sub(i, i)
+                if c == "[" then
+                    local e = match_bracket(s, i)
+                    if e then
+                        for k = i, e do cur[#cur + 1] = s:sub(k, k) end
+                        i = e + 1
+                    else
+                        cur[#cur + 1] = c
+                        i = i + 1
+                    end
+                elseif c == "/" then
+                    if #cur > 0 then
+                        steps[#steps + 1] = parse_step_token(table.concat(cur))
+                        cur = {}
+                    end
+                    i = i + 1
+                else
+                    cur[#cur + 1] = c
+                    i = i + 1
+                end
+            end
+            if #cur > 0 then steps[#steps + 1] = parse_step_token(table.concat(cur)) end
+            if #s <= 200 and STEPS_CACHE_N < 4000 then
+                STEPS_CACHE[s] = steps
+                STEPS_CACHE_N = STEPS_CACHE_N + 1
+            end
+            return steps
+        end
+        local function match_asset_pred(pred, guid)
+            pred = trim(pred)
+            if pred == "" then return true end
+            local ors = split_top_kw(pred, "or")
+            if #ors > 1 then
+                local unk = false
+                for _, part in ipairs(ors) do
+                    local r = match_asset_pred(part, guid)
+                    if r == true then return true end
+                    if r == nil then unk = true end
+                end
+                if unk then return nil end
+                return false
+            end
+            local ands = split_top_kw(pred, "and")
+            if #ands > 1 then
+                local unk = false
+                for _, part in ipairs(ands) do
+                    local r = match_asset_pred(part, guid)
+                    if r == false then return false end
+                    if r == nil then unk = true end
+                end
+                if unk then return nil end
+                return true
+            end
+            pred = strip_outer_parens(pred)
+            if pred:sub(1, 4) == "not(" and pred:sub(-1) == ")" then
+                local r = match_asset_pred(pred:sub(5, -2), guid)
+                if r == nil then return nil end
+                return not r
+            end
+            local g = pred:match("GUID%s*=%s*'([^']+)'") or pred:match('GUID%s*=%s*"([^"]+)"')
+            if g then
+                if pred:find(" or ", 1, true) then return nil end
+                return tostring(g) == tostring(guid)
+            end
+            local t = pred:match("Template%s*=%s*'([^']+)'") or pred:match('Template%s*=%s*"([^"]+)"')
+            if t then
+                local tpl = state.templates[guid]
+                if tpl == nil then return true end
+                return tpl == t
+            end
+            return nil
+        end
+        local function asset_exists(guid)
+            if not guid or guid == "" then return false end
+            if state.created[guid] or state.cats[guid] then return true end
+            local n = tonumber(guid)
+            if n and n < 1000000 then return van_low[math.floor(n / 100)] == true end
+            if van_hi[guid] then return true end
+            return false
+        end
+
+        -- ---- category path resolution --------------------------------------
+        local function global_candidates(steps)
+            for _, st in ipairs(steps or {}) do
+                if st.lname == "item" and #st.preds > 0 then
+                    local vals = pure_building_values(st.preds[1])
+                    if vals then
+                        local set = {}
+                        for _, v in ipairs(vals) do
+                            local bs = state.bidx[v]
+                            if bs then for cg in pairs(bs) do set[cg] = true end end
+                        end
+                        return set
+                    end
+                    return nil
+                end
+            end
+            return nil
+        end
+        local function list_pred_ok(preds, items, strict)
+            for _, pred in ipairs(preds or {}) do
+                local r = eval_expr(pred, { mode = "list", list = items, idx = 1, total = #items })
+                if r == false or (strict and r == nil) then return false end
+            end
+            return true
+        end
+        local function walk_cat_steps(anchor_guid, steps, leading_desc, strict)
+            local cat = state.cats[anchor_guid]
+            if not cat then return {} end
+            local current = { { kind = "root", cat = anchor_guid } }
+            local start_i = 1
+            -- normalize: drop leading Values step
+            if steps[1] and steps[1].lname == "values" then
+                local preds = steps[1].preds
+                if #preds > 0 then
+                    local ok = true
+                    local has_guid_check = false
+                    for _, p in ipairs(preds) do
+                        local g = p:match("Standard/GUID%s*=%s*['\"]?(%d+)")
+                        if g then
+                            has_guid_check = true
+                            if g ~= anchor_guid then ok = false end
+                        end
+                    end
+                    if has_guid_check and not ok then return {} end
+                end
+                start_i = 2
+            end
+            if leading_desc and steps[start_i] then
+                local sn = steps[start_i].lname
+                if sn == "buildinglist" then
+                    current = { { kind = "cat", cat = anchor_guid } }
+                elseif sn == "item" or sn == "building" or sn == "category" then
+                    current = { { kind = "list", cat = anchor_guid } }
+                end
+            end
+            for si = start_i, #steps do
+                local step = steps[si]
+                local sn = step.lname
+                local nextn = {}
+                for _, node in ipairs(current) do
+                    if node.kind == "root" then
+                        if sn == "constructioncategory" then
+                            nextn[#nextn + 1] = { kind = "cat", cat = node.cat }
+                        elseif sn == "values" then
+                            nextn[#nextn + 1] = node
+                        else
+                            nextn[#nextn + 1] = { kind = "generic", cat = node.cat }
+                        end
+                    elseif node.kind == "cat" then
+                        if sn == "buildinglist" then
+                            if list_pred_ok(step.preds, state.cats[node.cat].items, strict) then
+                                nextn[#nextn + 1] = { kind = "list", cat = node.cat }
+                            end
+                        elseif sn == "constructable" or sn == "categorydescription" then
+                            nextn[#nextn + 1] = { kind = "generic", cat = node.cat }
+                        else
+                            nextn[#nextn + 1] = { kind = "generic", cat = node.cat }
+                        end
+                    elseif node.kind == "list" then
+                        if sn == "item" then
+                            local items = state.cats[node.cat].items
+                            local chosen = apply_preds_to_items(items, step.preds, strict)
+                            for _, c in ipairs(chosen) do
+                                nextn[#nextn + 1] = { kind = "item", cat = node.cat, idx = c.idx }
+                            end
+                        elseif sn == "building" or sn == "category" then
+                            local items = state.cats[node.cat].items
+                            for i, it in ipairs(items) do
+                                if it[sn] ~= nil then
+                                    nextn[#nextn + 1] = { kind = "field", cat = node.cat, idx = i, field = sn }
+                                end
+                            end
+                        else
+                            nextn[#nextn + 1] = { kind = "generic", cat = node.cat }
+                        end
+                    elseif node.kind == "item" then
+                        local it = state.cats[node.cat].items[node.idx]
+                        if it then
+                            if sn == ".." then
+                                nextn[#nextn + 1] = { kind = "list", cat = node.cat }
+                            elseif sn == "building" then
+                                if it.building ~= nil then
+                                    nextn[#nextn + 1] = { kind = "field", cat = node.cat, idx = node.idx, field = "building" }
+                                end
+                            elseif sn == "category" then
+                                if it.category ~= nil then
+                                    nextn[#nextn + 1] = { kind = "field", cat = node.cat, idx = node.idx, field = "category" }
+                                end
+                            else
+                                nextn[#nextn + 1] = { kind = "field_other", cat = node.cat, idx = node.idx, field = sn }
+                            end
+                        end
+                    elseif node.kind == "field" or node.kind == "field_other" then
+                        nextn[#nextn + 1] = node
+                    elseif node.kind == "generic" then
+                        nextn[#nextn + 1] = node
+                    end
+                end
+                current = nextn
+                if #current == 0 then break end
+            end
+            if #steps < start_i and #current > 0 then
+                -- ended at root
+            end
+            return current
+        end
+        local function resolve_cat_targets_for(anchor_guid, path_str, leading_desc, strict)
+            local steps = split_steps(path_str)
+            return walk_cat_steps(anchor_guid, steps, leading_desc, strict)
+        end
+
+        -- ---- menu helpers ------------------------------------------------
+        local function collect_cats_node(node, out)
+            out = out or {}
+            if node.lname == "category" then
+                local v = as_digits(node.text)
+                if v then out[#out + 1] = v end
+            end
+            for _, k in ipairs(node.kids or {}) do
+                collect_cats_node(k, out)
+            end
+            return out
+        end
+        local function collect_cats_kids(kids)
+            local out = {}
+            for _, k in ipairs(kids or {}) do
+                collect_cats_node(k, out)
+            end
+            return out
+        end
+        local function parse_region_kids(kids)
+            local modes = {}
+            for _, node in ipairs(kids or {}) do
+                local l = node.lname
+                if l == "categorymode" or l == "ornamentsmode" or l == "regionmenu" then
+                    if l ~= "regionmenu" then
+                        local groups = {}
+                        for _, g in ipairs(node.kids or {}) do
+                            local gname = (g.lname == "categories") and "" or g.name
+                            local cats = collect_cats_node(g, {})
+                            groups[gname] = groups[gname] or {}
+                            for _, c in ipairs(cats) do groups[gname][#groups[gname] + 1] = c end
+                        end
+                        modes[node.name] = groups
+                    end
+                else
+                    local groups = {}
+                    for _, g in ipairs(node.kids or {}) do
+                        local gname = (g.lname == "categories") and "" or g.name
+                        local cats = collect_cats_node(g, {})
+                        groups[gname] = groups[gname] or {}
+                        for _, c in ipairs(cats) do groups[gname][#groups[gname] + 1] = c end
+                    end
+                    if next(groups) then modes[node.name] = groups end
+                end
+            end
+            return modes
+        end
+        local function menu_mode(state_menu_region, modeName)
+            return state_menu_region[modeName]
+        end
+        local function merge_cats_positional(dst, src)
+            for i = 1, #src do
+                if dst[i] ~= nil then dst[i] = src[i] else dst[i] = src[i] end
+            end
+        end
+        local function apply_region_content(reg, regionKid, op_type)
+            local modes = parse_region_kids(regionKid.kids or {})
+            if op_type == "replace" then
+                for k in pairs(reg) do reg[k] = nil end
+            end
+            for modeName, groups in pairs(modes) do
+                local mm = reg[modeName]
+                if not mm then mm = {} reg[modeName] = mm end
+                for groupName, cats in pairs(groups) do
+                    local g = mm[groupName]
+                    if not g then g = { cats = {}, has_cats = true } mm[groupName] = g end
+                    if op_type == "add" then
+                        for _, c in ipairs(cats) do g.cats[#g.cats + 1] = c end
+                        g.has_cats = true
+                    elseif op_type == "merge" then
+                        merge_cats_positional(g.cats, cats)
+                        g.has_cats = true
+                    elseif op_type == "replace" then
+                        g.cats = {}
+                        for _, c in ipairs(cats) do g.cats[#g.cats + 1] = c end
+                        g.has_cats = true
+                    end
+                end
+            end
+        end
+        local function select_menu_indices(g, step, catStepPreds, strict)
+            local recs = {}
+            for i = 1, #g.cats do recs[i] = { category = g.cats[i], fields = {} } end
+            local chosen = apply_preds_to_items(recs, step.preds, strict)
+            local idxs = {}
+            for _, c in ipairs(chosen) do idxs[#idxs + 1] = c.idx end
+            return idxs
+        end
+        local function apply_menu_op(op, guid_ctx)
+            local raw = op.path or ""
+            if op.short then raw = "/Values/" .. raw end
+            raw = trim(raw)
+            if raw == "" then raw = "/" end
+            if raw:sub(1, 1) == "~" then raw = raw:sub(2) end
+            local leading_desc = false
+            if raw:sub(1, 3) == "//" then leading_desc = true raw = raw:sub(3) end
+            local steps = split_steps(raw)
+            local rest = {}
+            local found_idx = nil
+            for i, st in ipairs(steps) do
+                if st.lname == "constructionmenu" or st.lname == "regionmenu" then
+                    found_idx = i
+                    break
+                end
+            end
+            if found_idx then
+                for i = found_idx + 1, #steps do rest[#rest + 1] = steps[i] end
+            end
+            if rest[1] and rest[1].lname == "regionmenu" then
+                table.remove(rest, 1)
+            end
+            local regionStep, modeStep, groupStep, catsStep, itemStep, valueStep
+            if #rest >= 1 then regionStep = rest[1] end
+            if #rest >= 2 then modeStep = rest[2] end
+            if #rest >= 3 then groupStep = rest[3] end
+            if #rest >= 4 then catsStep = rest[4] end
+            if #rest >= 5 then itemStep = rest[5] end
+            if #rest >= 6 then valueStep = rest[6] end
+            local kids = op.kids or {}
+            local function is_region_level()
+                return regionStep ~= nil
+            end
+            if not is_region_level() then
+                local region_kids = {}
+                for _, k in ipairs(kids) do
+                    if k.lname == "regionmenu" then
+                        for _, kk in ipairs(k.kids or {}) do region_kids[#region_kids + 1] = kk end
+                    else
+                        region_kids[#region_kids + 1] = k
+                    end
+                end
+                if op.type == "remove" then
+                    -- removing RegionMenu/ConstructionMenu: no menu graph
+                    return true
+                end
+                for _, rk in ipairs(region_kids) do
+                    local rname = rk.name
+                    if not state.menu[rname] then state.menu[rname] = {} end
+                    apply_region_content(state.menu[rname], rk, op.type)
+                end
+                return true
+            end
+            local regionName = regionStep.name
+            local reg = state.menu[regionName]
+            if not reg then return false end
+            if not modeStep then
+                -- target region node
+                if op.type == "remove" then state.menu[regionName] = nil return true end
+                local regionKid = { name = regionName, kids = kids }
+                apply_region_content(reg, regionKid, op.type)
+                return true
+            end
+            local modeName = modeStep.name
+            local mm = reg[modeName]
+            if not mm then return false end
+            if not groupStep then
+                if op.type == "remove" then reg[modeName] = nil return true end
+                if op.type == "replace" then reg[modeName] = {} mm = reg[modeName] end
+                local modes = parse_region_kids({ { name = modeName, lname = lower(modeName), kids = kids } })
+                for _, gs in pairs(modes) do
+                    for groupName, cats in pairs(gs) do
+                        local g = mm[groupName]
+                        if not g then g = { cats = {}, has_cats = true } mm[groupName] = g end
+                        if op.type == "add" then
+                            for _, c in ipairs(cats) do g.cats[#g.cats + 1] = c end
+                        else
+                            merge_cats_positional(g.cats, cats)
+                        end
+                        g.has_cats = true
+                    end
+                end
+                return true
+            end
+            local groupName = groupStep.name
+            local g = mm[groupName]
+            if not g then return false end
+            if not catsStep then
+                -- target group node
+                if op.type == "remove" then mm[groupName] = nil return true end
+                local has_wrapper = false
+                for _, k in ipairs(kids) do if k.lname == "categories" then has_wrapper = true break end end
+                local cats = collect_cats_kids(kids)
+                if op.type == "add" then
+                    for _, c in ipairs(cats) do g.cats[#g.cats + 1] = c end
+                    if has_wrapper then g.has_cats = true end
+                elseif op.type == "merge" then
+                    if has_wrapper and not g.has_cats then
+                        for _, c in ipairs(cats) do g.cats[#g.cats + 1] = c end
+                        g.has_cats = true
+                    else
+                        merge_cats_positional(g.cats, cats)
+                        if has_wrapper then g.has_cats = true end
+                    end
+                elseif op.type == "replace" then
+                    g.cats = {}
+                    for _, c in ipairs(cats) do g.cats[#g.cats + 1] = c end
+                    if has_wrapper then g.has_cats = true end
+                end
+                return true
+            end
+            -- categories step
+            if not g.has_cats then return false end
+            if catsStep and #catsStep.preds > 0 then
+                local r = eval_expr(catsStep.preds[1], { mode = "list", list = g.cats, idx = 1, total = #g.cats })
+                if r == false then return false end
+                for pi = 2, #catsStep.preds do
+                    local r2 = eval_expr(catsStep.preds[pi], { mode = "list", list = g.cats, idx = 1, total = #g.cats })
+                    if r2 == false then return false end
+                end
+            end
+            if not itemStep then
+                local cats = collect_cats_kids(kids)
+                if op.type == "add" then
+                    for _, c in ipairs(cats) do g.cats[#g.cats + 1] = c end
+                elseif op.type == "merge" then
+                    merge_cats_positional(g.cats, cats)
+                elseif op.type == "replace" then
+                    g.cats = {}
+                    for _, c in ipairs(cats) do g.cats[#g.cats + 1] = c end
+                elseif op.type == "remove" then
+                    g.cats = {}
+                    g.has_cats = false
+                end
+                return true
+            end
+            local idxs = select_menu_indices(g, itemStep)
+            if #idxs == 0 then return false end
+            if not valueStep then
+                local cats = collect_cats_kids(kids)
+                if op.type == "remove" then
+                    table.sort(idxs, function(a, b) return a > b end)
+                    for _, ix in ipairs(idxs) do table.remove(g.cats, ix) end
+                elseif op.type == "replace" then
+                    local insert = {}
+                    for _, c in ipairs(cats) do insert[#insert + 1] = c end
+                    table.sort(idxs, function(a, b) return a > b end)
+                    for _, ix in ipairs(idxs) do
+                        table.remove(g.cats, ix)
+                        for k = #insert, 1, -1 do table.insert(g.cats, ix, insert[k]) end
+                    end
+                elseif op.type == "merge" then
+                    local newcat = cats[1]
+                    if newcat then for _, ix in ipairs(idxs) do g.cats[ix] = newcat end end
+                elseif op.type == "addnextsibling" or op.type == "addprevsibling" then
+                    local insert = {}
+                    for _, c in ipairs(cats) do insert[#insert + 1] = c end
+                    local matched = {}
+                    for _, ix in ipairs(idxs) do matched[ix] = true end
+                    local newlist = {}
+                    for i = 1, #g.cats do
+                        if op.type == "addprevsibling" and matched[i] then
+                            for _, c in ipairs(insert) do newlist[#newlist + 1] = c end
+                        end
+                        newlist[#newlist + 1] = g.cats[i]
+                        if op.type == "addnextsibling" and matched[i] then
+                            for _, c in ipairs(insert) do newlist[#newlist + 1] = c end
+                        end
+                    end
+                    g.cats = newlist
+                elseif op.type == "add" then
+                    local newcat = cats[1]
+                    if newcat then g.cats[#g.cats + 1] = newcat end
+                end
+                return true
+            end
+            -- valueStep (Category child of Item)
+            if valueStep.lname == "category" then
+                local cats = collect_cats_kids(kids)
+                local newcat = cats[1]
+                if op.type == "remove" then
+                    table.sort(idxs, function(a, b) return a > b end)
+                    for _, ix in ipairs(idxs) do table.remove(g.cats, ix) end
+                elseif op.type == "merge" or op.type == "replace" then
+                    if newcat then for _, ix in ipairs(idxs) do g.cats[ix] = newcat end end
+                end
+                return true
+            end
+            return true
+        end
+        -- menu path existence for conditions
+        local function menu_path_exists(path_str)
+            local raw = path_str
+            if raw:sub(1, 1) == "~" then raw = raw:sub(2) end
+            local leading_desc = false
+            if raw:sub(1, 2) == "//" then leading_desc = true raw = raw:sub(3) end
+            local steps = split_steps(raw)
+            local rest = {}
+            local found = nil
+            for i, st in ipairs(steps) do
+                if st.lname == "constructionmenu" or st.lname == "regionmenu" then found = i break end
+            end
+            if found then
+                for i = found + 1, #steps do rest[#rest + 1] = steps[i] end
+            end
+            if rest[1] and rest[1].lname == "regionmenu" then table.remove(rest, 1) end
+            if #rest < 1 then return nil end
+            local reg = state.menu[rest[1].name]
+            if not reg then return false end
+            if not rest[2] then return true end
+            local mm = reg[rest[2].name]
+            if not mm then return false end
+            if not rest[3] then return true end
+            local g = mm[rest[3].name]
+            if not g then return false end
+            if not rest[4] then return true end
+            if not g.has_cats then return false end
+            local catsStep = rest[4]
+            if #catsStep.preds > 0 then
+                local r = eval_expr(catsStep.preds[1], { mode = "list", list = g.cats, idx = 1, total = #g.cats })
+                if r == false then return false end
+            end
+            if not rest[5] then return true end
+            local itemStep = rest[5]
+            if itemStep.lname ~= "item" then return true end
+            local idxs = select_menu_indices(g, itemStep, nil, true)
+            if #idxs == 0 then return false end
+            if not rest[6] then return true end
+            if rest[6].lname == "category" then
+                for _, ix in ipairs(idxs) do
+                    if g.cats[ix] ~= nil then return true end
+                end
+                return false
+            end
+            return true
+        end
+
+        -- ---- category/menu op application ---------------------------------
+        local function parse_abs_asset_selector(body)
+            -- body starts right after //; parse //Asset[...]/... or //Values[...]...
+            local preds = {}
+            local pos = 1
+            local kind = nil
+            if body:sub(1, 5) == "Asset" and body:sub(6, 6) == "[" then
+                kind = "asset"
+                pos = 6
+                while body:sub(pos, pos) == "[" do
+                    local e = match_bracket(body, pos)
+                    if not e then break end
+                    preds[#preds + 1] = body:sub(pos + 1, e - 1)
+                    pos = e + 1
+                end
+            elseif body:sub(1, 5) == "Values" and body:sub(6, 6) == "[" then
+                kind = "values"
+                local e = match_bracket(body, 6)
+                if e then
+                    preds[1] = body:sub(7, e - 1)
+                    pos = e + 1
+                end
+            elseif body:sub(1, 17) == "Asset/Values[Stand" then
+                kind = "assetvalues"
+            else
+                return nil
+            end
+            local rest = body:sub(pos)
+            return kind, preds, rest
+        end
+        local function category_targets(op, guid_ctx)
+            local raw = op.path or ""
+            if op.short then raw = "/Values/" .. raw end
+            raw = trim(raw)
+            if raw == "" then raw = "/" end
+            if raw:sub(1, 1) == "~" then raw = raw:sub(2) end
+            local leading_desc = false
+            local anchor = guid_ctx
+            local selected = nil
+            local global = false
+            local s = raw
+            local at_guid, rest_at = s:match("^@(%d+)(.*)$")
+            if at_guid then
+                anchor = at_guid
+                s = rest_at ~= "" and rest_at or "/"
+            end
+            if s:sub(1, 2) == "//" then
+                if anchor then
+                    return { anchor }, split_steps(s:sub(3)), false, true
+                end
+                leading_desc = true
+                local body = s:sub(3)
+                if body:match("^%*%[self::BuildingList%]") then
+                    local rest = body:gsub("^%*%[self::BuildingList%]", "", 1)
+                    return nil, split_steps("BuildingList" .. rest), true, true
+                end
+                local kind, preds, rest = parse_abs_asset_selector(body)
+                if kind == "asset" then
+                    selected = {}
+                    for g in pairs(state.cats) do
+                        local pass = true
+                        for _, p in ipairs(preds) do
+                            local r = match_asset_pred(p, g)
+                            if r == false then pass = false break end
+                        end
+                        if pass then selected[#selected + 1] = g end
+                    end
+                    local steps_tail = split_steps(rest)
+                    return selected, steps_tail, false, nil
+                elseif kind == "values" then
+                    local g = preds[1] and preds[1]:match("GUID%s*=%s*['\"]?(%d+)") or nil
+                    if not g then return {}, {}, false, nil end
+                    return { g }, split_steps(rest), false, nil
+                elseif kind == "assetvalues" then
+                    local g = body:match("GUID%s*=%s*['\"]?(%d+)")
+                    return g and { g } or {}, {}, false, nil
+                end
+                local b2 = body
+                if b2:match("^Values/") or b2:match("^ConstructionCategory")
+                        or b2:match("^BuildingList") or b2:match("^Item%[") then
+                    return nil, split_steps(b2), true, leading_desc
+                end
+                if b2:match("^Assets%[") then
+                    return "none", {}, false, nil
+                end
+                return "none", {}, false, nil
+            end
+            if anchor == nil then
+                -- absolute path without anchor: cannot match a GUID-less /Values on doc root
+                local steps = split_steps(s)
+                return {}, steps, false, nil
+            end
+            local steps = split_steps(s)
+            return { anchor }, steps, false, leading_desc
+        end
+        local function set_item_building(it, newb)
+            it.building = newb
+        end
+        local function select_content_items(op, guid_ctx)
+            local ci = trim(op.content_attr or "")
+            if ci == "" then return op.items or {} end
+            local path = ci
+            local child_sel = nil
+            local pre, sel = path:match("^(.-)/%*%[(.-)%]/text%s*%(%s*%)%s*$")
+            if pre and sel then
+                path = pre
+                child_sel = sel
+            else
+                path = path:gsub("/text%s*%(%s*%)%s*$", "")
+            end
+            local anchor, rest = path:match("^@(%d+)(.*)$")
+            if not anchor then
+                anchor = guid_ctx
+                rest = path
+            end
+            if not anchor then return {} end
+            rest = rest:gsub("^~/", ""):gsub("^/", "")
+            if child_sel then
+                local targets = walk_cat_steps(anchor, split_steps(rest), false)
+                local out = {}
+                for _, t in ipairs(targets) do
+                    if t.kind == "item" then
+                        local it = state.cats[t.cat] and state.cats[t.cat].items[t.idx]
+                        if it then
+                            local b = it.fields and it.fields.compactbuilding or nil
+                            if not b then b = it.building end
+                            if b then out[#out + 1] = { building = b, fields = {} } end
+                        end
+                    elseif t.kind == "list" then
+                        for _, it in ipairs(state.cats[t.cat].items) do
+                            local b = it.fields and it.fields.compactbuilding or nil
+                            if not b then b = it.building end
+                            if b then out[#out + 1] = { building = b, fields = {} } end
+                        end
+                    end
+                end
+                return out
+            end
+            local targets = walk_cat_steps(anchor, split_steps(rest), false)
+            local out = {}
+            local function push_item(it)
+                local f = {}
+                for k, v in pairs(it.fields or {}) do f[k] = v end
+                out[#out + 1] = { building = it.building, category = it.category, fields = f }
+            end
+            for _, t in ipairs(targets) do
+                if t.kind == "item" then
+                    local it = state.cats[t.cat] and state.cats[t.cat].items[t.idx]
+                    if it then push_item(it) end
+                elseif t.kind == "list" then
+                    for _, it in ipairs(state.cats[t.cat].items) do push_item(it) end
+                end
+            end
+            return out
+        end
+        local function apply_cat_target(op, guid_ctx)
+            local anchors, steps, global, leading_desc = category_targets(op, guid_ctx)
+            if anchors == "none" then return false end
+            if not anchors then anchors = {} end
+            local targets = {}
+            if global then
+                local cands = global_candidates(steps)
+                if cands then
+                    for g in pairs(cands) do
+                        if state.cats[g] then
+                            local ts = walk_cat_steps(g, steps, leading_desc)
+                            for _, t in ipairs(ts) do targets[#targets + 1] = t end
+                        end
+                    end
+                else
+                    for g in pairs(state.cats) do
+                        local ts = walk_cat_steps(g, steps, leading_desc)
+                        for _, t in ipairs(ts) do targets[#targets + 1] = t end
+                    end
+                end
+            else
+                for _, g in ipairs(anchors) do
+                    local ts = walk_cat_steps(g, steps, leading_desc)
+                    for _, t in ipairs(ts) do targets[#targets + 1] = t end
+                end
+            end
+            if #targets == 0 then
+                -- path may target an asset root / other field of existing anchor; consider matched if anchor exists
+                if anchors and #anchors > 0 and #steps == 0 then return true end
+                return false
+            end
+            local items_content = select_content_items(op, guid_ctx)
+            local function content_buildings()
+                local out = {}
+                for _, rec in ipairs(items_content) do
+                    if rec.building then out[#out + 1] = rec.building end
+                end
+                return out
+            end
+            local item_inserts = {}
+            local del_cats = {}
+            for _, t in ipairs(targets) do
+                if t.kind == "list" then
+                    local cat = state.cats[t.cat]
+                    if cat then
+                    if op.type == "add" then
+                        for _, rec in ipairs(items_content) do
+                            local it = { building = rec.building, fields = rec.fields or {} }
+                            cat.items[#cat.items + 1] = it
+                            bidx_add(rec.building, t.cat)
+                        end
+                    elseif op.type == "merge" then
+                        local b = content_buildings()
+                        for i = 1, #b do
+                            if cat.items[i] then
+                                cat.items[i].building = b[i]
+                            else
+                                cat.items[i] = { building = b[i], fields = {} }
+                            end
+                            bidx_add(b[i], t.cat)
+                        end
+                    elseif op.type == "replace" then
+                        local b = content_buildings()
+                        cat.items = {}
+                        for i = 1, #b do
+                            cat.items[i] = { building = b[i], fields = {} }
+                            bidx_add(b[i], t.cat)
+                        end
+                    elseif op.type == "remove" then
+                        cat.items = {}
+                    end
+                    end
+                elseif t.kind == "cat" then
+                    local cat = state.cats[t.cat]
+                    if cat then
+                        if op.type == "add" then
+                            for _, rec in ipairs(items_content) do
+                                if rec.building or next(rec.fields or {}) then
+                                    local f = {}
+                                    for k, v in pairs(rec.fields or {}) do f[k] = v end
+                                    cat.items[#cat.items + 1] = { building = rec.building, fields = f }
+                                    bidx_add(rec.building, t.cat)
+                                end
+                            end
+                        elseif op.type == "merge" then
+                            local b = content_buildings()
+                            if op.wrapper == "buildinglist" or op.wrapper == "constructioncategory" then
+                                for i = 1, #b do
+                                    if cat.items[i] then cat.items[i].building = b[i]
+                                    else cat.items[i] = { building = b[i], fields = {} } end
+                                    bidx_add(b[i], t.cat)
+                                end
+                            end
+                        elseif op.type == "replace" then
+                            local b = content_buildings()
+                            cat.items = {}
+                            for i = 1, #b do
+                                cat.items[i] = { building = b[i], fields = {} }
+                                bidx_add(b[i], t.cat)
+                            end
+                        elseif op.type == "remove" then
+                            cat.items = {}
+                        end
+                    end
+                elseif t.kind == "item" then
+                    local cat = state.cats[t.cat]
+                    local idx = t.idx
+                    if cat and cat.items[idx] then
+                        local it = cat.items[idx]
+                        if op.type == "remove" then
+                            it._del = true
+                            del_cats[t.cat] = true
+                        elseif op.type == "replace" then
+                            local b = content_buildings()[1]
+                            if b then
+                                it.building = b
+                                bidx_add(b, t.cat)
+                            else
+                                it._del = true
+                                del_cats[t.cat] = true
+                            end
+                        elseif op.type == "merge" then
+                            local b = content_buildings()[1]
+                            if b then it.building = b bidx_add(b, t.cat) end
+                            it.fields = it.fields or {}
+                            for k, v in pairs(op.fields or {}) do it.fields[k] = v end
+                            for _, rec in ipairs(items_content) do
+                                for k, v in pairs(rec.fields or {}) do it.fields[k] = v end
+                            end
+                        elseif op.type == "addnextsibling" or op.type == "addprevsibling" then
+                            local recs = {}
+                            for _, rec in ipairs(items_content) do
+                                local f = {}
+                                for kk, vv in pairs(rec.fields or {}) do f[kk] = vv end
+                                recs[#recs + 1] = { building = rec.building, fields = f }
+                                bidx_add(rec.building, t.cat)
+                            end
+                            item_inserts[#item_inserts + 1] = { cat = t.cat, idx = idx,
+                                after = (op.type == "addnextsibling"), recs = recs }
+                        elseif op.type == "add" then
+                            it.fields = it.fields or {}
+                            for k, v in pairs(op.fields or {}) do it.fields[k] = v end
+                            for _, rec in ipairs(items_content) do
+                                for k, v in pairs(rec.fields or {}) do it.fields[k] = v end
+                            end
+                        end
+                    end
+                elseif t.kind == "field" then
+                    local cat = state.cats[t.cat]
+                    local it = cat and cat.items[t.idx]
+                    if it then
+                        if t.field == "building" then
+                            if op.type == "remove" then
+                                it.building = nil
+                            elseif op.type == "replace" or op.type == "merge" then
+                                local b = content_buildings()[1]
+                                if b then it.building = b bidx_add(b, t.cat) end
+                            end
+                        elseif t.field == "category" then
+                            if op.type == "remove" then it.category = nil end
+                        end
+                    end
+                elseif t.kind == "field_other" then
+                    local cat = state.cats[t.cat]
+                    local it = cat and cat.items[t.idx]
+                    if it then
+                        it.fields = it.fields or {}
+                        if op.type == "remove" then
+                            it.fields[t.field] = nil
+                        elseif op.type == "add" or op.type == "merge" or op.type == "replace" then
+                            for k, v in pairs(op.fields or {}) do it.fields[k] = v end
+                            if op.fields[t.field] == nil then it.fields[t.field] = "1" end
+                        end
+                    end
+                end
+            end
+            if #item_inserts > 0 then
+                table.sort(item_inserts, function(a, b)
+                    if a.cat ~= b.cat then return tostring(a.cat) < tostring(b.cat) end
+                    return a.idx > b.idx
+                end)
+                for _, ins in ipairs(item_inserts) do
+                    local cat = state.cats[ins.cat]
+                    if cat then
+                        local pos = ins.idx + (ins.after and 1 or 0)
+                        for k = #ins.recs, 1, -1 do
+                            table.insert(cat.items, pos, ins.recs[k])
+                        end
+                    end
+                end
+            end
+            for cguid in pairs(del_cats) do
+                local cat = state.cats[cguid]
+                if cat then
+                    local kept = {}
+                    for _, it in ipairs(cat.items) do
+                        if not it._del then kept[#kept + 1] = it end
+                    end
+                    cat.items = kept
+                end
+            end
+            return true
+        end
+        local function generic_anchor_match(op, guid_ctx)
+            if guid_ctx then
+                if not asset_exists(guid_ctx) then return false end
+                if not op.path or op.path == "" or op.path == "/" then return true end
+                local p = trim(op.path)
+                if p:sub(1, 2) == "//" then
+                    local body = p:sub(3)
+                    if body:sub(1, 6) == "Assets" or body:sub(1, 5) == "Asset" then
+                        local g = body:match("GUID%s*=%s*['\"]?(%d+)")
+                        if g then return asset_exists(g) end
+                        return true
+                    end
+                    if body:sub(1, 6) == "Values" then
+                        local g = body:match("GUID%s*=%s*['\"]?(%d+)")
+                        if g then return asset_exists(g) end
+                    end
+                    return true
+                end
+                return true
+            end
+            local p = op.path or ""
+            if p == "" or p == "/" then return true end
+            if p:sub(1, 2) == "//" then
+                local body = p:sub(3)
+                local g = body:match("GUID%s*=%s*['\"]?(%d+)")
+                if g then return asset_exists(g) end
+                return true
+            end
+            if op.type == "assets" or op.type == "asset" then return true end
+            return false
+        end
+        local function read_slice(p, s, e)
+            local phys = physical(p)
+            local ok, f = pcall(function() return io.open(phys, "rb") end)
+            if not (ok and f) and OFF_CASEMAP_PATH then
+                if not CASEMAP then load_casemap() end
+                local real = CASEMAP and CASEMAP[lower(phys)]
+                if real then
+                    ok, f = pcall(function() return io.open(real, "rb") end)
+                end
+            end
+            if not (ok and f) then return nil end
+            local slice = nil
+            pcall(function()
+                local head = f:read(2)
+                if head and #head == 2 then
+                    local b1, b2 = head:byte(1), head:byte(2)
+                    if (b1 == 0xFF and b2 == 0xFE) or (b1 == 0xFE and b2 == 0xFF) then
+                        slice = false
+                    else
+                        f:seek("set", s - 1)
+                        slice = f:read(e - s + 1)
+                    end
+                end
+            end)
+            pcall(function() f:close() end)
+            if slice == false then
+                local text = open_read(p)
+                return text and text:sub(s, e) or nil
+            end
+            return slice
+        end
+        local function register_asset_defs(op)
+            for _, def in ipairs(op.asset_defs or {}) do
+                local g = def.guid
+                if g and g ~= "" then
+                    local tmpl = def.template
+                    if (not tmpl or tmpl == "") and def.base_guid and def.base_guid ~= "" then
+                        tmpl = state.templates[def.base_guid]
+                    end
+                    if not tmpl or tmpl == "" then
+                        tmpl = def.cat_children and "ConstructionCategory" or "BaseAsset"
+                    end
+                    state.created[g] = tmpl
+                    state.templates[g] = tmpl
+                    if tmpl == "ConstructionCategory" or def.cat_children then
+                        local items = {}
+                        for _, ch in ipairs(def.cat_children or {}) do
+                            items[#items + 1] = { building = ch, fields = {} }
+                            bidx_add(ch, g)
+                        end
+                        state.cats[g] = { items = items }
+                    end
+                    if state.need_tree[g] and not state.asset_trees[g] and def.file and def.s and def.e then
+                        local slice = read_slice(def.file, def.s, def.e)
+                        if slice then
+                            local node = parse_element(slice, 1)
+                            if node then state.asset_trees[g] = slim_node(node) end
+                        end
+                    end
+                end
+            end
+        end
+
+        -- ---- condition evaluation -----------------------------------------
+        local function slim_path_exists(node, path_str)
+            local steps = split_steps(path_str)
+            local nodes = { node }
+            if node and node.lname == "asset" then
+                for _, k in ipairs(node.kids or {}) do
+                    if k.lname == "values" then nodes = { k } break end
+                end
+            end
+            for _, step in ipairs(steps) do
+                if step.lname == "values" and #step.preds == 0 then
+                    -- root is Asset: descend to Values
+                    local nn = {}
+                    for _, nd in ipairs(nodes) do
+                        for _, k in ipairs(nd.kids or {}) do
+                            if k.lname == "values" then nn[#nn + 1] = k end
+                        end
+                    end
+                    if #nn > 0 then nodes = nn end
+                else
+                    local nn = {}
+                    for _, nd in ipairs(nodes) do
+                        for _, k in ipairs(nd.kids or {}) do
+                            if step.lname == "*" or k.lname == step.lname then
+                                local ok = true
+                                for _, pred in ipairs(step.preds) do
+                                    local r = eval_expr(pred, { mode = "node", node = k })
+                                    if r == false then ok = false break end
+                                end
+                                if ok then nn[#nn + 1] = k end
+                            end
+                        end
+                    end
+                    nodes = nn
+                end
+                if #nodes == 0 then return false end
+            end
+            return #nodes > 0
+        end
+        local function asset_path_exists(guid, rest)
+            rest = trim(rest or "")
+            if rest == "" or rest == "/" then return asset_exists(guid) end
+            if rest:sub(1, 1) == "/" then rest = rest:sub(2) end
+            if state.menu and guid == "25000035" then
+                local r = menu_path_exists(rest)
+                if r ~= nil then return r end
+            end
+            local cat = state.cats[guid]
+            if cat then
+                local targets = resolve_cat_targets_for(guid, rest, false, true)
+                return #targets > 0
+            end
+            if state.asset_trees[guid] then
+                return slim_path_exists(state.asset_trees[guid], rest)
+            end
+            if state.cats[guid] then return false end
+            if not asset_exists(guid) then return false end
+            return nil
+        end
+        local function eval_condition(cond, target_guid, op)
+            cond = trim(cond or "")
+            if cond == "" then return true end
+            local neg = false
+            if cond:sub(1, 1) == "!" and cond:sub(1, 2) ~= "!=" then
+                neg = true
+                cond = trim(cond:sub(2))
+            end
+            if cond:sub(1, 1) == "#" and not cond:find(" and ", 1, true)
+                    and not cond:find(" or ", 1, true) then
+                local id = cond:sub(2)
+                local active = (loaded_mod_ids[id] or declared_deps[id]) and true or false
+                if neg then return not active end
+                return active
+            end
+            local fguid, frest = cond:match("^@(%d+)(.*)$")
+            if fguid and (frest == "" or frest == "/") then
+                local active = asset_exists(fguid)
+                if neg then return not active end
+                return active
+            end
+            if target_guid and (cond:match("^~?/?Values/") or cond:match("^~/?Values/"))
+                    and not cond:find(" and ", 1, true) and not cond:find(" or ", 1, true) then
+                local rp = cond
+                if rp:sub(1, 2) == "~/" then rp = rp:sub(3)
+                elseif rp:sub(1, 1) == "~" then rp = rp:sub(2)
+                elseif rp:sub(1, 1) == "/" then rp = rp:sub(2) end
+                local r = asset_path_exists(target_guid, rp)
+                if r == nil then return false end
+                if neg then return not r end
+                return r
+            end
+            -- replace #modid tokens with true()/false()
+            local replaced = cond:gsub("#([%w_%-%.]+)", function(id)
+                if loaded_mod_ids[id] or declared_deps[id] then return "true()" else return "false()" end
+            end)
+            replaced = replaced:gsub("%$([%w_%-%.]+)", "false()")
+            local function eval_atom(s)
+                s = strip_outer_parens(trim(s))
+                if s == "" then return true end
+                if s == "true()" then return true end
+                if s == "false()" then return false end
+                local ors = split_top_kw(s, "or")
+                if #ors > 1 then
+                    local unk = false
+                    for _, p in ipairs(ors) do
+                        local r = eval_atom(p)
+                        if r == true then return true end
+                        if r == nil then unk = true end
+                    end
+                    if unk then return nil end
+                    return false
+                end
+                local ands = split_top_kw(s, "and")
+                if #ands > 1 then
+                    local unk = false
+                    for _, p in ipairs(ands) do
+                        local r = eval_atom(p)
+                        if r == false then return false end
+                        if r == nil then unk = true end
+                    end
+                    if unk then return nil end
+                    return true
+                end
+                if s:sub(1, 4) == "not(" and s:sub(-1) == ")" then
+                    local r = eval_atom(s:sub(5, -2))
+                    if r == nil then return nil end
+                    return not r
+                end
+                local at_guid, rest = s:match("^@(%d+)(.*)$")
+                if at_guid then
+                    local r = asset_path_exists(at_guid, rest)
+                    return r
+                end
+                local vg, vrest = s:match("^//Values%[Standard/GUID%s*=%s*['\"]?(%d+)['\"]?%](.*)$")
+                if vg then
+                    local r = asset_path_exists(vg, vrest)
+                    if r == nil and asset_exists(vg) and (vrest == "" or vrest == "/") then return true end
+                    return r
+                end
+                local vg2, vrest2 = s:match("^/Values%[Standard/GUID%s*=%s*['\"]?(%d+)['\"]?%](.*)$")
+                if vg2 then
+                    local r = asset_path_exists(vg2, vrest2)
+                    if r == nil and asset_exists(vg2) and (vrest2 == "" or vrest2 == "/") then return true end
+                    return r
+                end
+                local ag, arest = s:match("^//Asset%[(.*)%](.*)$")
+                if ag then
+                    -- predicate inside first bracket (may contain multiple)
+                    local n = s:sub(3)
+                    local pos = 6
+                    local preds = {}
+                    while n:sub(pos, pos) == "[" do
+                        local e = match_bracket(n, pos)
+                        if not e then break end
+                        preds[#preds + 1] = n:sub(pos + 1, e - 1)
+                        pos = e + 1
+                    end
+                    local after = n:sub(pos)
+                    local cands = {}
+                    for g in pairs(state.cats) do cands[#cands + 1] = g end
+                    for g in pairs(state.created) do if not state.cats[g] then cands[#cands + 1] = g end end
+                    local matched = false
+                    for _, g in ipairs(cands) do
+                        local pass = true
+                        for _, p in ipairs(preds) do
+                            local r = match_asset_pred(p, g)
+                            if r == false then pass = false break end
+                        end
+                        if pass then
+                            if after == "" or after == "/" then matched = true break end
+                            local ar = asset_path_exists(g, after)
+                            if ar == true then matched = true break end
+                            if ar == nil then return nil end
+                        end
+                    end
+                    return matched
+                end
+                local sg = s:match("^//Values%[(.-)%](.*)$")
+                local body = s:match("^//(.*)$")
+                if body then
+                    local sn = body:match("^([%w_]+)")
+                    if sn == "ConstructionCategory" or sn == "BuildingList" then
+                        local steps = split_steps(body)
+                        local cands = global_candidates(steps)
+                        if cands then
+                            for g in pairs(cands) do
+                                if state.cats[g] and #walk_cat_steps(g, steps, true, true) > 0 then return true end
+                            end
+                            return false
+                        end
+                        for g in pairs(state.cats) do
+                            if #walk_cat_steps(g, steps, true, true) > 0 then return true end
+                        end
+                        return false
+                    end
+                    return nil
+                end
+                -- relative path
+                local rel = s
+                if rel:sub(1, 2) == "~/" then rel = rel:sub(3) end
+                if rel:sub(1, 1) == "~" then rel = rel:sub(2) end
+                if target_guid then
+                    local r = asset_path_exists(target_guid, rel)
+                    if r ~= nil then return r end
+                    return nil
+                end
+                if rel == "" then return nil end
+                return nil
+            end
+            local result = eval_atom(replaced)
+            if result == nil then return false end
+            if neg then return not result end
+            return result
+        end
+
+        -- ---- collect needed GUIDs from conditions --------------------------
+        local function visit_program(kids, fn)
+            for _, el in ipairs(kids or {}) do
+                if el.kind == "group" then
+                    visit_program(el.kids, fn)
+                elseif el.kind == nil then
+                    fn(el)
+                end
+            end
+        end
+        local cand_need = {}
+        local known_cat = {}
+        for g in pairs(state.cats) do known_cat[g] = true end
+        for _, prog in ipairs(mod_programs) do
+            visit_program(prog.kids, function(op)
+                if op.condition and op.condition ~= "" then
+                    for g in op.condition:gmatch("@(%d+)") do cand_need[g] = true end
+                    for g in op.condition:gmatch("GUID%s*=%s*['\"]?(%d+)") do cand_need[g] = true end
+                    for g in op.condition:gmatch("@(%d+)/") do state.need_tree[g] = true end
+                end
+                if op.content_attr and op.content_attr ~= "" then
+                    local g = op.content_attr:match("@(%d+)")
+                    if g then cand_need[g] = true end
+                end
+                for _, def in ipairs(op.asset_defs or {}) do
+                    if def.template == "ConstructionCategory" or def.cat_children then
+                        known_cat[def.guid] = true
+                    end
+                end
+            end)
+        end
+        do
+            local function scan_conds(kids)
+                for _, el in ipairs(kids or {}) do
+                    if el.kind == "group" then
+                        local c = el.cond or ""
+                        if c ~= "" then
+                            for g in c:gmatch("@(%d+)") do cand_need[g] = true end
+                            for g in c:gmatch("GUID%s*=%s*['\"]?(%d+)") do cand_need[g] = true end
+                            for g in c:gmatch("@(%d+)/") do state.need_tree[g] = true end
+                        end
+                        scan_conds(el.kids)
+                    end
+                end
+            end
+            for _, prog in ipairs(mod_programs) do scan_conds(prog.kids) end
+        end
+        for g in pairs(cand_need) do state.need[g] = true end
+        local function op_relevant(op)
+            local p = op.path_low or lower(op.path or "")
+            if p:find("constructionmenu", 1, true) or p:find("constructioncategory", 1, true)
+                    or p:find("buildinglist", 1, true) or p:find("self::buildinglist", 1, true) then
+                return true
+            end
+            for _, g in ipairs(op.guids or {}) do
+                if g == "25000035" or known_cat[g] or cand_need[g] then return true end
+            end
+            if op.guid and (op.guid == "25000035" or known_cat[op.guid] or cand_need[op.guid]) then
+                return true
+            end
+            local ag = (op.path or ""):match("^@(%d+)")
+            if ag and (known_cat[ag] or cand_need[ag]) then return true end
+            local pg = (op.path or ""):match("GUID%s*=%s*['\"]?(%d+)")
+            if pg and (known_cat[pg] or cand_need[pg]) then return true end
+            if op.type == "assets" or op.type == "asset" then
+                local defs = {}
+                for _, def in ipairs(op.asset_defs or {}) do
+                    if def.template == "ConstructionCategory" or def.cat_children
+                            or cand_need[def.guid] or known_cat[def.guid] then
+                        defs[#defs + 1] = def
+                    end
+                end
+                op.asset_defs = defs
+                return #defs > 0
+            end
+            local defs = {}
+            for _, def in ipairs(op.asset_defs or {}) do
+                if def.template == "ConstructionCategory" or def.cat_children
+                        or cand_need[def.guid] or known_cat[def.guid] then
+                    defs[#defs + 1] = def
+                end
+            end
+            op.asset_defs = defs
+            return #defs > 0
+        end
+        local function filter_kids(kids)
+            local out = {}
+            for _, el in ipairs(kids or {}) do
+                if el.kind == "group" then
+                    local nk = filter_kids(el.kids)
+                    if #nk > 0 then
+                        el.kids = nk
+                        out[#out + 1] = el
+                    end
+                elseif op_relevant(el) then
+                    out[#out + 1] = el
+                end
+            end
+            return out
+        end
+        for _, prog in ipairs(mod_programs) do
+            prog.kids = filter_kids(prog.kids)
+            visit_program(prog.kids, function(op)
+                ops[#ops + 1] = op
+            end)
+        end
+
+        -- ---- apply loaded mods in load order ------------------------------
+        for _, mod in ipairs(mods_list) do
+            loaded_mod_ids[mod.mod_id] = true
+            for _, dep in ipairs(mod.deps or {}) do
+                declared_deps[dep] = true
+            end
+        end
+        local function apply_leaf(op, guid_ctx, mod)
+            if op.condition and op.condition ~= "" then
+                if not eval_condition(op.condition, guid_ctx, op) then return end
+            end
+            if op.type == "none" then return end
+            local path_low = op.path_low or lower(op.path or "")
+            local menu_target = (guid_ctx == "25000035") or path_low:find("constructionmenu", 1, true) ~= nil
+            local matched = false
+            if menu_target then
+                matched = apply_menu_op(op, guid_ctx)
+            elseif op.type == "assets" or op.type == "asset" then
+                matched = true
+            elseif op.template_attr or op.property_attr then
+                matched = true
+            else
+                local cat_path = path_low:find("constructioncategory", 1, true) ~= nil
+                    or path_low:find("buildinglist", 1, true) ~= nil
+                    or (guid_ctx and state.cats[guid_ctx]
+                        and (path_low == "" or path_low == "/" or path_low:find("values", 1, true) ~= nil))
+                local abs_item_path = path_low:find("//", 1, true) ~= nil
+                    and (path_low:find("item[building", 1, true) ~= nil
+                        or path_low:find("item[category", 1, true) ~= nil)
+                if cat_path or abs_item_path then
+                    matched = apply_cat_target(op, guid_ctx)
+                else
+                    matched = generic_anchor_match(op, guid_ctx)
+                end
+            end
+            if matched and op.type ~= "remove" then
+                if op.asset_defs and #op.asset_defs > 0 then register_asset_defs(op) end
+            end
+        end
+        local function execute_kids(kids, mod, depth)
+            if depth and depth > 200 then return end
+            for _, el in ipairs(kids or {}) do
+                if el.kind == "group" then
+                    local mr = tonumber(el.maxrepeat or "1") or 1
+                    if mr < 1 then mr = 1 elseif mr > 1000 then mr = 1000 end
+                    local reps = 0
+                    while reps < mr do
+                        if el.cond and el.cond ~= "" then
+                            if not eval_condition(el.cond, nil, el) then break end
+                        end
+                        execute_kids(el.kids, mod, (depth or 0) + 1)
+                        reps = reps + 1
+                    end
+                else
+                    local guids = el.guids or {}
+                    if #guids == 0 then
+                        apply_leaf(el, nil, mod)
+                    else
+                        for _, g in ipairs(guids) do
+                            apply_leaf(el, g, mod)
+                        end
+                    end
+                end
+            end
+        end
+        for _, prog in ipairs(mod_programs) do
+            execute_kids(prog.kids, prog.mod, 0)
+        end
+
+        -- ---- compute region menu graph (build mode) ------------------------
+        local function region_build_nodes(region)
+            local reg = state.menu[region]
+            local nodes = {}
+            if not reg then return nodes end
+            local roots = {}
+            for modeName, groups in pairs(reg) do
+                if modeName ~= "OrnamentsMode" then
+                    for _, g in pairs(groups) do
+                        for _, c in ipairs(g.cats) do roots[#roots + 1] = c end
+                    end
+                end
+            end
+            local visited = {}
+            local stack = {}
+            for i = #roots, 1, -1 do stack[#stack + 1] = roots[i] end
+            while #stack > 0 do
+                local cat = table.remove(stack)
+                if cat and not visited[cat] then
+                    local def = state.cats[cat]
+                    if def then
+                        visited[cat] = true
+                        nodes[cat] = true
+                        for i = #def.items, 1, -1 do
+                            local ch = def.items[i].building
+                            if ch then
+                                if state.cats[ch] then
+                                    if not visited[ch] then stack[#stack + 1] = ch end
+                                else
+                                    nodes[ch] = true
+                                end
+                            end
+                        end
+                    end
+                end
+            end
+            return nodes
+        end
+        for key in pairs(state.menu) do
+            base_sets[key] = region_build_nodes(key)
+        end
+        for _, key in ipairs(REGION_KEYS) do
+            if not base_sets[key] then base_sets[key] = region_build_nodes(key) end
+        end
+
         local session_owned_region = {}
         for _, s in ipairs(sessions) do
             local bucket = session_owned_region[s.region]
@@ -1911,7 +4303,6 @@ if (not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD then
         for _, key in ipairs(REGION_KEYS) do
             local r = regions[key]
             local set = {}
-            for g in pairs(r.preset) do set[g] = true end
             local scanned = base_sets[key] or {}
             for g in pairs(scanned) do set[g] = true end
             local owned = session_owned_region[key]
