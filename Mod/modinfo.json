@@ -19,17 +19,17 @@
     "Taiwanese": "Component"
   },
   "ModName": {
-    "Chinese": "SBR Runtime Scan (test)",
-    "English": "SBR Runtime Scan (test)",
-    "French": "SBR Runtime Scan (test)",
-    "German": "SBR Runtime Scan (test)",
-    "Italian": "SBR Runtime Scan (test)",
-    "Japanese": "SBR Runtime Scan (test)",
-    "Korean": "SBR Runtime Scan (test)",
-    "Polish": "SBR Runtime Scan (test)",
-    "Russian": "SBR Runtime Scan (test)",
-    "Spanish": "SBR Runtime Scan (test)",
-    "Taiwanese": "SBR Runtime Scan (test)"
+    "Chinese": "Session Based Regions",
+    "English": "Session Based Regions",
+    "French": "Session Based Regions",
+    "German": "Session Based Regions",
+    "Italian": "Session Based Regions",
+    "Japanese": "Session Based Regions",
+    "Korean": "Session Based Regions",
+    "Polish": "Session Based Regions",
+    "Russian": "Session Based Regions",
+    "Spanish": "Session Based Regions",
+    "Taiwanese": "Session Based Regions"
   },
   "Description": {
     "Chinese": "Shared session-based region menu gate. Locks each registered session's construction menu while the player is inside another session, and restores progression everywhere else.",
