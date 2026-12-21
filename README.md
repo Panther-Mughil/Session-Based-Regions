@@ -37,4 +37,4 @@ The scanner, Enclave files, the right-click switch, road unlocks and the Arctic 
 
 ## Licence
 
-MIT, see [LICENSE](LICENSE). If you use or build on SBR, a credit to Panther Mughil is appreciated. Anno 1800 is a trademark of Ubisoft. This project is not affiliated with Ubisoft.
+MIT, see [LICENSE](LICENSE). If you use or build on SBR, a credit to Panther is appreciated. Anno 1800 is a trademark of Ubisoft. This project is not affiliated with Ubisoft.
