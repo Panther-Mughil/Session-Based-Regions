@@ -6,9 +6,9 @@ Mod ID `session_based_regions`, version `0.1.0` (pre-1.0). Streets Unified is bu
 
 ## Install
 
-1. Download `Session_Based_Regions_<version>.zip` from the [Releases](../../releases) page.
-2. Unzip it into the game's `mods` folder, so the mod folder sits directly inside `mods`.
-3. Start the game with the mod loader (GU17 or later). Enclave mods list `session_based_regions` as a dependency.
+Players do not install SBR on its own. It comes inside an Enclave mod (for example Land of Harvests or The Golden Fibre), as a nested folder in that mod. Install the Enclave mod and start the game with the mod loader (GU17 or later).
+
+Enclave makers: download `Session_Based_Regions_<version>.zip` from the [Releases](../../releases) page and bundle the zip contents as a nested folder inside your mod. If several mods carry SBR, the loader keeps the copy with the highest version.
 
 ## How it works
 
