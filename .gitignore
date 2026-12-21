@@ -25,8 +25,9 @@ Anno1800_LOGFILE_*.log
 
 # Added by the SBR import (2026-12-21)
 *.pyc
-Mod/.modcache/
+Source/.modcache/
 Scratch/
 luac.out
-Source/scan_annomod_out/
-Source/menu_scanner_out/cache_*/
+
+# Releases are zips on GitHub Releases, never in the repo
+*.zip
