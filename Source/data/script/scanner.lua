@@ -675,10 +675,11 @@ if (not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD then
         local function parse_start_tag(text, pos)
             local i = pos + 1
             local name = text:match("^([%w_%-%.:]+)", i)
-            if not name then return nil, nil, false, pos + 1 end
+            if not name then return nil, nil, false, pos + 1, true end
             i = i + #name
             local attrs = {}
             local selfclose = false
+            local bad = false
             local n = #text
             while i <= n do
                 local c = text:sub(i, i)
@@ -697,8 +698,10 @@ if (not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD then
                             local q = text:sub(i, i)
                             if q == '"' or q == "'" then
                                 local j = text:find(q, i + 1, true)
-                                if not j then j = n end
-                                attrs[a] = decode_entities(text:sub(i + 1, j - 1))
+                                if not j then bad = true j = n end
+                                local val = text:sub(i + 1, j - 1)
+                                if val:find("<", 1, true) then bad = true end
+                                attrs[a] = decode_entities(val)
                                 i = j + 1
                             else
                                 local v = text:match("^[^%s>]+", i) or ""
@@ -709,7 +712,7 @@ if (not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD then
                     end
                 end
             end
-            return name, attrs, selfclose, i
+            return name, attrs, selfclose, i, bad
         end
         decode_text = function(s)
             if type(s) ~= "string" or #s < 2 then return s end
@@ -959,8 +962,9 @@ if (not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD then
             local stack = { top }
             local i = 1
             local n = #text
+            local bad = false
             if text:sub(1, 3) == "\239\187\191" then i = 4 end
-            while i <= n do
+            while i <= n and not bad do
                 local lt = text:find("<", i, true)
                 if not lt then break end
                 if text:sub(lt, lt + 3) == "<!--" then
@@ -979,14 +983,17 @@ if (not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD then
                     local e = text:find(">", lt + 2, true) or n
                     local cname = lower(trim(text:sub(lt + 2, e - 1)))
                     i = e + 1
-                    while #stack > 1 do
-                        local g = stack[#stack]
+                    local top_frame = stack[#stack]
+                    if #stack > 1 and top_frame.tag == cname then
                         stack[#stack] = nil
-                        if g.tag == cname then break end
+                    else
+                        bad = true
                     end
                 else
-                    local name, attrs, selfclose, ni = parse_start_tag(text, lt)
-                    if not name then
+                    local name, attrs, selfclose, ni, attr_bad = parse_start_tag(text, lt)
+                    if attr_bad then
+                        bad = true
+                    elseif not name then
                         i = lt + 1
                     else
                         local lname = lower(name)
@@ -994,7 +1001,7 @@ if (not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD then
                         local cur = stack[#stack]
                         if cur.kind == "ignore" then
                             if not selfclose then
-                                i = skip_element_body(text, ni, false)
+                                stack[#stack + 1] = { kind = "ignore", tag = lname }
                             end
                         elseif cur.kind == "root" then
                             if lname == "modops" then
@@ -1049,14 +1056,20 @@ if (not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD then
                                             SEEN_INCLUDES[ikey] = true
                                             local t = open_read(target)
                                             if t and #t > 0 and include_depth < 100 then
-                                                g.kids = parse_program_file(t, target, mod, root_path, include_depth + 1)
+                                                local sub = parse_program_file(t, target, mod, root_path, include_depth + 1)
+                                                if sub == nil then
+                                                    bad = true
+                                                else
+                                                    g.kids = sub
+                                                end
                                             end
                                         end
                                         cur.kids[#cur.kids + 1] = g
+                                        if not selfclose then stack[#stack + 1] = { kind = "ignore", tag = lname } end
                                     end
                                 end
                             elseif not selfclose then
-                                i = skip_element_body(text, ni, false)
+                                stack[#stack + 1] = { kind = "ignore", tag = lname }
                             end
                         else
                             -- inside a group / include frame
@@ -1105,7 +1118,12 @@ if (not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD then
                                         SEEN_INCLUDES[ikey] = true
                                         local t = open_read(target)
                                         if t and #t > 0 and include_depth < 100 then
-                                            g.kids = parse_program_file(t, target, mod, root_path, include_depth + 1)
+                                            local sub = parse_program_file(t, target, mod, root_path, include_depth + 1)
+                                            if sub == nil then
+                                                bad = true
+                                            else
+                                                g.kids = sub
+                                            end
                                         end
                                     end
                                     cur.kids[#cur.kids + 1] = g
@@ -1118,6 +1136,7 @@ if (not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD then
                     end
                 end
             end
+            if bad or #stack > 1 then return nil end
             return top.kids
         end
 
@@ -1695,6 +1714,11 @@ if (not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD then
                 local text = open_read(current_file)
                 if not text then return end
                 local kids = parse_program_file(text, current_file, mod, root, 0)
+                if kids == nil then
+                    plog("SKIP mod=" .. tostring(mod.mod_id) .. " file=" .. current_file
+                        .. " error=malformed_xml")
+                    return
+                end
                 mod_programs[#mod_programs + 1] = { mod = mod, kids = kids, file = current_file }
             end)
             if not ok_mod then
@@ -2511,6 +2535,21 @@ if (not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD then
             end
             return s
         end
+        local function not_call_inner(s)
+            local rest = s:match("^not%s*(.*)$")
+            if not rest or rest:sub(1, 1) ~= "(" or rest:sub(-1) ~= ")" then return nil end
+            local inner = rest:sub(2, -2)
+            local depth = 1
+            for i = 1, #inner do
+                local c = inner:sub(i, i)
+                if c == "(" then depth = depth + 1
+                elseif c == ")" then
+                    depth = depth - 1
+                    if depth == 0 and i < #inner then return nil end
+                end
+            end
+            return inner
+        end
         local function find_cmp(s)
             local depth, quote = 0, nil
             local i = 1
@@ -2721,23 +2760,11 @@ if (not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD then
                 if unk then return nil end
                 return true
             end
-            if s:sub(1, 4) == "not(" and s:sub(-1) == ")" then
-                local inner = s:sub(5, -2)
-                -- only if the closing paren matches the opening not call
-                local ok = true
-                local depth = 1
-                for i = 1, #inner do
-                    local c = inner:sub(i, i)
-                    if c == "(" then depth = depth + 1
-                    elseif c == ")" then depth = depth - 1
-                        if depth == 0 and i < #inner then ok = false break end
-                    end
-                end
-                if ok then
-                    local r = eval_expr(inner, ctx)
-                    if r == nil then return nil end
-                    return not r
-                end
+            local inner = not_call_inner(s)
+            if inner then
+                local r = eval_expr(inner, ctx)
+                if r == nil then return nil end
+                return not r
             end
             if s == "true()" then return true end
             if s == "false()" then return false end
@@ -2918,8 +2945,9 @@ if (not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD then
                 return true
             end
             pred = strip_outer_parens(pred)
-            if pred:sub(1, 4) == "not(" and pred:sub(-1) == ")" then
-                local r = match_asset_pred(pred:sub(5, -2), guid)
+            local inner = not_call_inner(pred)
+            if inner then
+                local r = match_asset_pred(inner, guid)
                 if r == nil then return nil end
                 return not r
             end
@@ -3977,8 +4005,9 @@ if (not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD then
                     if unk then return nil end
                     return true
                 end
-                if s:sub(1, 4) == "not(" and s:sub(-1) == ")" then
-                    local r = eval_atom(s:sub(5, -2))
+                local inner = not_call_inner(s)
+                if inner then
+                    local r = eval_atom(inner)
                     if r == nil then return nil end
                     return not r
                 end
