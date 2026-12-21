@@ -615,6 +615,7 @@ if (not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD then
             end
             return OFF_GAME .. "/" .. p
         end
+        local decode_text
         local function open_read(p)
             local phys = physical(p)
             local ok, f = pcall(function() return io.open(phys, "rb") end)
@@ -630,7 +631,13 @@ if (not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD then
             if not (ok and f) then return nil end
             local okr, s = pcall(function() return f:read("*a") end)
             pcall(function() f:close() end)
-            if okr and type(s) == "string" then return s end
+            if okr and type(s) == "string" then
+                local b1, b2 = s:byte(1), s:byte(2)
+                if (b1 == 0xFF and b2 == 0xFE) or (b1 == 0xFE and b2 == 0xFF) then
+                    s = decode_text(s)
+                end
+                return s
+            end
             return nil
         end
 
@@ -695,20 +702,50 @@ if (not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD then
             end
             return name, attrs, selfclose, i
         end
-        local parse_element
-        parse_element = function(text, pos)
+        decode_text = function(s)
+            if type(s) ~= "string" or #s < 2 then return s end
+            local b1, b2 = s:byte(1), s:byte(2)
+            if not ((b1 == 0xFF and b2 == 0xFE) or (b1 == 0xFE and b2 == 0xFF)) then
+                return s
+            end
+            local big = (b1 == 0xFE)
+            local out = {}
+            local i = 3
+            local n = #s
+            while i + 1 <= n do
+                local x, y = s:byte(i), s:byte(i + 1)
+                local cp
+                if big then cp = x * 256 + y else cp = y * 256 + x end
+                i = i + 2
+                if cp >= 0xD800 and cp <= 0xDBFF and i + 1 <= n then
+                    local x2, y2 = s:byte(i), s:byte(i + 1)
+                    local lo
+                    if big then lo = x2 * 256 + y2 else lo = y2 * 256 + x2 end
+                    if lo >= 0xDC00 and lo <= 0xDFFF then
+                        cp = 0x10000 + (cp - 0xD800) * 0x400 + (lo - 0xDC00)
+                        i = i + 2
+                    end
+                end
+                out[#out + 1] = encode_utf8(cp)
+            end
+            return table.concat(out)
+        end
+        local function parse_element(text, pos)
             local name, attrs, selfclose, i = parse_start_tag(text, pos)
-            local node = { name = name or "", attrs = attrs or {}, children = {}, text = "" }
-            if selfclose or not name then return node, i end
-            local buf = {}
+            local root = { name = name or "", attrs = attrs or {}, children = {}, text = "" }
+            if selfclose or not name then return root, i end
+            local stack_nodes, stack_bufs = { root }, { {} }
+            local depth = 1
             local n = #text
-            while i <= n do
+            while depth > 0 and i <= n do
                 local lt = text:find("<", i, true)
+                local frame_node, frame_buf = stack_nodes[depth], stack_bufs[depth]
                 if not lt then
-                    buf[#buf + 1] = text:sub(i)
+                    frame_buf[#frame_buf + 1] = text:sub(i)
+                    i = n + 1
                     break
                 end
-                if lt > i then buf[#buf + 1] = text:sub(i, lt - 1) end
+                if lt > i then frame_buf[#frame_buf + 1] = text:sub(i, lt - 1) end
                 if text:sub(lt, lt + 3) == "<!--" then
                     local e = text:find("-->", lt + 4, true)
                     if not e then i = n + 1 break end
@@ -716,7 +753,7 @@ if (not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD then
                 elseif text:sub(lt, lt + 8) == "<![CDATA[" then
                     local e = text:find("]]>", lt + 9, true)
                     if not e then i = n + 1 break end
-                    buf[#buf + 1] = text:sub(lt + 9, e - 1)
+                    frame_buf[#frame_buf + 1] = text:sub(lt + 9, e - 1)
                     i = e + 3
                 elseif text:sub(lt, lt + 1) == "<?" or text:sub(lt, lt + 1) == "<!" then
                     local e = text:find(">", lt + 2, true)
@@ -726,19 +763,51 @@ if (not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD then
                     local e = text:find(">", lt + 2, true)
                     if not e then i = n + 1 break end
                     i = e + 1
-                    break
+                    frame_node.text = table.concat(frame_buf)
+                    stack_nodes[depth] = nil
+                    stack_bufs[depth] = nil
+                    depth = depth - 1
                 else
-                    local child, ni = parse_element(text, lt)
-                    node.children[#node.children + 1] = child
+                    local child_name, child_attrs, child_self, ni = parse_start_tag(text, lt)
+                    local child = { name = child_name or "", attrs = child_attrs or {},
+                        children = {}, text = "" }
+                    frame_node.children[#frame_node.children + 1] = child
                     i = ni
+                    if child_name and not child_self then
+                        depth = depth + 1
+                        stack_nodes[depth] = child
+                        stack_bufs[depth] = {}
+                    end
                 end
             end
-            node.text = table.concat(buf)
-            return node, i
+            while depth > 0 do
+                stack_nodes[depth].text = table.concat(stack_bufs[depth])
+                stack_nodes[depth] = nil
+                stack_bufs[depth] = nil
+                depth = depth - 1
+            end
+            return root, i
         end
+        local preorder_depth = 0
+        local preorder_stacks = {}
         local function preorder(node, fn)
-            fn(node)
-            for i = 1, #node.children do preorder(node.children[i], fn) end
+            preorder_depth = preorder_depth + 1
+            local stack = preorder_stacks[preorder_depth]
+            if not stack then stack = {} preorder_stacks[preorder_depth] = stack end
+            local top = 1
+            stack[1] = node
+            while top > 0 do
+                local n = stack[top]
+                stack[top] = nil
+                top = top - 1
+                fn(n)
+                local children = n.children
+                for i = #children, 1, -1 do
+                    top = top + 1
+                    stack[top] = children[i]
+                end
+            end
+            preorder_depth = preorder_depth - 1
         end
         local function child_text(node, name)
             for i = 1, #node.children do
@@ -799,7 +868,7 @@ if (not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD then
             local lp = lower(path)
             local out = {}
             local pos = 1
-            while true do
+            while pos <= #lp do
                 local a = lp:find("category", pos, true)
                 local b = lp:find("building", pos, true)
                 local s, wlen
@@ -827,7 +896,7 @@ if (not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD then
             local lp = lower(path)
             local out = {}
             local pos = 1
-            while true do
+            while pos <= #lp do
                 local s = lp:find("item", pos, true)
                 if not s then break end
                 local j = s + 4
@@ -1021,7 +1090,7 @@ if (not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD then
         local function path_region(path, region_keys)
             local lp = lower(path)
             local pos = 1
-            while true do
+            while pos <= #lp do
                 local s = lp:find("regionmenu/", pos, true)
                 if not s then return nil end
                 local after = s + 11
@@ -1034,6 +1103,7 @@ if (not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD then
                 end
                 pos = s + 1
             end
+            return nil
         end
 
         -- ---------------- mod discovery from mod-loader.log ---------------
@@ -1067,11 +1137,16 @@ if (not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD then
             end
         end
 
+        local function folder_name(p)
+            p = slash(p):gsub("/+$", "")
+            return p:match("([^/]+)$") or p
+        end
         local function read_mod_id(root)
             local t = open_read(root .. "/modinfo.json")
-            if not t then return nil, "0" end
+            if not t then return folder_name(root), "0" end
             local mid = t:match('"ModID"%s*:%s*"([^"]*)"')
             local ver = t:match('"Version"%s*:%s*"([^"]*)"') or "0"
+            if not mid or mid == "" then mid = folder_name(root) end
             return mid, ver
         end
         local function version_key(v)
@@ -1127,34 +1202,48 @@ if (not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD then
         local ops = {}
         local seen_file = {}
         for _, mod in ipairs(mods_list) do
-            local root = slash(mod.path)
-            local stack = { root .. "/data/config/export/main/asset/assets.xml" }
-            local seen_local = {}
-            while #stack > 0 do
-                local path = table.remove(stack)
-                path = collapse(path)
-                local key = lower(path)
-                if not seen_local[key] and not seen_file[key] then
-                    seen_local[key] = true
-                    seen_file[key] = true
-                    local text = open_read(path)
-                    if text then
-                        local file_ops, includes = scan_xml(text)
-                        for _, node in ipairs(file_ops) do
-                            ops[#ops + 1] = parse_op(node, mod, path)
+            local mod_ops = {}
+            local current_file = "(mod)"
+            local ok_mod, err_mod = pcall(function()
+                local root = slash(mod.path)
+                local stack = { root .. "/data/config/export/main/asset/assets.xml" }
+                local seen_local = {}
+                while #stack > 0 do
+                    local path = table.remove(stack)
+                    path = collapse(path)
+                    local key = lower(path)
+                    if not seen_local[key] and not seen_file[key] then
+                        seen_local[key] = true
+                        seen_file[key] = true
+                        current_file = path
+                        local text = open_read(path)
+                        if text then
+                            local file_ops, includes = scan_xml(text)
+                            for _, node in ipairs(file_ops) do
+                                mod_ops[#mod_ops + 1] = parse_op(node, mod, path)
+                            end
+                            local here = dirname(path)
+                            local targets = {}
+                            for _, raw_file in ipairs(includes) do
+                                local f = slash(raw_file)
+                                local target
+                                if f:sub(1, 1) == "/" then target = root .. f
+                                else target = here .. "/" .. f end
+                                targets[#targets + 1] = target
+                            end
+                            for i = #targets, 1, -1 do stack[#stack + 1] = targets[i] end
                         end
-                        local here = dirname(path)
-                        local targets = {}
-                        for _, raw_file in ipairs(includes) do
-                            local f = slash(raw_file)
-                            local target
-                            if f:sub(1, 1) == "/" then target = root .. f
-                            else target = here .. "/" .. f end
-                            targets[#targets + 1] = target
-                        end
-                        for i = #targets, 1, -1 do stack[#stack + 1] = targets[i] end
                     end
                 end
+            end)
+            if ok_mod then
+                for _, op in ipairs(mod_ops) do ops[#ops + 1] = op end
+            else
+                local skip_msg = tostring(err_mod):gsub("[\r\n]+", " ")
+                plog("SKIP mod=" .. tostring(mod.mod_id) .. " file=" .. current_file
+                    .. " error=" .. skip_msg)
+                scan3_log_error("scanner skipped mod=" .. tostring(mod.mod_id)
+                    .. " file=" .. current_file .. " error=" .. skip_msg)
             end
         end
 
@@ -1628,6 +1717,31 @@ if (not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD then
             end
         end
 
+        -- A ConstructionCategory asset that a mod also inserts explicitly into a
+        -- region's menu (a BuildingList or tier list <Item>) belongs where the
+        -- insertion puts it; its definition's sibling anchor may name another
+        -- region.
+        local explicit_menu_insert = {}
+        for _, op in ipairs(ops) do
+            if is_menu_write(op.type) then
+                local p = lower(op.path)
+                if p:find("categorymode/tier/categories", 1, true)
+                    or p:find("constructioncategory/buildinglist", 1, true) then
+                    local has_tab = false
+                    for _, item in ipairs(op.items) do
+                        if defs_map[item.guid] and not explicit_menu_insert[item.guid] then
+                            has_tab = true break
+                        end
+                    end
+                    if has_tab and (#anchor_owners(op) > 0 or resolve_region(op)) then
+                        for _, item in ipairs(op.items) do
+                            if defs_map[item.guid] then explicit_menu_insert[item.guid] = true end
+                        end
+                    end
+                end
+            end
+        end
+
         local seeds = {}
         do
             for _, key in ipairs(REGION_KEYS) do
@@ -1685,13 +1799,15 @@ if (not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD then
                             return nil
                         end
                         for _, asset in ipairs(op.assets) do
-                            local mr = menu_category_owner[asset.guid]
-                            local owner
-                            if mr then owner = { kind = "region", id = mr }
-                            else owner = owner_for_new_tab(asset.guid, anchor, region) end
-                            if owner then
-                                seeds[#seeds + 1] = { guid = asset.guid, owner = owner,
-                                    ornament = ornament_flag(asset.guid, path_ornament), dedupe = "global" }
+                            if not explicit_menu_insert[asset.guid] then
+                                local mr = menu_category_owner[asset.guid]
+                                local owner
+                                if mr then owner = { kind = "region", id = mr }
+                                else owner = owner_for_new_tab(asset.guid, anchor, region) end
+                                if owner then
+                                    seeds[#seeds + 1] = { guid = asset.guid, owner = owner,
+                                        ornament = ornament_flag(asset.guid, path_ornament), dedupe = "global" }
+                                end
                             end
                         end
                         if p:find("categorymode/tier/categories", 1, true) then
@@ -1855,27 +1971,54 @@ if (not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD then
         end
         if not pass_ts and rescan then pass_ts = rescan.new end
         local token = tostring(os.time()) .. "-" .. tostring(os.clock())
+        do
+            local cache_lines = {}
+            cache_lines[#cache_lines + 1] = "# token " .. token .. "\n"
+            cache_lines[#cache_lines + 1] = "# pass " .. tostring(pass_ts) .. "\n"
+            for sid, nums in pairs(runtime_sessions) do
+                local parts = {}
+                for i = 1, #nums do parts[i] = tostring(nums[i]) end
+                cache_lines[#cache_lines + 1] = "HIDE " .. tostring(sid) .. " " .. table.concat(parts, " ") .. "\n"
+            end
+            local parts = {}
+            for i = 1, #runtime_items_list do parts[i] = tostring(runtime_items_list[i]) end
+            cache_lines[#cache_lines + 1] = "ITEMS " .. table.concat(parts, " ") .. "\n"
+            local cache_text = table.concat(cache_lines)
+            local tmp_path = OUT_DIR .. "/SBR_scan3_cache.txt.tmp"
+            local final_path = OUT_DIR .. "/SBR_scan3_cache.txt"
+            local okw, werr = pcall(function()
+                local wf = io.open(tmp_path, "w")
+                if not wf then error("cannot open temp cache") end
+                wf:write(cache_text)
+                wf:close()
+                local back = read_all(tmp_path)
+                if back ~= cache_text then error("temp cache verify failed") end
+                local renamed = false
+                if type(os.rename) == "function" then
+                    local okr, rr = pcall(os.rename, tmp_path, final_path)
+                    if okr and rr then renamed = true end
+                end
+                if not renamed then
+                    pcall(function() os.remove(tmp_path) end)
+                    local wf2 = io.open(final_path, "w")
+                    if not wf2 then error("cannot open cache for write") end
+                    wf2:write(cache_text)
+                    wf2:close()
+                    if read_all(final_path) ~= cache_text then error("cache verify failed") end
+                    plog("cache_write=write_verify")
+                else
+                    plog("cache_write=rename")
+                end
+            end)
+            if not okw then
+                plog("cache_write=failed error=" .. tostring(werr))
+            end
+        end
         _G.SBR_SCAN3_TOKEN = token
         _G.SBR_RUNTIME_SCAN = {
             ready = true, token = token,
             sessions = runtime_sessions, items = runtime_items_list,
         }
-        local okcf, cf = pcall(function()
-            return io.open(OUT_DIR .. "/SBR_scan3_cache.txt", "w")
-        end)
-        if okcf and cf then
-            cf:write("# token " .. token .. "\n")
-            cf:write("# pass " .. tostring(pass_ts) .. "\n")
-            for sid, nums in pairs(runtime_sessions) do
-                local parts = {}
-                for i = 1, #nums do parts[i] = tostring(nums[i]) end
-                cf:write("HIDE " .. tostring(sid) .. " " .. table.concat(parts, " ") .. "\n")
-            end
-            local parts = {}
-            for i = 1, #runtime_items_list do parts[i] = tostring(runtime_items_list[i]) end
-            cf:write("ITEMS " .. table.concat(parts, " ") .. "\n")
-            cf:close()
-        end
         -- If SBR's Lua state was reset by a mod reload, the _G probe above
         -- cannot see the old pass. The cache written before the reload still
         -- holds the old result and pass timestamp, so compare against it and
@@ -1931,40 +2074,42 @@ if (not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD then
             -- new result. No global unlock runs here; the Enclave hide set is
             -- relocked by the normal apply pass below, and a host is restored
             -- by its normal heartbeat path.
-            pcall(marker_remove, APPLY_MARKER)
-            pcall(marker_remove, MARKER)
-            pcall(marker_remove, MARKER_CREATIVE)
-            local hide_counts = {}
-            for sid, nums in pairs(runtime_sessions) do
-                hide_counts[#hide_counts + 1] = tostring(sid) .. ":" .. tostring(#nums)
-            end
-            table.sort(hide_counts)
-            local stamp = nil
-            if type(log_stamp) == "function" then
-                local oks, s = pcall(log_stamp)
-                if oks and type(s) == "string" and s ~= "" then stamp = s end
-            end
-            if not stamp then
-                local oks, s = pcall(os.date, "%Y-%m-%d %H:%M:%S")
-                if oks and type(s) == "string" and s ~= "" then stamp = s end
-            end
-            if not stamp then stamp = "0000-00-00 00:00:00" end
-            local line = stamp .. " | sbr | rescan reason=mod_reload old_pass="
-                .. tostring(rescan_old) .. " new_pass=" .. tostring(pass_ts)
-                .. " mods=" .. tostring(#mods_list)
-                .. " hide=" .. table.concat(hide_counts, ",")
-            if LOG_STATE and LOG_STATE.log_write then
-                pcall(LOG_STATE.log_write, line)
-            else
-                pcall(function()
-                    local lf = io.open(OUT_DIR .. "/SBR.log", "a")
-                    if lf then
-                        lf:write(line .. "\n")
-                        lf:flush()
-                        lf:close()
-                    end
-                end)
-            end
+            pcall(function()
+                pcall(marker_remove, APPLY_MARKER)
+                pcall(marker_remove, MARKER)
+                pcall(marker_remove, MARKER_CREATIVE)
+                local hide_counts = {}
+                for sid, nums in pairs(runtime_sessions) do
+                    hide_counts[#hide_counts + 1] = tostring(sid) .. ":" .. tostring(#nums)
+                end
+                table.sort(hide_counts)
+                local stamp = nil
+                if type(log_stamp) == "function" then
+                    local oks, s = pcall(log_stamp)
+                    if oks and type(s) == "string" and s ~= "" then stamp = s end
+                end
+                if not stamp then
+                    local oks, s = pcall(os.date, "%Y-%m-%d %H:%M:%S")
+                    if oks and type(s) == "string" and s ~= "" then stamp = s end
+                end
+                if not stamp then stamp = "0000-00-00 00:00:00" end
+                local line = stamp .. " | sbr | rescan reason=mod_reload old_pass="
+                    .. tostring(rescan_old) .. " new_pass=" .. tostring(pass_ts)
+                    .. " mods=" .. tostring(#mods_list)
+                    .. " hide=" .. table.concat(hide_counts, ",")
+                if LOG_STATE and LOG_STATE.log_write then
+                    pcall(LOG_STATE.log_write, line)
+                else
+                    pcall(function()
+                        local lf = io.open(OUT_DIR .. "/SBR.log", "a")
+                        if lf then
+                            lf:write(line .. "\n")
+                            lf:flush()
+                            lf:close()
+                        end
+                    end)
+                end
+            end)
         end
         plog("== SBR_scan3 end ==")
         pcall(function() pf:close() end)
