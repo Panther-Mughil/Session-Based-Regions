@@ -1,0 +1,13 @@
+{
+  "mod_id": "horai_ropes_kurila",
+  "source_name": "Horai Ropes (Kurila)",
+  "version": "1.2",
+  "regions": {
+    "Mod2": [
+      "1500303211"
+    ]
+  },
+  "provenance": {
+    "1500303211": "data/config/export/main/asset/assets.xml"
+  }
+}

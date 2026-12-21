@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "070fa5225f2a22a4aaac62c2573aa0b2ed5f2e5602ccc20b89e0ec5b247c3883",
+  "mod_id": "hadleys-eli-handelsflotte",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "eli-bleakworth-waren-aus-dem-gef-ngnis",
+  "removed_entries": {},
+  "source_name": "[Hadleys] Eli Trade Fleet",
+  "version": "1.0.0"
+}

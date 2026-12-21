@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "e7e4933e461500537bf86e72c902bc7cede6c9bca00b695a4e43770a1a24cf34",
+  "mod_id": "Grand Stadium Football Championship QoL",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "grand-stadium-football-championship-qol",
+  "removed_entries": {},
+  "source_name": "Grand Stadium Football Championship QoL",
+  "version": "1.0.0"
+}

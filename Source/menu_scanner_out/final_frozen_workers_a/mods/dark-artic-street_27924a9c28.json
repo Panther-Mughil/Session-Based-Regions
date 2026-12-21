@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "defe0925109fae91bb2baedf522db78c66e2c81a11aa2ebc87f445ead39ae3f6",
+  "mod_id": "glacialpigeon69_dark_artic_street",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "dark-artic-street",
+  "removed_entries": {},
+  "source_name": "Dark Artic Street",
+  "version": "1.0.0"
+}

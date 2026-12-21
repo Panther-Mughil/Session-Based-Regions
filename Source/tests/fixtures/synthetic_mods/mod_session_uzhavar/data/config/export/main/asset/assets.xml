@@ -1,0 +1,7 @@
+<ModOps>
+    <ModOp Type="add" GUID='2001202150' Path="/Values/ConstructionCategory/BuildingList">
+        <Item>
+            <Building>7770012</Building>
+        </Item>
+    </ModOp>
+</ModOps>

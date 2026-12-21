@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "5b941008ad6e9647a30b34c8fc7737cb7eba7a2d58ba4a69d2aa898376d911eb",
+  "mod_id": "import_storagelist_ebony_taludas",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "return-to-the-orient/shared_storagelist/import_storagelist_ebony_taludas",
+  "removed_entries": {},
+  "source_name": "import_storagelist_ebony_taludas (Taludas)",
+  "version": "1.0"
+}

@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "042a696d2400bfded806cc4f1a0db9f05488d26f377a8321a06876d08bc0723b",
+  "mod_id": "import_storagelist_astrolabes_intetsch",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "return-to-the-orient/shared_storagelist/import_storagelist_astrolabes_intetsch",
+  "removed_entries": {},
+  "source_name": "import_storagelist_astrolabes_intetsch (Intetsch)",
+  "version": "1.0"
+}

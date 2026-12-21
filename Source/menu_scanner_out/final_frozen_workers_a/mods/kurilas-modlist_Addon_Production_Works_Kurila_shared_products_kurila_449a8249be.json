@@ -1,0 +1,21 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": null,
+  "mod_id": "shared_products_kurila",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_inactive_duplicate",
+  "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit kurilas-modlist/[Gameplay] Revival of the Low Tier Goods (Kurila)/shared_products_kurila",
+  "regions": {},
+  "relpath": "kurilas-modlist/[Addon] Production Works (Kurila)/shared_products_kurila",
+  "removed_entries": {},
+  "source_name": "Products (Kurila)",
+  "version": "1.3"
+}

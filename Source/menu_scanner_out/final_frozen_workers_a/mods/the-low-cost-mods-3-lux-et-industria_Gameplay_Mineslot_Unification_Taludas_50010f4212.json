@@ -1,0 +1,62 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [],
+      "condition": "#NewHorizons",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 4,
+      "path": "/Values/Slot/SlotType",
+      "type": "replace",
+      "unit_id": "Taludas_MineSlotUnification"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewHorizons",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Slot/SlotType",
+      "type": "replace",
+      "unit_id": "Taludas_MineSlotUnification"
+    }
+  ],
+  "content_hash": "8176f0f29df0dfc79611bd69a11da5576b1fde01e49b8ab20697ba7c51bbf742",
+  "mod_id": "Taludas_MineSlotUnification",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [],
+      "condition": "#NewHorizons",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 4,
+      "path": "/Values/Slot/SlotType",
+      "type": "replace",
+      "unit_id": "Taludas_MineSlotUnification"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewHorizons",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Slot/SlotType",
+      "type": "replace",
+      "unit_id": "Taludas_MineSlotUnification"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "the-low-cost-mods-3-lux-et-industria/[Gameplay] Mineslot Unification (Taludas)",
+  "removed_entries": {},
+  "source_name": "MineSlot Unification (Taludas)",
+  "version": "1.2.2"
+}

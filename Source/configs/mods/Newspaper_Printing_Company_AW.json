@@ -1,0 +1,19 @@
+{
+  "mod_id": "Newspaper_Printing_Company_AW",
+  "source_name": "Newspaper Printing Company AW",
+  "version": "1.0.0",
+  "regions": {
+    "Colony01": [
+      "1011921826"
+    ],
+    "Moderate": [
+      "1011921806",
+      "1011921842"
+    ]
+  },
+  "provenance": {
+    "1011921806": "data/config/export/main/asset/assets.xml",
+    "1011921826": "data/config/export/main/asset/assets.xml",
+    "1011921842": "data/config/export/main/asset/assets.xml"
+  }
+}

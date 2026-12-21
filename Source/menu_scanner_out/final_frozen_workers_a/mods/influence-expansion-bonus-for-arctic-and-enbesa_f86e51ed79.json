@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "d0a5207074a489228c0292a7bae07612a4a3186aa6569599d4366a923ac83a6c",
+  "mod_id": "Influence Expansion Bonus for Arctic and Enbesa",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "influence-expansion-bonus-for-arctic-and-enbesa",
+  "removed_entries": {},
+  "source_name": "Influence Expansion Bonus for Arctic and Enbesa",
+  "version": "1.1"
+}

@@ -1,0 +1,707 @@
+{
+  "category_paths": {
+    "Africa:1999005270": [
+      [
+        "500069",
+        "502338"
+      ]
+    ],
+    "Colony01:1999005350": [
+      [
+        "25000193",
+        "501007"
+      ],
+      [
+        "25000194",
+        "501008"
+      ],
+      [
+        "500149"
+      ]
+    ],
+    "Moderate:1010558": [
+      [
+        "1999005050"
+      ]
+    ],
+    "Moderate:102037222": [
+      [
+        "1999005050"
+      ]
+    ],
+    "Moderate:1500010155": [
+      [
+        "25000190"
+      ]
+    ],
+    "Moderate:1500010959": [
+      [
+        "1999005050"
+      ]
+    ],
+    "Moderate:1999005050": [],
+    "Moderate:1999005102": [
+      [
+        "1999005050"
+      ]
+    ],
+    "Moderate:1999005131": [
+      [
+        "1999005050"
+      ]
+    ],
+    "Moderate:1999005201": [
+      [
+        "1999005050"
+      ]
+    ],
+    "Moderate:1999005222": [
+      [
+        "1999005050",
+        "1999005234"
+      ]
+    ],
+    "Moderate:1999005223": [
+      [
+        "1999005050",
+        "1999005234"
+      ]
+    ],
+    "Moderate:1999005224": [
+      [
+        "1999005050",
+        "1999005234"
+      ]
+    ],
+    "Moderate:1999005226": [
+      [
+        "1999005050",
+        "1999005234"
+      ]
+    ],
+    "Moderate:1999005227": [
+      [
+        "1999005050",
+        "1999005234"
+      ]
+    ],
+    "Moderate:1999005228": [
+      [
+        "1999005050",
+        "1999005234"
+      ]
+    ],
+    "Moderate:1999005229": [
+      [
+        "1999005050",
+        "1999005234"
+      ]
+    ],
+    "Moderate:1999005230": [
+      [
+        "1999005050",
+        "1999005234"
+      ]
+    ],
+    "Moderate:1999005234": [],
+    "Moderate:1999005259": [
+      [
+        "1999005050"
+      ]
+    ],
+    "Moderate:1999005261": [
+      [
+        "1999005050",
+        "1999005264"
+      ]
+    ],
+    "Moderate:1999005264": [],
+    "Moderate:1999005270": [
+      [
+        "500069",
+        "502338"
+      ]
+    ],
+    "Moderate:1999005283": [
+      [
+        "1999005050",
+        "1999005289"
+      ]
+    ],
+    "Moderate:1999005284": [
+      [
+        "1999005050",
+        "1999005289"
+      ]
+    ],
+    "Moderate:1999005285": [
+      [
+        "1999005050",
+        "1999005289"
+      ]
+    ],
+    "Moderate:1999005286": [
+      [
+        "1999005050",
+        "1999005289"
+      ]
+    ],
+    "Moderate:1999005287": [
+      [
+        "1999005050",
+        "1999005289"
+      ]
+    ],
+    "Moderate:1999005289": [],
+    "Moderate:1999005291": [
+      [
+        "1999005050"
+      ]
+    ],
+    "Moderate:1999005296": [
+      [
+        "1999005050"
+      ]
+    ],
+    "Moderate:1999005298": [
+      [
+        "1999005050"
+      ]
+    ],
+    "Moderate:1999005300": [
+      [
+        "1999005050"
+      ]
+    ],
+    "Moderate:1999005306": [
+      [
+        "1999005050"
+      ]
+    ],
+    "Moderate:1999005331": [
+      [
+        "1999005050",
+        "1999005336"
+      ]
+    ],
+    "Moderate:1999005332": [
+      [
+        "1999005050",
+        "1999005336"
+      ]
+    ],
+    "Moderate:1999005333": [
+      [
+        "1999005050",
+        "1999005336"
+      ]
+    ],
+    "Moderate:1999005334": [
+      [
+        "1999005050",
+        "1999005336"
+      ]
+    ],
+    "Moderate:1999005336": [],
+    "Moderate:1999005338": [
+      [
+        "1999005050"
+      ]
+    ],
+    "Moderate:1999005340": [
+      [
+        "1999005050"
+      ]
+    ],
+    "Moderate:1999005342": [
+      [
+        "1999005050"
+      ]
+    ],
+    "Moderate:1999005344": [
+      [
+        "1999005050"
+      ]
+    ],
+    "Moderate:1999005347": [
+      [
+        "1999005050"
+      ]
+    ],
+    "Moderate:1999005349": [
+      [
+        "1999005050"
+      ]
+    ],
+    "Moderate:1999005356": [
+      [
+        "1999005050"
+      ]
+    ],
+    "Moderate:1999005415": [
+      [
+        "1999005050"
+      ]
+    ],
+    "Moderate:1999005554": [
+      [
+        "1999005050",
+        "1999005591"
+      ]
+    ],
+    "Moderate:1999005587": [
+      [
+        "1999005050",
+        "1999005591"
+      ]
+    ],
+    "Moderate:1999005588": [
+      [
+        "1999005050",
+        "1999005591"
+      ]
+    ],
+    "Moderate:1999005589": [
+      [
+        "1999005050",
+        "1999005591"
+      ]
+    ],
+    "Moderate:1999005590": [
+      [
+        "1999005050",
+        "1999005591"
+      ]
+    ],
+    "Moderate:1999005591": [],
+    "Moderate:1999005639": [
+      [
+        "1999005050",
+        "1999005336"
+      ]
+    ],
+    "Moderate:500912": [
+      [
+        "1999005050"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {
+      "Africa": {
+        "added": [
+          "1999005270"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Moderate": {
+        "added": [
+          "1999005270"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    },
+    "regions": {
+      "Colony01": {
+        "added": [
+          "1999005350"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Moderate": {
+        "added": [
+          "500912",
+          "1010558",
+          "102037222",
+          "1500010155",
+          "1500010959",
+          "1999005102",
+          "1999005131",
+          "1999005201",
+          "1999005222",
+          "1999005223",
+          "1999005224",
+          "1999005226",
+          "1999005227",
+          "1999005228",
+          "1999005229",
+          "1999005230",
+          "1999005259",
+          "1999005261",
+          "1999005283",
+          "1999005284",
+          "1999005285",
+          "1999005286",
+          "1999005287",
+          "1999005291",
+          "1999005296",
+          "1999005298",
+          "1999005300",
+          "1999005306",
+          "1999005331",
+          "1999005332",
+          "1999005333",
+          "1999005334",
+          "1999005338",
+          "1999005340",
+          "1999005342",
+          "1999005344",
+          "1999005347",
+          "1999005349",
+          "1999005356",
+          "1999005415",
+          "1999005554",
+          "1999005587",
+          "1999005588",
+          "1999005589",
+          "1999005590",
+          "1999005639"
+        ],
+        "categories_attached": [
+          "1999005050",
+          "1999005234",
+          "1999005264",
+          "1999005289",
+          "1999005336",
+          "1999005591"
+        ],
+        "categories_detached": [],
+        "moved": [
+          {
+            "guid": "1742100209",
+            "parents_added": [
+              "1999005050"
+            ],
+            "parents_removed": []
+          },
+          {
+            "guid": "1999005385",
+            "parents_added": [
+              "1999005050"
+            ],
+            "parents_removed": []
+          }
+        ],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [],
+      "condition": "#lion053_ow_chapels",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Object/Variations",
+      "type": "add",
+      "unit_id": "RickyTaludas_OWHacienda"
+    }
+  ],
+  "content_hash": "952cb92ca393d7e4f1a9f7561bd38d05bd72dff88e0dd4f28dfa166ee3001ec3",
+  "mod_id": "RickyTaludas_OWHacienda",
+  "moved_entries": {
+    "Moderate": [
+      {
+        "guid": "1742100209",
+        "parents_added": [
+          "1999005050"
+        ],
+        "parents_removed": []
+      },
+      {
+        "guid": "1999005385",
+        "parents_added": [
+          "1999005050"
+        ],
+        "parents_removed": []
+      }
+    ]
+  },
+  "operations": [
+    {
+      "affected_guids": [
+        "1500010155"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010360'][last()]",
+      "type": "addprevsibling",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [
+        "500912",
+        "1010558",
+        "102037222",
+        "1500010959",
+        "1742100209",
+        "1999005050",
+        "1999005102",
+        "1999005131",
+        "1999005201",
+        "1999005222",
+        "1999005223",
+        "1999005224",
+        "1999005226",
+        "1999005227",
+        "1999005228",
+        "1999005229",
+        "1999005230",
+        "1999005234",
+        "1999005259",
+        "1999005261",
+        "1999005264",
+        "1999005283",
+        "1999005284",
+        "1999005285",
+        "1999005286",
+        "1999005287",
+        "1999005289",
+        "1999005291",
+        "1999005296",
+        "1999005298",
+        "1999005300",
+        "1999005306",
+        "1999005331",
+        "1999005332",
+        "1999005333",
+        "1999005334",
+        "1999005336",
+        "1999005338",
+        "1999005340",
+        "1999005342",
+        "1999005344",
+        "1999005347",
+        "1999005349",
+        "1999005356",
+        "1999005376",
+        "1999005377",
+        "1999005378",
+        "1999005379",
+        "1999005380",
+        "1999005381",
+        "1999005382",
+        "1999005384",
+        "1999005385",
+        "1999005389",
+        "1999005405",
+        "1999005406",
+        "1999005407",
+        "1999005408",
+        "1999005409",
+        "1999005410",
+        "1999005412",
+        "1999005554",
+        "1999005587",
+        "1999005588",
+        "1999005589",
+        "1999005590",
+        "1999005591",
+        "1999005639"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [
+        "1999005415"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [
+        "1999005050"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionMenu/RegionMenu/Moderate/CategoryMode/Tier/Categories/Item[Category='25000189']",
+      "type": "addprevsibling",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [
+        "1999005050"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionMenu/RegionMenu/Moderate/CategoryMode/BuildingCategory/Categories/Item[Category='500092']",
+      "type": "addnextsibling",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [
+        "1999005270"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [
+        "1999005350"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building = '1010339']",
+      "type": "addnextsibling",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [
+        "1999005350"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [
+        "1999005306"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#lion053_ow_chapels",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Object/Variations",
+      "type": "add",
+      "unit_id": "RickyTaludas_OWHacienda"
+    },
+    {
+      "affected_guids": [
+        "1999005105"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "RickyTaludas_OWHacienda"
+    }
+  ],
+  "ornament_regions": {
+    "Africa": [
+      "1999005270"
+    ],
+    "Moderate": [
+      "1999005270"
+    ]
+  },
+  "outcome": "applied",
+  "provenance": {
+    "1500010155": "data/config/export/main/asset/assets.xml",
+    "1999005270": "data/config/export/main/asset/assets.xml",
+    "1999005350": "data/config/export/main/asset/assets.xml",
+    "1999005415": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Colony01": [
+      "1999005350"
+    ],
+    "Moderate": [
+      "500912",
+      "1010558",
+      "102037222",
+      "1500010155",
+      "1500010959",
+      "1999005050",
+      "1999005102",
+      "1999005131",
+      "1999005201",
+      "1999005222",
+      "1999005223",
+      "1999005224",
+      "1999005226",
+      "1999005227",
+      "1999005228",
+      "1999005229",
+      "1999005230",
+      "1999005234",
+      "1999005259",
+      "1999005261",
+      "1999005264",
+      "1999005283",
+      "1999005284",
+      "1999005285",
+      "1999005286",
+      "1999005287",
+      "1999005289",
+      "1999005291",
+      "1999005296",
+      "1999005298",
+      "1999005300",
+      "1999005306",
+      "1999005331",
+      "1999005332",
+      "1999005333",
+      "1999005334",
+      "1999005336",
+      "1999005338",
+      "1999005340",
+      "1999005342",
+      "1999005344",
+      "1999005347",
+      "1999005349",
+      "1999005356",
+      "1999005415",
+      "1999005554",
+      "1999005587",
+      "1999005588",
+      "1999005589",
+      "1999005590",
+      "1999005591",
+      "1999005639"
+    ]
+  },
+  "relpath": "noblesse-oblige",
+  "removed_entries": {},
+  "source_name": "Noblesse oblige (Ricky & Taludas)",
+  "version": "1.3.7"
+}

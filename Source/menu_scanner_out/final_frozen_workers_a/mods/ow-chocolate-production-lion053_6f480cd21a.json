@@ -1,0 +1,161 @@
+{
+  "category_paths": {
+    "Moderate:2100118212": [
+      [
+        "25000192"
+      ],
+      [
+        "500447"
+      ],
+      [
+        "500945"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Moderate": {
+        "added": [
+          "2100118212"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [
+        "500014"
+      ],
+      "condition": "!/Values/ConstructionCategory/BuildingList/Item[Building='500014']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010364']",
+      "type": "addnextsibling",
+      "unit_id": "lion053-ow-chocolate-production"
+    },
+    {
+      "affected_guids": [
+        "500014"
+      ],
+      "condition": "!/Values/ConstructionCategory/BuildingList/Item[Building='500014']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500018']",
+      "type": "addnextsibling",
+      "unit_id": "lion053-ow-chocolate-production"
+    }
+  ],
+  "content_hash": "e122975c77c44c3570e1eb131bdb06580a821870a2d58db16210dc1ae4360a15",
+  "mod_id": "lion053-ow-chocolate-production",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "2100118206"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "lion053-ow-chocolate-production"
+    },
+    {
+      "affected_guids": [
+        "500014"
+      ],
+      "condition": "!/Values/ConstructionCategory/BuildingList/Item[Building='500014']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010364']",
+      "type": "addnextsibling",
+      "unit_id": "lion053-ow-chocolate-production"
+    },
+    {
+      "affected_guids": [
+        "500014"
+      ],
+      "condition": "!/Values/ConstructionCategory/BuildingList/Item[Building='500014']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500018']",
+      "type": "addnextsibling",
+      "unit_id": "lion053-ow-chocolate-production"
+    },
+    {
+      "affected_guids": [
+        "2100118212"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Investor<=5000 and Building='135100' or (not(../Item/Building='135100'))][last()]",
+      "type": "addnextsibling",
+      "unit_id": "lion053-ow-chocolate-production"
+    },
+    {
+      "affected_guids": [
+        "2100118212"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Investor<=5000 and Building='137602' or (not(../Item/Building='137602'))][last()]",
+      "type": "addnextsibling",
+      "unit_id": "lion053-ow-chocolate-production"
+    },
+    {
+      "affected_guids": [
+        "2100118201",
+        "2100118213",
+        "2100118214"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "lion053-ow-chocolate-production"
+    },
+    {
+      "affected_guids": [
+        "2100118202",
+        "2100118217"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "lion053-ow-chocolate-production"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "2100118212": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Moderate": [
+      "2100118212"
+    ]
+  },
+  "relpath": "ow-chocolate-production-lion053",
+  "removed_entries": {},
+  "source_name": "OW Chocolate Production (Lion053)",
+  "version": "1.3"
+}

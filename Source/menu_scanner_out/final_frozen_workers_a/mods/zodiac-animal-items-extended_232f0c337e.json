@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "d67bfd5a16ea5eb49f68a4942ebc80c46490e5327c0bfac9a65e7dbc58e5bd85",
+  "mod_id": "Animal_Stamp_Items_Extended",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "zodiac-animal-items-extended",
+  "removed_entries": {},
+  "source_name": "Animal Stamp Items Extended",
+  "version": "1.3"
+}

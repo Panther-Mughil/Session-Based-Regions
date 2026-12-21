@@ -1,0 +1,21 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": null,
+  "mod_id": "IsAIPlayer_Serp",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_inactive_duplicate",
+  "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit production-works-kurila/IsAIPlayer_Serp",
+  "regions": {},
+  "relpath": "ai-buffed-generalenemy-ships-serp/shared_IsAIPlayer_Condition",
+  "removed_entries": {},
+  "source_name": "IsAIPlayer Condition",
+  "version": "1.02"
+}

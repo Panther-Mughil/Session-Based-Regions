@@ -1,0 +1,21 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": null,
+  "mod_id": "Taludas_FixedBarFlag",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_inactive_duplicate",
+  "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit jalea-and-amp-mezcal-integration-taludas/[Fix] Bar Flag fixed (Taludas)",
+  "regions": {},
+  "relpath": "bar-flag-fix-taludas",
+  "removed_entries": {},
+  "source_name": "Bar Flag fixed (Taludas)",
+  "version": "1.0.0"
+}

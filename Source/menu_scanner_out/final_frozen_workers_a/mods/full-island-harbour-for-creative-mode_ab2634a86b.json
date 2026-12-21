@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "f3fd22e9dee53874457229e52852d1fe0b1a342bd0f3ace6d488e2ef16c0eaac",
+  "mod_id": "[Cheat] Full Island Harbour for Creative Mode",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "full-island-harbour-for-creative-mode",
+  "removed_entries": {},
+  "source_name": "[Cheat] Full Island Harbour",
+  "version": "2"
+}

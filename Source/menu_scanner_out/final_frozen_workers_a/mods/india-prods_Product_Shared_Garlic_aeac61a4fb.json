@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "e858b429efc76387203a043209b561f94daef67b9d78ec276d13a91e27ef953d",
+  "mod_id": "Shared_Garlic",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "india-prods/[Product] Shared_Garlic",
+  "removed_entries": {},
+  "source_name": "Shared_Garlic",
+  "version": "1.0"
+}

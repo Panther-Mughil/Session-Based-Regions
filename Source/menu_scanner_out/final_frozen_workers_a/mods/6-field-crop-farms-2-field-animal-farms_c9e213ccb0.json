@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "ede12b0edf86eab68cb2ae906be533a3c7647aa111fbaac9a2e67af15fb12bf7",
+  "mod_id": "6 Field Crops_ 2 Field Animals",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "6-field-crop-farms-2-field-animal-farms",
+  "removed_entries": {},
+  "source_name": "6 Field Crops_ 2 Field Animals",
+  "version": "1.0.0"
+}

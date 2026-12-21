@@ -1,0 +1,33 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "ec7dd2a8beb52b2d1ea7098d929e7975e989787d52c84b2e3ba92d11b0b2e520",
+  "mod_id": "Permanent_Piratemode_Item_Serp",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1500004505"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Permanent_Piratemode_Item_Serp"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "item-permanent-pirate-flag",
+  "removed_entries": {},
+  "source_name": "Item: Permanent Piratemode (Serp)",
+  "version": "1.001"
+}

@@ -1,0 +1,13 @@
+{
+  "mod_id": "Eva_Icebreaker",
+  "source_name": "icebreaker-ship",
+  "version": "1.0.0",
+  "regions": {
+    "Arctic": [
+      "2142000003"
+    ]
+  },
+  "provenance": {
+    "2142000003": "data/config/export/main/asset/assets.xml"
+  }
+}

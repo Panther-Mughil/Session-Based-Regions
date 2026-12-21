@@ -1,0 +1,25 @@
+{
+  "mod_id": "LandDepot_Serp",
+  "source_name": "Land Depots 100t (Serp)",
+  "version": "1.041",
+  "regions": {
+    "Africa": [
+      "1500001003"
+    ],
+    "Arctic": [
+      "1500001004"
+    ],
+    "Colony01": [
+      "1500001002"
+    ],
+    "Moderate": [
+      "1500001001"
+    ]
+  },
+  "provenance": {
+    "1500001001": "data/config/export/main/asset/assets.xml",
+    "1500001002": "data/config/export/main/asset/assets.xml",
+    "1500001003": "data/config/export/main/asset/assets.xml",
+    "1500001004": "data/config/export/main/asset/assets.xml"
+  }
+}

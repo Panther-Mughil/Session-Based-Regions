@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "701416eae861bb52f68ab4c9ec75f253d1fb6a5fdd2ca7dbf38e4a940d4bbcd0",
+  "mod_id": "Share_buy_time_reduced_N993",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "share-buying-intervals-reduced",
+  "removed_entries": {},
+  "source_name": "Share buying intervals reduced",
+  "version": "1.0"
+}

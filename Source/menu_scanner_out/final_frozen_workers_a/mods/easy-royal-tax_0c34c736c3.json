@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "8e5d779922a66c01595342bd8f387d8a50cbba50fb9be964792966bf0ecc3bb9",
+  "mod_id": "EasyRoyalTax",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "easy-royal-tax",
+  "removed_entries": {},
+  "source_name": "EasyRoyalTax",
+  "version": "1.01"
+}

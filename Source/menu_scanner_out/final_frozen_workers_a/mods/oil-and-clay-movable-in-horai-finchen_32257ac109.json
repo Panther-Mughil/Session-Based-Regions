@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "ecc8689374fcfccc6dd815a102e306c566a9bbd5f58779f4135168679e913410",
+  "mod_id": "Move Deposits NH",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "oil-and-clay-movable-in-horai-finchen",
+  "removed_entries": {},
+  "source_name": "Move Deposits NH",
+  "version": "1.0"
+}

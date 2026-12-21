@@ -1,0 +1,326 @@
+{
+  "category_paths": {
+    "Arctic:1500302374": [
+      [
+        "112791"
+      ],
+      [
+        "116342"
+      ]
+    ],
+    "Colony01:1500302373": [
+      [
+        "25000194"
+      ],
+      [
+        "500949"
+      ]
+    ],
+    "Mod2:1500302439": [
+      [
+        "1445603"
+      ],
+      [
+        "1445609"
+      ]
+    ],
+    "Moderate:1500302372": [
+      [
+        "25000192"
+      ],
+      [
+        "500943"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Arctic": {
+        "added": [
+          "1500302374"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Colony01": {
+        "added": [
+          "1500302373"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Mod2": {
+        "added": [
+          "1500302439"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Moderate": {
+        "added": [
+          "1500302372"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [
+        "1500302372"
+      ],
+      "condition": "!#dynamite_storage_kurila !@500943/ConstructionCategory/BuildingList/Item[Building='1500302372'] /Values/ConstructionCategory/BuildingList/Item[Building='500029']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500029']",
+      "type": "addnextsibling",
+      "unit_id": "mining_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302372"
+      ],
+      "condition": "!#dynamite_storage_kurila !@500943/ConstructionCategory/BuildingList/Item[Building='1500302372'] !/Values/ConstructionCategory/BuildingList/Item[Building='500029']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "mining_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302372"
+      ],
+      "condition": "!#dynamite_storage_kurila !@25000192/ConstructionCategory/BuildingList/Item[Building='1500302372'] /Values/ConstructionCategory/BuildingList/Item[Building='500029']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500029']",
+      "type": "addnextsibling",
+      "unit_id": "mining_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302372"
+      ],
+      "condition": "!#dynamite_storage_kurila !@25000192/ConstructionCategory/BuildingList/Item[Building='1500302372'] !/Values/ConstructionCategory/BuildingList/Item[Building='500029']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Engineer<=500][last()]",
+      "type": "addnextsibling",
+      "unit_id": "mining_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302373"
+      ],
+      "condition": "!#dynamite_storage_kurila /Values/ConstructionCategory/BuildingList/Item[Building='500029']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "mining_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302373"
+      ],
+      "condition": "!#dynamite_storage_kurila !@25000194/ConstructionCategory/BuildingList/Item[Building='1500302373'] /Values/ConstructionCategory/BuildingList/Item[Building='137606']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='137606']",
+      "type": "addnextsibling",
+      "unit_id": "mining_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302373"
+      ],
+      "condition": "!#dynamite_storage_kurila !@25000194/ConstructionCategory/BuildingList/Item[Building='1500302373'] !/Values/ConstructionCategory/BuildingList/Item[Building='137606']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Obrero<=1500][last()]",
+      "type": "addnextsibling",
+      "unit_id": "mining_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302374"
+      ],
+      "condition": "!#dynamite_storage_kurila !/Values/ConstructionCategory/BuildingList/Item[Building='1500302374']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "mining_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302439"
+      ],
+      "condition": "!#dynamite_storage_kurila @1445609 !/Values/ConstructionCategory/BuildingList/Item[Building='1500302439']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "mining_works_kurila"
+    }
+  ],
+  "content_hash": "435f6872db65a3cbb7af4819911ad81194086cbeed9e2dee8ae63cf6860d2f64",
+  "mod_id": "mining_works_kurila",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1500302372"
+      ],
+      "condition": "!#dynamite_storage_kurila !@500943/ConstructionCategory/BuildingList/Item[Building='1500302372'] /Values/ConstructionCategory/BuildingList/Item[Building='500029']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500029']",
+      "type": "addnextsibling",
+      "unit_id": "mining_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302372"
+      ],
+      "condition": "!#dynamite_storage_kurila !@500943/ConstructionCategory/BuildingList/Item[Building='1500302372'] !/Values/ConstructionCategory/BuildingList/Item[Building='500029']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "mining_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302372"
+      ],
+      "condition": "!#dynamite_storage_kurila !@25000192/ConstructionCategory/BuildingList/Item[Building='1500302372'] /Values/ConstructionCategory/BuildingList/Item[Building='500029']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500029']",
+      "type": "addnextsibling",
+      "unit_id": "mining_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302372"
+      ],
+      "condition": "!#dynamite_storage_kurila !@25000192/ConstructionCategory/BuildingList/Item[Building='1500302372'] !/Values/ConstructionCategory/BuildingList/Item[Building='500029']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Engineer<=500][last()]",
+      "type": "addnextsibling",
+      "unit_id": "mining_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302373"
+      ],
+      "condition": "!#dynamite_storage_kurila /Values/ConstructionCategory/BuildingList/Item[Building='500029']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "mining_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302373"
+      ],
+      "condition": "!#dynamite_storage_kurila !@25000194/ConstructionCategory/BuildingList/Item[Building='1500302373'] /Values/ConstructionCategory/BuildingList/Item[Building='137606']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='137606']",
+      "type": "addnextsibling",
+      "unit_id": "mining_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302373"
+      ],
+      "condition": "!#dynamite_storage_kurila !@25000194/ConstructionCategory/BuildingList/Item[Building='1500302373'] !/Values/ConstructionCategory/BuildingList/Item[Building='137606']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Obrero<=1500][last()]",
+      "type": "addnextsibling",
+      "unit_id": "mining_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302374"
+      ],
+      "condition": "!#dynamite_storage_kurila !/Values/ConstructionCategory/BuildingList/Item[Building='1500302374']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "mining_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302439"
+      ],
+      "condition": "!#dynamite_storage_kurila @1445609 !/Values/ConstructionCategory/BuildingList/Item[Building='1500302439']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "mining_works_kurila"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "1500302372": "data/config/export/main/asset/assets.xml",
+    "1500302373": "data/config/export/main/asset/assets.xml",
+    "1500302374": "data/config/export/main/asset/assets.xml",
+    "1500302439": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Arctic": [
+      "1500302374"
+    ],
+    "Colony01": [
+      "1500302373"
+    ],
+    "Mod2": [
+      "1500302439"
+    ],
+    "Moderate": [
+      "1500302372"
+    ]
+  },
+  "relpath": "production-works-kurila/mining_works_kurila",
+  "removed_entries": {},
+  "source_name": "Mining Works (Kurila)",
+  "version": "1.2.5"
+}

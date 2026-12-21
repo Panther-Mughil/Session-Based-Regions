@@ -1,0 +1,33 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "d528ff7bef4dd1582e21a0dfe68836c79b23809a3cefb9d8cc52cce421cb616c",
+  "mod_id": "Ornament adjustments",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "101497"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "replace",
+      "unit_id": "Ornament adjustments"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "ornament-adjustments",
+  "removed_entries": {},
+  "source_name": "Ornament adjustments",
+  "version": "1.0"
+}

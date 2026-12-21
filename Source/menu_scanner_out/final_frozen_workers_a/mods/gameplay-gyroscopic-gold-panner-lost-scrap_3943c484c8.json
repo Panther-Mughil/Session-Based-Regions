@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "2734f611368b67bef192999efff16db9968c5ef4f47714bb1b877c369480e4a4",
+  "mod_id": "gameplay-gyroscopic-gold-panner-lost-scrap",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "gameplay-gyroscopic-gold-panner-lost-scrap",
+  "removed_entries": {},
+  "source_name": "gameplay-gyroscopic-gold-panner-lost-scrap",
+  "version": "0"
+}

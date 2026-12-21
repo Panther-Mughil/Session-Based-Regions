@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "a36701cf82f59c165514ff4c2e5e48709582b986607911ee1054d4dc7673410b",
+  "mod_id": "Hadleys.Startschiffe.Vanilla",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "cheat-hadleys-startschiffe/- [Hadleys] Startschiffe Vanilla",
+  "removed_entries": {},
+  "source_name": "- [Hadleys] Startschiffe Vanilla",
+  "version": "26"
+}

@@ -1,0 +1,31 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "d45dbe0c91fc8c6320087ea9b5e0ff007dc8e1bf28f365cb03ebb2cbe7c8203e",
+  "mod_id": "LimitedDefense_Serp",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 28,
+      "path": "//Asset[Template='HarborBuildingAttacker']/Values[not(ItemContainer/SocketScopeRadius)]",
+      "type": "merge",
+      "unit_id": "LimitedDefense_Serp"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "limited-defense-serp",
+  "removed_entries": {},
+  "source_name": "Limited Defense (Serp)",
+  "version": "1.011"
+}

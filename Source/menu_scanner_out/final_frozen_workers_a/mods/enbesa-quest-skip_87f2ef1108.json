@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "c0fa99740ef4c20edfe1ab1adaa0f0be0539e9fb9dac9fc8d790c6335db2da15",
+  "mod_id": "Enbesa_Perfect_Ending_At_Beginning",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "enbesa-quest-skip",
+  "removed_entries": {},
+  "source_name": "Enbesa Perfect Ending At Beginning",
+  "version": "1.8"
+}

@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "82643becef8094f34a4dd4ce86b71b3cd2a0c0e35428a65fc013dc161ad64e5f",
+  "mod_id": "Palace_Range",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "various-buildings-range-modifier-customizable/[zZzCheat] Palace Range (hilosk)",
+  "removed_entries": {},
+  "source_name": "Palace Range (hilosk)",
+  "version": "1.1.4"
+}

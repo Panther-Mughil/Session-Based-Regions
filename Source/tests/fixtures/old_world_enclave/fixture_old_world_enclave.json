@@ -1,0 +1,22 @@
+{
+  "format_version": 1,
+  "mod_id": "fixture_old_world_enclave",
+  "mod_name": "Fixture - Old World Enclave",
+  "name": "Fixture Old World Enclave",
+  "session": 2001209000,
+  "host": "old_world",
+  "about": "TEST FIXTURE (SBR-12): a fake Enclave hosted in the Old World (Moderate). Kept under tests/fixtures/ only, never in configs/enclaves/, so the live Mod/ build is unaffected. Its hide set must be the Moderate menu list minus its own content.",
+  "tiers": {
+    "fixture_tier": 2001209022
+  },
+  "tabs": [
+    { "guid": 2001209020, "unlock": "entry" }
+  ],
+  "menu": [
+    { "guid": 2001209021, "unlock": "entry" }
+  ],
+  "other": [
+    { "guid": 2001209030, "unlock": { "tier": "fixture_tier", "count": 1 } },
+    { "guid": 2001209031, "unlock": "start" }
+  ]
+}

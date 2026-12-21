@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "a3f113b4007ccad5f4ee051bbe7a1294e2daa3a8526c4a88fd342d89f8d67ab9",
+  "mod_id": "Buildings Effect Entire Island",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "cheat-buildings-effect-entire-island/[Cheat] Buildings Effect Entire Island",
+  "removed_entries": {},
+  "source_name": "Endless Mats",
+  "version": "1.0"
+}

@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "adafb06accb40f61b1e53f93e76cfb36deb6dc04898350dd235868daa37facec",
+  "mod_id": "CopyPoolsAPCultBuild_Serp",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "beta-diplomacy-and-sabotage-serp/subs/shared_CopyPools_AP_CultB",
+  "removed_entries": {},
+  "source_name": "Copy Pools AP CultureBuildings",
+  "version": "1.001"
+}

@@ -1,0 +1,21 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": null,
+  "mod_id": "Shared_Rosenwasser",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_inactive_duplicate",
+  "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit the-low-cost-mods-2-a-world-of-flavours/[Product] Shared_rosenwasser_fridhmyr",
+  "regions": {},
+  "relpath": "_replaced/2026-12-16/return-to-the-orient/shared_products/[Product] Shared_rosenwasser_fridhmyr",
+  "removed_entries": {},
+  "source_name": "Shared_Rosenwasser",
+  "version": "1.0"
+}

@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "688917ab928721a00a21786c0add4e8eb52f6fd7d64669b745fb8871caf7f6f6",
+  "mod_id": "QuestTimelimit_StartOption_Serp",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "quest-timelimit-startoption-serp",
+  "removed_entries": {},
+  "source_name": "Quest Timelimit StartOption (Serp)",
+  "version": "1.001"
+}

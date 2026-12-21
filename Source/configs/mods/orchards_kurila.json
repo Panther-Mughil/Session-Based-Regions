@@ -1,0 +1,13 @@
+{
+  "mod_id": "orchards_kurila",
+  "source_name": "Enbesa Orchards (Kurila)",
+  "version": "1.0",
+  "regions": {
+    "Africa": [
+      "122967"
+    ]
+  },
+  "provenance": {
+    "122967": "data/config/export/main/asset/assets.xml"
+  }
+}

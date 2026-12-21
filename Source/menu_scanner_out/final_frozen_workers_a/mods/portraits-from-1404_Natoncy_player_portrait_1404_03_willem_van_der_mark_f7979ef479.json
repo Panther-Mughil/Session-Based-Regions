@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "1aa99f75d59f2bdf7b0e3e69004db2ce2cc3a95117fbf0e29df2be748368f0d2",
+  "mod_id": "natoncy_player_portrait_1404_03_willem_van_der_mark",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "portraits-from-1404/Natoncy_player_portrait_1404_03_willem_van_der_mark",
+  "removed_entries": {},
+  "source_name": "Player Portrait 1404: Willem van der Mark",
+  "version": "1.0.0"
+}

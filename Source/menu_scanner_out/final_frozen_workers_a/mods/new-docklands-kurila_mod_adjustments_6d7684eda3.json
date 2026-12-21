@@ -1,0 +1,170 @@
+{
+  "category_paths": {
+    "Moderate:1404422080": [
+      [
+        "25000191",
+        "7291"
+      ]
+    ],
+    "Moderate:1404422091": [
+      [
+        "25000191",
+        "7291"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Moderate": {
+        "added": [
+          "1404422080",
+          "1404422091"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [],
+      "condition": "@1500010079",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1500010079']",
+      "type": "remove",
+      "unit_id": "mod_adjustments_new_docklands_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#jakob-docklands-gate",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "mod_adjustments_new_docklands_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500010080",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ModuleOwner/ConstructionOptions/Item[ModuleGUID='1500010080']",
+      "type": "remove",
+      "unit_id": "mod_adjustments_new_docklands_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1404422070",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ModuleOwner/ConstructionOptions/Item[ModuleGUID='1404422090']",
+      "type": "addprevsibling",
+      "unit_id": "mod_adjustments_new_docklands_kurila"
+    }
+  ],
+  "content_hash": "459b52edffd9d677d964b2ac3c92803c9960c5e7a1dce418a3661b1758293c9a",
+  "mod_id": "mod_adjustments_new_docklands_kurila",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1404422080"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='131778']",
+      "type": "addprevsibling",
+      "unit_id": "mod_adjustments_new_docklands_kurila"
+    },
+    {
+      "affected_guids": [
+        "1404422091"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='601463']",
+      "type": "addprevsibling",
+      "unit_id": "mod_adjustments_new_docklands_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500010079",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1500010079']",
+      "type": "remove",
+      "unit_id": "mod_adjustments_new_docklands_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500010079"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1404422091']",
+      "type": "addprevsibling",
+      "unit_id": "mod_adjustments_new_docklands_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#jakob-docklands-gate",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "mod_adjustments_new_docklands_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500010080",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ModuleOwner/ConstructionOptions/Item[ModuleGUID='1500010080']",
+      "type": "remove",
+      "unit_id": "mod_adjustments_new_docklands_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1404422070",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ModuleOwner/ConstructionOptions/Item[ModuleGUID='1404422090']",
+      "type": "addprevsibling",
+      "unit_id": "mod_adjustments_new_docklands_kurila"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "1404422080": "data/config/export/main/asset/assets.xml",
+    "1404422091": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Moderate": [
+      "1404422080",
+      "1404422091"
+    ]
+  },
+  "relpath": "new-docklands-kurila/mod_adjustments",
+  "removed_entries": {},
+  "source_name": "Mod Adjustment (Kurila)",
+  "version": "1.1.1"
+}

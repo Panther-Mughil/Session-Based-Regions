@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "dd06e85b69de4b05f9d32957a1df1651975d45a702d87b23b34a54c1879e877c",
+  "mod_id": "hides_kurila",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "production-works-kurila/hides_kurila",
+  "removed_entries": {},
+  "source_name": "Hides (Kurila)",
+  "version": "1.0"
+}

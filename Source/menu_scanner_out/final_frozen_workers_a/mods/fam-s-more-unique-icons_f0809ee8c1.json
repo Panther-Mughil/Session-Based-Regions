@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "db233758bbe23146f9c6d025ac9776507ad2d8aed5576fbaa5665f294c805293",
+  "mod_id": "Fam_MoreUniqueIcons",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "fam-s-more-unique-icons",
+  "removed_entries": {},
+  "source_name": "More Unique Icons",
+  "version": "1.0.0"
+}

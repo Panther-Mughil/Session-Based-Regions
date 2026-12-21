@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "cb2cdad5c63a759037dae975a9cbfd5e932ed9d8ea690a9e1202a560e299bc9c",
+  "mod_id": "Spice_SouthernRiversRemoved",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "rivers-removed-new-world-spice-it-up",
+  "removed_entries": {},
+  "source_name": "Southern rivers removed",
+  "version": "1.1.2"
+}

@@ -1,0 +1,31 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "5d48e5491c553279dd5cbf4d26855a0cb0a240fe465892cf561c353609c7da84",
+  "mod_id": "forestry_works_kurila",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 7,
+      "path": "//FreeAreaProductivity",
+      "type": "merge",
+      "unit_id": "forestry_works_kurila"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "production-works-kurila/forestry_works_kurila",
+  "removed_entries": {},
+  "source_name": "Forestry Works (Kurila)",
+  "version": "1.1.1"
+}

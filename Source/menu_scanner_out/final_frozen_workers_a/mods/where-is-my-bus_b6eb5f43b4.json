@@ -1,0 +1,276 @@
+{
+  "category_paths": {
+    "Moderate:2077030001": [
+      [
+        "132779",
+        "2077030402"
+      ]
+    ],
+    "Moderate:2077030002": [
+      [
+        "132779",
+        "2077030402"
+      ]
+    ],
+    "Moderate:2077030003": [
+      [
+        "132779",
+        "2077030402"
+      ]
+    ],
+    "Moderate:2077030005": [
+      [
+        "132779",
+        "2077030401"
+      ]
+    ],
+    "Moderate:2077030006": [
+      [
+        "132779",
+        "2077030402"
+      ]
+    ],
+    "Moderate:2077030401": [],
+    "Moderate:2077030402": [],
+    "Moderate:2100115130": [
+      [
+        "132779",
+        "2077030401"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Moderate": {
+        "added": [
+          "2077030001",
+          "2077030002",
+          "2077030003",
+          "2077030005",
+          "2077030006",
+          "2100115130"
+        ],
+        "categories_attached": [
+          "2077030401",
+          "2077030402"
+        ],
+        "categories_detached": [],
+        "moved": [
+          {
+            "guid": "601326",
+            "parents_added": [
+              "2077030401"
+            ],
+            "parents_removed": [
+              "132779",
+              "500092"
+            ]
+          }
+        ],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [],
+  "content_hash": "5a442f7d89ad1b7bd16dc93633ed1f7c7a157a44770cf1f1d153ed373d777928",
+  "mod_id": "JDG_02_where_is_my_bus",
+  "moved_entries": {
+    "Moderate": [
+      {
+        "guid": "601326",
+        "parents_added": [
+          "2077030401"
+        ],
+        "parents_removed": [
+          "132779",
+          "500092"
+        ]
+      }
+    ]
+  },
+  "operations": [
+    {
+      "affected_guids": [
+        "2100115130"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "JDG_02_where_is_my_bus"
+    },
+    {
+      "affected_guids": [
+        "2077030001"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "JDG_02_where_is_my_bus"
+    },
+    {
+      "affected_guids": [
+        "2077030002"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "JDG_02_where_is_my_bus"
+    },
+    {
+      "affected_guids": [
+        "2077030003"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "JDG_02_where_is_my_bus"
+    },
+    {
+      "affected_guids": [
+        "2077030005"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "JDG_02_where_is_my_bus"
+    },
+    {
+      "affected_guids": [
+        "2077030006"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "JDG_02_where_is_my_bus"
+    },
+    {
+      "affected_guids": [
+        "601326",
+        "2077030005",
+        "2077030401",
+        "2100115130"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "JDG_02_where_is_my_bus"
+    },
+    {
+      "affected_guids": [
+        "2077030001",
+        "2077030002",
+        "2077030003",
+        "2077030006",
+        "2077030402"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "JDG_02_where_is_my_bus"
+    },
+    {
+      "affected_guids": [
+        "2077030401",
+        "2077030402"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='100429']",
+      "type": "addnextsibling",
+      "unit_id": "JDG_02_where_is_my_bus"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='601326']",
+      "type": "remove",
+      "unit_id": "JDG_02_where_is_my_bus"
+    },
+    {
+      "affected_guids": [
+        "2077030402"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='100429']",
+      "type": "addnextsibling",
+      "unit_id": "JDG_02_where_is_my_bus"
+    },
+    {
+      "affected_guids": [
+        "2077030401"
+      ],
+      "condition": null,
+      "conditional": false,
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='601326']",
+      "type": "replace",
+      "unit_id": "JDG_02_where_is_my_bus"
+    },
+    {
+      "affected_guids": [
+        "2077030401"
+      ],
+      "condition": null,
+      "conditional": false,
+      "conservative_removed_anchor": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='601326']",
+      "reason": "selector matched a prior menu state but its anchor or parent path was removed; retained as a hide-set superset",
+      "type": "replace",
+      "unit_id": "JDG_02_where_is_my_bus"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {},
+  "regions": {
+    "Moderate": [
+      "2077030001",
+      "2077030002",
+      "2077030003",
+      "2077030005",
+      "2077030006",
+      "2077030401",
+      "2077030402",
+      "2100115130"
+    ]
+  },
+  "relpath": "where-is-my-bus",
+  "removed_entries": {},
+  "source_name": "Where Is My Bus",
+  "version": "2.0"
+}

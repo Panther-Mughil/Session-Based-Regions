@@ -1,0 +1,33 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "cc8a95f017fc39a58bbb6e3b28ace246806ef32aa9abe8cf10da9f4152ed990e",
+  "mod_id": "Oriental_Perfume",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1889000382"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Oriental_Perfume"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "india-prods/[Product] OrientalPerfume_Fridmhyr",
+  "removed_entries": {},
+  "source_name": "Oriental Perfume",
+  "version": "1.0"
+}

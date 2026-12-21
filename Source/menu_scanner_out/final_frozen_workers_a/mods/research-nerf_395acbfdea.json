@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "2d7715722383321b76c7a82a92d5c1d41ea03400c13c78c44643766feda8e504",
+  "mod_id": "Research Nerv",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "research-nerf",
+  "removed_entries": {},
+  "source_name": "Research Nerv",
+  "version": "1.0"
+}

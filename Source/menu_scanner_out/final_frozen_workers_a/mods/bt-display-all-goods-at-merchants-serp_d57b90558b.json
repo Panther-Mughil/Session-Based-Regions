@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "c4b6b8a2bda53f13e2d5bf79e8e0728e61e062cd83079ea35219869d5ecde183",
+  "mod_id": "DisplayPassiveTradegoods_Serp",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "bt-display-all-goods-at-merchants-serp",
+  "removed_entries": {},
+  "source_name": "BT Display All Goods at Merchants (Serp)",
+  "version": "1.021"
+}

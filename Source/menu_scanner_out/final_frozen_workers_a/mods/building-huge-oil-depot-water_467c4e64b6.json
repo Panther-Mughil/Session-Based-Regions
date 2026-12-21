@@ -1,0 +1,165 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "7a3321072979d110bbd487a1ed9815121edce332a8aea37f3d5288d3d4bae946",
+  "mod_id": "0skater0_HugeOilDepotWater",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "2000510023"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "0skater0_HugeOilDepotWater"
+    },
+    {
+      "affected_guids": [
+        "2000510025"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "0skater0_HugeOilDepotWater"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Maintenance/Maintenances/Item[Product='1010017']/Amount",
+      "type": "replace",
+      "unit_id": "0skater0_HugeOilDepotWater"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Maintenance/Maintenances/Item[Product='1010017']/Amount",
+      "type": "replace",
+      "unit_id": "0skater0_HugeOilDepotWater"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Cost/Costs/Item[Ingredient='1010017']/Amount",
+      "type": "replace",
+      "unit_id": "0skater0_HugeOilDepotWater"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Cost/Costs/Item[Ingredient='1010017']/Amount",
+      "type": "replace",
+      "unit_id": "0skater0_HugeOilDepotWater"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Cost/Costs/Item[Ingredient='1010196']/Amount",
+      "type": "replace",
+      "unit_id": "0skater0_HugeOilDepotWater"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Cost/Costs/Item[Ingredient='1010196']/Amount",
+      "type": "replace",
+      "unit_id": "0skater0_HugeOilDepotWater"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Cost/Costs/Item[Ingredient='1010205']/Amount",
+      "type": "replace",
+      "unit_id": "0skater0_HugeOilDepotWater"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Cost/Costs/Item[Ingredient='1010205']/Amount",
+      "type": "replace",
+      "unit_id": "0skater0_HugeOilDepotWater"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Cost/Costs/Item[Ingredient='1010218']/Amount",
+      "type": "replace",
+      "unit_id": "0skater0_HugeOilDepotWater"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Cost/Costs/Item[Ingredient='1010218']/Amount",
+      "type": "replace",
+      "unit_id": "0skater0_HugeOilDepotWater"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Cost/Costs/Item[Ingredient='1010202']/Amount",
+      "type": "replace",
+      "unit_id": "0skater0_HugeOilDepotWater"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Cost/Costs/Item[Ingredient='1010202']/Amount",
+      "type": "replace",
+      "unit_id": "0skater0_HugeOilDepotWater"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "building-huge-oil-depot-water",
+  "removed_entries": {},
+  "source_name": "Huge Oil Depot (Water)",
+  "version": "1.0.0"
+}

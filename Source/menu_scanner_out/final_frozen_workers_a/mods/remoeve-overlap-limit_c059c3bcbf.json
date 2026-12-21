@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "4c09bc8406fb59880c05754c8dd0c953caa2b32daaff234010fb519baf1dff59",
+  "mod_id": "remoeve-overlap-limit",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "remoeve-overlap-limit",
+  "removed_entries": {},
+  "source_name": "remoeve-overlap-limit",
+  "version": "0"
+}

@@ -1,0 +1,67 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "7bc34f5e1f4670fed6d530cd77ff102c015d52a082d00a962854403eeadae6b2",
+  "mod_id": "Maug_More_Sessions_Large_DLC",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "2141010501",
+        "2141010503",
+        "2141010505",
+        "2141010507",
+        "2141010509",
+        "2141010511",
+        "2141010513",
+        "2141010515",
+        "2141010517",
+        "2141010518",
+        "2141010519",
+        "2141010523",
+        "2141010525"
+      ],
+      "asset_collection_projection": true,
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Assets[Asset/Values/Standard/GUID='180014']",
+      "selector_anchor_guids": [
+        "180014"
+      ],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "Maug_More_Sessions_Large_DLC"
+    },
+    {
+      "affected_guids": [
+        "2141010546"
+      ],
+      "asset_collection_projection": true,
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Assets[Asset/Values/Standard/GUID='130216']",
+      "selector_anchor_guids": [
+        "130216"
+      ],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "Maug_More_Sessions_Large_DLC"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "maug-s-more-sessions-large-with-dlc",
+  "removed_entries": {},
+  "source_name": "More_Sessions",
+  "version": "1.0"
+}

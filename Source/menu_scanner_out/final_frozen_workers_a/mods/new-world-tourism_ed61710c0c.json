@@ -1,0 +1,456 @@
+{
+  "category_paths": {
+    "Colony01:133496": [
+      [
+        "1440134380"
+      ],
+      [
+        "500950"
+      ]
+    ],
+    "Colony01:137607": [
+      [
+        "1440134380"
+      ],
+      [
+        "500950"
+      ]
+    ],
+    "Colony01:137608": [
+      [
+        "1440134380"
+      ],
+      [
+        "500950"
+      ]
+    ],
+    "Colony01:137609": [
+      [
+        "1440134380"
+      ],
+      [
+        "500950"
+      ]
+    ],
+    "Colony01:1440134300": [
+      [
+        "1440134380"
+      ],
+      [
+        "500137",
+        "1440134446"
+      ]
+    ],
+    "Colony01:1440134301": [
+      [
+        "1440134380"
+      ],
+      [
+        "500137",
+        "1440134446"
+      ]
+    ],
+    "Colony01:1440134340": [
+      [
+        "1440134380"
+      ],
+      [
+        "500137",
+        "1440134446"
+      ],
+      [
+        "500138"
+      ]
+    ],
+    "Colony01:1440134341": [
+      [
+        "1440134380"
+      ],
+      [
+        "500137",
+        "1440134446"
+      ],
+      [
+        "500138"
+      ]
+    ],
+    "Colony01:1440134342": [
+      [
+        "1440134380"
+      ],
+      [
+        "500137",
+        "1440134446"
+      ],
+      [
+        "500138"
+      ]
+    ],
+    "Colony01:1440134380": [],
+    "Colony01:1440134430": [
+      [
+        "1440134380"
+      ],
+      [
+        "500137",
+        "1440134446"
+      ],
+      [
+        "500150"
+      ]
+    ],
+    "Colony01:1440134446": [],
+    "Colony01:1500010529": [
+      [
+        "1440134380"
+      ],
+      [
+        "500137",
+        "1440134446"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Colony01": {
+        "added": [
+          "133496",
+          "137607",
+          "137608",
+          "137609",
+          "1440134300",
+          "1440134301",
+          "1440134340",
+          "1440134341",
+          "1440134342",
+          "1440134430",
+          "1500010529"
+        ],
+        "categories_attached": [
+          "1440134380",
+          "1440134446"
+        ],
+        "categories_detached": [],
+        "moved": [
+          {
+            "guid": "102284",
+            "parents_added": [
+              "1440134380",
+              "1440134446"
+            ],
+            "parents_removed": []
+          }
+        ],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [],
+  "content_hash": "681c1fab6d2800be1ed7a556958a8ccd7117d437000c748cfa164af2e90e78d0",
+  "mod_id": "FamTaubeLexy_NewWorldHotels",
+  "moved_entries": {
+    "Colony01": [
+      {
+        "guid": "102284",
+        "parents_added": [
+          "1440134380",
+          "1440134446"
+        ],
+        "parents_removed": []
+      }
+    ]
+  },
+  "operations": [
+    {
+      "affected_guids": [
+        "1440134300",
+        "1440134301"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "FamTaubeLexy_NewWorldHotels"
+    },
+    {
+      "affected_guids": [
+        "101259"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "replace",
+      "unit_id": "FamTaubeLexy_NewWorldHotels"
+    },
+    {
+      "affected_guids": [
+        "1440134405",
+        "1440134406",
+        "1440134407",
+        "1440134416",
+        "1440134417",
+        "1440134418"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "FamTaubeLexy_NewWorldHotels"
+    },
+    {
+      "affected_guids": [
+        "1440134302"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "FamTaubeLexy_NewWorldHotels"
+    },
+    {
+      "affected_guids": [
+        "1440134303",
+        "1440134304",
+        "1440134305",
+        "1440134306",
+        "1440134307",
+        "1440134308",
+        "1440134309",
+        "1440134310",
+        "1440134311",
+        "1440134340",
+        "1440134341",
+        "1440134342"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "FamTaubeLexy_NewWorldHotels"
+    },
+    {
+      "affected_guids": [
+        "1440134320",
+        "1440134321",
+        "1440134322",
+        "1440134323",
+        "1440134330",
+        "1440134331",
+        "1440134332",
+        "1440134333",
+        "1440134334",
+        "1440134335",
+        "1440134336",
+        "1440134337",
+        "1440134338",
+        "1440134402",
+        "1440134403",
+        "1440134404"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "FamTaubeLexy_NewWorldHotels"
+    },
+    {
+      "affected_guids": [
+        "25677",
+        "1440134350",
+        "1440134351",
+        "1440134352",
+        "1440134353",
+        "1440134354",
+        "1440134355",
+        "1440134356",
+        "1440134357",
+        "1440134358",
+        "1440134360",
+        "1440134361",
+        "1440134362",
+        "1440134363",
+        "1440134364",
+        "1440134365",
+        "1440134366",
+        "1440134367",
+        "1440134368",
+        "1440134370",
+        "1440134371",
+        "1440134372",
+        "1440134373",
+        "1440134374",
+        "1440134375",
+        "1440134376",
+        "1440134377",
+        "1440134378",
+        "1440134413",
+        "1440134420",
+        "1440134421",
+        "1440134422"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "FamTaubeLexy_NewWorldHotels"
+    },
+    {
+      "affected_guids": [
+        "102284",
+        "133496",
+        "137607",
+        "137608",
+        "137609",
+        "1440134300",
+        "1440134301",
+        "1440134340",
+        "1440134341",
+        "1440134342",
+        "1440134380",
+        "1440134430",
+        "1440134446",
+        "1500010529"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "FamTaubeLexy_NewWorldHotels"
+    },
+    {
+      "affected_guids": [
+        "1440134380"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/.//ConstructionMenu/RegionMenu/Colony01/CategoryMode/Tier/Categories",
+      "type": "add",
+      "unit_id": "FamTaubeLexy_NewWorldHotels"
+    },
+    {
+      "affected_guids": [
+        "1440134446"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='101254' or position()=last()][1]",
+      "type": "addnextsibling",
+      "unit_id": "FamTaubeLexy_NewWorldHotels"
+    },
+    {
+      "affected_guids": [
+        "1440134340",
+        "1440134341",
+        "1440134342"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='101259' or position()=last()][1]",
+      "type": "addnextsibling",
+      "unit_id": "FamTaubeLexy_NewWorldHotels"
+    },
+    {
+      "affected_guids": [
+        "133496",
+        "137607",
+        "137608",
+        "137609"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500909' or position()=last()][1]",
+      "type": "addnextsibling",
+      "unit_id": "FamTaubeLexy_NewWorldHotels"
+    },
+    {
+      "affected_guids": [
+        "1440134430"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='114141' or position()=last()][1]",
+      "type": "addnextsibling",
+      "unit_id": "FamTaubeLexy_NewWorldHotels"
+    },
+    {
+      "affected_guids": [
+        "1440134390",
+        "1440134391",
+        "1440134442",
+        "1440134443",
+        "1440134444",
+        "1440134445",
+        "1500005623",
+        "1500005624",
+        "1500005625"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "FamTaubeLexy_NewWorldHotels"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "133496": "data/config/export/main/asset/assets.xml",
+    "137607": "data/config/export/main/asset/assets.xml",
+    "137608": "data/config/export/main/asset/assets.xml",
+    "137609": "data/config/export/main/asset/assets.xml",
+    "1440134340": "data/config/export/main/asset/assets.xml",
+    "1440134341": "data/config/export/main/asset/assets.xml",
+    "1440134342": "data/config/export/main/asset/assets.xml",
+    "1440134430": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Colony01": [
+      "133496",
+      "137607",
+      "137608",
+      "137609",
+      "1440134300",
+      "1440134301",
+      "1440134340",
+      "1440134341",
+      "1440134342",
+      "1440134380",
+      "1440134430",
+      "1440134446",
+      "1500010529"
+    ]
+  },
+  "relpath": "new-world-tourism",
+  "removed_entries": {},
+  "source_name": "New World Tourism",
+  "version": "2.2.2"
+}

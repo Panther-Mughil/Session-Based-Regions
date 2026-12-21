@@ -1,0 +1,133 @@
+{
+  "category_paths": {
+    "Moderate:1500000050": [
+      [
+        "502107"
+      ],
+      [
+        "500092"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Moderate": {
+        "added": [
+          "1500000050"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [],
+      "condition": "#Sabotage_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Cost/Costs",
+      "type": "add",
+      "unit_id": "Early_Research_more_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Sabotage_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Cost/Costs",
+      "type": "add",
+      "unit_id": "Early_Research_more_Serp"
+    }
+  ],
+  "content_hash": "fe0b56ead3356c89904e767c6d3fa1d6a31758487f1df15321406a0ac7d3566e",
+  "mod_id": "Early_Research_more_Serp",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 171,
+      "path": "//Values[Quest]/Reward/RewardAssets[Item/Reward]",
+      "type": "add",
+      "unit_id": "Early_Research_more_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500000050"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Early_Research_more_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500000050"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ConstructionCategory/BuildingList/Item[Building='118938']",
+      "type": "addprevsibling",
+      "unit_id": "Early_Research_more_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500000050"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ConstructionCategory/BuildingList/Item[Building='1000178']",
+      "type": "addprevsibling",
+      "unit_id": "Early_Research_more_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Sabotage_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Cost/Costs",
+      "type": "add",
+      "unit_id": "Early_Research_more_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Sabotage_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Cost/Costs",
+      "type": "add",
+      "unit_id": "Early_Research_more_Serp"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "1500000050": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Moderate": [
+      "1500000050"
+    ]
+  },
+  "relpath": "early-research-balanced-serp",
+  "removed_entries": {},
+  "source_name": "Early Research Balanced (Serp)",
+  "version": "1.102"
+}

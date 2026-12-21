@@ -1,0 +1,13 @@
+{
+  "mod_id": "ow_music_school_jakob",
+  "source_name": "Music School (Jakob)",
+  "version": "1.0.1",
+  "regions": {
+    "Moderate": [
+      "1500010800"
+    ]
+  },
+  "provenance": {
+    "1500010800": "data/config/export/main/asset/assets.xml"
+  }
+}

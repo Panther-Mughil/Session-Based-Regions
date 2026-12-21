@@ -1,0 +1,112 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [],
+      "condition": "#military_attention_ships",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 3,
+      "path": "/Values/Cost",
+      "type": "merge",
+      "unit_id": "no_costs_cheat"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#military_attention_ships",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 5,
+      "path": "/Values/Cost",
+      "type": "merge",
+      "unit_id": "no_costs_cheat"
+    }
+  ],
+  "content_hash": "7b8983093e11a6eb1d51d4e88795074b23f897589d512c2510192933f7a8d7cb",
+  "mod_id": "no_costs_cheat",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 5953,
+      "path": "//Values/Cost",
+      "type": "replace",
+      "unit_id": "no_costs_cheat"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#military_attention_ships",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 3,
+      "path": "/Values/Cost",
+      "type": "merge",
+      "unit_id": "no_costs_cheat"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#military_attention_ships",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 5,
+      "path": "/Values/Cost",
+      "type": "merge",
+      "unit_id": "no_costs_cheat"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 302,
+      "path": "//Values/Upgradable/UpgradeCost",
+      "type": "replace",
+      "unit_id": "no_costs_cheat"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 30,
+      "path": "//Values/FloorStackOwner/AddFloorCost",
+      "type": "replace",
+      "unit_id": "no_costs_cheat"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 183,
+      "path": "//Values/ShipMaintenance/Maintenance",
+      "type": "replace",
+      "unit_id": "no_costs_cheat"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 3199,
+      "path": "//Values/Maintenance",
+      "type": "replace",
+      "unit_id": "no_costs_cheat"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "no-costs",
+  "removed_entries": {},
+  "source_name": "No costs",
+  "version": "1.2"
+}

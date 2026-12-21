@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "9de6a4fdb57571bd47b84e66005081e7ca4021a9a638fc9be87e3b9a5c38cb94",
+  "mod_id": "ow_filmpalast",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "filmpalast-of-the-new-world",
+  "removed_entries": {},
+  "source_name": "Filmpalast of the New World",
+  "version": "1.0"
+}

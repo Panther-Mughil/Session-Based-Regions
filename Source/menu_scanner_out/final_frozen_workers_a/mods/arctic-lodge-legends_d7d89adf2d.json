@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "45833dd1c08abcaf7611e67d8535611fa87c1adeb9797e6598583afd303a5d14",
+  "mod_id": "arctic-lodge-legends-rasid",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "arctic-lodge-legends",
+  "removed_entries": {},
+  "source_name": "Arctic Lodge Legends",
+  "version": "1.3.1"
+}

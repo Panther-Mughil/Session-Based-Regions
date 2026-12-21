@@ -1,0 +1,116 @@
+{
+  "category_paths": {
+    "Moderate:600135110": [
+      [
+        "500447"
+      ],
+      [
+        "500092"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Moderate": {
+        "added": [
+          "600135110"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [],
+  "content_hash": "2dec974397c15ea3aac76eefd2f1544c8099fdc6ed2159d1a1dfaabd31ce3ad7",
+  "mod_id": "central_hall",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "600115110"
+      ],
+      "asset_collection_projection": true,
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Assets[Asset/Values/Standard/GUID='130248']",
+      "selector_anchor_guids": [
+        "130248"
+      ],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "central_hall"
+    },
+    {
+      "affected_guids": [
+        "600115111"
+      ],
+      "asset_collection_projection": true,
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Assets[Asset/Values/Standard/GUID='130248']",
+      "selector_anchor_guids": [
+        "130248"
+      ],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "central_hall"
+    },
+    {
+      "affected_guids": [
+        "600135110"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "central_hall"
+    },
+    {
+      "affected_guids": [
+        "600135110"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "central_hall"
+    },
+    {
+      "affected_guids": [
+        "600135110"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "central_hall"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "600135110": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Moderate": [
+      "600135110"
+    ]
+  },
+  "relpath": "central-hall-train-station",
+  "removed_entries": {},
+  "source_name": "Central Hall (Train Station)",
+  "version": "1.0"
+}

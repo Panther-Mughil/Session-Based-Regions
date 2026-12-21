@@ -1,0 +1,21 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": null,
+  "mod_id": "Taludas_sharedproduct_potash",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_inactive_duplicate",
+  "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit burrito-boom-taludas/taludas/sharedproduct_potash_taludas",
+  "regions": {},
+  "relpath": "harbour-service-overhaul-kurila/Taludas_sharedproduct_potash",
+  "removed_entries": {},
+  "source_name": "sharedproduct_potash (Taludas)",
+  "version": "2.0"
+}

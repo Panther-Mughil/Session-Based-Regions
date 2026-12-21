@@ -1,0 +1,13 @@
+{
+  "mod_id": "Taludas_ArtistasNeedTouristBuildings",
+  "source_name": "Artistas need Tourist Buildings (Taludas)",
+  "version": "1.0.6",
+  "regions": {
+    "Colony01": [
+      "1999910328"
+    ]
+  },
+  "provenance": {
+    "1999910328": "data/config/export/main/asset/assets.xml"
+  }
+}

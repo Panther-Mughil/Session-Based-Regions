@@ -1,0 +1,422 @@
+[
+  {
+    "relpath": "ornament-mania-mu",
+    "old_sha256": "d3f9a59a92a76c16220bd6ff599810b26b6e7286f87dffa40ec3a7dbcbeb34e4",
+    "new_sha256": "7c0b2a8e6b8d5e2b6e9c934cc077a5a22e99c4819c1d16e35a89512f74b838a5",
+    "assets_xml": "ornament-mania-mu/data/config/export/main/asset/assets.xml",
+    "changed": true
+  },
+  {
+    "relpath": "merchants",
+    "old_sha256": "1a60fcd2b02896e0757dba7df66c076ec44be9f79afc23a74aba433c0fc8e69f",
+    "new_sha256": "abf1729abdc32d4d8dd11f4afc47acaaa36099b18b1f10373432c4c673d84969",
+    "assets_xml": "merchants/data/config/export/main/asset/assets.xml",
+    "changed": true
+  },
+  {
+    "relpath": "military-attention-logistics-and-population",
+    "old_sha256": "8819c8f03f10b9ac863b28f87c29dda3f996f44218887171762032e536c306a9",
+    "new_sha256": "9a9ad7439646230a8f6e6132c30db81dbb25f0e49212957095abb03c1fcce194",
+    "assets_xml": "military-attention-logistics-and-population/data/config/export/main/asset/assets.xml",
+    "changed": true
+  },
+  {
+    "relpath": "compact-menus-jakob",
+    "old_sha256": "1a37d5ad19ac3ff5002efbf132d3d1d2259275533e495976d61d36840e9e111d",
+    "new_sha256": "e7f95dd49d10711d30ef8d33bd8174317b8b695ce70a704ee0d23d89480facba",
+    "assets_xml": "compact-menus-jakob/data/config/export/main/asset/assets.xml",
+    "changed": true
+  },
+  {
+    "relpath": "jakobs-industrial-cities/jakob_compact_menus",
+    "old_sha256": "1a37d5ad19ac3ff5002efbf132d3d1d2259275533e495976d61d36840e9e111d",
+    "new_sha256": "10809276dfc4af103d64082914b3ddf8a3123bcdd5cab431376dfc85218dfbe4",
+    "assets_xml": "jakobs-industrial-cities/jakob_compact_menus/data/config/export/main/asset/assets.xml",
+    "changed": true
+  },
+  {
+    "relpath": "noblesse-oblige",
+    "old_sha256": "75707a2c01f0f89e89d0dcc4c8ed2e3d5c2c5137283e9728769be43a687ae1bf",
+    "new_sha256": "1a2c3958d62874027ef53022186aac2acf69cf6b1fc63e4c4b2d86ae7e80553f",
+    "assets_xml": "noblesse-oblige/data/config/export/main/asset/assets.xml",
+    "changed": true
+  },
+  {
+    "relpath": "white-and-cold",
+    "old_sha256": "f654b846249452893355528a8880119bb90a1e32a889175be58912461ff5218d",
+    "new_sha256": "6d2b4a197539a34c421baccc39048294208061de3ddd40c0e112bfc05b3f983c",
+    "assets_xml": "white-and-cold/data/config/export/main/asset/assets.xml",
+    "changed": true
+  },
+  {
+    "relpath": "military-clash-beta",
+    "old_sha256": "8ddc232949054526afbff84c53e1dd8a342b1829bb2eae9c08df6001eecb75bc",
+    "new_sha256": "3449c6f83366113c68d2f0214501e4079c9e464a65d1f9852aa54746dcd4e1cb",
+    "assets_xml": "military-clash-beta/data/config/export/main/asset/assets.xml",
+    "changed": true
+  },
+  {
+    "relpath": "cheat-menu",
+    "old_sha256": "9809e6389b448dbc8d4559d1dfd760f0994ea6bf06c78beb1f638167e5c9178c",
+    "new_sha256": "8ce527e948d9efff445b85e17d46196c3029a7d178f42116648655cf498abddf",
+    "assets_xml": "cheat-menu/data/config/export/main/asset/assets.xml",
+    "changed": true
+  },
+  {
+    "relpath": "fe-be-ce-mu",
+    "old_sha256": "fd17ab4450e6b3ba738ecc341c076498bdbf9a60e0be668f48d3aafb9b17890c",
+    "new_sha256": "3b17dea12216b6e53a58cc5d3a6bbb2f8207ebedd6bf5587630f0eb858939dda",
+    "assets_xml": "fe-be-ce-mu/data/config/export/main/asset/assets.xml",
+    "changed": true
+  },
+  {
+    "relpath": "rails-related-mu",
+    "old_sha256": "b205d87c4848cb5f94ed03118d748bcbebae5b47c010e8f0c02cb307228b9810",
+    "new_sha256": "58aab6adbfcccffa1c014cdf952cced6babc39fa6a1a7a5d35515acb0006b790",
+    "assets_xml": "rails-related-mu/data/config/export/main/asset/assets.xml",
+    "changed": true
+  },
+  {
+    "relpath": "mugges-missing-ornaments",
+    "old_sha256": "a9872a40414866aecf5fa835a84bc486531569d920837b21936ccbbb255a0e14",
+    "new_sha256": "7a7931f6272d62b3363f8b8f9ca86ec191cf2d0a6031972d5a4f275442367c12",
+    "assets_xml": "mugges-missing-ornaments/data/config/export/main/asset/assets.xml",
+    "changed": true
+  },
+  {
+    "relpath": "the-wholesome-hacienda-overhaul-taludas",
+    "old_sha256": "ada3f7d612fdf2d9eff99b32d35c6fbcf120d0f9ab534995639835112072468e",
+    "new_sha256": "f0a91b84833937554cb11eab7f911fe052ab05feea48c6c531fb82f7a21d251f",
+    "assets_xml": "the-wholesome-hacienda-overhaul-taludas/data/config/export/main/asset/assets.xml",
+    "changed": true
+  },
+  {
+    "relpath": "maug-komplett/ALLE/Maug_Mod_1800_zierbuildings_1.90/mods/Maug_Mod_1800_zierbuildings_1.90",
+    "old_sha256": "9a9e9b83abbf09fae814971558806aace9b6cbf4d83a9205b583c6dcb777a470",
+    "new_sha256": "3a9f57ffe3566293515d5faa57bacf434d0a05adcf7dbb9bb41833e1bd7ba233",
+    "assets_xml": "maug-komplett/ALLE/Maug_Mod_1800_zierbuildings_1.90/mods/Maug_Mod_1800_zierbuildings_1.90/data/config/export/main/asset/assets.xml",
+    "changed": true
+  },
+  {
+    "relpath": "cheat-menu-2-0",
+    "old_sha256": "869e4985e99db517d991171217403ffe69cec2d38a08760fcdf493de9943b460",
+    "new_sha256": "18adc8d51df66313828f656ad152b25eb780dd105b015a149f16a6255c34d9bc",
+    "assets_xml": "cheat-menu-2-0/data/config/export/main/asset/assets.xml",
+    "changed": true
+  },
+  {
+    "relpath": "green-mile-mu",
+    "old_sha256": "6c8d2a47b1a88bf1bf749f2ca69849a4eeed0183c743e5cbbd85e32815bcb75c",
+    "new_sha256": "489eaa855bad5882d26341dc75065bb30971bb5143f46b9afedda1ce2fc706c8",
+    "assets_xml": "green-mile-mu/data/config/export/main/asset/assets.xml",
+    "changed": true
+  },
+  {
+    "relpath": "additional-powerplants/shared-pools-and-definitions",
+    "old_sha256": "f89e01e4bd24b72d69cdb591ee28570bbacb86eff83c7cc2a003763ce2856bd8",
+    "new_sha256": "856c29e152161235547821fbabb0255fa0c96123b9392834da52788f3886d8f3",
+    "assets_xml": "additional-powerplants/shared-pools-and-definitions/data/config/export/main/asset/assets.xml",
+    "changed": true
+  },
+  {
+    "relpath": "architects-of-progress/[Shared] Pools and Definitions",
+    "old_sha256": "f89e01e4bd24b72d69cdb591ee28570bbacb86eff83c7cc2a003763ce2856bd8",
+    "new_sha256": "4b45e18cf6fb3420ed4e80b90ee4e5042794921dddc25ca7f72284f4accd7623",
+    "assets_xml": "architects-of-progress/[Shared] Pools and Definitions/data/config/export/main/asset/assets.xml",
+    "changed": true
+  },
+  {
+    "relpath": "arctic-hunting-revision-kurila/shared-pools-and-definitions",
+    "old_sha256": "f89e01e4bd24b72d69cdb591ee28570bbacb86eff83c7cc2a003763ce2856bd8",
+    "new_sha256": "979d46dca5e4b5df34605cbb7fa5d39c70f227ba501ad5b467a52a11fe17f70d",
+    "assets_xml": "arctic-hunting-revision-kurila/shared-pools-and-definitions/data/config/export/main/asset/assets.xml",
+    "changed": true
+  },
+  {
+    "relpath": "biogas-production-jakob/shared-pools-and-definitions",
+    "old_sha256": "f89e01e4bd24b72d69cdb591ee28570bbacb86eff83c7cc2a003763ce2856bd8",
+    "new_sha256": "daad535ba1f7ba56dc72cdf14b5b9b82bbde76689f2fc50a1b4aa457d8d803f3",
+    "assets_xml": "biogas-production-jakob/shared-pools-and-definitions/data/config/export/main/asset/assets.xml",
+    "changed": true
+  },
+  {
+    "relpath": "city-variations/shared-pools-and-definitions",
+    "old_sha256": "f89e01e4bd24b72d69cdb591ee28570bbacb86eff83c7cc2a003763ce2856bd8",
+    "new_sha256": "82bead019551d75ce81cde99ad241495f639d6a79d9c95d58c57699e4d2a5b76",
+    "assets_xml": "city-variations/shared-pools-and-definitions/data/config/export/main/asset/assets.xml",
+    "changed": true
+  },
+  {
+    "relpath": "compact-menus-jakob/shared-pools-and-definitions",
+    "old_sha256": "f89e01e4bd24b72d69cdb591ee28570bbacb86eff83c7cc2a003763ce2856bd8",
+    "new_sha256": "2762ebcc36e51280ae8e72867a3783ea9f32e2850bbc4fd1df169a9c7500c1ba",
+    "assets_xml": "compact-menus-jakob/shared-pools-and-definitions/data/config/export/main/asset/assets.xml",
+    "changed": true
+  },
+  {
+    "relpath": "diagonal-residences/shared-pools-and-definitions",
+    "old_sha256": "f89e01e4bd24b72d69cdb591ee28570bbacb86eff83c7cc2a003763ce2856bd8",
+    "new_sha256": "fd93d9465bde8a5092ff894116323a86bd47eb0031f4d40d99a1ff2467071846",
+    "assets_xml": "diagonal-residences/shared-pools-and-definitions/data/config/export/main/asset/assets.xml",
+    "changed": true
+  },
+  {
+    "relpath": "dynamite-storage/shared-pools-and-definitions",
+    "old_sha256": "f89e01e4bd24b72d69cdb591ee28570bbacb86eff83c7cc2a003763ce2856bd8",
+    "new_sha256": "97abe2b02def6d90e734ad7522761f24a518e69aefb76c12de344b98e5b31b2c",
+    "assets_xml": "dynamite-storage/shared-pools-and-definitions/data/config/export/main/asset/assets.xml",
+    "changed": true
+  },
+  {
+    "relpath": "early-game-kurila/shared-pools-and-definitions",
+    "old_sha256": "f89e01e4bd24b72d69cdb591ee28570bbacb86eff83c7cc2a003763ce2856bd8",
+    "new_sha256": "4f3a11351fa288f56f7b02d9bdf1bc3200f7ed3f7103a446f53a48381114cd93",
+    "assets_xml": "early-game-kurila/shared-pools-and-definitions/data/config/export/main/asset/assets.xml",
+    "changed": true
+  },
+  {
+    "relpath": "extended-agriculture-modules-kurila/shared-pools-and-definitions",
+    "old_sha256": "f89e01e4bd24b72d69cdb591ee28570bbacb86eff83c7cc2a003763ce2856bd8",
+    "new_sha256": "5d5b011a26fa0f3a26b9a48ff35112716156ac927ddce14bcb72d987b563030c",
+    "assets_xml": "extended-agriculture-modules-kurila/shared-pools-and-definitions/data/config/export/main/asset/assets.xml",
+    "changed": true
+  },
+  {
+    "relpath": "extended-arctic-kurila/arctic_hunting_revision_kurila/shared-pools-and-definitions",
+    "old_sha256": "f89e01e4bd24b72d69cdb591ee28570bbacb86eff83c7cc2a003763ce2856bd8",
+    "new_sha256": "4e449ba6d83bb99a87b70e8ce98c78f11413a5f8ca2363a726c5263c40bbcb48",
+    "assets_xml": "extended-arctic-kurila/arctic_hunting_revision_kurila/shared-pools-and-definitions/data/config/export/main/asset/assets.xml",
+    "changed": true
+  },
+  {
+    "relpath": "extended-arctic-kurila/shared-pools-and-definitions",
+    "old_sha256": "f89e01e4bd24b72d69cdb591ee28570bbacb86eff83c7cc2a003763ce2856bd8",
+    "new_sha256": "e64c320b93997b69973d00f3dcf03d2a42d2be9b6e046d5e8b0902eedce71628",
+    "assets_xml": "extended-arctic-kurila/shared-pools-and-definitions/data/config/export/main/asset/assets.xml",
+    "changed": true
+  },
+  {
+    "relpath": "extended-enbesa-kurila/shared-pools-and-definitions",
+    "old_sha256": "f89e01e4bd24b72d69cdb591ee28570bbacb86eff83c7cc2a003763ce2856bd8",
+    "new_sha256": "7dbc48c729b79ba5a1caae53c4f73b37dce6ee7770287dfedcf318364e4cc3b7",
+    "assets_xml": "extended-enbesa-kurila/shared-pools-and-definitions/data/config/export/main/asset/assets.xml",
+    "changed": true
+  },
+  {
+    "relpath": "extended-fertiliser-works-kurila/shared-pools-and-definitions",
+    "old_sha256": "f89e01e4bd24b72d69cdb591ee28570bbacb86eff83c7cc2a003763ce2856bd8",
+    "new_sha256": "81f54272ab9f9b5a983a859145054ae03ac90af00140ef0b0febd16a11a203f2",
+    "assets_xml": "extended-fertiliser-works-kurila/shared-pools-and-definitions/data/config/export/main/asset/assets.xml",
+    "changed": true
+  },
+  {
+    "relpath": "fix-community-patch/shared/[Shared] Pools and Definitions",
+    "old_sha256": "f89e01e4bd24b72d69cdb591ee28570bbacb86eff83c7cc2a003763ce2856bd8",
+    "new_sha256": "9ed2da75bf419f2b65109febca6fd11da4dafe0ae211db99a52d508a0e2d9ab7",
+    "assets_xml": "fix-community-patch/shared/[Shared] Pools and Definitions/data/config/export/main/asset/assets.xml",
+    "changed": true
+  },
+  {
+    "relpath": "harbour-service-overhaul-kurila/shared-pools-and-definitions",
+    "old_sha256": "f89e01e4bd24b72d69cdb591ee28570bbacb86eff83c7cc2a003763ce2856bd8",
+    "new_sha256": "431a2b97f127b9f54e889f42438d1eb139f8b0a906e744be517817fee3f5fc7a",
+    "assets_xml": "harbour-service-overhaul-kurila/shared-pools-and-definitions/data/config/export/main/asset/assets.xml",
+    "changed": true
+  },
+  {
+    "relpath": "high-latitude-specialists/[Shared] Pools and Definitions",
+    "old_sha256": "f89e01e4bd24b72d69cdb591ee28570bbacb86eff83c7cc2a003763ce2856bd8",
+    "new_sha256": "a62ebffcb8e3570111fbdaf3a66b37e3e03a5f3d6ed2dd5903210a32aa14acb3",
+    "assets_xml": "high-latitude-specialists/[Shared] Pools and Definitions/data/config/export/main/asset/assets.xml",
+    "changed": true
+  },
+  {
+    "relpath": "horai-tourism/[Shared] Pools and Definitions",
+    "old_sha256": "b905489166912bc09f4625bda34b3118e34d2c822e9d5ec2cea9ac855761cd1a",
+    "new_sha256": "b0363bf667c637be90770cc894331755dde11c79ae0e30e42b999d90db77cc51",
+    "assets_xml": "horai-tourism/[Shared] Pools and Definitions/data/config/export/main/asset/assets.xml",
+    "changed": true
+  },
+  {
+    "relpath": "industrial-low-tier-production-kurila/shared-pools-and-definitions",
+    "old_sha256": "f89e01e4bd24b72d69cdb591ee28570bbacb86eff83c7cc2a003763ce2856bd8",
+    "new_sha256": "7139908276c59e3a08492b2c0951655e61bb3959ef50f033699eb500751fef5d",
+    "assets_xml": "industrial-low-tier-production-kurila/shared-pools-and-definitions/data/config/export/main/asset/assets.xml",
+    "changed": true
+  },
+  {
+    "relpath": "jakobs-industrial-cities/jakob_compact_menus/shared-pools-and-definitions",
+    "old_sha256": "f89e01e4bd24b72d69cdb591ee28570bbacb86eff83c7cc2a003763ce2856bd8",
+    "new_sha256": "07193a2aa64005e777e354afe1dd900e1cac6386793b02c453d3dab83d191875",
+    "assets_xml": "jakobs-industrial-cities/jakob_compact_menus/shared-pools-and-definitions/data/config/export/main/asset/assets.xml",
+    "changed": true
+  },
+  {
+    "relpath": "jakobs-industrial-cities/shared-pools-and-definitions",
+    "old_sha256": "f89e01e4bd24b72d69cdb591ee28570bbacb86eff83c7cc2a003763ce2856bd8",
+    "new_sha256": "21e5f8bac8f6d1c1c39ac9391a013e467d9bb57c23e5bee1d82d945f33adfdbe",
+    "assets_xml": "jakobs-industrial-cities/shared-pools-and-definitions/data/config/export/main/asset/assets.xml",
+    "changed": true
+  },
+  {
+    "relpath": "merchants/shared-pools-and-definitions",
+    "old_sha256": "f89e01e4bd24b72d69cdb591ee28570bbacb86eff83c7cc2a003763ce2856bd8",
+    "new_sha256": "da4a6c29abaf4b0d83a323fd1b0d0db9a7d36631bf279fd77880dab765f1bc16",
+    "assets_xml": "merchants/shared-pools-and-definitions/data/config/export/main/asset/assets.xml",
+    "changed": true
+  },
+  {
+    "relpath": "military-attention-logistics-and-population/[Gameplay] Work Horse Stables/[Shared] Pools and Definitions",
+    "old_sha256": "f89e01e4bd24b72d69cdb591ee28570bbacb86eff83c7cc2a003763ce2856bd8",
+    "new_sha256": "4799f92eb6596a3b259c39f618b984de9c2c7957b6cc480063704204b3047fe0",
+    "assets_xml": "military-attention-logistics-and-population/[Gameplay] Work Horse Stables/[Shared] Pools and Definitions/data/config/export/main/asset/assets.xml",
+    "changed": true
+  },
+  {
+    "relpath": "military-attention-logistics-and-population/[Shared] Pools and Definitions",
+    "old_sha256": "f89e01e4bd24b72d69cdb591ee28570bbacb86eff83c7cc2a003763ce2856bd8",
+    "new_sha256": "a119f12a50eb2dbf9f60955827e6f5cf0c244d94fe77ba7195ac3e420b0f2db6",
+    "assets_xml": "military-attention-logistics-and-population/[Shared] Pools and Definitions/data/config/export/main/asset/assets.xml",
+    "changed": true
+  },
+  {
+    "relpath": "music-to-my-ears/[Shared] Pools and Definitions",
+    "old_sha256": "f89e01e4bd24b72d69cdb591ee28570bbacb86eff83c7cc2a003763ce2856bd8",
+    "new_sha256": "e36a13eac1e4f2bf39d52740a87a7f89bf685887f7d81085dc228fd880ab9358",
+    "assets_xml": "music-to-my-ears/[Shared] Pools and Definitions/data/config/export/main/asset/assets.xml",
+    "changed": true
+  },
+  {
+    "relpath": "new-horizons-updates-translation/[Shared] Pools and Definitions",
+    "old_sha256": "b905489166912bc09f4625bda34b3118e34d2c822e9d5ec2cea9ac855761cd1a",
+    "new_sha256": "b032bff19ac05bbe1f6c952714e398ba3eba9d7a03b172fcc019eb80446a6538",
+    "assets_xml": "new-horizons-updates-translation/[Shared] Pools and Definitions/data/config/export/main/asset/assets.xml",
+    "changed": true
+  },
+  {
+    "relpath": "new-horizons/[Shared] Pools and Definitions",
+    "old_sha256": "f89e01e4bd24b72d69cdb591ee28570bbacb86eff83c7cc2a003763ce2856bd8",
+    "new_sha256": "7b617e9dcb4f96269019437a7af9fb4beee5a5a89746e9edf8d009ef2362c3fc",
+    "assets_xml": "new-horizons/[Shared] Pools and Definitions/data/config/export/main/asset/assets.xml",
+    "changed": true
+  },
+  {
+    "relpath": "new-world-cities/shared-pools-and-definitions",
+    "old_sha256": "f89e01e4bd24b72d69cdb591ee28570bbacb86eff83c7cc2a003763ce2856bd8",
+    "new_sha256": "36e20ce102c3f656054315ba4d3a795956d189c44db1ec8c8fed7c575f0a8cc8",
+    "assets_xml": "new-world-cities/shared-pools-and-definitions/data/config/export/main/asset/assets.xml",
+    "changed": true
+  },
+  {
+    "relpath": "new-world-downtown/shared-pools-and-definitions",
+    "old_sha256": "f89e01e4bd24b72d69cdb591ee28570bbacb86eff83c7cc2a003763ce2856bd8",
+    "new_sha256": "e53467c0299aab54e972d65b1f272f7670b349bb028b464a24beda218d46476d",
+    "assets_xml": "new-world-downtown/shared-pools-and-definitions/data/config/export/main/asset/assets.xml",
+    "changed": true
+  },
+  {
+    "relpath": "noblesse-oblige/[Shared] Pools and Definitions",
+    "old_sha256": "f89e01e4bd24b72d69cdb591ee28570bbacb86eff83c7cc2a003763ce2856bd8",
+    "new_sha256": "b3a0ef4acf71170d19ba644a60ee587938037e503664d36771fbad1f222ef1e4",
+    "assets_xml": "noblesse-oblige/[Shared] Pools and Definitions/data/config/export/main/asset/assets.xml",
+    "changed": true
+  },
+  {
+    "relpath": "ow-chocolate-production-lion053/[Shared] Pools and Definitions",
+    "old_sha256": "f89e01e4bd24b72d69cdb591ee28570bbacb86eff83c7cc2a003763ce2856bd8",
+    "new_sha256": "175e5393e8163f729caadb54b298bc5a68885894921ddacad9e1dcdc9733a7e4",
+    "assets_xml": "ow-chocolate-production-lion053/[Shared] Pools and Definitions/data/config/export/main/asset/assets.xml",
+    "changed": true
+  },
+  {
+    "relpath": "perfect-specialists-and-items-pack/[Shared] Pools and Definitions",
+    "old_sha256": "f89e01e4bd24b72d69cdb591ee28570bbacb86eff83c7cc2a003763ce2856bd8",
+    "new_sha256": "22a8a29bcbe4e5146027462db06a1b0ace445a1d79ac3ac59a1dd9ceb7f2220a",
+    "assets_xml": "perfect-specialists-and-items-pack/[Shared] Pools and Definitions/data/config/export/main/asset/assets.xml",
+    "changed": true
+  },
+  {
+    "relpath": "production-works-kurila/shared-pools-and-definitions",
+    "old_sha256": "f89e01e4bd24b72d69cdb591ee28570bbacb86eff83c7cc2a003763ce2856bd8",
+    "new_sha256": "7372087d77493e0091dd4dd9048e96165baa81b55213f8d515752de67ff1dd29",
+    "assets_xml": "production-works-kurila/shared-pools-and-definitions/data/config/export/main/asset/assets.xml",
+    "changed": true
+  },
+  {
+    "relpath": "public-service-overhaul-kurila/shared-pools-and-definitions",
+    "old_sha256": "f89e01e4bd24b72d69cdb591ee28570bbacb86eff83c7cc2a003763ce2856bd8",
+    "new_sha256": "25ed47a54f631e3b0d2a3ce8e3a1821e4adb2b17ff61a267d50a825011ab4722",
+    "assets_xml": "public-service-overhaul-kurila/shared-pools-and-definitions/data/config/export/main/asset/assets.xml",
+    "changed": true
+  },
+  {
+    "relpath": "return-to-the-orient/shared_misc/shared_Pools and Definitions",
+    "old_sha256": "f89e01e4bd24b72d69cdb591ee28570bbacb86eff83c7cc2a003763ce2856bd8",
+    "new_sha256": "097fe2483bb1137220068da37660e253f91fb8f9557ea96cf82327349e91c419",
+    "assets_xml": "return-to-the-orient/shared_misc/shared_Pools and Definitions/data/config/export/main/asset/assets.xml",
+    "changed": true
+  },
+  {
+    "relpath": "revival-of-the-low-tier-goods-kurila/shared-pools-and-definitions",
+    "old_sha256": "f89e01e4bd24b72d69cdb591ee28570bbacb86eff83c7cc2a003763ce2856bd8",
+    "new_sha256": "fefa0f069fd1de45170695e91c7b2885571efc85843f803fc405ed491352511c",
+    "assets_xml": "revival-of-the-low-tier-goods-kurila/shared-pools-and-definitions/data/config/export/main/asset/assets.xml",
+    "changed": true
+  },
+  {
+    "relpath": "riverslot-buildings-ow-nw-taludas/[Gameplay] Vanilla Riverslot Buildings OW (Taludas)/[Shared] Pools and Definitions",
+    "old_sha256": "f89e01e4bd24b72d69cdb591ee28570bbacb86eff83c7cc2a003763ce2856bd8",
+    "new_sha256": "1db56b1860801637a57077ac3236c09bf285079462976ac09bd6c5a6ab968f44",
+    "assets_xml": "riverslot-buildings-ow-nw-taludas/[Gameplay] Vanilla Riverslot Buildings OW (Taludas)/[Shared] Pools and Definitions/data/config/export/main/asset/assets.xml",
+    "changed": true
+  },
+  {
+    "relpath": "the-legendary-specialists-and-items-pack/[Shared] Pools and Definitions",
+    "old_sha256": "f89e01e4bd24b72d69cdb591ee28570bbacb86eff83c7cc2a003763ce2856bd8",
+    "new_sha256": "32a539145d2903dc1efd9421375739f1e5a3fc50fc4240649706c9f46deff815",
+    "assets_xml": "the-legendary-specialists-and-items-pack/[Shared] Pools and Definitions/data/config/export/main/asset/assets.xml",
+    "changed": true
+  },
+  {
+    "relpath": "the-low-cost-mods-1-the-automotive-industry/shared-pools-and-definitions",
+    "old_sha256": "f89e01e4bd24b72d69cdb591ee28570bbacb86eff83c7cc2a003763ce2856bd8",
+    "new_sha256": "40fa2576bdca6a40e47bd949468d0ffcd6189dfd9972459d97618af97e1df504",
+    "assets_xml": "the-low-cost-mods-1-the-automotive-industry/shared-pools-and-definitions/data/config/export/main/asset/assets.xml",
+    "changed": true
+  },
+  {
+    "relpath": "the-low-cost-mods-2-a-world-of-flavours/[Shared] Pools and Definitions",
+    "old_sha256": "f89e01e4bd24b72d69cdb591ee28570bbacb86eff83c7cc2a003763ce2856bd8",
+    "new_sha256": "bb18088679d840cbfe28f5c7e240848f2282e9ba387fc9c427376eb2cc38f550",
+    "assets_xml": "the-low-cost-mods-2-a-world-of-flavours/[Shared] Pools and Definitions/data/config/export/main/asset/assets.xml",
+    "changed": true
+  },
+  {
+    "relpath": "the-low-cost-mods-3-lux-et-industria/[Shared] Pools and Definitions",
+    "old_sha256": "f89e01e4bd24b72d69cdb591ee28570bbacb86eff83c7cc2a003763ce2856bd8",
+    "new_sha256": "3d35d8c62036fd16c1df2bfd0f5138921fd3e9c5c35c33fe15edb8ecebb315f1",
+    "assets_xml": "the-low-cost-mods-3-lux-et-industria/[Shared] Pools and Definitions/data/config/export/main/asset/assets.xml",
+    "changed": true
+  },
+  {
+    "relpath": "tool-integration-kurila/shared-pools-and-definitions",
+    "old_sha256": "f89e01e4bd24b72d69cdb591ee28570bbacb86eff83c7cc2a003763ce2856bd8",
+    "new_sha256": "f23d462dafc43805a688b67c97e90d15b21bf7a1f0326e4cf4b4efd6c3f28786",
+    "assets_xml": "tool-integration-kurila/shared-pools-and-definitions/data/config/export/main/asset/assets.xml",
+    "changed": true
+  },
+  {
+    "relpath": "unbalanced-items-pack/[Shared] Pools and Definitions",
+    "old_sha256": "f89e01e4bd24b72d69cdb591ee28570bbacb86eff83c7cc2a003763ce2856bd8",
+    "new_sha256": "e54832b46f7081853c75740b81f1b8683025640643f31fa83e609c43e84a8b54",
+    "assets_xml": "unbalanced-items-pack/[Shared] Pools and Definitions/data/config/export/main/asset/assets.xml",
+    "changed": true
+  },
+  {
+    "relpath": "war-effort/[Shared] Pools and Definitions",
+    "old_sha256": "f89e01e4bd24b72d69cdb591ee28570bbacb86eff83c7cc2a003763ce2856bd8",
+    "new_sha256": "f2e00de9a72327f5434591fe95a216a66a1e46d57b5662695267377d5289f607",
+    "assets_xml": "war-effort/[Shared] Pools and Definitions/data/config/export/main/asset/assets.xml",
+    "changed": true
+  }
+]

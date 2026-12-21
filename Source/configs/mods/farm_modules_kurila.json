@@ -1,0 +1,13 @@
+{
+  "mod_id": "farm_modules_kurila",
+  "source_name": "Farm Modules (Kurila)",
+  "version": "1.12",
+  "regions": {
+    "Moderate": [
+      "1010263"
+    ]
+  },
+  "provenance": {
+    "1010263": "data/config/export/main/asset/assets.xml"
+  }
+}

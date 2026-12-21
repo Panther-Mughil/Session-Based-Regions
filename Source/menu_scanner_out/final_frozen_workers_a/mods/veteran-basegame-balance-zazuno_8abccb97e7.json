@@ -1,0 +1,31 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "a1d0f059dc5f3c7c9c55c8954a596cf1dd0ada9d1da538bdddf38fd069e1907e",
+  "mod_id": "Veteran_Basegame_Balance_Zazuno",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 54,
+      "path": "//Item[IsBonusNeed='1']",
+      "type": "remove",
+      "unit_id": "Veteran_Basegame_Balance_Zazuno"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "veteran-basegame-balance-zazuno",
+  "removed_entries": {},
+  "source_name": "veteran-basegame-balance-zazuno",
+  "version": "1.0.0"
+}

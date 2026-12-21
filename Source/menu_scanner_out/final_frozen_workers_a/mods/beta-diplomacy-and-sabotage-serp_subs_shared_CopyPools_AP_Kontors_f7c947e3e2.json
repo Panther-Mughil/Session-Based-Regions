@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "7736a51e96f52e1bfc3e727fdd758af6b78d1bfaaeab38d6b254660faaaf79a9",
+  "mod_id": "shared_CopyPools_AP_Kontors_Serp",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "beta-diplomacy-and-sabotage-serp/subs/shared_CopyPools_AP_Kontors",
+  "removed_entries": {},
+  "source_name": "Copy Pools AssetPool Kontors",
+  "version": "1.001"
+}

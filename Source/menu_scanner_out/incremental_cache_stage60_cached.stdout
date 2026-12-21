@@ -1,0 +1,13 @@
+{
+  "elapsed_seconds": 1.366,
+  "final_outcomes": [],
+  "outcomes": {
+    "unchanged_cached": 60
+  },
+  "scanner": "menu_scanner",
+  "units_changed": 0,
+  "units_discovered": 60,
+  "units_processed": 0,
+  "vanilla_changed": false,
+  "vanilla_sha256": "08b6cc7023aa1d834f2e6c2042848a3b3e2f13fcc44735a6248f6b6622d42c6a"
+}

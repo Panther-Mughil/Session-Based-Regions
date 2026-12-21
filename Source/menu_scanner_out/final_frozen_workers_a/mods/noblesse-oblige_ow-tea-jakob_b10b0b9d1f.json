@@ -1,0 +1,21 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": null,
+  "mod_id": "ow-tea-jakob",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_inactive_duplicate",
+  "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit jakobs-industrial-cities/ow-tea-jakob",
+  "regions": {},
+  "relpath": "noblesse-oblige/ow-tea-jakob",
+  "removed_entries": {},
+  "source_name": "OW Tea (Jakob)",
+  "version": "2.0.4"
+}

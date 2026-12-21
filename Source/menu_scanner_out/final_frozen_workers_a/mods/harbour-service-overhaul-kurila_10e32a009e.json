@@ -1,0 +1,1268 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Moderate": {
+        "added": [],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [
+          {
+            "guid": "1500010155",
+            "parents_added": [
+              "500943"
+            ],
+            "parents_removed": []
+          }
+        ],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [
+        "1500010155"
+      ],
+      "condition": "!/Values/ConstructionCategory/BuildingList/Item[Building='1500010155']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500010']",
+      "type": "addprevsibling",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500302814",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1337882",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands !/Values/Maintenance/Maintenances/Item[2]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands !/Values/Maintenance/Maintenances/Item[2]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands !/Values/Maintenance/Maintenances/Item[2]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands !/Values/Maintenance/Maintenances/Item[2]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands !/Values/Maintenance/Maintenances/Item[2]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1337867",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1337880",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 4,
+      "path": "/Values/Dockland/LoadingSpeedBoostPerModule",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 3,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands !/Values/Cost/InfluenceCostPoints",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands !@1404422061/Maintenance/Maintenances/Item[2]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands !@1404422061/Maintenance/Maintenances/Item[2]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands !@1404422061/Maintenance/Maintenances/Item[2]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands !@1404422061/Maintenance/Maintenances/Item[2]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands !/Values/Cost/InfluenceCostPoints",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands !@1404422062/Maintenance/Maintenances/Item[2]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands !@1404422062/Maintenance/Maintenances/Item[2]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands !@1404422062/Maintenance/Maintenances/Item[2]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands !@1404422062/Maintenance/Maintenances/Item[2]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!/Values/Maintenance/Maintenances/Item[2]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1337863",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Spice_Harborlife",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 3,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Spice_Harborlife",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 3,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands !/Values/Maintenance/Maintenances/Item[2]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands !/Values/Maintenance/Maintenances/Item[2]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands !/Values/Maintenance/Maintenances/Item[2]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands !/Values/Maintenance/Maintenances/Item[2]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#jakob-docklands-gate !/Values/Maintenance/Maintenances/Item[2]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500303039"
+      ],
+      "condition": "!#military_attention",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#military_attention",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 10,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#military_attention",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#military_attention",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 3,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500010822",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/FactoryBase/CycleTime",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#saltpetre_works_kurila !#military_attention",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/FactoryBase/FactoryInputs/Item[Product='1010219']",
+      "type": "replace",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#saltpetre_works_kurila !#military_attention",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [
+        "1010297",
+        "1010305",
+        "1500302337",
+        "1500302338",
+        "1500302560"
+      ],
+      "condition": "!#saltpetre_works_kurila !#military_attention",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302338"
+      ],
+      "condition": "!#saltpetre_works_kurila !#military_attention",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "harbour_service_overhaul_kurila"
+    }
+  ],
+  "content_hash": "ac1270646bd28e3545cb713b6aec48e1d9071edeadbaa51cf83a58dda0577f22",
+  "mod_id": "harbour_service_overhaul_kurila",
+  "moved_entries": {
+    "Moderate": [
+      {
+        "guid": "1500010155",
+        "parents_added": [
+          "500943"
+        ],
+        "parents_removed": []
+      }
+    ]
+  },
+  "operations": [
+    {
+      "affected_guids": [
+        "625",
+        "632",
+        "736",
+        "742",
+        "743",
+        "822",
+        "823",
+        "824",
+        "3700",
+        "4797",
+        "4798",
+        "4799",
+        "100519",
+        "101344",
+        "101563",
+        "101570",
+        "101571",
+        "101573",
+        "116030",
+        "117861",
+        "117863",
+        "117864",
+        "117871",
+        "125028",
+        "125191",
+        "125192",
+        "125193",
+        "131777",
+        "131778",
+        "191443",
+        "191508",
+        "191887",
+        "193897",
+        "601460",
+        "1010522",
+        "1010523",
+        "1010524",
+        "1010525",
+        "1337865",
+        "1337866",
+        "1337867",
+        "1337880",
+        "1337882",
+        "1337894",
+        "1337895",
+        "1337896",
+        "1337500802",
+        "1337500805",
+        "1337500806",
+        "1404422060",
+        "1404422077",
+        "1404422078",
+        "1404422079",
+        "1404422094",
+        "1404422095",
+        "1404422096",
+        "1500300059",
+        "1500300838",
+        "1500302814",
+        "1500303030",
+        "1500303031",
+        "1500303032",
+        "1500303033",
+        "1500303040",
+        "1500303042",
+        "1500303057",
+        "1500303293",
+        "1500303294"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500303034",
+        "1500303038"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500010155"
+      ],
+      "condition": "!/Values/ConstructionCategory/BuildingList/Item[Building='1500010155']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500010']",
+      "type": "addprevsibling",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500302814",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1337882",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands !/Values/Maintenance/Maintenances/Item[2]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands !/Values/Maintenance/Maintenances/Item[2]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands !/Values/Maintenance/Maintenances/Item[2]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands !/Values/Maintenance/Maintenances/Item[2]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands !/Values/Maintenance/Maintenances/Item[2]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500303035"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1337867",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1337880",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [
+        "4278",
+        "112659",
+        "112660",
+        "112661",
+        "116030",
+        "125192",
+        "193480",
+        "1500303036",
+        "1500303037"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 4,
+      "path": "/Values/Dockland/LoadingSpeedBoostPerModule",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 3,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands !/Values/Cost/InfluenceCostPoints",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands !@1404422061/Maintenance/Maintenances/Item[2]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands !@1404422061/Maintenance/Maintenances/Item[2]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands !@1404422061/Maintenance/Maintenances/Item[2]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands !@1404422061/Maintenance/Maintenances/Item[2]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands !/Values/Cost/InfluenceCostPoints",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands !@1404422062/Maintenance/Maintenances/Item[2]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands !@1404422062/Maintenance/Maintenances/Item[2]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands !@1404422062/Maintenance/Maintenances/Item[2]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands !@1404422062/Maintenance/Maintenances/Item[2]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!/Values/Maintenance/Maintenances/Item[2]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1337863",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Spice_Harborlife",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 3,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Spice_Harborlife",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 3,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands !/Values/Maintenance/Maintenances/Item[2]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands !/Values/Maintenance/Maintenances/Item[2]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands !/Values/Maintenance/Maintenances/Item[2]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands !/Values/Maintenance/Maintenances/Item[2]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#jakob-docklands-gate !/Values/Maintenance/Maintenances/Item[2]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500303039"
+      ],
+      "condition": "!#military_attention",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#military_attention",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 10,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#military_attention",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#military_attention",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 3,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500010822",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/FactoryBase/CycleTime",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#saltpetre_works_kurila !#military_attention",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/FactoryBase/FactoryInputs/Item[Product='1010219']",
+      "type": "replace",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#saltpetre_works_kurila !#military_attention",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [
+        "1010297",
+        "1010305",
+        "1500302337",
+        "1500302338",
+        "1500302560"
+      ],
+      "condition": "!#saltpetre_works_kurila !#military_attention",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "harbour_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302338"
+      ],
+      "condition": "!#saltpetre_works_kurila !#military_attention",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "harbour_service_overhaul_kurila"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {},
+  "regions": {
+    "Moderate": []
+  },
+  "relpath": "harbour-service-overhaul-kurila",
+  "removed_entries": {},
+  "source_name": "Harbour Service Overhaul (Kurila)",
+  "version": "1.3.3"
+}

@@ -1,0 +1,229 @@
+{
+  "category_paths": {
+    "Africa:103693000": [
+      [
+        "114554",
+        "1500300839"
+      ]
+    ],
+    "Africa:103693001": [
+      [
+        "114554",
+        "103693018"
+      ]
+    ],
+    "Africa:103693002": [
+      [
+        "114554",
+        "103693018"
+      ]
+    ],
+    "Africa:103693003": [
+      [
+        "114554",
+        "1500300839"
+      ]
+    ],
+    "Africa:103693004": [
+      [
+        "114554",
+        "1500300839"
+      ]
+    ],
+    "Africa:103693005": [
+      [
+        "114554",
+        "1500300839"
+      ]
+    ],
+    "Africa:103693018": [],
+    "Africa:1500300839": [],
+    "Africa:3356": [
+      [
+        "114554",
+        "1500300839"
+      ]
+    ],
+    "Africa:3357": [
+      [
+        "114554",
+        "1500300839"
+      ]
+    ],
+    "Africa:3358": [
+      [
+        "114554",
+        "1500300839"
+      ]
+    ],
+    "Africa:3360": [
+      [
+        "114554",
+        "1500300839"
+      ]
+    ],
+    "Africa:3361": [
+      [
+        "114554",
+        "1500300839"
+      ]
+    ],
+    "Africa:3362": [
+      [
+        "114554",
+        "1500300839"
+      ]
+    ],
+    "Africa:3363": [
+      [
+        "114554",
+        "1500300839"
+      ]
+    ],
+    "Africa:3368": [
+      [
+        "114554",
+        "1500300839"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Africa": {
+        "added": [
+          "3356",
+          "3357",
+          "3358",
+          "3360",
+          "3361",
+          "3362",
+          "3363",
+          "3368",
+          "103693000",
+          "103693001",
+          "103693002",
+          "103693003",
+          "103693004",
+          "103693005"
+        ],
+        "categories_attached": [
+          "103693018",
+          "1500300839"
+        ],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [],
+  "content_hash": "c7c3ed61e77aae602332d796cd3342e4f3f56802468d8be0b5de28646c14307d",
+  "mod_id": "Hackner_EnbesaMailIntegration",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "3356",
+        "3357",
+        "3358",
+        "3360",
+        "3361",
+        "3362",
+        "3363",
+        "3368",
+        "103693000",
+        "103693001",
+        "103693002",
+        "103693003",
+        "103693004",
+        "103693005",
+        "103693014",
+        "103693015",
+        "103693016",
+        "103693018",
+        "103693019",
+        "103693020",
+        "103693030",
+        "103693031",
+        "103693032",
+        "1036930140",
+        "1500300839"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Hackner_EnbesaMailIntegration"
+    },
+    {
+      "affected_guids": [
+        "103693003"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='103693005']",
+      "type": "addnextsibling",
+      "unit_id": "Hackner_EnbesaMailIntegration"
+    },
+    {
+      "affected_guids": [
+        "103693018",
+        "1500300839"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='114520']",
+      "type": "addnextsibling",
+      "unit_id": "Hackner_EnbesaMailIntegration"
+    },
+    {
+      "affected_guids": [
+        "103693018",
+        "1500300839"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='117859']",
+      "type": "addnextsibling",
+      "unit_id": "Hackner_EnbesaMailIntegration"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "103693003": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Africa": [
+      "3356",
+      "3357",
+      "3358",
+      "3360",
+      "3361",
+      "3362",
+      "3363",
+      "3368",
+      "103693000",
+      "103693001",
+      "103693002",
+      "103693003",
+      "103693004",
+      "103693005",
+      "103693018",
+      "1500300839"
+    ]
+  },
+  "relpath": "hackner-s-enbesa-mail-integration",
+  "removed_entries": {},
+  "source_name": "Enbesa Mail Integration (Hackner)",
+  "version": "1.21"
+}

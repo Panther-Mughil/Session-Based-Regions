@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "a45690393ce9b29c50bae7be3e7b99eceafa0341371c1ae1d6acb938ceaac9d0",
+  "mod_id": "potato_works_kurila",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "production-works-kurila/potato_works_kurila",
+  "removed_entries": {},
+  "source_name": "Potato Works (Kurila)",
+  "version": "2.0.4"
+}

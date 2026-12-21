@@ -1,0 +1,262 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [],
+      "condition": "#Taludas_TheWholesomeHaciendaHaul",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/IncidentResolver",
+      "type": "merge",
+      "unit_id": "Balanced_Responders"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Taludas_TheWholesomeHaciendaHaul",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/IncidentResolver",
+      "type": "merge",
+      "unit_id": "Balanced_Responders"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Taludas_TheWholesomeHaciendaHaul",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/IncidentResolver",
+      "type": "merge",
+      "unit_id": "Balanced_Responders"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Taludas_TheWholesomeHaciendaHaul",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/IncidentResolver",
+      "type": "merge",
+      "unit_id": "Balanced_Responders"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Taludas_TheWholesomeHaciendaHaul",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/IncidentResolver",
+      "type": "merge",
+      "unit_id": "Balanced_Responders"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Taludas_TheWholesomeHaciendaHaul",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/IncidentResolver",
+      "type": "merge",
+      "unit_id": "Balanced_Responders"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Fire_Station_MU",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/IncidentResolver",
+      "type": "merge",
+      "unit_id": "Balanced_Responders"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Fire_Station_MU",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/IncidentResolver",
+      "type": "merge",
+      "unit_id": "Balanced_Responders"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Police_Station_MU",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/IncidentResolver",
+      "type": "merge",
+      "unit_id": "Balanced_Responders"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Police_Station_MU",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/IncidentResolver",
+      "type": "merge",
+      "unit_id": "Balanced_Responders"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Hospital_MU",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/IncidentResolver",
+      "type": "merge",
+      "unit_id": "Balanced_Responders"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Hospital_MU",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/IncidentResolver",
+      "type": "merge",
+      "unit_id": "Balanced_Responders"
+    }
+  ],
+  "content_hash": "a0ae75cf5d3a54d58715487e4449e0b90fa5ff9bc92ab0ccc100687006653d80",
+  "mod_id": "Balanced_Responders",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [],
+      "condition": "#Taludas_TheWholesomeHaciendaHaul",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/IncidentResolver",
+      "type": "merge",
+      "unit_id": "Balanced_Responders"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Taludas_TheWholesomeHaciendaHaul",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/IncidentResolver",
+      "type": "merge",
+      "unit_id": "Balanced_Responders"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Taludas_TheWholesomeHaciendaHaul",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/IncidentResolver",
+      "type": "merge",
+      "unit_id": "Balanced_Responders"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Taludas_TheWholesomeHaciendaHaul",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/IncidentResolver",
+      "type": "merge",
+      "unit_id": "Balanced_Responders"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Taludas_TheWholesomeHaciendaHaul",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/IncidentResolver",
+      "type": "merge",
+      "unit_id": "Balanced_Responders"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Taludas_TheWholesomeHaciendaHaul",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/IncidentResolver",
+      "type": "merge",
+      "unit_id": "Balanced_Responders"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Fire_Station_MU",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/IncidentResolver",
+      "type": "merge",
+      "unit_id": "Balanced_Responders"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Fire_Station_MU",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/IncidentResolver",
+      "type": "merge",
+      "unit_id": "Balanced_Responders"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Police_Station_MU",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/IncidentResolver",
+      "type": "merge",
+      "unit_id": "Balanced_Responders"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Police_Station_MU",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/IncidentResolver",
+      "type": "merge",
+      "unit_id": "Balanced_Responders"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Hospital_MU",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/IncidentResolver",
+      "type": "merge",
+      "unit_id": "Balanced_Responders"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Hospital_MU",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/IncidentResolver",
+      "type": "merge",
+      "unit_id": "Balanced_Responders"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "balanced-responders",
+  "removed_entries": {},
+  "source_name": "Balanced Responders",
+  "version": "1.0"
+}

@@ -1,0 +1,224 @@
+{
+  "category_paths": {
+    "Moderate:1500302658": [
+      [
+        "25000192"
+      ],
+      [
+        "500945"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Moderate": {
+        "added": [
+          "1500302658"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #OrchardRework",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "biscuit_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "biscuit_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "biscuit_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #OrchardRework",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "biscuit_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #TaludasKurilaLordys_TrueJamExperience",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "biscuit_works_kurila"
+    }
+  ],
+  "content_hash": "75c316bc41fc7747572ebb113812655c95f30c2813bcfe04e1be23929d9ae7a0",
+  "mod_id": "biscuit_works_kurila",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "135361",
+        "1500302189",
+        "1500302581",
+        "1500302582",
+        "1500302583",
+        "1500302584",
+        "1500302585",
+        "1500302586",
+        "1500302587",
+        "1500302588",
+        "1500302589",
+        "1500302590",
+        "1500302591",
+        "1500302592",
+        "1500302593",
+        "1500302594",
+        "1500302595",
+        "1500302599"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "biscuit_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302658"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "biscuit_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302581",
+        "1500302583",
+        "1500302585"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//ItemEffectTargetPool/EffectTargetGUIDs[Item/GUID='135361']",
+      "type": "add",
+      "unit_id": "biscuit_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #OrchardRework",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "biscuit_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "biscuit_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "biscuit_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #OrchardRework",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "biscuit_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #TaludasKurilaLordys_TrueJamExperience",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "biscuit_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302658"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500902']",
+      "type": "addprevsibling",
+      "unit_id": "biscuit_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "//ConstructionCategory/BuildingList/Item[Building='137601']",
+      "type": "add",
+      "unit_id": "biscuit_works_kurila"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "1500302658": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Moderate": [
+      "1500302658"
+    ]
+  },
+  "relpath": "production-works-kurila/biscuit_works_kurila",
+  "removed_entries": {},
+  "source_name": "Biscuit Works (Kurila)",
+  "version": "2.1"
+}

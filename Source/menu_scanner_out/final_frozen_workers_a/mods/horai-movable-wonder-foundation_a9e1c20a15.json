@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "cacb6338e402bc3f0c00d67f7c6e758445246c3830cde433f3dc1d25addb7523",
+  "mod_id": "Horai_Movable_Wonder_Foundation",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "horai-movable-wonder-foundation",
+  "removed_entries": {},
+  "source_name": "Horai Movable Wonder Foundation",
+  "version": "1.2"
+}

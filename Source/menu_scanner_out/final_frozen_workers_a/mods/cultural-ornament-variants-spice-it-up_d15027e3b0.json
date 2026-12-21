@@ -1,0 +1,603 @@
+{
+  "category_paths": {
+    "Africa:1440137033": [],
+    "Africa:977000": [
+      [
+        "500069",
+        "977020"
+      ]
+    ],
+    "Africa:977001": [
+      [
+        "500069",
+        "977020"
+      ]
+    ],
+    "Africa:977002": [
+      [
+        "500069",
+        "977020"
+      ]
+    ],
+    "Africa:977003": [
+      [
+        "500069",
+        "977020"
+      ]
+    ],
+    "Africa:977004": [
+      [
+        "500069",
+        "977020"
+      ]
+    ],
+    "Africa:977010": [
+      [
+        "500069",
+        "977021"
+      ]
+    ],
+    "Africa:977011": [
+      [
+        "500069",
+        "977021"
+      ]
+    ],
+    "Africa:977012": [
+      [
+        "500069",
+        "977021"
+      ]
+    ],
+    "Africa:977013": [
+      [
+        "500069",
+        "977021"
+      ]
+    ],
+    "Africa:977020": [],
+    "Africa:977021": [],
+    "Africa:977030": [
+      [
+        "500069",
+        "501487"
+      ],
+      [
+        "500068",
+        "1440137033"
+      ]
+    ],
+    "Africa:977400": [
+      [
+        "500069",
+        "501487"
+      ],
+      [
+        "500068",
+        "1440137033"
+      ]
+    ],
+    "Africa:977401": [
+      [
+        "500069",
+        "501486"
+      ],
+      [
+        "500068",
+        "1440137033"
+      ]
+    ],
+    "Africa:977402": [
+      [
+        "500069",
+        "501486"
+      ],
+      [
+        "500068",
+        "1440137033"
+      ]
+    ],
+    "Africa:977403": [
+      [
+        "500069",
+        "501487"
+      ],
+      [
+        "500068",
+        "1440137033"
+      ]
+    ],
+    "Africa:977404": [
+      [
+        "500069",
+        "501486"
+      ],
+      [
+        "500068",
+        "1440137033"
+      ]
+    ],
+    "Colony01:977031": [
+      [
+        "500079",
+        "977460"
+      ]
+    ],
+    "Colony01:977405": [
+      [
+        "500079",
+        "977460"
+      ]
+    ],
+    "Colony01:977406": [
+      [
+        "500079",
+        "977460"
+      ]
+    ],
+    "Colony01:977407": [
+      [
+        "500079",
+        "977460"
+      ]
+    ],
+    "Colony01:977408": [
+      [
+        "500079",
+        "977460"
+      ]
+    ],
+    "Colony01:977409": [
+      [
+        "500079",
+        "977460"
+      ]
+    ],
+    "Colony01:977460": [],
+    "Moderate:1440137033": [],
+    "Moderate:977000": [
+      [
+        "500069",
+        "977020"
+      ]
+    ],
+    "Moderate:977001": [
+      [
+        "500069",
+        "977020"
+      ]
+    ],
+    "Moderate:977002": [
+      [
+        "500069",
+        "977020"
+      ]
+    ],
+    "Moderate:977003": [
+      [
+        "500069",
+        "977020"
+      ]
+    ],
+    "Moderate:977004": [
+      [
+        "500069",
+        "977020"
+      ]
+    ],
+    "Moderate:977010": [
+      [
+        "500069",
+        "977021"
+      ]
+    ],
+    "Moderate:977011": [
+      [
+        "500069",
+        "977021"
+      ]
+    ],
+    "Moderate:977012": [
+      [
+        "500069",
+        "977021"
+      ]
+    ],
+    "Moderate:977013": [
+      [
+        "500069",
+        "977021"
+      ]
+    ],
+    "Moderate:977020": [],
+    "Moderate:977021": [],
+    "Moderate:977030": [
+      [
+        "500069",
+        "501487"
+      ],
+      [
+        "500068",
+        "1440137033"
+      ]
+    ],
+    "Moderate:977400": [
+      [
+        "500069",
+        "501487"
+      ],
+      [
+        "500068",
+        "1440137033"
+      ]
+    ],
+    "Moderate:977401": [
+      [
+        "500069",
+        "501486"
+      ],
+      [
+        "500068",
+        "1440137033"
+      ]
+    ],
+    "Moderate:977402": [
+      [
+        "500069",
+        "501486"
+      ],
+      [
+        "500068",
+        "1440137033"
+      ]
+    ],
+    "Moderate:977403": [
+      [
+        "500069",
+        "501487"
+      ],
+      [
+        "500068",
+        "1440137033"
+      ]
+    ],
+    "Moderate:977404": [
+      [
+        "500069",
+        "501486"
+      ],
+      [
+        "500068",
+        "1440137033"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {
+      "Africa": {
+        "added": [
+          "977000",
+          "977001",
+          "977002",
+          "977003",
+          "977004",
+          "977010",
+          "977011",
+          "977012",
+          "977013",
+          "977030",
+          "977400",
+          "977401",
+          "977402",
+          "977403",
+          "977404"
+        ],
+        "categories_attached": [
+          "977020",
+          "977021",
+          "1440137033"
+        ],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Colony01": {
+        "added": [
+          "977031",
+          "977405",
+          "977406",
+          "977407",
+          "977408",
+          "977409"
+        ],
+        "categories_attached": [
+          "977460"
+        ],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Moderate": {
+        "added": [
+          "977000",
+          "977001",
+          "977002",
+          "977003",
+          "977004",
+          "977010",
+          "977011",
+          "977012",
+          "977013",
+          "977030",
+          "977400",
+          "977401",
+          "977402",
+          "977403",
+          "977404"
+        ],
+        "categories_attached": [
+          "977020",
+          "977021",
+          "1440137033"
+        ],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    },
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "ff870a362b42b30216577a79f138dc82cb380152c3b519bf7a42194fbb71f259",
+  "mod_id": "Spice_CityOrnaments",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "977000",
+        "977001",
+        "977002",
+        "977003",
+        "977004",
+        "977400",
+        "977401",
+        "977402",
+        "977403",
+        "977404",
+        "977405",
+        "977406",
+        "977407",
+        "977408",
+        "977409"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_CityOrnaments"
+    },
+    {
+      "affected_guids": [
+        "977010",
+        "977011",
+        "977012",
+        "977013"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_CityOrnaments"
+    },
+    {
+      "affected_guids": [
+        "977000",
+        "977001",
+        "977002",
+        "977003",
+        "977004",
+        "977010",
+        "977011",
+        "977012",
+        "977013",
+        "977020",
+        "977021"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_CityOrnaments"
+    },
+    {
+      "affected_guids": [
+        "977030",
+        "977031"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_CityOrnaments"
+    },
+    {
+      "affected_guids": [
+        "977020",
+        "977021"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Spice_CityOrnaments"
+    },
+    {
+      "affected_guids": [
+        "1440137033"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Spice_CityOrnaments"
+    },
+    {
+      "affected_guids": [
+        "977030",
+        "977400",
+        "977403"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Spice_CityOrnaments"
+    },
+    {
+      "affected_guids": [
+        "977401",
+        "977402",
+        "977404"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Spice_CityOrnaments"
+    },
+    {
+      "affected_guids": [
+        "977030",
+        "977031",
+        "977400",
+        "977401",
+        "977402",
+        "977403",
+        "977404",
+        "977405",
+        "977406",
+        "977407",
+        "977408",
+        "977409",
+        "977460",
+        "1440137033"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_CityOrnaments"
+    },
+    {
+      "affected_guids": [
+        "977460"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Spice_CityOrnaments"
+    },
+    {
+      "affected_guids": [
+        "976490",
+        "976491",
+        "976492",
+        "976493",
+        "976494"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_CityOrnaments"
+    }
+  ],
+  "ornament_regions": {
+    "Africa": [
+      "977000",
+      "977001",
+      "977002",
+      "977003",
+      "977004",
+      "977010",
+      "977011",
+      "977012",
+      "977013",
+      "977020",
+      "977021",
+      "977030",
+      "977400",
+      "977401",
+      "977402",
+      "977403",
+      "977404",
+      "1440137033"
+    ],
+    "Colony01": [
+      "977031",
+      "977405",
+      "977406",
+      "977407",
+      "977408",
+      "977409",
+      "977460"
+    ],
+    "Moderate": [
+      "977000",
+      "977001",
+      "977002",
+      "977003",
+      "977004",
+      "977010",
+      "977011",
+      "977012",
+      "977013",
+      "977020",
+      "977021",
+      "977030",
+      "977400",
+      "977401",
+      "977402",
+      "977403",
+      "977404",
+      "1440137033"
+    ]
+  },
+  "outcome": "applied",
+  "provenance": {
+    "977030": "data/config/export/main/asset/assets.xml",
+    "977400": "data/config/export/main/asset/assets.xml",
+    "977401": "data/config/export/main/asset/assets.xml",
+    "977402": "data/config/export/main/asset/assets.xml",
+    "977403": "data/config/export/main/asset/assets.xml",
+    "977404": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {},
+  "relpath": "cultural-ornament-variants-spice-it-up",
+  "removed_entries": {},
+  "source_name": "Cultural Ornaments",
+  "version": "1.2.3"
+}

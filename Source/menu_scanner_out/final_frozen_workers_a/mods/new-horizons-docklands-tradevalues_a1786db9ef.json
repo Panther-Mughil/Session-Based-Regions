@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "dd8b1f20af72b078b50f8581b6e420b21e8af670b79b07f44b9fa150b6a88491",
+  "mod_id": "chocolate_docklands",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "new-horizons-docklands-tradevalues",
+  "removed_entries": {},
+  "source_name": "Docklands",
+  "version": "1.1"
+}

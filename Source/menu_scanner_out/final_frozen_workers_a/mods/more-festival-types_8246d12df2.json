@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "2ff157ba5b256aa624ae2739582119b7b982bb3274d4373137d12b7b6ace7f1a",
+  "mod_id": "MoreFestivalTypes_Nyk",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "more-festival-types",
+  "removed_entries": {},
+  "source_name": "New Festivals",
+  "version": "0.0.1"
+}

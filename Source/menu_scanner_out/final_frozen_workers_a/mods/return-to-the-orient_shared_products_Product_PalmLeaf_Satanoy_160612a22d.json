@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "1b856d8f68a043fd9d65ba03d6d2cc81fda340e88d178db60456a144c24420df",
+  "mod_id": "Palm_Leaves",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "return-to-the-orient/shared_products/[Product] PalmLeaf_Satanoy",
+  "removed_entries": {},
+  "source_name": "Palm_Leaves",
+  "version": "1.0"
+}

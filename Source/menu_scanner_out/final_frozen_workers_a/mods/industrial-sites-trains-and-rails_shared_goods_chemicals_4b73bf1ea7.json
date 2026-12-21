@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "2061b6c4194ad8797b6114b43efb7fffd851bd7461d9b53075f2f26b231d9740",
+  "mod_id": "shared_goods_chemicals",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "industrial-sites-trains-and-rails/shared_goods_chemicals",
+  "removed_entries": {},
+  "source_name": "shared_goods_chemicals",
+  "version": "1.0"
+}

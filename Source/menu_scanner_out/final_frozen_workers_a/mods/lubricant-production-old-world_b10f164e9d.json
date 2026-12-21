@@ -1,0 +1,55 @@
+{
+  "category_paths": {
+    "Moderate:1400201005": [
+      [
+        "25000192"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Moderate": {
+        "added": [
+          "1400201005"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [],
+  "content_hash": "72e650a320849d0ef93f29a5d7800e3ed86e113a49ace419019edc45be889d53",
+  "mod_id": "Intetsch_LubricantneuOW",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1400201005"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Intetsch_LubricantneuOW"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "1400201005": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Moderate": [
+      "1400201005"
+    ]
+  },
+  "relpath": "lubricant-production-old-world",
+  "removed_entries": {},
+  "source_name": "Lubricant Production Old World",
+  "version": "1.0"
+}

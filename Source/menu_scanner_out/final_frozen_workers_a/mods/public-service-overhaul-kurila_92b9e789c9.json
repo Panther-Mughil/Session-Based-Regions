@@ -1,0 +1,2803 @@
+{
+  "category_paths": {
+    "Africa:1500303022": [
+      [
+        "119012",
+        "1500303059"
+      ]
+    ],
+    "Africa:1500303023": [
+      [
+        "119012",
+        "1500303059"
+      ]
+    ],
+    "Africa:1500303024": [
+      [
+        "119012",
+        "1500303059"
+      ]
+    ],
+    "Africa:1500303025": [
+      [
+        "119012",
+        "1500303059"
+      ]
+    ],
+    "Africa:1500303026": [
+      [
+        "119012",
+        "1500303059"
+      ]
+    ],
+    "Africa:1500303027": [
+      [
+        "119012",
+        "1500303059"
+      ]
+    ],
+    "Africa:1500303028": [
+      [
+        "119012",
+        "1500303059"
+      ]
+    ],
+    "Africa:1500303029": [
+      [
+        "119012",
+        "1500303059"
+      ]
+    ],
+    "Africa:1500303043": [
+      [
+        "119012",
+        "1500303059"
+      ]
+    ],
+    "Africa:1500303044": [
+      [
+        "119012",
+        "1500303059"
+      ]
+    ],
+    "Africa:1500303045": [
+      [
+        "119012",
+        "1500303059"
+      ]
+    ],
+    "Africa:1500303046": [
+      [
+        "119012",
+        "1500303059"
+      ]
+    ],
+    "Africa:1500303047": [
+      [
+        "119012",
+        "1500303059"
+      ]
+    ],
+    "Africa:1500303048": [
+      [
+        "119012",
+        "1500303059"
+      ]
+    ],
+    "Africa:1500303049": [
+      [
+        "119012",
+        "1500303059"
+      ]
+    ],
+    "Africa:1500303059": [],
+    "Arctic:1500303022": [
+      [
+        "116343",
+        "1500303059"
+      ]
+    ],
+    "Arctic:1500303023": [
+      [
+        "116343",
+        "1500303059"
+      ]
+    ],
+    "Arctic:1500303024": [
+      [
+        "116343",
+        "1500303059"
+      ]
+    ],
+    "Arctic:1500303025": [
+      [
+        "116343",
+        "1500303059"
+      ]
+    ],
+    "Arctic:1500303026": [
+      [
+        "116343",
+        "1500303059"
+      ]
+    ],
+    "Arctic:1500303027": [
+      [
+        "116343",
+        "1500303059"
+      ]
+    ],
+    "Arctic:1500303028": [
+      [
+        "116343",
+        "1500303059"
+      ]
+    ],
+    "Arctic:1500303029": [
+      [
+        "116343",
+        "1500303059"
+      ]
+    ],
+    "Arctic:1500303043": [
+      [
+        "116343",
+        "1500303059"
+      ]
+    ],
+    "Arctic:1500303044": [
+      [
+        "116343",
+        "1500303059"
+      ]
+    ],
+    "Arctic:1500303045": [
+      [
+        "116343",
+        "1500303059"
+      ]
+    ],
+    "Arctic:1500303046": [
+      [
+        "116343",
+        "1500303059"
+      ]
+    ],
+    "Arctic:1500303047": [
+      [
+        "116343",
+        "1500303059"
+      ]
+    ],
+    "Arctic:1500303048": [
+      [
+        "116343",
+        "1500303059"
+      ]
+    ],
+    "Arctic:1500303049": [
+      [
+        "116343",
+        "1500303059"
+      ]
+    ],
+    "Arctic:1500303059": [],
+    "Colony01:1500303022": [
+      [
+        "500138",
+        "1500303059"
+      ]
+    ],
+    "Colony01:1500303023": [
+      [
+        "500138",
+        "1500303059"
+      ]
+    ],
+    "Colony01:1500303024": [
+      [
+        "500138",
+        "1500303059"
+      ]
+    ],
+    "Colony01:1500303025": [
+      [
+        "500138",
+        "1500303059"
+      ]
+    ],
+    "Colony01:1500303026": [
+      [
+        "500138",
+        "1500303059"
+      ]
+    ],
+    "Colony01:1500303027": [
+      [
+        "500138",
+        "1500303059"
+      ]
+    ],
+    "Colony01:1500303028": [
+      [
+        "500138",
+        "1500303059"
+      ]
+    ],
+    "Colony01:1500303029": [
+      [
+        "500138",
+        "1500303059"
+      ]
+    ],
+    "Colony01:1500303043": [
+      [
+        "500138",
+        "1500303059"
+      ]
+    ],
+    "Colony01:1500303044": [
+      [
+        "500138",
+        "1500303059"
+      ]
+    ],
+    "Colony01:1500303045": [
+      [
+        "500138",
+        "1500303059"
+      ]
+    ],
+    "Colony01:1500303046": [
+      [
+        "500138",
+        "1500303059"
+      ]
+    ],
+    "Colony01:1500303047": [
+      [
+        "500138",
+        "1500303059"
+      ]
+    ],
+    "Colony01:1500303048": [
+      [
+        "500138",
+        "1500303059"
+      ]
+    ],
+    "Colony01:1500303049": [
+      [
+        "500138",
+        "1500303059"
+      ]
+    ],
+    "Colony01:1500303059": [],
+    "Mod2:1500303241": [
+      [
+        "1445603"
+      ]
+    ],
+    "Moderate:1500303022": [
+      [
+        "500094",
+        "1500303059"
+      ]
+    ],
+    "Moderate:1500303023": [
+      [
+        "500094",
+        "1500303059"
+      ]
+    ],
+    "Moderate:1500303024": [
+      [
+        "500094",
+        "1500303059"
+      ]
+    ],
+    "Moderate:1500303025": [
+      [
+        "500094",
+        "1500303059"
+      ]
+    ],
+    "Moderate:1500303026": [
+      [
+        "500094",
+        "1500303059"
+      ]
+    ],
+    "Moderate:1500303027": [
+      [
+        "500094",
+        "1500303059"
+      ]
+    ],
+    "Moderate:1500303028": [
+      [
+        "500094",
+        "1500303059"
+      ]
+    ],
+    "Moderate:1500303029": [
+      [
+        "500094",
+        "1500303059"
+      ]
+    ],
+    "Moderate:1500303043": [
+      [
+        "500094",
+        "1500303059"
+      ]
+    ],
+    "Moderate:1500303044": [
+      [
+        "500094",
+        "1500303059"
+      ]
+    ],
+    "Moderate:1500303045": [
+      [
+        "500094",
+        "1500303059"
+      ]
+    ],
+    "Moderate:1500303046": [
+      [
+        "500094",
+        "1500303059"
+      ]
+    ],
+    "Moderate:1500303047": [
+      [
+        "500094",
+        "1500303059"
+      ]
+    ],
+    "Moderate:1500303048": [
+      [
+        "500094",
+        "1500303059"
+      ]
+    ],
+    "Moderate:1500303049": [
+      [
+        "500094",
+        "1500303059"
+      ]
+    ],
+    "Moderate:1500303059": [],
+    "Moderate:1742110125": [
+      [
+        "25000191"
+      ],
+      [
+        "500945"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Africa": {
+        "added": [
+          "1500303022",
+          "1500303023",
+          "1500303024",
+          "1500303025",
+          "1500303026",
+          "1500303027",
+          "1500303028",
+          "1500303029",
+          "1500303043",
+          "1500303044",
+          "1500303045",
+          "1500303046",
+          "1500303047",
+          "1500303048",
+          "1500303049"
+        ],
+        "categories_attached": [
+          "1500303059"
+        ],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Arctic": {
+        "added": [
+          "1500303022",
+          "1500303023",
+          "1500303024",
+          "1500303025",
+          "1500303026",
+          "1500303027",
+          "1500303028",
+          "1500303029",
+          "1500303043",
+          "1500303044",
+          "1500303045",
+          "1500303046",
+          "1500303047",
+          "1500303048",
+          "1500303049"
+        ],
+        "categories_attached": [
+          "1500303059"
+        ],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Colony01": {
+        "added": [
+          "1500303022",
+          "1500303023",
+          "1500303024",
+          "1500303025",
+          "1500303026",
+          "1500303027",
+          "1500303028",
+          "1500303029",
+          "1500303043",
+          "1500303044",
+          "1500303045",
+          "1500303046",
+          "1500303047",
+          "1500303048",
+          "1500303049"
+        ],
+        "categories_attached": [
+          "1500303059"
+        ],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Mod2": {
+        "added": [
+          "1500303241"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Moderate": {
+        "added": [
+          "1500303022",
+          "1500303023",
+          "1500303024",
+          "1500303025",
+          "1500303026",
+          "1500303027",
+          "1500303028",
+          "1500303029",
+          "1500303043",
+          "1500303044",
+          "1500303045",
+          "1500303046",
+          "1500303047",
+          "1500303048",
+          "1500303049",
+          "1742110125"
+        ],
+        "categories_attached": [
+          "1500303059"
+        ],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [
+        "1500303059"
+      ],
+      "condition": "!/Values/ConstructionCategory/BuildingList/Item[Building='1500303049']",
+      "conditional": true,
+      "matches": 3,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500303059"
+      ],
+      "condition": "!/Values/ConstructionCategory/BuildingList/Item[Building='1500303049']",
+      "conditional": true,
+      "conservative_removed_anchor": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "reason": "selector matched a prior menu state but its anchor or parent path was removed; retained as a hide-set superset",
+      "type": "add",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1442525",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500010100",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@2100115121",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@2100115127",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#votive_church @1453238000",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#RickyTaludas_OWHacienda",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#RickyTaludas_OWHacienda",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Standard/IconFilename",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#gymnasium_school",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#gymnasium_school",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Standard/IconFilename",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#jakob_pescatarians",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302938"
+      ],
+      "condition": "#jakob_pescatarians !#music_to_my_ears",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [
+        "1742110125"
+      ],
+      "condition": "#jakob_pescatarians !#music_to_my_ears",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1500010800']",
+      "type": "addnextsibling",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [
+        "1742110125"
+      ],
+      "condition": "#jakob_pescatarians !#music_to_my_ears /Values/ConstructionCategory/BuildingList/Item[Building='500008']",
+      "conditional": true,
+      "conservative_removed_anchor": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500008']",
+      "reason": "selector matched a prior menu state but its anchor or parent path was removed; retained as a hide-set superset",
+      "type": "addnextsibling",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [
+        "1742110125"
+      ],
+      "condition": "#jakob_pescatarians !#music_to_my_ears !/Values/ConstructionCategory/BuildingList/Item[Building='500008']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Artisan<=900][last()]",
+      "type": "addnextsibling",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#jakob_pescatarians #music_to_my_ears",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/FactoryBase/FactoryInputs/Item[1]",
+      "type": "addnextsibling",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#jakob_pescatarians",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Standard/IconFilename",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Farmer School",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Farmer School #jakob_compact_menus",
+      "conditional": true,
+      "conservative_removed_anchor": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='2130020157']",
+      "reason": "selector matched a prior menu state but its anchor or parent path was removed; retained as a hide-set superset",
+      "type": "add",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [
+        "2130020101",
+        "2130020130"
+      ],
+      "condition": "#Farmer School #jakob_compact_menus",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[1]",
+      "type": "addprevsibling",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [
+        "2130020130"
+      ],
+      "condition": "#Farmer School #Spice_Harborlife",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='8856011']",
+      "type": "addprevsibling",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Farmer School #Spice_Harborlife #jakob_compact_menus",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='2130020130']",
+      "type": "remove",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#jakob_pescatarians",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#jakob_pescatarians",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Standard/IconFilename",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Bank Branch",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302926"
+      ],
+      "condition": "!#music_to_my_ears",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302936",
+        "1500302937"
+      ],
+      "condition": "#music_to_my_ears",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "/Values/ConstructionCategory/BuildingList/Item[Building='1742110035']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1742110035']",
+      "type": "remove",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#military_attention",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 3,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#military_attention",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#military_attention",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-commercial-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 15,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-commercial-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 6,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-commercial-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/BuffFactory/ProductionBuffs",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-commercial-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/PublicService/PublicServiceOutputs",
+      "type": "add",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-commercial-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/BuffFactory/ProductionBuffs",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-commercial-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/PublicService/PublicServiceOutputs",
+      "type": "add",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-commercial-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/BuffFactory/ProductionBuffs",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-commercial-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/PublicService/PublicServiceOutputs",
+      "type": "add",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-commercial-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/BuffFactory/ProductionBuffs",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-commercial-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/PublicService/PublicServiceOutputs",
+      "type": "add",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-commercial-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/BuffFactory/ProductionBuffs",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-commercial-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/PublicService/PublicServiceOutputs",
+      "type": "add",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-commercial-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 6,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-commercial-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/BuffFactory/ProductionBuffs",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-commercial-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/PublicService/PublicServiceOutputs",
+      "type": "add",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-commercial-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/BuffFactory/ProductionBuffs",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-commercial-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/PublicService/PublicServiceOutputs",
+      "type": "add",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-commercial-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/BuffFactory/ProductionBuffs",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-commercial-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/PublicService/PublicServiceOutputs",
+      "type": "add",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-commercial-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/BuffFactory/ProductionBuffs",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-commercial-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/PublicService/PublicServiceOutputs",
+      "type": "add",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-commercial-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/BuffFactory/ProductionBuffs",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-commercial-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/PublicService/PublicServiceOutputs",
+      "type": "add",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-commercial-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 6,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-commercial-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/BuffFactory/ProductionBuffs",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-commercial-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/PublicService/PublicServiceOutputs",
+      "type": "add",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-commercial-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/BuffFactory/ProductionBuffs",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-commercial-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/PublicService/PublicServiceOutputs",
+      "type": "add",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-commercial-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/BuffFactory/ProductionBuffs",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-commercial-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/PublicService/PublicServiceOutputs",
+      "type": "add",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-commercial-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/BuffFactory/ProductionBuffs",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-commercial-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/PublicService/PublicServiceOutputs",
+      "type": "add",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-commercial-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/BuffFactory/ProductionBuffs",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-commercial-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/PublicService/PublicServiceOutputs",
+      "type": "add",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#FamTaubeLexy_NewWorldHotels",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 9,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#new_horizons_public_services",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500303241"
+      ],
+      "condition": "#new_horizons_public_services",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1445022']",
+      "type": "addnextsibling",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#new_horizons_public_services",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_item_changes_kurila #RickyTaludas_OWHacienda",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_item_changes_kurila #RickyTaludas_OWHacienda",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    }
+  ],
+  "content_hash": "8172051a27004dfe8ba12b0eb611a90758cce83e07cab1d4e887d1739c9bc3ba",
+  "mod_id": "public_service_overhaul_kurila",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "5840",
+        "6018",
+        "101257",
+        "101258",
+        "101259",
+        "114518",
+        "114519",
+        "114520",
+        "114889",
+        "118736",
+        "134629",
+        "134631",
+        "135099",
+        "135100",
+        "135103",
+        "135105",
+        "135120",
+        "135121",
+        "135122",
+        "135123",
+        "135187",
+        "135188",
+        "135189",
+        "135190",
+        "135191",
+        "135192",
+        "135193",
+        "135194",
+        "190776",
+        "191501",
+        "191562",
+        "193667",
+        "1010358",
+        "1010359",
+        "1010360",
+        "1010361",
+        "1010362",
+        "1010364",
+        "1010365",
+        "1010372",
+        "1442525",
+        "1442526",
+        "1442528",
+        "601126110",
+        "1337473004",
+        "1440137004",
+        "1440137006",
+        "1453238000",
+        "1500010100",
+        "1500010800",
+        "1500010816",
+        "1500010851",
+        "1500010852",
+        "1500010853",
+        "1500010854",
+        "1500010855",
+        "1500010856",
+        "1500010857",
+        "1500010858",
+        "1500010859",
+        "1500010860",
+        "1500010861",
+        "1500010863",
+        "1500010864",
+        "1500010865",
+        "1500010866",
+        "1500010867",
+        "1500302073",
+        "1500302077",
+        "1500302107",
+        "1500302115",
+        "1500302120",
+        "1500302900",
+        "1500302901",
+        "1500303022",
+        "1500303023",
+        "1500303024",
+        "1500303025",
+        "1500303026",
+        "1500303027",
+        "1500303028",
+        "1500303029",
+        "1500303043",
+        "1500303044",
+        "1500303045",
+        "1500303046",
+        "1500303047",
+        "1500303048",
+        "1500303049",
+        "1500303059",
+        "1500303170",
+        "1500303171",
+        "1500303207",
+        "1742100558",
+        "1742100560",
+        "1742100630",
+        "1999002074",
+        "1999005306",
+        "2000010017",
+        "2100115121",
+        "2100115127",
+        "2130020101"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500303059"
+      ],
+      "condition": "!/Values/ConstructionCategory/BuildingList/Item[Building='1500303049']",
+      "conditional": true,
+      "matches": 3,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500303059"
+      ],
+      "condition": "!/Values/ConstructionCategory/BuildingList/Item[Building='1500303049']",
+      "conditional": true,
+      "conservative_removed_anchor": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "reason": "selector matched a prior menu state but its anchor or parent path was removed; retained as a hide-set superset",
+      "type": "add",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1442525",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500010100",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302902",
+        "1500302903",
+        "1500302904",
+        "1500302905",
+        "1500302908",
+        "1500302909"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [
+        "101258",
+        "1500302910",
+        "1500302911",
+        "1500302912",
+        "1500302913",
+        "1500302934",
+        "1500302941",
+        "1500302942",
+        "1500303058",
+        "1999002074"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@2100115121",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@2100115127",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#votive_church @1453238000",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#RickyTaludas_OWHacienda",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#RickyTaludas_OWHacienda",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Standard/IconFilename",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302906",
+        "1500302907",
+        "1500302917",
+        "1500302918",
+        "1500302919",
+        "1500302920",
+        "1500302922",
+        "1500302923"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#gymnasium_school",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#gymnasium_school",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Standard/IconFilename",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#jakob_pescatarians",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302938"
+      ],
+      "condition": "#jakob_pescatarians !#music_to_my_ears",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [
+        "1742110125"
+      ],
+      "condition": "#jakob_pescatarians !#music_to_my_ears",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1500010800']",
+      "type": "addnextsibling",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [
+        "1742110125"
+      ],
+      "condition": "#jakob_pescatarians !#music_to_my_ears /Values/ConstructionCategory/BuildingList/Item[Building='500008']",
+      "conditional": true,
+      "conservative_removed_anchor": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500008']",
+      "reason": "selector matched a prior menu state but its anchor or parent path was removed; retained as a hide-set superset",
+      "type": "addnextsibling",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [
+        "1742110125"
+      ],
+      "condition": "#jakob_pescatarians !#music_to_my_ears !/Values/ConstructionCategory/BuildingList/Item[Building='500008']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Artisan<=900][last()]",
+      "type": "addnextsibling",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#jakob_pescatarians #music_to_my_ears",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/FactoryBase/FactoryInputs/Item[1]",
+      "type": "addnextsibling",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#jakob_pescatarians",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Standard/IconFilename",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Farmer School",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Farmer School #jakob_compact_menus",
+      "conditional": true,
+      "conservative_removed_anchor": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='2130020157']",
+      "reason": "selector matched a prior menu state but its anchor or parent path was removed; retained as a hide-set superset",
+      "type": "add",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [
+        "2130020101",
+        "2130020130"
+      ],
+      "condition": "#Farmer School #jakob_compact_menus",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[1]",
+      "type": "addprevsibling",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [
+        "2130020130"
+      ],
+      "condition": "#Farmer School #Spice_Harborlife",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='8856011']",
+      "type": "addprevsibling",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Farmer School #Spice_Harborlife #jakob_compact_menus",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='2130020130']",
+      "type": "remove",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302927",
+        "1500302928",
+        "1500302929",
+        "1500302930"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302921",
+        "1500302931",
+        "1500302943",
+        "1500302944",
+        "1500302945"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#jakob_pescatarians",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#jakob_pescatarians",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Standard/IconFilename",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302932",
+        "1500303020",
+        "1500303021"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Bank Branch",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302933",
+        "1500302946",
+        "1500302947",
+        "1500302948"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302935",
+        "1500303018",
+        "1500303019"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302926"
+      ],
+      "condition": "!#music_to_my_ears",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302936",
+        "1500302937"
+      ],
+      "condition": "#music_to_my_ears",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "/Values/ConstructionCategory/BuildingList/Item[Building='1742110035']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1742110035']",
+      "type": "remove",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [
+        "1742110035"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='114519']",
+      "type": "addnextsibling",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [
+        "1742110035"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='114556']",
+      "type": "addprevsibling",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#military_attention",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 3,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#military_attention",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#military_attention",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-commercial-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 15,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [
+        "135103",
+        "1500010851",
+        "1500302958",
+        "1500302959",
+        "1500302960",
+        "1500302961"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [
+        "135187",
+        "1500010852",
+        "1500302962",
+        "1500302963",
+        "1500302964",
+        "1500302965"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [
+        "135188",
+        "1500010853",
+        "1500302966",
+        "1500302967",
+        "1500302968",
+        "1500302969"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [
+        "135189",
+        "1500010854",
+        "1500302970",
+        "1500302971",
+        "1500302972",
+        "1500302973"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [
+        "135190",
+        "1500010855",
+        "1500302974",
+        "1500302975",
+        "1500302976",
+        "1500302977"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-commercial-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 6,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-commercial-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/BuffFactory/ProductionBuffs",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-commercial-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/PublicService/PublicServiceOutputs",
+      "type": "add",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-commercial-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/BuffFactory/ProductionBuffs",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-commercial-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/PublicService/PublicServiceOutputs",
+      "type": "add",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-commercial-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/BuffFactory/ProductionBuffs",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-commercial-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/PublicService/PublicServiceOutputs",
+      "type": "add",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-commercial-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/BuffFactory/ProductionBuffs",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-commercial-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/PublicService/PublicServiceOutputs",
+      "type": "add",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-commercial-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/BuffFactory/ProductionBuffs",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-commercial-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/PublicService/PublicServiceOutputs",
+      "type": "add",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [
+        "135105",
+        "1500010857",
+        "1500302978",
+        "1500302979",
+        "1500302980",
+        "1500302981"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [
+        "135121",
+        "1500010858",
+        "1500302982",
+        "1500302983",
+        "1500302984",
+        "1500302985"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [
+        "135120",
+        "1500010859",
+        "1500302986",
+        "1500302987",
+        "1500302988",
+        "1500302989"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [
+        "135122",
+        "1500010860",
+        "1500302990",
+        "1500302991",
+        "1500302992",
+        "1500302993"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [
+        "135123",
+        "1500010861",
+        "1500302994",
+        "1500302995",
+        "1500302996",
+        "1500302997"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-commercial-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 6,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-commercial-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/BuffFactory/ProductionBuffs",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-commercial-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/PublicService/PublicServiceOutputs",
+      "type": "add",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-commercial-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/BuffFactory/ProductionBuffs",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-commercial-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/PublicService/PublicServiceOutputs",
+      "type": "add",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-commercial-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/BuffFactory/ProductionBuffs",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-commercial-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/PublicService/PublicServiceOutputs",
+      "type": "add",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-commercial-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/BuffFactory/ProductionBuffs",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-commercial-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/PublicService/PublicServiceOutputs",
+      "type": "add",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-commercial-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/BuffFactory/ProductionBuffs",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-commercial-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/PublicService/PublicServiceOutputs",
+      "type": "add",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [
+        "134631",
+        "1500010863",
+        "1500302998",
+        "1500302999",
+        "1500303000",
+        "1500303001"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [
+        "135191",
+        "1500010864",
+        "1500303002",
+        "1500303003",
+        "1500303004",
+        "1500303005"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [
+        "135192",
+        "1500010865",
+        "1500303006",
+        "1500303007",
+        "1500303008",
+        "1500303009"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [
+        "135193",
+        "1500010866",
+        "1500303010",
+        "1500303011",
+        "1500303012",
+        "1500303013"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [
+        "135194",
+        "1500010867",
+        "1500303014",
+        "1500303015",
+        "1500303016",
+        "1500303017"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-commercial-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 6,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-commercial-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/BuffFactory/ProductionBuffs",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-commercial-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/PublicService/PublicServiceOutputs",
+      "type": "add",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-commercial-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/BuffFactory/ProductionBuffs",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-commercial-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/PublicService/PublicServiceOutputs",
+      "type": "add",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-commercial-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/BuffFactory/ProductionBuffs",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-commercial-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/PublicService/PublicServiceOutputs",
+      "type": "add",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-commercial-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/BuffFactory/ProductionBuffs",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-commercial-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/PublicService/PublicServiceOutputs",
+      "type": "add",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-commercial-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/BuffFactory/ProductionBuffs",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#ow-commercial-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/PublicService/PublicServiceOutputs",
+      "type": "add",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#FamTaubeLexy_NewWorldHotels",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 9,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 3,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#new_horizons_public_services",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500303241"
+      ],
+      "condition": "#new_horizons_public_services",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1445022']",
+      "type": "addnextsibling",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#new_horizons_public_services",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_item_changes_kurila #RickyTaludas_OWHacienda",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_item_changes_kurila #RickyTaludas_OWHacienda",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "public_service_overhaul_kurila"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "possible_additions_from_prior_menu_roots": {
+    "by_mode": {
+      "ornament_regions": {},
+      "regions": {
+        "Moderate": {
+          "added": [
+            "1500303022",
+            "1500303023",
+            "1500303024",
+            "1500303025",
+            "1500303026",
+            "1500303027",
+            "1500303028",
+            "1500303029",
+            "1500303043",
+            "1500303044",
+            "1500303045",
+            "1500303046",
+            "1500303047",
+            "1500303048",
+            "1500303049",
+            "1742110125"
+          ],
+          "categories_attached": [
+            "1500303059"
+          ]
+        }
+      }
+    },
+    "reason": "menu roots or category children appeared earlier in selected loader order and were later removed; retained for optional-mod hide-set coverage"
+  },
+  "provenance": {
+    "1500303241": "data/config/export/main/asset/assets.xml",
+    "1742110125": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Africa": [
+      "1500303022",
+      "1500303023",
+      "1500303024",
+      "1500303025",
+      "1500303026",
+      "1500303027",
+      "1500303028",
+      "1500303029",
+      "1500303043",
+      "1500303044",
+      "1500303045",
+      "1500303046",
+      "1500303047",
+      "1500303048",
+      "1500303049",
+      "1500303059"
+    ],
+    "Arctic": [
+      "1500303022",
+      "1500303023",
+      "1500303024",
+      "1500303025",
+      "1500303026",
+      "1500303027",
+      "1500303028",
+      "1500303029",
+      "1500303043",
+      "1500303044",
+      "1500303045",
+      "1500303046",
+      "1500303047",
+      "1500303048",
+      "1500303049",
+      "1500303059"
+    ],
+    "Colony01": [
+      "1500303022",
+      "1500303023",
+      "1500303024",
+      "1500303025",
+      "1500303026",
+      "1500303027",
+      "1500303028",
+      "1500303029",
+      "1500303043",
+      "1500303044",
+      "1500303045",
+      "1500303046",
+      "1500303047",
+      "1500303048",
+      "1500303049",
+      "1500303059"
+    ],
+    "Mod2": [
+      "1500303241"
+    ],
+    "Moderate": [
+      "1500303022",
+      "1500303023",
+      "1500303024",
+      "1500303025",
+      "1500303026",
+      "1500303027",
+      "1500303028",
+      "1500303029",
+      "1500303043",
+      "1500303044",
+      "1500303045",
+      "1500303046",
+      "1500303047",
+      "1500303048",
+      "1500303049",
+      "1500303059",
+      "1742110125"
+    ]
+  },
+  "relpath": "public-service-overhaul-kurila",
+  "removed_entries": {},
+  "source_name": "Public Service Overhaul (Kurila)",
+  "version": "1.4.2"
+}

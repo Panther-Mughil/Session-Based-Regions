@@ -1,0 +1,3386 @@
+{
+  "category_paths": {
+    "Africa:1888999390": [
+      [
+        "114554"
+      ],
+      [
+        "119024"
+      ]
+    ],
+    "Africa:1888999408": [
+      [
+        "114554"
+      ],
+      [
+        "119024"
+      ]
+    ],
+    "Africa:1888999523": [
+      [
+        "114554",
+        "1888999830"
+      ]
+    ],
+    "Africa:1888999545": [
+      [
+        "114554",
+        "1888999830"
+      ]
+    ],
+    "Africa:1888999558": [
+      [
+        "114554",
+        "1888999830"
+      ]
+    ],
+    "Africa:1888999830": [],
+    "Colony01:1500301323": [
+      [
+        "25000194",
+        "1888999824"
+      ]
+    ],
+    "Colony01:1888999369": [
+      [
+        "5466"
+      ]
+    ],
+    "Colony01:1888999380": [
+      [
+        "25000194"
+      ]
+    ],
+    "Colony01:1888999390": [
+      [
+        "25000194",
+        "1888999824"
+      ],
+      [
+        "500137"
+      ]
+    ],
+    "Colony01:1888999396": [
+      [
+        "25000193",
+        "1888999434"
+      ]
+    ],
+    "Colony01:1888999427": [
+      [
+        "5466"
+      ]
+    ],
+    "Colony01:1888999434": [],
+    "Colony01:1888999440": [
+      [
+        "25000194",
+        "1888999824"
+      ]
+    ],
+    "Colony01:1888999441": [
+      [
+        "25000194"
+      ]
+    ],
+    "Colony01:1888999442": [
+      [
+        "25000194",
+        "1888999824"
+      ]
+    ],
+    "Colony01:1888999447": [
+      [
+        "5466"
+      ]
+    ],
+    "Colony01:1888999471": [
+      [
+        "500137"
+      ]
+    ],
+    "Colony01:1888999479": [
+      [
+        "500137"
+      ]
+    ],
+    "Colony01:1888999496": [
+      [
+        "25000193",
+        "1888999434"
+      ]
+    ],
+    "Colony01:1888999499": [
+      [
+        "25000193",
+        "1888999434"
+      ]
+    ],
+    "Colony01:1888999504": [
+      [
+        "25000193",
+        "1888999434"
+      ]
+    ],
+    "Colony01:1888999538": [
+      [
+        "25000194",
+        "1888999824"
+      ],
+      [
+        "500137"
+      ]
+    ],
+    "Colony01:1888999648": [
+      [
+        "25000194",
+        "1888999824"
+      ]
+    ],
+    "Colony01:1888999714": [
+      [
+        "25000194"
+      ]
+    ],
+    "Colony01:1888999722": [
+      [
+        "5466"
+      ]
+    ],
+    "Colony01:1888999726": [
+      [
+        "25000193",
+        "1888999434"
+      ]
+    ],
+    "Colony01:1888999822": [
+      [
+        "25000194",
+        "1888999824"
+      ]
+    ],
+    "Colony01:1888999824": [],
+    "Colony01:1888999847": [
+      [
+        "5466"
+      ]
+    ],
+    "Moderate:1500010124": [
+      [
+        "25000189",
+        "1888999416"
+      ]
+    ],
+    "Moderate:1500010848": [
+      [
+        "25000189",
+        "1888999416"
+      ]
+    ],
+    "Moderate:1500301320": [
+      [
+        "25000191",
+        "1888999675"
+      ]
+    ],
+    "Moderate:1888999340": [
+      [
+        "500447",
+        "1888999831"
+      ]
+    ],
+    "Moderate:1888999357": [
+      [
+        "500447"
+      ]
+    ],
+    "Moderate:1888999361": [
+      [
+        "500447"
+      ]
+    ],
+    "Moderate:1888999370": [
+      [
+        "25000190"
+      ],
+      [
+        "500945"
+      ]
+    ],
+    "Moderate:1888999372": [],
+    "Moderate:1888999377": [
+      [
+        "25000191",
+        "1888999675"
+      ],
+      [
+        "500447",
+        "1888999831"
+      ]
+    ],
+    "Moderate:1888999390": [
+      [
+        "25000191",
+        "1888999675"
+      ],
+      [
+        "500092"
+      ]
+    ],
+    "Moderate:1888999393": [
+      [
+        "25000189",
+        "1888999416"
+      ],
+      [
+        "500447",
+        "1888999831"
+      ]
+    ],
+    "Moderate:1888999405": [
+      [
+        "25000190",
+        "1888999372"
+      ],
+      [
+        "500447",
+        "1888999831"
+      ]
+    ],
+    "Moderate:1888999416": [],
+    "Moderate:1888999417": [
+      [
+        "25000192"
+      ],
+      [
+        "500945"
+      ]
+    ],
+    "Moderate:1888999427": [
+      [
+        "132779"
+      ]
+    ],
+    "Moderate:1888999428": [
+      [
+        "500447"
+      ]
+    ],
+    "Moderate:1888999457": [
+      [
+        "25000191"
+      ],
+      [
+        "500945"
+      ]
+    ],
+    "Moderate:1888999465": [
+      [
+        "25000191"
+      ],
+      [
+        "500945"
+      ]
+    ],
+    "Moderate:1888999491": [
+      [
+        "500447",
+        "1888999831"
+      ]
+    ],
+    "Moderate:1888999499": [
+      [
+        "25000189",
+        "1888999416"
+      ],
+      [
+        "500092"
+      ]
+    ],
+    "Moderate:1888999503": [
+      [
+        "132779",
+        "1888999508"
+      ]
+    ],
+    "Moderate:1888999504": [
+      [
+        "25000189",
+        "1888999416"
+      ]
+    ],
+    "Moderate:1888999508": [],
+    "Moderate:1888999527": [
+      [
+        "500447"
+      ],
+      [
+        "500092"
+      ]
+    ],
+    "Moderate:1888999537": [
+      [
+        "25000191",
+        "1888999675"
+      ],
+      [
+        "500092"
+      ]
+    ],
+    "Moderate:1888999553": [
+      [
+        "25000192",
+        "1888999676"
+      ]
+    ],
+    "Moderate:1888999565": [
+      [
+        "25000192",
+        "1888999676"
+      ]
+    ],
+    "Moderate:1888999575": [
+      [
+        "25000192",
+        "1888999676"
+      ]
+    ],
+    "Moderate:1888999580": [
+      [
+        "25000190",
+        "1888999372"
+      ]
+    ],
+    "Moderate:1888999604": [
+      [
+        "25000192",
+        "1888999676"
+      ]
+    ],
+    "Moderate:1888999609": [
+      [
+        "25000191",
+        "1888999675"
+      ],
+      [
+        "500092"
+      ]
+    ],
+    "Moderate:1888999644": [
+      [
+        "500447"
+      ]
+    ],
+    "Moderate:1888999648": [
+      [
+        "25000190",
+        "1888999372"
+      ],
+      [
+        "500092"
+      ]
+    ],
+    "Moderate:1888999656": [
+      [
+        "25000192",
+        "1888999676"
+      ]
+    ],
+    "Moderate:1888999659": [
+      [
+        "25000191",
+        "1888999675"
+      ]
+    ],
+    "Moderate:1888999663": [
+      [
+        "25000191",
+        "1888999675"
+      ]
+    ],
+    "Moderate:1888999667": [
+      [
+        "25000191",
+        "1888999675"
+      ]
+    ],
+    "Moderate:1888999671": [
+      [
+        "25000191",
+        "1888999675"
+      ]
+    ],
+    "Moderate:1888999675": [],
+    "Moderate:1888999676": [],
+    "Moderate:1888999678": [
+      [
+        "25000191",
+        "1888999675"
+      ]
+    ],
+    "Moderate:1888999696": [
+      [
+        "25000191",
+        "1888999675"
+      ]
+    ],
+    "Moderate:1888999727": [
+      [
+        "25000189",
+        "1888999416"
+      ]
+    ],
+    "Moderate:1888999767": [
+      [
+        "25000190",
+        "1888999372"
+      ]
+    ],
+    "Moderate:1888999782": [
+      [
+        "25000191"
+      ],
+      [
+        "500945"
+      ]
+    ],
+    "Moderate:1888999783": [
+      [
+        "25000191",
+        "1888999675"
+      ]
+    ],
+    "Moderate:1888999790": [
+      [
+        "25000191"
+      ],
+      [
+        "500945"
+      ]
+    ],
+    "Moderate:1888999800": [
+      [
+        "132779"
+      ],
+      [
+        "500092"
+      ]
+    ],
+    "Moderate:1888999803": [
+      [
+        "500447"
+      ],
+      [
+        "500092"
+      ]
+    ],
+    "Moderate:1888999809": [
+      [
+        "25000190"
+      ],
+      [
+        "500945"
+      ]
+    ],
+    "Moderate:1888999819": [
+      [
+        "25000189",
+        "1888999416"
+      ]
+    ],
+    "Moderate:1888999831": [],
+    "Moderate:1888999834": [
+      [
+        "25000190",
+        "1888999372"
+      ]
+    ],
+    "Moderate:1888999838": [
+      [
+        "500447"
+      ]
+    ],
+    "Moderate:1888999844": [
+      [
+        "132779"
+      ],
+      [
+        "500092"
+      ]
+    ],
+    "Moderate:25871": [
+      [
+        "132779",
+        "1888999508"
+      ]
+    ],
+    "Moderate:25888": [
+      [
+        "132779",
+        "1888999508"
+      ]
+    ],
+    "Moderate:25895": [
+      [
+        "132779",
+        "1888999508"
+      ]
+    ],
+    "Moderate:25896": [
+      [
+        "132779",
+        "1888999508"
+      ]
+    ],
+    "Moderate:25898": [
+      [
+        "132779",
+        "1888999508"
+      ]
+    ],
+    "Moderate:25899": [
+      [
+        "132779",
+        "1888999508"
+      ]
+    ],
+    "Moderate:25902": [
+      [
+        "132779",
+        "1888999508"
+      ]
+    ],
+    "Moderate:25903": [
+      [
+        "132779",
+        "1888999508"
+      ]
+    ],
+    "Moderate:25904": [
+      [
+        "132779",
+        "1888999508"
+      ]
+    ],
+    "Moderate:25905": [
+      [
+        "132779",
+        "1888999508"
+      ]
+    ],
+    "Moderate:25907": [
+      [
+        "132779",
+        "1888999508"
+      ]
+    ],
+    "Moderate:25908": [
+      [
+        "132779",
+        "1888999508"
+      ]
+    ],
+    "Moderate:25909": [
+      [
+        "132779",
+        "1888999508"
+      ]
+    ],
+    "Moderate:25910": [
+      [
+        "132779",
+        "1888999508"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Africa": {
+        "added": [
+          "1888999390",
+          "1888999408",
+          "1888999523",
+          "1888999545",
+          "1888999558"
+        ],
+        "categories_attached": [
+          "1888999830"
+        ],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Colony01": {
+        "added": [
+          "1500301323",
+          "1888999369",
+          "1888999380",
+          "1888999390",
+          "1888999396",
+          "1888999427",
+          "1888999440",
+          "1888999441",
+          "1888999442",
+          "1888999447",
+          "1888999471",
+          "1888999479",
+          "1888999496",
+          "1888999499",
+          "1888999504",
+          "1888999538",
+          "1888999648",
+          "1888999714",
+          "1888999722",
+          "1888999726",
+          "1888999822",
+          "1888999847"
+        ],
+        "categories_attached": [
+          "1888999434",
+          "1888999824"
+        ],
+        "categories_detached": [],
+        "moved": [
+          {
+            "guid": "1742100244",
+            "parents_added": [
+              "1888999434"
+            ],
+            "parents_removed": []
+          }
+        ],
+        "removed": []
+      },
+      "Moderate": {
+        "added": [
+          "25871",
+          "25888",
+          "25895",
+          "25896",
+          "25898",
+          "25899",
+          "25902",
+          "25903",
+          "25904",
+          "25905",
+          "25907",
+          "25908",
+          "25909",
+          "25910",
+          "1500010124",
+          "1500010848",
+          "1500301320",
+          "1888999340",
+          "1888999357",
+          "1888999361",
+          "1888999370",
+          "1888999377",
+          "1888999390",
+          "1888999393",
+          "1888999405",
+          "1888999417",
+          "1888999427",
+          "1888999428",
+          "1888999457",
+          "1888999465",
+          "1888999491",
+          "1888999499",
+          "1888999503",
+          "1888999504",
+          "1888999527",
+          "1888999537",
+          "1888999553",
+          "1888999565",
+          "1888999575",
+          "1888999580",
+          "1888999604",
+          "1888999609",
+          "1888999644",
+          "1888999648",
+          "1888999656",
+          "1888999659",
+          "1888999663",
+          "1888999667",
+          "1888999671",
+          "1888999678",
+          "1888999696",
+          "1888999727",
+          "1888999767",
+          "1888999782",
+          "1888999783",
+          "1888999790",
+          "1888999800",
+          "1888999803",
+          "1888999809",
+          "1888999819",
+          "1888999834",
+          "1888999838",
+          "1888999844"
+        ],
+        "categories_attached": [
+          "1888999372",
+          "1888999416",
+          "1888999508",
+          "1888999675",
+          "1888999676",
+          "1888999831"
+        ],
+        "categories_detached": [],
+        "moved": [
+          {
+            "guid": "1404420046",
+            "parents_added": [
+              "1888999416"
+            ],
+            "parents_removed": []
+          },
+          {
+            "guid": "1742100240",
+            "parents_added": [
+              "1888999416"
+            ],
+            "parents_removed": []
+          }
+        ],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [
+        "2100116115"
+      ],
+      "condition": "#lion053_downtown",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "2100116115"
+      ],
+      "condition": "#lion053_downtown",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "2100116115"
+      ],
+      "condition": "#lion053_downtown",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "2100116115"
+      ],
+      "condition": "#lion053_downtown",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "2100116115"
+      ],
+      "condition": "#lion053_downtown",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "2100116115"
+      ],
+      "condition": "#lion053_downtown",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "601382"
+      ],
+      "condition": "#jakob_pescatarians",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "601382"
+      ],
+      "condition": "#jakob_pescatarians",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "601382"
+      ],
+      "condition": "#jakob_pescatarians",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "601382"
+      ],
+      "condition": "#jakob_pescatarians",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "601382"
+      ],
+      "condition": "#jakob_pescatarians",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "601382"
+      ],
+      "condition": "#jakob_pescatarians",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "601382"
+      ],
+      "condition": "#jakob_pescatarians",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "601382"
+      ],
+      "condition": "#jakob_pescatarians",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "601382"
+      ],
+      "condition": "#jakob_pescatarians",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "850138"
+      ],
+      "condition": "#Fishboss_Oldtown",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "850138"
+      ],
+      "condition": "#Fishboss_Oldtown",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "850138"
+      ],
+      "condition": "#Fishboss_Oldtown",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "850138"
+      ],
+      "condition": "#Fishboss_Oldtown",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "850138"
+      ],
+      "condition": "#Fishboss_Oldtown",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "850138"
+      ],
+      "condition": "#Fishboss_Oldtown",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1500010500"
+      ],
+      "condition": "#jakob_small_hotels",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1500010500"
+      ],
+      "condition": "#jakob_small_hotels",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1500010500"
+      ],
+      "condition": "#jakob_small_hotels",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1500010500"
+      ],
+      "condition": "#jakob_small_hotels",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1500010500"
+      ],
+      "condition": "#jakob_small_hotels",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1500010500"
+      ],
+      "condition": "#jakob_small_hotels",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1337502282"
+      ],
+      "condition": "#Rockefellers_Dream_MU",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1337502282"
+      ],
+      "condition": "#Rockefellers_Dream_MU",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1337502282"
+      ],
+      "condition": "#Rockefellers_Dream_MU",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1337502282"
+      ],
+      "condition": "#Rockefellers_Dream_MU",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1337502282"
+      ],
+      "condition": "#Rockefellers_Dream_MU",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1337502282"
+      ],
+      "condition": "#Rockefellers_Dream_MU",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "850113"
+      ],
+      "condition": "#Trainstations_Hotels",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "850113"
+      ],
+      "condition": "#Trainstations_Hotels",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "850113"
+      ],
+      "condition": "#Trainstations_Hotels",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "850113"
+      ],
+      "condition": "#Trainstations_Hotels",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "850113"
+      ],
+      "condition": "#Trainstations_Hotels",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "850113"
+      ],
+      "condition": "#Trainstations_Hotels",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1888999642",
+        "1888999659"
+      ],
+      "condition": "#A_World_of_flavours",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    }
+  ],
+  "content_hash": "6b3c0f7ab8b84dc87ad04361c3e95998ff59bc762a7283e874466d28fb807925",
+  "mod_id": "Lux_et_Industria",
+  "moved_entries": {
+    "Colony01": [
+      {
+        "guid": "1742100244",
+        "parents_added": [
+          "1888999434"
+        ],
+        "parents_removed": []
+      }
+    ],
+    "Moderate": [
+      {
+        "guid": "1404420046",
+        "parents_added": [
+          "1888999416"
+        ],
+        "parents_removed": []
+      },
+      {
+        "guid": "1742100240",
+        "parents_added": [
+          "1888999416"
+        ],
+        "parents_removed": []
+      }
+    ]
+  },
+  "operations": [
+    {
+      "affected_guids": [
+        "1888999359"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "190778",
+        "1888999356"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1888999718"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1888999841"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1888999720"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1888999724"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1888999759"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1888999499"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1888999822"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "26029",
+        "192445",
+        "1888999501"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1888999504"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "190865",
+        "194008",
+        "1888999506"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1888999527"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "193861",
+        "194026",
+        "1888999535"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1888999537"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "5405",
+        "6086",
+        "26030",
+        "193862",
+        "1888999540"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1888999648"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "190897",
+        "190914",
+        "190918",
+        "193771",
+        "193778",
+        "194023",
+        "194024",
+        "194027",
+        "1888999651"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1888999659"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "194015",
+        "1888999661"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1888999663"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "190041",
+        "1888999665"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1888999667"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "194015",
+        "1888999669"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1888999671"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "190041",
+        "1888999673"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1888999783"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "190041",
+        "1888999731"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "194019",
+        "194026",
+        "1888999839"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "100451",
+        "100655",
+        "1010297",
+        "1010298",
+        "1010560",
+        "1500010848",
+        "1500301340",
+        "1555000146",
+        "1888999415",
+        "1888999417"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "114440",
+        "1010266",
+        "1010269",
+        "1010310",
+        "1010331",
+        "1500010848",
+        "1742100240",
+        "1888999638",
+        "1888999642",
+        "1888999644"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1888999357",
+        "1888999361",
+        "1888999428",
+        "1888999527",
+        "1888999644",
+        "1888999803",
+        "1888999838"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='137599']",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1888999417"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500015']",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1888999457",
+        "1888999465",
+        "1888999782",
+        "1888999790"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500008']",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1888999370",
+        "1888999809"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500006']",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1888999369",
+        "1888999427",
+        "1888999447",
+        "1888999722",
+        "1888999847"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='5465']",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1888999380",
+        "1888999441",
+        "1888999714"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500911']",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1888999427",
+        "1888999800",
+        "1888999844"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='137607']",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1888999390",
+        "1888999408"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='117714']",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1888999390",
+        "1888999471",
+        "1888999479",
+        "1888999538"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='7300']",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1888999390",
+        "1888999499",
+        "1888999527",
+        "1888999537",
+        "1888999609",
+        "1888999648",
+        "1888999800",
+        "1888999803",
+        "1888999844"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010371']",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1888999799"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1888999400"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1888999829"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1500301320",
+        "1888999377",
+        "1888999390",
+        "1888999537",
+        "1888999609",
+        "1888999659",
+        "1888999663",
+        "1888999667",
+        "1888999671",
+        "1888999675",
+        "1888999678",
+        "1888999696",
+        "1888999783"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1404420046",
+        "1500010124",
+        "1500010848",
+        "1742100240",
+        "1888999393",
+        "1888999416",
+        "1888999499",
+        "1888999504",
+        "1888999727",
+        "1888999819"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1888999372",
+        "1888999405",
+        "1888999580",
+        "1888999648",
+        "1888999767",
+        "1888999834"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1888999553",
+        "1888999565",
+        "1888999575",
+        "1888999604",
+        "1888999656",
+        "1888999676"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1888999340",
+        "1888999377",
+        "1888999393",
+        "1888999405",
+        "1888999491",
+        "1888999831"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1888999523",
+        "1888999545",
+        "1888999558",
+        "1888999830"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1742100244",
+        "1888999396",
+        "1888999434",
+        "1888999496",
+        "1888999499",
+        "1888999504",
+        "1888999726"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1500301323",
+        "1888999390",
+        "1888999440",
+        "1888999442",
+        "1888999538",
+        "1888999648",
+        "1888999822",
+        "1888999824"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1888999675"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[1]",
+      "type": "addprevsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1888999416"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[1]",
+      "type": "addprevsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1888999372"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[1]",
+      "type": "addprevsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1888999676"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[1]",
+      "type": "addprevsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1888999434"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[1]",
+      "type": "addprevsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1888999830"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[1]",
+      "type": "addprevsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1888999831"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[1]",
+      "type": "addprevsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1888999824"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[1]",
+      "type": "addprevsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1888999676"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[1]",
+      "type": "addprevsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1888999512"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1888999455"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1888999463"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1888999519"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1888999638"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1888999570"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1888999565"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1888999553"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1888999575"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1888999604"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1888999653"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1888999656"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1888999342"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1888999545"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1888999558"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1888999523"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "194015",
+        "601445",
+        "1888999584"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "194015",
+        "1888999588"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "194015",
+        "1888999592"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "194015",
+        "1888999596"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "190041",
+        "601445",
+        "1888999613"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "190041",
+        "601445",
+        "1888999617"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "190041",
+        "601445",
+        "1888999629"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "190041",
+        "601445",
+        "1888999621"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "190041",
+        "601445",
+        "1888999625"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1888999678"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1888999684"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1888999687"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1888999690"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1888999693"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "190041",
+        "1888999680"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1888999696"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1888999702"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1888999705"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1888999708"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "192445",
+        "193862",
+        "1888999698"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1888999726"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1888999734"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1888999737"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "25677",
+        "192445",
+        "1888999732"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1888999727"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1888999744"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1888999742"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "25871",
+        "25888",
+        "25895",
+        "25896",
+        "25898",
+        "25899",
+        "25902",
+        "25903",
+        "25904",
+        "25905",
+        "25907",
+        "25908",
+        "25909",
+        "25910",
+        "1888999503",
+        "1888999508"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1888999508"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[1]",
+      "type": "addprevsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "192445",
+        "1888999821"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1500301949",
+        "1888999835"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1888999390"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "2100116115"
+      ],
+      "condition": "#lion053_downtown",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "2100116115"
+      ],
+      "condition": "#lion053_downtown",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "2100116115"
+      ],
+      "condition": "#lion053_downtown",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "2100116115"
+      ],
+      "condition": "#lion053_downtown",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "2100116115"
+      ],
+      "condition": "#lion053_downtown",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "2100116115"
+      ],
+      "condition": "#lion053_downtown",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "601382"
+      ],
+      "condition": "#jakob_pescatarians",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "601382"
+      ],
+      "condition": "#jakob_pescatarians",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "601382"
+      ],
+      "condition": "#jakob_pescatarians",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "601382"
+      ],
+      "condition": "#jakob_pescatarians",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "601382"
+      ],
+      "condition": "#jakob_pescatarians",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "601382"
+      ],
+      "condition": "#jakob_pescatarians",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "601382"
+      ],
+      "condition": "#jakob_pescatarians",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "601382"
+      ],
+      "condition": "#jakob_pescatarians",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "601382"
+      ],
+      "condition": "#jakob_pescatarians",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "850138"
+      ],
+      "condition": "#Fishboss_Oldtown",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "850138"
+      ],
+      "condition": "#Fishboss_Oldtown",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "850138"
+      ],
+      "condition": "#Fishboss_Oldtown",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "850138"
+      ],
+      "condition": "#Fishboss_Oldtown",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "850138"
+      ],
+      "condition": "#Fishboss_Oldtown",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "850138"
+      ],
+      "condition": "#Fishboss_Oldtown",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1500010500"
+      ],
+      "condition": "#jakob_small_hotels",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1500010500"
+      ],
+      "condition": "#jakob_small_hotels",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1500010500"
+      ],
+      "condition": "#jakob_small_hotels",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1500010500"
+      ],
+      "condition": "#jakob_small_hotels",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1500010500"
+      ],
+      "condition": "#jakob_small_hotels",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1500010500"
+      ],
+      "condition": "#jakob_small_hotels",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1337502282"
+      ],
+      "condition": "#Rockefellers_Dream_MU",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1337502282"
+      ],
+      "condition": "#Rockefellers_Dream_MU",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1337502282"
+      ],
+      "condition": "#Rockefellers_Dream_MU",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1337502282"
+      ],
+      "condition": "#Rockefellers_Dream_MU",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1337502282"
+      ],
+      "condition": "#Rockefellers_Dream_MU",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1337502282"
+      ],
+      "condition": "#Rockefellers_Dream_MU",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "850113"
+      ],
+      "condition": "#Trainstations_Hotels",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "850113"
+      ],
+      "condition": "#Trainstations_Hotels",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "850113"
+      ],
+      "condition": "#Trainstations_Hotels",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "850113"
+      ],
+      "condition": "#Trainstations_Hotels",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "850113"
+      ],
+      "condition": "#Trainstations_Hotels",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "850113"
+      ],
+      "condition": "#Trainstations_Hotels",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1888999642",
+        "1888999659"
+      ],
+      "condition": "#A_World_of_flavours",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "Lux_et_Industria"
+    },
+    {
+      "affected_guids": [
+        "1888999858"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Lux_et_Industria"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "1888999357": "data/config/export/main/asset/assets.xml",
+    "1888999361": "data/config/export/main/asset/assets.xml",
+    "1888999369": "data/config/export/main/asset/assets.xml",
+    "1888999370": "data/config/export/main/asset/assets.xml",
+    "1888999380": "data/config/export/main/asset/assets.xml",
+    "1888999390": "data/config/export/main/asset/assets.xml",
+    "1888999408": "data/config/export/main/asset/assets.xml",
+    "1888999417": "data/config/export/main/asset/assets.xml",
+    "1888999427": "data/config/export/main/asset/assets.xml",
+    "1888999428": "data/config/export/main/asset/assets.xml",
+    "1888999441": "data/config/export/main/asset/assets.xml",
+    "1888999447": "data/config/export/main/asset/assets.xml",
+    "1888999457": "data/config/export/main/asset/assets.xml",
+    "1888999465": "data/config/export/main/asset/assets.xml",
+    "1888999471": "data/config/export/main/asset/assets.xml",
+    "1888999479": "data/config/export/main/asset/assets.xml",
+    "1888999499": "data/config/export/main/asset/assets.xml",
+    "1888999527": "data/config/export/main/asset/assets.xml",
+    "1888999537": "data/config/export/main/asset/assets.xml",
+    "1888999538": "data/config/export/main/asset/assets.xml",
+    "1888999609": "data/config/export/main/asset/assets.xml",
+    "1888999644": "data/config/export/main/asset/assets.xml",
+    "1888999648": "data/config/export/main/asset/assets.xml",
+    "1888999714": "data/config/export/main/asset/assets.xml",
+    "1888999722": "data/config/export/main/asset/assets.xml",
+    "1888999782": "data/config/export/main/asset/assets.xml",
+    "1888999790": "data/config/export/main/asset/assets.xml",
+    "1888999800": "data/config/export/main/asset/assets.xml",
+    "1888999803": "data/config/export/main/asset/assets.xml",
+    "1888999809": "data/config/export/main/asset/assets.xml",
+    "1888999838": "data/config/export/main/asset/assets.xml",
+    "1888999844": "data/config/export/main/asset/assets.xml",
+    "1888999847": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Africa": [
+      "1888999390",
+      "1888999408",
+      "1888999523",
+      "1888999545",
+      "1888999558",
+      "1888999830"
+    ],
+    "Colony01": [
+      "1500301323",
+      "1888999369",
+      "1888999380",
+      "1888999390",
+      "1888999396",
+      "1888999427",
+      "1888999434",
+      "1888999440",
+      "1888999441",
+      "1888999442",
+      "1888999447",
+      "1888999471",
+      "1888999479",
+      "1888999496",
+      "1888999499",
+      "1888999504",
+      "1888999538",
+      "1888999648",
+      "1888999714",
+      "1888999722",
+      "1888999726",
+      "1888999822",
+      "1888999824",
+      "1888999847"
+    ],
+    "Moderate": [
+      "25871",
+      "25888",
+      "25895",
+      "25896",
+      "25898",
+      "25899",
+      "25902",
+      "25903",
+      "25904",
+      "25905",
+      "25907",
+      "25908",
+      "25909",
+      "25910",
+      "1500010124",
+      "1500010848",
+      "1500301320",
+      "1888999340",
+      "1888999357",
+      "1888999361",
+      "1888999370",
+      "1888999372",
+      "1888999377",
+      "1888999390",
+      "1888999393",
+      "1888999405",
+      "1888999416",
+      "1888999417",
+      "1888999427",
+      "1888999428",
+      "1888999457",
+      "1888999465",
+      "1888999491",
+      "1888999499",
+      "1888999503",
+      "1888999504",
+      "1888999508",
+      "1888999527",
+      "1888999537",
+      "1888999553",
+      "1888999565",
+      "1888999575",
+      "1888999580",
+      "1888999604",
+      "1888999609",
+      "1888999644",
+      "1888999648",
+      "1888999656",
+      "1888999659",
+      "1888999663",
+      "1888999667",
+      "1888999671",
+      "1888999675",
+      "1888999676",
+      "1888999678",
+      "1888999696",
+      "1888999727",
+      "1888999767",
+      "1888999782",
+      "1888999783",
+      "1888999790",
+      "1888999800",
+      "1888999803",
+      "1888999809",
+      "1888999819",
+      "1888999831",
+      "1888999834",
+      "1888999838",
+      "1888999844"
+    ]
+  },
+  "relpath": "the-low-cost-mods-3-lux-et-industria",
+  "removed_entries": {},
+  "source_name": "Lux et Industria",
+  "version": "0.0216"
+}

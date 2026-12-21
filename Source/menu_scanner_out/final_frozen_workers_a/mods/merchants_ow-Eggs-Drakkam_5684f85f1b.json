@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "063028d23322093b68cad3811d5d415073a95b32601b41231ee0b8bf4e6298cf",
+  "mod_id": "ow-Eggs-Drakkam",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "merchants/ow-Eggs-Drakkam",
+  "removed_entries": {},
+  "source_name": "OW Eggs (Drakkam)",
+  "version": "1.2.1"
+}

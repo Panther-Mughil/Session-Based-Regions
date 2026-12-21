@@ -1,0 +1,58 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "1fae9c5e9479d1a0b134a294458d1cf3124504bf639050004be94470e842fed0",
+  "mod_id": "new_horizons_trading_company",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1441364"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "new_horizons_trading_company"
+    },
+    {
+      "affected_guids": [
+        "1441330",
+        "1441331",
+        "1441332",
+        "14443032"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "new_horizons_trading_company"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ModuleOwner/ConstructionOptions",
+      "type": "add",
+      "unit_id": "new_horizons_trading_company"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "new-horizons/[Component] Trading Company",
+  "removed_entries": {},
+  "source_name": "Trading Company",
+  "version": "1.0.0"
+}

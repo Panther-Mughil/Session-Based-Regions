@@ -1,0 +1,21 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": null,
+  "mod_id": "CopyPools_CP_KontorShips_Serp",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_inactive_duplicate",
+  "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit p-stronger-pirates-serp/shared_PirateWarFirstCeaseFre/shared_CopyPools_CP_KontorShips",
+  "regions": {},
+  "relpath": "beta-diplomacy-and-sabotage-serp/subs/shared_CopyPools_CP_KontorShips",
+  "removed_entries": {},
+  "source_name": "Copy Pools CP Kontors+Ships+Airships",
+  "version": "1.001"
+}

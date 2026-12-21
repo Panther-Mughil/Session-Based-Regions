@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "b90dd9b3da10bf03013d7b01ef5dfc44e6ef4f72a4e99e74249fdac3e13fddf3",
+  "mod_id": "[ZZZ] Vanilla Ranges TownHall-TradeUnion-HarbourOffice",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "vanilla-ranges-townhall-tradeunion-harbouroffice",
+  "removed_entries": {},
+  "source_name": "Vanilla Ranges TownHall-TradeUnion-HarbourOffice",
+  "version": "1.0"
+}

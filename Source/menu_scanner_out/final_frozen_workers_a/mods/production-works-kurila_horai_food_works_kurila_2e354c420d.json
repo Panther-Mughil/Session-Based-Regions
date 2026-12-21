@@ -1,0 +1,176 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [
+        "1500303263"
+      ],
+      "condition": "!#disable_production_works_kurila @1441026",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item[Building='1441026']/Tier2",
+      "type": "add",
+      "unit_id": "horai_food_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1445092",
+        "1500303263"
+      ],
+      "condition": "!#disable_production_works_kurila @1441312",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item[Building='1441312']/Tier2",
+      "type": "add",
+      "unit_id": "horai_food_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #military_attention @1742101055",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "horai_food_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #military_attention @1742101055",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/FactoryBase/FactoryInputs",
+      "type": "replace",
+      "unit_id": "horai_food_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500303263"
+      ],
+      "condition": "!#disable_production_works_kurila @1441336",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item[Building='1010331']",
+      "type": "replace",
+      "unit_id": "horai_food_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1442714",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/FactoryBase/FactoryInputs/Item[Product='1440018']/Product",
+      "type": "replace",
+      "unit_id": "horai_food_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1442710 #shared_spice_mill_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/FactoryBase/FactoryInputs/Item[Product='114369']/Product",
+      "type": "replace",
+      "unit_id": "horai_food_works_kurila"
+    }
+  ],
+  "content_hash": "f177c1d179abd7ed9263a2ce5fb70be28923159b2436a4b35bace6316e74ff74",
+  "mod_id": "horai_food_works_kurila",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1500303263"
+      ],
+      "condition": "!#disable_production_works_kurila @1441026",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item[Building='1441026']/Tier2",
+      "type": "add",
+      "unit_id": "horai_food_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1445092",
+        "1500303263"
+      ],
+      "condition": "!#disable_production_works_kurila @1441312",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item[Building='1441312']/Tier2",
+      "type": "add",
+      "unit_id": "horai_food_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #military_attention @1742101055",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "horai_food_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #military_attention @1742101055",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/FactoryBase/FactoryInputs",
+      "type": "replace",
+      "unit_id": "horai_food_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500303263"
+      ],
+      "condition": "!#disable_production_works_kurila @1441336",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item[Building='1010331']",
+      "type": "replace",
+      "unit_id": "horai_food_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1442714",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/FactoryBase/FactoryInputs/Item[Product='1440018']/Product",
+      "type": "replace",
+      "unit_id": "horai_food_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1442710 #shared_spice_mill_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/FactoryBase/FactoryInputs/Item[Product='114369']/Product",
+      "type": "replace",
+      "unit_id": "horai_food_works_kurila"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "production-works-kurila/horai_food_works_kurila",
+  "removed_entries": {},
+  "source_name": "Horai Food Works (Kurila)",
+  "version": "1.0.1"
+}

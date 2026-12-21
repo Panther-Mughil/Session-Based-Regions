@@ -1,0 +1,21 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "no_assets_xml",
+  "mod_id": "shared_TT_MenuInputOutputAmounts_Serp",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_no_assets_xml",
+  "provenance": {},
+  "reason": "No loader assets.xml found",
+  "regions": {},
+  "relpath": "production-works-kurila/shared_TT_MenuInputOutputAmounts_Serp",
+  "removed_entries": {},
+  "source_name": "Tooltips: Menu Input/Output Amounts (Serp)",
+  "version": "1.12"
+}

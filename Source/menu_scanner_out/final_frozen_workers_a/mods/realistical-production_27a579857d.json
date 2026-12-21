@@ -1,0 +1,321 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "cdd0d8ae6388ce19387c0ce2f632b3626505901db6b655f897572d4cccd6969c",
+  "mod_id": "Realistical_Production_LZH",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "2000044020"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Realistical_Production_LZH"
+    },
+    {
+      "affected_guids": [
+        "2000044022"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Realistical_Production_LZH"
+    },
+    {
+      "affected_guids": [
+        "2000044030"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Realistical_Production_LZH"
+    },
+    {
+      "affected_guids": [
+        "2000044000"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Realistical_Production_LZH"
+    },
+    {
+      "affected_guids": [
+        "2000044010"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Realistical_Production_LZH"
+    },
+    {
+      "affected_guids": [
+        "2000047330"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Realistical_Production_LZH"
+    },
+    {
+      "affected_guids": [
+        "2000044820"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Realistical_Production_LZH"
+    },
+    {
+      "affected_guids": [
+        "2000044826"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Realistical_Production_LZH"
+    },
+    {
+      "affected_guids": [
+        "2000044827"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Realistical_Production_LZH"
+    },
+    {
+      "affected_guids": [
+        "2000062150"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Realistical_Production_LZH"
+    },
+    {
+      "affected_guids": [
+        "2000062153"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Realistical_Production_LZH"
+    },
+    {
+      "affected_guids": [
+        "2000062154"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Realistical_Production_LZH"
+    },
+    {
+      "affected_guids": [
+        "2000062190"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Realistical_Production_LZH"
+    },
+    {
+      "affected_guids": [
+        "2000062193"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Realistical_Production_LZH"
+    },
+    {
+      "affected_guids": [
+        "2000062194"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Realistical_Production_LZH"
+    },
+    {
+      "affected_guids": [
+        "2000062180"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Realistical_Production_LZH"
+    },
+    {
+      "affected_guids": [
+        "2000062183"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Realistical_Production_LZH"
+    },
+    {
+      "affected_guids": [
+        "2000062184"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Realistical_Production_LZH"
+    },
+    {
+      "affected_guids": [
+        "2000139940"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Realistical_Production_LZH"
+    },
+    {
+      "affected_guids": [
+        "2000139946"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Realistical_Production_LZH"
+    },
+    {
+      "affected_guids": [
+        "2000049930"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Realistical_Production_LZH"
+    },
+    {
+      "affected_guids": [
+        "2000049932"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Realistical_Production_LZH"
+    },
+    {
+      "affected_guids": [
+        "2000049940"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Realistical_Production_LZH"
+    },
+    {
+      "affected_guids": [
+        "2000049950"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Realistical_Production_LZH"
+    },
+    {
+      "affected_guids": [
+        "2000049943"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Realistical_Production_LZH"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "realistical-production",
+  "removed_entries": {},
+  "source_name": "Realistical Production",
+  "version": "1.0.0"
+}

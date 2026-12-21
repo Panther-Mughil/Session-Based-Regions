@@ -1,0 +1,72 @@
+{
+  "category_paths": {
+    "Arctic:1500302810": [
+      [
+        "112791",
+        "112792"
+      ],
+      [
+        "116345"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Arctic": {
+        "added": [
+          "1500302810"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [],
+  "content_hash": "2a96ff31ccdf8645035dad257e2ab7eb24fc88fa3525ceedb2fe1f73cc990e45",
+  "mod_id": "arctic_harbourmaster_kurila",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1500302810",
+        "1500302811"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "arctic_harbourmaster_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302810"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "arctic_harbourmaster_kurila"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "1500302810": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Arctic": [
+      "1500302810"
+    ]
+  },
+  "relpath": "extended-arctic-kurila/arctic_harbourmaster_kurila",
+  "removed_entries": {},
+  "source_name": "Arctic Harbourmaster (Kurila)",
+  "version": "1.1.3"
+}

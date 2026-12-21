@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "e50a6e18c7e2d51849297a4417714468d6c649a79d22bd2f2ac10103f93659d1",
+  "mod_id": "Magnificient replicator",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "cheat-magnificient-replicator-light",
+  "removed_entries": {},
+  "source_name": "Magnificient replicator",
+  "version": "1.0"
+}

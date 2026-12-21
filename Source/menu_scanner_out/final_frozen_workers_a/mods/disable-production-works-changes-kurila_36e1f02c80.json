@@ -1,0 +1,41 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "09586838f776076e2667ffe3afedd200c9fdb65c96221c855f5f1df6e3f0f555",
+  "mod_id": "disable_production_works_kurila",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1712,
+      "path": "//Cost/Costs",
+      "type": "replace",
+      "unit_id": "disable_production_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 302,
+      "path": "//UpgradeCost",
+      "type": "replace",
+      "unit_id": "disable_production_works_kurila"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "disable-production-works-changes-kurila",
+  "removed_entries": {},
+  "source_name": "Production Works Changes (Kurila)",
+  "version": "2.0"
+}

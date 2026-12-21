@@ -1,0 +1,33 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "613d2ff424670480514435c316d926abc99ec83abaf90d262f188ba7d6d5294a",
+  "mod_id": "shared_goods_iron",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "2143506001"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "shared_goods_iron"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "industrial-sites-workshops/shared_goods_iron",
+  "removed_entries": {},
+  "source_name": "shared_goods_iron",
+  "version": "1.0"
+}

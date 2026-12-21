@@ -1,0 +1,80 @@
+{
+  "category_paths": {
+    "Moderate:2001000001": [
+      [
+        "25000189"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Moderate": {
+        "added": [
+          "2001000001"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [],
+  "content_hash": "5ac8379991a10da8ca110b16be5260d9eb3a6a33223fc29ae5eaf548ed0b1524",
+  "mod_id": "districts_dev_spike",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "2001000002",
+        "2001000003"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "districts_dev_spike"
+    },
+    {
+      "affected_guids": [
+        "2001000001"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "districts_dev_spike"
+    },
+    {
+      "affected_guids": [
+        "2001000001"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building=\"1010343\"]",
+      "type": "addnextsibling",
+      "unit_id": "districts_dev_spike"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "2001000001": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Moderate": [
+      "2001000001"
+    ]
+  },
+  "relpath": "districts",
+  "removed_entries": {},
+  "source_name": "Districts Dev Spike",
+  "version": "0.0.36"
+}

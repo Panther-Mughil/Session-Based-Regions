@@ -1,0 +1,266 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Moderate": {
+        "added": [],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [
+          {
+            "guid": "1555000099",
+            "parents_added": [
+              "500943",
+              "25000191"
+            ],
+            "parents_removed": []
+          }
+        ],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [
+        "1555000096"
+      ],
+      "condition": "#Drakkam-new-population-Merchants",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addprevsibling",
+      "unit_id": "Marble-Slabs-Drakkam"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Drakkam-new-population-Merchants",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "add",
+      "unit_id": "Marble-Slabs-Drakkam"
+    },
+    {
+      "affected_guids": [
+        "1555000099"
+      ],
+      "condition": "!#Drakkam-new-population-Merchants",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Worker or Artisan<=250][last()]",
+      "type": "addnextsibling",
+      "unit_id": "Marble-Slabs-Drakkam"
+    },
+    {
+      "affected_guids": [
+        "1555000070",
+        "1555000071"
+      ],
+      "condition": "!#Drakkam-new-population-Merchants",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Marble-Slabs-Drakkam"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Taludas_MineSlotUnification",
+      "conditional": true,
+      "file": "data/config/export/main/asset/MineSlotUnification.include.xml",
+      "matches": 1,
+      "path": "/Values/Slot/SlotType",
+      "type": "replace",
+      "unit_id": "Marble-Slabs-Drakkam"
+    },
+    {
+      "affected_guids": [
+        "1555000072"
+      ],
+      "condition": "#Taludas_MineSlotUnification",
+      "conditional": true,
+      "file": "data/config/export/main/asset/MineSlotUnification.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Marble-Slabs-Drakkam"
+    }
+  ],
+  "content_hash": "c09d4ed90d77e0c406d42146f0cdd62a4a44f7348c2de2fa303c7427d27a3b71",
+  "mod_id": "Marble-Slabs-Drakkam",
+  "moved_entries": {
+    "Moderate": [
+      {
+        "guid": "1555000099",
+        "parents_added": [
+          "500943",
+          "25000191"
+        ],
+        "parents_removed": []
+      }
+    ]
+  },
+  "operations": [
+    {
+      "affected_guids": [
+        "1555000095"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addprevsibling",
+      "unit_id": "Marble-Slabs-Drakkam"
+    },
+    {
+      "affected_guids": [
+        "1555000096"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addprevsibling",
+      "unit_id": "Marble-Slabs-Drakkam"
+    },
+    {
+      "affected_guids": [
+        "1555000096"
+      ],
+      "condition": "#Drakkam-new-population-Merchants",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addprevsibling",
+      "unit_id": "Marble-Slabs-Drakkam"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Drakkam-new-population-Merchants",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "add",
+      "unit_id": "Marble-Slabs-Drakkam"
+    },
+    {
+      "affected_guids": [
+        "1555000097"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Marble-Slabs-Drakkam"
+    },
+    {
+      "affected_guids": [
+        "1390",
+        "1010560",
+        "1555000095",
+        "1555000096",
+        "1555000099"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Marble-Slabs-Drakkam"
+    },
+    {
+      "affected_guids": [
+        "1555000099"
+      ],
+      "condition": "!#Drakkam-new-population-Merchants",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Worker or Artisan<=250][last()]",
+      "type": "addnextsibling",
+      "unit_id": "Marble-Slabs-Drakkam"
+    },
+    {
+      "affected_guids": [
+        "1555000099"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500010']",
+      "type": "addnextsibling",
+      "unit_id": "Marble-Slabs-Drakkam"
+    },
+    {
+      "affected_guids": [
+        "1555000070",
+        "1555000071"
+      ],
+      "condition": "!#Drakkam-new-population-Merchants",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Marble-Slabs-Drakkam"
+    },
+    {
+      "affected_guids": [
+        "1555000069"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Marble-Slabs-Drakkam"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Taludas_MineSlotUnification",
+      "conditional": true,
+      "file": "data/config/export/main/asset/MineSlotUnification.include.xml",
+      "matches": 1,
+      "path": "/Values/Slot/SlotType",
+      "type": "replace",
+      "unit_id": "Marble-Slabs-Drakkam"
+    },
+    {
+      "affected_guids": [
+        "1555000072"
+      ],
+      "condition": "#Taludas_MineSlotUnification",
+      "conditional": true,
+      "file": "data/config/export/main/asset/MineSlotUnification.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Marble-Slabs-Drakkam"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {},
+  "regions": {
+    "Moderate": []
+  },
+  "relpath": "merchants/Marble-Slabs-Drakkam",
+  "removed_entries": {},
+  "source_name": "Marble Slabs (Drakkam)",
+  "version": "2.0.3"
+}

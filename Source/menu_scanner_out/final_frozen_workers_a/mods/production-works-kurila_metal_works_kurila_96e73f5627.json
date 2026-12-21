@@ -1,0 +1,322 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [
+        "1441328"
+      ],
+      "condition": "!#disable_production_works_kurila @1445044",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item[Building='1441263']",
+      "type": "addnextsibling",
+      "unit_id": "metal_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1404423040",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "metal_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1404423045",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "metal_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1500010700",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "metal_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1345"
+      ],
+      "condition": "!#disable_production_works_kurila @1500010700",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item[Building='6080']",
+      "type": "addnextsibling",
+      "unit_id": "metal_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1742100618",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "metal_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1742004451",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "metal_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1010304"
+      ],
+      "condition": "!#disable_production_works_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "//ProductionChain/Tier1/Item/Tier2/Item[Building='1010282']/Tier3",
+      "type": "add",
+      "unit_id": "metal_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1441328"
+      ],
+      "condition": "!#disable_production_works_kurila @1445050",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ProductionChain//Item[Building='1010307']",
+      "type": "addnextsibling",
+      "unit_id": "metal_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1742004602",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "metal_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1404423040"
+      ],
+      "condition": "!#disable_production_works_kurila @1500010824 /Values/ProductionChain/Tier1/Item/Tier2/Item[Building='1010297']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item/Tier2/Item[Building='1010297']/Building",
+      "type": "replace",
+      "unit_id": "metal_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #military_attention @1742101054",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/FactoryBase/FactoryInputs/Item[Product='1010227']",
+      "type": "remove",
+      "unit_id": "metal_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #military_attention @1742101054 /Values/FactoryBase/FactoryInputs/Item[Product='1010199']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "metal_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #military_attention @1742101054",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/FactoryBase/FactoryInputs",
+      "type": "add",
+      "unit_id": "metal_works_kurila"
+    }
+  ],
+  "content_hash": "6f5fcaf1bbc4c12819b972fd34e0017cf256e4cd15b025d158f321c221a4636a",
+  "mod_id": "metal_works_kurila",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1441328"
+      ],
+      "condition": "!#disable_production_works_kurila @1445044",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item[Building='1441263']",
+      "type": "addnextsibling",
+      "unit_id": "metal_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1404423040",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "metal_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1404423045",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "metal_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1500010700",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "metal_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1345"
+      ],
+      "condition": "!#disable_production_works_kurila @1500010700",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item[Building='6080']",
+      "type": "addnextsibling",
+      "unit_id": "metal_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1742100618",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "metal_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1742004451",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "metal_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1010304"
+      ],
+      "condition": "!#disable_production_works_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "//ProductionChain/Tier1/Item/Tier2/Item[Building='1010282']/Tier3",
+      "type": "add",
+      "unit_id": "metal_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1441328"
+      ],
+      "condition": "!#disable_production_works_kurila @1445050",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ProductionChain//Item[Building='1010307']",
+      "type": "addnextsibling",
+      "unit_id": "metal_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1742004602",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "metal_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1404423040"
+      ],
+      "condition": "!#disable_production_works_kurila @1500010824 /Values/ProductionChain/Tier1/Item/Tier2/Item[Building='1010297']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item/Tier2/Item[Building='1010297']/Building",
+      "type": "replace",
+      "unit_id": "metal_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #military_attention @1742101054",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/FactoryBase/FactoryInputs/Item[Product='1010227']",
+      "type": "remove",
+      "unit_id": "metal_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #military_attention @1742101054 /Values/FactoryBase/FactoryInputs/Item[Product='1010199']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "metal_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #military_attention @1742101054",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/FactoryBase/FactoryInputs",
+      "type": "add",
+      "unit_id": "metal_works_kurila"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "production-works-kurila/metal_works_kurila",
+  "removed_entries": {},
+  "source_name": "Metal Works (Kurila)",
+  "version": "2.1.10"
+}

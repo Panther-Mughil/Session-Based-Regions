@@ -1,0 +1,70 @@
+{
+  "category_paths": {
+    "Africa:1500303141": [
+      [
+        "114554"
+      ],
+      [
+        "119024"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Africa": {
+        "added": [
+          "1500303141"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [],
+  "content_hash": "4f442bf4eb0c8a3028be402dcc933cebcaf6cd4b9da9620a8d28019e0c50fdc3",
+  "mod_id": "enbesa_incense_kurila",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1500303141"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Elder<=1000 or Building='114520'][last()]",
+      "type": "addprevsibling",
+      "unit_id": "enbesa_incense_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500303141"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Elder<=1000][last()]",
+      "type": "addnextsibling",
+      "unit_id": "enbesa_incense_kurila"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "1500303141": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Africa": [
+      "1500303141"
+    ]
+  },
+  "relpath": "extended-enbesa-kurila/enbesa_incense_kurila",
+  "removed_entries": {},
+  "source_name": "Enbesa Incense (Kurila)",
+  "version": "1.0.3"
+}

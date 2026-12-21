@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "902b91b34bf06c6fd0ca2cf13e95181876f7a403a4dacf53751323a0f18448e5",
+  "mod_id": "durian-newhorizons",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "new-horizons-updates-translation/[Shared] Durian",
+  "removed_entries": {},
+  "source_name": "Durian (New Horizons)",
+  "version": "1.0.14"
+}

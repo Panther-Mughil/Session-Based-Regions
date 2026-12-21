@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "896505fd70c784731ab9867d4161b29e35ee490753f304ae3006ab5081b4c266",
+  "mod_id": "import_storagelist_camels_natoncy",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "return-to-the-orient/shared_storagelist/import_storagelist_camels_natoncy",
+  "removed_entries": {},
+  "source_name": "import_storagelist_camels_natoncy (Natoncy)",
+  "version": "1.0"
+}

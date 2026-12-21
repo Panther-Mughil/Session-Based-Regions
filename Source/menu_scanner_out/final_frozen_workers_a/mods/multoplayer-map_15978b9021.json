@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "b753aeece6cb700df9d9933d5bab6d27a7edc4838fa877ec1b4943217e0daefe",
+  "mod_id": "ame_my_69fec22a",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "multoplayer-map",
+  "removed_entries": {},
+  "source_name": "My",
+  "version": "1"
+}

@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "864b73dbe9f3f5a1debb358a33c8cdf0617e1d79a2de52dcf4cf2437b7857c47",
+  "mod_id": "PamboS_HaciendaLargerRadius",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "hacienda-larger-radius",
+  "removed_entries": {},
+  "source_name": "Hacienda Larger Radius",
+  "version": "1.0.0"
+}

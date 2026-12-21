@@ -1,0 +1,901 @@
+{
+  "category_paths": {
+    "Africa:130698": [],
+    "Africa:130700": [],
+    "Africa:130703": [
+      [
+        "1337505010",
+        "130698"
+      ]
+    ],
+    "Africa:130708": [
+      [
+        "1337505010",
+        "130698"
+      ]
+    ],
+    "Africa:130709": [
+      [
+        "1337505010",
+        "130698"
+      ]
+    ],
+    "Africa:130715": [
+      [
+        "1337505010",
+        "130700"
+      ]
+    ],
+    "Africa:130716": [
+      [
+        "1337505010",
+        "130700"
+      ]
+    ],
+    "Africa:130717": [
+      [
+        "1337505010",
+        "130700"
+      ]
+    ],
+    "Africa:130718": [
+      [
+        "1337505010",
+        "130700"
+      ]
+    ],
+    "Africa:130719": [
+      [
+        "1337505010",
+        "130700"
+      ]
+    ],
+    "Africa:130720": [
+      [
+        "1337505010",
+        "130700"
+      ]
+    ],
+    "Africa:130721": [
+      [
+        "1337505010",
+        "130700"
+      ]
+    ],
+    "Africa:130722": [
+      [
+        "1337505010",
+        "130700"
+      ]
+    ],
+    "Africa:130723": [
+      [
+        "1337505010",
+        "130700"
+      ]
+    ],
+    "Africa:130724": [
+      [
+        "1337505010",
+        "130700"
+      ]
+    ],
+    "Africa:130725": [
+      [
+        "1337505010",
+        "130700"
+      ]
+    ],
+    "Africa:130726": [
+      [
+        "1337505010",
+        "130700"
+      ]
+    ],
+    "Africa:130727": [
+      [
+        "1337505010",
+        "130700"
+      ]
+    ],
+    "Africa:131423": [
+      [
+        "1337505010",
+        "130700"
+      ]
+    ],
+    "Africa:133003": [
+      [
+        "1337505010",
+        "134879"
+      ]
+    ],
+    "Africa:133026": [
+      [
+        "1337505010",
+        "134879"
+      ]
+    ],
+    "Africa:133027": [
+      [
+        "1337505010",
+        "134879"
+      ]
+    ],
+    "Africa:1337505010": [],
+    "Africa:1337505011": [],
+    "Africa:1337505012": [],
+    "Africa:1337505013": [],
+    "Africa:1337505014": [],
+    "Africa:1337505015": [],
+    "Africa:1337505016": [],
+    "Africa:1337505017": [],
+    "Africa:1337505021": [],
+    "Africa:133886": [
+      [
+        "1337505010",
+        "134879"
+      ]
+    ],
+    "Africa:133887": [
+      [
+        "1337505010",
+        "134879"
+      ]
+    ],
+    "Africa:133888": [
+      [
+        "1337505010",
+        "134879"
+      ]
+    ],
+    "Africa:134879": [],
+    "Africa:1500302776": [
+      [
+        "1337505010",
+        "134879"
+      ]
+    ],
+    "Africa:1500302779": [
+      [
+        "1337505010",
+        "134879"
+      ]
+    ],
+    "Africa:1999002241": [
+      [
+        "1337505010",
+        "134879"
+      ]
+    ],
+    "Arctic:1337505002": [],
+    "Arctic:1337505003": [],
+    "Arctic:1337505004": [],
+    "Arctic:1337505005": [],
+    "Arctic:1337505006": [],
+    "Arctic:1337505007": [],
+    "Arctic:1337505008": [],
+    "Arctic:1337505009": [],
+    "Arctic:1337505020": [],
+    "Arctic:133889": [
+      [
+        "1337505002",
+        "134880"
+      ]
+    ],
+    "Arctic:134880": [],
+    "Colony01:1337505001": [],
+    "Colony01:1337505019": [],
+    "Colony01:1337505031": [],
+    "Mod2:1337505022": [],
+    "Mod2:1337505023": [],
+    "Mod2:1337505024": [],
+    "Mod2:1337505025": [],
+    "Mod2:1337505026": [],
+    "Mod2:1337505027": [],
+    "Mod2:1337505028": [],
+    "Mod2:1337505029": [],
+    "Moderate:1337505000": [],
+    "Moderate:1337505018": [],
+    "Moderate:1337505030": []
+  },
+  "changes": {
+    "ornament_regions": {
+      "Africa": {
+        "added": [
+          "130703",
+          "130708",
+          "130709",
+          "130715",
+          "130716",
+          "130717",
+          "130718",
+          "130719",
+          "130720",
+          "130721",
+          "130722",
+          "130723",
+          "130724",
+          "130725",
+          "130726",
+          "130727",
+          "131423",
+          "133003",
+          "133026",
+          "133027",
+          "133886",
+          "133887",
+          "133888",
+          "1500302776",
+          "1500302779",
+          "1999002241"
+        ],
+        "categories_attached": [
+          "130698",
+          "130700",
+          "134879",
+          "1337505010",
+          "1337505011",
+          "1337505012",
+          "1337505013",
+          "1337505014",
+          "1337505015",
+          "1337505016",
+          "1337505017",
+          "1337505021"
+        ],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Arctic": {
+        "added": [
+          "133889"
+        ],
+        "categories_attached": [
+          "134880",
+          "1337505002",
+          "1337505003",
+          "1337505004",
+          "1337505005",
+          "1337505006",
+          "1337505007",
+          "1337505008",
+          "1337505009",
+          "1337505020"
+        ],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Colony01": {
+        "added": [],
+        "categories_attached": [
+          "1337505001",
+          "1337505019",
+          "1337505031"
+        ],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Mod2": {
+        "added": [],
+        "categories_attached": [
+          "1337505022",
+          "1337505023",
+          "1337505024",
+          "1337505025",
+          "1337505026",
+          "1337505027",
+          "1337505028",
+          "1337505029"
+        ],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Moderate": {
+        "added": [],
+        "categories_attached": [
+          "1337505000",
+          "1337505018",
+          "1337505030"
+        ],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    },
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "6f560726b96e5edbc61fa411c12551949e01fe4c1253a1d7689d321ccebd70b5",
+  "mod_id": "A_Modified_Ornaments_Tab",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1337505000"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ornaments_buildmenu_modify.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "A_Modified_Ornaments_Tab"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ornaments_buildmenu_modify.include.xml",
+      "matches": 1,
+      "path": "//Asset[Values/Standard/GUID='1337505000'][position() < last()]",
+      "type": "remove",
+      "unit_id": "A_Modified_Ornaments_Tab"
+    },
+    {
+      "affected_guids": [
+        "1337505001"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ornaments_buildmenu_modify.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "A_Modified_Ornaments_Tab"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ornaments_buildmenu_modify.include.xml",
+      "matches": 1,
+      "path": "//Asset[Values/Standard/GUID='1337505001'][position() < last()]",
+      "type": "remove",
+      "unit_id": "A_Modified_Ornaments_Tab"
+    },
+    {
+      "affected_guids": [
+        "1337505030"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ornaments_buildmenu_modify.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "A_Modified_Ornaments_Tab"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ornaments_buildmenu_modify.include.xml",
+      "matches": 1,
+      "path": "//Asset[Values/Standard/GUID='1337505030'][position() < last()]",
+      "type": "remove",
+      "unit_id": "A_Modified_Ornaments_Tab"
+    },
+    {
+      "affected_guids": [
+        "1337505031"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ornaments_buildmenu_modify.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "A_Modified_Ornaments_Tab"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ornaments_buildmenu_modify.include.xml",
+      "matches": 1,
+      "path": "//Asset[Values/Standard/GUID='1337505031'][position() < last()]",
+      "type": "remove",
+      "unit_id": "A_Modified_Ornaments_Tab"
+    },
+    {
+      "affected_guids": [
+        "1337505022"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ornaments_buildmenu_modify.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "A_Modified_Ornaments_Tab"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ornaments_buildmenu_modify.include.xml",
+      "matches": 1,
+      "path": "//Asset[Values/Standard/GUID='1337505022'][position() < last()]",
+      "type": "remove",
+      "unit_id": "A_Modified_Ornaments_Tab"
+    },
+    {
+      "affected_guids": [
+        "1337505024",
+        "1337505025",
+        "1337505026",
+        "1337505027",
+        "1337505028",
+        "1337505029"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ornaments_buildmenu_modify.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "A_Modified_Ornaments_Tab"
+    },
+    {
+      "affected_guids": [
+        "134880",
+        "1337505002",
+        "1337505003",
+        "1337505004",
+        "1337505005",
+        "1337505006",
+        "1337505007",
+        "1337505008",
+        "1337505009"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ornaments_buildmenu_modify.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "A_Modified_Ornaments_Tab"
+    },
+    {
+      "affected_guids": [
+        "130698",
+        "130700",
+        "134879",
+        "1337505010",
+        "1337505011",
+        "1337505012",
+        "1337505013",
+        "1337505014",
+        "1337505015",
+        "1337505016",
+        "1337505017"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ornaments_buildmenu_modify.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "A_Modified_Ornaments_Tab"
+    },
+    {
+      "affected_guids": [
+        "1337505018"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ornaments_buildmenu_modify.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "A_Modified_Ornaments_Tab"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ornaments_buildmenu_modify.include.xml",
+      "matches": 1,
+      "path": "//Asset[Values/Standard/GUID='1337505018'][position() < last()]",
+      "type": "remove",
+      "unit_id": "A_Modified_Ornaments_Tab"
+    },
+    {
+      "affected_guids": [
+        "1337505019"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ornaments_buildmenu_modify.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "A_Modified_Ornaments_Tab"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ornaments_buildmenu_modify.include.xml",
+      "matches": 1,
+      "path": "//Asset[Values/Standard/GUID='1337505019'][position() < last()]",
+      "type": "remove",
+      "unit_id": "A_Modified_Ornaments_Tab"
+    },
+    {
+      "affected_guids": [
+        "1337505023"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ornaments_buildmenu_modify.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "A_Modified_Ornaments_Tab"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ornaments_buildmenu_modify.include.xml",
+      "matches": 1,
+      "path": "//Asset[Values/Standard/GUID='1337505023'][position() < last()]",
+      "type": "remove",
+      "unit_id": "A_Modified_Ornaments_Tab"
+    },
+    {
+      "affected_guids": [
+        "1337505020"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ornaments_buildmenu_modify.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "A_Modified_Ornaments_Tab"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ornaments_buildmenu_modify.include.xml",
+      "matches": 1,
+      "path": "//Asset[Values/Standard/GUID='1337505020'][position() < last()]",
+      "type": "remove",
+      "unit_id": "A_Modified_Ornaments_Tab"
+    },
+    {
+      "affected_guids": [
+        "1337505021"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ornaments_buildmenu_modify.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "A_Modified_Ornaments_Tab"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ornaments_buildmenu_modify.include.xml",
+      "matches": 1,
+      "path": "//Asset[Values/Standard/GUID='1337505021'][position() < last()]",
+      "type": "remove",
+      "unit_id": "A_Modified_Ornaments_Tab"
+    },
+    {
+      "affected_guids": [
+        "1500010221"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ornaments_buildmenu_modify.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "A_Modified_Ornaments_Tab"
+    },
+    {
+      "affected_guids": [
+        "1337505030"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ornaments_buildmenu_modify.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionMenu/RegionMenu/Moderate/OrnamentsMode/OrnamentsSource/Categories/Item[Category='6577']",
+      "type": "merge",
+      "unit_id": "A_Modified_Ornaments_Tab"
+    },
+    {
+      "affected_guids": [
+        "1337505000",
+        "1337505018"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ornaments_buildmenu_modify.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionMenu/RegionMenu/Moderate/OrnamentsMode/OrnamentsSource/Categories[not(Item/Category='1337505000' or Item/Category='1337505018')]/Item[Category = '1337505030'] | //Values[Standard/GUID='1500010221']",
+      "type": "addnextsibling",
+      "unit_id": "A_Modified_Ornaments_Tab"
+    },
+    {
+      "affected_guids": [
+        "6577"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ornaments_buildmenu_modify.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "A_Modified_Ornaments_Tab"
+    },
+    {
+      "affected_guids": [
+        "1337505031"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ornaments_buildmenu_modify.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionMenu/RegionMenu/Colony01/OrnamentsMode/OrnamentsSource/Categories/Item[Category='6621']",
+      "type": "merge",
+      "unit_id": "A_Modified_Ornaments_Tab"
+    },
+    {
+      "affected_guids": [
+        "1337505001",
+        "1337505019"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ornaments_buildmenu_modify.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionMenu/RegionMenu/Colony01/OrnamentsMode/OrnamentsSource/Categories[not(Item/Category='1337505001' or Item/Category='1337505019')]/Item[Category = '1337505031'] | //Values[Standard/GUID='1500010221']",
+      "type": "addnextsibling",
+      "unit_id": "A_Modified_Ornaments_Tab"
+    },
+    {
+      "affected_guids": [
+        "6621"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ornaments_buildmenu_modify.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "A_Modified_Ornaments_Tab"
+    },
+    {
+      "affected_guids": [
+        "1337505022",
+        "1337505023",
+        "1337505024",
+        "1337505025",
+        "1337505026"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ornaments_buildmenu_modify.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionMenu/RegionMenu/Mod2/OrnamentsMode/OrnamentsSource/Categories[not(Item/Category='1337505001' or Item/Category='1337505019')]/Item[Category = '1445622'] | //Values[Standard/GUID='1500010221']",
+      "type": "addnextsibling",
+      "unit_id": "A_Modified_Ornaments_Tab"
+    },
+    {
+      "affected_guids": [
+        "1337505000",
+        "1337505018"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ornaments_buildmenu_modify.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionMenu/RegionMenu/Moderate/OrnamentsMode/OrnamentsCategory/Categories[not(Item/Category='1337505000' or Item/Category='1337505018')]/Item[Category = '500059'] | //Values[Standard/GUID='1500010221']",
+      "type": "addnextsibling",
+      "unit_id": "A_Modified_Ornaments_Tab"
+    },
+    {
+      "affected_guids": [
+        "1337505001",
+        "1337505019"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ornaments_buildmenu_modify.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionMenu/RegionMenu/Colony01/OrnamentsMode/OrnamentsCategory/Categories[not(Item/Category='1337505001' or Item/Category='1337505019')]/Item[Category = '500058'] | //Values[Standard/GUID='1500010221']",
+      "type": "addnextsibling",
+      "unit_id": "A_Modified_Ornaments_Tab"
+    },
+    {
+      "affected_guids": [
+        "1337505022",
+        "1337505023",
+        "1337505027",
+        "1337505028",
+        "1337505029"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ornaments_buildmenu_modify.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionMenu/RegionMenu/Mod2/OrnamentsMode/OrnamentsCategory/Categories[not(Item/Category='1337505001' or Item/Category='1337505019')]/Item[Category = '1445622'] | //Values[Standard/GUID='1500010221']",
+      "type": "addnextsibling",
+      "unit_id": "A_Modified_Ornaments_Tab"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ornaments_buildmenu_modify.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building = '134880']",
+      "type": "remove",
+      "unit_id": "A_Modified_Ornaments_Tab"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ornaments_buildmenu_modify.include.xml",
+      "matches": 3,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building = '134879' or Building = '130700' or Building = '130698']",
+      "type": "remove",
+      "unit_id": "A_Modified_Ornaments_Tab"
+    },
+    {
+      "affected_guids": [
+        "1337505002",
+        "1337505003",
+        "1337505004",
+        "1337505005",
+        "1337505006",
+        "1337505007",
+        "1337505008",
+        "1337505009",
+        "1337505020"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ornaments_buildmenu_modify.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionMenu/RegionMenu/Arctic",
+      "type": "add",
+      "unit_id": "A_Modified_Ornaments_Tab"
+    },
+    {
+      "affected_guids": [
+        "1337505010",
+        "1337505011",
+        "1337505012",
+        "1337505013",
+        "1337505014",
+        "1337505015",
+        "1337505016",
+        "1337505017",
+        "1337505021"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ornaments_buildmenu_modify.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionMenu/RegionMenu/Africa",
+      "type": "add",
+      "unit_id": "A_Modified_Ornaments_Tab"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ornaments_buildmenu_modify.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "remove",
+      "unit_id": "A_Modified_Ornaments_Tab"
+    }
+  ],
+  "ornament_regions": {
+    "Africa": [
+      "130698",
+      "130700",
+      "130703",
+      "130708",
+      "130709",
+      "130715",
+      "130716",
+      "130717",
+      "130718",
+      "130719",
+      "130720",
+      "130721",
+      "130722",
+      "130723",
+      "130724",
+      "130725",
+      "130726",
+      "130727",
+      "131423",
+      "133003",
+      "133026",
+      "133027",
+      "133886",
+      "133887",
+      "133888",
+      "134879",
+      "1337505010",
+      "1337505011",
+      "1337505012",
+      "1337505013",
+      "1337505014",
+      "1337505015",
+      "1337505016",
+      "1337505017",
+      "1337505021",
+      "1500302776",
+      "1500302779",
+      "1999002241"
+    ],
+    "Arctic": [
+      "133889",
+      "134880",
+      "1337505002",
+      "1337505003",
+      "1337505004",
+      "1337505005",
+      "1337505006",
+      "1337505007",
+      "1337505008",
+      "1337505009",
+      "1337505020"
+    ],
+    "Colony01": [
+      "1337505001",
+      "1337505019",
+      "1337505031"
+    ],
+    "Mod2": [
+      "1337505022",
+      "1337505023",
+      "1337505024",
+      "1337505025",
+      "1337505026",
+      "1337505027",
+      "1337505028",
+      "1337505029"
+    ],
+    "Moderate": [
+      "1337505000",
+      "1337505018",
+      "1337505030"
+    ]
+  },
+  "outcome": "applied",
+  "provenance": {
+    "133003": "data/config/export/main/asset/assets.xml",
+    "133026": "data/config/export/main/asset/assets.xml",
+    "133027": "data/config/export/main/asset/assets.xml",
+    "133886": "data/config/export/main/asset/assets.xml",
+    "1500302776": "data/config/export/main/asset/assets.xml",
+    "1500302779": "data/config/export/main/asset/assets.xml",
+    "1999002241": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {},
+  "relpath": "a-modified-ornaments-tab-mu",
+  "removed_entries": {},
+  "source_name": "A_Modified_Ornaments_Tab",
+  "version": "1.22"
+}

@@ -1,0 +1,17 @@
+{
+  "mod_id": "gas_works",
+  "source_name": "Gas Works",
+  "version": "1.1",
+  "regions": {
+    "Moderate": [
+      "601136110",
+      "601136111",
+      "601136120"
+    ]
+  },
+  "provenance": {
+    "601136110": "data/config/export/main/asset/assets.xml",
+    "601136111": "data/config/export/main/asset/assets.xml",
+    "601136120": "data/config/export/main/asset/assets.xml"
+  }
+}

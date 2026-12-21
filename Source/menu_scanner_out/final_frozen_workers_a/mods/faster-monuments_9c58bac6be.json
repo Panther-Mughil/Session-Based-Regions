@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "0ba457bdab7d02f4acd9dabfafebf256e0ffb8f5f621c75ff7d6151c2539a2e8",
+  "mod_id": "faster-monuments-rasid",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "faster-monuments",
+  "removed_entries": {},
+  "source_name": "Faster Monuments",
+  "version": "1.1.0"
+}

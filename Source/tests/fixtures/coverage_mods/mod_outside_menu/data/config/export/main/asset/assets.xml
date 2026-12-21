@@ -1,0 +1,8 @@
+<ModOps>
+    <!-- 25000350 is a vanilla ConstructionCategory that no region menu lists. -->
+    <ModOp Type="add" GUID="25000350" Path="/Values/ConstructionCategory/BuildingList">
+        <Item>
+            <Building>25000431</Building>
+        </Item>
+    </ModOp>
+</ModOps>

@@ -1,0 +1,21 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": null,
+  "mod_id": "Taludas_sharedproduct_honey",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_inactive_duplicate",
+  "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit the-wholesome-hacienda-overhaul-taludas/sharedproduct_honey_taludas",
+  "regions": {},
+  "relpath": "extended-enbesa-kurila/Taludas_sharedproduct_honey",
+  "removed_entries": {},
+  "source_name": "sharedproduct_honey (Taludas)",
+  "version": "1.1"
+}

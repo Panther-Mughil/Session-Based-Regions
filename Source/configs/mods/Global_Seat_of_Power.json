@@ -1,0 +1,22 @@
+{
+  "mod_id": "Global_Seat_of_Power",
+  "source_name": "global-seat-of-power",
+  "version": "1.12",
+  "regions": {
+    "Africa": [
+      "269602"
+    ],
+    "Arctic": [
+      "269602"
+    ],
+    "Colony01": [
+      "269602"
+    ],
+    "Mod2": [
+      "269602"
+    ]
+  },
+  "provenance": {
+    "269602": "data/config/export/main/asset/menu budowy.include.xml"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "label": "CONFIRMED; recomputed from final_frozen_workers_a output and final22 per_mod JSON; final22 is a fallible diagnostic baseline",
+  "answer_units": 2383,
+  "scanner_units": 2383,
+  "missing_scanner_files": 0,
+  "exact_units": 2010,
+  "different_units": 373,
+  "missing_records_by_field": {
+    "added": 12791,
+    "removed": 6011,
+    "moved": 6643,
+    "categories_attached": 191,
+    "categories_detached": 584
+  },
+  "extra_records_by_field": {
+    "added": 3161,
+    "removed": 3204,
+    "moved": 706,
+    "categories_attached": 218,
+    "categories_detached": 283
+  },
+  "unique_answer_added_region_guid_pairs": 10756,
+  "unique_answer_category_attached_region_guid_pairs": 898,
+  "unique_answer_addition_candidates_missing_from_combined": [
+    {
+      "kind": "regions",
+      "region": "Colony01",
+      "guid": "1404423041"
+    },
+    {
+      "kind": "regions",
+      "region": "Moderate",
+      "guid": "1500301336"
+    },
+    {
+      "kind": "regions",
+      "region": "Moderate",
+      "guid": "1500302341"
+    }
+  ],
+  "unique_answer_category_candidates_missing_from_combined": [],
+  "baseline_dispositions": [
+    {
+      "kind": "regions",
+      "region": "Colony01",
+      "guid": "1404423041",
+      "label": "CONFIRMED baseline attribution defect",
+      "evidence": "New World Cities replaces the only Colony01 selector anchor 500005 in category 500949 before Industrial Low Tier applies its generic AddNextSibling; targeted loader-order reproduction emits the leaf only in Moderate. See handoff for file:line citations and regression."
+    },
+    {
+      "kind": "regions",
+      "region": "Moderate",
+      "guid": "1500301336",
+      "label": "CONFIRMED baseline asset-type defect",
+      "evidence": "ProductionChain asset, not a construction-menu leaf; see handoff file:line citations."
+    },
+    {
+      "kind": "regions",
+      "region": "Moderate",
+      "guid": "1500302341",
+      "label": "CONFIRMED baseline conditional add/remove defect",
+      "evidence": "The same condition adds and later removes this menu entry; see handoff file:line citations."
+    }
+  ],
+  "source_output": "final_frozen_workers_a",
+  "deterministic_pair_output": "final_frozen_workers_b"
+}

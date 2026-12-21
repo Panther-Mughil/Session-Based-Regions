@@ -1,0 +1,111 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "b753aeece6cb700df9d9933d5bab6d27a7edc4838fa877ec1b4943217e0daefe",
+  "mod_id": "ame_frappelands_symetric_3558c09c",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//MapTemplate[../Standard/Name='moderate_archipel_ll_01' or ../Standard/Name='moderate_archipel_ll_02'][last()]/TemplateFilename",
+      "type": "replace",
+      "unit_id": "ame_frappelands_symetric_3558c09c"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//MapTemplate[../Standard/Name='moderate_archipel_lm_01' or ../Standard/Name='moderate_archipel_lm_02'][last()]/TemplateFilename",
+      "type": "replace",
+      "unit_id": "ame_frappelands_symetric_3558c09c"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//MapTemplate[../Standard/Name='moderate_archipel_ls_01' or ../Standard/Name='moderate_archipel_ls_02'][last()]/TemplateFilename",
+      "type": "replace",
+      "unit_id": "ame_frappelands_symetric_3558c09c"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//MapTemplate[../Standard/Name='moderate_archipel_ml_01' or ../Standard/Name='moderate_archipel_ml_02'][last()]/TemplateFilename",
+      "type": "replace",
+      "unit_id": "ame_frappelands_symetric_3558c09c"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//MapTemplate[../Standard/Name='moderate_archipel_mm_01' or ../Standard/Name='moderate_archipel_mm_02'][last()]/TemplateFilename",
+      "type": "replace",
+      "unit_id": "ame_frappelands_symetric_3558c09c"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//MapTemplate[../Standard/Name='moderate_archipel_ms_01' or ../Standard/Name='moderate_archipel_ms_02'][last()]/TemplateFilename",
+      "type": "replace",
+      "unit_id": "ame_frappelands_symetric_3558c09c"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//MapTemplate[../Standard/Name='moderate_archipel_sl_01' or ../Standard/Name='moderate_archipel_sl_02'][last()]/TemplateFilename",
+      "type": "replace",
+      "unit_id": "ame_frappelands_symetric_3558c09c"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//MapTemplate[../Standard/Name='moderate_archipel_sm_01' or ../Standard/Name='moderate_archipel_sm_02'][last()]/TemplateFilename",
+      "type": "replace",
+      "unit_id": "ame_frappelands_symetric_3558c09c"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//MapTemplate[../Standard/Name='moderate_archipel_ss_01' or ../Standard/Name='moderate_archipel_ss_02'][last()]/TemplateFilename",
+      "type": "replace",
+      "unit_id": "ame_frappelands_symetric_3558c09c"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "map-frappelands-symetric",
+  "removed_entries": {},
+  "source_name": "FrappeLands_Symetric",
+  "version": "1"
+}

@@ -1,0 +1,16 @@
+{
+  "mod_id": "bourse",
+  "source_name": "Bourse",
+  "version": "1.2",
+  "regions": {
+    "Colony01": [
+      "600038110"
+    ],
+    "Moderate": [
+      "600038110"
+    ]
+  },
+  "provenance": {
+    "600038110": "data/config/export/main/asset/assets.xml"
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "category_paths": {
+    "Colony01:2000010017": [
+      [
+        "25000194"
+      ],
+      [
+        "500138"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Colony01": {
+        "added": [
+          "2000010017"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [],
+  "content_hash": "99cff53ad1faefde0a4a030e4ad3cd023078bad8828834c4701ddad76bb3b23e",
+  "mod_id": "School New World",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "2000010017"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "School New World"
+    },
+    {
+      "affected_guids": [
+        "2000010017"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='101259']",
+      "type": "addnextsibling",
+      "unit_id": "School New World"
+    },
+    {
+      "affected_guids": [
+        "2000010017"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='101259']",
+      "type": "addnextsibling",
+      "unit_id": "School New World"
+    },
+    {
+      "affected_guids": [
+        "2000010018"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "School New World"
+    },
+    {
+      "affected_guids": [
+        "2000010019"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "School New World"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "2000010017": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Colony01": [
+      "2000010017"
+    ]
+  },
+  "relpath": "school-new-world",
+  "removed_entries": {},
+  "source_name": "School New World",
+  "version": "1.0"
+}

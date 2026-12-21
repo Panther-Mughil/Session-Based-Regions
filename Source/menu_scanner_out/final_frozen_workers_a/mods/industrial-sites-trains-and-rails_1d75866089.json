@@ -1,0 +1,772 @@
+{
+  "category_paths": {
+    "Moderate:2143505412": [
+      [
+        "25000190",
+        "2143505416"
+      ]
+    ],
+    "Moderate:2143505414": [
+      [
+        "25000190",
+        "2143505416"
+      ]
+    ],
+    "Moderate:2143505416": [],
+    "Moderate:2143505417": [
+      [
+        "25000190",
+        "2143505416"
+      ]
+    ],
+    "Moderate:2143505418": [
+      [
+        "25000190",
+        "2143505416"
+      ]
+    ],
+    "Moderate:2143505419": [
+      [
+        "25000190",
+        "2143505416"
+      ]
+    ],
+    "Moderate:2143505420": [
+      [
+        "25000190",
+        "2143505416"
+      ]
+    ],
+    "Moderate:2143505421": [
+      [
+        "25000190",
+        "2143505416"
+      ]
+    ],
+    "Moderate:2143505422": [
+      [
+        "25000190",
+        "2143505416"
+      ]
+    ],
+    "Moderate:2143505703": [
+      [
+        "25000191",
+        "1500010601"
+      ]
+    ],
+    "Moderate:2143505705": [
+      [
+        "25000191",
+        "1500010601"
+      ]
+    ],
+    "Moderate:2143505707": [
+      [
+        "25000191",
+        "1500010601"
+      ]
+    ],
+    "Moderate:2143505887": [
+      [
+        "25000192"
+      ],
+      [
+        "500945"
+      ]
+    ],
+    "Moderate:2143505888": [
+      [
+        "500447"
+      ]
+    ],
+    "Moderate:2143505889": [
+      [
+        "500447"
+      ]
+    ],
+    "Moderate:2143505890": [
+      [
+        "25000192"
+      ],
+      [
+        "500945"
+      ]
+    ],
+    "Moderate:2143505893": [
+      [
+        "25000192"
+      ],
+      [
+        "500945"
+      ]
+    ],
+    "Moderate:2143505894": [
+      [
+        "25000192"
+      ],
+      [
+        "500945"
+      ]
+    ],
+    "Moderate:2143505895": [
+      [
+        "25000192"
+      ],
+      [
+        "500945"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Moderate": {
+        "added": [
+          "2143505412",
+          "2143505414",
+          "2143505417",
+          "2143505418",
+          "2143505419",
+          "2143505420",
+          "2143505421",
+          "2143505422",
+          "2143505703",
+          "2143505705",
+          "2143505707",
+          "2143505887",
+          "2143505888",
+          "2143505889",
+          "2143505890",
+          "2143505893",
+          "2143505894",
+          "2143505895"
+        ],
+        "categories_attached": [
+          "2143505416"
+        ],
+        "categories_detached": [],
+        "moved": [
+          {
+            "guid": "137603",
+            "parents_added": [],
+            "parents_removed": [
+              "500447"
+            ]
+          },
+          {
+            "guid": "1010136",
+            "parents_added": [
+              "2143505416"
+            ],
+            "parents_removed": []
+          }
+        ],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [
+        "2143505703",
+        "2143505705",
+        "2143505707"
+      ],
+      "condition": "#jakob-modular-factories",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ConstructionCategory/BuildingList/Item[Building='1500010600']",
+      "type": "addnextsibling",
+      "unit_id": "industrial_site_trains_and_rails"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#jakob-modular-factories",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 3,
+      "path": "Values/Standard/InfoDescription",
+      "type": "replace",
+      "unit_id": "industrial_site_trains_and_rails"
+    },
+    {
+      "affected_guids": [
+        "2143505888"
+      ],
+      "condition": "!~/Values/ConstructionCategory/BuildingList/Item[Building='2143505711']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='137601']",
+      "type": "addprevsibling",
+      "unit_id": "industrial_site_trains_and_rails"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!~/Values/ConstructionCategory/BuildingList/Item[Building='2143505889']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='137603']",
+      "type": "remove",
+      "unit_id": "industrial_site_trains_and_rails"
+    },
+    {
+      "affected_guids": [
+        "2143505889"
+      ],
+      "condition": "!~/Values/ConstructionCategory/BuildingList/Item[Building='2143505889']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='137599']",
+      "type": "addnextsibling",
+      "unit_id": "industrial_site_trains_and_rails"
+    }
+  ],
+  "content_hash": "3de160d9e1d6ac09eebea3243177d3d7aff7111635005fb90e8968bbe02dd7cf",
+  "mod_id": "industrial_site_trains_and_rails",
+  "moved_entries": {
+    "Moderate": [
+      {
+        "guid": "137603",
+        "parents_added": [],
+        "parents_removed": [
+          "500447"
+        ]
+      },
+      {
+        "guid": "1010136",
+        "parents_added": [
+          "2143505416"
+        ],
+        "parents_removed": []
+      }
+    ]
+  },
+  "operations": [
+    {
+      "affected_guids": [
+        "2143505408"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/company.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "industrial_site_trains_and_rails"
+    },
+    {
+      "affected_guids": [
+        "2143505692"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/company.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "industrial_site_trains_and_rails"
+    },
+    {
+      "affected_guids": [
+        "2143505565"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ship.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "industrial_site_trains_and_rails"
+    },
+    {
+      "affected_guids": [
+        "2143505566"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ship.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "industrial_site_trains_and_rails"
+    },
+    {
+      "affected_guids": [
+        "2143505500"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/modules.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "industrial_site_trains_and_rails"
+    },
+    {
+      "affected_guids": [
+        "2143505509"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/modules.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "industrial_site_trains_and_rails"
+    },
+    {
+      "affected_guids": [
+        "2143505714",
+        "2143506122"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/modules.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "industrial_site_trains_and_rails"
+    },
+    {
+      "affected_guids": [
+        "2143505507"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/factories.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "industrial_site_trains_and_rails"
+    },
+    {
+      "affected_guids": [
+        "2143505564"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/factories.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "industrial_site_trains_and_rails"
+    },
+    {
+      "affected_guids": [
+        "2143505694",
+        "2143505700",
+        "2143505883",
+        "2143505884",
+        "2143505886",
+        "2143505891",
+        "2143506111"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/factories.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "industrial_site_trains_and_rails"
+    },
+    {
+      "affected_guids": [
+        "2143505711",
+        "2143505713"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/factories.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "industrial_site_trains_and_rails"
+    },
+    {
+      "affected_guids": [
+        "2143505703",
+        "2143505705",
+        "2143505707",
+        "2143505721"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/factories.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "industrial_site_trains_and_rails"
+    },
+    {
+      "affected_guids": [
+        "2143505703",
+        "2143505705",
+        "2143505707",
+        "2143505721"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/factories.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "industrial_site_trains_and_rails"
+    },
+    {
+      "affected_guids": [
+        "2143505557"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/products.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "industrial_site_trains_and_rails"
+    },
+    {
+      "affected_guids": [
+        "2143505553"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/products.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "industrial_site_trains_and_rails"
+    },
+    {
+      "affected_guids": [
+        "2143505892"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/products.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "industrial_site_trains_and_rails"
+    },
+    {
+      "affected_guids": [
+        "2143505504"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/pools.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "industrial_site_trains_and_rails"
+    },
+    {
+      "affected_guids": [
+        "2143505693"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/pools.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "industrial_site_trains_and_rails"
+    },
+    {
+      "affected_guids": [
+        "2143505896",
+        "2143506117",
+        "2143506118",
+        "2143506119",
+        "2143506120",
+        "2143506121"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/pools.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "industrial_site_trains_and_rails"
+    },
+    {
+      "affected_guids": [
+        "2143505925",
+        "2143505928"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/unlock.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "industrial_site_trains_and_rails"
+    },
+    {
+      "affected_guids": [
+        "2143505926",
+        "2143505927",
+        "2143506077",
+        "2143506078",
+        "2143506079",
+        "2143506080",
+        "2143506081",
+        "2143506082",
+        "2143506083",
+        "2143506084",
+        "2143506085"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/unlock.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "industrial_site_trains_and_rails"
+    },
+    {
+      "affected_guids": [
+        "2143505416"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ConstructionCategory/BuildingList/Item[Building='1010360'][last()]",
+      "type": "addnextsibling",
+      "unit_id": "industrial_site_trains_and_rails"
+    },
+    {
+      "affected_guids": [
+        "2143505501",
+        "2143505505",
+        "2143505508",
+        "2143505510",
+        "2143505511",
+        "2143505512",
+        "2143505559",
+        "2143505582"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "industrial_site_trains_and_rails"
+    },
+    {
+      "affected_guids": [
+        "1742100240",
+        "2100115090",
+        "2143505507",
+        "2143505564",
+        "2143505584",
+        "2143505694",
+        "2143505713",
+        "2143505886",
+        "2143505891"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "industrial_site_trains_and_rails"
+    },
+    {
+      "affected_guids": [
+        "2143505895"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ConstructionCategory/BuildingList/Item[Building='500029']",
+      "type": "addprevsibling",
+      "unit_id": "industrial_site_trains_and_rails"
+    },
+    {
+      "affected_guids": [
+        "2143505895"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ConstructionCategory/BuildingList/Item[Building='500012']",
+      "type": "addprevsibling",
+      "unit_id": "industrial_site_trains_and_rails"
+    },
+    {
+      "affected_guids": [
+        "2143505887",
+        "2143505890",
+        "2143505893",
+        "2143505894"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ConstructionCategory/BuildingList/Item[Building='500023']",
+      "type": "addnextsibling",
+      "unit_id": "industrial_site_trains_and_rails"
+    },
+    {
+      "affected_guids": [
+        "2143505887",
+        "2143505890",
+        "2143505893",
+        "2143505894"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ConstructionCategory/BuildingList/Item[Building='269756']",
+      "type": "addnextsibling",
+      "unit_id": "industrial_site_trains_and_rails"
+    },
+    {
+      "affected_guids": [
+        "2143505703",
+        "2143505705",
+        "2143505707"
+      ],
+      "condition": "#jakob-modular-factories",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ConstructionCategory/BuildingList/Item[Building='1500010600']",
+      "type": "addnextsibling",
+      "unit_id": "industrial_site_trains_and_rails"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#jakob-modular-factories",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 3,
+      "path": "Values/Standard/InfoDescription",
+      "type": "replace",
+      "unit_id": "industrial_site_trains_and_rails"
+    },
+    {
+      "affected_guids": [
+        "2143505695",
+        "2143505697",
+        "2143505698",
+        "2143505715",
+        "2143505717",
+        "2143506123",
+        "2143506124"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "industrial_site_trains_and_rails"
+    },
+    {
+      "affected_guids": [
+        "2143505700",
+        "2143505713",
+        "2143505886",
+        "2143505891",
+        "2143506125"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "industrial_site_trains_and_rails"
+    },
+    {
+      "affected_guids": [
+        "2143505888"
+      ],
+      "condition": "!~/Values/ConstructionCategory/BuildingList/Item[Building='2143505711']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='137601']",
+      "type": "addprevsibling",
+      "unit_id": "industrial_site_trains_and_rails"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!~/Values/ConstructionCategory/BuildingList/Item[Building='2143505889']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='137603']",
+      "type": "remove",
+      "unit_id": "industrial_site_trains_and_rails"
+    },
+    {
+      "affected_guids": [
+        "2143505889"
+      ],
+      "condition": "!~/Values/ConstructionCategory/BuildingList/Item[Building='2143505889']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='137599']",
+      "type": "addnextsibling",
+      "unit_id": "industrial_site_trains_and_rails"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "2143505422": "data/config/export/main/asset/assets.xml",
+    "2143505703": "data/config/export/main/asset/assets.xml",
+    "2143505705": "data/config/export/main/asset/assets.xml",
+    "2143505707": "data/config/export/main/asset/assets.xml",
+    "2143505887": "data/config/export/main/asset/assets.xml",
+    "2143505888": "data/config/export/main/asset/assets.xml",
+    "2143505889": "data/config/export/main/asset/assets.xml",
+    "2143505890": "data/config/export/main/asset/assets.xml",
+    "2143505893": "data/config/export/main/asset/assets.xml",
+    "2143505894": "data/config/export/main/asset/assets.xml",
+    "2143505895": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Moderate": [
+      "2143505412",
+      "2143505414",
+      "2143505416",
+      "2143505417",
+      "2143505418",
+      "2143505419",
+      "2143505420",
+      "2143505421",
+      "2143505422",
+      "2143505703",
+      "2143505705",
+      "2143505707",
+      "2143505887",
+      "2143505888",
+      "2143505889",
+      "2143505890",
+      "2143505893",
+      "2143505894",
+      "2143505895"
+    ]
+  },
+  "relpath": "industrial-sites-trains-and-rails",
+  "removed_entries": {},
+  "source_name": "Industrial Sites - Trains and Rails",
+  "version": "2.0.4"
+}

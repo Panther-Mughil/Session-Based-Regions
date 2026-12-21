@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "9c764fc25cd0c7057b8efc6785732c7420506f09542a3c84de8c10bd6442bfd3",
+  "mod_id": "shared_apple_orchard_kurila",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "orchard-rework-kurila/shared_apple_orchard_kurila",
+  "removed_entries": {},
+  "source_name": "Apple Orchard (Kurila)",
+  "version": "1.2.4"
+}

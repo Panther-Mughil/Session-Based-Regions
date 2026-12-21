@@ -1,0 +1,2264 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [
+        "1441290"
+      ],
+      "condition": "#NewHorizons",
+      "conditional": true,
+      "file": "data/config/export/main/asset/new-horizons.include.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets/Item[GUID='118734']",
+      "type": "addnextsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1441308"
+      ],
+      "condition": "#NewHorizons",
+      "conditional": true,
+      "file": "data/config/export/main/asset/new-horizons.include.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets/Item[GUID='101266']",
+      "type": "addnextsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewHorizons",
+      "conditional": true,
+      "file": "data/config/export/main/asset/new-horizons.include.xml",
+      "matches": 1,
+      "path": "/Values/FactoryUpgrade/AdditionalOutput/Item[Product='120044']",
+      "type": "addprevsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewHorizons",
+      "conditional": true,
+      "file": "data/config/export/main/asset/new-horizons.include.xml",
+      "matches": 1,
+      "path": "/Values/FactoryUpgrade/AdditionalOutput/Item[Product='112705']",
+      "type": "addprevsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewHorizons",
+      "conditional": true,
+      "file": "data/config/export/main/asset/new-horizons.include.xml",
+      "matches": 1,
+      "path": "/Values/FactoryUpgrade/AdditionalOutput",
+      "type": "add",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewHorizons",
+      "conditional": true,
+      "file": "data/config/export/main/asset/new-horizons.include.xml",
+      "matches": 1,
+      "path": "/Values/Item/Allocation",
+      "type": "replace",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1441014",
+        "1441015"
+      ],
+      "condition": "#NewHorizons",
+      "conditional": true,
+      "file": "data/config/export/main/asset/new-horizons.include.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets",
+      "type": "replace",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewHorizons",
+      "conditional": true,
+      "file": "data/config/export/main/asset/new-horizons.include.xml",
+      "matches": 1,
+      "path": "/Values/BuildingUpgrade",
+      "type": "replace",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewHorizons",
+      "conditional": true,
+      "file": "data/config/export/main/asset/new-horizons.include.xml",
+      "matches": 1,
+      "path": "/Values/PopulationUpgrade",
+      "type": "replace",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewHorizons",
+      "conditional": true,
+      "file": "data/config/export/main/asset/new-horizons.include.xml",
+      "matches": 1,
+      "path": "/Values/ResidenceUpgrade",
+      "type": "replace",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewHorizons",
+      "conditional": true,
+      "file": "data/config/export/main/asset/new-horizons.include.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "add",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1441207"
+      ],
+      "condition": "#NewHorizons",
+      "conditional": true,
+      "file": "data/config/export/main/asset/new-horizons.include.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewHorizons",
+      "conditional": true,
+      "file": "data/config/export/main/asset/new-horizons.include.xml",
+      "matches": 1,
+      "path": "/Values/FactoryUpgrade/AdditionalOutput",
+      "type": "add",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewHorizons",
+      "conditional": true,
+      "file": "data/config/export/main/asset/new-horizons.include.xml",
+      "matches": 1,
+      "path": "/Values/BuildingUpgrade/ReplacingWorkforce",
+      "type": "remove",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1441021",
+        "1441211"
+      ],
+      "condition": "#NewHorizons",
+      "conditional": true,
+      "file": "data/config/export/main/asset/new-horizons.include.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets/Item[GUID='1500301934']",
+      "type": "addnextsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1742004335"
+      ],
+      "condition": "#white_and_cold",
+      "conditional": true,
+      "file": "data/config/export/main/asset/whiteandcold.include.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets/Item[GUID='118734']",
+      "type": "addnextsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#white_and_cold",
+      "conditional": true,
+      "file": "data/config/export/main/asset/whiteandcold.include.xml",
+      "matches": 1,
+      "path": "/Values/FactoryUpgrade/AdditionalOutput/Item[Product='1010227']",
+      "type": "replace",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#white_and_cold",
+      "conditional": true,
+      "file": "data/config/export/main/asset/whiteandcold.include.xml",
+      "matches": 1,
+      "path": "/Values/Item/Allocation",
+      "type": "replace",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1742004526"
+      ],
+      "condition": "#white_and_cold",
+      "conditional": true,
+      "file": "data/config/export/main/asset/whiteandcold.include.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#white_and_cold",
+      "conditional": true,
+      "file": "data/config/export/main/asset/whiteandcold.include.xml",
+      "matches": 1,
+      "path": "/Values/FactoryUpgrade/AdditionalOutput",
+      "type": "add",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1999005285"
+      ],
+      "condition": "#RickyTaludas_OWHacienda",
+      "conditional": true,
+      "file": "data/config/export/main/asset/noblesse-oblige.include.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets/Item[GUID='100659']",
+      "type": "addnextsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1999005341"
+      ],
+      "condition": "#RickyTaludas_OWHacienda",
+      "conditional": true,
+      "file": "data/config/export/main/asset/noblesse-oblige.include.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets/Item[GUID='118734']",
+      "type": "addnextsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#RickyTaludas_OWHacienda",
+      "conditional": true,
+      "file": "data/config/export/main/asset/noblesse-oblige.include.xml",
+      "matches": 1,
+      "path": "/Values/FactoryUpgrade/AdditionalOutput/Item[Product='1010215']",
+      "type": "replace",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1999005200"
+      ],
+      "condition": "#RickyTaludas_OWHacienda",
+      "conditional": true,
+      "file": "data/config/export/main/asset/noblesse-oblige.include.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets/Item[GUID='1900000072']",
+      "type": "addnextsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1900000076"
+      ],
+      "condition": "#RickyTaludas_OWHacienda",
+      "conditional": true,
+      "file": "data/config/export/main/asset/noblesse-oblige.include.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets/Item[GUID='100654']",
+      "type": "replace",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1900000078"
+      ],
+      "condition": "#RickyTaludas_OWHacienda",
+      "conditional": true,
+      "file": "data/config/export/main/asset/noblesse-oblige.include.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets/Item[GUID='190762']",
+      "type": "addnextsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#RickyTaludas_OWHacienda",
+      "conditional": true,
+      "file": "data/config/export/main/asset/noblesse-oblige.include.xml",
+      "matches": 1,
+      "path": "/Values/Item/Allocation",
+      "type": "replace",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1900000078"
+      ],
+      "condition": "#RickyTaludas_OWHacienda",
+      "conditional": true,
+      "file": "data/config/export/main/asset/noblesse-oblige.include.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets/Item[GUID='1010347']",
+      "type": "addprevsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1999005346"
+      ],
+      "condition": "#RickyTaludas_OWHacienda",
+      "conditional": true,
+      "file": "data/config/export/main/asset/noblesse-oblige.include.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#RickyTaludas_OWHacienda",
+      "conditional": true,
+      "file": "data/config/export/main/asset/noblesse-oblige.include.xml",
+      "matches": 1,
+      "path": "/Values/PopulationUpgrade",
+      "type": "replace",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#RickyTaludas_OWHacienda",
+      "conditional": true,
+      "file": "data/config/export/main/asset/noblesse-oblige.include.xml",
+      "matches": 1,
+      "path": "/Values/FactoryUpgrade",
+      "type": "replace",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1999010435"
+      ],
+      "condition": "#RickyTaludas_OWHacienda",
+      "conditional": true,
+      "file": "data/config/export/main/asset/noblesse-oblige.include.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets/Item[GUID='1010361']",
+      "type": "addnextsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1900000078"
+      ],
+      "condition": "#RickyTaludas_OWHacienda",
+      "conditional": true,
+      "file": "data/config/export/main/asset/noblesse-oblige.include.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets/Item[GUID='190762']",
+      "type": "addnextsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#RickyTaludas_OWHacienda",
+      "conditional": true,
+      "file": "data/config/export/main/asset/noblesse-oblige.include.xml",
+      "matches": 1,
+      "path": "/Values/PopulationUpgrade/InputBenefitModifier",
+      "type": "add",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1555000095"
+      ],
+      "condition": "#Drakkam-new-population-Merchants",
+      "conditional": true,
+      "file": "data/config/export/main/asset/merchants.include.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Drakkam-new-population-Merchants",
+      "conditional": true,
+      "file": "data/config/export/main/asset/merchants.include.xml",
+      "matches": 1,
+      "path": "/Values/FactoryUpgrade/AdditionalOutput/Item[Product='5388']",
+      "type": "addnextsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1555000276"
+      ],
+      "condition": "#Drakkam-new-population-Merchants",
+      "conditional": true,
+      "file": "data/config/export/main/asset/merchants.include.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Drakkam-new-population-Merchants",
+      "conditional": true,
+      "file": "data/config/export/main/asset/merchants.include.xml",
+      "matches": 1,
+      "path": "/Values/FactoryUpgrade/AdditionalOutput/Item[Product='120037']",
+      "type": "addnextsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1555000134"
+      ],
+      "condition": "#Drakkam-new-population-Merchants",
+      "conditional": true,
+      "file": "data/config/export/main/asset/merchants.include.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#production_works_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/production-works.include.xml",
+      "matches": 1,
+      "path": "/Values/FactoryUpgrade/AdditionalOutput",
+      "type": "add",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#production_works_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/production-works.include.xml",
+      "matches": 1,
+      "path": "/Values/FactoryUpgrade/AdditionalOutput",
+      "type": "add",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1500301029"
+      ],
+      "condition": "#production_works_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/production-works.include.xml",
+      "matches": 2,
+      "path": "/Values/ItemEffect/EffectTargets",
+      "type": "merge",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1500302264"
+      ],
+      "condition": "#production_works_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/production-works.include.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets/Item[1]",
+      "type": "addprevsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#production_works_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/production-works.include.xml",
+      "matches": 1,
+      "path": "/Values/FactoryUpgrade/AdditionalOutput/Item[1]",
+      "type": "addprevsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#production_works_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/production-works.include.xml",
+      "matches": 1,
+      "path": "/Values/FactoryUpgrade",
+      "type": "add",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1999002310"
+      ],
+      "condition": "#Taludas_TheWholesomeHaciendaHaul",
+      "conditional": true,
+      "file": "data/config/export/main/asset/taludas.include.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Taludas_BurritoBoom !#production_works_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/taludas.include.xml",
+      "matches": 1,
+      "path": "/Values/FactoryUpgrade/AdditionalOutput/Item[1]",
+      "type": "addnextsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Taludas_BurritoBoom",
+      "conditional": true,
+      "file": "data/config/export/main/asset/taludas.include.xml",
+      "matches": 1,
+      "path": "/Values/FactoryUpgrade/AdditionalOutput/Item[Product='25506']",
+      "type": "replace",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#arctic_fish_smokery_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/rest.include.xml",
+      "matches": 1,
+      "path": "/Values/FactoryUpgrade/AdditionalOutput/Item[Product='112705']",
+      "type": "replace",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1500301029"
+      ],
+      "condition": "#Spice_ArcticVariableResources",
+      "conditional": true,
+      "file": "data/config/export/main/asset/rest.include.xml",
+      "matches": 2,
+      "path": "/Values/ItemEffect/EffectTargets",
+      "type": "merge",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#City_Cobbler_aw",
+      "conditional": true,
+      "file": "data/config/export/main/asset/rest.include.xml",
+      "matches": 1,
+      "path": "/Values/FactoryUpgrade/AdditionalOutput/Item[Product='114428']",
+      "type": "addnextsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#City_Cobbler_aw",
+      "conditional": true,
+      "file": "data/config/export/main/asset/rest.include.xml",
+      "matches": 1,
+      "path": "/Values/FactoryUpgrade/AdditionalOutput/Item[Product='112696']",
+      "type": "addprevsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "2122390045"
+      ],
+      "condition": "#City_Cobbler_aw",
+      "conditional": true,
+      "file": "data/config/export/main/asset/rest.include.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Taludas_sharedproduct_wine",
+      "conditional": true,
+      "file": "data/config/export/main/asset/rest.include.xml",
+      "matches": 1,
+      "path": "/Values/FactoryUpgrade/AdditionalOutput/Item[1]",
+      "type": "addprevsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "2100115090"
+      ],
+      "condition": "#shared-sulfur-production-lion053",
+      "conditional": true,
+      "file": "data/config/export/main/asset/rest.include.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1742100407"
+      ],
+      "condition": "@1742100433",
+      "conditional": true,
+      "file": "data/config/export/main/asset/rest.include.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1742200032"
+      ],
+      "condition": "#shared_goods_gunpowder",
+      "conditional": true,
+      "file": "data/config/export/main/asset/rest.include.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1900000087"
+      ],
+      "condition": "#open_pit_mines !/Values/ItemEffect/EffectTargets/Item[GUID='1900000087']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/rest.include.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets/Item[GUID='190882']",
+      "type": "addnextsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1900000087"
+      ],
+      "condition": "#shared_coal_works_kurila !/Values/ItemEffect/EffectTargets/Item[GUID='1900000087']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/rest.include.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets/Item[GUID='190882']",
+      "type": "addnextsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1999002211",
+      "conditional": true,
+      "file": "data/config/export/main/asset/rest.include.xml",
+      "matches": 1,
+      "path": "/Values/Item/Allocation",
+      "type": "replace",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1900000085"
+      ],
+      "condition": "@1999002211",
+      "conditional": true,
+      "file": "data/config/export/main/asset/rest.include.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets/Item[GUID='190778']",
+      "type": "replace",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1999002211",
+      "conditional": true,
+      "file": "data/config/export/main/asset/rest.include.xml",
+      "matches": 1,
+      "path": "/Values/CultureUpgrade",
+      "type": "replace",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1999002211",
+      "conditional": true,
+      "file": "data/config/export/main/asset/rest.include.xml",
+      "matches": 1,
+      "path": "/Values/FactoryUpgrade",
+      "type": "add",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1500011150"
+      ],
+      "condition": "@1500010127",
+      "conditional": true,
+      "file": "data/config/export/main/asset/rest.include.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets/Item[GUID='118734']",
+      "type": "addnextsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500010127",
+      "conditional": true,
+      "file": "data/config/export/main/asset/rest.include.xml",
+      "matches": 1,
+      "path": "/Values/FactoryUpgrade/AdditionalOutput/Item[Product='1010247']",
+      "type": "replace",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500010102",
+      "conditional": true,
+      "file": "data/config/export/main/asset/rest.include.xml",
+      "matches": 1,
+      "path": "/Values/FactoryUpgrade/AdditionalOutput/Item[1]",
+      "type": "addprevsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1404420030 #TaludasKurilaLordys_TrueJamExperience !#OrchardRework",
+      "conditional": true,
+      "file": "data/config/export/main/asset/rest.include.xml",
+      "matches": 1,
+      "path": "/Values/FactoryUpgrade/AdditionalOutput/Item[1]",
+      "type": "addprevsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1404420030 #OrchardRework",
+      "conditional": true,
+      "file": "data/config/export/main/asset/rest.include.xml",
+      "matches": 1,
+      "path": "/Values/FactoryUpgrade/AdditionalOutput/Item[1]",
+      "type": "addprevsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1404420046"
+      ],
+      "condition": "@1404420046",
+      "conditional": true,
+      "file": "data/config/export/main/asset/rest.include.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets/Item[1]",
+      "type": "addprevsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1404420046",
+      "conditional": true,
+      "file": "data/config/export/main/asset/rest.include.xml",
+      "matches": 1,
+      "path": "/Values/FactoryUpgrade/AdditionalOutput/Item[1]",
+      "type": "addprevsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1555000109 @1440201",
+      "conditional": true,
+      "file": "data/config/export/main/asset/rest.include.xml",
+      "matches": 1,
+      "path": "/Values/FactoryUpgrade/AdditionalOutput/Item[Product='1440201']",
+      "type": "remove",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1555000109",
+      "conditional": true,
+      "file": "data/config/export/main/asset/rest.include.xml",
+      "matches": 1,
+      "path": "/Values/FactoryUpgrade/AdditionalOutput",
+      "type": "add",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500301148",
+      "conditional": true,
+      "file": "data/config/export/main/asset/rest.include.xml",
+      "matches": 1,
+      "path": "/Values/FactoryUpgrade/AdditionalOutput",
+      "type": "add",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1999002300",
+      "conditional": true,
+      "file": "data/config/export/main/asset/rest.include.xml",
+      "matches": 1,
+      "path": "/Values/FactoryUpgrade/AdditionalOutput",
+      "type": "add",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1900000074"
+      ],
+      "condition": "@1999002300",
+      "conditional": true,
+      "file": "data/config/export/main/asset/rest.include.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets/Item[1]",
+      "type": "addprevsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1900000070"
+      ],
+      "condition": "#khobs_land_oil_depot",
+      "conditional": true,
+      "file": "data/config/export/main/asset/rest.include.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1337473011"
+      ],
+      "condition": "#Huge Oil Depot",
+      "conditional": true,
+      "file": "data/config/export/main/asset/rest.include.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1900000001"
+      ],
+      "condition": "#Arctic_Perfect_Ending_At_Beginning",
+      "conditional": true,
+      "file": "data/config/export/main/asset/compatibility.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    }
+  ],
+  "content_hash": "3d907cfccbab77515b36811e7a6457a2d72ad4ad3c9f8089254583e857c5d3b8",
+  "mod_id": "the_legendary_specialists_and_items_pack",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "190882",
+        "1900000003"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1900000005"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1900000007"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1900000009"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1900000011"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1900000013"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1900000015"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1010303",
+        "1500301946",
+        "1742200025",
+        "1900000017"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "134622",
+        "1900000019"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1500011904",
+        "1900000021"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "100659",
+        "1900000023"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "118734",
+        "1010325",
+        "1900000025"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "101266",
+        "1500301021",
+        "1900000027"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "101271",
+        "1500200673",
+        "1900000029"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1900000031",
+        "1900000041",
+        "1900000091",
+        "1900000092"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "101271",
+        "1900000033",
+        "1900000042"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1900000035",
+        "1999003463"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "116029",
+        "1900000037"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "116029",
+        "1900000039"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1900000043",
+        "1900000071"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "114445",
+        "118736",
+        "1900000045"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "5659",
+        "118735",
+        "1500300076",
+        "1900000047"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "133496",
+        "1500301925",
+        "1900000049",
+        "1900000072"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "100654",
+        "1500301921",
+        "1500301922",
+        "1500301927",
+        "1500301956",
+        "1900000051",
+        "1900000075"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "190762",
+        "190777",
+        "1900000053"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "6629",
+        "1900000055"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1742200018",
+        "1900000057"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1900000059",
+        "1900000069"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "114450",
+        "1500301922",
+        "1500301927",
+        "1900000061"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1900000063"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "112091",
+        "112652",
+        "1900000065"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1500301925",
+        "1500301934",
+        "1500301959",
+        "1900000067"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1010347",
+        "1900000079"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "118733",
+        "1900000081"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "190778",
+        "1900000083"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "190762",
+        "1010361",
+        "1900000088"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1900000000"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1900000002"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1900000073"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1900000090"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1441290"
+      ],
+      "condition": "#NewHorizons",
+      "conditional": true,
+      "file": "data/config/export/main/asset/new-horizons.include.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets/Item[GUID='118734']",
+      "type": "addnextsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1441308"
+      ],
+      "condition": "#NewHorizons",
+      "conditional": true,
+      "file": "data/config/export/main/asset/new-horizons.include.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets/Item[GUID='101266']",
+      "type": "addnextsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewHorizons",
+      "conditional": true,
+      "file": "data/config/export/main/asset/new-horizons.include.xml",
+      "matches": 1,
+      "path": "/Values/FactoryUpgrade/AdditionalOutput/Item[Product='120044']",
+      "type": "addprevsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewHorizons",
+      "conditional": true,
+      "file": "data/config/export/main/asset/new-horizons.include.xml",
+      "matches": 1,
+      "path": "/Values/FactoryUpgrade/AdditionalOutput/Item[Product='112705']",
+      "type": "addprevsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewHorizons",
+      "conditional": true,
+      "file": "data/config/export/main/asset/new-horizons.include.xml",
+      "matches": 1,
+      "path": "/Values/FactoryUpgrade/AdditionalOutput",
+      "type": "add",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewHorizons",
+      "conditional": true,
+      "file": "data/config/export/main/asset/new-horizons.include.xml",
+      "matches": 1,
+      "path": "/Values/Item/Allocation",
+      "type": "replace",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1441014",
+        "1441015"
+      ],
+      "condition": "#NewHorizons",
+      "conditional": true,
+      "file": "data/config/export/main/asset/new-horizons.include.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets",
+      "type": "replace",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewHorizons",
+      "conditional": true,
+      "file": "data/config/export/main/asset/new-horizons.include.xml",
+      "matches": 1,
+      "path": "/Values/BuildingUpgrade",
+      "type": "replace",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewHorizons",
+      "conditional": true,
+      "file": "data/config/export/main/asset/new-horizons.include.xml",
+      "matches": 1,
+      "path": "/Values/PopulationUpgrade",
+      "type": "replace",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewHorizons",
+      "conditional": true,
+      "file": "data/config/export/main/asset/new-horizons.include.xml",
+      "matches": 1,
+      "path": "/Values/ResidenceUpgrade",
+      "type": "replace",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewHorizons",
+      "conditional": true,
+      "file": "data/config/export/main/asset/new-horizons.include.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "add",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1441207"
+      ],
+      "condition": "#NewHorizons",
+      "conditional": true,
+      "file": "data/config/export/main/asset/new-horizons.include.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewHorizons",
+      "conditional": true,
+      "file": "data/config/export/main/asset/new-horizons.include.xml",
+      "matches": 1,
+      "path": "/Values/FactoryUpgrade/AdditionalOutput",
+      "type": "add",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#NewHorizons",
+      "conditional": true,
+      "file": "data/config/export/main/asset/new-horizons.include.xml",
+      "matches": 1,
+      "path": "/Values/BuildingUpgrade/ReplacingWorkforce",
+      "type": "remove",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1441021",
+        "1441211"
+      ],
+      "condition": "#NewHorizons",
+      "conditional": true,
+      "file": "data/config/export/main/asset/new-horizons.include.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets/Item[GUID='1500301934']",
+      "type": "addnextsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1742004335"
+      ],
+      "condition": "#white_and_cold",
+      "conditional": true,
+      "file": "data/config/export/main/asset/whiteandcold.include.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets/Item[GUID='118734']",
+      "type": "addnextsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#white_and_cold",
+      "conditional": true,
+      "file": "data/config/export/main/asset/whiteandcold.include.xml",
+      "matches": 1,
+      "path": "/Values/FactoryUpgrade/AdditionalOutput/Item[Product='1010227']",
+      "type": "replace",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#white_and_cold",
+      "conditional": true,
+      "file": "data/config/export/main/asset/whiteandcold.include.xml",
+      "matches": 1,
+      "path": "/Values/Item/Allocation",
+      "type": "replace",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1742004526"
+      ],
+      "condition": "#white_and_cold",
+      "conditional": true,
+      "file": "data/config/export/main/asset/whiteandcold.include.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#white_and_cold",
+      "conditional": true,
+      "file": "data/config/export/main/asset/whiteandcold.include.xml",
+      "matches": 1,
+      "path": "/Values/FactoryUpgrade/AdditionalOutput",
+      "type": "add",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1999005285"
+      ],
+      "condition": "#RickyTaludas_OWHacienda",
+      "conditional": true,
+      "file": "data/config/export/main/asset/noblesse-oblige.include.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets/Item[GUID='100659']",
+      "type": "addnextsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1999005341"
+      ],
+      "condition": "#RickyTaludas_OWHacienda",
+      "conditional": true,
+      "file": "data/config/export/main/asset/noblesse-oblige.include.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets/Item[GUID='118734']",
+      "type": "addnextsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#RickyTaludas_OWHacienda",
+      "conditional": true,
+      "file": "data/config/export/main/asset/noblesse-oblige.include.xml",
+      "matches": 1,
+      "path": "/Values/FactoryUpgrade/AdditionalOutput/Item[Product='1010215']",
+      "type": "replace",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1999005200"
+      ],
+      "condition": "#RickyTaludas_OWHacienda",
+      "conditional": true,
+      "file": "data/config/export/main/asset/noblesse-oblige.include.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets/Item[GUID='1900000072']",
+      "type": "addnextsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1900000076"
+      ],
+      "condition": "#RickyTaludas_OWHacienda",
+      "conditional": true,
+      "file": "data/config/export/main/asset/noblesse-oblige.include.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets/Item[GUID='100654']",
+      "type": "replace",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1900000078"
+      ],
+      "condition": "#RickyTaludas_OWHacienda",
+      "conditional": true,
+      "file": "data/config/export/main/asset/noblesse-oblige.include.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets/Item[GUID='190762']",
+      "type": "addnextsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#RickyTaludas_OWHacienda",
+      "conditional": true,
+      "file": "data/config/export/main/asset/noblesse-oblige.include.xml",
+      "matches": 1,
+      "path": "/Values/Item/Allocation",
+      "type": "replace",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1900000078"
+      ],
+      "condition": "#RickyTaludas_OWHacienda",
+      "conditional": true,
+      "file": "data/config/export/main/asset/noblesse-oblige.include.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets/Item[GUID='1010347']",
+      "type": "addprevsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1999005346"
+      ],
+      "condition": "#RickyTaludas_OWHacienda",
+      "conditional": true,
+      "file": "data/config/export/main/asset/noblesse-oblige.include.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#RickyTaludas_OWHacienda",
+      "conditional": true,
+      "file": "data/config/export/main/asset/noblesse-oblige.include.xml",
+      "matches": 1,
+      "path": "/Values/PopulationUpgrade",
+      "type": "replace",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#RickyTaludas_OWHacienda",
+      "conditional": true,
+      "file": "data/config/export/main/asset/noblesse-oblige.include.xml",
+      "matches": 1,
+      "path": "/Values/FactoryUpgrade",
+      "type": "replace",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1999010435"
+      ],
+      "condition": "#RickyTaludas_OWHacienda",
+      "conditional": true,
+      "file": "data/config/export/main/asset/noblesse-oblige.include.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets/Item[GUID='1010361']",
+      "type": "addnextsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1900000078"
+      ],
+      "condition": "#RickyTaludas_OWHacienda",
+      "conditional": true,
+      "file": "data/config/export/main/asset/noblesse-oblige.include.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets/Item[GUID='190762']",
+      "type": "addnextsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#RickyTaludas_OWHacienda",
+      "conditional": true,
+      "file": "data/config/export/main/asset/noblesse-oblige.include.xml",
+      "matches": 1,
+      "path": "/Values/PopulationUpgrade/InputBenefitModifier",
+      "type": "add",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1555000095"
+      ],
+      "condition": "#Drakkam-new-population-Merchants",
+      "conditional": true,
+      "file": "data/config/export/main/asset/merchants.include.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Drakkam-new-population-Merchants",
+      "conditional": true,
+      "file": "data/config/export/main/asset/merchants.include.xml",
+      "matches": 1,
+      "path": "/Values/FactoryUpgrade/AdditionalOutput/Item[Product='5388']",
+      "type": "addnextsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1555000276"
+      ],
+      "condition": "#Drakkam-new-population-Merchants",
+      "conditional": true,
+      "file": "data/config/export/main/asset/merchants.include.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Drakkam-new-population-Merchants",
+      "conditional": true,
+      "file": "data/config/export/main/asset/merchants.include.xml",
+      "matches": 1,
+      "path": "/Values/FactoryUpgrade/AdditionalOutput/Item[Product='120037']",
+      "type": "addnextsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1555000134"
+      ],
+      "condition": "#Drakkam-new-population-Merchants",
+      "conditional": true,
+      "file": "data/config/export/main/asset/merchants.include.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#production_works_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/production-works.include.xml",
+      "matches": 1,
+      "path": "/Values/FactoryUpgrade/AdditionalOutput",
+      "type": "add",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#production_works_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/production-works.include.xml",
+      "matches": 1,
+      "path": "/Values/FactoryUpgrade/AdditionalOutput",
+      "type": "add",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1500301029"
+      ],
+      "condition": "#production_works_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/production-works.include.xml",
+      "matches": 2,
+      "path": "/Values/ItemEffect/EffectTargets",
+      "type": "merge",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1500302264"
+      ],
+      "condition": "#production_works_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/production-works.include.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets/Item[1]",
+      "type": "addprevsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#production_works_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/production-works.include.xml",
+      "matches": 1,
+      "path": "/Values/FactoryUpgrade/AdditionalOutput/Item[1]",
+      "type": "addprevsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#production_works_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/production-works.include.xml",
+      "matches": 1,
+      "path": "/Values/FactoryUpgrade",
+      "type": "add",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1999002310"
+      ],
+      "condition": "#Taludas_TheWholesomeHaciendaHaul",
+      "conditional": true,
+      "file": "data/config/export/main/asset/taludas.include.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Taludas_BurritoBoom !#production_works_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/taludas.include.xml",
+      "matches": 1,
+      "path": "/Values/FactoryUpgrade/AdditionalOutput/Item[1]",
+      "type": "addnextsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Taludas_BurritoBoom",
+      "conditional": true,
+      "file": "data/config/export/main/asset/taludas.include.xml",
+      "matches": 1,
+      "path": "/Values/FactoryUpgrade/AdditionalOutput/Item[Product='25506']",
+      "type": "replace",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#arctic_fish_smokery_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/rest.include.xml",
+      "matches": 1,
+      "path": "/Values/FactoryUpgrade/AdditionalOutput/Item[Product='112705']",
+      "type": "replace",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1500301029"
+      ],
+      "condition": "#Spice_ArcticVariableResources",
+      "conditional": true,
+      "file": "data/config/export/main/asset/rest.include.xml",
+      "matches": 2,
+      "path": "/Values/ItemEffect/EffectTargets",
+      "type": "merge",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#City_Cobbler_aw",
+      "conditional": true,
+      "file": "data/config/export/main/asset/rest.include.xml",
+      "matches": 1,
+      "path": "/Values/FactoryUpgrade/AdditionalOutput/Item[Product='114428']",
+      "type": "addnextsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#City_Cobbler_aw",
+      "conditional": true,
+      "file": "data/config/export/main/asset/rest.include.xml",
+      "matches": 1,
+      "path": "/Values/FactoryUpgrade/AdditionalOutput/Item[Product='112696']",
+      "type": "addprevsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "2122390045"
+      ],
+      "condition": "#City_Cobbler_aw",
+      "conditional": true,
+      "file": "data/config/export/main/asset/rest.include.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Taludas_sharedproduct_wine",
+      "conditional": true,
+      "file": "data/config/export/main/asset/rest.include.xml",
+      "matches": 1,
+      "path": "/Values/FactoryUpgrade/AdditionalOutput/Item[1]",
+      "type": "addprevsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "2100115090"
+      ],
+      "condition": "#shared-sulfur-production-lion053",
+      "conditional": true,
+      "file": "data/config/export/main/asset/rest.include.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1742100407"
+      ],
+      "condition": "@1742100433",
+      "conditional": true,
+      "file": "data/config/export/main/asset/rest.include.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1742200032"
+      ],
+      "condition": "#shared_goods_gunpowder",
+      "conditional": true,
+      "file": "data/config/export/main/asset/rest.include.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1900000087"
+      ],
+      "condition": "#open_pit_mines !/Values/ItemEffect/EffectTargets/Item[GUID='1900000087']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/rest.include.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets/Item[GUID='190882']",
+      "type": "addnextsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1900000087"
+      ],
+      "condition": "#shared_coal_works_kurila !/Values/ItemEffect/EffectTargets/Item[GUID='1900000087']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/rest.include.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets/Item[GUID='190882']",
+      "type": "addnextsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1999002211",
+      "conditional": true,
+      "file": "data/config/export/main/asset/rest.include.xml",
+      "matches": 1,
+      "path": "/Values/Item/Allocation",
+      "type": "replace",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1900000085"
+      ],
+      "condition": "@1999002211",
+      "conditional": true,
+      "file": "data/config/export/main/asset/rest.include.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets/Item[GUID='190778']",
+      "type": "replace",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1999002211",
+      "conditional": true,
+      "file": "data/config/export/main/asset/rest.include.xml",
+      "matches": 1,
+      "path": "/Values/CultureUpgrade",
+      "type": "replace",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1999002211",
+      "conditional": true,
+      "file": "data/config/export/main/asset/rest.include.xml",
+      "matches": 1,
+      "path": "/Values/FactoryUpgrade",
+      "type": "add",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1500011150"
+      ],
+      "condition": "@1500010127",
+      "conditional": true,
+      "file": "data/config/export/main/asset/rest.include.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets/Item[GUID='118734']",
+      "type": "addnextsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500010127",
+      "conditional": true,
+      "file": "data/config/export/main/asset/rest.include.xml",
+      "matches": 1,
+      "path": "/Values/FactoryUpgrade/AdditionalOutput/Item[Product='1010247']",
+      "type": "replace",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500010102",
+      "conditional": true,
+      "file": "data/config/export/main/asset/rest.include.xml",
+      "matches": 1,
+      "path": "/Values/FactoryUpgrade/AdditionalOutput/Item[1]",
+      "type": "addprevsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1404420030 #TaludasKurilaLordys_TrueJamExperience !#OrchardRework",
+      "conditional": true,
+      "file": "data/config/export/main/asset/rest.include.xml",
+      "matches": 1,
+      "path": "/Values/FactoryUpgrade/AdditionalOutput/Item[1]",
+      "type": "addprevsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1404420030 #OrchardRework",
+      "conditional": true,
+      "file": "data/config/export/main/asset/rest.include.xml",
+      "matches": 1,
+      "path": "/Values/FactoryUpgrade/AdditionalOutput/Item[1]",
+      "type": "addprevsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1404420046"
+      ],
+      "condition": "@1404420046",
+      "conditional": true,
+      "file": "data/config/export/main/asset/rest.include.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets/Item[1]",
+      "type": "addprevsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1404420046",
+      "conditional": true,
+      "file": "data/config/export/main/asset/rest.include.xml",
+      "matches": 1,
+      "path": "/Values/FactoryUpgrade/AdditionalOutput/Item[1]",
+      "type": "addprevsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1555000109 @1440201",
+      "conditional": true,
+      "file": "data/config/export/main/asset/rest.include.xml",
+      "matches": 1,
+      "path": "/Values/FactoryUpgrade/AdditionalOutput/Item[Product='1440201']",
+      "type": "remove",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1555000109",
+      "conditional": true,
+      "file": "data/config/export/main/asset/rest.include.xml",
+      "matches": 1,
+      "path": "/Values/FactoryUpgrade/AdditionalOutput",
+      "type": "add",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500301148",
+      "conditional": true,
+      "file": "data/config/export/main/asset/rest.include.xml",
+      "matches": 1,
+      "path": "/Values/FactoryUpgrade/AdditionalOutput",
+      "type": "add",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1999002300",
+      "conditional": true,
+      "file": "data/config/export/main/asset/rest.include.xml",
+      "matches": 1,
+      "path": "/Values/FactoryUpgrade/AdditionalOutput",
+      "type": "add",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1900000074"
+      ],
+      "condition": "@1999002300",
+      "conditional": true,
+      "file": "data/config/export/main/asset/rest.include.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets/Item[1]",
+      "type": "addprevsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1900000070"
+      ],
+      "condition": "#khobs_land_oil_depot",
+      "conditional": true,
+      "file": "data/config/export/main/asset/rest.include.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1337473011"
+      ],
+      "condition": "#Huge Oil Depot",
+      "conditional": true,
+      "file": "data/config/export/main/asset/rest.include.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    },
+    {
+      "affected_guids": [
+        "1900000001"
+      ],
+      "condition": "#Arctic_Perfect_Ending_At_Beginning",
+      "conditional": true,
+      "file": "data/config/export/main/asset/compatibility.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "the_legendary_specialists_and_items_pack"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "the-legendary-specialists-and-items-pack",
+  "removed_entries": {},
+  "source_name": "The legendary specialists & items pack",
+  "version": "1.2.8"
+}

@@ -1,0 +1,42 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [],
+      "condition": "#jakob_new_world_cities",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values",
+      "type": "add",
+      "unit_id": "Taludas_BurritoBoom"
+    }
+  ],
+  "content_hash": "7304be12d3e09ddaa6d5c1cb87a07262996a3c64c28bbfafac77199356981e53",
+  "mod_id": "Taludas_BurritoBoom",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [],
+      "condition": "#jakob_new_world_cities",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values",
+      "type": "add",
+      "unit_id": "Taludas_BurritoBoom"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "burrito-boom-taludas",
+  "removed_entries": {},
+  "source_name": "Burrito Boom (Taludas)",
+  "version": "2.1.0"
+}

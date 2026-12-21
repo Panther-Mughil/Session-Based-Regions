@@ -1,0 +1,33 @@
+{
+  "mod_id": "Taludas_VanillaRiverSlotBuildingsNW",
+  "source_name": "Taludas' Collection - Vanilla Riverslot Buildings NW",
+  "version": "1.2.2",
+  "regions": {
+    "Colony01": [
+      "1999002376",
+      "1999002385",
+      "1999002386",
+      "1999002393",
+      "1999002394",
+      "1999003201",
+      "1999003202",
+      "1999003214",
+      "1999003215",
+      "1999003224",
+      "1999003233"
+    ]
+  },
+  "provenance": {
+    "1999002376": "data/config/export/main/asset/assets.xml",
+    "1999002385": "data/config/export/main/asset/assets.xml",
+    "1999002386": "data/config/export/main/asset/assets.xml",
+    "1999002393": "data/config/export/main/asset/assets.xml",
+    "1999002394": "data/config/export/main/asset/assets.xml",
+    "1999003201": "data/config/export/main/asset/assets.xml",
+    "1999003202": "data/config/export/main/asset/assets.xml",
+    "1999003214": "data/config/export/main/asset/assets.xml",
+    "1999003215": "data/config/export/main/asset/assets.xml",
+    "1999003224": "data/config/export/main/asset/assets.xml",
+    "1999003233": "data/config/export/main/asset/assets.xml"
+  }
+}

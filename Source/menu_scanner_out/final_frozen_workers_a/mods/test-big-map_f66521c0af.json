@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "f82e016cad621b5fe30ebfd95d91b66bf4f30fce817105ce297ea260dcbc3ecf",
+  "mod_id": "ame_big_map_7941b000",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "test-big-map",
+  "removed_entries": {},
+  "source_name": "Big Map",
+  "version": "1"
+}

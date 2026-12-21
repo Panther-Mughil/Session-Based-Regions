@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "1c6610ad2365623d6b6bfffc865784c2757365a7bd2073540cd23c68bd478266",
+  "mod_id": "cosmetics-Drakkam",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "merchants/cosmetics-Drakkam",
+  "removed_entries": {},
+  "source_name": "Cosmetics",
+  "version": "1.2.2"
+}

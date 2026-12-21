@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "64e4200d76980f20710a46f0931c86800593b30a2b6bb521765b300fb35b44fc",
+  "mod_id": "Hackner_CoalMineEarlier",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "unlock-coal-mine-at-1-worker",
+  "removed_entries": {},
+  "source_name": "Coal Mine Earlier",
+  "version": "3.0.0"
+}

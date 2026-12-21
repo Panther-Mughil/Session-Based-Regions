@@ -1,0 +1,647 @@
+{
+  "category_paths": {
+    "Africa:2100119700": [
+      [
+        "500069",
+        "2100119710"
+      ]
+    ],
+    "Africa:2100119701": [
+      [
+        "500069",
+        "2100119710"
+      ]
+    ],
+    "Africa:2100119702": [
+      [
+        "500069",
+        "2100119710"
+      ]
+    ],
+    "Africa:2100119703": [
+      [
+        "500069",
+        "2100119710"
+      ]
+    ],
+    "Africa:2100119704": [
+      [
+        "500069",
+        "2100119710"
+      ]
+    ],
+    "Africa:2100119705": [
+      [
+        "500069",
+        "2100119710"
+      ]
+    ],
+    "Africa:2100119706": [
+      [
+        "500069",
+        "2100119710"
+      ]
+    ],
+    "Africa:2100119707": [
+      [
+        "500069",
+        "2100119710"
+      ]
+    ],
+    "Africa:2100119708": [
+      [
+        "500069",
+        "2100119710"
+      ]
+    ],
+    "Africa:2100119709": [
+      [
+        "500069",
+        "2100119710"
+      ]
+    ],
+    "Africa:2100119710": [],
+    "Africa:2100119713": [
+      [
+        "500069",
+        "2100119710"
+      ]
+    ],
+    "Africa:2100119714": [
+      [
+        "500069",
+        "2100119710"
+      ]
+    ],
+    "Colony01:2100119700": [
+      [
+        "500079",
+        "2100119710"
+      ]
+    ],
+    "Colony01:2100119701": [
+      [
+        "500079",
+        "2100119710"
+      ]
+    ],
+    "Colony01:2100119702": [
+      [
+        "500079",
+        "2100119710"
+      ]
+    ],
+    "Colony01:2100119703": [
+      [
+        "500079",
+        "2100119710"
+      ]
+    ],
+    "Colony01:2100119704": [
+      [
+        "500079",
+        "2100119710"
+      ]
+    ],
+    "Colony01:2100119705": [
+      [
+        "500079",
+        "2100119710"
+      ]
+    ],
+    "Colony01:2100119706": [
+      [
+        "500079",
+        "2100119710"
+      ]
+    ],
+    "Colony01:2100119707": [
+      [
+        "500079",
+        "2100119710"
+      ]
+    ],
+    "Colony01:2100119708": [
+      [
+        "500079",
+        "2100119710"
+      ]
+    ],
+    "Colony01:2100119709": [
+      [
+        "500079",
+        "2100119710"
+      ]
+    ],
+    "Colony01:2100119710": [],
+    "Colony01:2100119713": [
+      [
+        "500079",
+        "2100119710"
+      ]
+    ],
+    "Colony01:2100119714": [
+      [
+        "500079",
+        "2100119710"
+      ]
+    ],
+    "Moderate:2100119700": [
+      [
+        "500069",
+        "2100119710"
+      ]
+    ],
+    "Moderate:2100119701": [
+      [
+        "500069",
+        "2100119710"
+      ]
+    ],
+    "Moderate:2100119702": [
+      [
+        "500069",
+        "2100119710"
+      ]
+    ],
+    "Moderate:2100119703": [
+      [
+        "500069",
+        "2100119710"
+      ]
+    ],
+    "Moderate:2100119704": [
+      [
+        "500069",
+        "2100119710"
+      ]
+    ],
+    "Moderate:2100119705": [
+      [
+        "500069",
+        "2100119710"
+      ]
+    ],
+    "Moderate:2100119706": [
+      [
+        "500069",
+        "2100119710"
+      ]
+    ],
+    "Moderate:2100119707": [
+      [
+        "500069",
+        "2100119710"
+      ]
+    ],
+    "Moderate:2100119708": [
+      [
+        "500069",
+        "2100119710"
+      ]
+    ],
+    "Moderate:2100119709": [
+      [
+        "500069",
+        "2100119710"
+      ]
+    ],
+    "Moderate:2100119710": [],
+    "Moderate:2100119713": [
+      [
+        "500069",
+        "2100119710"
+      ]
+    ],
+    "Moderate:2100119714": [
+      [
+        "500069",
+        "2100119710"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {
+      "Africa": {
+        "added": [
+          "2100119700",
+          "2100119701",
+          "2100119702",
+          "2100119703",
+          "2100119704",
+          "2100119705",
+          "2100119706",
+          "2100119707",
+          "2100119708",
+          "2100119709",
+          "2100119713",
+          "2100119714"
+        ],
+        "categories_attached": [
+          "2100119710"
+        ],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Colony01": {
+        "added": [
+          "2100119700",
+          "2100119701",
+          "2100119702",
+          "2100119703",
+          "2100119704",
+          "2100119705",
+          "2100119706",
+          "2100119707",
+          "2100119708",
+          "2100119709",
+          "2100119713",
+          "2100119714"
+        ],
+        "categories_attached": [
+          "2100119710"
+        ],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Moderate": {
+        "added": [
+          "2100119700",
+          "2100119701",
+          "2100119702",
+          "2100119703",
+          "2100119704",
+          "2100119705",
+          "2100119706",
+          "2100119707",
+          "2100119708",
+          "2100119709",
+          "2100119713",
+          "2100119714"
+        ],
+        "categories_attached": [
+          "2100119710"
+        ],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    },
+    "regions": {
+      "Africa": {
+        "added": [
+          "2100119700",
+          "2100119701",
+          "2100119702",
+          "2100119703",
+          "2100119704",
+          "2100119705",
+          "2100119706",
+          "2100119707",
+          "2100119708",
+          "2100119709",
+          "2100119713",
+          "2100119714"
+        ],
+        "categories_attached": [
+          "2100119710"
+        ],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [],
+  "content_hash": "40c1c5a9108bfb04725626e8e09a9fcb6c0f30afb962ce40e2570ab65f3255d5",
+  "mod_id": "lion053_Ornamental_Residences",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "2100119700",
+        "2100119701",
+        "2100119702",
+        "2100119703",
+        "2100119704",
+        "2100119705",
+        "2100119706",
+        "2100119707",
+        "2100119708",
+        "2100119709",
+        "2100119710",
+        "2100119713",
+        "2100119714"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "lion053_Ornamental_Residences"
+    },
+    {
+      "affected_guids": [
+        "2100119710"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='4751']",
+      "type": "addnextsibling",
+      "unit_id": "lion053_Ornamental_Residences"
+    },
+    {
+      "affected_guids": [
+        "2100119710"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='501496']",
+      "type": "addnextsibling",
+      "unit_id": "lion053_Ornamental_Residences"
+    },
+    {
+      "affected_guids": [
+        "2100119710"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='4751']",
+      "type": "addnextsibling",
+      "unit_id": "lion053_Ornamental_Residences"
+    },
+    {
+      "affected_guids": [
+        "2100119710"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='8536']",
+      "type": "addnextsibling",
+      "unit_id": "lion053_Ornamental_Residences"
+    },
+    {
+      "affected_guids": [
+        "2100119710"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='114520']",
+      "type": "addnextsibling",
+      "unit_id": "lion053_Ornamental_Residences"
+    },
+    {
+      "affected_guids": [
+        "2100119710"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='130700']",
+      "type": "addnextsibling",
+      "unit_id": "lion053_Ornamental_Residences"
+    },
+    {
+      "affected_guids": [
+        "2100119700"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "lion053_Ornamental_Residences"
+    },
+    {
+      "affected_guids": [
+        "2100119701"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "lion053_Ornamental_Residences"
+    },
+    {
+      "affected_guids": [
+        "2100119702"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "lion053_Ornamental_Residences"
+    },
+    {
+      "affected_guids": [
+        "2100119703",
+        "2100119704"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "lion053_Ornamental_Residences"
+    },
+    {
+      "affected_guids": [
+        "2100119703",
+        "2100119704"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "lion053_Ornamental_Residences"
+    },
+    {
+      "affected_guids": [
+        "2100119705"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "lion053_Ornamental_Residences"
+    },
+    {
+      "affected_guids": [
+        "2100119707"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "lion053_Ornamental_Residences"
+    },
+    {
+      "affected_guids": [
+        "2100119706"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "lion053_Ornamental_Residences"
+    },
+    {
+      "affected_guids": [
+        "2100119713"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "lion053_Ornamental_Residences"
+    },
+    {
+      "affected_guids": [
+        "2100119714"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "lion053_Ornamental_Residences"
+    },
+    {
+      "affected_guids": [
+        "2100119708"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "lion053_Ornamental_Residences"
+    },
+    {
+      "affected_guids": [
+        "2100119709"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "lion053_Ornamental_Residences"
+    },
+    {
+      "affected_guids": [
+        "2100119717"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "lion053_Ornamental_Residences"
+    }
+  ],
+  "ornament_regions": {
+    "Africa": [
+      "2100119700",
+      "2100119701",
+      "2100119702",
+      "2100119703",
+      "2100119704",
+      "2100119705",
+      "2100119706",
+      "2100119707",
+      "2100119708",
+      "2100119709",
+      "2100119710",
+      "2100119713",
+      "2100119714"
+    ],
+    "Colony01": [
+      "2100119700",
+      "2100119701",
+      "2100119702",
+      "2100119703",
+      "2100119704",
+      "2100119705",
+      "2100119706",
+      "2100119707",
+      "2100119708",
+      "2100119709",
+      "2100119710",
+      "2100119713",
+      "2100119714"
+    ],
+    "Moderate": [
+      "2100119700",
+      "2100119701",
+      "2100119702",
+      "2100119703",
+      "2100119704",
+      "2100119705",
+      "2100119706",
+      "2100119707",
+      "2100119708",
+      "2100119709",
+      "2100119710",
+      "2100119713",
+      "2100119714"
+    ]
+  },
+  "outcome": "applied",
+  "provenance": {},
+  "regions": {
+    "Africa": [
+      "2100119700",
+      "2100119701",
+      "2100119702",
+      "2100119703",
+      "2100119704",
+      "2100119705",
+      "2100119706",
+      "2100119707",
+      "2100119708",
+      "2100119709",
+      "2100119710",
+      "2100119713",
+      "2100119714"
+    ]
+  },
+  "relpath": "ornamental-residences-lion053",
+  "removed_entries": {},
+  "source_name": "Ornamental Residences (Lion053)",
+  "version": "2.2"
+}

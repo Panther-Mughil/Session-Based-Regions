@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "c461f24995958c6d265098da4a6dad3812c4ec849c2c28302b2b0a70d680c064",
+  "mod_id": "Spice_RoyalTaxes",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "royal-taxes-removed-spice-it-up",
+  "removed_entries": {},
+  "source_name": "Royal Taxes Removed",
+  "version": "1.0.2"
+}

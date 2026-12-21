@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "b8ee52cfb0111facdcda88d818edf9f3f7433b447945b6d2a275ce02c320eb2b",
+  "mod_id": "mappackage-enbesa-gz2k2-gz2k2",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "islandpackage-enbesa-gz2k2",
+  "removed_entries": {},
+  "source_name": "[IslandPackage] Enbesa [gz2k2]",
+  "version": "1.0.3"
+}

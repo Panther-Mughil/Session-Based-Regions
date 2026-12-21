@@ -1,0 +1,37 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "a68ff289e2a946282e8d2fab6e3325452e897cca422663ed4b9c1501ebd7940c",
+  "mod_id": "horai_paper_kurila",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1441218",
+        "1441257",
+        "1500303240",
+        "1500303241",
+        "1500303242"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "horai_paper_kurila"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "public-service-overhaul-kurila/horai_paper_kurila",
+  "removed_entries": {},
+  "source_name": "Horai Paper (Kurila)",
+  "version": "1.0"
+}

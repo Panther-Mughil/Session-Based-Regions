@@ -1,0 +1,190 @@
+{
+  "category_paths": {
+    "Africa:1440133050": [
+      [
+        "114554",
+        "117897"
+      ],
+      [
+        "119014"
+      ]
+    ],
+    "Colony01:8855081": [
+      [
+        "25000194",
+        "501008"
+      ],
+      [
+        "500149"
+      ]
+    ],
+    "Moderate:8855080": [
+      [
+        "25000192",
+        "500954"
+      ],
+      [
+        "500111"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Africa": {
+        "added": [
+          "1440133050"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Colony01": {
+        "added": [
+          "8855081"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Moderate": {
+        "added": [
+          "8855080"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [],
+  "content_hash": "ce9d584c56e451fa6a26e72474d43fa17d1fc38b2f64284f182418b851c3da30",
+  "mod_id": "Spice_OilPier",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "8855080"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_OilPier"
+    },
+    {
+      "affected_guids": [
+        "8855181",
+        "1440133051"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_OilPier"
+    },
+    {
+      "affected_guids": [
+        "8855080"
+      ],
+      "condition": null,
+      "conditional": false,
+      "conservative_removed_anchor": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building = '1010521']",
+      "reason": "selector matched a prior menu state but its anchor or parent path was removed; retained as a hide-set superset",
+      "type": "addprevsibling",
+      "unit_id": "Spice_OilPier"
+    },
+    {
+      "affected_guids": [
+        "8855080"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building = '100519']",
+      "type": "addnextsibling",
+      "unit_id": "Spice_OilPier"
+    },
+    {
+      "affected_guids": [
+        "8855081"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building = '101344']",
+      "type": "addnextsibling",
+      "unit_id": "Spice_OilPier"
+    },
+    {
+      "affected_guids": [
+        "8855081"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building = '101344']",
+      "type": "addnextsibling",
+      "unit_id": "Spice_OilPier"
+    },
+    {
+      "affected_guids": [
+        "1440133050"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building = '117871']",
+      "type": "addnextsibling",
+      "unit_id": "Spice_OilPier"
+    },
+    {
+      "affected_guids": [
+        "1440133050"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building = '117871']",
+      "type": "addnextsibling",
+      "unit_id": "Spice_OilPier"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "1440133050": "data/config/export/main/asset/assets.xml",
+    "8855080": "data/config/export/main/asset/assets.xml",
+    "8855081": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Africa": [
+      "1440133050"
+    ],
+    "Colony01": [
+      "8855081"
+    ],
+    "Moderate": [
+      "8855080"
+    ]
+  },
+  "relpath": "oil-pier-spice-it-up",
+  "removed_entries": {},
+  "source_name": "Oil pier",
+  "version": "1.1.2"
+}

@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "dbb462249b2b179a7333b9c1e06057592691b533ee4da91cda5aea6d0d795395",
+  "mod_id": "ITEMBALANCE_Better_Expedition_and_Quest_Rewards",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "itembalance-better-expedition-and-amp-quest-rewards",
+  "removed_entries": {},
+  "source_name": "[ITEMBALANCE] Better Expedition & Quest Rewards",
+  "version": "1.1"
+}

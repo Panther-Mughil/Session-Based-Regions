@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "26f3e0632c8dd957411242383838d1e076744a36f7bb1522db44cfbe75514d05",
+  "mod_id": "ai-color-and-amp-logo-changer",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "ai-color-and-amp-logo-changer",
+  "removed_entries": {},
+  "source_name": "ai-color-and-amp-logo-changer",
+  "version": "0"
+}

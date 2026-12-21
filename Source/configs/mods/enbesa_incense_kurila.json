@@ -1,0 +1,13 @@
+{
+  "mod_id": "enbesa_incense_kurila",
+  "source_name": "Enbesa Incense (Kurila)",
+  "version": "1.0.3",
+  "regions": {
+    "Africa": [
+      "1500303141"
+    ]
+  },
+  "provenance": {
+    "1500303141": "data/config/export/main/asset/assets.xml"
+  }
+}

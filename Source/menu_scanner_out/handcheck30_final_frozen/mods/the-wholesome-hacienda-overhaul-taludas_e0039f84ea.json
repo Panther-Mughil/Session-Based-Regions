@@ -1,0 +1,2270 @@
+{
+  "category_paths": {
+    "Colony01:1999002001": [
+      [
+        "1999002020",
+        "1999002021"
+      ]
+    ],
+    "Colony01:1999002004": [
+      [
+        "1999002020",
+        "1999002021"
+      ]
+    ],
+    "Colony01:1999002007": [
+      [
+        "1999002020",
+        "1999002021"
+      ]
+    ],
+    "Colony01:1999002010": [
+      [
+        "1999002020",
+        "1999002023"
+      ]
+    ],
+    "Colony01:1999002020": [],
+    "Colony01:1999002021": [],
+    "Colony01:1999002023": [],
+    "Colony01:1999002025": [],
+    "Colony01:1999002070": [],
+    "Colony01:1999002072": [
+      [
+        "25000194"
+      ],
+      [
+        "1999002020"
+      ],
+      [
+        "1999002070"
+      ],
+      [
+        "500950"
+      ]
+    ],
+    "Colony01:1999002074": [
+      [
+        "1999002020"
+      ],
+      [
+        "1999002070"
+      ]
+    ],
+    "Colony01:1999002075": [
+      [
+        "1999002020",
+        "1999002099"
+      ]
+    ],
+    "Colony01:1999002076": [
+      [
+        "1999002020",
+        "1999002104"
+      ]
+    ],
+    "Colony01:1999002077": [
+      [
+        "500151",
+        "6410"
+      ]
+    ],
+    "Colony01:1999002078": [
+      [
+        "1999002020"
+      ],
+      [
+        "1999002070"
+      ]
+    ],
+    "Colony01:1999002081": [
+      [
+        "500151",
+        "6410"
+      ]
+    ],
+    "Colony01:1999002082": [
+      [
+        "500151",
+        "6410"
+      ]
+    ],
+    "Colony01:1999002083": [
+      [
+        "500151",
+        "6410"
+      ]
+    ],
+    "Colony01:1999002084": [
+      [
+        "500151",
+        "6410"
+      ]
+    ],
+    "Colony01:1999002085": [
+      [
+        "500151",
+        "6410"
+      ]
+    ],
+    "Colony01:1999002086": [
+      [
+        "500151",
+        "6410"
+      ]
+    ],
+    "Colony01:1999002087": [
+      [
+        "500151",
+        "6410"
+      ]
+    ],
+    "Colony01:1999002088": [
+      [
+        "500151",
+        "6410"
+      ]
+    ],
+    "Colony01:1999002089": [
+      [
+        "500151",
+        "6410"
+      ]
+    ],
+    "Colony01:1999002091": [
+      [
+        "1999002020",
+        "1999002093"
+      ]
+    ],
+    "Colony01:1999002093": [],
+    "Colony01:1999002098": [
+      [
+        "1999002020",
+        "1999002099"
+      ]
+    ],
+    "Colony01:1999002099": [],
+    "Colony01:1999002100": [
+      [
+        "1999002020",
+        "1999002099"
+      ]
+    ],
+    "Colony01:1999002103": [
+      [
+        "1999002020",
+        "1999002104"
+      ]
+    ],
+    "Colony01:1999002104": [],
+    "Colony01:1999002110": [
+      [
+        "1999002020"
+      ],
+      [
+        "1999002070"
+      ]
+    ],
+    "Colony01:1999002112": [
+      [
+        "1999002020"
+      ],
+      [
+        "1999002070"
+      ]
+    ],
+    "Colony01:1999002124": [
+      [
+        "1999002020"
+      ],
+      [
+        "1999002070"
+      ]
+    ],
+    "Colony01:1999002145": [
+      [
+        "1999002020",
+        "1999002099"
+      ]
+    ],
+    "Colony01:1999002146": [
+      [
+        "1999002020",
+        "1999002099"
+      ]
+    ],
+    "Colony01:1999002147": [
+      [
+        "1999002020",
+        "1999002099"
+      ]
+    ],
+    "Colony01:1999002164": [
+      [
+        "1999002020",
+        "1999002021"
+      ]
+    ],
+    "Colony01:1999002169": [
+      [
+        "1999002020",
+        "1999002021"
+      ]
+    ],
+    "Colony01:1999002310": [
+      [
+        "1999002020",
+        "1999002025"
+      ]
+    ],
+    "Colony01:1999010327": [
+      [
+        "1999002020",
+        "1999002025"
+      ]
+    ],
+    "Colony01:1999010337": [
+      [
+        "1999002020",
+        "1999010362"
+      ]
+    ],
+    "Colony01:1999010339": [
+      [
+        "1999002020",
+        "1999010362"
+      ]
+    ],
+    "Colony01:1999010341": [
+      [
+        "1999002020",
+        "1999010362"
+      ]
+    ],
+    "Colony01:1999010343": [
+      [
+        "1999002020",
+        "1999010362"
+      ]
+    ],
+    "Colony01:1999010345": [
+      [
+        "1999002020",
+        "1999010362"
+      ]
+    ],
+    "Colony01:1999010347": [
+      [
+        "1999002020",
+        "1999010362"
+      ]
+    ],
+    "Colony01:1999010362": [],
+    "Colony01:24798": [
+      [
+        "1999002020",
+        "1999002021"
+      ]
+    ],
+    "Colony01:24801": [
+      [
+        "1999002020",
+        "1999002025"
+      ]
+    ],
+    "Colony01:25003": [
+      [
+        "1999002020",
+        "1999002021"
+      ]
+    ],
+    "Colony01:25005": [
+      [
+        "1999002020",
+        "1999002021"
+      ]
+    ],
+    "Colony01:25006": [
+      [
+        "1999002020",
+        "1999002021"
+      ]
+    ],
+    "Colony01:25009": [
+      [
+        "1999002020",
+        "1999002021"
+      ]
+    ],
+    "Colony01:25019": [
+      [
+        "1999002020",
+        "1999002023"
+      ]
+    ],
+    "Colony01:25020": [
+      [
+        "1999002020",
+        "1999002023"
+      ]
+    ],
+    "Colony01:25064": [
+      [
+        "1999002020",
+        "1999002025"
+      ]
+    ],
+    "Colony01:25126": [
+      [
+        "1999002020",
+        "1999002025"
+      ]
+    ],
+    "Colony01:25128": [
+      [
+        "1999002020",
+        "1999002023"
+      ]
+    ],
+    "Colony01:25350": [
+      [
+        "1999002020",
+        "1999002025"
+      ]
+    ],
+    "Colony01:25508": [
+      [
+        "1999002020",
+        "1999002025"
+      ]
+    ],
+    "Moderate:135085": [
+      [
+        "500447",
+        "1999010332"
+      ]
+    ],
+    "Moderate:135088": [
+      [
+        "500447",
+        "1999010332"
+      ]
+    ],
+    "Moderate:1999002077": [
+      [
+        "500070",
+        "6410"
+      ]
+    ],
+    "Moderate:1999002081": [
+      [
+        "500070",
+        "6410"
+      ]
+    ],
+    "Moderate:1999002082": [
+      [
+        "500070",
+        "6410"
+      ]
+    ],
+    "Moderate:1999002083": [
+      [
+        "500070",
+        "6410"
+      ]
+    ],
+    "Moderate:1999002084": [
+      [
+        "500070",
+        "6410"
+      ]
+    ],
+    "Moderate:1999002085": [
+      [
+        "500070",
+        "6410"
+      ]
+    ],
+    "Moderate:1999002086": [
+      [
+        "500070",
+        "6410"
+      ]
+    ],
+    "Moderate:1999002087": [
+      [
+        "500070",
+        "6410"
+      ]
+    ],
+    "Moderate:1999002088": [
+      [
+        "500070",
+        "6410"
+      ]
+    ],
+    "Moderate:1999002089": [
+      [
+        "500070",
+        "6410"
+      ]
+    ],
+    "Moderate:1999010332": []
+  },
+  "changes": {
+    "ornament_regions": {
+      "Colony01": {
+        "added": [
+          "1999002077",
+          "1999002081",
+          "1999002082",
+          "1999002083",
+          "1999002084",
+          "1999002085",
+          "1999002086",
+          "1999002087",
+          "1999002088",
+          "1999002089"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Moderate": {
+        "added": [
+          "1999002077",
+          "1999002081",
+          "1999002082",
+          "1999002083",
+          "1999002084",
+          "1999002085",
+          "1999002086",
+          "1999002087",
+          "1999002088",
+          "1999002089"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    },
+    "regions": {
+      "Colony01": {
+        "added": [
+          "24798",
+          "24801",
+          "25003",
+          "25005",
+          "25006",
+          "25009",
+          "25019",
+          "25020",
+          "25064",
+          "25126",
+          "25128",
+          "25350",
+          "25508",
+          "1999002001",
+          "1999002004",
+          "1999002007",
+          "1999002010",
+          "1999002072",
+          "1999002074",
+          "1999002075",
+          "1999002076",
+          "1999002078",
+          "1999002091",
+          "1999002098",
+          "1999002100",
+          "1999002103",
+          "1999002110",
+          "1999002112",
+          "1999002124",
+          "1999002145",
+          "1999002146",
+          "1999002147",
+          "1999002164",
+          "1999002169",
+          "1999002310",
+          "1999010327",
+          "1999010337",
+          "1999010339",
+          "1999010341",
+          "1999010343",
+          "1999010345",
+          "1999010347"
+        ],
+        "categories_attached": [
+          "1999002020",
+          "1999002021",
+          "1999002023",
+          "1999002025",
+          "1999002070",
+          "1999002093",
+          "1999002099",
+          "1999002104",
+          "1999010362"
+        ],
+        "categories_detached": [
+          "7281"
+        ],
+        "moved": [
+          {
+            "guid": "6086",
+            "parents_added": [
+              "1999002093"
+            ],
+            "parents_removed": [
+              "7281"
+            ]
+          },
+          {
+            "guid": "24768",
+            "parents_added": [
+              "1999002020",
+              "1999002070"
+            ],
+            "parents_removed": [
+              "7281"
+            ]
+          },
+          {
+            "guid": "24775",
+            "parents_added": [
+              "1999002020",
+              "1999002070"
+            ],
+            "parents_removed": [
+              "7281"
+            ]
+          },
+          {
+            "guid": "24792",
+            "parents_added": [
+              "1999002093"
+            ],
+            "parents_removed": [
+              "7281"
+            ]
+          },
+          {
+            "guid": "24793",
+            "parents_added": [
+              "1999002093"
+            ],
+            "parents_removed": [
+              "7281"
+            ]
+          },
+          {
+            "guid": "24805",
+            "parents_added": [
+              "1999002020",
+              "1999002070"
+            ],
+            "parents_removed": [
+              "7281"
+            ]
+          }
+        ],
+        "removed": [
+          "24770",
+          "24794",
+          "24800",
+          "25224",
+          "137604"
+        ]
+      },
+      "Moderate": {
+        "added": [
+          "135085",
+          "135088"
+        ],
+        "categories_attached": [
+          "1999010332"
+        ],
+        "categories_detached": [],
+        "moved": [
+          {
+            "guid": "133496",
+            "parents_added": [
+              "1999010332"
+            ],
+            "parents_removed": []
+          }
+        ],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [
+        "6086",
+        "24793"
+      ],
+      "condition": "!@1999002093",
+      "conditional": true,
+      "file": "data/config/export/main/asset/haciendaoverhaul_haciendaseparatebuildmenu.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building = '24792']",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "1999002110",
+        "1999002112"
+      ],
+      "condition": "@1999002020",
+      "conditional": true,
+      "file": "data/config/export/main/asset/haciendaoverhaul_truehaciendastreets.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building = '24768']",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1999002020",
+      "conditional": true,
+      "file": "data/config/export/main/asset/haciendaoverhaul_truehaciendastreets.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building = '24770']",
+      "type": "remove",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1999002020",
+      "conditional": true,
+      "file": "data/config/export/main/asset/haciendaoverhaul_truehaciendastreets.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building = '25224']",
+      "type": "remove",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1999002020/ConstructionCategory/BuildingList/Item[Building = '24793']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/haciendaoverhaul_residencesmustbeupgraded.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building = '24793']",
+      "type": "remove",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1999002020/ConstructionCategory/BuildingList/Item[Building = '6086']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/haciendaoverhaul_residencesmustbeupgraded.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building = '6086']",
+      "type": "remove",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1999002070/ConstructionCategory/BuildingList/Item[Building = '24793']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/haciendaoverhaul_residencesmustbeupgraded.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building = '24793']",
+      "type": "remove",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1999002070/ConstructionCategory/BuildingList/Item[Building = '6086']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/haciendaoverhaul_residencesmustbeupgraded.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building = '6086']",
+      "type": "remove",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "1999002001"
+      ],
+      "condition": "@1999002021",
+      "conditional": true,
+      "file": "data/config/export/main/asset/haciendaoverhaul_missinghaciendafarms.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building = '24798']",
+      "type": "addprevsibling",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "1999002004"
+      ],
+      "condition": "@1999002021",
+      "conditional": true,
+      "file": "data/config/export/main/asset/haciendaoverhaul_missinghaciendafarms.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building = '24798']",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "1999002007"
+      ],
+      "condition": "@1999002021",
+      "conditional": true,
+      "file": "data/config/export/main/asset/haciendaoverhaul_missinghaciendafarms.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building = '25005']",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "1999002164"
+      ],
+      "condition": "@1999002021",
+      "conditional": true,
+      "file": "data/config/export/main/asset/haciendaoverhaul_missinghaciendafarms.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "1999002169"
+      ],
+      "condition": "@1999002021",
+      "conditional": true,
+      "file": "data/config/export/main/asset/haciendaoverhaul_missinghaciendafarms.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "1999010362"
+      ],
+      "condition": "@1999002020",
+      "conditional": true,
+      "file": "data/config/export/main/asset/haciendaoverhaul_animalfarms.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building = '1999002023']",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "1999002010"
+      ],
+      "condition": "@1999002023",
+      "conditional": true,
+      "file": "data/config/export/main/asset/haciendaoverhaul_policies.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "1999002310"
+      ],
+      "condition": "@1999002025",
+      "conditional": true,
+      "file": "data/config/export/main/asset/haciendaoverhaul_winery.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "133496",
+        "135085",
+        "135088",
+        "1999010332"
+      ],
+      "condition": "!@1999010332",
+      "conditional": true,
+      "file": "data/config/export/main/asset/haciendaoverhaul_winery.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "1999010332"
+      ],
+      "condition": "!~/Values/ConstructionCategory/BuildingList/Item[Building = '1999010332']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/haciendaoverhaul_winery.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building = '137599']",
+      "type": "addprevsibling",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "1999002074"
+      ],
+      "condition": "@1999002020",
+      "conditional": true,
+      "file": "data/config/export/main/asset/haciendaoverhaul_extendedhacienda.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='24792']",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "1999002099"
+      ],
+      "condition": "@1999002020",
+      "conditional": true,
+      "file": "data/config/export/main/asset/haciendaoverhaul_extendedhacienda.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='24792']",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "1999002078"
+      ],
+      "condition": "@1999002020",
+      "conditional": true,
+      "file": "data/config/export/main/asset/haciendaoverhaul_extendedhacienda.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='24768']",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "1999002093"
+      ],
+      "condition": "@1999002020",
+      "conditional": true,
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='24792']",
+      "type": "replace",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "1999002093"
+      ],
+      "condition": "@1999002020",
+      "conditional": true,
+      "conservative_removed_anchor": true,
+      "file": "data/config/export/main/asset/haciendaoverhaul_extendedhacienda.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='24792']",
+      "reason": "selector matched a prior menu state but its anchor or parent path was removed; retained as a hide-set superset",
+      "type": "replace",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "6086",
+        "24793"
+      ],
+      "condition": "!@24793/Building[PickingAsset = '24792'] @1999002093",
+      "conditional": true,
+      "file": "data/config/export/main/asset/haciendaoverhaul_extendedhacienda.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building = '24792']",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "1999002104"
+      ],
+      "condition": "@1999002020",
+      "conditional": true,
+      "file": "data/config/export/main/asset/haciendaoverhaul_extendedhacienda.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1999002025']",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "1999002072"
+      ],
+      "condition": "@1999002020",
+      "conditional": true,
+      "file": "data/config/export/main/asset/haciendaoverhaul_expandedhaciendagameplaychanges.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1999002025']",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1999002091",
+      "conditional": true,
+      "file": "data/config/export/main/asset/haciendaoverhaul_expandedhaciendagameplaychanges.include.xml",
+      "matches": 1,
+      "path": "/Values/Residence7/ResidentMax",
+      "type": "replace",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1999002091",
+      "conditional": true,
+      "file": "data/config/export/main/asset/haciendaoverhaul_expandedhaciendagameplaychanges.include.xml",
+      "matches": 1,
+      "path": "/Values/Residence7/ResidentsRequiredForUpgrade",
+      "type": "replace",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1999002092",
+      "conditional": true,
+      "file": "data/config/export/main/asset/haciendaoverhaul_expandedhaciendagameplaychanges.include.xml",
+      "matches": 1,
+      "path": "/Values/Residence7/ResidentMax",
+      "type": "replace",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1999002092",
+      "conditional": true,
+      "file": "data/config/export/main/asset/haciendaoverhaul_expandedhaciendagameplaychanges.include.xml",
+      "matches": 1,
+      "path": "/Values/Residence7/ResidentsRequiredForUpgrade",
+      "type": "replace",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1999002139",
+      "conditional": true,
+      "file": "data/config/export/main/asset/haciendaoverhaul_expandedhaciendagameplaychanges.include.xml",
+      "matches": 1,
+      "path": "/Values/Residence7/ResidentMax",
+      "type": "replace",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1999002139",
+      "conditional": true,
+      "file": "data/config/export/main/asset/haciendaoverhaul_expandedhaciendagameplaychanges.include.xml",
+      "matches": 1,
+      "path": "/Values/Residence7/ResidentsRequiredForUpgrade",
+      "type": "replace",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "1999002124"
+      ],
+      "condition": "@1999002020",
+      "conditional": true,
+      "file": "data/config/export/main/asset/haciendaoverhaul_soundsofstradivari.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1999002072' or (not(../Item[Building='1999002072']))][last()]",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "133496",
+        "135085",
+        "135088",
+        "1999010332"
+      ],
+      "condition": "!@1999010332",
+      "conditional": true,
+      "file": "data/config/export/main/asset/haciendaoverhaul_soundsofstradivari.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "1999010332"
+      ],
+      "condition": "!~/Values/ConstructionCategory/BuildingList/Item[Building = '1999010332']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/haciendaoverhaul_soundsofstradivari.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building = '137599']",
+      "type": "addprevsibling",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    }
+  ],
+  "content_hash": "908778f123c47d8ad255f3338504169be95dc590b7ed8195babbbc1d00ccef5e",
+  "mod_id": "Taludas_TheWholesomeHaciendaHaul",
+  "moved_entries": {
+    "Colony01": [
+      {
+        "guid": "6086",
+        "parents_added": [
+          "1999002093"
+        ],
+        "parents_removed": [
+          "7281"
+        ]
+      },
+      {
+        "guid": "24768",
+        "parents_added": [
+          "1999002020",
+          "1999002070"
+        ],
+        "parents_removed": [
+          "7281"
+        ]
+      },
+      {
+        "guid": "24775",
+        "parents_added": [
+          "1999002020",
+          "1999002070"
+        ],
+        "parents_removed": [
+          "7281"
+        ]
+      },
+      {
+        "guid": "24792",
+        "parents_added": [
+          "1999002093"
+        ],
+        "parents_removed": [
+          "7281"
+        ]
+      },
+      {
+        "guid": "24793",
+        "parents_added": [
+          "1999002093"
+        ],
+        "parents_removed": [
+          "7281"
+        ]
+      },
+      {
+        "guid": "24805",
+        "parents_added": [
+          "1999002020",
+          "1999002070"
+        ],
+        "parents_removed": [
+          "7281"
+        ]
+      }
+    ],
+    "Moderate": [
+      {
+        "guid": "133496",
+        "parents_added": [
+          "1999010332"
+        ],
+        "parents_removed": []
+      }
+    ]
+  },
+  "operations": [
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/haciendaoverhaul_haciendaseparatebuildmenu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='7281']",
+      "type": "remove",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/haciendaoverhaul_haciendaseparatebuildmenu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='7281']",
+      "type": "remove",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "24768",
+        "24770",
+        "24775",
+        "24792",
+        "24805",
+        "25224",
+        "1999002020",
+        "1999002021",
+        "1999002023",
+        "1999002025"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/haciendaoverhaul_haciendaseparatebuildmenu.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "1999002020"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/haciendaoverhaul_haciendaseparatebuildmenu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionMenu/RegionMenu/Colony01/CategoryMode/Tier/Categories/Item[Category='25000194']",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "24768",
+        "24770",
+        "24775",
+        "24792",
+        "24805",
+        "25224",
+        "1999002021",
+        "1999002023",
+        "1999002025",
+        "1999002070"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/haciendaoverhaul_haciendaseparatebuildmenu.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "1999002070"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/haciendaoverhaul_haciendaseparatebuildmenu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionMenu/RegionMenu/Colony01/CategoryMode/BuildingCategory/Categories/Item[Category='500137']",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "6086",
+        "24793"
+      ],
+      "condition": "!@1999002093",
+      "conditional": true,
+      "file": "data/config/export/main/asset/haciendaoverhaul_haciendaseparatebuildmenu.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building = '24792']",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "24798",
+        "25003",
+        "25005",
+        "25006",
+        "25009",
+        "1999002021"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/haciendaoverhaul_haciendaseparatebuildmenu.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "25019",
+        "25020",
+        "25128",
+        "1999002023"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/haciendaoverhaul_haciendaseparatebuildmenu.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "24801",
+        "25064",
+        "25126",
+        "25350",
+        "25508",
+        "1999002025"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/haciendaoverhaul_haciendaseparatebuildmenu.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "1999002110",
+        "1999002112"
+      ],
+      "condition": "@1999002020",
+      "conditional": true,
+      "file": "data/config/export/main/asset/haciendaoverhaul_truehaciendastreets.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building = '24768']",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "1999002178"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/haciendaoverhaul_truehaciendastreets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/haciendaoverhaul_truehaciendastreets.include.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "1999002179"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/haciendaoverhaul_truehaciendastreets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/haciendaoverhaul_truehaciendastreets.include.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1999002020",
+      "conditional": true,
+      "file": "data/config/export/main/asset/haciendaoverhaul_truehaciendastreets.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building = '24770']",
+      "type": "remove",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1999002020",
+      "conditional": true,
+      "file": "data/config/export/main/asset/haciendaoverhaul_truehaciendastreets.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building = '25224']",
+      "type": "remove",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1999002020/ConstructionCategory/BuildingList/Item[Building = '24793']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/haciendaoverhaul_residencesmustbeupgraded.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building = '24793']",
+      "type": "remove",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1999002020/ConstructionCategory/BuildingList/Item[Building = '6086']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/haciendaoverhaul_residencesmustbeupgraded.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building = '6086']",
+      "type": "remove",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1999002070/ConstructionCategory/BuildingList/Item[Building = '24793']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/haciendaoverhaul_residencesmustbeupgraded.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building = '24793']",
+      "type": "remove",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1999002070/ConstructionCategory/BuildingList/Item[Building = '6086']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/haciendaoverhaul_residencesmustbeupgraded.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building = '6086']",
+      "type": "remove",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "1999002001"
+      ],
+      "condition": "@1999002021",
+      "conditional": true,
+      "file": "data/config/export/main/asset/haciendaoverhaul_missinghaciendafarms.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building = '24798']",
+      "type": "addprevsibling",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "1999002004"
+      ],
+      "condition": "@1999002021",
+      "conditional": true,
+      "file": "data/config/export/main/asset/haciendaoverhaul_missinghaciendafarms.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building = '24798']",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "1999002007"
+      ],
+      "condition": "@1999002021",
+      "conditional": true,
+      "file": "data/config/export/main/asset/haciendaoverhaul_missinghaciendafarms.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building = '25005']",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "1999002164"
+      ],
+      "condition": "@1999002021",
+      "conditional": true,
+      "file": "data/config/export/main/asset/haciendaoverhaul_missinghaciendafarms.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "1999002169"
+      ],
+      "condition": "@1999002021",
+      "conditional": true,
+      "file": "data/config/export/main/asset/haciendaoverhaul_missinghaciendafarms.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "1999010337",
+        "1999010339",
+        "1999010341",
+        "1999010343",
+        "1999010345",
+        "1999010347",
+        "1999010362"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/haciendaoverhaul_animalfarms.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "1999010362"
+      ],
+      "condition": "@1999002020",
+      "conditional": true,
+      "file": "data/config/export/main/asset/haciendaoverhaul_animalfarms.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building = '1999002023']",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "1999002010"
+      ],
+      "condition": "@1999002023",
+      "conditional": true,
+      "file": "data/config/export/main/asset/haciendaoverhaul_policies.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "1999002310"
+      ],
+      "condition": "@1999002025",
+      "conditional": true,
+      "file": "data/config/export/main/asset/haciendaoverhaul_winery.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "133496",
+        "135085",
+        "135088",
+        "1999010332"
+      ],
+      "condition": "!@1999010332",
+      "conditional": true,
+      "file": "data/config/export/main/asset/haciendaoverhaul_winery.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "1999010332"
+      ],
+      "condition": "!~/Values/ConstructionCategory/BuildingList/Item[Building = '1999010332']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/haciendaoverhaul_winery.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building = '137599']",
+      "type": "addprevsibling",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "1999010327"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/haciendaoverhaul_mezcal_distillery.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "1999002074"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/haciendaoverhaul_extendedhacienda.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "1999002074"
+      ],
+      "condition": "@1999002020",
+      "conditional": true,
+      "file": "data/config/export/main/asset/haciendaoverhaul_extendedhacienda.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='24792']",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "1999002075"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/haciendaoverhaul_extendedhacienda.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "1999002145"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/haciendaoverhaul_extendedhacienda.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "1999002098"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/haciendaoverhaul_extendedhacienda.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "1999002146"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/haciendaoverhaul_extendedhacienda.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "1999002100"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/haciendaoverhaul_extendedhacienda.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "1999002147"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/haciendaoverhaul_extendedhacienda.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "1999002075",
+        "1999002098",
+        "1999002099",
+        "1999002100",
+        "1999002145",
+        "1999002146",
+        "1999002147"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/haciendaoverhaul_extendedhacienda.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "1999002099"
+      ],
+      "condition": "@1999002020",
+      "conditional": true,
+      "file": "data/config/export/main/asset/haciendaoverhaul_extendedhacienda.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='24792']",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "1999002076"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/haciendaoverhaul_extendedhacienda.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/haciendaoverhaul_extendedhacienda.include.xml",
+      "matches": 1,
+      "path": "/Values/ItemContainer/SocketScopeRadius",
+      "type": "replace",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/haciendaoverhaul_extendedhacienda.include.xml",
+      "matches": 1,
+      "path": "/Values/Maintenance/Maintenances/Item[2]",
+      "type": "replace",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "1999002078"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/haciendaoverhaul_extendedhacienda.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "1999002078"
+      ],
+      "condition": "@1999002020",
+      "conditional": true,
+      "file": "data/config/export/main/asset/haciendaoverhaul_extendedhacienda.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='24768']",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "1999002081"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/haciendaoverhaul_extendedhacienda.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "1999002082"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/haciendaoverhaul_extendedhacienda.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "1999002083"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/haciendaoverhaul_extendedhacienda.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "1999002084"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/haciendaoverhaul_extendedhacienda.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "1999002085"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/haciendaoverhaul_extendedhacienda.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "1999002086"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/haciendaoverhaul_extendedhacienda.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "1999002087"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/haciendaoverhaul_extendedhacienda.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "1999002088"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/haciendaoverhaul_extendedhacienda.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "1999002089"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/haciendaoverhaul_extendedhacienda.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "1999002081",
+        "1999002082",
+        "1999002083",
+        "1999002084",
+        "1999002085",
+        "1999002086",
+        "1999002087",
+        "1999002088",
+        "1999002089",
+        "1999002090"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/haciendaoverhaul_extendedhacienda.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "1999002077",
+        "1999002081",
+        "1999002082",
+        "1999002083",
+        "1999002084",
+        "1999002085",
+        "1999002086",
+        "1999002087",
+        "1999002088",
+        "1999002089"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/haciendaoverhaul_extendedhacienda.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='25194']",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "1999002091"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/haciendaoverhaul_extendedhacienda.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "1999002092"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/haciendaoverhaul_extendedhacienda.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "1999002139"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/haciendaoverhaul_extendedhacienda.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "24792",
+        "1999002091",
+        "1999002093"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/haciendaoverhaul_extendedhacienda.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "1999002093"
+      ],
+      "condition": "@1999002020",
+      "conditional": true,
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='24792']",
+      "type": "replace",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "1999002093"
+      ],
+      "condition": "@1999002020",
+      "conditional": true,
+      "conservative_removed_anchor": true,
+      "file": "data/config/export/main/asset/haciendaoverhaul_extendedhacienda.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='24792']",
+      "reason": "selector matched a prior menu state but its anchor or parent path was removed; retained as a hide-set superset",
+      "type": "replace",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "6086",
+        "24793"
+      ],
+      "condition": "!@24793/Building[PickingAsset = '24792'] @1999002093",
+      "conditional": true,
+      "file": "data/config/export/main/asset/haciendaoverhaul_extendedhacienda.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building = '24792']",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "1999002103"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/haciendaoverhaul_extendedhacienda.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/haciendaoverhaul_extendedhacienda.include.xml",
+      "matches": 1,
+      "path": "/Values/ItemContainer/SocketScopeRadius",
+      "type": "replace",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/haciendaoverhaul_extendedhacienda.include.xml",
+      "matches": 1,
+      "path": "/Values/Maintenance/Maintenances/Item[2]",
+      "type": "replace",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "1999002076",
+        "1999002103",
+        "1999002104"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/haciendaoverhaul_extendedhacienda.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "1999002104"
+      ],
+      "condition": "@1999002020",
+      "conditional": true,
+      "file": "data/config/export/main/asset/haciendaoverhaul_extendedhacienda.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1999002025']",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/haciendaoverhaul_expandedhaciendagameplaychanges.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='137604']",
+      "type": "remove",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/haciendaoverhaul_expandedhaciendagameplaychanges.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='137604']",
+      "type": "remove",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "1999002072"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/haciendaoverhaul_expandedhaciendagameplaychanges.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500909']",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "1999002072"
+      ],
+      "condition": "@1999002020",
+      "conditional": true,
+      "file": "data/config/export/main/asset/haciendaoverhaul_expandedhaciendagameplaychanges.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1999002025']",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1999002091",
+      "conditional": true,
+      "file": "data/config/export/main/asset/haciendaoverhaul_expandedhaciendagameplaychanges.include.xml",
+      "matches": 1,
+      "path": "/Values/Residence7/ResidentMax",
+      "type": "replace",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1999002091",
+      "conditional": true,
+      "file": "data/config/export/main/asset/haciendaoverhaul_expandedhaciendagameplaychanges.include.xml",
+      "matches": 1,
+      "path": "/Values/Residence7/ResidentsRequiredForUpgrade",
+      "type": "replace",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1999002092",
+      "conditional": true,
+      "file": "data/config/export/main/asset/haciendaoverhaul_expandedhaciendagameplaychanges.include.xml",
+      "matches": 1,
+      "path": "/Values/Residence7/ResidentMax",
+      "type": "replace",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1999002092",
+      "conditional": true,
+      "file": "data/config/export/main/asset/haciendaoverhaul_expandedhaciendagameplaychanges.include.xml",
+      "matches": 1,
+      "path": "/Values/Residence7/ResidentsRequiredForUpgrade",
+      "type": "replace",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1999002139",
+      "conditional": true,
+      "file": "data/config/export/main/asset/haciendaoverhaul_expandedhaciendagameplaychanges.include.xml",
+      "matches": 1,
+      "path": "/Values/Residence7/ResidentMax",
+      "type": "replace",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1999002139",
+      "conditional": true,
+      "file": "data/config/export/main/asset/haciendaoverhaul_expandedhaciendagameplaychanges.include.xml",
+      "matches": 1,
+      "path": "/Values/Residence7/ResidentsRequiredForUpgrade",
+      "type": "replace",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/haciendaoverhaul_expandedhaciendagameplaychanges.include.xml",
+      "matches": 1,
+      "path": "/Values/Culture | //Values[Standard/GUID='1999002127']/Culture",
+      "type": "add",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/haciendaoverhaul_expandedhaciendagameplaychanges.include.xml",
+      "matches": 1,
+      "path": "/Values/Culture | //Values[Standard/GUID='1999002127']/Culture/Attractiveness",
+      "type": "add",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "1999002124"
+      ],
+      "condition": "@1999002020",
+      "conditional": true,
+      "file": "data/config/export/main/asset/haciendaoverhaul_soundsofstradivari.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1999002072' or (not(../Item[Building='1999002072']))][last()]",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "133496",
+        "135085",
+        "135088",
+        "1999010332"
+      ],
+      "condition": "!@1999010332",
+      "conditional": true,
+      "file": "data/config/export/main/asset/haciendaoverhaul_soundsofstradivari.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    },
+    {
+      "affected_guids": [
+        "1999010332"
+      ],
+      "condition": "!~/Values/ConstructionCategory/BuildingList/Item[Building = '1999010332']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/haciendaoverhaul_soundsofstradivari.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building = '137599']",
+      "type": "addprevsibling",
+      "unit_id": "Taludas_TheWholesomeHaciendaHaul"
+    }
+  ],
+  "ornament_regions": {
+    "Colony01": [
+      "1999002077",
+      "1999002081",
+      "1999002082",
+      "1999002083",
+      "1999002084",
+      "1999002085",
+      "1999002086",
+      "1999002087",
+      "1999002088",
+      "1999002089"
+    ],
+    "Moderate": [
+      "1999002077",
+      "1999002081",
+      "1999002082",
+      "1999002083",
+      "1999002084",
+      "1999002085",
+      "1999002086",
+      "1999002087",
+      "1999002088",
+      "1999002089"
+    ]
+  },
+  "outcome": "applied",
+  "provenance": {
+    "1999002001": "data/config/export/main/asset/haciendaoverhaul_missinghaciendafarms.include.xml",
+    "1999002004": "data/config/export/main/asset/haciendaoverhaul_missinghaciendafarms.include.xml",
+    "1999002007": "data/config/export/main/asset/haciendaoverhaul_missinghaciendafarms.include.xml",
+    "1999002010": "data/config/export/main/asset/haciendaoverhaul_policies.include.xml",
+    "1999002072": "data/config/export/main/asset/haciendaoverhaul_expandedhaciendagameplaychanges.include.xml",
+    "1999002074": "data/config/export/main/asset/haciendaoverhaul_extendedhacienda.include.xml",
+    "1999002077": "data/config/export/main/asset/haciendaoverhaul_extendedhacienda.include.xml",
+    "1999002078": "data/config/export/main/asset/haciendaoverhaul_extendedhacienda.include.xml",
+    "1999002081": "data/config/export/main/asset/haciendaoverhaul_extendedhacienda.include.xml",
+    "1999002082": "data/config/export/main/asset/haciendaoverhaul_extendedhacienda.include.xml",
+    "1999002083": "data/config/export/main/asset/haciendaoverhaul_extendedhacienda.include.xml",
+    "1999002084": "data/config/export/main/asset/haciendaoverhaul_extendedhacienda.include.xml",
+    "1999002085": "data/config/export/main/asset/haciendaoverhaul_extendedhacienda.include.xml",
+    "1999002086": "data/config/export/main/asset/haciendaoverhaul_extendedhacienda.include.xml",
+    "1999002087": "data/config/export/main/asset/haciendaoverhaul_extendedhacienda.include.xml",
+    "1999002088": "data/config/export/main/asset/haciendaoverhaul_extendedhacienda.include.xml",
+    "1999002089": "data/config/export/main/asset/haciendaoverhaul_extendedhacienda.include.xml",
+    "1999002110": "data/config/export/main/asset/haciendaoverhaul_truehaciendastreets.include.xml",
+    "1999002112": "data/config/export/main/asset/haciendaoverhaul_truehaciendastreets.include.xml",
+    "1999002124": "data/config/export/main/asset/haciendaoverhaul_soundsofstradivari.include.xml",
+    "1999002164": "data/config/export/main/asset/haciendaoverhaul_missinghaciendafarms.include.xml",
+    "1999002169": "data/config/export/main/asset/haciendaoverhaul_missinghaciendafarms.include.xml",
+    "1999002310": "data/config/export/main/asset/haciendaoverhaul_winery.include.xml",
+    "1999010327": "data/config/export/main/asset/haciendaoverhaul_mezcal_distillery.include.xml"
+  },
+  "regions": {
+    "Colony01": [
+      "24798",
+      "24801",
+      "25003",
+      "25005",
+      "25006",
+      "25009",
+      "25019",
+      "25020",
+      "25064",
+      "25126",
+      "25128",
+      "25350",
+      "25508",
+      "1999002001",
+      "1999002004",
+      "1999002007",
+      "1999002010",
+      "1999002020",
+      "1999002021",
+      "1999002023",
+      "1999002025",
+      "1999002070",
+      "1999002072",
+      "1999002074",
+      "1999002075",
+      "1999002076",
+      "1999002078",
+      "1999002091",
+      "1999002093",
+      "1999002098",
+      "1999002099",
+      "1999002100",
+      "1999002103",
+      "1999002104",
+      "1999002110",
+      "1999002112",
+      "1999002124",
+      "1999002145",
+      "1999002146",
+      "1999002147",
+      "1999002164",
+      "1999002169",
+      "1999002310",
+      "1999010327",
+      "1999010337",
+      "1999010339",
+      "1999010341",
+      "1999010343",
+      "1999010345",
+      "1999010347",
+      "1999010362"
+    ],
+    "Moderate": [
+      "135085",
+      "135088",
+      "1999010332"
+    ]
+  },
+  "relpath": "the-wholesome-hacienda-overhaul-taludas",
+  "removed_entries": {
+    "Colony01": [
+      "24770",
+      "24794",
+      "24800",
+      "25224",
+      "137604"
+    ]
+  },
+  "source_name": "The Wholesome Hacienda Haul (Taludas)",
+  "version": "2.4.2"
+}

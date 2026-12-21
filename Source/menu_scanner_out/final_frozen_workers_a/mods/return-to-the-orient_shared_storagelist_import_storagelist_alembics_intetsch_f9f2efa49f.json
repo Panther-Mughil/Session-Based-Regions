@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "4d72969c604afc07f933a3eb663fc9c2836df7fd9d5e17f50f5ffa007d1c3ef0",
+  "mod_id": "import_storagelist_alembics_intetsch",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "return-to-the-orient/shared_storagelist/import_storagelist_alembics_intetsch",
+  "removed_entries": {},
+  "source_name": "import_storagelist_alembics_intetsch (Intetsch)",
+  "version": "1.0"
+}

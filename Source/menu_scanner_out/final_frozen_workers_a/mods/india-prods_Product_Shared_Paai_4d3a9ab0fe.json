@@ -1,0 +1,33 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "fa6da227931244b88d361527804ac209b08ad2ebaca08c3f54c2b5c6025bb1e5",
+  "mod_id": "Shared_Paai",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1416000337"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Shared_Paai"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "india-prods/[Product] Shared_Paai",
+  "removed_entries": {},
+  "source_name": "Shared_Paai",
+  "version": "1.0"
+}

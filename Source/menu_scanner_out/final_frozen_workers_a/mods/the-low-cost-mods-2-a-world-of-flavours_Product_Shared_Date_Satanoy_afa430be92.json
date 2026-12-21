@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "66584f90c517f7b3a0f565c146b6cff575a2c73f3ce284ddb65c5ea134d9eaab",
+  "mod_id": "Shared_Date",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "the-low-cost-mods-2-a-world-of-flavours/[Product] Shared_Date_Satanoy",
+  "removed_entries": {},
+  "source_name": "Shared_Date",
+  "version": "1.0"
+}

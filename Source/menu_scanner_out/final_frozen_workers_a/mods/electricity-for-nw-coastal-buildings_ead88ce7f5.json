@@ -1,0 +1,31 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "74e4be66b5c825e6a6a02a089db6ac4478877f6d1257e43a17226140bfc35de5",
+  "mod_id": "NW_Electricity_Extended",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 3,
+      "path": "/Values",
+      "type": "add",
+      "unit_id": "NW_Electricity_Extended"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "electricity-for-nw-coastal-buildings",
+  "removed_entries": {},
+  "source_name": "NW Electricity Extended",
+  "version": "1.0.0"
+}

@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "a1b88cb22d49aa32649af92d37d2a269548e9af9c56518954f7c45d672ab7443",
+  "mod_id": "advanced_chicken_farm_kurila",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "production-works-kurila/advanced_chicken_farm_kurila",
+  "removed_entries": {},
+  "source_name": "Advanced Chicken Farm (Kurila)",
+  "version": "1.0.6"
+}

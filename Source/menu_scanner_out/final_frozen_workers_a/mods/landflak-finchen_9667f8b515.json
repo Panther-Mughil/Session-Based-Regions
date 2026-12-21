@@ -1,0 +1,171 @@
+{
+  "category_paths": {
+    "Africa:2130020125": [
+      [
+        "114553"
+      ],
+      [
+        "119012"
+      ]
+    ],
+    "Arctic:2130020126": [
+      [
+        "112790"
+      ]
+    ],
+    "Colony01:2130020124": [
+      [
+        "25000193"
+      ]
+    ],
+    "Moderate:2130020122": [
+      [
+        "25000190"
+      ],
+      [
+        "500092"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Africa": {
+        "added": [
+          "2130020125"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Arctic": {
+        "added": [
+          "2130020126"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Colony01": {
+        "added": [
+          "2130020124"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Moderate": {
+        "added": [
+          "2130020122"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [],
+  "content_hash": "69eaa7eca2d092b2542e43004d76118c2b27985f48835ea184938f32a9c8b60f",
+  "mod_id": "Landflak",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "2130020122",
+        "2130020124",
+        "2130020125",
+        "2130020126"
+      ],
+      "asset_collection_projection": true,
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Assets[Asset/Values/Standard/GUID='100780']",
+      "selector_anchor_guids": [
+        "100780"
+      ],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "Landflak"
+    },
+    {
+      "affected_guids": [
+        "2130020122"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Landflak"
+    },
+    {
+      "affected_guids": [
+        "2130020124"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Landflak"
+    },
+    {
+      "affected_guids": [
+        "2130020125"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Landflak"
+    },
+    {
+      "affected_guids": [
+        "2130020126"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Landflak"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "2130020122": "data/config/export/main/asset/assets.xml",
+    "2130020124": "data/config/export/main/asset/assets.xml",
+    "2130020125": "data/config/export/main/asset/assets.xml",
+    "2130020126": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Africa": [
+      "2130020125"
+    ],
+    "Arctic": [
+      "2130020126"
+    ],
+    "Colony01": [
+      "2130020124"
+    ],
+    "Moderate": [
+      "2130020122"
+    ]
+  },
+  "relpath": "landflak-finchen",
+  "removed_entries": {},
+  "source_name": "Land flak",
+  "version": "1.0"
+}

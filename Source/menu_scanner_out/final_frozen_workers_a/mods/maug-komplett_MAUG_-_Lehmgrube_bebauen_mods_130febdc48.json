@@ -1,0 +1,162 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "c138d1eb004f28d35df4ad7a655663a44e702733fd18af20e957d9892e3a1cab",
+  "mod_id": "[Maug] Lehmgruben_bebauen",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1310301",
+        "1310302",
+        "1310303",
+        "1310304",
+        "1310305",
+        "1310306",
+        "1310307"
+      ],
+      "asset_collection_projection": true,
+      "condition": null,
+      "conditional": false,
+      "file": "[Maug] Lehmgruben_bebauen/data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Assets[Asset/Values/Standard/GUID='100780']",
+      "selector_anchor_guids": [
+        "100780"
+      ],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "[Maug] Lehmgruben_bebauen"
+    },
+    {
+      "affected_guids": [
+        "1310309",
+        "1310310",
+        "1310311"
+      ],
+      "asset_collection_projection": true,
+      "condition": null,
+      "conditional": false,
+      "file": "[Maug] Lehmgruben_bebauen/data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Assets[Asset/Values/Standard/GUID='101325']",
+      "selector_anchor_guids": [
+        "101325"
+      ],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "[Maug] Lehmgruben_bebauen"
+    },
+    {
+      "affected_guids": [
+        "1310312",
+        "1310313",
+        "1310314",
+        "1310315",
+        "1310316",
+        "1310317",
+        "1310318",
+        "1310324",
+        "1310325",
+        "1310326",
+        "1310327",
+        "1310328",
+        "1310329",
+        "1310330",
+        "1310331"
+      ],
+      "asset_collection_projection": true,
+      "condition": null,
+      "conditional": false,
+      "file": "[Maug] Lehmgruben_bebauen/data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Assets[Asset/Values/Standard/GUID='101325']",
+      "selector_anchor_guids": [
+        "101325"
+      ],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "[Maug] Lehmgruben_bebauen"
+    },
+    {
+      "affected_guids": [
+        "1310301",
+        "1310302",
+        "1310303",
+        "1310304",
+        "1310305",
+        "1310309",
+        "1310312",
+        "1310317",
+        "1310320",
+        "1310321",
+        "1310322",
+        "1310323",
+        "1310324",
+        "1310325",
+        "1310326",
+        "1310327",
+        "1310328",
+        "1310329",
+        "1310330",
+        "1310331",
+        "1310333",
+        "1310334",
+        "1310335",
+        "1310336",
+        "1310337",
+        "2031003032"
+      ],
+      "asset_collection_projection": true,
+      "condition": null,
+      "conditional": false,
+      "file": "[Maug] Lehmgruben_bebauen/data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Assets[Asset/Values/Standard/GUID='130248']",
+      "selector_anchor_guids": [
+        "130248"
+      ],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "[Maug] Lehmgruben_bebauen"
+    },
+    {
+      "affected_guids": [
+        "1310320",
+        "1310321"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "[Maug] Lehmgruben_bebauen/data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "[Maug] Lehmgruben_bebauen"
+    },
+    {
+      "affected_guids": [
+        "1310322",
+        "1310323"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "[Maug] Lehmgruben_bebauen/data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "[Maug] Lehmgruben_bebauen"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "maug-komplett/MAUG - Lehmgrube bebauen/mods",
+  "removed_entries": {},
+  "source_name": "mods",
+  "version": "1.0.0.0"
+}

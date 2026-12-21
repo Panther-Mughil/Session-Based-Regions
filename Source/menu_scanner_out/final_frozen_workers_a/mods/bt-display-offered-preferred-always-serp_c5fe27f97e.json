@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "3c3fbadb70693c597de19f9a710b1519d204a1aa2111f94731e0a9019b40cd76",
+  "mod_id": "DisplayOfferedPreferredAlways_Serp",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "bt-display-offered-preferred-always-serp",
+  "removed_entries": {},
+  "source_name": "BT Display Offered/Preferred Always (Serp)",
+  "version": "1.021"
+}

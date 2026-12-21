@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "0afdd832380b978143bb45bb4477bf1a1a8ead3c8b9732712ca5e89de41533c8",
+  "mod_id": "Starting Salvager",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "starting-salvager",
+  "removed_entries": {},
+  "source_name": "Starting Salvager",
+  "version": "1.0"
+}

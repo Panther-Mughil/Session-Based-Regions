@@ -1,0 +1,21 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": null,
+  "mod_id": "lion053_paper_mill_ow",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_inactive_duplicate",
+  "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit subway-network-2-0-lion053/[Building] Old World Paper Mill (Lion053)",
+  "regions": {},
+  "relpath": "old-world-paper-mill-lion053",
+  "removed_entries": {},
+  "source_name": "OW Paper Mill (Lion053)",
+  "version": "1.4"
+}

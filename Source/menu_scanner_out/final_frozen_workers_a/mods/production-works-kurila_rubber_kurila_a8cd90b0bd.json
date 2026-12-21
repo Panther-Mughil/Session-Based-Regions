@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "50ced013cbab2b5a865f47be117a90bd76fbca4a73c18894cebd9c0b512dacd9",
+  "mod_id": "rubber_kurila",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "production-works-kurila/rubber_kurila",
+  "removed_entries": {},
+  "source_name": "Rubber (Kurila)",
+  "version": "1.0.2"
+}

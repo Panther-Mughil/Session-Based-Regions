@@ -1,0 +1,45 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "398252bf78e94b1c482985e935a8a8e52992920d82d755934f55f856076b18a7",
+  "mod_id": "barge",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "175060040"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addprevsibling",
+      "unit_id": "barge"
+    },
+    {
+      "affected_guids": [
+        "175060042"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "barge"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "barge",
+  "removed_entries": {},
+  "source_name": "barge",
+  "version": "0"
+}

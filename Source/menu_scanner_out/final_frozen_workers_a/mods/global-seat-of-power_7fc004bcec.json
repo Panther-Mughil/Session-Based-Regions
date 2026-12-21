@@ -1,0 +1,285 @@
+{
+  "category_paths": {
+    "Africa:269602": [
+      [
+        "114554"
+      ],
+      [
+        "119012"
+      ]
+    ],
+    "Arctic:269602": [
+      [
+        "112791"
+      ],
+      [
+        "116343"
+      ]
+    ],
+    "Colony01:269602": [
+      [
+        "25000194"
+      ],
+      [
+        "500137"
+      ]
+    ],
+    "Mod2:269602": [
+      [
+        "1445603"
+      ],
+      [
+        "1445608"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Africa": {
+        "added": [
+          "269602"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Arctic": {
+        "added": [
+          "269602"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Colony01": {
+        "added": [
+          "269602"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Mod2": {
+        "added": [
+          "269602"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Moderate": {
+        "added": [],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [
+          {
+            "guid": "269602",
+            "parents_added": [
+              "500092"
+            ],
+            "parents_removed": []
+          }
+        ],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [],
+  "content_hash": "319da62c838373db9f4316fddf356eb03380e6453bf9350c7e89eb5ada3fe457",
+  "mod_id": "Global Seat of Power",
+  "moved_entries": {
+    "Moderate": [
+      {
+        "guid": "269602",
+        "parents_added": [
+          "500092"
+        ],
+        "parents_removed": []
+      }
+    ]
+  },
+  "operations": [
+    {
+      "affected_guids": [
+        "269602"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/menu budowy.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/",
+      "type": "add",
+      "unit_id": "Global Seat of Power"
+    },
+    {
+      "affected_guids": [
+        "269602"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/menu budowy.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/",
+      "type": "add",
+      "unit_id": "Global Seat of Power"
+    },
+    {
+      "affected_guids": [
+        "269602"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/menu budowy.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/",
+      "type": "add",
+      "unit_id": "Global Seat of Power"
+    },
+    {
+      "affected_guids": [
+        "269602"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/menu budowy.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/",
+      "type": "add",
+      "unit_id": "Global Seat of Power"
+    },
+    {
+      "affected_guids": [
+        "269602"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/menu budowy.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/",
+      "type": "add",
+      "unit_id": "Global Seat of Power"
+    },
+    {
+      "affected_guids": [
+        "269602"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/menu budowy.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/",
+      "type": "add",
+      "unit_id": "Global Seat of Power"
+    },
+    {
+      "affected_guids": [
+        "269602"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/menu budowy.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/",
+      "type": "add",
+      "unit_id": "Global Seat of Power"
+    },
+    {
+      "affected_guids": [
+        "269602"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/menu budowy.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/",
+      "type": "add",
+      "unit_id": "Global Seat of Power"
+    },
+    {
+      "affected_guids": [
+        "269602"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/menu budowy.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/",
+      "type": "add",
+      "unit_id": "Global Seat of Power"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ministerstwo pomocy spolecznej.include.xml",
+      "matches": 1,
+      "path": "/Values/",
+      "type": "add",
+      "unit_id": "Global Seat of Power"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ministerstwo pomocy spolecznej.include.xml",
+      "matches": 1,
+      "path": "/Values/",
+      "type": "add",
+      "unit_id": "Global Seat of Power"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ministerstwo pomocy spolecznej.include.xml",
+      "matches": 1,
+      "path": "/Values/",
+      "type": "add",
+      "unit_id": "Global Seat of Power"
+    },
+    {
+      "affected_guids": [
+        "1358000003",
+        "1358000067",
+        "1358000083",
+        "1358000106"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/ministerstwo pracy.include.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets/",
+      "type": "add",
+      "unit_id": "Global Seat of Power"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "269602": "data/config/export/main/asset/menu budowy.include.xml"
+  },
+  "regions": {
+    "Africa": [
+      "269602"
+    ],
+    "Arctic": [
+      "269602"
+    ],
+    "Colony01": [
+      "269602"
+    ],
+    "Mod2": [
+      "269602"
+    ],
+    "Moderate": []
+  },
+  "relpath": "global-seat-of-power",
+  "removed_entries": {},
+  "source_name": "global-seat-of-power",
+  "version": "1.12"
+}

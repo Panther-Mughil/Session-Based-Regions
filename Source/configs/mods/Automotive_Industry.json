@@ -1,0 +1,13 @@
+{
+  "mod_id": "Automotive_Industry",
+  "source_name": "Automotive Industry",
+  "version": "0.0163",
+  "regions": {
+    "Moderate": [
+      "1888999989"
+    ]
+  },
+  "provenance": {
+    "1888999989": "data/config/export/main/asset/assets.xml"
+  }
+}

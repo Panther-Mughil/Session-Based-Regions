@@ -1,0 +1,4118 @@
+{
+  "category_paths": {
+    "Africa:1500303065": [
+      [
+        "114553"
+      ]
+    ],
+    "Africa:1555000137": [
+      [
+        "114553"
+      ],
+      [
+        "119024"
+      ]
+    ],
+    "Africa:1555000165": [
+      [
+        "114554"
+      ],
+      [
+        "119024"
+      ]
+    ],
+    "Africa:1555000260": [
+      [
+        "114554"
+      ]
+    ],
+    "Colony01:1555000079": [
+      [
+        "25000193"
+      ],
+      [
+        "500950"
+      ]
+    ],
+    "Colony01:1555000164": [
+      [
+        "25000194"
+      ],
+      [
+        "500950"
+      ]
+    ],
+    "Colony01:1555000259": [
+      [
+        "25000194"
+      ],
+      [
+        "500950"
+      ]
+    ],
+    "Colony01:1555000278": [
+      [
+        "25000194"
+      ],
+      [
+        "500950"
+      ]
+    ],
+    "Colony01:1555000602": [
+      [
+        "25000194",
+        "7427"
+      ]
+    ],
+    "Colony01:1555001128": [
+      [
+        "5466"
+      ],
+      [
+        "500137"
+      ]
+    ],
+    "Moderate:101497": [
+      [
+        "25000189",
+        "1555000923"
+      ]
+    ],
+    "Moderate:101498": [
+      [
+        "25000189",
+        "1555000923"
+      ],
+      [
+        "25000190",
+        "1555000937"
+      ]
+    ],
+    "Moderate:101510": [
+      [
+        "25000189",
+        "1555000923"
+      ]
+    ],
+    "Moderate:101513": [
+      [
+        "25000189",
+        "1555000923"
+      ]
+    ],
+    "Moderate:101516": [
+      [
+        "25000189",
+        "1555000923"
+      ]
+    ],
+    "Moderate:102088": [
+      [
+        "25000189",
+        "1555000923"
+      ]
+    ],
+    "Moderate:102093": [
+      [
+        "25000189",
+        "1555000923"
+      ]
+    ],
+    "Moderate:102098": [
+      [
+        "25000189",
+        "1555000923"
+      ]
+    ],
+    "Moderate:102099": [
+      [
+        "25000189",
+        "1555000923"
+      ],
+      [
+        "25000189",
+        "1555000965"
+      ]
+    ],
+    "Moderate:102104": [
+      [
+        "25000189",
+        "1555000923"
+      ]
+    ],
+    "Moderate:102105": [
+      [
+        "25000189",
+        "1555000923"
+      ]
+    ],
+    "Moderate:102106": [
+      [
+        "25000189",
+        "1555000923"
+      ]
+    ],
+    "Moderate:102107": [
+      [
+        "25000189",
+        "1555000923"
+      ]
+    ],
+    "Moderate:102108": [
+      [
+        "25000189",
+        "1555000923"
+      ]
+    ],
+    "Moderate:102109": [
+      [
+        "25000189",
+        "1555000923"
+      ]
+    ],
+    "Moderate:102229": [
+      [
+        "25000189",
+        "1555000923"
+      ]
+    ],
+    "Moderate:102462": [
+      [
+        "25000189",
+        "1555000923"
+      ]
+    ],
+    "Moderate:102481": [
+      [
+        "25000189",
+        "1555000923"
+      ]
+    ],
+    "Moderate:102482": [
+      [
+        "25000189",
+        "1555000923"
+      ]
+    ],
+    "Moderate:102483": [
+      [
+        "25000189",
+        "1555000923"
+      ]
+    ],
+    "Moderate:102892": [
+      [
+        "25000189",
+        "1555000923"
+      ]
+    ],
+    "Moderate:103112": [
+      [
+        "25000189",
+        "1555000923"
+      ]
+    ],
+    "Moderate:103119": [
+      [
+        "25000189",
+        "1555000923"
+      ]
+    ],
+    "Moderate:114776": [
+      [
+        "25000189",
+        "1555000923"
+      ]
+    ],
+    "Moderate:114777": [
+      [
+        "25000189",
+        "1555000923"
+      ]
+    ],
+    "Moderate:117514": [
+      [
+        "25000190",
+        "1555000937"
+      ]
+    ],
+    "Moderate:117515": [
+      [
+        "25000190",
+        "1555000937"
+      ]
+    ],
+    "Moderate:117516": [
+      [
+        "25000190",
+        "1555000937"
+      ]
+    ],
+    "Moderate:117527": [
+      [
+        "25000190",
+        "1555000937"
+      ]
+    ],
+    "Moderate:118239": [
+      [
+        "25000189",
+        "1555000923"
+      ]
+    ],
+    "Moderate:118241": [
+      [
+        "25000189",
+        "1555000923"
+      ]
+    ],
+    "Moderate:134723": [
+      [
+        "25000190",
+        "1555000937"
+      ]
+    ],
+    "Moderate:134724": [
+      [
+        "25000190",
+        "1555000937"
+      ]
+    ],
+    "Moderate:134736": [
+      [
+        "25000189",
+        "1555000923"
+      ]
+    ],
+    "Moderate:134764": [
+      [
+        "25000189",
+        "1555000923"
+      ]
+    ],
+    "Moderate:137563": [
+      [
+        "25000189",
+        "1555000923"
+      ]
+    ],
+    "Moderate:137564": [
+      [
+        "25000189",
+        "1555000923"
+      ]
+    ],
+    "Moderate:137775": [
+      [
+        "25000189",
+        "1555000923"
+      ]
+    ],
+    "Moderate:137776": [
+      [
+        "25000189",
+        "1555000923"
+      ],
+      [
+        "25000190",
+        "1555000937"
+      ]
+    ],
+    "Moderate:1555000005": [],
+    "Moderate:1555000048": [
+      [
+        "1555000005",
+        "1555000200"
+      ]
+    ],
+    "Moderate:1555000058": [
+      [
+        "25000189"
+      ],
+      [
+        "500945"
+      ]
+    ],
+    "Moderate:1555000074": [
+      [
+        "25000190"
+      ],
+      [
+        "500945"
+      ]
+    ],
+    "Moderate:1555000077": [
+      [
+        "1555000005"
+      ],
+      [
+        "500945"
+      ]
+    ],
+    "Moderate:1555000099": [
+      [
+        "1555000005"
+      ]
+    ],
+    "Moderate:1555000102": [
+      [
+        "25000189"
+      ],
+      [
+        "500945"
+      ]
+    ],
+    "Moderate:1555000117": [
+      [
+        "25000191",
+        "1404423043"
+      ]
+    ],
+    "Moderate:1555000128": [
+      [
+        "1555000005"
+      ],
+      [
+        "500945"
+      ]
+    ],
+    "Moderate:1555000137": [
+      [
+        "500447"
+      ],
+      [
+        "500945"
+      ]
+    ],
+    "Moderate:1555000148": [
+      [
+        "25000191"
+      ],
+      [
+        "500945"
+      ]
+    ],
+    "Moderate:1555000153": [
+      [
+        "1555000005"
+      ],
+      [
+        "500094"
+      ]
+    ],
+    "Moderate:1555000167": [
+      [
+        "500447"
+      ],
+      [
+        "500945"
+      ]
+    ],
+    "Moderate:1555000177": [
+      [
+        "500447"
+      ],
+      [
+        "500945"
+      ]
+    ],
+    "Moderate:1555000181": [
+      [
+        "25000191",
+        "1404423043"
+      ]
+    ],
+    "Moderate:1555000196": [
+      [
+        "25000191",
+        "7286"
+      ]
+    ],
+    "Moderate:1555000200": [],
+    "Moderate:1555000220": [
+      [
+        "1555000005"
+      ],
+      [
+        "500094"
+      ]
+    ],
+    "Moderate:1555000247": [
+      [
+        "1555000005",
+        "1555000258"
+      ]
+    ],
+    "Moderate:1555000252": [
+      [
+        "1555000005",
+        "1555000200"
+      ]
+    ],
+    "Moderate:1555000253": [
+      [
+        "1555000005",
+        "1555000258"
+      ]
+    ],
+    "Moderate:1555000258": [],
+    "Moderate:1555000277": [
+      [
+        "25000191"
+      ],
+      [
+        "500945"
+      ]
+    ],
+    "Moderate:1555000380": [
+      [
+        "1555000005"
+      ],
+      [
+        "500943"
+      ]
+    ],
+    "Moderate:1555000496": [
+      [
+        "25000190"
+      ],
+      [
+        "500945"
+      ]
+    ],
+    "Moderate:1555000497": [
+      [
+        "1555000005",
+        "1555000200"
+      ]
+    ],
+    "Moderate:1555000646": [
+      [
+        "1555000005",
+        "1555000258"
+      ]
+    ],
+    "Moderate:1555000726": [
+      [
+        "25000190"
+      ],
+      [
+        "500945"
+      ]
+    ],
+    "Moderate:1555000733": [
+      [
+        "25000189"
+      ],
+      [
+        "500945"
+      ]
+    ],
+    "Moderate:1555000740": [
+      [
+        "1555000005"
+      ],
+      [
+        "500945"
+      ]
+    ],
+    "Moderate:1555000742": [
+      [
+        "1555000005"
+      ],
+      [
+        "500111"
+      ]
+    ],
+    "Moderate:1555000745": [
+      [
+        "1555000005"
+      ],
+      [
+        "500092"
+      ]
+    ],
+    "Moderate:1555000904": [
+      [
+        "25000189"
+      ],
+      [
+        "500092"
+      ]
+    ],
+    "Moderate:1555000917": [
+      [
+        "25000189",
+        "1555000923"
+      ]
+    ],
+    "Moderate:1555000923": [],
+    "Moderate:1555000934": [
+      [
+        "25000190",
+        "1555000937"
+      ]
+    ],
+    "Moderate:1555000937": [],
+    "Moderate:1555000960": [
+      [
+        "25000189",
+        "1555000965"
+      ]
+    ],
+    "Moderate:1555000965": [],
+    "Moderate:1555000990": [
+      [
+        "25000191"
+      ],
+      [
+        "500094"
+      ]
+    ],
+    "Moderate:1555000995": [
+      [
+        "25000189"
+      ],
+      [
+        "500945"
+      ]
+    ],
+    "Moderate:1555001041": [
+      [
+        "25000190"
+      ],
+      [
+        "500945"
+      ]
+    ],
+    "Moderate:1555001046": [
+      [
+        "25000191"
+      ],
+      [
+        "500945"
+      ]
+    ],
+    "Moderate:1555001049": [
+      [
+        "25000191"
+      ],
+      [
+        "500945"
+      ]
+    ],
+    "Moderate:1555001058": [
+      [
+        "1555000005"
+      ],
+      [
+        "500945"
+      ]
+    ],
+    "Moderate:1555001071": [
+      [
+        "500447"
+      ],
+      [
+        "500945"
+      ]
+    ],
+    "Moderate:1555001086": [
+      [
+        "500447"
+      ],
+      [
+        "500945"
+      ]
+    ],
+    "Moderate:1555001095": [
+      [
+        "500447"
+      ],
+      [
+        "500945"
+      ]
+    ],
+    "Moderate:1555001103": [
+      [
+        "1555000005"
+      ]
+    ],
+    "Moderate:1555001120": [
+      [
+        "1555000005"
+      ],
+      [
+        "500945"
+      ]
+    ],
+    "Moderate:1555001161": [
+      [
+        "1555000005"
+      ],
+      [
+        "500092"
+      ]
+    ],
+    "Moderate:1555001170": [
+      [
+        "1555000005"
+      ],
+      [
+        "500945"
+      ]
+    ],
+    "Moderate:1742110090": [
+      [
+        "500447"
+      ],
+      [
+        "500945"
+      ]
+    ],
+    "Moderate:24589": [
+      [
+        "25000189",
+        "1555000923"
+      ]
+    ],
+    "Moderate:25080": [
+      [
+        "25000190",
+        "1555000937"
+      ]
+    ],
+    "Moderate:25089": [
+      [
+        "25000190",
+        "1555000937"
+      ]
+    ],
+    "Moderate:25134": [
+      [
+        "25000190",
+        "1555000937"
+      ]
+    ],
+    "Moderate:25135": [
+      [
+        "25000190",
+        "1555000937"
+      ]
+    ],
+    "Moderate:269296": [
+      [
+        "25000189",
+        "1555000923"
+      ]
+    ],
+    "Moderate:269298": [
+      [
+        "25000189",
+        "1555000923"
+      ]
+    ],
+    "Moderate:269303": [
+      [
+        "25000189",
+        "1555000923"
+      ],
+      [
+        "25000190",
+        "1555000937"
+      ]
+    ],
+    "Moderate:30710": [
+      [
+        "25000189",
+        "1555000923"
+      ]
+    ],
+    "Moderate:454": [
+      [
+        "25000189",
+        "1555000923"
+      ]
+    ],
+    "Moderate:6858": [
+      [
+        "25000189",
+        "1555000965"
+      ]
+    ],
+    "Moderate:6859": [
+      [
+        "25000189",
+        "1555000965"
+      ]
+    ],
+    "Moderate:6860": [
+      [
+        "25000189",
+        "1555000965"
+      ]
+    ],
+    "Moderate:6861": [
+      [
+        "25000189",
+        "1555000965"
+      ]
+    ],
+    "Moderate:6862": [
+      [
+        "25000189",
+        "1555000965"
+      ]
+    ],
+    "Moderate:6863": [
+      [
+        "25000189",
+        "1555000965"
+      ]
+    ],
+    "Moderate:6864": [
+      [
+        "25000189",
+        "1555000965"
+      ]
+    ],
+    "Moderate:6865": [
+      [
+        "25000189",
+        "1555000965"
+      ]
+    ],
+    "Moderate:6866": [
+      [
+        "25000189",
+        "1555000965"
+      ]
+    ],
+    "Moderate:6867": [
+      [
+        "25000189",
+        "1555000965"
+      ]
+    ],
+    "Moderate:6868": [
+      [
+        "25000189",
+        "1555000965"
+      ]
+    ],
+    "Moderate:6869": [
+      [
+        "25000189",
+        "1555000965"
+      ]
+    ],
+    "Moderate:6871": [
+      [
+        "25000189",
+        "1555000965"
+      ]
+    ],
+    "Moderate:80001": [
+      [
+        "25000190",
+        "1555000937"
+      ]
+    ],
+    "Moderate:80002": [
+      [
+        "25000190",
+        "1555000937"
+      ]
+    ],
+    "Moderate:80003": [
+      [
+        "25000190",
+        "1555000937"
+      ]
+    ],
+    "Moderate:80004": [
+      [
+        "25000190",
+        "1555000937"
+      ]
+    ],
+    "Moderate:80005": [
+      [
+        "25000190",
+        "1555000937"
+      ]
+    ],
+    "Moderate:80006": [
+      [
+        "25000190",
+        "1555000937"
+      ]
+    ],
+    "Moderate:80007": [
+      [
+        "25000190",
+        "1555000937"
+      ]
+    ],
+    "Moderate:80008": [
+      [
+        "25000190",
+        "1555000937"
+      ]
+    ],
+    "Moderate:80009": [
+      [
+        "25000190",
+        "1555000937"
+      ]
+    ],
+    "Moderate:80010": [
+      [
+        "25000190",
+        "1555000937"
+      ]
+    ],
+    "Moderate:80011": [
+      [
+        "25000190",
+        "1555000937"
+      ]
+    ],
+    "Moderate:80012": [
+      [
+        "25000190",
+        "1555000937"
+      ]
+    ],
+    "Moderate:80013": [
+      [
+        "25000190",
+        "1555000937"
+      ]
+    ],
+    "Moderate:80014": [
+      [
+        "25000190",
+        "1555000937"
+      ]
+    ],
+    "Moderate:80015": [
+      [
+        "25000190",
+        "1555000937"
+      ]
+    ],
+    "Moderate:80017": [
+      [
+        "25000190",
+        "1555000937"
+      ]
+    ],
+    "Moderate:80045": [
+      [
+        "25000190",
+        "1555000937"
+      ]
+    ],
+    "Moderate:80046": [
+      [
+        "25000190",
+        "1555000937"
+      ]
+    ],
+    "Moderate:80047": [
+      [
+        "25000190",
+        "1555000937"
+      ]
+    ],
+    "Moderate:80048": [
+      [
+        "25000190",
+        "1555000937"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Africa": {
+        "added": [
+          "1500303065",
+          "1555000137",
+          "1555000165",
+          "1555000260"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Colony01": {
+        "added": [
+          "1555000079",
+          "1555000164",
+          "1555000259",
+          "1555000278",
+          "1555000602",
+          "1555001128"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Moderate": {
+        "added": [
+          "454",
+          "6858",
+          "6859",
+          "6860",
+          "6861",
+          "6862",
+          "6863",
+          "6864",
+          "6865",
+          "6866",
+          "6867",
+          "6868",
+          "6869",
+          "6871",
+          "24589",
+          "25080",
+          "25089",
+          "25134",
+          "25135",
+          "30710",
+          "80001",
+          "80002",
+          "80003",
+          "80004",
+          "80005",
+          "80006",
+          "80007",
+          "80008",
+          "80009",
+          "80010",
+          "80011",
+          "80012",
+          "80013",
+          "80014",
+          "80015",
+          "80017",
+          "80045",
+          "80046",
+          "80047",
+          "80048",
+          "101497",
+          "101498",
+          "101510",
+          "101513",
+          "101516",
+          "102088",
+          "102093",
+          "102098",
+          "102099",
+          "102104",
+          "102105",
+          "102106",
+          "102107",
+          "102108",
+          "102109",
+          "102229",
+          "102462",
+          "102481",
+          "102482",
+          "102483",
+          "102892",
+          "103112",
+          "103119",
+          "114776",
+          "114777",
+          "117514",
+          "117515",
+          "117516",
+          "117527",
+          "118239",
+          "118241",
+          "134723",
+          "134724",
+          "134736",
+          "134764",
+          "137563",
+          "137564",
+          "137775",
+          "137776",
+          "269296",
+          "269298",
+          "269303",
+          "1555000048",
+          "1555000058",
+          "1555000074",
+          "1555000077",
+          "1555000099",
+          "1555000102",
+          "1555000117",
+          "1555000128",
+          "1555000137",
+          "1555000148",
+          "1555000153",
+          "1555000167",
+          "1555000177",
+          "1555000181",
+          "1555000196",
+          "1555000220",
+          "1555000247",
+          "1555000252",
+          "1555000253",
+          "1555000277",
+          "1555000380",
+          "1555000496",
+          "1555000497",
+          "1555000646",
+          "1555000726",
+          "1555000733",
+          "1555000740",
+          "1555000742",
+          "1555000745",
+          "1555000904",
+          "1555000917",
+          "1555000934",
+          "1555000960",
+          "1555000990",
+          "1555000995",
+          "1555001041",
+          "1555001046",
+          "1555001049",
+          "1555001058",
+          "1555001071",
+          "1555001086",
+          "1555001095",
+          "1555001103",
+          "1555001120",
+          "1555001161",
+          "1555001170",
+          "1742110090"
+        ],
+        "categories_attached": [
+          "1555000005",
+          "1555000200",
+          "1555000258",
+          "1555000923",
+          "1555000937",
+          "1555000965"
+        ],
+        "categories_detached": [],
+        "moved": [
+          {
+            "guid": "3700",
+            "parents_added": [
+              "1555000200"
+            ],
+            "parents_removed": []
+          },
+          {
+            "guid": "101642",
+            "parents_added": [
+              "1555000200"
+            ],
+            "parents_removed": []
+          },
+          {
+            "guid": "1010524",
+            "parents_added": [
+              "1555000200"
+            ],
+            "parents_removed": []
+          },
+          {
+            "guid": "1999005385",
+            "parents_added": [
+              "1555000258"
+            ],
+            "parents_removed": []
+          }
+        ],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [
+        "1555000620"
+      ],
+      "condition": "#Taludas_shared_tradingcompany",
+      "conditional": true,
+      "file": "data/config/export/main/asset/production/trading.company.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addprevsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000247"
+      ],
+      "condition": "#Taludas_shared_tradingcompany",
+      "conditional": true,
+      "file": "data/config/export/main/asset/production/trading.company.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addprevsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000253"
+      ],
+      "condition": "#Taludas_shared_tradingcompany",
+      "conditional": true,
+      "file": "data/config/export/main/asset/production/trading.company.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addprevsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000608",
+        "1555000751"
+      ],
+      "condition": "#Taludas_shared_tradingcompany",
+      "conditional": true,
+      "file": "data/config/export/main/asset/production/trading.company.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addprevsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000254"
+      ],
+      "condition": "#Taludas_shared_tradingcompany",
+      "conditional": true,
+      "file": "data/config/export/main/asset/production/trading.company.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addprevsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000646",
+        "1555000650",
+        "1555000653"
+      ],
+      "condition": "#Taludas_shared_tradingcompany",
+      "conditional": true,
+      "file": "data/config/export/main/asset/production/trading.company.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addprevsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Taludas_shared_tradingcompany",
+      "conditional": true,
+      "file": "data/config/export/main/asset/production/trading.company.include.xml",
+      "matches": 1,
+      "path": "/Values/ModuleOwner/ConstructionOptions/",
+      "type": "add",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Taludas_shared_tradingcompany",
+      "conditional": true,
+      "file": "data/config/export/main/asset/production/trading.company.include.xml",
+      "matches": 1,
+      "path": "/Values/ModuleOwner/BlueprintModuleOption/",
+      "type": "merge",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Taludas_shared_tradingcompany",
+      "conditional": true,
+      "file": "data/config/export/main/asset/production/trading.company.include.xml",
+      "matches": 1,
+      "path": "/Values/ModuleOwner/ModuleLimits",
+      "type": "add",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000626",
+        "1555000627"
+      ],
+      "condition": "#NewHorizons",
+      "conditional": true,
+      "file": "data/config/export/main/asset/item/Import.Item.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#kurila-shared-wool-mill",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Mods_Compatibility/Kurila_compatibility.include.xml",
+      "matches": 2,
+      "path": "/Values/Cost/Costs/Item[Ingredient='1010205']",
+      "type": "merge",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#shared_rubber_factory_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Mods_Compatibility/Kurila_compatibility.include.xml",
+      "matches": 1,
+      "path": "/Values/Cost/Costs/Item[Ingredient='1010202']",
+      "type": "merge",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1500303101"
+      ],
+      "condition": "!#extended_enbesa_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Mods_Compatibility/Kurila_compatibility.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Elder=1][last()]",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1500303101"
+      ],
+      "condition": "!#extended_enbesa_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Mods_Compatibility/Kurila_compatibility.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Elder=1][last()]",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#production_works_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Mods_Compatibility/Kurila_compatibility.include.xml",
+      "matches": 1,
+      "path": "/Values/Standard",
+      "type": "merge",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#shared-sulfur-production-lion053",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Mods_Compatibility/Lion_compatibility.include.xml",
+      "matches": 1,
+      "path": "/Values/Cost/Costs/Item[Ingredient='1010202']",
+      "type": "merge",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000444",
+        "1555000446"
+      ],
+      "condition": "#subway_network_lion053",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Mods_Compatibility/Lion_compatibility.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#subway_network_lion053",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Mods_Compatibility/Lion_compatibility.include.xml",
+      "matches": 3,
+      "path": "/Values/Object/Skins/SkinList",
+      "type": "add",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000624"
+      ],
+      "condition": "#import_storagelist_saffron_taludas",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Mods_Compatibility/Taludas_compatibility.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000117",
+        "1555000181"
+      ],
+      "condition": "#IndustrializedLowTierProduction",
+      "conditional": true,
+      "conservative_loader_order": true,
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "reason": "menu target appeared later; retained because LoadAfter cycle ordering is undefined",
+      "type": "add",
+      "unit_id": "Drakkam-new-population-Merchants"
+    }
+  ],
+  "content_hash": "c8343904d105ea45e6fa4b344a85d635516b6b3b15c4f83a10d1082fafbed787",
+  "mod_id": "Drakkam-new-population-Merchants",
+  "moved_entries": {
+    "Moderate": [
+      {
+        "guid": "3700",
+        "parents_added": [
+          "1555000200"
+        ],
+        "parents_removed": []
+      },
+      {
+        "guid": "101642",
+        "parents_added": [
+          "1555000200"
+        ],
+        "parents_removed": []
+      },
+      {
+        "guid": "1010524",
+        "parents_added": [
+          "1555000200"
+        ],
+        "parents_removed": []
+      },
+      {
+        "guid": "1999005385",
+        "parents_added": [
+          "1555000258"
+        ],
+        "parents_removed": []
+      }
+    ]
+  },
+  "operations": [
+    {
+      "affected_guids": [
+        "1555000583"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Profiles.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555001185",
+        "1555001186",
+        "1555001187",
+        "1555001188",
+        "1555001189"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/residence.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000011",
+        "1555000904",
+        "1555000905",
+        "1555000906",
+        "1555000914"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/residence.include.old.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000005",
+        "1555000077",
+        "1555000099",
+        "1555000128",
+        "1555000153",
+        "1555000200",
+        "1555000220",
+        "1555000258",
+        "1555000380",
+        "1555000740",
+        "1555000742",
+        "1555000745",
+        "1555001058",
+        "1555001103",
+        "1555001120",
+        "1555001161",
+        "1555001170"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Merchant.menu.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000005"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Merchant.menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionMenu/RegionMenu/Moderate/CategoryMode/Tier/Categories/Item[Category='25000191']",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "3700",
+        "101642",
+        "1010524",
+        "1555000048",
+        "1555000200",
+        "1555000252",
+        "1555000497"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Merchant.menu.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000247",
+        "1555000253",
+        "1555000258",
+        "1555000646",
+        "1999005385"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Merchant.menu.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000132",
+        "1555000133",
+        "1555000289",
+        "1555000397",
+        "1555000398",
+        "1555000399",
+        "1555000483"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Effect.Pools.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000641"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/unique.buildings.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/construction.menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionMenu/PinButtonRegions/Moderate/PinButtonListLeft/Item[3]/Config/Values/CustomizableButtonConfig",
+      "type": "merge",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000904"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/construction.menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010343']",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000923"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/construction.menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010372']",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000102"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/construction.menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Farmer=50][last()]",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000733"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/construction.menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Farmer=50][last()]",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000965"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/construction.menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010358']",
+      "type": "addprevsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000995"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/construction.menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Farmer=150][last()]",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000058"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/construction.menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Farmer=150][last()]",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000074"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/construction.menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Worker=150][last()]",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000937"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/construction.menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Worker=150][last()]",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000726"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/construction.menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Worker=300][last()]",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000496"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/construction.menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Worker=500][last()]",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555001041"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/construction.menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Worker=750][last()]",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555001046"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/construction.menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Artisan=1][last()]",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000277"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/construction.menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Artisan=250][last()]",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555001049"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/construction.menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Artisan=250][last()]",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000148"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/construction.menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Artisan=1500][last()]",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000990"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/construction.menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Artisan=1500][last()]",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000137"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/construction.menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Investor=1][last()]",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1742110090"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/construction.menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Investor=750][last()]",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000167"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/construction.menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Investor=750][last()]",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555001086"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/construction.menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Investor=1750][last()]",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000177"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/construction.menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Investor=3000][last()]",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555001071",
+        "1555001095"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/construction.menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building=500021]",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000079"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/construction.menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000278"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/construction.menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500913']",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000164",
+        "1555000259"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/construction.menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500909']",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555001128"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/construction.menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Artista=900][last()]",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000137"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/construction.menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='114563']",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1500303065"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/construction.menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='114563']",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000260"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/construction.menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Elder=300][last()]",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000165"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/construction.menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Elder=600][last()]",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000904"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/construction.menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Farmer=0][last()]",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000745",
+        "1555001161"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/construction.menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500506']",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555001128"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/construction.menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='7305']",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000102"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/construction.menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Farmer=50][last()]",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000733"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/construction.menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Farmer=50][last()]",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000995"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/construction.menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Farmer=100][last()]",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000058"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/construction.menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Farmer=100][last()]",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000074"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/construction.menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Worker=150][last()]",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000726"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/construction.menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Worker=300][last()]",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000496"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/construction.menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Worker=500][last()]",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555001041"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/construction.menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Worker=500][last()]",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555001046"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/construction.menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Artisan=1][last()]",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000277"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/construction.menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Artisan=250][last()]",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555001049"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/construction.menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Artisan=250][last()]",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000148"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/construction.menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500003']",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000077",
+        "1555000128",
+        "1555000740",
+        "1555001058",
+        "1555001120",
+        "1555001170"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/construction.menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Engineer=1][last()]",
+      "type": "addprevsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000137"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/construction.menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Investor=1][last()]",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000167"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/construction.menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Investor=750][last()]",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1742110090"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/construction.menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Investor=750][last()]",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555001086"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/construction.menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Investor=1750][last()]",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000177"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/construction.menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Investor=3000][last()]",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555001095"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/construction.menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Investor=5000][last()]",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555001071"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/construction.menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Investor=5000][last()]",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000923"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/construction.menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010372']",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000965"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/construction.menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010358']",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000937"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/construction.menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010359']",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000990"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/construction.menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010362']",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000220"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/construction.menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010362']",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000258",
+        "1555000742"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/construction.menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='7291']",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000380"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/construction.menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500009']",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000278"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/construction.menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500913']",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000164",
+        "1555000259"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/construction.menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000079"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/construction.menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500908']",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000165"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/construction.menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000137"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/construction.menu.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='114563']",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Vanilla_Modifications/Vanilla.buildings.include.xml",
+      "matches": 2,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Vanilla_Modifications/Vanilla.buildings.include.xml",
+      "matches": 2,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Vanilla_Modifications/Vanilla.buildings.include.xml",
+      "matches": 2,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Vanilla_Modifications/Vanilla.buildings.include.xml",
+      "matches": 2,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Vanilla_Modifications/Vanilla.buildings.include.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000406",
+        "1555000407",
+        "1555000408",
+        "1555000832",
+        "1555000834",
+        "1555000837",
+        "1555000838",
+        "1555000878",
+        "1555000879",
+        "1555000884",
+        "1555000886",
+        "1555000888",
+        "1555000889",
+        "1555000890",
+        "1555000891",
+        "1555000900",
+        "1555000901"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/products/products.fake.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addprevsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555001068"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/production/mantel.clock.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555001063"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/production/mayonnaise.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555001040"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/production/pickles.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555001044"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/production/pickles.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000057"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/production/furniture.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "135088",
+        "1010267",
+        "1500011458",
+        "1500302134",
+        "1500302153",
+        "1555000057",
+        "1555000058"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/production/furniture.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000052"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/production/apple.pie.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addprevsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000073"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/production/apple.pie.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1010262",
+        "1010313",
+        "1404420046",
+        "1500010104",
+        "1555000052",
+        "1555000073",
+        "1555000074"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/production/apple.pie.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000146"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/production/olive.oil.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000736"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/production/steamer.trunks.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/production/fedora.include.xml",
+      "matches": 1,
+      "path": "/Values/Selection[ParticipantMessageArcheType='Resident_tier03_atWork']",
+      "type": "merge",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/production/fedora.include.xml",
+      "matches": 1,
+      "path": "/Values/Maintenance/Maintenances/Item[Product='1010116']",
+      "type": "merge",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000136"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/production/spices.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addprevsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "114441",
+        "114448",
+        "114452",
+        "133030",
+        "1555000134",
+        "1555000136",
+        "1555000137"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/production/spices.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "114441",
+        "114448",
+        "114452",
+        "133030",
+        "1555000134",
+        "1555000136",
+        "1555000138"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/production/spices.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "114441",
+        "114448",
+        "114452",
+        "133030",
+        "1555000079",
+        "1555000134",
+        "1555000136"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/production/spices.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000163"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/production/newspaper.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000164"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/production/newspaper.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000165"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/production/newspaper.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000166"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/production/newspaper.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000383"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/production/waste.extractor.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000502"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/production/waste.extractor.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000503"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/production/waste.extractor.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/production/waste.extractor.include.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "add",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/production/waste.extractor.include.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "add",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000151"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/production/apothecary.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "5463",
+        "5814",
+        "114447",
+        "114453",
+        "1555000151",
+        "1555000153"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/production/apothecary.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "190762",
+        "194015",
+        "1555000152"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/production/apothecary.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000153"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/production/apothecary.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010362']",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000181"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/production/rope.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addprevsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "100451",
+        "1010266",
+        "1010297",
+        "1010304",
+        "1010305",
+        "1500301340",
+        "1555000380"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/production/rope.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000211",
+        "1555000506",
+        "1555000508"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/production/public.transportation.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "117744",
+        "601326",
+        "1010136",
+        "1555000166",
+        "1555000192",
+        "1555000193",
+        "1555000210",
+        "1555000211",
+        "1555000220"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/production/public.transportation.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "190762",
+        "601326",
+        "601445",
+        "1555000194",
+        "1555000688",
+        "1555000689",
+        "1555000690",
+        "1555000691",
+        "1555000692",
+        "1555001127"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/production/public.transportation.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000771",
+        "1555000772",
+        "1555000773"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/production/public.transportation.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000917"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/production/plaza.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "454",
+        "24589",
+        "30710",
+        "101497",
+        "101498",
+        "101510",
+        "101513",
+        "101516",
+        "102088",
+        "102093",
+        "102098",
+        "102099",
+        "102104",
+        "102105",
+        "102106",
+        "102107",
+        "102108",
+        "102109",
+        "102229",
+        "102462",
+        "102481",
+        "102482",
+        "102483",
+        "102892",
+        "103112",
+        "103119",
+        "114776",
+        "114777",
+        "118239",
+        "118241",
+        "134736",
+        "134764",
+        "137563",
+        "137564",
+        "137775",
+        "137776",
+        "269296",
+        "269298",
+        "269303",
+        "1555000917",
+        "1555000923"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/production/plaza.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000048"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/production/merchant.harbor.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000252"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/production/merchant.harbor.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000497"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/production/merchant.harbor.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000934"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/production/carnival.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "25080",
+        "25089",
+        "25134",
+        "25135",
+        "80001",
+        "80002",
+        "80003",
+        "80004",
+        "80005",
+        "80006",
+        "80007",
+        "80008",
+        "80009",
+        "80010",
+        "80011",
+        "80012",
+        "80013",
+        "80014",
+        "80015",
+        "80017",
+        "80045",
+        "80046",
+        "80047",
+        "80048",
+        "101498",
+        "117514",
+        "117515",
+        "117516",
+        "117527",
+        "134723",
+        "134724",
+        "137776",
+        "269303",
+        "1555000934",
+        "1555000937"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/production/carnival.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000990"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/production/court.house.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000960"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/production/chapel.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "6858",
+        "6859",
+        "6860",
+        "6861",
+        "6862",
+        "6863",
+        "6864",
+        "6865",
+        "6866",
+        "6867",
+        "6868",
+        "6869",
+        "6871",
+        "102099",
+        "1555000960",
+        "1555000965"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/production/chapel.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555001079",
+        "1555001080",
+        "1555001082"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/production/bourbon.whiskey.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555001084",
+        "1555001085",
+        "1555001176",
+        "1555001177",
+        "1555001178",
+        "1555001179",
+        "1555001180",
+        "1555001181",
+        "1555001182",
+        "1555001183"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/production/bourbon.whiskey.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555001055"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/production/music.box.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555001105"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/production/trade.contract.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addprevsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555001110",
+        "1555001111",
+        "1555001112",
+        "1555001113"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/production/trade.contract.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555001106"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/production/trade.contract.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addprevsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555001107"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/production/trade.contract.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addprevsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555001108"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/production/trade.contract.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addprevsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555001109"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/production/trade.contract.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addprevsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000412"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/production/trade.contract.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000256"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/production/trade.contract.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addprevsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000132"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/production/trade.contract.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addprevsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000133"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/production/trade.contract.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addprevsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000289"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/production/trade.contract.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addprevsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000257"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/production/trade.contract.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addprevsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000397"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/production/trade.contract.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addprevsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000398"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/production/trade.contract.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addprevsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000399"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/production/trade.contract.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addprevsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "101270",
+        "117744",
+        "135134",
+        "1010266",
+        "1010269",
+        "1010291",
+        "1010304",
+        "1010313",
+        "1010316",
+        "1500010104",
+        "1555000073",
+        "1555000132",
+        "1555000166",
+        "1555000211",
+        "1555000259",
+        "1555001107",
+        "1742100407",
+        "1742100409"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/production/trade.contract.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "101270",
+        "117744",
+        "135134",
+        "1010266",
+        "1010269",
+        "1010291",
+        "1010304",
+        "1010313",
+        "1010316",
+        "1500010104",
+        "1555000073",
+        "1555000166",
+        "1555000211",
+        "1555000260",
+        "1555000397",
+        "1555001107",
+        "1742100407",
+        "1742100409"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/production/trade.contract.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "101270",
+        "117744",
+        "135134",
+        "1010266",
+        "1010291",
+        "1010304",
+        "1010316",
+        "1555000073",
+        "1555000166",
+        "1555000211",
+        "1555001105",
+        "1555001107",
+        "1555001118",
+        "1555001120",
+        "1742100407",
+        "1742100409"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/production/trade.contract.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000261",
+        "1555000435",
+        "1555000436"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/production/trade.contract.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000620"
+      ],
+      "condition": "#Taludas_shared_tradingcompany",
+      "conditional": true,
+      "file": "data/config/export/main/asset/production/trading.company.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addprevsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000247"
+      ],
+      "condition": "#Taludas_shared_tradingcompany",
+      "conditional": true,
+      "file": "data/config/export/main/asset/production/trading.company.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addprevsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000253"
+      ],
+      "condition": "#Taludas_shared_tradingcompany",
+      "conditional": true,
+      "file": "data/config/export/main/asset/production/trading.company.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addprevsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000608",
+        "1555000751"
+      ],
+      "condition": "#Taludas_shared_tradingcompany",
+      "conditional": true,
+      "file": "data/config/export/main/asset/production/trading.company.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addprevsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000254"
+      ],
+      "condition": "#Taludas_shared_tradingcompany",
+      "conditional": true,
+      "file": "data/config/export/main/asset/production/trading.company.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addprevsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000646",
+        "1555000650",
+        "1555000653"
+      ],
+      "condition": "#Taludas_shared_tradingcompany",
+      "conditional": true,
+      "file": "data/config/export/main/asset/production/trading.company.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addprevsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Taludas_shared_tradingcompany",
+      "conditional": true,
+      "file": "data/config/export/main/asset/production/trading.company.include.xml",
+      "matches": 1,
+      "path": "/Values/ModuleOwner/ConstructionOptions/",
+      "type": "add",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Taludas_shared_tradingcompany",
+      "conditional": true,
+      "file": "data/config/export/main/asset/production/trading.company.include.xml",
+      "matches": 1,
+      "path": "/Values/ModuleOwner/BlueprintModuleOption/",
+      "type": "merge",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Taludas_shared_tradingcompany",
+      "conditional": true,
+      "file": "data/config/export/main/asset/production/trading.company.include.xml",
+      "matches": 1,
+      "path": "/Values/ModuleOwner/ModuleLimits",
+      "type": "add",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000248"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/production/trading.company.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addprevsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000600",
+        "1555000608",
+        "1555000620",
+        "1555000742",
+        "1555001101"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/production/trading.company.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000196"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/production/train.stations.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/",
+      "type": "add",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000212",
+        "1555000213",
+        "1555000719",
+        "1555001159"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/production/train.stations.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000603",
+        "1555000604"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/production/train.stations.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000605",
+        "1555000606",
+        "1555001169"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/production/train.stations.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000602"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/production/train.stations.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/",
+      "type": "add",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "7103",
+        "190011",
+        "190846",
+        "193771",
+        "194008",
+        "1555000800",
+        "1555000801",
+        "1555000802",
+        "1555000894"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/production/train.stations.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "190011",
+        "194008",
+        "1555000799"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/production/train.stations.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1010136",
+        "1555000193",
+        "1555000210",
+        "1555000211",
+        "1555000602",
+        "1555000603",
+        "1555000745",
+        "1555001159"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/production/train.stations.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1010136",
+        "1555000196",
+        "1555000211",
+        "1555000597",
+        "1555000603",
+        "1555001128",
+        "1555001169"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/production/train.stations.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000555",
+        "1555000557",
+        "1555000559",
+        "1555000561",
+        "1555000563",
+        "1555000565",
+        "1555000567",
+        "1555000596",
+        "1555000608",
+        "1555000609",
+        "1555000610",
+        "1555000614",
+        "1555000615",
+        "1555000616",
+        "1555000617",
+        "1555000618",
+        "1555000619",
+        "1555000622",
+        "1555000623",
+        "1555000625",
+        "1555000628",
+        "1555000629",
+        "1555000753",
+        "1555000755",
+        "1555000757"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/item/Import.Item.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000626",
+        "1555000627"
+      ],
+      "condition": "#NewHorizons",
+      "conditional": true,
+      "file": "data/config/export/main/asset/item/Import.Item.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#kurila-shared-wool-mill",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Mods_Compatibility/Kurila_compatibility.include.xml",
+      "matches": 2,
+      "path": "/Values/Cost/Costs/Item[Ingredient='1010205']",
+      "type": "merge",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#shared_rubber_factory_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Mods_Compatibility/Kurila_compatibility.include.xml",
+      "matches": 1,
+      "path": "/Values/Cost/Costs/Item[Ingredient='1010202']",
+      "type": "merge",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1500303101"
+      ],
+      "condition": "!#extended_enbesa_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Mods_Compatibility/Kurila_compatibility.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Elder=1][last()]",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1500303101"
+      ],
+      "condition": "!#extended_enbesa_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Mods_Compatibility/Kurila_compatibility.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Elder=1][last()]",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#production_works_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Mods_Compatibility/Kurila_compatibility.include.xml",
+      "matches": 1,
+      "path": "/Values/Standard",
+      "type": "merge",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#shared-sulfur-production-lion053",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Mods_Compatibility/Lion_compatibility.include.xml",
+      "matches": 1,
+      "path": "/Values/Cost/Costs/Item[Ingredient='1010202']",
+      "type": "merge",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000444",
+        "1555000446"
+      ],
+      "condition": "#subway_network_lion053",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Mods_Compatibility/Lion_compatibility.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#subway_network_lion053",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Mods_Compatibility/Lion_compatibility.include.xml",
+      "matches": 3,
+      "path": "/Values/Object/Skins/SkinList",
+      "type": "add",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000624"
+      ],
+      "condition": "#import_storagelist_saffron_taludas",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Mods_Compatibility/Taludas_compatibility.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Drakkam-new-population-Merchants"
+    },
+    {
+      "affected_guids": [
+        "1555000117",
+        "1555000181"
+      ],
+      "condition": "#IndustrializedLowTierProduction",
+      "conditional": true,
+      "conservative_loader_order": true,
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "reason": "menu target appeared later; retained because LoadAfter cycle ordering is undefined",
+      "type": "add",
+      "unit_id": "Drakkam-new-population-Merchants"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_conservatively_possible_menu_addition",
+  "possible_menu_additions": [
+    {
+      "condition": "#IndustrializedLowTierProduction",
+      "reason": "menu target appeared later; retained because LoadAfter cycle ordering is undefined",
+      "target_guids": [
+        "1404423043"
+      ]
+    }
+  ],
+  "provenance": {
+    "1500303065": "data/config/export/main/asset/construction.menu.include.xml",
+    "1555000058": "data/config/export/main/asset/construction.menu.include.xml",
+    "1555000074": "data/config/export/main/asset/construction.menu.include.xml",
+    "1555000077": "data/config/export/main/asset/construction.menu.include.xml",
+    "1555000079": "data/config/export/main/asset/construction.menu.include.xml",
+    "1555000102": "data/config/export/main/asset/construction.menu.include.xml",
+    "1555000128": "data/config/export/main/asset/construction.menu.include.xml",
+    "1555000137": "data/config/export/main/asset/construction.menu.include.xml",
+    "1555000148": "data/config/export/main/asset/construction.menu.include.xml",
+    "1555000153": "data/config/export/main/asset/production/apothecary.include.xml",
+    "1555000164": "data/config/export/main/asset/construction.menu.include.xml",
+    "1555000165": "data/config/export/main/asset/construction.menu.include.xml",
+    "1555000167": "data/config/export/main/asset/construction.menu.include.xml",
+    "1555000177": "data/config/export/main/asset/construction.menu.include.xml",
+    "1555000196": "data/config/export/main/asset/production/train.stations.include.xml",
+    "1555000220": "data/config/export/main/asset/construction.menu.include.xml",
+    "1555000259": "data/config/export/main/asset/construction.menu.include.xml",
+    "1555000260": "data/config/export/main/asset/construction.menu.include.xml",
+    "1555000277": "data/config/export/main/asset/construction.menu.include.xml",
+    "1555000278": "data/config/export/main/asset/construction.menu.include.xml",
+    "1555000380": "data/config/export/main/asset/construction.menu.include.xml",
+    "1555000496": "data/config/export/main/asset/construction.menu.include.xml",
+    "1555000602": "data/config/export/main/asset/production/train.stations.include.xml",
+    "1555000726": "data/config/export/main/asset/construction.menu.include.xml",
+    "1555000733": "data/config/export/main/asset/construction.menu.include.xml",
+    "1555000740": "data/config/export/main/asset/construction.menu.include.xml",
+    "1555000742": "data/config/export/main/asset/construction.menu.include.xml",
+    "1555000745": "data/config/export/main/asset/construction.menu.include.xml",
+    "1555000904": "data/config/export/main/asset/construction.menu.include.xml",
+    "1555000990": "data/config/export/main/asset/construction.menu.include.xml",
+    "1555000995": "data/config/export/main/asset/construction.menu.include.xml",
+    "1555001041": "data/config/export/main/asset/construction.menu.include.xml",
+    "1555001046": "data/config/export/main/asset/construction.menu.include.xml",
+    "1555001049": "data/config/export/main/asset/construction.menu.include.xml",
+    "1555001058": "data/config/export/main/asset/construction.menu.include.xml",
+    "1555001071": "data/config/export/main/asset/construction.menu.include.xml",
+    "1555001086": "data/config/export/main/asset/construction.menu.include.xml",
+    "1555001095": "data/config/export/main/asset/construction.menu.include.xml",
+    "1555001120": "data/config/export/main/asset/construction.menu.include.xml",
+    "1555001128": "data/config/export/main/asset/construction.menu.include.xml",
+    "1555001161": "data/config/export/main/asset/construction.menu.include.xml",
+    "1555001170": "data/config/export/main/asset/construction.menu.include.xml",
+    "1742110090": "data/config/export/main/asset/construction.menu.include.xml"
+  },
+  "regions": {
+    "Africa": [
+      "1500303065",
+      "1555000137",
+      "1555000165",
+      "1555000260"
+    ],
+    "Colony01": [
+      "1555000079",
+      "1555000164",
+      "1555000259",
+      "1555000278",
+      "1555000602",
+      "1555001128"
+    ],
+    "Moderate": [
+      "454",
+      "6858",
+      "6859",
+      "6860",
+      "6861",
+      "6862",
+      "6863",
+      "6864",
+      "6865",
+      "6866",
+      "6867",
+      "6868",
+      "6869",
+      "6871",
+      "24589",
+      "25080",
+      "25089",
+      "25134",
+      "25135",
+      "30710",
+      "80001",
+      "80002",
+      "80003",
+      "80004",
+      "80005",
+      "80006",
+      "80007",
+      "80008",
+      "80009",
+      "80010",
+      "80011",
+      "80012",
+      "80013",
+      "80014",
+      "80015",
+      "80017",
+      "80045",
+      "80046",
+      "80047",
+      "80048",
+      "101497",
+      "101498",
+      "101510",
+      "101513",
+      "101516",
+      "102088",
+      "102093",
+      "102098",
+      "102099",
+      "102104",
+      "102105",
+      "102106",
+      "102107",
+      "102108",
+      "102109",
+      "102229",
+      "102462",
+      "102481",
+      "102482",
+      "102483",
+      "102892",
+      "103112",
+      "103119",
+      "114776",
+      "114777",
+      "117514",
+      "117515",
+      "117516",
+      "117527",
+      "118239",
+      "118241",
+      "134723",
+      "134724",
+      "134736",
+      "134764",
+      "137563",
+      "137564",
+      "137775",
+      "137776",
+      "269296",
+      "269298",
+      "269303",
+      "1555000005",
+      "1555000048",
+      "1555000058",
+      "1555000074",
+      "1555000077",
+      "1555000099",
+      "1555000102",
+      "1555000117",
+      "1555000128",
+      "1555000137",
+      "1555000148",
+      "1555000153",
+      "1555000167",
+      "1555000177",
+      "1555000181",
+      "1555000196",
+      "1555000200",
+      "1555000220",
+      "1555000247",
+      "1555000252",
+      "1555000253",
+      "1555000258",
+      "1555000277",
+      "1555000380",
+      "1555000496",
+      "1555000497",
+      "1555000646",
+      "1555000726",
+      "1555000733",
+      "1555000740",
+      "1555000742",
+      "1555000745",
+      "1555000904",
+      "1555000917",
+      "1555000923",
+      "1555000934",
+      "1555000937",
+      "1555000960",
+      "1555000965",
+      "1555000990",
+      "1555000995",
+      "1555001041",
+      "1555001046",
+      "1555001049",
+      "1555001058",
+      "1555001071",
+      "1555001086",
+      "1555001095",
+      "1555001103",
+      "1555001120",
+      "1555001161",
+      "1555001170",
+      "1742110090"
+    ]
+  },
+  "relpath": "merchants",
+  "removed_entries": {},
+  "source_name": "New Population Merchants (Drakkam)",
+  "version": "1.0.4"
+}

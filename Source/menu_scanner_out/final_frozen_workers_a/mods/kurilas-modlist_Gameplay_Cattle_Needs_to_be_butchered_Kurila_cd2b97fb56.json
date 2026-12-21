@@ -1,0 +1,21 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": null,
+  "mod_id": "Cattle Needs to be butchered",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_inactive_duplicate",
+  "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit cattle-need-to-be-butchered-kurila",
+  "regions": {},
+  "relpath": "kurilas-modlist/[Gameplay] Cattle Needs to be butchered (Kurila)",
+  "removed_entries": {},
+  "source_name": "Cattle Needs to be butchered (Kurila)",
+  "version": "1.5.2"
+}

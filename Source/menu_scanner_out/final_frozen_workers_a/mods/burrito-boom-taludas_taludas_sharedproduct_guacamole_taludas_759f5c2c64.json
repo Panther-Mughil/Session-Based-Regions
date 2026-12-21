@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "a8cd9b0972fe3da844bd62fe4212136da31873c55048ce7dad00d34848f760c1",
+  "mod_id": "Taludas_sharedproduct_guacamole",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "burrito-boom-taludas/taludas/sharedproduct_guacamole_taludas",
+  "removed_entries": {},
+  "source_name": "sharedproduct_guacamole (Taludas)",
+  "version": "2.2"
+}

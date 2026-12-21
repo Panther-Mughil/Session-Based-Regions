@@ -1,0 +1,13 @@
+{
+  "mod_id": "city_butcher",
+  "source_name": "building-city-butcher-aw",
+  "version": "1.0",
+  "regions": {
+    "Moderate": [
+      "2122390031"
+    ]
+  },
+  "provenance": {
+    "2122390031": "data/config/export/main/asset/assets.xml"
+  }
+}

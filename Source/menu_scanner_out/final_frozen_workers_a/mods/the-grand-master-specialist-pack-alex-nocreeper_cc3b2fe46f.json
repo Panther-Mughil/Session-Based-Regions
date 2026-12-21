@@ -1,0 +1,326 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "eaecf246bb6d204ab7279e6eef4fc3da0fc4e39ad5fb6a92d8a84ad0f694e25f",
+  "mod_id": "The_Grand_Master_Specialist_Pack_Farms",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1010264",
+        "1800003010"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "The_Grand_Master_Specialist_Pack_Farms"
+    },
+    {
+      "affected_guids": [
+        "25128",
+        "1010262",
+        "1800003012"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "The_Grand_Master_Specialist_Pack_Farms"
+    },
+    {
+      "affected_guids": [
+        "25019",
+        "1010265",
+        "1800003014"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "The_Grand_Master_Specialist_Pack_Farms"
+    },
+    {
+      "affected_guids": [
+        "100654",
+        "1800003016"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "The_Grand_Master_Specialist_Pack_Farms"
+    },
+    {
+      "affected_guids": [
+        "100655",
+        "1800003018"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "The_Grand_Master_Specialist_Pack_Farms"
+    },
+    {
+      "affected_guids": [
+        "25003",
+        "101270",
+        "1800003020"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "The_Grand_Master_Specialist_Pack_Farms"
+    },
+    {
+      "affected_guids": [
+        "101263",
+        "1800003022"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "The_Grand_Master_Specialist_Pack_Farms"
+    },
+    {
+      "affected_guids": [
+        "25006",
+        "1010333",
+        "1800003024"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "The_Grand_Master_Specialist_Pack_Farms"
+    },
+    {
+      "affected_guids": [
+        "24798",
+        "1010329",
+        "1800003026"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "The_Grand_Master_Specialist_Pack_Farms"
+    },
+    {
+      "affected_guids": [
+        "1010331",
+        "1800003028"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "The_Grand_Master_Specialist_Pack_Farms"
+    },
+    {
+      "affected_guids": [
+        "25009",
+        "1010332",
+        "1800003030"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "The_Grand_Master_Specialist_Pack_Farms"
+    },
+    {
+      "affected_guids": [
+        "25005",
+        "101251",
+        "1800003032"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "The_Grand_Master_Specialist_Pack_Farms"
+    },
+    {
+      "affected_guids": [
+        "25020",
+        "114452",
+        "1800003034"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "The_Grand_Master_Specialist_Pack_Farms"
+    },
+    {
+      "affected_guids": [
+        "5814",
+        "1800003036"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "The_Grand_Master_Specialist_Pack_Farms"
+    },
+    {
+      "affected_guids": [
+        "5463",
+        "1800003038"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "The_Grand_Master_Specialist_Pack_Farms"
+    },
+    {
+      "affected_guids": [
+        "114448",
+        "1800003040"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "The_Grand_Master_Specialist_Pack_Farms"
+    },
+    {
+      "affected_guids": [
+        "114447",
+        "1800003042"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "The_Grand_Master_Specialist_Pack_Farms"
+    },
+    {
+      "affected_guids": [
+        "114451",
+        "1800003044"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "The_Grand_Master_Specialist_Pack_Farms"
+    },
+    {
+      "affected_guids": [
+        "114450",
+        "1800003046"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "The_Grand_Master_Specialist_Pack_Farms"
+    },
+    {
+      "affected_guids": [
+        "114453",
+        "1800003048"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "The_Grand_Master_Specialist_Pack_Farms"
+    },
+    {
+      "affected_guids": [
+        "1010330",
+        "1800003262"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "The_Grand_Master_Specialist_Pack_Farms"
+    },
+    {
+      "affected_guids": [
+        "1800003050"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "The_Grand_Master_Specialist_Pack_Farms"
+    },
+    {
+      "affected_guids": [
+        "1800003051"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "The_Grand_Master_Specialist_Pack_Farms"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "the-grand-master-specialist-pack-alex-nocreeper",
+  "removed_entries": {},
+  "source_name": "The Grand Master Fertility Specialist Pack",
+  "version": "1.0"
+}

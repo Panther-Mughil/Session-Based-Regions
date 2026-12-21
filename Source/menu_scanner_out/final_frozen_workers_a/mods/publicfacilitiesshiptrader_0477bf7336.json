@@ -1,0 +1,91 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "dd59dfbd555ecbd8de974e1d2981e4ff7a75a98b56caeda27b2ee6c48ed598b4",
+  "mod_id": "PublicFacilitiesShipTrader",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 4,
+      "path": "//Asset[Template = 'PopulationLevel7']/Values/PopulationLevel7/PopulationOutputs/Item[Amount = '100']/Amount",
+      "type": "merge",
+      "unit_id": "PublicFacilitiesShipTrader"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Market",
+      "type": "merge",
+      "unit_id": "PublicFacilitiesShipTrader"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 4,
+      "path": "/Values/ItemContainer",
+      "type": "merge",
+      "unit_id": "PublicFacilitiesShipTrader"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Attacker",
+      "type": "merge",
+      "unit_id": "PublicFacilitiesShipTrader"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/Cost/InfluenceCostPoints",
+      "type": "merge",
+      "unit_id": "PublicFacilitiesShipTrader"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/FactoryBase/FactoryOutputs/Item",
+      "type": "merge",
+      "unit_id": "PublicFacilitiesShipTrader"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 89,
+      "path": "//Item/MaxStackSize",
+      "type": "replace",
+      "unit_id": "PublicFacilitiesShipTrader"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "publicfacilitiesshiptrader",
+  "removed_entries": {},
+  "source_name": "Public Facilities Ship Trader",
+  "version": "2025.06.27"
+}

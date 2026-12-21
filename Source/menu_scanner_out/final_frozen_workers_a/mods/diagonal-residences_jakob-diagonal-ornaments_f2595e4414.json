@@ -1,0 +1,21 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": null,
+  "mod_id": "jakob-diagonal-ornaments",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_inactive_duplicate",
+  "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit new-world-cities/jakob-diagonal-ornaments",
+  "regions": {},
+  "relpath": "diagonal-residences/jakob-diagonal-ornaments",
+  "removed_entries": {},
+  "source_name": "Diagonal Ornaments",
+  "version": "1.0.6"
+}

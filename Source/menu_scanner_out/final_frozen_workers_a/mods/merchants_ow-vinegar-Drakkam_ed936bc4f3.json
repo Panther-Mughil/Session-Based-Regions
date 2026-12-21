@@ -1,0 +1,48 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "b96173180aa6617726172ad3dbf0fbc655a5caa7e5bb6d3ef02f0dd0021ad50f",
+  "mod_id": "ow-vinegar-Drakkam",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1555000994"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "ow-vinegar-Drakkam"
+    },
+    {
+      "affected_guids": [
+        "100655",
+        "1404420046",
+        "1555000994",
+        "1555000995"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "ow-vinegar-Drakkam"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "merchants/ow-vinegar-Drakkam",
+  "removed_entries": {},
+  "source_name": "OW Vinegar (Drakkam)",
+  "version": "1.2.2"
+}

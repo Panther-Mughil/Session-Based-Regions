@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "2f6f401601aa209b3d6b52da4391c4124b9f70954e756d755e10a85a7820ee7e",
+  "mod_id": "expedition_morale",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "expedition-morale",
+  "removed_entries": {},
+  "source_name": "Expedition Morale",
+  "version": "1.0.3"
+}

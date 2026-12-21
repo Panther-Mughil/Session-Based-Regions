@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "6b6d5f8f8427a5f06bab49cd7297a33337f08d2dbc9d45c9fb21bb7a9b12b3b6",
+  "mod_id": "Deserter_Portrait",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "deserter-portrait",
+  "removed_entries": {},
+  "source_name": "Worker Deserter Portrait Unlock",
+  "version": "1.0"
+}

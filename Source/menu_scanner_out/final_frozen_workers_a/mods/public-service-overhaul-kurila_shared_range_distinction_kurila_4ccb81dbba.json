@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "15db25f2d9d6fc42722ea5cbf833d2d93bfa38e6a38dc77d06a726f067c3df68",
+  "mod_id": "shared_range_distinction_kurila",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "public-service-overhaul-kurila/shared_range_distinction_kurila",
+  "removed_entries": {},
+  "source_name": "Range Distinction (Kurila)",
+  "version": "1.2.1"
+}

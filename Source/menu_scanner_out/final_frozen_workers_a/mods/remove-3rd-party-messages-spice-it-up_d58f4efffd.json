@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "d0ea2161b4903f9c4d33a7fcfb19de7e4227cfc3cda9bfac63f765d0645870b3",
+  "mod_id": "Spice_3rdPartyMessages",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "remove-3rd-party-messages-spice-it-up",
+  "removed_entries": {},
+  "source_name": "Third-Party Messages Removed",
+  "version": "1.0.2"
+}

@@ -1,0 +1,140 @@
+{
+  "category_paths": {
+    "Moderate:6800100": [
+      [
+        "25000191",
+        "500953"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Moderate": {
+        "added": [
+          "6800100"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [],
+  "content_hash": "35f04e256e15584e9a757f4f85a62284eff269d1bbe9bab12df064c385348db5",
+  "mod_id": "[Gameplay] 02 Combat Overhaul AI  ",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "6800100"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "[Gameplay] 02 Combat Overhaul AI  "
+    },
+    {
+      "affected_guids": [
+        "6800100"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010525']",
+      "type": "addnextsibling",
+      "unit_id": "[Gameplay] 02 Combat Overhaul AI  "
+    },
+    {
+      "affected_guids": [
+        "6800050"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "[Gameplay] 02 Combat Overhaul AI  "
+    },
+    {
+      "affected_guids": [
+        "6700105"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "[Gameplay] 02 Combat Overhaul AI  "
+    },
+    {
+      "affected_guids": [
+        "6700104"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "[Gameplay] 02 Combat Overhaul AI  "
+    },
+    {
+      "affected_guids": [
+        "6700103"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "[Gameplay] 02 Combat Overhaul AI  "
+    },
+    {
+      "affected_guids": [
+        "6800006"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "[Gameplay] 02 Combat Overhaul AI  "
+    },
+    {
+      "affected_guids": [
+        "6800000"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "[Gameplay] 02 Combat Overhaul AI  "
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "6800100": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Moderate": [
+      "6800100"
+    ]
+  },
+  "relpath": "combat-overhaul-02-ai-normal",
+  "removed_entries": {},
+  "source_name": "02 Combat Overhaul AI",
+  "version": "17.2.1.7"
+}

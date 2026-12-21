@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "8bdf39ea0de9fbb42560c247e53f6eb5099227a45a85e407b3a5eb9e3f936a06",
+  "mod_id": "natoncy_return_to_the_orient_shared_storagelist",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "return-to-the-orient/shared_storagelist",
+  "removed_entries": {},
+  "source_name": "Return to the Orient - Shared Storagelist",
+  "version": "1.0.0"
+}

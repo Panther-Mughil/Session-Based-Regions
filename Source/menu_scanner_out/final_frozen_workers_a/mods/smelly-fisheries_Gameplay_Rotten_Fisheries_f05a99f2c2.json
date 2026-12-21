@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "41d262b9ec62993ae9a088fc2b4e0a134d24644b47df7a6c1b3ac290d10676ac",
+  "mod_id": "ManuKero_RottenFisheries",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "smelly-fisheries/[Gameplay] Rotten Fisheries",
+  "removed_entries": {},
+  "source_name": "Rotten Fisheries",
+  "version": "1.0.0"
+}

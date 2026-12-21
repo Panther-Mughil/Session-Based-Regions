@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "15c0c36a5aadc8e989c4120bc2deab7d881554451fef33b17827773b163fde2d",
+  "mod_id": "TT_MultipleInputAmountUpgrade",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "production-works-kurila/TT_MultipleInputAmountUpgrade",
+  "removed_entries": {},
+  "source_name": "Tooltips Support multiple InputAmountUpgrade (Serp)",
+  "version": "1.02"
+}

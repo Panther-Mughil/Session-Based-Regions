@@ -1,0 +1,21 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": null,
+  "mod_id": "faster_constructions_kurila",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_inactive_duplicate",
+  "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit faster-constructions-kurila",
+  "regions": {},
+  "relpath": "kurilas-modlist/[Gameplay] Faster Constructions (Kurila)",
+  "removed_entries": {},
+  "source_name": "Faster Constructions (Kurila)",
+  "version": "1.5"
+}

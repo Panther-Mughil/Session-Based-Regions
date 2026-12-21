@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "ae808545ef3bd643e42628b002893f29c1a70e79eae25b9222a7ed8ec9c4b1ac",
+  "mod_id": "UnleashItemTransfer",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "unleash-transfer-item-depot",
+  "removed_entries": {},
+  "source_name": "Unleash Transfer Item Depot",
+  "version": "0.0.2"
+}

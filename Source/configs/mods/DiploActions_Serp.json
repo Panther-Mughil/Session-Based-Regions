@@ -1,0 +1,26 @@
+{
+  "mod_id": "DiploActions_Serp",
+  "source_name": "DiploActions Embassy (Serp)",
+  "version": "1.012",
+  "regions": {
+    "Africa": [
+      "930075",
+      "930078"
+    ],
+    "Arctic": [
+      "930075",
+      "930078"
+    ],
+    "Colony01": [
+      "930075",
+      "930078"
+    ],
+    "Moderate": [
+      "930078"
+    ]
+  },
+  "provenance": {
+    "930075": "data/config/export/main/asset/Building.include.xml",
+    "930078": "data/config/export/main/asset/Building.include.xml"
+  }
+}

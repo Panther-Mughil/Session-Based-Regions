@@ -1,0 +1,17 @@
+{
+  "elapsed_seconds": 22.809,
+  "final_outcomes": [
+    {
+      "outcome": "applied",
+      "reason": "completed menu extraction",
+      "relpath": "return-to-the-orient"
+    }
+  ],
+  "outcomes": {
+    "applied": 1
+  },
+  "scanner": "menu_scanner",
+  "units_discovered": 2383,
+  "units_processed": 1,
+  "vanilla_sha256": "08b6cc7023aa1d834f2e6c2042848a3b3e2f13fcc44735a6248f6b6622d42c6a"
+}

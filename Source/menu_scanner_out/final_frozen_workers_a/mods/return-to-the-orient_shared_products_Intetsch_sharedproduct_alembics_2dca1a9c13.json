@@ -1,0 +1,46 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [
+        "1404009900"
+      ],
+      "condition": "!//FactoryBase[FactoryOutputs/Item/Product='1404005115']/IsMainFactory[text()='1']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Intetsch_sharedproduct_alembics"
+    }
+  ],
+  "content_hash": "ca5a7968d423d5150621e43b217d5ffba0646673a7f59da72015c600d59a9db8",
+  "mod_id": "Intetsch_sharedproduct_alembics",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1404009900"
+      ],
+      "condition": "!//FactoryBase[FactoryOutputs/Item/Product='1404005115']/IsMainFactory[text()='1']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Intetsch_sharedproduct_alembics"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "return-to-the-orient/shared_products/Intetsch_sharedproduct_alembics",
+  "removed_entries": {},
+  "source_name": "sharedproduct_alembics (Intetsch)",
+  "version": "1.0"
+}

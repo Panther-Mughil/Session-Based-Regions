@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "76e5b6aa02cc90db35948537fb9f82fb94dfcca071215ca79ccfe4180bde017b",
+  "mod_id": "Sting_McRay_Traders_on_Rarity",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "cheat-all-items-by-npc-on-rarity",
+  "removed_entries": {},
+  "source_name": "Cheat all Items by NPC on Rarity",
+  "version": "18.1.d"
+}

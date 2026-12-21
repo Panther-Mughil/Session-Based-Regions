@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "a4392fb9778967bdf3d380f33b308cc4421c607848c526512d19334d82099873",
+  "mod_id": "import_storagelist_oud_intetsch",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "return-to-the-orient/shared_storagelist/import_storagelist_oud_intetsch",
+  "removed_entries": {},
+  "source_name": "import_storagelist_oud_intetsch (Intetsch)",
+  "version": "1.0"
+}

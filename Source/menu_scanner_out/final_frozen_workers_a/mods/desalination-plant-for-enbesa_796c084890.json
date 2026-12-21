@@ -1,0 +1,80 @@
+{
+  "category_paths": {
+    "Africa:2041010052": [
+      [
+        "114554"
+      ],
+      [
+        "119011"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Africa": {
+        "added": [
+          "2041010052"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [],
+  "content_hash": "22377f7e07d0809b94846fc653fb6c6c25373eed69f127796698562a2f985a11",
+  "mod_id": "Desalination",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "2041010052"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Desalination"
+    },
+    {
+      "affected_guids": [
+        "2041010052"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Desalination"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.imyatweak.include.xml",
+      "matches": 1,
+      "path": "/Values/IrrigationSource/PipeFillCapacity",
+      "type": "replace",
+      "unit_id": "Desalination"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "2041010052": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Africa": [
+      "2041010052"
+    ]
+  },
+  "relpath": "desalination-plant-for-enbesa",
+  "removed_entries": {},
+  "source_name": "Enbesa desalination plant",
+  "version": "1.0.4"
+}

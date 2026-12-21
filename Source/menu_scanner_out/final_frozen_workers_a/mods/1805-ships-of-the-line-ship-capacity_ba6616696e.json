@@ -1,0 +1,31 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "fc555817a58dbb6f33431ecc4f57686244fa589b031ff9465a1e7eb561358366",
+  "mod_id": "[Gameplay] 1805 - Ships of the Line - Ship capacity",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ItemContainer",
+      "type": "add",
+      "unit_id": "[Gameplay] 1805 - Ships of the Line - Ship capacity"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "1805-ships-of-the-line-ship-capacity",
+  "removed_entries": {},
+  "source_name": "1805 - Ships of the Line - Ship capacity",
+  "version": "1.0"
+}

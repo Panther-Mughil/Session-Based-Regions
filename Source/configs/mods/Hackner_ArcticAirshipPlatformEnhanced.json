@@ -1,0 +1,15 @@
+{
+  "mod_id": "Hackner_ArcticAirshipPlatformEnhanced",
+  "source_name": "Arctic Airship Platform Enhanced (Hackner)",
+  "version": "1.01",
+  "regions": {
+    "Arctic": [
+      "103692001",
+      "103692002"
+    ]
+  },
+  "provenance": {
+    "103692001": "data/config/export/main/asset/assets.xml",
+    "103692002": "data/config/export/main/asset/assets.xml"
+  }
+}

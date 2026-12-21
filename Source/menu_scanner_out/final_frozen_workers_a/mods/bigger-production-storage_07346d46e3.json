@@ -1,0 +1,31 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "d123e7b803e686cd3426bdcd6127ca1b15654f2e9963d8439d127e667cee9cfb",
+  "mod_id": "bigger_production_storage_rasid",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/FactoryBase/FactoryOutputs/Item/StorageAmount",
+      "type": "replace",
+      "unit_id": "bigger_production_storage_rasid"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "bigger-production-storage",
+  "removed_entries": {},
+  "source_name": "Bigger Production Storage",
+  "version": "1.1.0"
+}

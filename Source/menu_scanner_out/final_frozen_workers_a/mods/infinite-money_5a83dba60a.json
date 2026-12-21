@@ -1,0 +1,41 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "4f1dc3a0f8ef06557547c7b48fc3785cec12c08eecf5f84c7e2f8b29647c779f",
+  "mod_id": "cheat-infinite-money",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1223,
+      "path": "//Values/Maintenance/Maintenances/Item[Product='1010017']/Amount",
+      "type": "replace",
+      "unit_id": "cheat-infinite-money"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1129,
+      "path": "//Values/Maintenance/Maintenances/Item[Product='1010017']/InactiveAmount",
+      "type": "replace",
+      "unit_id": "cheat-infinite-money"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "infinite-money",
+  "removed_entries": {},
+  "source_name": "Infinite Money",
+  "version": "1.0.0"
+}

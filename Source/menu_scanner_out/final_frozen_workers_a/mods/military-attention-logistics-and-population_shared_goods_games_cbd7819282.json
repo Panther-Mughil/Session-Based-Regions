@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "a00b2a8a482691f199650c5a5f10dbadec636430a1c251fe1b94909a277c5cec",
+  "mod_id": "shared_goods_games",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "military-attention-logistics-and-population/shared_goods_games",
+  "removed_entries": {},
+  "source_name": "Games",
+  "version": "1.0"
+}

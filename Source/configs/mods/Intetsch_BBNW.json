@@ -1,0 +1,13 @@
+{
+  "mod_id": "Intetsch_BBNW",
+  "source_name": "Big Betty New World",
+  "version": "1.0",
+  "regions": {
+    "Colony01": [
+      "1400201001"
+    ]
+  },
+  "provenance": {
+    "1400201001": "data/config/export/main/asset/assets.xml"
+  }
+}

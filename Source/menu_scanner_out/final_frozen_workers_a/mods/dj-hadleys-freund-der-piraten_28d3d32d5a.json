@@ -1,0 +1,36 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "2ffe73b2d4aa0818309055fb0882dd7bfbace044f483ec65119c7b0a9a4e99db",
+  "mod_id": "Hadleys_Freund_der_Piraten",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "2000999972",
+        "2000999973",
+        "2000999974",
+        "2000999975"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Hadleys_Freund_der_Piraten"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "dj-hadleys-freund-der-piraten",
+  "removed_entries": {},
+  "source_name": "[Hadleys] Friend of the pirates",
+  "version": "1.1.2"
+}

@@ -1,0 +1,927 @@
+{
+  "category_paths": {
+    "Africa:1651001000": [
+      [
+        "500078",
+        "1651001102"
+      ]
+    ],
+    "Africa:1651001005": [
+      [
+        "500078",
+        "1651001102"
+      ]
+    ],
+    "Africa:1651001010": [
+      [
+        "500078",
+        "1651001102"
+      ]
+    ],
+    "Africa:1651001015": [
+      [
+        "500078",
+        "1651001102"
+      ]
+    ],
+    "Africa:1651001035": [
+      [
+        "500078",
+        "1651001102"
+      ]
+    ],
+    "Africa:1651001038": [
+      [
+        "500078",
+        "1651001102"
+      ]
+    ],
+    "Africa:1651001041": [
+      [
+        "500078",
+        "1651001102"
+      ]
+    ],
+    "Africa:1651001044": [
+      [
+        "500078",
+        "1651001102"
+      ]
+    ],
+    "Africa:1651001053": [
+      [
+        "500078",
+        "1651001102"
+      ]
+    ],
+    "Africa:1651001065": [
+      [
+        "500078",
+        "1651001102"
+      ]
+    ],
+    "Africa:1651001102": [],
+    "Colony01:1651001000": [
+      [
+        "500078",
+        "1651001102"
+      ]
+    ],
+    "Colony01:1651001005": [
+      [
+        "500078",
+        "1651001102"
+      ]
+    ],
+    "Colony01:1651001010": [
+      [
+        "500078",
+        "1651001102"
+      ]
+    ],
+    "Colony01:1651001015": [
+      [
+        "500078",
+        "1651001102"
+      ]
+    ],
+    "Colony01:1651001035": [
+      [
+        "500078",
+        "1651001102"
+      ]
+    ],
+    "Colony01:1651001038": [
+      [
+        "500078",
+        "1651001102"
+      ]
+    ],
+    "Colony01:1651001041": [
+      [
+        "500078",
+        "1651001102"
+      ]
+    ],
+    "Colony01:1651001044": [
+      [
+        "500078",
+        "1651001102"
+      ]
+    ],
+    "Colony01:1651001053": [
+      [
+        "500078",
+        "1651001102"
+      ]
+    ],
+    "Colony01:1651001065": [
+      [
+        "500078",
+        "1651001102"
+      ]
+    ],
+    "Colony01:1651001102": [],
+    "Moderate:1651001000": [
+      [
+        "500078",
+        "1651001102"
+      ]
+    ],
+    "Moderate:1651001005": [
+      [
+        "500078",
+        "1651001102"
+      ]
+    ],
+    "Moderate:1651001010": [
+      [
+        "500078",
+        "1651001102"
+      ]
+    ],
+    "Moderate:1651001015": [
+      [
+        "500078",
+        "1651001102"
+      ]
+    ],
+    "Moderate:1651001035": [
+      [
+        "500078",
+        "1651001102"
+      ]
+    ],
+    "Moderate:1651001038": [
+      [
+        "500078",
+        "1651001102"
+      ]
+    ],
+    "Moderate:1651001041": [
+      [
+        "500078",
+        "1651001102"
+      ]
+    ],
+    "Moderate:1651001044": [
+      [
+        "500078",
+        "1651001102"
+      ]
+    ],
+    "Moderate:1651001053": [
+      [
+        "500078",
+        "1651001102"
+      ]
+    ],
+    "Moderate:1651001065": [
+      [
+        "500078",
+        "1651001102"
+      ]
+    ],
+    "Moderate:1651001102": []
+  },
+  "changes": {
+    "ornament_regions": {
+      "Africa": {
+        "added": [
+          "1651001000",
+          "1651001005",
+          "1651001010",
+          "1651001015",
+          "1651001035",
+          "1651001038",
+          "1651001041",
+          "1651001044",
+          "1651001053",
+          "1651001065"
+        ],
+        "categories_attached": [
+          "1651001102"
+        ],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Colony01": {
+        "added": [
+          "1651001000",
+          "1651001005",
+          "1651001010",
+          "1651001015",
+          "1651001035",
+          "1651001038",
+          "1651001041",
+          "1651001044",
+          "1651001053",
+          "1651001065"
+        ],
+        "categories_attached": [
+          "1651001102"
+        ],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Moderate": {
+        "added": [
+          "1651001000",
+          "1651001005",
+          "1651001010",
+          "1651001015",
+          "1651001035",
+          "1651001038",
+          "1651001041",
+          "1651001044",
+          "1651001053",
+          "1651001065"
+        ],
+        "categories_attached": [
+          "1651001102"
+        ],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    },
+    "regions": {
+      "Africa": {
+        "added": [
+          "1651001000",
+          "1651001005",
+          "1651001010",
+          "1651001015",
+          "1651001035",
+          "1651001038",
+          "1651001041",
+          "1651001044",
+          "1651001053",
+          "1651001065"
+        ],
+        "categories_attached": [
+          "1651001102"
+        ],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [],
+  "content_hash": "45f8c54464c93f1dbd6424914b368c1fa58e3e96bc83775f4d8fcf0b0e5c7e85",
+  "mod_id": "Ornaments_Imperial_Cities",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1651001100"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Ornaments_Imperial_Cities"
+    },
+    {
+      "affected_guids": [
+        "1651001101"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Ornaments_Imperial_Cities"
+    },
+    {
+      "affected_guids": [
+        "1651001120"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Ornaments_Imperial_Cities"
+    },
+    {
+      "affected_guids": [
+        "1651001121"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Ornaments_Imperial_Cities"
+    },
+    {
+      "affected_guids": [
+        "1651001122"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Ornaments_Imperial_Cities"
+    },
+    {
+      "affected_guids": [
+        "1651001000",
+        "1651001005",
+        "1651001010",
+        "1651001015",
+        "1651001035",
+        "1651001038",
+        "1651001041",
+        "1651001044",
+        "1651001053",
+        "1651001065",
+        "1651001102"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Ornaments_Imperial_Cities"
+    },
+    {
+      "affected_guids": [
+        "1651001102"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Ornaments_Imperial_Cities"
+    },
+    {
+      "affected_guids": [
+        "1651001102"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='501496']",
+      "type": "addnextsibling",
+      "unit_id": "Ornaments_Imperial_Cities"
+    },
+    {
+      "affected_guids": [
+        "1651001102"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='8536']",
+      "type": "addnextsibling",
+      "unit_id": "Ornaments_Imperial_Cities"
+    },
+    {
+      "affected_guids": [
+        "1651001102"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='130700']",
+      "type": "addnextsibling",
+      "unit_id": "Ornaments_Imperial_Cities"
+    },
+    {
+      "affected_guids": [
+        "1651001038"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/equestrians.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Ornaments_Imperial_Cities"
+    },
+    {
+      "affected_guids": [
+        "1651001040"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/equestrians.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Ornaments_Imperial_Cities"
+    },
+    {
+      "affected_guids": [
+        "1651001035"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/equestrians.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Ornaments_Imperial_Cities"
+    },
+    {
+      "affected_guids": [
+        "1651001037"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/equestrians.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Ornaments_Imperial_Cities"
+    },
+    {
+      "affected_guids": [
+        "1651001000"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/statues_1x1.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Ornaments_Imperial_Cities"
+    },
+    {
+      "affected_guids": [
+        "1651001002"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/statues_1x1.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Ornaments_Imperial_Cities"
+    },
+    {
+      "affected_guids": [
+        "1651001003"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/statues_1x1.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Ornaments_Imperial_Cities"
+    },
+    {
+      "affected_guids": [
+        "1651001004"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/statues_1x1.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Ornaments_Imperial_Cities"
+    },
+    {
+      "affected_guids": [
+        "1651001005"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/statues_1x1.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Ornaments_Imperial_Cities"
+    },
+    {
+      "affected_guids": [
+        "1651001007"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/statues_1x1.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Ornaments_Imperial_Cities"
+    },
+    {
+      "affected_guids": [
+        "1651001008"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/statues_1x1.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Ornaments_Imperial_Cities"
+    },
+    {
+      "affected_guids": [
+        "1651001009"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/statues_1x1.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Ornaments_Imperial_Cities"
+    },
+    {
+      "affected_guids": [
+        "1651001010"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/statues_2x2.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Ornaments_Imperial_Cities"
+    },
+    {
+      "affected_guids": [
+        "1651001012"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/statues_2x2.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Ornaments_Imperial_Cities"
+    },
+    {
+      "affected_guids": [
+        "1651001013"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/statues_2x2.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Ornaments_Imperial_Cities"
+    },
+    {
+      "affected_guids": [
+        "1651001014"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/statues_2x2.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Ornaments_Imperial_Cities"
+    },
+    {
+      "affected_guids": [
+        "1651001053"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/statues_2x1.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Ornaments_Imperial_Cities"
+    },
+    {
+      "affected_guids": [
+        "1651001055"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/statues_2x1.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Ornaments_Imperial_Cities"
+    },
+    {
+      "affected_guids": [
+        "1651001056"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/statues_2x1.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Ornaments_Imperial_Cities"
+    },
+    {
+      "affected_guids": [
+        "1651001057"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/statues_2x1.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Ornaments_Imperial_Cities"
+    },
+    {
+      "affected_guids": [
+        "1651001058"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/statues_2x1.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Ornaments_Imperial_Cities"
+    },
+    {
+      "affected_guids": [
+        "1651001059"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/statues_2x1.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Ornaments_Imperial_Cities"
+    },
+    {
+      "affected_guids": [
+        "1651001060"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/statues_2x1.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Ornaments_Imperial_Cities"
+    },
+    {
+      "affected_guids": [
+        "1651001015"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/statues_left_right.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Ornaments_Imperial_Cities"
+    },
+    {
+      "affected_guids": [
+        "1651001017"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/statues_left_right.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Ornaments_Imperial_Cities"
+    },
+    {
+      "affected_guids": [
+        "1651001018"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/statues_left_right.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Ornaments_Imperial_Cities"
+    },
+    {
+      "affected_guids": [
+        "1651001019"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/statues_left_right.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Ornaments_Imperial_Cities"
+    },
+    {
+      "affected_guids": [
+        "1651001065"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/fountains.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Ornaments_Imperial_Cities"
+    },
+    {
+      "affected_guids": [
+        "1651001061"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/fountains.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Ornaments_Imperial_Cities"
+    },
+    {
+      "affected_guids": [
+        "1651001062"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/fountains.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Ornaments_Imperial_Cities"
+    },
+    {
+      "affected_guids": [
+        "1651001063"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/fountains.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Ornaments_Imperial_Cities"
+    },
+    {
+      "affected_guids": [
+        "1651001064"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/fountains.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Ornaments_Imperial_Cities"
+    },
+    {
+      "affected_guids": [
+        "1651001044"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/monuments.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Ornaments_Imperial_Cities"
+    },
+    {
+      "affected_guids": [
+        "1651001046"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/monuments.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Ornaments_Imperial_Cities"
+    },
+    {
+      "affected_guids": [
+        "1651001047"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/monuments.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Ornaments_Imperial_Cities"
+    },
+    {
+      "affected_guids": [
+        "1651001048"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/monuments.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Ornaments_Imperial_Cities"
+    },
+    {
+      "affected_guids": [
+        "1651001041"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/monuments.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Ornaments_Imperial_Cities"
+    },
+    {
+      "affected_guids": [
+        "1651001043"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/monuments.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Ornaments_Imperial_Cities"
+    }
+  ],
+  "ornament_regions": {
+    "Africa": [
+      "1651001000",
+      "1651001005",
+      "1651001010",
+      "1651001015",
+      "1651001035",
+      "1651001038",
+      "1651001041",
+      "1651001044",
+      "1651001053",
+      "1651001065",
+      "1651001102"
+    ],
+    "Colony01": [
+      "1651001000",
+      "1651001005",
+      "1651001010",
+      "1651001015",
+      "1651001035",
+      "1651001038",
+      "1651001041",
+      "1651001044",
+      "1651001053",
+      "1651001065",
+      "1651001102"
+    ],
+    "Moderate": [
+      "1651001000",
+      "1651001005",
+      "1651001010",
+      "1651001015",
+      "1651001035",
+      "1651001038",
+      "1651001041",
+      "1651001044",
+      "1651001053",
+      "1651001065",
+      "1651001102"
+    ]
+  },
+  "outcome": "applied",
+  "provenance": {},
+  "regions": {
+    "Africa": [
+      "1651001000",
+      "1651001005",
+      "1651001010",
+      "1651001015",
+      "1651001035",
+      "1651001038",
+      "1651001041",
+      "1651001044",
+      "1651001053",
+      "1651001065",
+      "1651001102"
+    ]
+  },
+  "relpath": "ornaments-for-an-imperial-city",
+  "removed_entries": {},
+  "source_name": "Ornaments for an Imperial City",
+  "version": "1.0"
+}

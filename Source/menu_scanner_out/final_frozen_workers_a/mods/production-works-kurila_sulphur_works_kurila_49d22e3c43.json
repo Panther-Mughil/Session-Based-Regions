@@ -1,0 +1,723 @@
+{
+  "category_paths": {
+    "Africa:1500302478": [
+      [
+        "119011"
+      ]
+    ],
+    "Mod2:1500303233": [
+      [
+        "1445603"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Africa": {
+        "added": [
+          "1500302478"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Mod2": {
+        "added": [
+          "1500303233"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [
+        "1500303235"
+      ],
+      "condition": "#horai_fireworks_kurila #new_horizons_population",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "sulphur_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500303233"
+      ],
+      "condition": "#horai_fireworks_kurila #new_horizons_population @1445603",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1445024']",
+      "type": "addnextsibling",
+      "unit_id": "sulphur_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1445053",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item[Building='1010333']",
+      "type": "remove",
+      "unit_id": "sulphur_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1010333",
+        "1500302357",
+        "2100115090"
+      ],
+      "condition": "!#disable_production_works_kurila @1445053",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1",
+      "type": "add",
+      "unit_id": "sulphur_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #shared_goods_gunpowder",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "sulphur_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #shared_goods_gunpowder @1742100650",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "sulphur_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1445049",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item[Building='1010310']",
+      "type": "remove",
+      "unit_id": "sulphur_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1010310",
+        "1010560",
+        "1441328",
+        "2100115090"
+      ],
+      "condition": "!#disable_production_works_kurila @1445049",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1",
+      "type": "add",
+      "unit_id": "sulphur_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #shared_dynamite_storage_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item[Building='1010300']/Tier2/Item[Building='1010310']",
+      "type": "remove",
+      "unit_id": "sulphur_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1010304",
+        "1010310",
+        "1010560",
+        "2100115090"
+      ],
+      "condition": "!#disable_production_works_kurila #shared_dynamite_storage_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item[Building='1010300']/Tier2",
+      "type": "add",
+      "unit_id": "sulphur_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #shared_dynamite_storage_kurila @1500302439",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item[Building='1441269']/Tier2/Item[Building='1010310']",
+      "type": "remove",
+      "unit_id": "sulphur_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1010304",
+        "1010310",
+        "1010560",
+        "2100115090"
+      ],
+      "condition": "!#disable_production_works_kurila #shared_dynamite_storage_kurila @1500302439",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item[Building='1441269']/Tier2",
+      "type": "add",
+      "unit_id": "sulphur_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #horai_fireworks_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item[Building='1742100650']/Tier2/Item[Building='1441328']",
+      "type": "remove",
+      "unit_id": "sulphur_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1010304",
+        "1441328",
+        "2100115090"
+      ],
+      "condition": "!#disable_production_works_kurila #horai_fireworks_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item[Building='1742100650']/Tier2",
+      "type": "add",
+      "unit_id": "sulphur_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #shared-sulfur-production-lion053 #military_attention",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "sulphur_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1742100163"
+      ],
+      "condition": "!#disable_production_works_kurila #shared-sulfur-production-lion053 #military_attention",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "sulphur_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500010715"
+      ],
+      "condition": "!#disable_production_works_kurila #shared-sulfur-production-lion053 #military_attention /Values/ItemEffect/EffectTargets/Item[GUID='1010305']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets/Item[GUID='1010305']/GUID",
+      "type": "replace",
+      "unit_id": "sulphur_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "2100116000"
+      ],
+      "condition": "!#disable_production_works_kurila #shared-sulfur-production-lion053 #military_attention /Values/ItemEffect/EffectTargets/Item[GUID='1010308']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets/Item[GUID='1010308']/GUID",
+      "type": "replace",
+      "unit_id": "sulphur_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "2100116001"
+      ],
+      "condition": "!#disable_production_works_kurila #shared-sulfur-production-lion053 #military_attention /Values/ItemEffect/EffectTargets/Item[GUID='1010307']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets/Item[GUID='1010307']/GUID",
+      "type": "replace",
+      "unit_id": "sulphur_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #shared-sulfur-production-lion053",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "sulphur_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500010715",
+        "2100116000",
+        "2100116001"
+      ],
+      "condition": "!#disable_production_works_kurila #shared-sulfur-production-lion053",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "sulphur_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #shared-sulfur-production-lion053 #shared_dynamite_storage_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/FactoryUpgrade/AdditionalOutput/Item/AdditionalOutputCycle",
+      "type": "replace",
+      "unit_id": "sulphur_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #shared-sulfur-production-lion053 #shared_dynamite_storage_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/FactoryUpgrade/AdditionalOutput/Item/Amount",
+      "type": "replace",
+      "unit_id": "sulphur_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #shared-sulfur-production-lion053 #shared_dynamite_storage_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/FactoryUpgrade/AdditionalOutput",
+      "type": "merge",
+      "unit_id": "sulphur_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302478"
+      ],
+      "condition": "!#disable_production_works_kurila #shared-sulfur-production-lion053 !/Values/ConstructionCategory/BuildingList/Item[Building='1500302478']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500145']",
+      "type": "addnextsibling",
+      "unit_id": "sulphur_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #shared-sulfur-production-lion053",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500145']",
+      "type": "add",
+      "unit_id": "sulphur_works_kurila"
+    }
+  ],
+  "content_hash": "8e36163418298c80f845a08a3c2268bb840611c34c15694a655c56d3d4c59dad",
+  "mod_id": "sulphur_works_kurila",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "5658",
+        "6279",
+        "6629",
+        "101331",
+        "117744",
+        "135189",
+        "1010289",
+        "1010323",
+        "1010561",
+        "1441292",
+        "1337505166",
+        "1337505167",
+        "1337505168",
+        "1337507279",
+        "1500300077",
+        "1500302354",
+        "1500302355",
+        "1500302356",
+        "1500302378",
+        "1500302379",
+        "1500302436",
+        "1500302438",
+        "1500302478",
+        "1500302479",
+        "1500303344",
+        "1742100054",
+        "1742100291",
+        "1742200023"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "sulphur_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500303235"
+      ],
+      "condition": "#horai_fireworks_kurila #new_horizons_population",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "sulphur_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500303233"
+      ],
+      "condition": "#horai_fireworks_kurila #new_horizons_population @1445603",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1445024']",
+      "type": "addnextsibling",
+      "unit_id": "sulphur_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1445053",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item[Building='1010333']",
+      "type": "remove",
+      "unit_id": "sulphur_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1010333",
+        "1500302357",
+        "2100115090"
+      ],
+      "condition": "!#disable_production_works_kurila @1445053",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1",
+      "type": "add",
+      "unit_id": "sulphur_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #shared_goods_gunpowder",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "sulphur_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #shared_goods_gunpowder @1742100650",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "sulphur_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1445049",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item[Building='1010310']",
+      "type": "remove",
+      "unit_id": "sulphur_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1010310",
+        "1010560",
+        "1441328",
+        "2100115090"
+      ],
+      "condition": "!#disable_production_works_kurila @1445049",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1",
+      "type": "add",
+      "unit_id": "sulphur_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #shared_dynamite_storage_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item[Building='1010300']/Tier2/Item[Building='1010310']",
+      "type": "remove",
+      "unit_id": "sulphur_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1010304",
+        "1010310",
+        "1010560",
+        "2100115090"
+      ],
+      "condition": "!#disable_production_works_kurila #shared_dynamite_storage_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item[Building='1010300']/Tier2",
+      "type": "add",
+      "unit_id": "sulphur_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #shared_dynamite_storage_kurila @1500302439",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item[Building='1441269']/Tier2/Item[Building='1010310']",
+      "type": "remove",
+      "unit_id": "sulphur_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1010304",
+        "1010310",
+        "1010560",
+        "2100115090"
+      ],
+      "condition": "!#disable_production_works_kurila #shared_dynamite_storage_kurila @1500302439",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item[Building='1441269']/Tier2",
+      "type": "add",
+      "unit_id": "sulphur_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #horai_fireworks_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item[Building='1742100650']/Tier2/Item[Building='1441328']",
+      "type": "remove",
+      "unit_id": "sulphur_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1010304",
+        "1441328",
+        "2100115090"
+      ],
+      "condition": "!#disable_production_works_kurila #horai_fireworks_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item[Building='1742100650']/Tier2",
+      "type": "add",
+      "unit_id": "sulphur_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #shared-sulfur-production-lion053 #military_attention",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "sulphur_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1742100163"
+      ],
+      "condition": "!#disable_production_works_kurila #shared-sulfur-production-lion053 #military_attention",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "sulphur_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500010715"
+      ],
+      "condition": "!#disable_production_works_kurila #shared-sulfur-production-lion053 #military_attention /Values/ItemEffect/EffectTargets/Item[GUID='1010305']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets/Item[GUID='1010305']/GUID",
+      "type": "replace",
+      "unit_id": "sulphur_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "2100116000"
+      ],
+      "condition": "!#disable_production_works_kurila #shared-sulfur-production-lion053 #military_attention /Values/ItemEffect/EffectTargets/Item[GUID='1010308']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets/Item[GUID='1010308']/GUID",
+      "type": "replace",
+      "unit_id": "sulphur_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "2100116001"
+      ],
+      "condition": "!#disable_production_works_kurila #shared-sulfur-production-lion053 #military_attention /Values/ItemEffect/EffectTargets/Item[GUID='1010307']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets/Item[GUID='1010307']/GUID",
+      "type": "replace",
+      "unit_id": "sulphur_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #shared-sulfur-production-lion053",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "sulphur_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500010715",
+        "2100116000",
+        "2100116001"
+      ],
+      "condition": "!#disable_production_works_kurila #shared-sulfur-production-lion053",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "sulphur_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #shared-sulfur-production-lion053 #shared_dynamite_storage_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/FactoryUpgrade/AdditionalOutput/Item/AdditionalOutputCycle",
+      "type": "replace",
+      "unit_id": "sulphur_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #shared-sulfur-production-lion053 #shared_dynamite_storage_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/FactoryUpgrade/AdditionalOutput/Item/Amount",
+      "type": "replace",
+      "unit_id": "sulphur_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #shared-sulfur-production-lion053 #shared_dynamite_storage_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/FactoryUpgrade/AdditionalOutput",
+      "type": "merge",
+      "unit_id": "sulphur_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302478"
+      ],
+      "condition": "!#disable_production_works_kurila #shared-sulfur-production-lion053 !/Values/ConstructionCategory/BuildingList/Item[Building='1500302478']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500145']",
+      "type": "addnextsibling",
+      "unit_id": "sulphur_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #shared-sulfur-production-lion053",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500145']",
+      "type": "add",
+      "unit_id": "sulphur_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "5658",
+        "6629",
+        "135189",
+        "1010289",
+        "1010323",
+        "1500302394",
+        "1500302395",
+        "1500302397",
+        "1742200023"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "sulphur_works_kurila"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "1500302478": "data/config/export/main/asset/assets.xml",
+    "1500303233": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Africa": [
+      "1500302478"
+    ],
+    "Mod2": [
+      "1500303233"
+    ]
+  },
+  "relpath": "production-works-kurila/sulphur_works_kurila",
+  "removed_entries": {},
+  "source_name": "Sulphur Works (Kurila)",
+  "version": "2.2.3"
+}

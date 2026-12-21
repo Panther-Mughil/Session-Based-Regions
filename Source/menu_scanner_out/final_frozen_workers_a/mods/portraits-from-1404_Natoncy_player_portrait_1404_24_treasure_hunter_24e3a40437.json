@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "4fcd144ba44067fd2862ee6ff030edd9c240c08857b5c378eb506d5acfbe74cc",
+  "mod_id": "natoncy_player_portrait_1404_24_treasure_hunter",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "portraits-from-1404/Natoncy_player_portrait_1404_24_treasure_hunter",
+  "removed_entries": {},
+  "source_name": "Player Portrait 1404: Treasure Hunter",
+  "version": "1.0.0"
+}

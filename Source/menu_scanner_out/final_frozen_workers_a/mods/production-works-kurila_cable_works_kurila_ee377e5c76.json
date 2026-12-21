@@ -1,0 +1,213 @@
+{
+  "category_paths": {
+    "Moderate:1500300078": [
+      [
+        "25000192"
+      ],
+      [
+        "500943"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Moderate": {
+        "added": [
+          "1500300078"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [
+          {
+            "guid": "137602",
+            "parents_added": [
+              "500943"
+            ],
+            "parents_removed": [
+              "500945"
+            ]
+          }
+        ],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila !#jakob_compact_menus",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='137602']",
+      "type": "remove",
+      "unit_id": "cable_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "137602"
+      ],
+      "condition": "!#disable_production_works_kurila !#jakob_compact_menus",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500023']",
+      "type": "addnextsibling",
+      "unit_id": "cable_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @2100115900",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/FactoryBase/FactoryInputs/Item[Product='1010219']",
+      "type": "addnextsibling",
+      "unit_id": "cable_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1010308",
+        "1010333",
+        "1500300077"
+      ],
+      "condition": "!#disable_production_works_kurila #new_horizons_factories",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1",
+      "type": "add",
+      "unit_id": "cable_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #jakob-power-plants",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/Cost/Costs",
+      "type": "add",
+      "unit_id": "cable_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @2100115900",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Cost/Costs",
+      "type": "add",
+      "unit_id": "cable_works_kurila"
+    }
+  ],
+  "content_hash": "cc7c8cb4d991a0102c778239e6e5fd1e6b94f79dd490e21514c29699b6a55072",
+  "mod_id": "cable_works_kurila",
+  "moved_entries": {
+    "Moderate": [
+      {
+        "guid": "137602",
+        "parents_added": [
+          "500943"
+        ],
+        "parents_removed": [
+          "500945"
+        ]
+      }
+    ]
+  },
+  "operations": [
+    {
+      "affected_guids": [
+        "1500300078"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500016']",
+      "type": "addnextsibling",
+      "unit_id": "cable_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila !#jakob_compact_menus",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='137602']",
+      "type": "remove",
+      "unit_id": "cable_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "137602"
+      ],
+      "condition": "!#disable_production_works_kurila !#jakob_compact_menus",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500023']",
+      "type": "addnextsibling",
+      "unit_id": "cable_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @2100115900",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/FactoryBase/FactoryInputs/Item[Product='1010219']",
+      "type": "addnextsibling",
+      "unit_id": "cable_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1010308",
+        "1010333",
+        "1500300077"
+      ],
+      "condition": "!#disable_production_works_kurila #new_horizons_factories",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1",
+      "type": "add",
+      "unit_id": "cable_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #jakob-power-plants",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/Cost/Costs",
+      "type": "add",
+      "unit_id": "cable_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @2100115900",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Cost/Costs",
+      "type": "add",
+      "unit_id": "cable_works_kurila"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "1500300078": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Moderate": [
+      "1500300078"
+    ]
+  },
+  "relpath": "production-works-kurila/cable_works_kurila",
+  "removed_entries": {},
+  "source_name": "Cable Works (Kurila)",
+  "version": "2.3"
+}

@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "35f192e5618a10c1d095d09a1c9dc602280727e120e4b9da8b021febdd374a09",
+  "mod_id": "FertilizedAfrica",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "fertilized-africa",
+  "removed_entries": {},
+  "source_name": "Fertilized Africa",
+  "version": "1.0"
+}

@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "eff2b22c5686af077bfd707384822d0ab925e1d40d600029fcacdcfaff1c3eb3",
+  "mod_id": "-[zzzGameplay] Item Buildings Island Effect Balance Influence",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "izland-effect/-[zzzGameplay] Item Buildings Island Effect Balance Influence",
+  "removed_entries": {},
+  "source_name": "-[zzzGameplay] Item Buildings Island Effect Balance Influence",
+  "version": "0"
+}

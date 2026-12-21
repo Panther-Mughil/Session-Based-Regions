@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "3b94f51f25803729bd22fefc4b2b16c4636eed9ac5ad75c18db471f3ba5f8f1e",
+  "mod_id": "Spice_Incidents",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "incidents-reduced-spice-it-up",
+  "removed_entries": {},
+  "source_name": "Incidents Reduced",
+  "version": "1.0.2"
+}

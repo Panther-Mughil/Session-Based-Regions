@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "33a49efe4e8ff8b25b1400eb399e6aebd859ea6c8546114337913c61ec1c82b1",
+  "mod_id": "shared_EventOnGameLoaded_Serp",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "production-works-kurila/shared_EventOnGameLoaded_Serp",
+  "removed_entries": {},
+  "source_name": "shared_EventOnGameLoaded",
+  "version": "1.02"
+}

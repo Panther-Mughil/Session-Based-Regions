@@ -1,0 +1,298 @@
+{
+  "category_paths": {
+    "Colony01:2023081103": [
+      [
+        "5466",
+        "2023081201"
+      ]
+    ],
+    "Colony01:2023081104": [
+      [
+        "5466",
+        "2023081201"
+      ]
+    ],
+    "Colony01:2023081107": [
+      [
+        "5466",
+        "2023081201"
+      ]
+    ],
+    "Colony01:2023081108": [
+      [
+        "5466",
+        "2023081201"
+      ]
+    ],
+    "Colony01:2023081110": [
+      [
+        "5466",
+        "2023081201"
+      ]
+    ],
+    "Colony01:2023081201": [],
+    "Moderate:2023081101": [],
+    "Moderate:2023081103": [
+      [
+        "25000191",
+        "2023081101"
+      ]
+    ],
+    "Moderate:2023081104": [
+      [
+        "25000191",
+        "2023081101"
+      ]
+    ],
+    "Moderate:2023081107": [
+      [
+        "25000191",
+        "2023081101"
+      ]
+    ],
+    "Moderate:2023081108": [
+      [
+        "25000191",
+        "2023081101"
+      ]
+    ],
+    "Moderate:2023081110": [
+      [
+        "25000191",
+        "2023081101"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Colony01": {
+        "added": [
+          "2023081103",
+          "2023081104",
+          "2023081107",
+          "2023081108",
+          "2023081110"
+        ],
+        "categories_attached": [
+          "2023081201"
+        ],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Moderate": {
+        "added": [
+          "2023081103",
+          "2023081104",
+          "2023081107",
+          "2023081108",
+          "2023081110"
+        ],
+        "categories_attached": [
+          "2023081101"
+        ],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [],
+  "content_hash": "0fe292642acdd6dade2a661969054e0b1788c4d4b9d20b19ef61fedbe313661e",
+  "mod_id": "More_Streets_Available",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "2023081103"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "More_Streets_Available"
+    },
+    {
+      "affected_guids": [
+        "2023081104"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "More_Streets_Available"
+    },
+    {
+      "affected_guids": [
+        "2023081107"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "More_Streets_Available"
+    },
+    {
+      "affected_guids": [
+        "2023081108"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "More_Streets_Available"
+    },
+    {
+      "affected_guids": [
+        "2023081110"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "More_Streets_Available"
+    },
+    {
+      "affected_guids": [
+        "2023081101",
+        "2023081103",
+        "2023081104",
+        "2023081107",
+        "2023081108",
+        "2023081110"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "More_Streets_Available"
+    },
+    {
+      "affected_guids": [
+        "2023081103",
+        "2023081104",
+        "2023081107",
+        "2023081108",
+        "2023081110",
+        "2023081201"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "More_Streets_Available"
+    },
+    {
+      "affected_guids": [
+        "2023081101"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500010']",
+      "type": "addprevsibling",
+      "unit_id": "More_Streets_Available"
+    },
+    {
+      "affected_guids": [
+        "2023081101"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010136']",
+      "type": "addprevsibling",
+      "unit_id": "More_Streets_Available"
+    },
+    {
+      "affected_guids": [
+        "2023081201"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='6623']",
+      "type": "addprevsibling",
+      "unit_id": "More_Streets_Available"
+    },
+    {
+      "affected_guids": [
+        "2023081201"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010136']",
+      "type": "addprevsibling",
+      "unit_id": "More_Streets_Available"
+    },
+    {
+      "affected_guids": [
+        "2023081100"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "More_Streets_Available"
+    },
+    {
+      "affected_guids": [
+        "2023081199"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "More_Streets_Available"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {},
+  "regions": {
+    "Colony01": [
+      "2023081103",
+      "2023081104",
+      "2023081107",
+      "2023081108",
+      "2023081110",
+      "2023081201"
+    ],
+    "Moderate": [
+      "2023081101",
+      "2023081103",
+      "2023081104",
+      "2023081107",
+      "2023081108",
+      "2023081110"
+    ]
+  },
+  "relpath": "more-streets-available",
+  "removed_entries": {},
+  "source_name": "More Streets Available",
+  "version": "1.3"
+}

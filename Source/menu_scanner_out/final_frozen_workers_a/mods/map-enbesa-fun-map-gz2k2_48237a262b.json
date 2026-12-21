@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "b3f1159d970d5fd3e37649e9ca06a393165f34416e1384f086894d4854622dcf",
+  "mod_id": "map-enbesa-fun-gz2k2",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "map-enbesa-fun-map-gz2k2",
+  "removed_entries": {},
+  "source_name": "Enbesa Fun",
+  "version": "1.0.1"
+}

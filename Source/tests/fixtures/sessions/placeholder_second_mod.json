@@ -1,0 +1,18 @@
+{
+  "format_version": 1,
+  "mod_id": "placeholder_second_mod",
+  "mod_name": "PLACEHOLDER - second Colony01 session",
+  "name": "PLACEHOLDER Second Colony01 Session",
+  "session": 999000002,
+  "host": "new_world",
+  "about": "PLACEHOLDER: replace every 999... GUID and both names before any generated output ships. It exists only to prove that two sessions in one region hide each other's content.",
+  "tiers": {},
+  "tabs": [
+    { "guid": 999000010, "unlock": "entry" }
+  ],
+  "menu": [
+    { "guid": 999000011, "unlock": "entry" },
+    { "guid": 999000012, "unlock": "start" }
+  ],
+  "other": []
+}

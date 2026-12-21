@@ -1,0 +1,19 @@
+{
+  "mod_id": "Spice_ArcticVariableResources",
+  "source_name": "Arctic Variable Resources",
+  "version": "1.0.2",
+  "regions": {
+    "Arctic": [
+      "8857200",
+      "8857201",
+      "8857203",
+      "8857204"
+    ]
+  },
+  "provenance": {
+    "8857200": "data/config/export/main/asset/assets.xml",
+    "8857201": "data/config/export/main/asset/assets.xml",
+    "8857203": "data/config/export/main/asset/assets.xml",
+    "8857204": "data/config/export/main/asset/assets.xml"
+  }
+}

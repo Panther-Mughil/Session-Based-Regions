@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "4be526c23665881186ec4c320f4a7abc04cebd6b7794c8792a2f817824e2d09d",
+  "mod_id": "zoological_kurila",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "kurilas-modlist/[Gameplay] Extended Expeditions (Kurila)/zoological_kurila",
+  "removed_entries": {},
+  "source_name": "Extended Zoological Expeditions (Kurila)",
+  "version": "1.0"
+}

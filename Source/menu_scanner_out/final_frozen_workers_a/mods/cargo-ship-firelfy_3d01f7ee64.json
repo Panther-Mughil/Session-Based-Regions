@@ -1,0 +1,33 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "59c9d59e8a9cc903c7d2d36ff263f1c715b4ce07eedee04783e49928e2aa886b",
+  "mod_id": "cargo-ship-firelfy",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "88550234"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "cargo-ship-firelfy"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "cargo-ship-firelfy",
+  "removed_entries": {},
+  "source_name": "cargo-ship-firelfy",
+  "version": "0"
+}

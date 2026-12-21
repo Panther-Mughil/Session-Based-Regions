@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "c89b274a81d9bd32f324f6a23c8cf6ead97c434a162f051285ff012c03b91f70",
+  "mod_id": "ZevConsumptionHalved",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "zev-consumption-halved",
+  "removed_entries": {},
+  "source_name": "ZevConsumptionHalved",
+  "version": "1.0"
+}

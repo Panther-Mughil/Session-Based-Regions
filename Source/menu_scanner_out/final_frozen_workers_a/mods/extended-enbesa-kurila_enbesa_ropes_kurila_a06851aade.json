@@ -1,0 +1,149 @@
+{
+  "category_paths": {
+    "Africa:1500303117": [
+      [
+        "114554"
+      ],
+      [
+        "119011"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Africa": {
+        "added": [
+          "1500303117"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [],
+      "condition": "#enbesa_car_station_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "enbesa_ropes_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302770"
+      ],
+      "condition": "#shared_lubricant_works_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1",
+      "type": "add",
+      "unit_id": "enbesa_ropes_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302770"
+      ],
+      "condition": "#shared_lubricant_works_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "enbesa_ropes_kurila"
+    }
+  ],
+  "content_hash": "d2c2ae38e44d7be788b98868e4b940401dc03d3674903b2742fe0f30605e221a",
+  "mod_id": "enbesa_ropes_kurila",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1337472607",
+        "1500303110",
+        "1500303111",
+        "1500303112",
+        "1500303113",
+        "1500303114",
+        "1500303115",
+        "1500303116",
+        "1500303117",
+        "1500303118",
+        "1500303119"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "enbesa_ropes_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#enbesa_car_station_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "enbesa_ropes_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302770"
+      ],
+      "condition": "#shared_lubricant_works_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1",
+      "type": "add",
+      "unit_id": "enbesa_ropes_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302770"
+      ],
+      "condition": "#shared_lubricant_works_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ItemEffect/EffectTargets",
+      "type": "add",
+      "unit_id": "enbesa_ropes_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500303117"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='114566']",
+      "type": "addnextsibling",
+      "unit_id": "enbesa_ropes_kurila"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "1500303117": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Africa": [
+      "1500303117"
+    ]
+  },
+  "relpath": "extended-enbesa-kurila/enbesa_ropes_kurila",
+  "removed_entries": {},
+  "source_name": "Enbesa Ropes (Kurila)",
+  "version": "1.1.1"
+}

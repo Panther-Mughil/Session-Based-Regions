@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "226e836589be0b488d5f76fc846548279edf1b55803c1d30a7208d2af10cd90a",
+  "mod_id": "Warehouse Loading Ramps (x2)",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "warehouse-loading-ramps-x2",
+  "removed_entries": {},
+  "source_name": "Warehouse Loading Ramps (x2)",
+  "version": "1.0"
+}

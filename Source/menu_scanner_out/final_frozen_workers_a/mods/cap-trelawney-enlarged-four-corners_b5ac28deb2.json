@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "5ec72a2cdf627c860311d795d57904983fc41b4d6fbd1d12569118c81a92ec51",
+  "mod_id": "[Map] CapTrelaney Four Corners",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "cap-trelawney-enlarged-four-corners",
+  "removed_entries": {},
+  "source_name": "Cap Trelawney Four Corners",
+  "version": "1.0.2"
+}

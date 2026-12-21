@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "d13a1a636195a591a6bdf8aea56fdf1b894681e20180c517e2b6a5c3c68c8d22",
+  "mod_id": "lonelyPorter_TradeContracts_Upgrade",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "improved-trader-contracts",
+  "removed_entries": {},
+  "source_name": "Improved Dockland Goods",
+  "version": "1.0.1"
+}

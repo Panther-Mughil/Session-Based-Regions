@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "6707e7d2d2fef8a5ebccdaf28ff0f48c1729b825a1e4939dbfdfa6030b0511cf",
+  "mod_id": "new_horizons_hl",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "new-horizons/[Component] HighLife Buffs",
+  "removed_entries": {},
+  "source_name": "High Life Integration",
+  "version": "1.0.0"
+}

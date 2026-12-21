@@ -1,0 +1,663 @@
+{
+  "category_paths": {
+    "Africa:902200": [
+      [
+        "500069",
+        "902230"
+      ]
+    ],
+    "Africa:902201": [
+      [
+        "500069",
+        "902230"
+      ]
+    ],
+    "Africa:902202": [
+      [
+        "500069",
+        "902230"
+      ]
+    ],
+    "Africa:902203": [
+      [
+        "500069",
+        "902230"
+      ]
+    ],
+    "Africa:902204": [
+      [
+        "500069",
+        "902230"
+      ]
+    ],
+    "Africa:902205": [
+      [
+        "500069",
+        "902230"
+      ]
+    ],
+    "Africa:902206": [
+      [
+        "500069",
+        "902230"
+      ]
+    ],
+    "Africa:902207": [
+      [
+        "500069",
+        "902230"
+      ]
+    ],
+    "Africa:902208": [
+      [
+        "500069",
+        "501484"
+      ],
+      [
+        "500067",
+        "501493"
+      ]
+    ],
+    "Africa:902209": [
+      [
+        "500069",
+        "501484"
+      ],
+      [
+        "500067",
+        "501493"
+      ]
+    ],
+    "Africa:902210": [
+      [
+        "500069",
+        "501484"
+      ],
+      [
+        "500067",
+        "501494"
+      ]
+    ],
+    "Africa:902211": [
+      [
+        "500069",
+        "501484"
+      ],
+      [
+        "500067",
+        "501493"
+      ]
+    ],
+    "Africa:902212": [
+      [
+        "500069",
+        "501484"
+      ],
+      [
+        "500067",
+        "501494"
+      ]
+    ],
+    "Africa:902230": [],
+    "Colony01:902214": [
+      [
+        "500079",
+        "902231"
+      ]
+    ],
+    "Colony01:902215": [
+      [
+        "500079",
+        "902231"
+      ]
+    ],
+    "Colony01:902216": [
+      [
+        "500079",
+        "902231"
+      ]
+    ],
+    "Colony01:902217": [
+      [
+        "500079",
+        "902231"
+      ]
+    ],
+    "Colony01:902218": [
+      [
+        "500079",
+        "902231"
+      ]
+    ],
+    "Colony01:902219": [
+      [
+        "500079",
+        "902231"
+      ]
+    ],
+    "Colony01:902220": [
+      [
+        "500079",
+        "902231"
+      ]
+    ],
+    "Colony01:902221": [
+      [
+        "500079",
+        "902231"
+      ]
+    ],
+    "Colony01:902222": [
+      [
+        "500079",
+        "902231"
+      ]
+    ],
+    "Colony01:902223": [
+      [
+        "500079",
+        "902231"
+      ]
+    ],
+    "Colony01:902224": [
+      [
+        "500079",
+        "902231"
+      ]
+    ],
+    "Colony01:902225": [
+      [
+        "500079",
+        "902231"
+      ]
+    ],
+    "Colony01:902231": [],
+    "Moderate:902200": [
+      [
+        "500069",
+        "902230"
+      ]
+    ],
+    "Moderate:902201": [
+      [
+        "500069",
+        "902230"
+      ]
+    ],
+    "Moderate:902202": [
+      [
+        "500069",
+        "902230"
+      ]
+    ],
+    "Moderate:902203": [
+      [
+        "500069",
+        "902230"
+      ]
+    ],
+    "Moderate:902204": [
+      [
+        "500069",
+        "902230"
+      ]
+    ],
+    "Moderate:902205": [
+      [
+        "500069",
+        "902230"
+      ]
+    ],
+    "Moderate:902206": [
+      [
+        "500069",
+        "902230"
+      ]
+    ],
+    "Moderate:902207": [
+      [
+        "500069",
+        "902230"
+      ]
+    ],
+    "Moderate:902208": [
+      [
+        "500069",
+        "501484"
+      ],
+      [
+        "500067",
+        "501493"
+      ]
+    ],
+    "Moderate:902209": [
+      [
+        "500069",
+        "501484"
+      ],
+      [
+        "500067",
+        "501493"
+      ]
+    ],
+    "Moderate:902210": [
+      [
+        "500069",
+        "501484"
+      ],
+      [
+        "500067",
+        "501494"
+      ]
+    ],
+    "Moderate:902211": [
+      [
+        "500069",
+        "501484"
+      ],
+      [
+        "500067",
+        "501493"
+      ]
+    ],
+    "Moderate:902212": [
+      [
+        "500069",
+        "501484"
+      ],
+      [
+        "500067",
+        "501494"
+      ]
+    ],
+    "Moderate:902230": []
+  },
+  "changes": {
+    "ornament_regions": {
+      "Africa": {
+        "added": [
+          "902200",
+          "902201",
+          "902202",
+          "902203",
+          "902204",
+          "902205",
+          "902206",
+          "902207",
+          "902208",
+          "902209",
+          "902210",
+          "902211",
+          "902212"
+        ],
+        "categories_attached": [
+          "902230"
+        ],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Colony01": {
+        "added": [
+          "902214",
+          "902215",
+          "902216",
+          "902217",
+          "902218",
+          "902219",
+          "902220",
+          "902221",
+          "902222",
+          "902223",
+          "902224",
+          "902225"
+        ],
+        "categories_attached": [
+          "902231"
+        ],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Moderate": {
+        "added": [
+          "902200",
+          "902201",
+          "902202",
+          "902203",
+          "902204",
+          "902205",
+          "902206",
+          "902207",
+          "902208",
+          "902209",
+          "902210",
+          "902211",
+          "902212"
+        ],
+        "categories_attached": [
+          "902230"
+        ],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    },
+    "regions": {}
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [
+        "902208"
+      ],
+      "condition": "/Values/ConstructionCategory/BuildingList[not(Item/Building='902208')]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Spice_WorkerOrnaments"
+    },
+    {
+      "affected_guids": [
+        "902209"
+      ],
+      "condition": "/Values/ConstructionCategory/BuildingList[not(Item/Building='902209')]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Spice_WorkerOrnaments"
+    },
+    {
+      "affected_guids": [
+        "902211"
+      ],
+      "condition": "/Values/ConstructionCategory/BuildingList[not(Item/Building='902211')]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Spice_WorkerOrnaments"
+    },
+    {
+      "affected_guids": [
+        "902210"
+      ],
+      "condition": "/Values/ConstructionCategory/BuildingList[not(Item/Building='902210')]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Spice_WorkerOrnaments"
+    },
+    {
+      "affected_guids": [
+        "902212"
+      ],
+      "condition": "/Values/ConstructionCategory/BuildingList[not(Item/Building='902212')]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Spice_WorkerOrnaments"
+    }
+  ],
+  "content_hash": "6aa1592154d8bafb4a283bdc2612af3c869a56d04f7f3915a790025845b17d63",
+  "mod_id": "Spice_WorkerOrnaments",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "902200"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_WorkerOrnaments"
+    },
+    {
+      "affected_guids": [
+        "902213"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_WorkerOrnaments"
+    },
+    {
+      "affected_guids": [
+        "902200",
+        "902201",
+        "902202",
+        "902203",
+        "902204",
+        "902205",
+        "902206",
+        "902207",
+        "902230"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_WorkerOrnaments"
+    },
+    {
+      "affected_guids": [
+        "902208",
+        "902209",
+        "902210",
+        "902211",
+        "902212"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Spice_WorkerOrnaments"
+    },
+    {
+      "affected_guids": [
+        "902214",
+        "902215",
+        "902216",
+        "902217",
+        "902218",
+        "902219",
+        "902220",
+        "902221",
+        "902222",
+        "902223",
+        "902224",
+        "902225",
+        "902231"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_WorkerOrnaments"
+    },
+    {
+      "affected_guids": [
+        "902230"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Spice_WorkerOrnaments"
+    },
+    {
+      "affected_guids": [
+        "902231"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Spice_WorkerOrnaments"
+    },
+    {
+      "affected_guids": [
+        "976040",
+        "976041",
+        "976042",
+        "976043",
+        "976044",
+        "976045",
+        "976046"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Spice_WorkerOrnaments"
+    },
+    {
+      "affected_guids": [
+        "902208"
+      ],
+      "condition": "/Values/ConstructionCategory/BuildingList[not(Item/Building='902208')]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Spice_WorkerOrnaments"
+    },
+    {
+      "affected_guids": [
+        "902209"
+      ],
+      "condition": "/Values/ConstructionCategory/BuildingList[not(Item/Building='902209')]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Spice_WorkerOrnaments"
+    },
+    {
+      "affected_guids": [
+        "902211"
+      ],
+      "condition": "/Values/ConstructionCategory/BuildingList[not(Item/Building='902211')]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Spice_WorkerOrnaments"
+    },
+    {
+      "affected_guids": [
+        "902210"
+      ],
+      "condition": "/Values/ConstructionCategory/BuildingList[not(Item/Building='902210')]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Spice_WorkerOrnaments"
+    },
+    {
+      "affected_guids": [
+        "902212"
+      ],
+      "condition": "/Values/ConstructionCategory/BuildingList[not(Item/Building='902212')]",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Spice_WorkerOrnaments"
+    }
+  ],
+  "ornament_regions": {
+    "Africa": [
+      "902200",
+      "902201",
+      "902202",
+      "902203",
+      "902204",
+      "902205",
+      "902206",
+      "902207",
+      "902208",
+      "902209",
+      "902210",
+      "902211",
+      "902212",
+      "902230"
+    ],
+    "Colony01": [
+      "902214",
+      "902215",
+      "902216",
+      "902217",
+      "902218",
+      "902219",
+      "902220",
+      "902221",
+      "902222",
+      "902223",
+      "902224",
+      "902225",
+      "902231"
+    ],
+    "Moderate": [
+      "902200",
+      "902201",
+      "902202",
+      "902203",
+      "902204",
+      "902205",
+      "902206",
+      "902207",
+      "902208",
+      "902209",
+      "902210",
+      "902211",
+      "902212",
+      "902230"
+    ]
+  },
+  "outcome": "applied",
+  "provenance": {
+    "902208": "data/config/export/main/asset/assets.xml",
+    "902209": "data/config/export/main/asset/assets.xml",
+    "902210": "data/config/export/main/asset/assets.xml",
+    "902211": "data/config/export/main/asset/assets.xml",
+    "902212": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {},
+  "relpath": "worker-ornaments-spice-it-up",
+  "removed_entries": {},
+  "source_name": "Worker Ornaments",
+  "version": "1.1.2"
+}

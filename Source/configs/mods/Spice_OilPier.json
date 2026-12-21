@@ -1,0 +1,21 @@
+{
+  "mod_id": "Spice_OilPier",
+  "source_name": "Oil pier",
+  "version": "1.1.2",
+  "regions": {
+    "Africa": [
+      "1440133050"
+    ],
+    "Colony01": [
+      "8855081"
+    ],
+    "Moderate": [
+      "8855080"
+    ]
+  },
+  "provenance": {
+    "8855080": "data/config/export/main/asset/assets.xml",
+    "8855081": "data/config/export/main/asset/assets.xml",
+    "1440133050": "data/config/export/main/asset/assets.xml"
+  }
+}

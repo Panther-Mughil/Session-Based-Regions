@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "68b6bf7a695bc4a28c0e48db600e6602d8578a3af596d90554c310789c63b384",
+  "mod_id": "TradeRouteMinAmount0_Serp",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "traderoute-minamount-0-serp",
+  "removed_entries": {},
+  "source_name": "TradeRoute MinAmount 0 (Serp)",
+  "version": "1.001"
+}

@@ -1,0 +1,21 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": null,
+  "mod_id": "early_game_kurila",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_inactive_duplicate",
+  "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit early-game-kurila",
+  "regions": {},
+  "relpath": "kurilas-modlist/[Gameplay] Early Game (Kurila)",
+  "removed_entries": {},
+  "source_name": "Early Game (Kurila)",
+  "version": "1.2"
+}

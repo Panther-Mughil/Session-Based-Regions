@@ -1,0 +1,220 @@
+{
+  "category_paths": {
+    "Africa:1453238000": [
+      [
+        "500069",
+        "976503"
+      ]
+    ],
+    "Colony01:1453238000": [
+      [
+        "500079",
+        "902263"
+      ]
+    ],
+    "Moderate:1453238000": [
+      [
+        "500069",
+        "976503"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {
+      "Africa": {
+        "added": [
+          "1453238000"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Colony01": {
+        "added": [
+          "1453238000"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Moderate": {
+        "added": [
+          "1453238000"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    },
+    "regions": {
+      "Africa": {
+        "added": [
+          "1453238000"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Moderate": {
+        "added": [
+          "1453238000"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [],
+  "content_hash": "f9ef795bccdfcb9a61af4abe505d7e31dc635860b23dffad77ad22a5f806ecda",
+  "mod_id": "votive_church",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1453238050"
+      ],
+      "asset_collection_projection": true,
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Assets",
+      "selector_anchor_guids": [],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "votive_church"
+    },
+    {
+      "affected_guids": [
+        "1453238051"
+      ],
+      "asset_collection_projection": true,
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Assets",
+      "selector_anchor_guids": [],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "votive_church"
+    },
+    {
+      "affected_guids": [
+        "1453238000"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010364']",
+      "type": "addnextsibling",
+      "unit_id": "votive_church"
+    },
+    {
+      "affected_guids": [
+        "1453238000"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010364']",
+      "type": "addnextsibling",
+      "unit_id": "votive_church"
+    },
+    {
+      "affected_guids": [
+        "1453238000"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "votive_church"
+    },
+    {
+      "affected_guids": [
+        "1453238000"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "votive_church"
+    },
+    {
+      "affected_guids": [
+        "1453238000"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "votive_church"
+    },
+    {
+      "affected_guids": [
+        "1453238001"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "votive_church"
+    },
+    {
+      "affected_guids": [
+        "1453238003"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "votive_church"
+    }
+  ],
+  "ornament_regions": {
+    "Africa": [
+      "1453238000"
+    ],
+    "Colony01": [
+      "1453238000"
+    ],
+    "Moderate": [
+      "1453238000"
+    ]
+  },
+  "outcome": "applied",
+  "provenance": {
+    "1453238000": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Africa": [
+      "1453238000"
+    ],
+    "Moderate": [
+      "1453238000"
+    ]
+  },
+  "relpath": "votive-church",
+  "removed_entries": {},
+  "source_name": "Votive Church",
+  "version": "1.2"
+}

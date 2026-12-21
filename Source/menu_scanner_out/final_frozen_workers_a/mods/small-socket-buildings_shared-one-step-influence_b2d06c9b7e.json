@@ -1,0 +1,62 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [],
+      "condition": "!#Spice_InfluenceRabalancing",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 4953,
+      "path": "//Cost[(InfluenceCostType='Townhall' or InfluenceCostType='GuildHouse' or InfluenceCostType='HarborOffice') and not(InfluenceCostPoints)]",
+      "type": "merge",
+      "unit_id": "shared-one-step-influence"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Spice_InfluenceRabalancing",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 4953,
+      "path": "//Cost[(InfluenceCostType='Townhall' or InfluenceCostType='GuildHouse' or InfluenceCostType='HarborOffice') and not(InfluenceCostPoints)]",
+      "type": "merge",
+      "unit_id": "shared-one-step-influence"
+    }
+  ],
+  "content_hash": "b16fb066a20c8de9d217ccdce2be04e80695ef6107dae3ff970a994856512106",
+  "mod_id": "shared-one-step-influence",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [],
+      "condition": "!#Spice_InfluenceRabalancing",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 4953,
+      "path": "//Cost[(InfluenceCostType='Townhall' or InfluenceCostType='GuildHouse' or InfluenceCostType='HarborOffice') and not(InfluenceCostPoints)]",
+      "type": "merge",
+      "unit_id": "shared-one-step-influence"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Spice_InfluenceRabalancing",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 4953,
+      "path": "//Cost[(InfluenceCostType='Townhall' or InfluenceCostType='GuildHouse' or InfluenceCostType='HarborOffice') and not(InfluenceCostPoints)]",
+      "type": "merge",
+      "unit_id": "shared-one-step-influence"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "small-socket-buildings/shared-one-step-influence",
+  "removed_entries": {},
+  "source_name": "One Step Influence",
+  "version": "1.0.2"
+}

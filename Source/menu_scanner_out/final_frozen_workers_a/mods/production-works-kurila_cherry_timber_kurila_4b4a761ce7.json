@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "fd5d57643f17c460b8d5ae82c4fa7fe2cdcd9af25c85d63a68027f76b4910bed",
+  "mod_id": "cherry_timber_kurila",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "production-works-kurila/cherry_timber_kurila",
+  "removed_entries": {},
+  "source_name": "Cherry Timber (Kurila)",
+  "version": "1.0.1"
+}

@@ -1,0 +1,16 @@
+{
+  "mod_id": "municipal_theatre",
+  "source_name": "Municipal Theatre",
+  "version": "1.3",
+  "regions": {
+    "Colony01": [
+      "102037222"
+    ],
+    "Moderate": [
+      "102037222"
+    ]
+  },
+  "provenance": {
+    "102037222": "data/config/export/main/asset/assets.xml"
+  }
+}

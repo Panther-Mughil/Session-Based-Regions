@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "952487dcee94e62fd47b597d6883a9ef9f74b14383430f15bc8d08e1a201d325",
+  "mod_id": "advanced_cheese_dairy_kurila",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "revival-of-the-low-tier-goods-kurila/advanced_cheese_dairy_kurila",
+  "removed_entries": {},
+  "source_name": "Advanced Cheese Dairy (Kurila)",
+  "version": "1.5.5"
+}

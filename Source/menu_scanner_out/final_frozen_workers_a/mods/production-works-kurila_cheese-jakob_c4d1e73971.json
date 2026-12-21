@@ -1,0 +1,21 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": null,
+  "mod_id": "cheese-jakob",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_inactive_duplicate",
+  "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit new-world-cities/cheese-jakob",
+  "regions": {},
+  "relpath": "production-works-kurila/cheese-jakob",
+  "removed_entries": {},
+  "source_name": "Cheese (Jakob)",
+  "version": "1.0"
+}

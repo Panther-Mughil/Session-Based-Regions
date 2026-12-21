@@ -1,0 +1,21 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": null,
+  "mod_id": "tools-jakob",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_inactive_duplicate",
+  "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit war-effort/tools-jakob",
+  "regions": {},
+  "relpath": "early-game-kurila/tools-jakob",
+  "removed_entries": {},
+  "source_name": "Tools (Jakob)",
+  "version": "1.0"
+}

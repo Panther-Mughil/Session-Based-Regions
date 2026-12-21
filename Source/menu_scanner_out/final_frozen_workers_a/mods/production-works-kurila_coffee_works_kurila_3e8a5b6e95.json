@@ -1,0 +1,286 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Arctic": {
+        "added": [],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": [
+          "1999000103"
+        ]
+      }
+    }
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1999000101 /Values/ConstructionCategory/BuildingList/Item[Building='1999000103']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1999000103']",
+      "type": "remove",
+      "unit_id": "coffee_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1999000101 /Values/ConstructionCategory/BuildingList/Item[Building='1999000103']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1999000103']",
+      "type": "remove",
+      "unit_id": "coffee_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1999000103"
+      ],
+      "condition": "!#disable_production_works_kurila @1999000101",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='117740']",
+      "type": "addnextsibling",
+      "unit_id": "coffee_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1500011443 #new_horizons_factories",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "coffee_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1010318",
+        "1010331"
+      ],
+      "condition": "!#disable_production_works_kurila @1500011443 #new_horizons_factories /Values/ProductionChain/Tier1/Item[Building='1500010848']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item[Building='1500010848']",
+      "type": "replace",
+      "unit_id": "coffee_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1010318",
+        "1010331"
+      ],
+      "condition": "!#disable_production_works_kurila @1500011443 #new_horizons_factories /Values/ProductionChain/Tier1/Item[Building='1999005228']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item[Building='1999005228']",
+      "type": "replace",
+      "unit_id": "coffee_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1010267",
+        "1500302134"
+      ],
+      "condition": "!#disable_production_works_kurila @1500011443 #new_horizons_factories @1500302134",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ProductionChain/Tier1/Item[Building='1010318']",
+      "type": "replace",
+      "unit_id": "coffee_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #new_horizons_factories",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "coffee_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #new_horizons_factories",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "coffee_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1441257",
+        "1441363"
+      ],
+      "condition": "!#disable_production_works_kurila #new_horizons_factories",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1",
+      "type": "add",
+      "unit_id": "coffee_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #FamTaubeLexy_NewWorldHotels",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 10,
+      "path": "/Values/ResidenceUpgrade/GoodConsumptionUpgrade/Item[ProvidedNeed='120032']/ProvidedNeed",
+      "type": "replace",
+      "unit_id": "coffee_works_kurila"
+    }
+  ],
+  "content_hash": "21340682a140ec27a1e2c959323888105eec1400f59614942a091cbe7c0c828c",
+  "mod_id": "coffee_works_kurila",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1999000101 /Values/ConstructionCategory/BuildingList/Item[Building='1999000103']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1999000103']",
+      "type": "remove",
+      "unit_id": "coffee_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1999000101 /Values/ConstructionCategory/BuildingList/Item[Building='1999000103']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1999000103']",
+      "type": "remove",
+      "unit_id": "coffee_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1999000103"
+      ],
+      "condition": "!#disable_production_works_kurila @1999000101",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='117740']",
+      "type": "addnextsibling",
+      "unit_id": "coffee_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1500011443 #new_horizons_factories",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "coffee_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1010318",
+        "1010331"
+      ],
+      "condition": "!#disable_production_works_kurila @1500011443 #new_horizons_factories /Values/ProductionChain/Tier1/Item[Building='1500010848']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item[Building='1500010848']",
+      "type": "replace",
+      "unit_id": "coffee_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1010318",
+        "1010331"
+      ],
+      "condition": "!#disable_production_works_kurila @1500011443 #new_horizons_factories /Values/ProductionChain/Tier1/Item[Building='1999005228']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item[Building='1999005228']",
+      "type": "replace",
+      "unit_id": "coffee_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1010267",
+        "1500302134"
+      ],
+      "condition": "!#disable_production_works_kurila @1500011443 #new_horizons_factories @1500302134",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ProductionChain/Tier1/Item[Building='1010318']",
+      "type": "replace",
+      "unit_id": "coffee_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #new_horizons_factories",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "coffee_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #new_horizons_factories",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "coffee_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1441257",
+        "1441363"
+      ],
+      "condition": "!#disable_production_works_kurila #new_horizons_factories",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1",
+      "type": "add",
+      "unit_id": "coffee_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #FamTaubeLexy_NewWorldHotels",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 10,
+      "path": "/Values/ResidenceUpgrade/GoodConsumptionUpgrade/Item[ProvidedNeed='120032']/ProvidedNeed",
+      "type": "replace",
+      "unit_id": "coffee_works_kurila"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {},
+  "regions": {
+    "Arctic": []
+  },
+  "relpath": "production-works-kurila/coffee_works_kurila",
+  "removed_entries": {
+    "Arctic": [
+      "1999000103"
+    ]
+  },
+  "source_name": "Coffee Works (Kurila)",
+  "version": "1.2.2"
+}

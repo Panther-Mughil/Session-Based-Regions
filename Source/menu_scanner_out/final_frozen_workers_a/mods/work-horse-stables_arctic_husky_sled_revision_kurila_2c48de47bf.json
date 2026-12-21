@@ -1,0 +1,21 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": null,
+  "mod_id": "arctic_husky_sled_revision_kurila",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_inactive_duplicate",
+  "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit extended-arctic-kurila/arctic_husky_sled_revision_kurila",
+  "regions": {},
+  "relpath": "work-horse-stables/arctic_husky_sled_revision_kurila",
+  "removed_entries": {},
+  "source_name": "Arctic Husky Sled Revision (Kurila)",
+  "version": "2.5.5"
+}

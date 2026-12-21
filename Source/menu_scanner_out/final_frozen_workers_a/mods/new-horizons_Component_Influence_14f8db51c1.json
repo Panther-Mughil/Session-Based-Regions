@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "98175565b29e8afdd6450a5e01882884aa7f74ea6a5e573b0813c20f598ddb9f",
+  "mod_id": "new_horizons_influence",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "new-horizons/[Component] Influence",
+  "removed_entries": {},
+  "source_name": "Influence",
+  "version": "1.0.0"
+}

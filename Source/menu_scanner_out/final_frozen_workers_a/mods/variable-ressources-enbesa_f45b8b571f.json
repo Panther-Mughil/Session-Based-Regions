@@ -1,0 +1,233 @@
+{
+  "category_paths": {
+    "Africa:8877960": [
+      [
+        "114554",
+        "8877966"
+      ]
+    ],
+    "Africa:8877961": [
+      [
+        "114554",
+        "8877966"
+      ]
+    ],
+    "Africa:8877962": [
+      [
+        "114554",
+        "8877966"
+      ]
+    ],
+    "Africa:8877963": [
+      [
+        "114554",
+        "8877966"
+      ]
+    ],
+    "Africa:8877964": [
+      [
+        "114554",
+        "8877966"
+      ]
+    ],
+    "Africa:8877965": [
+      [
+        "114554",
+        "8877966"
+      ]
+    ],
+    "Africa:8877966": [],
+    "Africa:8877967": [
+      [
+        "114554",
+        "8877966"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Africa": {
+        "added": [
+          "8877960",
+          "8877961",
+          "8877962",
+          "8877963",
+          "8877964",
+          "8877965",
+          "8877967"
+        ],
+        "categories_attached": [
+          "8877966"
+        ],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [
+        "8877965"
+      ],
+      "asset_collection_projection": true,
+      "condition": "#production_works_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/chrom.include.xml",
+      "matches": 1,
+      "path": "//Assets[Asset/Values/Standard/GUID='100780']",
+      "selector_anchor_guids": [
+        "100780"
+      ],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "Variable_Resources_Enbesa"
+    },
+    {
+      "affected_guids": [
+        "8877959"
+      ],
+      "asset_collection_projection": true,
+      "condition": "#production_works_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/chrom.include.xml",
+      "matches": 1,
+      "path": "//Assets[Asset/Values/Standard/GUID='114336']",
+      "selector_anchor_guids": [
+        "114336"
+      ],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "Variable_Resources_Enbesa"
+    }
+  ],
+  "content_hash": "7e15ef83daf05ce6741e72a540d3f0a41991b60755c0297c2db27d1d41952436",
+  "mod_id": "Variable_Resources_Enbesa",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "8877960",
+        "8877961",
+        "8877962",
+        "8877963",
+        "8877964",
+        "8877967"
+      ],
+      "asset_collection_projection": true,
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/tagebau.include.xml",
+      "matches": 1,
+      "path": "//Assets[Asset/Values/Standard/GUID='100780']",
+      "selector_anchor_guids": [
+        "100780"
+      ],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "Variable_Resources_Enbesa"
+    },
+    {
+      "affected_guids": [
+        "8877968"
+      ],
+      "asset_collection_projection": true,
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/tagebau.include.xml",
+      "matches": 1,
+      "path": "//Assets[Asset/Values/Standard/GUID='114336']",
+      "selector_anchor_guids": [
+        "114336"
+      ],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "Variable_Resources_Enbesa"
+    },
+    {
+      "affected_guids": [
+        "8877965"
+      ],
+      "asset_collection_projection": true,
+      "condition": "#production_works_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/chrom.include.xml",
+      "matches": 1,
+      "path": "//Assets[Asset/Values/Standard/GUID='100780']",
+      "selector_anchor_guids": [
+        "100780"
+      ],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "Variable_Resources_Enbesa"
+    },
+    {
+      "affected_guids": [
+        "8877959"
+      ],
+      "asset_collection_projection": true,
+      "condition": "#production_works_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/chrom.include.xml",
+      "matches": 1,
+      "path": "//Assets[Asset/Values/Standard/GUID='114336']",
+      "selector_anchor_guids": [
+        "114336"
+      ],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "Variable_Resources_Enbesa"
+    },
+    {
+      "affected_guids": [
+        "8877960",
+        "8877961",
+        "8877962",
+        "8877963",
+        "8877964",
+        "8877965",
+        "8877966",
+        "8877967"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Variable_Resources_Enbesa"
+    },
+    {
+      "affected_guids": [
+        "8877966"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Variable_Resources_Enbesa"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {},
+  "regions": {
+    "Africa": [
+      "8877960",
+      "8877961",
+      "8877962",
+      "8877963",
+      "8877964",
+      "8877965",
+      "8877966",
+      "8877967"
+    ]
+  },
+  "relpath": "variable-ressources-enbesa",
+  "removed_entries": {},
+  "source_name": "Variable Resources Enbesa",
+  "version": "1.0"
+}

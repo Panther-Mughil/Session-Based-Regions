@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "db603132cf6b4a6080f65fc97add291e8fe40cb1d7649e12f34879f0b5919d8a",
+  "mod_id": "ITEMBALANCE_Vendors_only_sell_common_Items",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "itembalance-vendors-only-sell-common-items",
+  "removed_entries": {},
+  "source_name": "[ITEMBALANCE] Vendors only sell common Items",
+  "version": "1.0"
+}

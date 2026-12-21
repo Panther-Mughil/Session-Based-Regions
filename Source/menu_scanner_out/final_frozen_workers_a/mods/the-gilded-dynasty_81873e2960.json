@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "dc23c4a0fc32b7d59915475e5af3c5cf972ddff221a06de6bf802be9fb7853ea",
+  "mod_id": "the_gilded_dynasty",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "the-gilded-dynasty",
+  "removed_entries": {},
+  "source_name": "the-gilded-dynasty",
+  "version": "1.0.0"
+}

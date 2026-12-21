@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "6e772c3e7a69ea753bde540e6cce8913181f8701b99ab8e23f15a91f17baeb00",
+  "mod_id": "Smaller_Radius_For_Orchards",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "various-buildings-range-modifier-customizable/[zZzCheat] Smaller radius for orchards (hilosk)",
+  "removed_entries": {},
+  "source_name": "Smaller radius for orchards (hilosk)",
+  "version": "1.0.0"
+}

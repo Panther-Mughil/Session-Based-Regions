@@ -1,0 +1,21 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": null,
+  "mod_id": "extended_arctic_kurila",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_inactive_duplicate",
+  "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit extended-arctic-kurila",
+  "regions": {},
+  "relpath": "kurilas-modlist/[Addon] Extended Arctic (Kurila)",
+  "removed_entries": {},
+  "source_name": "Extended Arctic (Kurila)",
+  "version": "1.2"
+}

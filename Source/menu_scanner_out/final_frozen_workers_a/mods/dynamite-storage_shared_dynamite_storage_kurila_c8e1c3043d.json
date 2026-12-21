@@ -1,0 +1,21 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": null,
+  "mod_id": "shared_dynamite_storage_kurila",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_inactive_duplicate",
+  "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit production-works-kurila/shared_dynamite_storage_kurila",
+  "regions": {},
+  "relpath": "dynamite-storage/shared_dynamite_storage_kurila",
+  "removed_entries": {},
+  "source_name": "Dynamite Storage (Kurila)",
+  "version": "1.3.1"
+}

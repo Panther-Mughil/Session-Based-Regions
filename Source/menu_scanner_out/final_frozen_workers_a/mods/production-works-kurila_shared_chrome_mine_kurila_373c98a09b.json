@@ -1,0 +1,107 @@
+{
+  "category_paths": {
+    "Arctic:1500302280": [
+      [
+        "112791",
+        "1500303188"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Arctic": {
+        "added": [
+          "1500302280"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [],
+      "condition": "#Taludas_MineSlotUnification",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/Standard/InfoDescription",
+      "type": "replace",
+      "unit_id": "shared_chrome_mine_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302280"
+      ],
+      "condition": "@1500303188",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='112690']",
+      "type": "addprevsibling",
+      "unit_id": "shared_chrome_mine_kurila"
+    }
+  ],
+  "content_hash": "4d991def41918e69510500f2e72ec8c9a80dcadf4700fd4461e32214d388a515",
+  "mod_id": "shared_chrome_mine_kurila",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1500302280",
+        "1500302281",
+        "1500302282",
+        "1500302283",
+        "1500302284",
+        "1500302285",
+        "1500302286"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "shared_chrome_mine_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#Taludas_MineSlotUnification",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/Standard/InfoDescription",
+      "type": "replace",
+      "unit_id": "shared_chrome_mine_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302280"
+      ],
+      "condition": "@1500303188",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='112690']",
+      "type": "addprevsibling",
+      "unit_id": "shared_chrome_mine_kurila"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "1500302280": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Arctic": [
+      "1500302280"
+    ]
+  },
+  "relpath": "production-works-kurila/shared_chrome_mine_kurila",
+  "removed_entries": {},
+  "source_name": "Chrome Mine (Kurila)",
+  "version": "1.2.3"
+}

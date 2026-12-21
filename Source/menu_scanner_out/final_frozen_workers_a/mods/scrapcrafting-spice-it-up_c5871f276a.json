@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "2148e465f431743505ca43e71f3b23d7936395c4e30c832657040095c70c4865",
+  "mod_id": "Spice_Scrapcrafting",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "scrapcrafting-spice-it-up",
+  "removed_entries": {},
+  "source_name": "Scrapcrafting",
+  "version": "1.2.2"
+}

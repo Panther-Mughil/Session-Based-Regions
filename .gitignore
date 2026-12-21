@@ -22,3 +22,11 @@ Thumbs.db
 # Game files people may copy in while testing
 mod-loader.log
 Anno1800_LOGFILE_*.log
+
+# Added by the SBR import (2026-12-21)
+*.pyc
+Mod/.modcache/
+Scratch/
+luac.out
+Source/scan_annomod_out/
+Source/menu_scanner_out/cache_*/

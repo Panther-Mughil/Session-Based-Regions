@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "ff470fa028168557e64447f331a301648f04a0fdbf7337f792aa9a86b3759f0a",
+  "mod_id": "HacknerPropagandaNerf",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "hackner-s-propaganda-nerf",
+  "removed_entries": {},
+  "source_name": "Hackner's Propaganda Nerf",
+  "version": "1.0"
+}

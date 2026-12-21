@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "1f550fc3f61308ba8842ee1740508571adb0fa0caf535f4f761e06c4c7c85985",
+  "mod_id": "Hadleys.Startschiffe.Komplett",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "cheat-hadleys-startschiffe/- [Hadleys] Startschiffe komplett",
+  "removed_entries": {},
+  "source_name": "- [Hadleys] Startschiffe komplett",
+  "version": "26"
+}

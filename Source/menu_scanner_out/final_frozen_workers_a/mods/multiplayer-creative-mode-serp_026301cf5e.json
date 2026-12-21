@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "4ddbb40c8016eab3a067f3fc38bc43e9b386faa60fe3381dc0c256983cf4d579",
+  "mod_id": "Multiplayer_Creative_Mode_Serp",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "multiplayer-creative-mode-serp",
+  "removed_entries": {},
+  "source_name": "Multiplayer Creative Mode (Serp)",
+  "version": "1.001"
+}

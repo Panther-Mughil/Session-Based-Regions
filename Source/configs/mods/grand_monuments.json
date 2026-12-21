@@ -1,0 +1,29 @@
+{
+  "mod_id": "grand_monuments",
+  "source_name": "Grand Monuments",
+  "version": "1.2",
+  "regions": {
+    "Africa": [
+      "601127010",
+      "601127011",
+      "601127012",
+      "601127013",
+      "601127014",
+      "601127015",
+      "601127016",
+      "601127017",
+      "601127018"
+    ]
+  },
+  "provenance": {
+    "601127010": "data/config/export/main/asset/assets.xml",
+    "601127011": "data/config/export/main/asset/assets.xml",
+    "601127012": "data/config/export/main/asset/assets.xml",
+    "601127013": "data/config/export/main/asset/assets.xml",
+    "601127014": "data/config/export/main/asset/assets.xml",
+    "601127015": "data/config/export/main/asset/assets.xml",
+    "601127016": "data/config/export/main/asset/assets.xml",
+    "601127017": "data/config/export/main/asset/assets.xml",
+    "601127018": "data/config/export/main/asset/assets.xml"
+  }
+}

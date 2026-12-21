@@ -1,0 +1,81 @@
+{
+  "category_paths": {
+    "Arctic:1500300097": [
+      [
+        "112791",
+        "112792"
+      ],
+      [
+        "116345"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Arctic": {
+        "added": [
+          "1500300097"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [],
+  "content_hash": "2e23902976761285f68ed5fa1506c006f744800f6bf68380260a902f94268346",
+  "mod_id": "husky_sled_revision_kurila",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "husky_sled_revision_kurila"
+    },
+    {
+      "affected_guids": [
+        "112714"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='112678']",
+      "type": "addnextsibling",
+      "unit_id": "husky_sled_revision_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500300097"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building = '112670']",
+      "type": "addnextsibling",
+      "unit_id": "husky_sled_revision_kurila"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "1500300097": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Arctic": [
+      "1500300097"
+    ]
+  },
+  "relpath": "kurilas-modlist/[Addon] Extended Arctic (Kurila)/husky_sled_revision_kurila",
+  "removed_entries": {},
+  "source_name": "Arctic Husky Sled Revision (Kurila)",
+  "version": "2.4"
+}

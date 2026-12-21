@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "9a6c82181cfcc3a90d276c9cf05192226319bbfc7d1defc56f655489ad3a1c55",
+  "mod_id": "dockland_redux_kurila",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "dockland-redux-kurila",
+  "removed_entries": {},
+  "source_name": "Dockland Redux (Kurila)",
+  "version": "1.0.1"
+}

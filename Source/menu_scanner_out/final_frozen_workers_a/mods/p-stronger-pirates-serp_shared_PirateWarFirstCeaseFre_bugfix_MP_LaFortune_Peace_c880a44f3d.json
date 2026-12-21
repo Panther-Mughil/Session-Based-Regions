@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "fbaefb2a838336fd2c8cedd6063671833d39f462736e952ac61af07a5795d19c",
+  "mod_id": "MP_LaFortune_Peace_Serp",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "p-stronger-pirates-serp/shared_PirateWarFirstCeaseFre/bugfix_MP_LaFortune_Peace",
+  "removed_entries": {},
+  "source_name": "MP LaFortune Peace",
+  "version": "1.0"
+}

@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "a7af2886748e983c7a95c5af88b7d37e0c23f355210e884adde14bf66962686b",
+  "mod_id": "Fewer_fields_for_farms",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "various-buildings-range-modifier-customizable/[zZzCheat] Fewer fields for farms (hilosk)",
+  "removed_entries": {},
+  "source_name": "Fewer fields for farms (hilosk)",
+  "version": "1.0.4"
+}

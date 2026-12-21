@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "e06ef2ddf3c660364987cdfd02eff65a71653e0a147f7c0bd2c378f91655b0dc",
+  "mod_id": "Shared_Saare",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "india-prods/[Product] Shared_saree",
+  "removed_entries": {},
+  "source_name": "Shared_Saare",
+  "version": "1.0"
+}

@@ -1,0 +1,15 @@
+{
+  "mod_id": "jakob_terraced_houses",
+  "source_name": "Terraced Houses (Jakob)",
+  "version": "2.5.13",
+  "regions": {
+    "Moderate": [
+      "1500010200",
+      "1500010225"
+    ]
+  },
+  "provenance": {
+    "1500010200": "data/config/export/main/asset/menu.include.xml",
+    "1500010225": "data/config/export/main/asset/menu.include.xml"
+  }
+}

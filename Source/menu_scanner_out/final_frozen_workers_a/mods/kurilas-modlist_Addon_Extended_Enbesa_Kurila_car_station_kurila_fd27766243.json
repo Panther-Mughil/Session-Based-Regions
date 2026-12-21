@@ -1,0 +1,89 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [],
+      "condition": "@2100115701",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 4,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "car_station_kurila"
+    }
+  ],
+  "content_hash": "6d80de1c4d25275191c8a5911f084c9c237f662c6a9bebd134dd853133b6a9c1",
+  "mod_id": "car_station_kurila",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "car_station_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@2100115701",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 4,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "car_station_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500300084"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='119030']",
+      "type": "addnextsibling",
+      "unit_id": "car_station_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500300084"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='119035']",
+      "type": "addnextsibling",
+      "unit_id": "car_station_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500300085",
+        "1500300086"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "car_station_kurila"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "kurilas-modlist/[Addon] Extended Enbesa (Kurila)/car_station_kurila",
+  "removed_entries": {},
+  "source_name": "Enbesa Car Station (Kurila)",
+  "version": "1.4"
+}

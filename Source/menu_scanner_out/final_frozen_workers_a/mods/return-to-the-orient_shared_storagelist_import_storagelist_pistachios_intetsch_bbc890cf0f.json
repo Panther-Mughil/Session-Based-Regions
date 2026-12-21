@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "e386d6e3a2f5e55e73c33cabe101e12ee7aee7c0512dba8e54e5300ca2e4da1e",
+  "mod_id": "import_storagelist_pistachios_intetsch",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "return-to-the-orient/shared_storagelist/import_storagelist_pistachios_intetsch",
+  "removed_entries": {},
+  "source_name": "import_storagelist_pistachios_intetsch (Intetsch)",
+  "version": "1.0"
+}

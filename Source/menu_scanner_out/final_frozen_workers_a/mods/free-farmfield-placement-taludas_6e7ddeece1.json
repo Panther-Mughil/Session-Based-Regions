@@ -1,0 +1,51 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "e36d430ce450c3bb9efc2bd27585852e0d97d4da46635ca34c62c674aba55d87",
+  "mod_id": "Taludas_FreeFarmfieldPlacement",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 32,
+      "path": "//ModuleOwner[FarmType = 'PlantFarm']/ModuleBuildRadius",
+      "type": "merge",
+      "unit_id": "Taludas_FreeFarmfieldPlacement"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 3,
+      "path": "//Asset[Template = 'Electrifiable_RecipeFarm_Taludas']/Values/ModuleOwner[FarmType = 'PlantFarm']/ModuleBuildRadius | //Asset[Template = 'RecipeFarm']/Values/ModuleOwner[FarmType = 'PlantFarm']/ModuleBuildRadius | //Values[Pausable/IsHaciendaDependent]/ModuleOwner[FarmType = 'PlantFarm']/ModuleBuildRadius",
+      "type": "merge",
+      "unit_id": "Taludas_FreeFarmfieldPlacement"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 16,
+      "path": "//Values/ModuleOwner[FarmType = 'AnimalFarm']",
+      "type": "merge",
+      "unit_id": "Taludas_FreeFarmfieldPlacement"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "free-farmfield-placement-taludas",
+  "removed_entries": {},
+  "source_name": "Free Farmfield Placement (Taludas)",
+  "version": "3.1.1"
+}

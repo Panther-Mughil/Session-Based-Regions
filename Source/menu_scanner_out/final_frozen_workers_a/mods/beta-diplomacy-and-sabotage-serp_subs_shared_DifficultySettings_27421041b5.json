@@ -1,0 +1,221 @@
+{
+  "category_paths": {
+    "Africa:1500005200": [
+      [
+        "114553",
+        "1500006071"
+      ]
+    ],
+    "Arctic:1500005200": [
+      [
+        "112790",
+        "1500006071"
+      ]
+    ],
+    "Colony01:1500005200": [
+      [
+        "25000193",
+        "1500006071"
+      ]
+    ],
+    "Moderate:1500005200": [
+      [
+        "25000190",
+        "1500006071"
+      ],
+      [
+        "502107"
+      ],
+      [
+        "500116"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Africa": {
+        "added": [
+          "1500005200"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Arctic": {
+        "added": [
+          "1500005200"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Colony01": {
+        "added": [
+          "1500005200"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Moderate": {
+        "added": [
+          "1500005200"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [
+        "1500005200"
+      ],
+      "condition": "#DiplomacyExpansionSabotage_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "shared_DifficultySettings_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500005200"
+      ],
+      "condition": "!#DiplomacyExpansionSabotage_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "shared_DifficultySettings_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500005200"
+      ],
+      "condition": "!#DiplomacyExpansionSabotage_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "shared_DifficultySettings_Serp"
+    }
+  ],
+  "content_hash": "5578639e8255e202e14cb0961400ff3ecfbabc68c7705557d45d5d776680fa15",
+  "mod_id": "shared_DifficultySettings_Serp",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1500005200"
+      ],
+      "condition": "#DiplomacyExpansionSabotage_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "shared_DifficultySettings_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500005200"
+      ],
+      "condition": "!#DiplomacyExpansionSabotage_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "shared_DifficultySettings_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500005200"
+      ],
+      "condition": "!#DiplomacyExpansionSabotage_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "shared_DifficultySettings_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500005200",
+        "1500005202"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "shared_DifficultySettings_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500005201",
+        "1500005205",
+        "1500005207",
+        "1500005208",
+        "1500005211",
+        "1500005212"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "shared_DifficultySettings_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500005200",
+        "1500005209",
+        "1500005210"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "shared_DifficultySettings_Serp"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "1500005200": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Africa": [
+      "1500005200"
+    ],
+    "Arctic": [
+      "1500005200"
+    ],
+    "Colony01": [
+      "1500005200"
+    ],
+    "Moderate": [
+      "1500005200"
+    ]
+  },
+  "relpath": "beta-diplomacy-and-sabotage-serp/subs/shared_DifficultySettings",
+  "removed_entries": {},
+  "source_name": "shared_DifficultySettings_Serp",
+  "version": "1.0"
+}

@@ -1,0 +1,129 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [],
+      "condition": "#arctic_fishery_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/RecipeList/Recipes",
+      "type": "add",
+      "unit_id": "arctic_silos_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#arctic_fishery_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/RecipeBuilding",
+      "type": "add",
+      "unit_id": "arctic_silos_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#white_and_cold",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/RecipeList/Recipes",
+      "type": "add",
+      "unit_id": "arctic_silos_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#arctic_husky_sled_revision_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 4,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "arctic_silos_kurila"
+    }
+  ],
+  "content_hash": "b042d99f0fff4b7de5a3b5408a5d64261c18f8305649c0499fa412c9c8f234d9",
+  "mod_id": "arctic_silos_kurila",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1500301258",
+        "1500301259",
+        "1500302380",
+        "1500302381",
+        "1500302382",
+        "1500302383",
+        "1500302384",
+        "1500302385",
+        "1500302386",
+        "1500302387",
+        "1500302388",
+        "1500302389",
+        "1500302390",
+        "1500302391",
+        "1500302392",
+        "1500302393"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "arctic_silos_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#arctic_fishery_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/RecipeList/Recipes",
+      "type": "add",
+      "unit_id": "arctic_silos_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#arctic_fishery_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/RecipeBuilding",
+      "type": "add",
+      "unit_id": "arctic_silos_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#white_and_cold",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/RecipeList/Recipes",
+      "type": "add",
+      "unit_id": "arctic_silos_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#arctic_husky_sled_revision_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 4,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "arctic_silos_kurila"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "extended-arctic-kurila/arctic_silos_kurila",
+  "removed_entries": {},
+  "source_name": "Arctic Silos (Kurila)",
+  "version": "1.1"
+}

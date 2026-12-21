@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "3cc2e486099fae515008bf0447b4f88f752d196ce5414e1a108cfce97c9c7d0b",
+  "mod_id": "oats-and-brothers-docklands-rework",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "oats-and-brothers-docklands-rework",
+  "removed_entries": {},
+  "source_name": "oats-and-brothers-docklands-rework",
+  "version": "0"
+}

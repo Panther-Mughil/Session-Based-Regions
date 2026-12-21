@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "c504e8363d070958f00ea48e88d7c8042b2f4c8822aba749ca682c100c9ed442",
+  "mod_id": "MerchantsProduceAllGoods_Serp",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "bt-merchants-produce-session-goods-serp",
+  "removed_entries": {},
+  "source_name": "BT Merchants Produce Session Goods (Serp)",
+  "version": "1.022"
+}

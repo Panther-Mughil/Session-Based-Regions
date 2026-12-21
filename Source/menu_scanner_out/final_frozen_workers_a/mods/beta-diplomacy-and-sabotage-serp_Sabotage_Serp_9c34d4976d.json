@@ -1,0 +1,1619 @@
+{
+  "category_paths": {
+    "Africa:1500001192": [
+      [
+        "114553",
+        "1500006071"
+      ],
+      [
+        "114553"
+      ],
+      [
+        "119012"
+      ]
+    ],
+    "Arctic:1500001192": [
+      [
+        "112790",
+        "1500006071"
+      ],
+      [
+        "112790"
+      ],
+      [
+        "116343"
+      ]
+    ],
+    "Colony01:1500001192": [
+      [
+        "25000193",
+        "1500006071"
+      ],
+      [
+        "25000193"
+      ],
+      [
+        "500137"
+      ]
+    ],
+    "Moderate:1500001192": [
+      [
+        "25000189"
+      ],
+      [
+        "25000190",
+        "1500006071"
+      ],
+      [
+        "500092"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Africa": {
+        "added": [
+          "1500001192"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Arctic": {
+        "added": [
+          "1500001192"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Colony01": {
+        "added": [
+          "1500001192"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Moderate": {
+        "added": [
+          "1500001192"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [
+        "1500001192"
+      ],
+      "condition": "#DiplomacyExpansionSabotage_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Buildings.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Sabotage_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500001192"
+      ],
+      "condition": "!#DiplomacyExpansionSabotage_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Buildings.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Sabotage_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500001192"
+      ],
+      "condition": "!#DiplomacyExpansionSabotage_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Buildings.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Sabotage_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500001192"
+      ],
+      "condition": "!#DiplomacyExpansionSabotage_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Buildings.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Sabotage_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500001192"
+      ],
+      "condition": "!#DiplomacyExpansionSabotage_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Buildings.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Sabotage_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500001192"
+      ],
+      "condition": "!#DiplomacyExpansionSabotage_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Buildings.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Sabotage_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500001192"
+      ],
+      "condition": "!#DiplomacyExpansionSabotage_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Buildings.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Sabotage_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500001192"
+      ],
+      "condition": "!#DiplomacyExpansionSabotage_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Buildings.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Sabotage_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500001192"
+      ],
+      "condition": "!#DiplomacyExpansionSabotage_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Buildings.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Sabotage_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#DiploActions_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/TriggerEquipItems.include.xml",
+      "matches": 1,
+      "path": "/Values/Trigger/SubTriggers/Item/SubTrigger/Values/Trigger[TriggerCondition/Values/ConditionUnlocked/UnlockNeeded='1500001744']/TriggerActions/Item/TriggerAction/Values/ActionAddGoodsToItemContainer/Goods",
+      "type": "add",
+      "unit_id": "Sabotage_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#DiploActions_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/TriggerEquipItems.include.xml",
+      "matches": 1,
+      "path": "/Values/Trigger/SubTriggers/Item/SubTrigger/Values/Trigger[TriggerCondition/Values/ConditionUnlocked/UnlockNeeded='1500001745']/TriggerActions/Item/TriggerAction/Values/ActionAddGoodsToItemContainer/Goods",
+      "type": "add",
+      "unit_id": "Sabotage_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#DiploActions_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/TriggerEquipItems.include.xml",
+      "matches": 1,
+      "path": "/Values/Trigger/SubTriggers/Item/SubTrigger/Values/Trigger[TriggerCondition/Values/ConditionUnlocked/UnlockNeeded='1500001746']/TriggerActions/Item/TriggerAction/Values/ActionAddGoodsToItemContainer/Goods",
+      "type": "add",
+      "unit_id": "Sabotage_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500002544"
+      ],
+      "condition": "#NewHorizons",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Skins.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Sabotage_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500001735",
+        "1500001741",
+        "1500001742",
+        "1500001743",
+        "1500001744",
+        "1500001745",
+        "1500001746",
+        "1500001747",
+        "1500001748",
+        "1500001749",
+        "1500001750",
+        "1500001751",
+        "1500001752",
+        "1500001753",
+        "1500005200"
+      ],
+      "condition": "#shared_DifficultySettings_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/DifficultySettings.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Sabotage_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#shared_DifficultySettings_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/DifficultySettings.include.xml",
+      "matches": 1,
+      "path": "/Values/ShipyardUpgrade/AddAssemblyOptions",
+      "type": "add",
+      "unit_id": "Sabotage_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500001736",
+        "1500005200"
+      ],
+      "condition": "#shared_DifficultySettings_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/DifficultySettings.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Sabotage_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#shared_DifficultySettings_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/DifficultySettings.include.xml",
+      "matches": 1,
+      "path": "/Values/Trigger/TriggerActions",
+      "type": "add",
+      "unit_id": "Sabotage_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500001737",
+        "1500001738",
+        "1500001739"
+      ],
+      "condition": "#shared_DifficultySettings_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/DifficultySettings.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Sabotage_Serp"
+    }
+  ],
+  "content_hash": "fb5630c6dd08e4562fa618b9ff9c153409c4b81cac78bbc1982b553c0bcb7a7e",
+  "mod_id": "Sabotage_Serp",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1500001171",
+        "1500001179",
+        "1500001180",
+        "1500001184",
+        "1500001194",
+        "1500001208",
+        "1500001218",
+        "1500001463",
+        "1500001467",
+        "1500001481",
+        "1500001489",
+        "1500001496",
+        "1500001514",
+        "1500001515",
+        "1500001516",
+        "1500001517",
+        "1500001535",
+        "1500001568",
+        "1500001569",
+        "1500001572",
+        "1500001581",
+        "1500001723",
+        "1500001725",
+        "1500001760",
+        "1500001761",
+        "1500001762",
+        "1500001763",
+        "1500001764",
+        "1500001765",
+        "1500001766",
+        "1500001767",
+        "1500001768",
+        "1500001769",
+        "1500001770",
+        "1500001771",
+        "1500001772",
+        "1500001773",
+        "1500001774",
+        "1500001775",
+        "1500001776",
+        "1500001782",
+        "1500001790",
+        "1500001791",
+        "1500001792",
+        "1500001793",
+        "1500001794",
+        "1500001795",
+        "1500001796",
+        "1500001797",
+        "1500001798",
+        "1500001799",
+        "1500001800",
+        "1500001801",
+        "1500001802",
+        "1500001803",
+        "1500001804",
+        "1500001805",
+        "1500001806",
+        "1500001812",
+        "1500001821",
+        "1500001834",
+        "1500001835",
+        "1500001838",
+        "1500002512",
+        "1500002513",
+        "1500002514",
+        "1500002730",
+        "1500002734",
+        "1500002737",
+        "1500002738",
+        "1500002746",
+        "1500002749",
+        "1500002750"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Items.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Sabotage_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500001170",
+        "1500001174",
+        "1500001181",
+        "1500001182",
+        "1500001185",
+        "1500001198",
+        "1500001216",
+        "1500001468",
+        "1500001469",
+        "1500001482",
+        "1500001491",
+        "1500001497",
+        "1500001510",
+        "1500001511",
+        "1500001512",
+        "1500001513",
+        "1500001571",
+        "1500001579",
+        "1500001724",
+        "1500001726",
+        "1500001822",
+        "1500001836",
+        "1500001839",
+        "1500001841",
+        "1500002511",
+        "1500002735",
+        "1500002747"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Projectiles.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Sabotage_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500001706"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Projectiles.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Sabotage_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500001707"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Projectiles.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Sabotage_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500001192",
+        "1500001509",
+        "1500001720"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Buildings.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Sabotage_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500001192"
+      ],
+      "condition": "#DiplomacyExpansionSabotage_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Buildings.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Sabotage_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500001192"
+      ],
+      "condition": "!#DiplomacyExpansionSabotage_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Buildings.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Sabotage_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500001192"
+      ],
+      "condition": "!#DiplomacyExpansionSabotage_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Buildings.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Sabotage_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500001192"
+      ],
+      "condition": "!#DiplomacyExpansionSabotage_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Buildings.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Sabotage_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500001192"
+      ],
+      "condition": "!#DiplomacyExpansionSabotage_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Buildings.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Sabotage_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500001192"
+      ],
+      "condition": "!#DiplomacyExpansionSabotage_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Buildings.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Sabotage_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500001192"
+      ],
+      "condition": "!#DiplomacyExpansionSabotage_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Buildings.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Sabotage_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500001192"
+      ],
+      "condition": "!#DiplomacyExpansionSabotage_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Buildings.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Sabotage_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500001192"
+      ],
+      "condition": "!#DiplomacyExpansionSabotage_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Buildings.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Sabotage_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500001173",
+        "1500001436",
+        "1500001438",
+        "1500001440",
+        "1500001441",
+        "1500001442",
+        "1500001443",
+        "1500001445",
+        "1500001446",
+        "1500001450",
+        "1500001451",
+        "1500001452",
+        "1500001453",
+        "1500001499",
+        "1500001519",
+        "1500001520",
+        "1500001521",
+        "1500001522",
+        "1500001523",
+        "1500001525",
+        "1500001526",
+        "1500001530",
+        "1500001531",
+        "1500001532",
+        "1500001533",
+        "1500001560",
+        "1500002515"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Units.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Sabotage_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500001206",
+        "1500001447",
+        "1500001448",
+        "1500001449",
+        "1500001478",
+        "1500001527",
+        "1500001528",
+        "1500001529"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Units.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Sabotage_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500001424",
+        "1500001492",
+        "1500001547",
+        "1500001559",
+        "1500001565",
+        "1500001716",
+        "1500001823",
+        "1500001833",
+        "1500001837",
+        "1500001840",
+        "1500001842",
+        "1500001879",
+        "1500002510",
+        "1500002731",
+        "1500002736"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Units.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Sabotage_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500001176",
+        "1500001190",
+        "1500001437",
+        "1500001493",
+        "1500001715",
+        "1500001727",
+        "1500001861",
+        "1500001881",
+        "1500001882",
+        "1500001883",
+        "1500001884",
+        "1500001885",
+        "1500001886",
+        "1500001887",
+        "1500001888",
+        "1500001889",
+        "1500001890",
+        "1500001891",
+        "1500001894",
+        "1500002536",
+        "1500002537",
+        "1500002732",
+        "1500002733",
+        "1500002739",
+        "1500002741",
+        "1500002751"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Trigger.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Sabotage_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Trigger.include.xml",
+      "matches": 1,
+      "path": "Values/Trigger/ResetTrigger/Values/Trigger/TriggerActions",
+      "type": "add",
+      "unit_id": "Sabotage_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Trigger.include.xml",
+      "matches": 1,
+      "path": "/Values/Trigger/ResetTrigger/Values/Trigger/SubTriggers/Item/SubTrigger/Values/Trigger[TriggerCondition/Values/ConditionUnlocked/UnlockNeeded='1500001600']",
+      "type": "merge",
+      "unit_id": "Sabotage_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Trigger.include.xml",
+      "matches": 1,
+      "path": "/Values/Trigger/ResetTrigger/Values/Trigger/SubTriggers/Item/SubTrigger/Values/Trigger[TriggerCondition/Values/ConditionUnlocked/UnlockNeeded='1500001600']/SubTriggers",
+      "type": "add",
+      "unit_id": "Sabotage_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500001588",
+        "1500001589"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/TriggerEquipItems.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Sabotage_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#DiploActions_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/TriggerEquipItems.include.xml",
+      "matches": 1,
+      "path": "/Values/Trigger/SubTriggers/Item/SubTrigger/Values/Trigger[TriggerCondition/Values/ConditionUnlocked/UnlockNeeded='1500001744']/TriggerActions/Item/TriggerAction/Values/ActionAddGoodsToItemContainer/Goods",
+      "type": "add",
+      "unit_id": "Sabotage_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#DiploActions_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/TriggerEquipItems.include.xml",
+      "matches": 1,
+      "path": "/Values/Trigger/SubTriggers/Item/SubTrigger/Values/Trigger[TriggerCondition/Values/ConditionUnlocked/UnlockNeeded='1500001745']/TriggerActions/Item/TriggerAction/Values/ActionAddGoodsToItemContainer/Goods",
+      "type": "add",
+      "unit_id": "Sabotage_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#DiploActions_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/TriggerEquipItems.include.xml",
+      "matches": 1,
+      "path": "/Values/Trigger/SubTriggers/Item/SubTrigger/Values/Trigger[TriggerCondition/Values/ConditionUnlocked/UnlockNeeded='1500001746']/TriggerActions/Item/TriggerAction/Values/ActionAddGoodsToItemContainer/Goods",
+      "type": "add",
+      "unit_id": "Sabotage_Serp"
+    },
+    {
+      "affected_guids": [
+        "368",
+        "1512",
+        "10284",
+        "24829",
+        "25674",
+        "102492",
+        "112669",
+        "114544",
+        "190775",
+        "190776",
+        "190777",
+        "190783",
+        "190797",
+        "191443",
+        "191501",
+        "191563",
+        "191887",
+        "193666",
+        "193897",
+        "249947",
+        "601445",
+        "1500001186",
+        "1500001201",
+        "1500001207",
+        "1500001209",
+        "1500001211",
+        "1500001215",
+        "1500001435",
+        "1500001461",
+        "1500001462",
+        "1500001466",
+        "1500001476",
+        "1500001498",
+        "1500001508",
+        "1500001534",
+        "1500001536",
+        "1500001538",
+        "1500001542",
+        "1500001547",
+        "1500001548",
+        "1500001553",
+        "1500001557",
+        "1500001560",
+        "1500001570",
+        "1500001575",
+        "1500001576",
+        "1500001577",
+        "1500001578",
+        "1500001591",
+        "1500001593",
+        "1500001595",
+        "1500001597",
+        "1500001599",
+        "1500001701",
+        "1500001703",
+        "1500001709",
+        "1500001713",
+        "1500001722",
+        "1500001733",
+        "1500001734",
+        "1500001754",
+        "1500001755",
+        "1500001895",
+        "1500001896",
+        "1500002500",
+        "1500002501",
+        "1500002744"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Buffs.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addprevsibling",
+      "unit_id": "Sabotage_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500002502",
+        "1500002503",
+        "1500002504",
+        "1500002505",
+        "1500002506",
+        "1500002507",
+        "1500002508",
+        "1500002509"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Newspaper.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Sabotage_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500001504",
+        "1500001505",
+        "1500001506",
+        "1500001827",
+        "1500001828",
+        "1500002540",
+        "1500002541",
+        "1500002542",
+        "1500002543"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Skins.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Sabotage_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500002544"
+      ],
+      "condition": "#NewHorizons",
+      "conditional": true,
+      "file": "data/config/export/main/asset/Skins.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Sabotage_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500002545",
+        "1500002546",
+        "1500002547",
+        "1500002548",
+        "1500002549",
+        "1500002550",
+        "1500002551",
+        "1500002552",
+        "1500002553",
+        "1500002554",
+        "1500002555",
+        "1500002556",
+        "1500002557",
+        "1500002558",
+        "1500002559",
+        "1500002560",
+        "1500002561",
+        "1500002562",
+        "1500002563",
+        "1500002564",
+        "1500002565",
+        "1500002566",
+        "1500002567",
+        "1500002568",
+        "1500002569",
+        "1500002570",
+        "1500002571",
+        "1500002572",
+        "1500002573",
+        "1500002574",
+        "1500002575",
+        "1500002576",
+        "1500002577",
+        "1500002578",
+        "1500002579",
+        "1500002580",
+        "1500002581",
+        "1500002582",
+        "1500002583",
+        "1500002584",
+        "1500002585",
+        "1500002586",
+        "1500002587",
+        "1500002588",
+        "1500002589",
+        "1500002590",
+        "1500002591",
+        "1500002592",
+        "1500002593",
+        "1500002594",
+        "1500002595",
+        "1500002596",
+        "1500002597",
+        "1500002598",
+        "1500002599",
+        "1500002600",
+        "1500002601",
+        "1500002602",
+        "1500002603",
+        "1500002604",
+        "1500002605",
+        "1500002606",
+        "1500002607",
+        "1500002608",
+        "1500002609",
+        "1500002610",
+        "1500002611",
+        "1500002612",
+        "1500002613",
+        "1500002614",
+        "1500002615",
+        "1500002616",
+        "1500002617",
+        "1500002618",
+        "1500002619",
+        "1500002620",
+        "1500002621",
+        "1500002622",
+        "1500002623",
+        "1500002624",
+        "1500002625",
+        "1500002626",
+        "1500002627",
+        "1500002628",
+        "1500002629",
+        "1500002630",
+        "1500002631",
+        "1500002632",
+        "1500002633",
+        "1500002634",
+        "1500002635",
+        "1500002636",
+        "1500002637",
+        "1500002638",
+        "1500002639",
+        "1500002640",
+        "1500002641",
+        "1500002642",
+        "1500002643",
+        "1500002644",
+        "1500002645",
+        "1500002646",
+        "1500002647",
+        "1500002648",
+        "1500002649",
+        "1500002650",
+        "1500002651",
+        "1500002652",
+        "1500002653",
+        "1500002654",
+        "1500002655",
+        "1500002656",
+        "1500002657",
+        "1500002658",
+        "1500002659",
+        "1500002660",
+        "1500002661",
+        "1500002662",
+        "1500002663",
+        "1500002664",
+        "1500002665",
+        "1500002666",
+        "1500002667",
+        "1500002668",
+        "1500002669",
+        "1500002670",
+        "1500002671",
+        "1500002672",
+        "1500002673",
+        "1500002674",
+        "1500002675",
+        "1500002676",
+        "1500002677",
+        "1500002678",
+        "1500002679",
+        "1500002680",
+        "1500002681",
+        "1500002682",
+        "1500002683",
+        "1500002684",
+        "1500002685",
+        "1500002686",
+        "1500002687",
+        "1500002688",
+        "1500002689",
+        "1500002690",
+        "1500002691",
+        "1500002692",
+        "1500002693",
+        "1500002694",
+        "1500002695",
+        "1500002696",
+        "1500002697",
+        "1500002698",
+        "1500002699",
+        "1500002700",
+        "1500002701",
+        "1500002702",
+        "1500002703",
+        "1500002704",
+        "1500002705",
+        "1500002706",
+        "1500002707",
+        "1500002708",
+        "1500002709",
+        "1500002710",
+        "1500002711",
+        "1500002712",
+        "1500002713",
+        "1500002714",
+        "1500002715",
+        "1500002716",
+        "1500002717",
+        "1500002718",
+        "1500002719",
+        "1500002720",
+        "1500002721",
+        "1500002722",
+        "1500002723",
+        "1500002724",
+        "1500002725",
+        "1500002726",
+        "1500002727",
+        "1500002728",
+        "1500002729"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/Skins.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Sabotage_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500002531",
+        "1500002532",
+        "1500002533"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/PuzzleQuest.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Sabotage_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500002517",
+        "1500002518",
+        "1500002519",
+        "1500002520",
+        "1500002521",
+        "1500002522",
+        "1500002523",
+        "1500002524",
+        "1500002525",
+        "1500002526",
+        "1500002527",
+        "1500002528",
+        "1500002529",
+        "1500002530",
+        "1500002538",
+        "1500002539"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/PuzzleQuest.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Sabotage_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500002534"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/PuzzleQuest.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Sabotage_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500001574",
+        "1500001594",
+        "1500001717",
+        "1500001718"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/TriggerAIDefense.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Sabotage_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500002182",
+        "1500002183",
+        "1500002184",
+        "1500002185",
+        "1500002186",
+        "1500002187",
+        "1500002188",
+        "1500002189",
+        "1500002190"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/AISpyTrigger/AISpyTrigger_Jorgensen.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Sabotage_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500002191",
+        "1500002192",
+        "1500002193",
+        "1500002194",
+        "1500002195",
+        "1500002196",
+        "1500002197",
+        "1500002198",
+        "1500002199"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/AISpyTrigger/AISpyTrigger_Qing.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Sabotage_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500002200",
+        "1500002201",
+        "1500002202",
+        "1500002203",
+        "1500002204",
+        "1500002205",
+        "1500002206",
+        "1500002207",
+        "1500002208"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/AISpyTrigger/AISpyTrigger_Wibblesock.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Sabotage_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500002209",
+        "1500002210",
+        "1500002211",
+        "1500002212",
+        "1500002213",
+        "1500002214",
+        "1500002215",
+        "1500002216",
+        "1500002217"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/AISpyTrigger/AISpyTrigger_Smith.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Sabotage_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500002218",
+        "1500002219",
+        "1500002220",
+        "1500002221",
+        "1500002222",
+        "1500002223",
+        "1500002224",
+        "1500002225",
+        "1500002226"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/AISpyTrigger/AISpyTrigger_OMara.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Sabotage_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500002227",
+        "1500002228",
+        "1500002229",
+        "1500002230",
+        "1500002231",
+        "1500002232",
+        "1500002233",
+        "1500002234",
+        "1500002235"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/AISpyTrigger/AISpyTrigger_Gasparov.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Sabotage_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500002236",
+        "1500002237",
+        "1500002238",
+        "1500002239",
+        "1500002240",
+        "1500002241",
+        "1500002242",
+        "1500002243",
+        "1500002244"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/AISpyTrigger/AISpyTrigger_Malching.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Sabotage_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500002245",
+        "1500002246",
+        "1500002247",
+        "1500002248",
+        "1500002249",
+        "1500002250",
+        "1500002251",
+        "1500002252",
+        "1500002253"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/AISpyTrigger/AISpyTrigger_Gravez.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Sabotage_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500002254",
+        "1500002255",
+        "1500002256",
+        "1500002257",
+        "1500002258",
+        "1500002259",
+        "1500002260",
+        "1500002261",
+        "1500002262"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/AISpyTrigger/AISpyTrigger_Silva.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Sabotage_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500002263",
+        "1500002264",
+        "1500002265",
+        "1500002266",
+        "1500002267",
+        "1500002268",
+        "1500002269",
+        "1500002270",
+        "1500002271"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/AISpyTrigger/AISpyTrigger_Hunt.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Sabotage_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500002272",
+        "1500002273",
+        "1500002274",
+        "1500002275",
+        "1500002276",
+        "1500002277",
+        "1500002278",
+        "1500002279",
+        "1500002280"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/AISpyTrigger/AISpyTrigger_Mercier.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Sabotage_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500002281",
+        "1500002282",
+        "1500002283",
+        "1500002284",
+        "1500002285",
+        "1500002286",
+        "1500002287",
+        "1500002288",
+        "1500002289",
+        "1500002290",
+        "1500002291",
+        "1500002292"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/AIDefenseTrigger/AIDefenseTrigger_Human0.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Sabotage_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500002293",
+        "1500002294",
+        "1500002295",
+        "1500002296",
+        "1500002297",
+        "1500002298",
+        "1500002299",
+        "1500002300",
+        "1500002301",
+        "1500002302",
+        "1500002303",
+        "1500002304"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/AIDefenseTrigger/AIDefenseTrigger_Human1.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Sabotage_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500002305",
+        "1500002306",
+        "1500002307",
+        "1500002308",
+        "1500002309",
+        "1500002310",
+        "1500002311",
+        "1500002312",
+        "1500002313",
+        "1500002314",
+        "1500002315",
+        "1500002316"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/AIDefenseTrigger/AIDefenseTrigger_Human2.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Sabotage_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500002317",
+        "1500002318",
+        "1500002319",
+        "1500002320",
+        "1500002321",
+        "1500002322",
+        "1500002323",
+        "1500002324",
+        "1500002325",
+        "1500002326",
+        "1500002327",
+        "1500002328"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/AIDefenseTrigger/AIDefenseTrigger_Human3.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Sabotage_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500001735",
+        "1500001741",
+        "1500001742",
+        "1500001743",
+        "1500001744",
+        "1500001745",
+        "1500001746",
+        "1500001747",
+        "1500001748",
+        "1500001749",
+        "1500001750",
+        "1500001751",
+        "1500001752",
+        "1500001753",
+        "1500005200"
+      ],
+      "condition": "#shared_DifficultySettings_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/DifficultySettings.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Sabotage_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#shared_DifficultySettings_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/DifficultySettings.include.xml",
+      "matches": 1,
+      "path": "/Values/ShipyardUpgrade/AddAssemblyOptions",
+      "type": "add",
+      "unit_id": "Sabotage_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500001736",
+        "1500005200"
+      ],
+      "condition": "#shared_DifficultySettings_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/DifficultySettings.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Sabotage_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#shared_DifficultySettings_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/DifficultySettings.include.xml",
+      "matches": 1,
+      "path": "/Values/Trigger/TriggerActions",
+      "type": "add",
+      "unit_id": "Sabotage_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500001737",
+        "1500001738",
+        "1500001739"
+      ],
+      "condition": "#shared_DifficultySettings_Serp",
+      "conditional": true,
+      "file": "data/config/export/main/asset/DifficultySettings.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Sabotage_Serp"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/TestMode.include.xml",
+      "matches": 2,
+      "path": "/Values/Infolayer/AdditionalYOffset",
+      "type": "replace",
+      "unit_id": "Sabotage_Serp"
+    },
+    {
+      "affected_guids": [
+        "1500001878",
+        "1500001880",
+        "1500004024",
+        "1500004025",
+        "1500004026",
+        "1500004027",
+        "1500004028",
+        "1500004029",
+        "1500004030",
+        "1500004031",
+        "1500004032",
+        "1500004033",
+        "1500004034"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Sabotage_Serp"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "1500001192": "data/config/export/main/asset/Buildings.include.xml"
+  },
+  "regions": {
+    "Africa": [
+      "1500001192"
+    ],
+    "Arctic": [
+      "1500001192"
+    ],
+    "Colony01": [
+      "1500001192"
+    ],
+    "Moderate": [
+      "1500001192"
+    ]
+  },
+  "relpath": "beta-diplomacy-and-sabotage-serp/Sabotage (Serp)",
+  "removed_entries": {},
+  "source_name": "Sabotage (Serp)",
+  "version": "1.004"
+}

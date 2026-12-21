@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "cf1e3b78087354c64ec91b54b3d909da424985028b4f2e0e766fb5219bbd8f4f",
+  "mod_id": "import_storagelist_moldy_bread_intetsch",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "return-to-the-orient/shared_storagelist/import_storagelist_moldy_bread_intetsch",
+  "removed_entries": {},
+  "source_name": "import_storagelist_moldy_bread_intetsch (Intetsch)",
+  "version": "1.0"
+}

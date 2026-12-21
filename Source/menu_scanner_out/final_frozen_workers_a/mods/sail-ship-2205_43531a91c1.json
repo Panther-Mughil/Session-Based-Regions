@@ -1,0 +1,45 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "f938b864a45b7d33b8c8a7e65a06871c9cce03c07e993b47c75e7e4ff22aca7f",
+  "mod_id": "sail-ship-2205",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1337481142"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "sail-ship-2205"
+    },
+    {
+      "affected_guids": [
+        "1404420097"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "sail-ship-2205"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "sail-ship-2205",
+  "removed_entries": {},
+  "source_name": "sail-ship-2205",
+  "version": "0"
+}

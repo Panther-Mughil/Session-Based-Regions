@@ -1,0 +1,652 @@
+{
+  "category_paths": {
+    "Moderate:2100115002": [
+      [
+        "500447",
+        "2100115200"
+      ]
+    ],
+    "Moderate:2100115004": [
+      [
+        "500447",
+        "2100115200"
+      ]
+    ],
+    "Moderate:2100115006": [
+      [
+        "500447",
+        "2100115200"
+      ]
+    ],
+    "Moderate:2100115008": [
+      [
+        "500447",
+        "2100115200"
+      ]
+    ],
+    "Moderate:2100115010": [
+      [
+        "500447",
+        "2100115200"
+      ]
+    ],
+    "Moderate:2100115012": [
+      [
+        "500447",
+        "2100115200"
+      ]
+    ],
+    "Moderate:2100115014": [
+      [
+        "500447",
+        "2100115200"
+      ]
+    ],
+    "Moderate:2100115016": [
+      [
+        "500447",
+        "2100115200"
+      ]
+    ],
+    "Moderate:2100115018": [
+      [
+        "500447",
+        "2100115200"
+      ]
+    ],
+    "Moderate:2100115020": [
+      [
+        "500447",
+        "2100115200"
+      ]
+    ],
+    "Moderate:2100115022": [
+      [
+        "500447",
+        "2100115200"
+      ]
+    ],
+    "Moderate:2100115024": [
+      [
+        "500447",
+        "2100115200"
+      ]
+    ],
+    "Moderate:2100115026": [
+      [
+        "500447",
+        "2100115200"
+      ]
+    ],
+    "Moderate:2100115028": [
+      [
+        "500447",
+        "2100115200"
+      ]
+    ],
+    "Moderate:2100115030": [
+      [
+        "500447",
+        "2100115200"
+      ]
+    ],
+    "Moderate:2100115033": [
+      [
+        "500447",
+        "2100115200"
+      ]
+    ],
+    "Moderate:2100115200": [],
+    "Moderate:2100115203": [
+      [
+        "500447",
+        "2100115200"
+      ]
+    ],
+    "Moderate:2100115231": [
+      [
+        "500447",
+        "2100115200"
+      ]
+    ],
+    "Moderate:2100115240": [
+      [
+        "500447",
+        "2100115200"
+      ]
+    ],
+    "Moderate:2100115249": [
+      [
+        "500447",
+        "2100115200"
+      ]
+    ],
+    "Moderate:2100115253": [
+      [
+        "500447",
+        "2100115200"
+      ]
+    ],
+    "Moderate:2100115256": [
+      [
+        "500447",
+        "2100115200"
+      ]
+    ],
+    "Moderate:2100115267": [
+      [
+        "500447",
+        "2100115200"
+      ]
+    ],
+    "Moderate:2100115615": [
+      [
+        "500447",
+        "2100115200"
+      ]
+    ],
+    "Moderate:2100115912": [
+      [
+        "500447",
+        "2100115200"
+      ]
+    ],
+    "Moderate:2100115932": [
+      [
+        "25000191"
+      ],
+      [
+        "500945"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Moderate": {
+        "added": [
+          "2100115002",
+          "2100115004",
+          "2100115006",
+          "2100115008",
+          "2100115010",
+          "2100115012",
+          "2100115014",
+          "2100115016",
+          "2100115018",
+          "2100115020",
+          "2100115022",
+          "2100115024",
+          "2100115026",
+          "2100115028",
+          "2100115030",
+          "2100115033",
+          "2100115203",
+          "2100115231",
+          "2100115240",
+          "2100115249",
+          "2100115253",
+          "2100115256",
+          "2100115267",
+          "2100115615",
+          "2100115912",
+          "2100115932"
+        ],
+        "categories_attached": [
+          "2100115200"
+        ],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [
+        "2100115932"
+      ],
+      "condition": "!#production-tools-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.tools.workshop.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500003']",
+      "type": "addnextsibling",
+      "unit_id": "subway_network_lion053"
+    }
+  ],
+  "content_hash": "be3f3b7a682e4fc3db29d460657318d02cc68cf021fa1ca83086b2c7b8b97147",
+  "mod_id": "subway_network_lion053",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "2100115229"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.subway.factory.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "subway_network_lion053"
+    },
+    {
+      "affected_guids": [
+        "2100115002"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.subway.factory.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "subway_network_lion053"
+    },
+    {
+      "affected_guids": [
+        "2100115004"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.subway.factory.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "subway_network_lion053"
+    },
+    {
+      "affected_guids": [
+        "2100115006"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.subway.factory.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "subway_network_lion053"
+    },
+    {
+      "affected_guids": [
+        "2100115008"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.subway.factory.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "subway_network_lion053"
+    },
+    {
+      "affected_guids": [
+        "2100115010"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.subway.factory.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "subway_network_lion053"
+    },
+    {
+      "affected_guids": [
+        "2100115012"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.subway.factory.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "subway_network_lion053"
+    },
+    {
+      "affected_guids": [
+        "2100115014"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.subway.factory.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "subway_network_lion053"
+    },
+    {
+      "affected_guids": [
+        "2100115016"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.subway.factory.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "subway_network_lion053"
+    },
+    {
+      "affected_guids": [
+        "2100115018"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.subway.factory.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "subway_network_lion053"
+    },
+    {
+      "affected_guids": [
+        "2100115020"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.subway.factory.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "subway_network_lion053"
+    },
+    {
+      "affected_guids": [
+        "2100115022"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.subway.factory.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "subway_network_lion053"
+    },
+    {
+      "affected_guids": [
+        "2100115024"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.subway.factory.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "subway_network_lion053"
+    },
+    {
+      "affected_guids": [
+        "2100115008",
+        "2100115010",
+        "2100115012",
+        "2100115014",
+        "2100115026",
+        "2100115028",
+        "2100115030"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.subway.factory.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "subway_network_lion053"
+    },
+    {
+      "affected_guids": [
+        "2100115028"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.subway.factory.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "subway_network_lion053"
+    },
+    {
+      "affected_guids": [
+        "2100115030"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.subway.factory.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "subway_network_lion053"
+    },
+    {
+      "affected_guids": [
+        "2100115033"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.subway.factory.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "subway_network_lion053"
+    },
+    {
+      "affected_guids": [
+        "2100115912"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.subway.depot.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "subway_network_lion053"
+    },
+    {
+      "affected_guids": [
+        "2100115932"
+      ],
+      "condition": "!#production-tools-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.tools.workshop.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500003']",
+      "type": "addnextsibling",
+      "unit_id": "subway_network_lion053"
+    },
+    {
+      "affected_guids": [
+        "2100115002",
+        "2100115004",
+        "2100115006",
+        "2100115008",
+        "2100115010",
+        "2100115012",
+        "2100115014",
+        "2100115016",
+        "2100115018",
+        "2100115020",
+        "2100115022",
+        "2100115024",
+        "2100115026",
+        "2100115028",
+        "2100115030",
+        "2100115033",
+        "2100115200",
+        "2100115203",
+        "2100115231",
+        "2100115240",
+        "2100115249",
+        "2100115253",
+        "2100115256",
+        "2100115267",
+        "2100115615",
+        "2100115912"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "subway_network_lion053"
+    },
+    {
+      "affected_guids": [
+        "2100115200"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500021' or (not(../Item/Building='500021'))][last()]",
+      "type": "addnextsibling",
+      "unit_id": "subway_network_lion053"
+    },
+    {
+      "affected_guids": [
+        "2100115200"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010364' or (not(../Item/Building='1010364'))][last()]",
+      "type": "addnextsibling",
+      "unit_id": "subway_network_lion053"
+    },
+    {
+      "affected_guids": [
+        "2100115231",
+        "2100115232",
+        "2100115233",
+        "2100115234"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "subway_network_lion053"
+    },
+    {
+      "affected_guids": [
+        "2100115047",
+        "2100115281",
+        "2100115615",
+        "2100115617",
+        "2100115678",
+        "2100115817",
+        "2100115818",
+        "2100115819",
+        "2100115820"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "subway_network_lion053"
+    },
+    {
+      "affected_guids": [
+        "2100115203"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "subway_network_lion053"
+    },
+    {
+      "affected_guids": [
+        "2100115249"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "subway_network_lion053"
+    },
+    {
+      "affected_guids": [
+        "2100115253"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "subway_network_lion053"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.zzz.include.imyatweak.include.xml",
+      "matches": 1,
+      "path": "/Values/FactoryBase/CycleTime",
+      "type": "replace",
+      "unit_id": "subway_network_lion053"
+    },
+    {
+      "affected_guids": [
+        "2100115955",
+        "2100115960"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.quest.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "subway_network_lion053"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "2100115932": "data/config/export/main/asset/assets.tools.workshop.include.xml"
+  },
+  "regions": {
+    "Moderate": [
+      "2100115002",
+      "2100115004",
+      "2100115006",
+      "2100115008",
+      "2100115010",
+      "2100115012",
+      "2100115014",
+      "2100115016",
+      "2100115018",
+      "2100115020",
+      "2100115022",
+      "2100115024",
+      "2100115026",
+      "2100115028",
+      "2100115030",
+      "2100115033",
+      "2100115200",
+      "2100115203",
+      "2100115231",
+      "2100115240",
+      "2100115249",
+      "2100115253",
+      "2100115256",
+      "2100115267",
+      "2100115615",
+      "2100115912",
+      "2100115932"
+    ]
+  },
+  "relpath": "subway-network-2-0-lion053",
+  "removed_entries": {},
+  "source_name": "Subway Network 2.0 (Lion053)",
+  "version": "2.2"
+}

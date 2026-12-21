@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "66a096656842eff42cb5c946446c45f5bcaa5ebeb61e345051fe1e25463259f7",
+  "mod_id": "new_horizons_fertilities",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "new-horizons/[Component] Slots and Fertilities",
+  "removed_entries": {},
+  "source_name": "Fertilities",
+  "version": "1.0.0"
+}

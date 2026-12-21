@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "b84cd1bcb9a839ce75e25105af1df19bb1554a8ecb00146d2c61f5667821faf4",
+  "mod_id": "tenfold-attractiveness-rasid",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "tenfold-attractiveness",
+  "removed_entries": {},
+  "source_name": "Tenfold Attractiveness",
+  "version": "1.0.0"
+}

@@ -1,0 +1,21 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": null,
+  "mod_id": "shared-milk-from-cattle-farm-lion053",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_inactive_duplicate",
+  "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit ow-chocolate-production-lion053/shared-milk-from-cattle-farm-lion053",
+  "regions": {},
+  "relpath": "new-horizons/shared-milk-from-cattle-farm-lion053",
+  "removed_entries": {},
+  "source_name": "Milk from Cattle Farm (Lion053)",
+  "version": "1.3"
+}

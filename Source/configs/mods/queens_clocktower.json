@@ -1,0 +1,16 @@
+{
+  "mod_id": "queens_clocktower",
+  "source_name": "The Queen's Clocktower",
+  "version": "1.1",
+  "regions": {
+    "Africa": [
+      "606175010"
+    ],
+    "Moderate": [
+      "606175010"
+    ]
+  },
+  "provenance": {
+    "606175010": "data/config/export/main/asset/assets.xml"
+  }
+}

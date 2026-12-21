@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "a1f4b59529725fa81b26bf918a25b3bac4dc320964119eb9dd70e8348d346567",
+  "mod_id": "new_horizons_animals",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "new-horizons/[Component] Animals",
+  "removed_entries": {},
+  "source_name": "Animals",
+  "version": "1.0.0"
+}

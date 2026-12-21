@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "9f6e86519f5e646a36e284c5eca3c02ca3d5fb039bb1309ff20493d7f9c60372",
+  "mod_id": "MM Move Oil, Gas, Clay",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "captain/MM Move Oil, Gas, Clay",
+  "removed_entries": {},
+  "source_name": "MM Move Oil, Gas, Clay",
+  "version": "0"
+}

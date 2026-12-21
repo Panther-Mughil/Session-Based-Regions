@@ -1,0 +1,126 @@
+{
+  "category_paths": {
+    "Moderate:1500010001": [
+      [
+        "25000192"
+      ],
+      [
+        "500092"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Moderate": {
+        "added": [
+          "1500010001"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [
+        "1500010458"
+      ],
+      "condition": "!/Values/ConstructionCategory/BuildingList[Item/Building='1500010458']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500916' or Building='1500010457'][last()]",
+      "type": "addnextsibling",
+      "unit_id": "jakob_Nates_Windmill"
+    }
+  ],
+  "content_hash": "d53393a72ca280df3fcc25c058de8f0c2062639a158f59cb6cb3e64e21e36c45",
+  "mod_id": "jakob_Nates_Windmill",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1500010001",
+        "1500010458"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "jakob_Nates_Windmill"
+    },
+    {
+      "affected_guids": [
+        "1500010001"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500506' or Building='117559'][last()]",
+      "type": "addnextsibling",
+      "unit_id": "jakob_Nates_Windmill"
+    },
+    {
+      "affected_guids": [
+        "1500010458"
+      ],
+      "condition": "!/Values/ConstructionCategory/BuildingList[Item/Building='1500010458']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500916' or Building='1500010457'][last()]",
+      "type": "addnextsibling",
+      "unit_id": "jakob_Nates_Windmill"
+    },
+    {
+      "affected_guids": [
+        "1500010552",
+        "1500010553"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/electricity-anker.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "jakob_Nates_Windmill"
+    },
+    {
+      "affected_guids": [
+        "1500010005",
+        "1500010006",
+        "1500010479",
+        "1500010550",
+        "1500010551",
+        "1500010556"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "jakob_Nates_Windmill"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "1500010001": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Moderate": [
+      "1500010001"
+    ]
+  },
+  "relpath": "nate-s-windmill-jakob",
+  "removed_entries": {},
+  "source_name": "Nate's Windmill (Jakob)",
+  "version": "2.0.1"
+}

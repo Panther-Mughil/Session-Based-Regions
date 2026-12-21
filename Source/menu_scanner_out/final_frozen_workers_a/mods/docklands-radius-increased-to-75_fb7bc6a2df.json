@@ -1,0 +1,42 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 4,
+      "path": "Values/ItemContainer",
+      "type": "merge",
+      "unit_id": "mainwharf_radius"
+    }
+  ],
+  "content_hash": "b3b6d3a6157b535ebc1df42ec38daf3e74a2ce70f202b3499cdfd171f8087bc2",
+  "mod_id": "mainwharf_radius",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [],
+      "condition": "#NewWorldDocklands",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 4,
+      "path": "Values/ItemContainer",
+      "type": "merge",
+      "unit_id": "mainwharf_radius"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "docklands-radius-increased-to-75",
+  "removed_entries": {},
+  "source_name": "Docklands Radius increased to 75",
+  "version": "1.1.0"
+}

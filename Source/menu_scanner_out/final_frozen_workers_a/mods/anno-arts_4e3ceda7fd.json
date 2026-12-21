@@ -1,0 +1,163 @@
+{
+  "category_paths": {
+    "Moderate:1957007000": [],
+    "Moderate:1957007001": [
+      [
+        "500447",
+        "1957007000"
+      ]
+    ],
+    "Moderate:1957007401": [
+      [
+        "500447",
+        "1957007000"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Moderate": {
+        "added": [
+          "1957007001",
+          "1957007401"
+        ],
+        "categories_attached": [
+          "1957007000"
+        ],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [],
+  "content_hash": "1df3ec21a49411f722022b3d830b4aa6f36533158f781136932424be7bfbb74a",
+  "mod_id": "Tisogno_AnnoArts",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1957007000",
+        "1957007001",
+        "1957007401"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/arthouse.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Tisogno_AnnoArts"
+    },
+    {
+      "affected_guids": [
+        "1957007000"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/arthouse.include.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='7431' or (not(../Item/Building='7431'))][last()]",
+      "type": "addnextsibling",
+      "unit_id": "Tisogno_AnnoArts"
+    },
+    {
+      "affected_guids": [
+        "1957007390"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/triggers.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Tisogno_AnnoArts"
+    },
+    {
+      "affected_guids": [
+        "1957007391"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/triggers.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Tisogno_AnnoArts"
+    },
+    {
+      "affected_guids": [
+        "1957007393",
+        "1957007394"
+      ],
+      "asset_collection_projection": true,
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/triggers.include.xml",
+      "matches": 1,
+      "path": "//Assets[Asset/Values/Standard/GUID='130248']",
+      "selector_anchor_guids": [
+        "130248"
+      ],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "Tisogno_AnnoArts"
+    },
+    {
+      "affected_guids": [
+        "1957007395"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/triggers.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Tisogno_AnnoArts"
+    },
+    {
+      "affected_guids": [
+        "1957007396"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/triggers.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Tisogno_AnnoArts"
+    },
+    {
+      "affected_guids": [
+        "1957007399"
+      ],
+      "asset_collection_projection": true,
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/triggers.include.xml",
+      "matches": 1,
+      "path": "//Assets[Asset/Values/Standard/GUID='130248']",
+      "selector_anchor_guids": [
+        "130248"
+      ],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "Tisogno_AnnoArts"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {},
+  "regions": {
+    "Moderate": [
+      "1957007000",
+      "1957007001",
+      "1957007401"
+    ]
+  },
+  "relpath": "anno-arts",
+  "removed_entries": {},
+  "source_name": "Anno Arts (Tisogno)",
+  "version": "1.10.0"
+}

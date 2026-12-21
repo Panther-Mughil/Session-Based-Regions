@@ -1,0 +1,31 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "96b2ff423db0f2b293eddd717407bec7ec4d73527fd24f8a7364af4affda5bd1",
+  "mod_id": "ENB_Electricity",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "add",
+      "unit_id": "ENB_Electricity"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "enbesa-electricity",
+  "removed_entries": {},
+  "source_name": "Enbesa electricity",
+  "version": "1.0.0"
+}

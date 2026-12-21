@@ -1,0 +1,132 @@
+{
+  "category_paths": {
+    "Moderate:850001": [
+      [
+        "500447",
+        "859985"
+      ]
+    ],
+    "Moderate:850002": [
+      [
+        "500447",
+        "859985"
+      ]
+    ],
+    "Moderate:850039": [
+      [
+        "500447",
+        "859985"
+      ]
+    ],
+    "Moderate:859985": []
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Moderate": {
+        "added": [
+          "850001",
+          "850002",
+          "850039"
+        ],
+        "categories_attached": [
+          "859985"
+        ],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [],
+  "content_hash": "6982263ed463679148f81a638d358db74493800752d8ea56c1dd495ebc7d62fc",
+  "mod_id": "Archibalds_Castle",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "859955"
+      ],
+      "asset_collection_projection": true,
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Assets[Asset/Values/Standard/GUID='130248']",
+      "selector_anchor_guids": [
+        "130248"
+      ],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "Archibalds_Castle"
+    },
+    {
+      "affected_guids": [
+        "859956"
+      ],
+      "asset_collection_projection": true,
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Assets[Asset/Values/Standard/GUID='130248']",
+      "selector_anchor_guids": [
+        "130248"
+      ],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "Archibalds_Castle"
+    },
+    {
+      "affected_guids": [
+        "850001",
+        "850002",
+        "850039",
+        "859985"
+      ],
+      "asset_collection_projection": true,
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Assets[Asset/Values/Standard/GUID='501486']",
+      "selector_anchor_guids": [
+        "501486"
+      ],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "Archibalds_Castle"
+    },
+    {
+      "affected_guids": [
+        "859985"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010364']",
+      "type": "addnextsibling",
+      "unit_id": "Archibalds_Castle"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "850001": "data/config/export/main/asset/assets.xml",
+    "850002": "data/config/export/main/asset/assets.xml",
+    "850039": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Moderate": [
+      "850001",
+      "850002",
+      "850039",
+      "859985"
+    ]
+  },
+  "relpath": "archibalds-castle",
+  "removed_entries": {},
+  "source_name": "Archibalds Castle",
+  "version": "1.4.2"
+}

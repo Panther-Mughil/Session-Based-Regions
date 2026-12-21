@@ -1,0 +1,35 @@
+{
+  "elapsed_seconds": 6.998,
+  "final_outcomes": [
+    {
+      "outcome": "applied",
+      "reason": "completed menu extraction",
+      "relpath": "jakobs-industrial-cities/jakob-modular-factories"
+    },
+    {
+      "outcome": "applied_no_menu_delta",
+      "reason": "completed menu extraction",
+      "relpath": "industrial-sites-trains-and-rails/shared_freight_station"
+    },
+    {
+      "outcome": "applied_no_menu_delta",
+      "reason": "completed menu extraction",
+      "relpath": "industrial-sites-trains-and-rails/shared_freight_import_caoutchouc"
+    },
+    {
+      "outcome": "applied",
+      "reason": "completed menu extraction",
+      "relpath": "industrial-sites-trains-and-rails"
+    }
+  ],
+  "outcomes": {
+    "applied": 2,
+    "applied_no_menu_delta": 2
+  },
+  "scanner": "menu_scanner",
+  "units_changed": 4,
+  "units_discovered": 2383,
+  "units_processed": 4,
+  "vanilla_changed": false,
+  "vanilla_sha256": "08b6cc7023aa1d834f2e6c2042848a3b3e2f13fcc44735a6248f6b6622d42c6a"
+}

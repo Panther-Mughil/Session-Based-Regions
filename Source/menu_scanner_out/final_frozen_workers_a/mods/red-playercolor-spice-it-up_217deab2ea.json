@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "501edefb46bff64960b47d98a53f2919bf66f1c0673dcc9993bae6537f617429",
+  "mod_id": "Spice_RedColor",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "red-playercolor-spice-it-up",
+  "removed_entries": {},
+  "source_name": "Player color Red",
+  "version": "1.2"
+}

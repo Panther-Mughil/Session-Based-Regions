@@ -1,0 +1,25 @@
+{
+  "mod_id": "military_clash",
+  "source_name": "Military Clash",
+  "version": "0.2.1",
+  "regions": {
+    "Moderate": [
+      "1010520",
+      "1010521",
+      "1742100189",
+      "1742103573",
+      "1742103574",
+      "1742103575",
+      "1742103576"
+    ]
+  },
+  "provenance": {
+    "1010520": "data/hier0nimus/assets.include.construction.menu.xml",
+    "1010521": "data/hier0nimus/assets.include.construction.menu.xml",
+    "1742100189": "data/hier0nimus/assets.include.construction.menu.xml",
+    "1742103573": "data/hier0nimus/assets.include.construction.menu.xml",
+    "1742103574": "data/hier0nimus/assets.include.construction.menu.xml",
+    "1742103575": "data/hier0nimus/assets.include.construction.menu.xml",
+    "1742103576": "data/hier0nimus/assets.include.construction.menu.xml"
+  }
+}

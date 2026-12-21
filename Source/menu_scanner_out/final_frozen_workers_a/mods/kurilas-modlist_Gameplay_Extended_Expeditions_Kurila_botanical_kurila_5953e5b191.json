@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "770bcf0839ac54e53df8f8d98f8024c6f502d90bb1b8569fe06bb393ec91f311",
+  "mod_id": "botanical_kurila",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "kurilas-modlist/[Gameplay] Extended Expeditions (Kurila)/botanical_kurila",
+  "removed_entries": {},
+  "source_name": "Extended Botanical Expeditions (Kurila)",
+  "version": "1.0"
+}

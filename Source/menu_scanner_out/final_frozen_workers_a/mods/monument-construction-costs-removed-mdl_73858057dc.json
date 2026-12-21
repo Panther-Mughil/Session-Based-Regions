@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "0e124e0d404077428739059cee0e3372a1b2117c1c1e36fad616574c269b8035",
+  "mod_id": "MonumentConstructionCostsRemovedMDL",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "monument-construction-costs-removed-mdl",
+  "removed_entries": {},
+  "source_name": "MonumentConstructionCostsRemovedMDL",
+  "version": "1.0"
+}

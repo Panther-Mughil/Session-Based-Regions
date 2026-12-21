@@ -1,0 +1,54 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "03236e2d54db586bc92e03b8cae35a5389bfa7d6cf18ee872486de92c8586f42",
+  "mod_id": "AutoInvestments",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1440137120",
+        "1440137121",
+        "1440137123",
+        "1440137125",
+        "1440137126",
+        "1440137127",
+        "1440137128",
+        "1440137129",
+        "1440137131",
+        "1440137132",
+        "1440137133",
+        "1440137134",
+        "1440137135",
+        "1440137136",
+        "1440137138",
+        "1440137140",
+        "1440137142",
+        "1440137144",
+        "1440137146",
+        "1440137148",
+        "1440137150",
+        "1440137152"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "AutoInvestments"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "research-documentation",
+  "removed_entries": {},
+  "source_name": "Research Documentation",
+  "version": "1.0.0"
+}

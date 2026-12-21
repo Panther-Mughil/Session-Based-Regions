@@ -1,0 +1,237 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "3f389b6f2866b4378e4f79a3ddd788f01408cfbf7b7e9f0d8bcba374892083f8",
+  "mod_id": "Unbalanced_Items",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1888999255"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Unbalanced_Items"
+    },
+    {
+      "affected_guids": [
+        "1888999256"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Unbalanced_Items"
+    },
+    {
+      "affected_guids": [
+        "1888999257"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Unbalanced_Items"
+    },
+    {
+      "affected_guids": [
+        "1888999258"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Unbalanced_Items"
+    },
+    {
+      "affected_guids": [
+        "1888999259"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Unbalanced_Items"
+    },
+    {
+      "affected_guids": [
+        "1888999260"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Unbalanced_Items"
+    },
+    {
+      "affected_guids": [
+        "1888999261"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Unbalanced_Items"
+    },
+    {
+      "affected_guids": [
+        "1888999262"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Unbalanced_Items"
+    },
+    {
+      "affected_guids": [
+        "1888999263"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Unbalanced_Items"
+    },
+    {
+      "affected_guids": [
+        "1888999264"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Unbalanced_Items"
+    },
+    {
+      "affected_guids": [
+        "1888999265"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Unbalanced_Items"
+    },
+    {
+      "affected_guids": [
+        "1888999266"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Unbalanced_Items"
+    },
+    {
+      "affected_guids": [
+        "1888999267"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Unbalanced_Items"
+    },
+    {
+      "affected_guids": [
+        "1888999268"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Unbalanced_Items"
+    },
+    {
+      "affected_guids": [
+        "1888999269"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Unbalanced_Items"
+    },
+    {
+      "affected_guids": [
+        "1888999270"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Unbalanced_Items"
+    },
+    {
+      "affected_guids": [
+        "1888999271"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Unbalanced_Items"
+    },
+    {
+      "affected_guids": [
+        "1888999272"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Unbalanced_Items"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "unbalanced-items-pack",
+  "removed_entries": {},
+  "source_name": "Unbalanced Items",
+  "version": "0.025"
+}

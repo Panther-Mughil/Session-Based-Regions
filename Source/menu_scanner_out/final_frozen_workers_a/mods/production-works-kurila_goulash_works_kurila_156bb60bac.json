@@ -1,0 +1,232 @@
+{
+  "category_paths": {
+    "Moderate:1500302213": [
+      [
+        "25000191"
+      ],
+      [
+        "500945"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Moderate": {
+        "added": [
+          "1500302213"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [
+        "1500302213"
+      ],
+      "condition": "!#disable_production_works_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "goulash_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302198"
+      ],
+      "condition": "!#disable_production_works_kurila !#Cattle Needs to be butchered",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "goulash_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "goulash_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #cattle_integration_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "goulash_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #white_and_cold",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "goulash_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1500011511 @1500011531",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "goulash_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#jakob_alternative_needs",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ResidenceUpgrade/NeedProvideNeedUpgrade/Item[SubstituteNeed='114410']",
+      "type": "addnextsibling",
+      "unit_id": "goulash_works_kurila"
+    }
+  ],
+  "content_hash": "dcce7180c8f7ecb7592e4c67215bf5c29ba29f38ffd143ad31fb47a61953099d",
+  "mod_id": "goulash_works_kurila",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "192445",
+        "1500302226",
+        "1500302238",
+        "1500303381",
+        "1742100618"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "goulash_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "100654",
+        "1010263",
+        "1010293",
+        "1010295",
+        "1010305",
+        "1500302212",
+        "1500302213",
+        "1500302216",
+        "1500302218",
+        "1500302227"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "goulash_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302213"
+      ],
+      "condition": "!#disable_production_works_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "goulash_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302198"
+      ],
+      "condition": "!#disable_production_works_kurila !#Cattle Needs to be butchered",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "goulash_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "goulash_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #cattle_integration_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "goulash_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #white_and_cold",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "goulash_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1500011511 @1500011531",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "goulash_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#jakob_alternative_needs",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ResidenceUpgrade/NeedProvideNeedUpgrade/Item[SubstituteNeed='114410']",
+      "type": "addnextsibling",
+      "unit_id": "goulash_works_kurila"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "1500302213": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Moderate": [
+      "1500302213"
+    ]
+  },
+  "relpath": "production-works-kurila/goulash_works_kurila",
+  "removed_entries": {},
+  "source_name": "Goulash Works (Kurila)",
+  "version": "2.3.1"
+}

@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "c407bb64ddc0d9ee170c14884c94ff55f6af71d2f087c1642f8965665d7c066c",
+  "mod_id": "Rebalanced_Research",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "rebalanced-research",
+  "removed_entries": {},
+  "source_name": "Rebalanced Research",
+  "version": "1.0"
+}

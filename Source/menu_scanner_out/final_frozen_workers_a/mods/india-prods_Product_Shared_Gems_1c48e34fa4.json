@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "97cbfff285e64bd4ae586f021bf6d4d5f7c02622e6711434415a8e0948266e6e",
+  "mod_id": "Shared_Gems",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "india-prods/[Product] Shared_Gems",
+  "removed_entries": {},
+  "source_name": "Shared_Gems",
+  "version": "1.0"
+}

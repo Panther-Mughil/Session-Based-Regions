@@ -1,0 +1,21 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": null,
+  "mod_id": "shared_items_support_ships",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_inactive_duplicate",
+  "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit military-clash-beta/shared_items_support_ships",
+  "regions": {},
+  "relpath": "military-attention-ships/shared_items_support_ships",
+  "removed_entries": {},
+  "source_name": "Support Ships",
+  "version": "1.1"
+}

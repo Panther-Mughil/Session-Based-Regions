@@ -1,0 +1,45 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "de2c6477343fc4ae5d7cf6172aebd34b35de3deb4e1b84d6ee0fd5d49e4354eb",
+  "mod_id": "extended_old_nates_items",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1818000950"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "extended_old_nates_items"
+    },
+    {
+      "affected_guids": [
+        "1818000951"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "extended_old_nates_items"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "extended-old-nate-s-items",
+  "removed_entries": {},
+  "source_name": "Extended Old Nate's Items",
+  "version": "0.0.7"
+}

@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "3e610b9afd6c51b1c4b4a203932a81fa5a7844b0aa7f72ed7ff31959a08bdd6c",
+  "mod_id": "shared_general_modules_kurila",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "production-works-kurila/shared_general_modules_kurila",
+  "removed_entries": {},
+  "source_name": "General Modules (Kurila)",
+  "version": "1.3.1"
+}

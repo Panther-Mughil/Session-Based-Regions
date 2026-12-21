@@ -1,0 +1,111 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "8927ff27f5e916f12f46b1b0a3c53db34b8c388ff09cde135836fa77313acd04",
+  "mod_id": "ame_cf_old_nate_ow_ebb8b88b",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//MapTemplate[../Standard/Name='moderate_snowflake_ll_01' or ../Standard/Name='moderate_snowflake_ll_02'][last()]/TemplateFilename",
+      "type": "replace",
+      "unit_id": "ame_cf_old_nate_ow_ebb8b88b"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//MapTemplate[../Standard/Name='moderate_snowflake_lm_01' or ../Standard/Name='moderate_snowflake_lm_02'][last()]/TemplateFilename",
+      "type": "replace",
+      "unit_id": "ame_cf_old_nate_ow_ebb8b88b"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//MapTemplate[../Standard/Name='moderate_snowflake_ls_01' or ../Standard/Name='moderate_snowflake_ls_02'][last()]/TemplateFilename",
+      "type": "replace",
+      "unit_id": "ame_cf_old_nate_ow_ebb8b88b"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//MapTemplate[../Standard/Name='moderate_snowflake_ml_01' or ../Standard/Name='moderate_snowflake_ml_02'][last()]/TemplateFilename",
+      "type": "replace",
+      "unit_id": "ame_cf_old_nate_ow_ebb8b88b"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//MapTemplate[../Standard/Name='moderate_snowflake_mm_01' or ../Standard/Name='moderate_snowflake_mm_02'][last()]/TemplateFilename",
+      "type": "replace",
+      "unit_id": "ame_cf_old_nate_ow_ebb8b88b"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//MapTemplate[../Standard/Name='moderate_snowflake_ms_01' or ../Standard/Name='moderate_snowflake_ms_02'][last()]/TemplateFilename",
+      "type": "replace",
+      "unit_id": "ame_cf_old_nate_ow_ebb8b88b"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//MapTemplate[../Standard/Name='moderate_snowflake_sl_01' or ../Standard/Name='moderate_snowflake_sl_02'][last()]/TemplateFilename",
+      "type": "replace",
+      "unit_id": "ame_cf_old_nate_ow_ebb8b88b"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//MapTemplate[../Standard/Name='moderate_snowflake_sm_01' or ../Standard/Name='moderate_snowflake_sm_02'][last()]/TemplateFilename",
+      "type": "replace",
+      "unit_id": "ame_cf_old_nate_ow_ebb8b88b"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//MapTemplate[../Standard/Name='moderate_snowflake_ss_01' or ../Standard/Name='moderate_snowflake_ss_02'][last()]/TemplateFilename",
+      "type": "replace",
+      "unit_id": "ame_cf_old_nate_ow_ebb8b88b"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "the-cape-trelawney-experience-old-world-edition",
+  "removed_entries": {},
+  "source_name": "CF_Old_Nate_OW",
+  "version": "1"
+}

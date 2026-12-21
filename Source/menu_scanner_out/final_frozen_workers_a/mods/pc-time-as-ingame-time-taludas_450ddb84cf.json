@@ -1,0 +1,33 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "6861da2c40ee7e18683b235fc187479c999a06daa4281b1d0b11ffcc9a511e97",
+  "mod_id": "Taludas_PCTimeasIngameTime",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1999003260"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Taludas_PCTimeasIngameTime"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "pc-time-as-ingame-time-taludas",
+  "removed_entries": {},
+  "source_name": "PC Time as Ingame Time (Taludas)",
+  "version": "1.0.2"
+}

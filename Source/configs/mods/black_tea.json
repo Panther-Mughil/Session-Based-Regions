@@ -1,0 +1,13 @@
+{
+  "mod_id": "black_tea",
+  "source_name": "black-tea",
+  "version": "0",
+  "regions": {
+    "Moderate": [
+      "1400000033"
+    ]
+  },
+  "provenance": {
+    "1400000033": "data/config/export/main/asset/assets.xml"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "4955bfee7a36d99447b64b5dfe0ea2314b5138a981c82b4acb1dbe1bc4ff3775",
+  "mod_id": "Ivory_carving",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1889000379"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Ivory_carving"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "india-prods/[Product] Shared_Ivory_carving",
+  "removed_entries": {},
+  "source_name": "Ivory_carving",
+  "version": "1.0"
+}

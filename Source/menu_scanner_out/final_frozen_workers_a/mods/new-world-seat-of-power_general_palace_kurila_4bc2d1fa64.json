@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "86292875eb1fd96dceac884f28962774bca85cca383ab08ae1bc78c5298dd755",
+  "mod_id": "general_palace_kurila",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "new-world-seat-of-power/general_palace_kurila",
+  "removed_entries": {},
+  "source_name": "General Palace (Kurila)",
+  "version": "1.0"
+}

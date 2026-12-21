@@ -1,0 +1,21 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "no_assets_xml",
+  "mod_id": "tupicode_anno1900-ptbr-jakob_industrial_cities",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_no_assets_xml",
+  "provenance": {},
+  "reason": "No loader assets.xml found",
+  "regions": {},
+  "relpath": "tradu-o-pt-br/[Addon] Industrial Cities (Jakob)",
+  "removed_entries": {},
+  "source_name": "[Addon] Industrial Cities (Jakob)",
+  "version": "0.0.1"
+}

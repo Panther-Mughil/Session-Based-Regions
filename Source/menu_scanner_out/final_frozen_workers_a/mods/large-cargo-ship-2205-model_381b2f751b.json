@@ -1,0 +1,45 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "4fd2937dac3622a07565521bb0aea4f04f3f50016b8828db967f7f3fcfa920b4",
+  "mod_id": "large-cargo-ship-2205-model",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1337481144"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "large-cargo-ship-2205-model"
+    },
+    {
+      "affected_guids": [
+        "1404420097"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "large-cargo-ship-2205-model"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "large-cargo-ship-2205-model",
+  "removed_entries": {},
+  "source_name": "large-cargo-ship-2205-model",
+  "version": "0"
+}

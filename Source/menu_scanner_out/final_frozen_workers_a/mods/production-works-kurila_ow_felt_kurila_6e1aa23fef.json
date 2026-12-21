@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "e6d661a1a66efc9c1d5b75f4a2d4ae86701a2fdf047a33e70ce87472406847a2",
+  "mod_id": "ow_felt_kurila",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "production-works-kurila/ow_felt_kurila",
+  "removed_entries": {},
+  "source_name": "Old World Felt (Kurila)",
+  "version": "1.0"
+}

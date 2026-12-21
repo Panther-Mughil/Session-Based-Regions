@@ -1,0 +1,21 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": null,
+  "mod_id": "shared_ui_change_kurila",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_inactive_duplicate",
+  "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit production-works-kurila/shared_ui_change_kurila",
+  "regions": {},
+  "relpath": "industrial-sites-modular-industries/shared_ui_change_kurila",
+  "removed_entries": {},
+  "source_name": "UI Change (Kurila)",
+  "version": "1.2"
+}

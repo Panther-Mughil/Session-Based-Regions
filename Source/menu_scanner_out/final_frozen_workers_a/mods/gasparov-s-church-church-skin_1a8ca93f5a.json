@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "d019d3e772143152a31b4f686b037537832941c58feace361cc30160175432c8",
+  "mod_id": "gasparov_church",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "gasparov-s-church-church-skin",
+  "removed_entries": {},
+  "source_name": "Gasparov's Church",
+  "version": "1.0"
+}

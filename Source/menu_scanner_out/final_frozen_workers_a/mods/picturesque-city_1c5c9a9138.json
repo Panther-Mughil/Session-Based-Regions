@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "6a429d0b43181149e903f2f75d903c36e0f4ad814ac8a5e5cd4081e45da5d10b",
+  "mod_id": "Fishboss_Picturesque_City",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "picturesque-city",
+  "removed_entries": {},
+  "source_name": "Picturesque City",
+  "version": "1.0.1"
+}

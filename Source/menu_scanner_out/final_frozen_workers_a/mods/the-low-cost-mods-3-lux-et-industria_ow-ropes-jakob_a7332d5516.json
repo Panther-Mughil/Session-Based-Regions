@@ -1,0 +1,86 @@
+{
+  "category_paths": {
+    "Moderate:1500010824": [
+      [
+        "25000190"
+      ],
+      [
+        "500943"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Moderate": {
+        "added": [
+          "1500010824"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [],
+  "content_hash": "748f071bdb40162dc9c4ecf47e33b261de51916f388cc8886085b9213c535e25",
+  "mod_id": "ow-ropes-jakob",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1500010124",
+        "1500010822",
+        "1500010824",
+        "1500011481",
+        "1500011499"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "ow-ropes-jakob"
+    },
+    {
+      "affected_guids": [
+        "1500010824"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500009']",
+      "type": "addnextsibling",
+      "unit_id": "ow-ropes-jakob"
+    },
+    {
+      "affected_guids": [
+        "1500010824"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Worker<=500][last()]",
+      "type": "addnextsibling",
+      "unit_id": "ow-ropes-jakob"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "1500010824": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Moderate": [
+      "1500010824"
+    ]
+  },
+  "relpath": "the-low-cost-mods-3-lux-et-industria/ow-ropes-jakob",
+  "removed_entries": {},
+  "source_name": "OW Ropes (Jakob)",
+  "version": "1.0.7"
+}

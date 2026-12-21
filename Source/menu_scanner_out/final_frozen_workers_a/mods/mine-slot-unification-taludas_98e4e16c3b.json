@@ -1,0 +1,21 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": null,
+  "mod_id": "Taludas_MineSlotUnification",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_inactive_duplicate",
+  "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit the-low-cost-mods-3-lux-et-industria/[Gameplay] Mineslot Unification (Taludas)",
+  "regions": {},
+  "relpath": "mine-slot-unification-taludas",
+  "removed_entries": {},
+  "source_name": "MineSlot Unification (Taludas)",
+  "version": "1.2.2"
+}

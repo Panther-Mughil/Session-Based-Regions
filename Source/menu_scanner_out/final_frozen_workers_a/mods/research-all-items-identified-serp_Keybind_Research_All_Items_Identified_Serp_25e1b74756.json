@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "05607e033a8b77f1750346aa4c0f2b9befa933d741835043c2fc50624ef0ecf6",
+  "mod_id": "IdentifyItemsResearchKeybind_Serp",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "research-all-items-identified-serp/Keybind Research All Items Identified (Serp)",
+  "removed_entries": {},
+  "source_name": "IdentifyItemsResearch-Keybind",
+  "version": "1.0"
+}

@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "5e71288a30ee5b5597b630a9e9a8cd89c3ddb6f9e49063f37ebf75fdc19c5386",
+  "mod_id": "IdentifyItemsResearch_Serp",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "research-all-items-identified-serp",
+  "removed_entries": {},
+  "source_name": "Research: All Items Identified (Serp)",
+  "version": "1.031"
+}

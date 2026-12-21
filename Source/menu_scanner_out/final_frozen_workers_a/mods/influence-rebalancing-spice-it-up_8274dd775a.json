@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "e1404d1ad2ce1cf12ee5adc171bd412b260c8d0152c145061627a25bac54fbd8",
+  "mod_id": "Spice_InfluenceRabalancing",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "influence-rebalancing-spice-it-up",
+  "removed_entries": {},
+  "source_name": "Influence Rebalancing",
+  "version": "1.1.4"
+}

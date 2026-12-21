@@ -1,0 +1,225 @@
+{
+  "category_paths": {
+    "Colony01:2143505018": [
+      [
+        "25000194",
+        "2143505019"
+      ]
+    ],
+    "Colony01:2143505019": [],
+    "Colony01:2143505145": [
+      [
+        "25000194",
+        "2143505019"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Colony01": {
+        "added": [
+          "2143505018",
+          "2143505145"
+        ],
+        "categories_attached": [
+          "2143505019"
+        ],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [],
+      "condition": "#UnlimitedlocalDepartments",
+      "conditional": true,
+      "file": "data/config/export/main/asset/nw-department/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/BuildingUnique",
+      "type": "remove",
+      "unit_id": "new_world_seat_of_power"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#FamTaubeLexy_NewWorldHotels",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/BusStop/ShowNeeds/",
+      "type": "add",
+      "unit_id": "new_world_seat_of_power"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#FamTaubeLexy_NewWorldHotels",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "add",
+      "unit_id": "new_world_seat_of_power"
+    },
+    {
+      "affected_guids": [
+        "2143505236"
+      ],
+      "condition": "#FamTaubeLexy_NewWorldHotels",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "new_world_seat_of_power"
+    }
+  ],
+  "content_hash": "1dbb675180698b46b1be7ac477968a24d10cd60787dd75189c168195c1d4a674",
+  "mod_id": "new_world_seat_of_power",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "2143505015",
+        "2143505016",
+        "2143505017"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/triggers/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "new_world_seat_of_power"
+    },
+    {
+      "affected_guids": [
+        "2143505145"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/nw-palace/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "new_world_seat_of_power"
+    },
+    {
+      "affected_guids": [
+        "2143505018"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/nw-department/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "new_world_seat_of_power"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#UnlimitedlocalDepartments",
+      "conditional": true,
+      "file": "data/config/export/main/asset/nw-department/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/BuildingUnique",
+      "type": "remove",
+      "unit_id": "new_world_seat_of_power"
+    },
+    {
+      "affected_guids": [
+        "2143505019"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/nw-department/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='101285']",
+      "type": "addnextsibling",
+      "unit_id": "new_world_seat_of_power"
+    },
+    {
+      "affected_guids": [
+        "2143505019"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/nw-department/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='102284']",
+      "type": "addnextsibling",
+      "unit_id": "new_world_seat_of_power"
+    },
+    {
+      "affected_guids": [
+        "2143505018",
+        "2143505019",
+        "2143505145"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/nw-department/assets.include.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "new_world_seat_of_power"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/nw-department/administration/assets.include.xml",
+      "matches": 1,
+      "path": "/Values/",
+      "type": "merge",
+      "unit_id": "new_world_seat_of_power"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#FamTaubeLexy_NewWorldHotels",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/BusStop/ShowNeeds/",
+      "type": "add",
+      "unit_id": "new_world_seat_of_power"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#FamTaubeLexy_NewWorldHotels",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "add",
+      "unit_id": "new_world_seat_of_power"
+    },
+    {
+      "affected_guids": [
+        "2143505236"
+      ],
+      "condition": "#FamTaubeLexy_NewWorldHotels",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "new_world_seat_of_power"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {},
+  "regions": {
+    "Colony01": [
+      "2143505018",
+      "2143505019",
+      "2143505145"
+    ]
+  },
+  "relpath": "new-world-seat-of-power",
+  "removed_entries": {},
+  "source_name": "Seat Of Power (New World)",
+  "version": "1.3"
+}

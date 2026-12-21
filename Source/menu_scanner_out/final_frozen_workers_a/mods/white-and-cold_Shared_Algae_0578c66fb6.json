@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "c8e83f3d9f7888b397a9afd5344ef203c55bbf3031d559185f21e1943768d229",
+  "mod_id": "algae-newhorizons",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "white-and-cold/[Shared] Algae",
+  "removed_entries": {},
+  "source_name": "Algae (New Horizons)",
+  "version": "1.0"
+}

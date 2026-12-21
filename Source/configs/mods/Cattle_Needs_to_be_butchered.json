@@ -1,0 +1,13 @@
+{
+  "mod_id": "Cattle_Needs_to_be_butchered",
+  "source_name": "Cattle Needs to be butchered (Kurila)",
+  "version": "2.2",
+  "regions": {
+    "Moderate": [
+      "1404422310"
+    ]
+  },
+  "provenance": {
+    "1404422310": "data/config/export/main/asset/assets.xml"
+  }
+}

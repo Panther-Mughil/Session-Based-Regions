@@ -1,0 +1,33 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "e86e8c018eecb88c89740b61f2beb7f23c8c796db3c8e2a5b9b773b986c9c946",
+  "mod_id": "shared_goods_pianos",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1742110127"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "shared_goods_pianos"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "music-to-my-ears/shared_goods_pianos",
+  "removed_entries": {},
+  "source_name": "Pianos",
+  "version": "1.0"
+}

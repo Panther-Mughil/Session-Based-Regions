@@ -1,0 +1,46 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [
+        "1742101035"
+      ],
+      "condition": "#new_horizons_buildmenu",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "shared_goods_lead"
+    }
+  ],
+  "content_hash": "ec74eab5a8c39fd976ef57762d2526cc0b1e29ad9c4f6318231b75d92a7e0738",
+  "mod_id": "shared_goods_lead",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1742101035"
+      ],
+      "condition": "#new_horizons_buildmenu",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "shared_goods_lead"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "military-attention-logistics-and-population/shared_goods_lead",
+  "removed_entries": {},
+  "source_name": "Lead",
+  "version": "1.5"
+}

@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "2919621ccd4377dcc14ae03f286dbb97759f814a7ad67b85506f03f8192b9696",
+  "mod_id": "lonelyPorter_dice",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "npc-dice-reworked",
+  "removed_entries": {},
+  "source_name": "npc-dice-reworked",
+  "version": "1.0.1"
+}

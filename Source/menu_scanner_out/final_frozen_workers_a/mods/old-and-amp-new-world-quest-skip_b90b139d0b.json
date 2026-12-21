@@ -1,0 +1,153 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "1753da9ff5c3867430e3690f0e65d0b0067c23c4d710d633539b87c1e4a8fce0",
+  "mod_id": "Perfect_Ending_At_Beginning",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "2024011899"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Perfect_Ending_At_Beginning"
+    },
+    {
+      "affected_guids": [
+        "2024011888"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Perfect_Ending_At_Beginning"
+    },
+    {
+      "affected_guids": [
+        "2024011877"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Perfect_Ending_At_Beginning"
+    },
+    {
+      "affected_guids": [
+        "2024011866"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Perfect_Ending_At_Beginning"
+    },
+    {
+      "affected_guids": [
+        "2024011855"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Perfect_Ending_At_Beginning"
+    },
+    {
+      "affected_guids": [
+        "2024011801"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Perfect_Ending_At_Beginning"
+    },
+    {
+      "affected_guids": [
+        "2024011901"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Perfect_Ending_At_Beginning"
+    },
+    {
+      "affected_guids": [
+        "2024011902"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Perfect_Ending_At_Beginning"
+    },
+    {
+      "affected_guids": [
+        "2024011903"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Perfect_Ending_At_Beginning"
+    },
+    {
+      "affected_guids": [
+        "2024011904"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Perfect_Ending_At_Beginning"
+    },
+    {
+      "affected_guids": [
+        "2024031888"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Perfect_Ending_At_Beginning"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "old-and-amp-new-world-quest-skip",
+  "removed_entries": {},
+  "source_name": "Perfect Ending At Beginning",
+  "version": "1.4"
+}

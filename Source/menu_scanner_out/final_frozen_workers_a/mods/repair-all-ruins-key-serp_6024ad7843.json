@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "a99f9427359fdcd6efe6294aeb3cc5dc1048ac6a68c1a32e129d2aba78c03e48",
+  "mod_id": "Repair_All_Ruins_Key_Serp",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "repair-all-ruins-key-serp",
+  "removed_entries": {},
+  "source_name": "Repair All Ruins Key (Serp)",
+  "version": "1.003"
+}

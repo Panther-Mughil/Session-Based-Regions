@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "fbb3c51ccff6b24632efc97ffd76d981d12dbbb0374e2a58ac68e00e15d737a4",
+  "mod_id": "Taludas_sharedproduct_limestone",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "production-works-kurila/Taludas_sharedproduct_limestone",
+  "removed_entries": {},
+  "source_name": "sharedproduct_limestone (Taludas)",
+  "version": "1.1"
+}

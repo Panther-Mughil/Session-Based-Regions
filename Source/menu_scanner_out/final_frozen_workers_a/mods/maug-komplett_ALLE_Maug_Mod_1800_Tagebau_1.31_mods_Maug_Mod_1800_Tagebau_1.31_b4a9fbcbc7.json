@@ -1,0 +1,120 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "4229df8912aa049b78ca18f5dc4d8407c0e1cd90d529027ac334add263684aed",
+  "mod_id": "Maug_Mod_1800_Tagebau_1.31",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1310076",
+        "1310077",
+        "1310078",
+        "1310079",
+        "1310080",
+        "1310081",
+        "2031000113",
+        "2031000114",
+        "2031000115",
+        "2031000116",
+        "2031000117",
+        "2031000118"
+      ],
+      "asset_collection_projection": true,
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Assets[Asset/Values/Standard/GUID='100780']",
+      "selector_anchor_guids": [
+        "100780"
+      ],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "Maug_Mod_1800_Tagebau_1.31"
+    },
+    {
+      "affected_guids": [
+        "531014"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Maug_Mod_1800_Tagebau_1.31"
+    },
+    {
+      "affected_guids": [
+        "2031000119"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Maug_Mod_1800_Tagebau_1.31"
+    },
+    {
+      "affected_guids": [
+        "531014",
+        "1310076",
+        "1310077",
+        "1310078",
+        "1310079",
+        "1310080",
+        "2031000113",
+        "2031000114",
+        "2031000115",
+        "2031000116",
+        "2031000117",
+        "2031000118",
+        "2031000119"
+      ],
+      "asset_collection_projection": true,
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Assets[Asset/Values/Standard/GUID='500021']",
+      "selector_anchor_guids": [
+        "500021"
+      ],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "Maug_Mod_1800_Tagebau_1.31"
+    },
+    {
+      "affected_guids": [
+        "2031000120",
+        "2031000121"
+      ],
+      "asset_collection_projection": true,
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Assets[Asset/Values/Standard/GUID='130233']",
+      "selector_anchor_guids": [
+        "130233"
+      ],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "Maug_Mod_1800_Tagebau_1.31"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "maug-komplett/ALLE/Maug_Mod_1800_Tagebau_1.31/mods/Maug_Mod_1800_Tagebau_1.31",
+  "removed_entries": {},
+  "source_name": "Maug_Mod_1800_Tagebau_1.31",
+  "version": "0"
+}

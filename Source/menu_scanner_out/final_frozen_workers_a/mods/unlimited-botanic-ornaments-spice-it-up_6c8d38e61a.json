@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "a20b33d8800bd3aab3195ef806a9aac795e6e891fbf69c51db74141a394b6087",
+  "mod_id": "Spice_BotanicalOrnaments",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "unlimited-botanic-ornaments-spice-it-up",
+  "removed_entries": {},
+  "source_name": "Unlimited Botanic Ornaments",
+  "version": "1.1.2"
+}

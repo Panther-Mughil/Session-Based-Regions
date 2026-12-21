@@ -1,0 +1,13 @@
+{
+  "mod_id": "Fe_Be_Ce_MU",
+  "source_name": "Fe_Be_Ce_MU",
+  "version": "1.4",
+  "regions": {
+    "Colony01": [
+      "1337506993"
+    ]
+  },
+  "provenance": {
+    "1337506993": "data/config/export/main/asset/graveyard_ornaments_land_all.include.xml"
+  }
+}

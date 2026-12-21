@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "2bf8ad1ff5dcb3041726045070a0dd7aa4955c39974914db9dc435b8ef5c2b49",
+  "mod_id": "new_horizons_population",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "new-horizons/[Component] Population Levels",
+  "removed_entries": {},
+  "source_name": "Population Levels",
+  "version": "1.0.0"
+}

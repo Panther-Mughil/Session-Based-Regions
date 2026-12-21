@@ -1,0 +1,100 @@
+{
+  "category_paths": {
+    "Moderate:850036": [
+      [
+        "25000192",
+        "500954"
+      ]
+    ],
+    "Moderate:850037": [
+      [
+        "25000192",
+        "500954"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Moderate": {
+        "added": [
+          "850036",
+          "850037"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [],
+  "content_hash": "0ba895fa685b588f65134a84c78f543cbba91b7b780cce013b4747f36c5ddf3f",
+  "mod_id": "Historic_Harbour",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "859957"
+      ],
+      "asset_collection_projection": true,
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Assets[Asset/Values/Standard/GUID='130248']",
+      "selector_anchor_guids": [
+        "130248"
+      ],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "Historic_Harbour"
+    },
+    {
+      "affected_guids": [
+        "859958"
+      ],
+      "asset_collection_projection": true,
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Assets[Asset/Values/Standard/GUID='130248']",
+      "selector_anchor_guids": [
+        "130248"
+      ],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "Historic_Harbour"
+    },
+    {
+      "affected_guids": [
+        "850036",
+        "850037"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010524']",
+      "type": "addnextsibling",
+      "unit_id": "Historic_Harbour"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "850036": "data/config/export/main/asset/assets.xml",
+    "850037": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Moderate": [
+      "850036",
+      "850037"
+    ]
+  },
+  "relpath": "historic-harbour",
+  "removed_entries": {},
+  "source_name": "Historic_Harbour",
+  "version": "1.0.4"
+}

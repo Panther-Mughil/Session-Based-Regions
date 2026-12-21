@@ -1,0 +1,823 @@
+{
+  "category_paths": {
+    "Colony01:101642": [
+      [
+        "25000193",
+        "501007"
+      ],
+      [
+        "25000194"
+      ]
+    ],
+    "Colony01:1310006": [
+      [
+        "25000194",
+        "531004"
+      ]
+    ],
+    "Colony01:1310007": [
+      [
+        "25000194",
+        "531004"
+      ]
+    ],
+    "Colony01:1310008": [
+      [
+        "25000194",
+        "531004"
+      ]
+    ],
+    "Colony01:1310055": [
+      [
+        "25000194"
+      ]
+    ],
+    "Colony01:1310065": [
+      [
+        "25000194",
+        "531011"
+      ]
+    ],
+    "Colony01:1310074": [
+      [
+        "25000194"
+      ]
+    ],
+    "Colony01:1310075": [
+      [
+        "25000194"
+      ]
+    ],
+    "Colony01:1310081": [
+      [
+        "25000194",
+        "531011"
+      ]
+    ],
+    "Colony01:1310086": [
+      [
+        "25000193",
+        "501007"
+      ],
+      [
+        "25000194"
+      ]
+    ],
+    "Colony01:1310096": [
+      [
+        "25000194"
+      ],
+      [
+        "500950"
+      ]
+    ],
+    "Colony01:1310108": [
+      [
+        "25000194",
+        "531011"
+      ]
+    ],
+    "Colony01:1310109": [
+      [
+        "25000194",
+        "531011"
+      ]
+    ],
+    "Colony01:1310110": [
+      [
+        "25000194",
+        "531011"
+      ]
+    ],
+    "Colony01:1310111": [
+      [
+        "25000194",
+        "531011"
+      ]
+    ],
+    "Colony01:1310112": [
+      [
+        "25000194",
+        "531011"
+      ]
+    ],
+    "Colony01:531004": [],
+    "Colony01:531011": [],
+    "Moderate:1310004": [
+      [
+        "25000190",
+        "500952"
+      ]
+    ],
+    "Moderate:1310006": [
+      [
+        "25000191",
+        "531004"
+      ]
+    ],
+    "Moderate:1310007": [
+      [
+        "25000191",
+        "531004"
+      ]
+    ],
+    "Moderate:1310008": [
+      [
+        "25000191",
+        "531004"
+      ]
+    ],
+    "Moderate:1310011": [
+      [
+        "500447"
+      ]
+    ],
+    "Moderate:1310052": [
+      [
+        "500447"
+      ]
+    ],
+    "Moderate:1310054": [
+      [
+        "25000190"
+      ]
+    ],
+    "Moderate:1310058": [
+      [
+        "500447"
+      ]
+    ],
+    "Moderate:1310060": [
+      [
+        "500447",
+        "531009"
+      ]
+    ],
+    "Moderate:1310061": [
+      [
+        "500447",
+        "531009"
+      ]
+    ],
+    "Moderate:1310062": [
+      [
+        "500447",
+        "531009"
+      ]
+    ],
+    "Moderate:1310063": [
+      [
+        "500447",
+        "531009"
+      ]
+    ],
+    "Moderate:1310064": [
+      [
+        "500447",
+        "531009"
+      ]
+    ],
+    "Moderate:1310069": [
+      [
+        "500447"
+      ]
+    ],
+    "Moderate:1310073": [
+      [
+        "500447"
+      ]
+    ],
+    "Moderate:1310095": [
+      [
+        "25000192"
+      ],
+      [
+        "500945"
+      ]
+    ],
+    "Moderate:531004": [],
+    "Moderate:531005": [
+      [
+        "500447"
+      ],
+      [
+        "500945"
+      ]
+    ],
+    "Moderate:531009": []
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Colony01": {
+        "added": [
+          "101642",
+          "1310006",
+          "1310007",
+          "1310008",
+          "1310055",
+          "1310065",
+          "1310074",
+          "1310075",
+          "1310081",
+          "1310086",
+          "1310096",
+          "1310108",
+          "1310109",
+          "1310110",
+          "1310111",
+          "1310112"
+        ],
+        "categories_attached": [
+          "531004",
+          "531011"
+        ],
+        "categories_detached": [],
+        "moved": [
+          {
+            "guid": "1010339",
+            "parents_added": [
+              "25000194"
+            ],
+            "parents_removed": []
+          }
+        ],
+        "removed": []
+      },
+      "Moderate": {
+        "added": [
+          "531005",
+          "1310004",
+          "1310006",
+          "1310007",
+          "1310008",
+          "1310011",
+          "1310052",
+          "1310054",
+          "1310058",
+          "1310060",
+          "1310061",
+          "1310062",
+          "1310063",
+          "1310064",
+          "1310069",
+          "1310073",
+          "1310095"
+        ],
+        "categories_attached": [
+          "531004",
+          "531009"
+        ],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [],
+  "content_hash": "3860267c3095ec06cfca5db65f2e8efc3c1270031d9a890edd4edddec84790ee",
+  "mod_id": "Maug_Mod_1800_1.55",
+  "moved_entries": {
+    "Colony01": [
+      {
+        "guid": "1010339",
+        "parents_added": [
+          "25000194"
+        ],
+        "parents_removed": []
+      }
+    ]
+  },
+  "operations": [
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "add",
+      "unit_id": "Maug_Mod_1800_1.55"
+    },
+    {
+      "affected_guids": [
+        "102666",
+        "1310001",
+        "1310004",
+        "1310006",
+        "1310007",
+        "1310008",
+        "1310009",
+        "1310011",
+        "1310012",
+        "1310013",
+        "1310014",
+        "1310015",
+        "1310016",
+        "1310017",
+        "1310018",
+        "1310019",
+        "1310020",
+        "1310021",
+        "1310022",
+        "1310023",
+        "1310024",
+        "1310025",
+        "1310026",
+        "1310027",
+        "1310028",
+        "1310029",
+        "1310030",
+        "1310031",
+        "1310032",
+        "1310033",
+        "1310034",
+        "1310035",
+        "1310036",
+        "1310037",
+        "1310038",
+        "1310039",
+        "1310040",
+        "1310041",
+        "1310042",
+        "1310043",
+        "1310044",
+        "1310045",
+        "1310046",
+        "1310047",
+        "1310048",
+        "1310049",
+        "1310050",
+        "1310051",
+        "1310052",
+        "1310053",
+        "1310054",
+        "1310055",
+        "1310058",
+        "1310060",
+        "1310061",
+        "1310062",
+        "1310063",
+        "1310064",
+        "1310065",
+        "1310069",
+        "1310073",
+        "1310074",
+        "1310075",
+        "1310076",
+        "1310077",
+        "1310078",
+        "1310079",
+        "1310080",
+        "1310081",
+        "1310082",
+        "1310083",
+        "1310084",
+        "1310085",
+        "1310086",
+        "1310087",
+        "1310088",
+        "1310089",
+        "1310090",
+        "1310095",
+        "1310096",
+        "1310108",
+        "1310109",
+        "1310110",
+        "1310111",
+        "1310112",
+        "2031000066",
+        "2031000067",
+        "2031000068",
+        "2031000070",
+        "2031000071",
+        "2031000072",
+        "2031000113",
+        "2031000114",
+        "2031000115",
+        "2031000116",
+        "2031000117",
+        "2031000118",
+        "2031000123",
+        "2031000130",
+        "2031000131",
+        "2031000132",
+        "2031000134",
+        "2031000135",
+        "2031000136",
+        "2031000137",
+        "2031000138",
+        "2031000139"
+      ],
+      "asset_collection_projection": true,
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Assets[Asset/Values/Standard/GUID='100780']",
+      "selector_anchor_guids": [
+        "100780"
+      ],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "Maug_Mod_1800_1.55"
+    },
+    {
+      "affected_guids": [
+        "1320001",
+        "1320002",
+        "1320003",
+        "1320004",
+        "1320005",
+        "1320006",
+        "1320007",
+        "1320008",
+        "1320009",
+        "1320010"
+      ],
+      "asset_collection_projection": true,
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Assets[Asset/Values/Standard/GUID='100438']",
+      "selector_anchor_guids": [
+        "100438"
+      ],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "Maug_Mod_1800_1.55"
+    },
+    {
+      "affected_guids": [
+        "101362",
+        "101363",
+        "101364",
+        "101365",
+        "101366",
+        "101368",
+        "101369",
+        "101370",
+        "101372",
+        "101373"
+      ],
+      "asset_collection_projection": true,
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Assets[Asset/Values/Standard/GUID='100441']",
+      "selector_anchor_guids": [
+        "100441"
+      ],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "Maug_Mod_1800_1.55"
+    },
+    {
+      "affected_guids": [
+        "1310054"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Maug_Mod_1800_1.55"
+    },
+    {
+      "affected_guids": [
+        "531004"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Maug_Mod_1800_1.55"
+    },
+    {
+      "affected_guids": [
+        "531005",
+        "531009",
+        "1310011",
+        "1310052",
+        "1310058",
+        "1310069",
+        "1310073"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Maug_Mod_1800_1.55"
+    },
+    {
+      "affected_guids": [
+        "1310004"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Maug_Mod_1800_1.55"
+    },
+    {
+      "affected_guids": [
+        "101642",
+        "1310086"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Maug_Mod_1800_1.55"
+    },
+    {
+      "affected_guids": [
+        "531014",
+        "1310095"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Maug_Mod_1800_1.55"
+    },
+    {
+      "affected_guids": [
+        "1310095"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Maug_Mod_1800_1.55"
+    },
+    {
+      "affected_guids": [
+        "531005"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Maug_Mod_1800_1.55"
+    },
+    {
+      "affected_guids": [
+        "2031000119"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Maug_Mod_1800_1.55"
+    },
+    {
+      "affected_guids": [
+        "101642",
+        "531004",
+        "531011",
+        "1010339",
+        "1310055",
+        "1310074",
+        "1310075",
+        "1310086",
+        "1310096"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Maug_Mod_1800_1.55"
+    },
+    {
+      "affected_guids": [
+        "531011",
+        "2031000119"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Maug_Mod_1800_1.55"
+    },
+    {
+      "affected_guids": [
+        "1310096"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Maug_Mod_1800_1.55"
+    },
+    {
+      "affected_guids": [
+        "1310055"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Maug_Mod_1800_1.55"
+    },
+    {
+      "affected_guids": [
+        "101642",
+        "1310006",
+        "1310007",
+        "1310008"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Maug_Mod_1800_1.55"
+    },
+    {
+      "affected_guids": [
+        "531004",
+        "531005",
+        "531009",
+        "531011",
+        "531014",
+        "1010267",
+        "1010558",
+        "1310006",
+        "1310007",
+        "1310008",
+        "1310009",
+        "1310060",
+        "1310061",
+        "1310062",
+        "1310063",
+        "1310064",
+        "1310065",
+        "1310076",
+        "1310077",
+        "1310078",
+        "1310079",
+        "1310080",
+        "1310081",
+        "1310108",
+        "1310109",
+        "1310110",
+        "1310111",
+        "1310112",
+        "2031000113",
+        "2031000114",
+        "2031000115",
+        "2031000116",
+        "2031000117",
+        "2031000118",
+        "2031000119"
+      ],
+      "asset_collection_projection": true,
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Assets[Asset/Values/Standard/GUID='500021']",
+      "selector_anchor_guids": [
+        "500021"
+      ],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "Maug_Mod_1800_1.55"
+    },
+    {
+      "affected_guids": [
+        "1310200",
+        "1310201",
+        "1310202",
+        "1310203",
+        "1310214",
+        "2031000205",
+        "2031000207",
+        "2031000212",
+        "2031000213"
+      ],
+      "asset_collection_projection": true,
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Assets[Asset/Values/Standard/GUID='130233']",
+      "selector_anchor_guids": [
+        "130233"
+      ],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "Maug_Mod_1800_1.55"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "101642": "data/config/export/main/asset/assets.xml",
+    "1310004": "data/config/export/main/asset/assets.xml",
+    "1310006": "data/config/export/main/asset/assets.xml",
+    "1310007": "data/config/export/main/asset/assets.xml",
+    "1310008": "data/config/export/main/asset/assets.xml",
+    "1310011": "data/config/export/main/asset/assets.xml",
+    "1310052": "data/config/export/main/asset/assets.xml",
+    "1310054": "data/config/export/main/asset/assets.xml",
+    "1310055": "data/config/export/main/asset/assets.xml",
+    "1310058": "data/config/export/main/asset/assets.xml",
+    "1310060": "data/config/export/main/asset/assets.xml",
+    "1310061": "data/config/export/main/asset/assets.xml",
+    "1310062": "data/config/export/main/asset/assets.xml",
+    "1310063": "data/config/export/main/asset/assets.xml",
+    "1310064": "data/config/export/main/asset/assets.xml",
+    "1310065": "data/config/export/main/asset/assets.xml",
+    "1310069": "data/config/export/main/asset/assets.xml",
+    "1310073": "data/config/export/main/asset/assets.xml",
+    "1310074": "data/config/export/main/asset/assets.xml",
+    "1310075": "data/config/export/main/asset/assets.xml",
+    "1310081": "data/config/export/main/asset/assets.xml",
+    "1310086": "data/config/export/main/asset/assets.xml",
+    "1310095": "data/config/export/main/asset/assets.xml",
+    "1310096": "data/config/export/main/asset/assets.xml",
+    "1310108": "data/config/export/main/asset/assets.xml",
+    "1310109": "data/config/export/main/asset/assets.xml",
+    "1310110": "data/config/export/main/asset/assets.xml",
+    "1310111": "data/config/export/main/asset/assets.xml",
+    "1310112": "data/config/export/main/asset/assets.xml",
+    "531005": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Colony01": [
+      "101642",
+      "531004",
+      "531011",
+      "1310006",
+      "1310007",
+      "1310008",
+      "1310055",
+      "1310065",
+      "1310074",
+      "1310075",
+      "1310081",
+      "1310086",
+      "1310096",
+      "1310108",
+      "1310109",
+      "1310110",
+      "1310111",
+      "1310112"
+    ],
+    "Moderate": [
+      "531004",
+      "531005",
+      "531009",
+      "1310004",
+      "1310006",
+      "1310007",
+      "1310008",
+      "1310011",
+      "1310052",
+      "1310054",
+      "1310058",
+      "1310060",
+      "1310061",
+      "1310062",
+      "1310063",
+      "1310064",
+      "1310069",
+      "1310073",
+      "1310095"
+    ]
+  },
+  "relpath": "maug-komplett/ALLE/Maug_Mod_1800_1.55/mods/Maug_Mod_1800_1.55",
+  "removed_entries": {},
+  "source_name": "Maug_Mod_1800_1.55",
+  "version": "0"
+}

@@ -1,0 +1,21 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": null,
+  "mod_id": "[Maug] Lehmgruben_bebauen",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_inactive_duplicate",
+  "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit maug-komplett/MAUG - Lehmgrube bebauen/mods",
+  "regions": {},
+  "relpath": "maug-komplett/MAUG - Lehmgrube bebauen/mods/[Maug] Lehmgruben_bebauen",
+  "removed_entries": {},
+  "source_name": "[Maug] Lehmgruben_bebauen",
+  "version": "0"
+}

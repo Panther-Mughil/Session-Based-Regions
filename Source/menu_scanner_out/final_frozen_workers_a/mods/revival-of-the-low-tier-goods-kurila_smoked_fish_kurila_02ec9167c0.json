@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "1ee522c9084bf1bde7c612fc61245ff9c15474d7cb9fda27bb881033610037e4",
+  "mod_id": "smoked_fish_kurila",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "revival-of-the-low-tier-goods-kurila/smoked_fish_kurila",
+  "removed_entries": {},
+  "source_name": "Smoked Fish (Kurila)",
+  "version": "2.1"
+}

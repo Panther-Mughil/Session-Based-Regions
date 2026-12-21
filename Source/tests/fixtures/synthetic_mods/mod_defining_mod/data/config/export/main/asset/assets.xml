@@ -1,0 +1,44 @@
+<ModOps>
+    <ModOp GUID="25000035" Path="/Values/ConstructionMenu/RegionMenu" Type="add">
+        <Mod2>
+            <CategoryMode>
+                <Tier>
+                    <Categories>
+                        <Item><Category>7780001</Category></Item>
+                    </Categories>
+                </Tier>
+            </CategoryMode>
+        </Mod2>
+    </ModOp>
+    <ModOp Type="addNextSibling" GUID="500447">
+        <Asset>
+            <Template>ConstructionCategory</Template>
+            <Values>
+                <Standard>
+                    <GUID>7780001</GUID>
+                    <Name>Mod2 Tab</Name>
+                </Standard>
+                <ConstructionCategory>
+                    <BuildingList>
+                        <Item><Building>7780002</Building></Item>
+                        <Item><Category>7780003</Category></Item>
+                    </BuildingList>
+                </ConstructionCategory>
+            </Values>
+        </Asset>
+        <Asset>
+            <Template>ConstructionCategory</Template>
+            <Values>
+                <Standard>
+                    <GUID>7780003</GUID>
+                    <Name>Mod2 Subtab</Name>
+                </Standard>
+                <ConstructionCategory>
+                    <BuildingList>
+                        <Item><Building>7780004</Building></Item>
+                    </BuildingList>
+                </ConstructionCategory>
+            </Values>
+        </Asset>
+    </ModOp>
+</ModOps>

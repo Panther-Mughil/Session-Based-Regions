@@ -1,0 +1,21 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": null,
+  "mod_id": "shared_scroll_hint_kurila",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_inactive_duplicate",
+  "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit extended-arctic-kurila/arctic_fish_smokery_kurila/shared_scroll_hint_kurila",
+  "regions": {},
+  "relpath": "new-horizons/shared_scroll_hint_kurila",
+  "removed_entries": {},
+  "source_name": "Scroll Hint (Kurila)",
+  "version": "1.0"
+}

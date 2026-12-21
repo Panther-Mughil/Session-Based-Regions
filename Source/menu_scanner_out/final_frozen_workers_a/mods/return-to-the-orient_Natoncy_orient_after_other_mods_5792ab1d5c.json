@@ -1,0 +1,550 @@
+{
+  "category_paths": {
+    "Colony01:1404003215": [
+      [
+        "25000194",
+        "1500040202"
+      ]
+    ],
+    "Colony01:1500040200": [
+      [
+        "25000194",
+        "1500040202"
+      ]
+    ],
+    "Colony01:1500040201": [
+      [
+        "25000194",
+        "1500040202"
+      ]
+    ],
+    "Colony01:1500040202": [],
+    "Mod2:1404005052": [
+      [
+        "1445602"
+      ]
+    ],
+    "Moderate:1404005050": [
+      [
+        "1445600"
+      ]
+    ],
+    "Moderate:1742004536": [
+      [
+        "500111",
+        "1999005648"
+      ]
+    ],
+    "Moderate:1999005376": [
+      [
+        "500111",
+        "1999005648"
+      ]
+    ],
+    "Moderate:1999005377": [
+      [
+        "500111",
+        "1999005648"
+      ]
+    ],
+    "Moderate:1999005378": [
+      [
+        "500111",
+        "1999005648"
+      ]
+    ],
+    "Moderate:1999005379": [
+      [
+        "500111",
+        "1999005648"
+      ]
+    ],
+    "Moderate:1999005380": [
+      [
+        "500111",
+        "1999005648"
+      ]
+    ],
+    "Moderate:1999005381": [
+      [
+        "500111",
+        "1999005648"
+      ]
+    ],
+    "Moderate:1999005382": [
+      [
+        "500111",
+        "1999005648"
+      ]
+    ],
+    "Moderate:1999005384": [
+      [
+        "500111",
+        "1999005648"
+      ]
+    ],
+    "Moderate:1999005385": [
+      [
+        "500111",
+        "1999005648"
+      ],
+      [
+        "500111",
+        "1555000258"
+      ],
+      [
+        "500111"
+      ],
+      [
+        "1445600"
+      ],
+      [
+        "1999005050"
+      ]
+    ],
+    "Moderate:1999005388": [
+      [
+        "500111",
+        "1999005648"
+      ]
+    ],
+    "Moderate:1999005407": [
+      [
+        "500111",
+        "1999005648"
+      ]
+    ],
+    "Moderate:1999005648": []
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Colony01": {
+        "added": [
+          "1404003215",
+          "1500040200",
+          "1500040201"
+        ],
+        "categories_attached": [
+          "1500040202"
+        ],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Mod2": {
+        "added": [
+          "1404005052"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Moderate": {
+        "added": [
+          "1404005050",
+          "1742004536",
+          "1999005376",
+          "1999005377",
+          "1999005378",
+          "1999005379",
+          "1999005380",
+          "1999005381",
+          "1999005382",
+          "1999005384",
+          "1999005385",
+          "1999005388",
+          "1999005407"
+        ],
+        "categories_attached": [
+          "1999005648"
+        ],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [],
+      "condition": "/Values/Product/AssociatedRegion",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/Product/AssociatedRegion",
+      "type": "add",
+      "unit_id": "natoncy_return_to_the_orient_after_other_mods"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!/Values/Product/AssociatedRegion",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Product",
+      "type": "add",
+      "unit_id": "natoncy_return_to_the_orient_after_other_mods"
+    },
+    {
+      "affected_guids": [],
+      "condition": "/Values/Product/ProductionRegions",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/Product/ProductionRegions",
+      "type": "add",
+      "unit_id": "natoncy_return_to_the_orient_after_other_mods"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!/Values/Product/ProductionRegions",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/Product",
+      "type": "add",
+      "unit_id": "natoncy_return_to_the_orient_after_other_mods"
+    },
+    {
+      "affected_guids": [
+        "1999005648"
+      ],
+      "condition": "!~/Values/ConstructionCategory/BuildingList/Item[Building='1999005648']",
+      "conditional": true,
+      "conservative_removed_anchor": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500954']",
+      "reason": "selector matched a prior menu state but its anchor or parent path was removed; retained as a hide-set superset",
+      "type": "addnextsibling",
+      "unit_id": "natoncy_return_to_the_orient_after_other_mods"
+    },
+    {
+      "affected_guids": [
+        "1999005648"
+      ],
+      "condition": "!~/Values/ConstructionCategory/BuildingList/Item[Building='1999005648']",
+      "conditional": true,
+      "conservative_removed_anchor": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='7291']",
+      "reason": "selector matched a prior menu state but its anchor or parent path was removed; retained as a hide-set superset",
+      "type": "addnextsibling",
+      "unit_id": "natoncy_return_to_the_orient_after_other_mods"
+    },
+    {
+      "affected_guids": [
+        "1500040202"
+      ],
+      "condition": "#new_horizons_session !~/Values/ConstructionCategory/BuildingList/Item[Building='1500040202']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='501008']",
+      "type": "addnextsibling",
+      "unit_id": "natoncy_return_to_the_orient_after_other_mods"
+    },
+    {
+      "affected_guids": [
+        "1500040202"
+      ],
+      "condition": "#new_horizons_session !~/Values/ConstructionCategory/BuildingList/Item[Building='1500040202']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "natoncy_return_to_the_orient_after_other_mods"
+    },
+    {
+      "affected_guids": [
+        "1404005052"
+      ],
+      "condition": "#new_horizons_buildmenu",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1445028']",
+      "type": "addnextsibling",
+      "unit_id": "natoncy_return_to_the_orient_after_other_mods"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#new_horizons_products",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/Product/ProductionRegions",
+      "type": "replace",
+      "unit_id": "natoncy_return_to_the_orient_after_other_mods"
+    },
+    {
+      "affected_guids": [
+        "1404005050"
+      ],
+      "condition": "#new_horizons_session",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1445041']",
+      "type": "addnextsibling",
+      "unit_id": "natoncy_return_to_the_orient_after_other_mods"
+    },
+    {
+      "affected_guids": [
+        "1010291",
+        "1441202",
+        "1441203",
+        "1404005066"
+      ],
+      "condition": "#new_horizons_buildmenu",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ProductionChain/Tier1/Item[Building='1010263']",
+      "type": "addnextsibling",
+      "unit_id": "natoncy_return_to_the_orient_after_other_mods"
+    },
+    {
+      "affected_guids": [
+        "1404001300",
+        "1404001302"
+      ],
+      "condition": "#new_horizons_buildmenu",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ProductionChain/Tier1/Item[Building='1441358']",
+      "type": "addnextsibling",
+      "unit_id": "natoncy_return_to_the_orient_after_other_mods"
+    }
+  ],
+  "content_hash": "aa039336f74b7f4184d276d814b0e5cdd3b37c3737a9cc07e75e051a803d870a",
+  "mod_id": "natoncy_return_to_the_orient_after_other_mods",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1404001113"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 4,
+      "path": "//ItemEffect/EffectTargets[Item/GUID='114445'][not(Item/GUID='1404001113')]",
+      "type": "add",
+      "unit_id": "natoncy_return_to_the_orient_after_other_mods"
+    },
+    {
+      "affected_guids": [],
+      "condition": "/Values/Product/AssociatedRegion",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/Product/AssociatedRegion",
+      "type": "add",
+      "unit_id": "natoncy_return_to_the_orient_after_other_mods"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!/Values/Product/AssociatedRegion",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/Product",
+      "type": "add",
+      "unit_id": "natoncy_return_to_the_orient_after_other_mods"
+    },
+    {
+      "affected_guids": [],
+      "condition": "/Values/Product/ProductionRegions",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/Product/ProductionRegions",
+      "type": "add",
+      "unit_id": "natoncy_return_to_the_orient_after_other_mods"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!/Values/Product/ProductionRegions",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/Product",
+      "type": "add",
+      "unit_id": "natoncy_return_to_the_orient_after_other_mods"
+    },
+    {
+      "affected_guids": [
+        "1999005648"
+      ],
+      "condition": "!~/Values/ConstructionCategory/BuildingList/Item[Building='1999005648']",
+      "conditional": true,
+      "conservative_removed_anchor": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='500954']",
+      "reason": "selector matched a prior menu state but its anchor or parent path was removed; retained as a hide-set superset",
+      "type": "addnextsibling",
+      "unit_id": "natoncy_return_to_the_orient_after_other_mods"
+    },
+    {
+      "affected_guids": [
+        "1999005648"
+      ],
+      "condition": "!~/Values/ConstructionCategory/BuildingList/Item[Building='1999005648']",
+      "conditional": true,
+      "conservative_removed_anchor": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='7291']",
+      "reason": "selector matched a prior menu state but its anchor or parent path was removed; retained as a hide-set superset",
+      "type": "addnextsibling",
+      "unit_id": "natoncy_return_to_the_orient_after_other_mods"
+    },
+    {
+      "affected_guids": [
+        "1500040202"
+      ],
+      "condition": "#new_horizons_session !~/Values/ConstructionCategory/BuildingList/Item[Building='1500040202']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='501008']",
+      "type": "addnextsibling",
+      "unit_id": "natoncy_return_to_the_orient_after_other_mods"
+    },
+    {
+      "affected_guids": [
+        "1500040202"
+      ],
+      "condition": "#new_horizons_session !~/Values/ConstructionCategory/BuildingList/Item[Building='1500040202']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "natoncy_return_to_the_orient_after_other_mods"
+    },
+    {
+      "affected_guids": [
+        "1404005052"
+      ],
+      "condition": "#new_horizons_buildmenu",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1445028']",
+      "type": "addnextsibling",
+      "unit_id": "natoncy_return_to_the_orient_after_other_mods"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#new_horizons_products",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/Product/ProductionRegions",
+      "type": "replace",
+      "unit_id": "natoncy_return_to_the_orient_after_other_mods"
+    },
+    {
+      "affected_guids": [
+        "1404005050"
+      ],
+      "condition": "#new_horizons_session",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1445041']",
+      "type": "addnextsibling",
+      "unit_id": "natoncy_return_to_the_orient_after_other_mods"
+    },
+    {
+      "affected_guids": [
+        "1010291",
+        "1441202",
+        "1441203",
+        "1404005066"
+      ],
+      "condition": "#new_horizons_buildmenu",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ProductionChain/Tier1/Item[Building='1010263']",
+      "type": "addnextsibling",
+      "unit_id": "natoncy_return_to_the_orient_after_other_mods"
+    },
+    {
+      "affected_guids": [
+        "1404001300",
+        "1404001302"
+      ],
+      "condition": "#new_horizons_buildmenu",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "Values/ProductionChain/Tier1/Item[Building='1441358']",
+      "type": "addnextsibling",
+      "unit_id": "natoncy_return_to_the_orient_after_other_mods"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "possible_additions_from_prior_menu_roots": {
+    "by_mode": {
+      "ornament_regions": {},
+      "regions": {
+        "Moderate": {
+          "added": [
+            "1404005050"
+          ],
+          "categories_attached": []
+        }
+      }
+    },
+    "reason": "menu roots or category children appeared earlier in selected loader order and were later removed; retained for optional-mod hide-set coverage"
+  },
+  "provenance": {
+    "1404003215": "data/config/export/main/asset/assets_includes/buildings/harbor/assets_harbor_orient_06_trading_company.xml",
+    "1404005050": "data/config/export/main/asset/assets.xml",
+    "1404005052": "data/config/export/main/asset/assets.xml",
+    "1742004536": "data/hier0nimus/construction-menu/assets.include.xml",
+    "1999005407": "data/hier0nimus/construction-menu/assets.include.xml"
+  },
+  "regions": {
+    "Colony01": [
+      "1404003215",
+      "1500040200",
+      "1500040201",
+      "1500040202"
+    ],
+    "Mod2": [
+      "1404005052"
+    ],
+    "Moderate": [
+      "1404005050",
+      "1742004536",
+      "1999005376",
+      "1999005377",
+      "1999005378",
+      "1999005379",
+      "1999005380",
+      "1999005381",
+      "1999005382",
+      "1999005384",
+      "1999005385",
+      "1999005388",
+      "1999005407",
+      "1999005648"
+    ]
+  },
+  "relpath": "return-to-the-orient/Natoncy_orient_after_other_mods",
+  "removed_entries": {},
+  "source_name": "Return to the Orient After Other Mods",
+  "version": "0.2.1"
+}

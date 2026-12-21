@@ -1,0 +1,21 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": null,
+  "mod_id": "Intetsch_sharedproduct_lokum",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_inactive_duplicate",
+  "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit return-to-the-orient/shared_products/Intetsch_sharedproduct_lokum",
+  "regions": {},
+  "relpath": "_replaced/2026-12-16/return-to-the-orient/shared_products/Intetsch_sharedproduct_lokum",
+  "removed_entries": {},
+  "source_name": "sharedproduct_lokum (Intetsch)",
+  "version": "1.2"
+}

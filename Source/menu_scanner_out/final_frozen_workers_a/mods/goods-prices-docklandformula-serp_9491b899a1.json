@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "59bc96a04063fccc64d5616b37e83fe0e5976ead6cbd6eb8079e317ea9686e22",
+  "mod_id": "Goods_Prices_DocklandFormula_Serp",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "goods-prices-docklandformula-serp",
+  "removed_entries": {},
+  "source_name": "Goods Prices DocklandFormula (Serp)",
+  "version": "1.001"
+}

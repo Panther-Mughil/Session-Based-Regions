@@ -1,0 +1,33 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "cbd3ed828bb1276e75cca6b749f56c493beee9faafdd7270b64f11b0a36992c2",
+  "mod_id": "Spice_Charter",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "100660"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "replace",
+      "unit_id": "Spice_Charter"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "improved-charter-routes-spice-it-up",
+  "removed_entries": {},
+  "source_name": "Charter Clippers",
+  "version": "1.0.2"
+}

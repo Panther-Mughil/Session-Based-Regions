@@ -1,0 +1,21 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": null,
+  "mod_id": "shared_NatureParticipant_Serp",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_inactive_duplicate",
+  "provenance": {},
+  "reason": "Duplicate ModID is provided by active unit return-to-the-orient/shared_misc/shared_ObjectDummies_serp/shared_NatureParticipant",
+  "regions": {},
+  "relpath": "p-stronger-pirates-serp/shared_PirateExtraSpawn/shared_PirateDefeatHelpers/shared_ObjectDummies/shared_NatureParticipant",
+  "removed_entries": {},
+  "source_name": "shared_NatureParticipant",
+  "version": "1.032"
+}

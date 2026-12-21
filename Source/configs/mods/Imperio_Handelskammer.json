@@ -1,0 +1,29 @@
+{
+  "mod_id": "Imperio_Handelskammer",
+  "source_name": "Imperio Trade Union",
+  "version": "1.0.6",
+  "regions": {
+    "Africa": [
+      "2130020172"
+    ],
+    "Arctic": [
+      "2130020173"
+    ],
+    "Colony01": [
+      "2130020171"
+    ],
+    "Mod2": [
+      "2130020214"
+    ],
+    "Moderate": [
+      "2130020170"
+    ]
+  },
+  "provenance": {
+    "2130020170": "data/config/export/main/asset/assets.xml",
+    "2130020171": "data/config/export/main/asset/assets.xml",
+    "2130020172": "data/config/export/main/asset/assets.xml",
+    "2130020173": "data/config/export/main/asset/assets.xml",
+    "2130020214": "data/config/export/main/asset/assets.xml"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "f86ce12cf671d857c0107f0d3d3b9a53eb2bbe36a066bf6bc2a32f83e92acd87",
+  "mod_id": "[Gameplay] 05 Combat Overhaul City  ",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "combat-overhaul-05-city",
+  "removed_entries": {},
+  "source_name": "05 Combat Overhaul City",
+  "version": "17.2.1.7"
+}

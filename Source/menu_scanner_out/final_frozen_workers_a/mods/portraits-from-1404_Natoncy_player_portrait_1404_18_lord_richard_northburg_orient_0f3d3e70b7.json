@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "787d3e053b031426a731a9fa49070e86f9f7a3e6416c036a3596c7629915c5cd",
+  "mod_id": "natoncy_player_portrait_1404_18_lord_richard_northburg_orient",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "portraits-from-1404/Natoncy_player_portrait_1404_18_lord_richard_northburg_orient",
+  "removed_entries": {},
+  "source_name": "Player Portrait 1404: Lord Richard Northburg (Orient)",
+  "version": "1.0.0"
+}

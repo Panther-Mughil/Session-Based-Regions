@@ -1,0 +1,21 @@
+{
+  "format_version": 1,
+  "mod_id": "canary_second_session",
+  "mod_name": "Canary Second Session",
+  "name": "Canary",
+  "session": 2001229000,
+  "host": "new_world",
+  "about": "Offline canary fixture: a second real-shaped session in Colony01. It lives under tests/fixtures/, is never merged into the shipped build, and proves that a good Enclave file emits alongside Land of Harvests and that a bad one fails only itself.",
+  "tiers": {},
+  "tabs": [
+    { "guid": 2001229010, "unlock": "start" }
+  ],
+  "menu": [
+    { "guid": 2001229011, "unlock": "start" },
+    { "guid": 2001229012, "unlock": "start" }
+  ],
+  "other": [
+    { "guid": 2001229020, "unlock": "entry" },
+    { "guid": 2001229021, "unlock": "entry" }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "mod_id": "JungleExpeditionOrnaments",
+  "source_name": "Jungle Expedition Ornaments",
+  "version": "1.1.1",
+  "regions": {
+    "Africa": [
+      "1500113501",
+      "1500113504",
+      "1500113505",
+      "1500113506",
+      "1500113507",
+      "1500113508",
+      "1500113509",
+      "1500113510",
+      "1500113511",
+      "1500113512",
+      "1500113513",
+      "1500113514",
+      "1500113515",
+      "1500113528",
+      "1500113530",
+      "1500113531",
+      "1500113532"
+    ]
+  },
+  "provenance": {
+    "1500113501": "data/config/export/main/asset/assets.xml",
+    "1500113504": "data/config/export/main/asset/assets.xml",
+    "1500113505": "data/config/export/main/asset/assets.xml",
+    "1500113506": "data/config/export/main/asset/assets.xml",
+    "1500113507": "data/config/export/main/asset/assets.xml",
+    "1500113508": "data/config/export/main/asset/assets.xml",
+    "1500113509": "data/config/export/main/asset/assets.xml",
+    "1500113510": "data/config/export/main/asset/assets.xml",
+    "1500113511": "data/config/export/main/asset/assets.xml",
+    "1500113512": "data/config/export/main/asset/assets.xml",
+    "1500113513": "data/config/export/main/asset/assets.xml",
+    "1500113514": "data/config/export/main/asset/assets.xml",
+    "1500113515": "data/config/export/main/asset/assets.xml",
+    "1500113528": "data/config/export/main/asset/assets.xml",
+    "1500113530": "data/config/export/main/asset/assets.xml",
+    "1500113531": "data/config/export/main/asset/assets.xml",
+    "1500113532": "data/config/export/main/asset/assets.xml"
+  }
+}

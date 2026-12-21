@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "b28ea0700b7a64271f2202ff6c4a377e1b132eb10257fdaf04109d179cdef608",
+  "mod_id": "ame_twinarc_8973e986",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "twin-arc-map",
+  "removed_entries": {},
+  "source_name": "TwinArc",
+  "version": "1"
+}

@@ -1,0 +1,191 @@
+{
+  "category_paths": {
+    "Moderate:2031004106": [
+      [
+        "25000192"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Moderate": {
+        "added": [
+          "2031004106"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [],
+  "content_hash": "daf14e6f35f66b4eb04a4e3fc95ea4ca9d77f00fe73b0f45eab148984858eb04",
+  "mod_id": "Maug_Mod_1800_Plastik_glasses_1.0",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "2031004100"
+      ],
+      "asset_collection_projection": true,
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Assets[Asset/Values/Standard/GUID='1010226']",
+      "selector_anchor_guids": [
+        "1010226"
+      ],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "Maug_Mod_1800_Plastik_glasses_1.0"
+    },
+    {
+      "affected_guids": [
+        "2031004102",
+        "2031004104"
+      ],
+      "asset_collection_projection": true,
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Assets[Asset/Values/Standard/GUID='100780']",
+      "selector_anchor_guids": [
+        "100780"
+      ],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "Maug_Mod_1800_Plastik_glasses_1.0"
+    },
+    {
+      "affected_guids": [
+        "101250",
+        "2031004102",
+        "2031004104",
+        "2031004111",
+        "2031004113",
+        "2031004115",
+        "2031004117",
+        "2031004119",
+        "2031004121",
+        "2031004123",
+        "2031004125",
+        "2031004127",
+        "2031004129",
+        "2031004131"
+      ],
+      "asset_collection_projection": true,
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Assets[Asset/Values/Standard/GUID='191752']",
+      "selector_anchor_guids": [
+        "191752"
+      ],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "Maug_Mod_1800_Plastik_glasses_1.0"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/RewardPool/ItemsPool",
+      "type": "add",
+      "unit_id": "Maug_Mod_1800_Plastik_glasses_1.0"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/RewardPool/ItemsPool",
+      "type": "add",
+      "unit_id": "Maug_Mod_1800_Plastik_glasses_1.0"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/RewardPool/ItemsPool",
+      "type": "add",
+      "unit_id": "Maug_Mod_1800_Plastik_glasses_1.0"
+    },
+    {
+      "affected_guids": [
+        "2031004109",
+        "2031004110"
+      ],
+      "asset_collection_projection": true,
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Assets[Asset/Values/Standard/GUID='130216']",
+      "selector_anchor_guids": [
+        "130216"
+      ],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "Maug_Mod_1800_Plastik_glasses_1.0"
+    },
+    {
+      "affected_guids": [
+        "100783",
+        "100784",
+        "101331",
+        "1010136",
+        "2031004102",
+        "2031004104",
+        "2031004106"
+      ],
+      "asset_collection_projection": true,
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Assets[Asset/Values/Standard/GUID='501637']",
+      "selector_anchor_guids": [
+        "501637"
+      ],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "Maug_Mod_1800_Plastik_glasses_1.0"
+    },
+    {
+      "affected_guids": [
+        "2031004106"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList",
+      "type": "add",
+      "unit_id": "Maug_Mod_1800_Plastik_glasses_1.0"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "2031004106": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Moderate": [
+      "2031004106"
+    ]
+  },
+  "relpath": "maug-komplett/ALLE/Maug_Mod_1800_Plastik_glasses_1.0/mods/Maug_Mod_1800_Plastik_glasses_1.0",
+  "removed_entries": {},
+  "source_name": "Maug_Mod_1800_Plastik_glasses_1.0",
+  "version": "0"
+}

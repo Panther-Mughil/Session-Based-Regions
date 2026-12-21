@@ -1,0 +1,912 @@
+{
+  "category_paths": {
+    "Colony01:1500302274": [
+      [
+        "25000193",
+        "1999003233"
+      ]
+    ],
+    "Moderate:1500302272": [
+      [
+        "25000189",
+        "1999003232"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Colony01": {
+        "added": [
+          "1500302274"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [],
+        "removed": []
+      },
+      "Moderate": {
+        "added": [
+          "1500302272"
+        ],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [
+          {
+            "guid": "100519",
+            "parents_added": [
+              "500952"
+            ],
+            "parents_removed": [
+              "500953"
+            ]
+          }
+        ],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [],
+      "condition": "@1500302855 !#disable_item_changes_kurila @86/AgricultureWorks //RewardPool/ItemsPool/Item[ItemLink='192299']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//RewardPool/ItemsPool/Item[ItemLink='192299']",
+      "type": "remove",
+      "unit_id": "mod_adjustments_production_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500303209"
+      ],
+      "condition": "@1500302855 !#disable_item_changes_kurila @86/AgricultureWorks",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "mod_adjustments_production_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500302855 !#disable_item_changes_kurila @86/AgricultureWorks @193669/FactoryUpgrade/ProductivityUpgrade",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "mod_adjustments_production_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "190777",
+        "1500303208"
+      ],
+      "condition": "@1500302855 !#disable_item_changes_kurila @86/AgricultureWorks #Taludas_ZooMuseumBotanicalGardenInEnbesa",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "mod_adjustments_production_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "190777",
+        "1500301020"
+      ],
+      "condition": "@1500302855 !#disable_item_changes_kurila @86/AgricultureWorks #Taludas_ZooMuseumBotanicalGardenInEnbesa #enbesa_fur_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "mod_adjustments_production_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500302855 !#disable_item_changes_kurila @86/AgricultureWorks #Taludas_ZooMuseumBotanicalGardenInEnbesa #enbesa_fur_kurila #enbesa_honey_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "mod_adjustments_production_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "190777",
+        "1500303219"
+      ],
+      "condition": "@1500302855 !#disable_item_changes_kurila @86/AgricultureWorks #new_horizons_cultural",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "mod_adjustments_production_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500302514 @2100118200",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "mod_adjustments_production_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500302514 !#disable_item_changes_kurila @86/ChocolateWorks #RickyTaludas_OWHacienda",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/FactoryBase/FactoryInputs/Item[Product='114370']/Product",
+      "type": "replace",
+      "unit_id": "mod_adjustments_production_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500302514 !#disable_item_changes_kurila @86/ChocolateWorks #RickyTaludas_OWHacienda",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item/ForceIcon",
+      "type": "remove",
+      "unit_id": "mod_adjustments_production_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302138"
+      ],
+      "condition": "@1500302149 //ProductionChain//Item[Building='1500010126']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "//ProductionChain//Item[Building='1500010126']/Building",
+      "type": "merge",
+      "unit_id": "mod_adjustments_production_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "112689",
+        "1500302092",
+        "1500302093"
+      ],
+      "condition": "@1500302149 !#disable_item_changes_kurila @86/ClothWorks #Taludas_ArcticZoo !@117422/ItemCrafter/CraftableItemsInRegion/Arctic/CraftableItems/Item[Item='1500302093']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "mod_adjustments_production_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500301080 //Item[Product='6600']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "//Item[Product='6600']/Product",
+      "type": "replace",
+      "unit_id": "mod_adjustments_production_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500301195"
+      ],
+      "condition": "@1500301080 !#disable_item_changes_kurila @86/DrinkProduction1 @1500301195 //ItemEffect/EffectTargets/Item[GUID='6594']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//ItemEffect/EffectTargets/Item[GUID='6594']",
+      "type": "replace",
+      "unit_id": "mod_adjustments_production_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500302322 #Taludas_sharedproduct_limestone @1999002393",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "mod_adjustments_production_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500302210 #Cattle Needs to be butchered",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "mod_adjustments_production_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500302210 #Cattle Needs to be butchered",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "mod_adjustments_production_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500303195 !#disable_item_changes_kurila @86/MaritimeWorks",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "//RewardPool/ItemsPool/Item[ItemLink='191886']",
+      "type": "remove",
+      "unit_id": "mod_adjustments_production_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500303195 !#disable_item_changes_kurila @86/MaritimeWorks",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "//RewardPool/ItemsPool/Item[ItemLink='191885']",
+      "type": "remove",
+      "unit_id": "mod_adjustments_production_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500303195 !#disable_item_changes_kurila @86/MaritimeWorks",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "//RewardPool/ItemsPool/Item[ItemLink='191884']",
+      "type": "remove",
+      "unit_id": "mod_adjustments_production_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500303195 !#disable_item_changes_kurila @86/MaritimeWorks",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//RewardPool/ItemsPool/Item[ItemLink='191883']",
+      "type": "remove",
+      "unit_id": "mod_adjustments_production_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500301970 !#disable_item_changes_kurila @86/MiningWorks",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "mod_adjustments_production_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500301970 !#disable_item_changes_kurila @86/MiningWorks @2100115701",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "mod_adjustments_production_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500301970 !#disable_item_changes_kurila @86/MiningWorks #jakob_new_world_cities",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "mod_adjustments_production_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500301970 !#disable_item_changes_kurila @86/MiningWorks #jakob_new_world_cities",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "mod_adjustments_production_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500302264",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 6,
+      "path": "//Values/Standard[IconFilename='data/ui/2kimages/main/3dicons/icon_working_cloth.png']/IconFilename",
+      "type": "replace",
+      "unit_id": "mod_adjustments_production_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302272"
+      ],
+      "condition": "@1500302264 #Taludas_VanillaRiverSlotBuildingsOW",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1999003206']",
+      "type": "addprevsibling",
+      "unit_id": "mod_adjustments_production_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302274"
+      ],
+      "condition": "@1500302264 #Taludas_VanillaRiverSlotBuildingsNW",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1999003201']",
+      "type": "addnextsibling",
+      "unit_id": "mod_adjustments_production_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500302264 #cattle_integration_kurila @1500302198",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "mod_adjustments_production_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500302264 #cattle_integration_kurila @1500302198 !Values/FactoryUpgrade/AdditionalOutput/Item[Product='1500301152']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/FactoryUpgrade/AdditionalOutput",
+      "type": "add",
+      "unit_id": "mod_adjustments_production_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "135085",
+        "1010560",
+        "1999005230"
+      ],
+      "condition": "@86/ChemicalWorks @1999005347",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ProductionChain/Tier1/Item[Building='1999005345']/Tier2",
+      "type": "replace",
+      "unit_id": "mod_adjustments_production_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#shared_herb_garden_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "mod_adjustments_production_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#shared_herb_garden_kurila #ow-herbs-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "mod_adjustments_production_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302201"
+      ],
+      "condition": "#shared_herb_garden_kurila #ow-herbs-jakob //ProductionChain//Item[Building='1500010848']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "//ProductionChain//Item[Building='1500010848']/Building",
+      "type": "merge",
+      "unit_id": "mod_adjustments_production_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "100519"
+      ],
+      "condition": "/Values/ConstructionCategory/BuildingList/Item[Building='1010519']",
+      "conditional": true,
+      "conservative_removed_anchor": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010519']",
+      "reason": "selector matched a prior menu state but its anchor or parent path was removed; retained as a hide-set superset",
+      "type": "addnextsibling",
+      "unit_id": "mod_adjustments_production_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "100519"
+      ],
+      "condition": "!/Values/ConstructionCategory/BuildingList/Item[Building='1010519']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='100586']",
+      "type": "addnextsibling",
+      "unit_id": "mod_adjustments_production_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500011473",
+        "1500011474"
+      ],
+      "condition": "#ow-flax-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "mod_adjustments_production_works_kurila"
+    }
+  ],
+  "content_hash": "3827b0d080acdf37004dc74d1f28b0b55ab5291352eb3f368f52ab3fe5aaac25",
+  "mod_id": "mod_adjustments_production_works_kurila",
+  "moved_entries": {
+    "Moderate": [
+      {
+        "guid": "100519",
+        "parents_added": [
+          "500952"
+        ],
+        "parents_removed": [
+          "500953"
+        ]
+      }
+    ]
+  },
+  "operations": [
+    {
+      "affected_guids": [],
+      "condition": "@1500302855 !#disable_item_changes_kurila @86/AgricultureWorks //RewardPool/ItemsPool/Item[ItemLink='192299']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//RewardPool/ItemsPool/Item[ItemLink='192299']",
+      "type": "remove",
+      "unit_id": "mod_adjustments_production_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500303209"
+      ],
+      "condition": "@1500302855 !#disable_item_changes_kurila @86/AgricultureWorks",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "mod_adjustments_production_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500302855 !#disable_item_changes_kurila @86/AgricultureWorks @193669/FactoryUpgrade/ProductivityUpgrade",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "mod_adjustments_production_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "190777",
+        "1500303208"
+      ],
+      "condition": "@1500302855 !#disable_item_changes_kurila @86/AgricultureWorks #Taludas_ZooMuseumBotanicalGardenInEnbesa",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "mod_adjustments_production_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "190777",
+        "1500301020"
+      ],
+      "condition": "@1500302855 !#disable_item_changes_kurila @86/AgricultureWorks #Taludas_ZooMuseumBotanicalGardenInEnbesa #enbesa_fur_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "mod_adjustments_production_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500302855 !#disable_item_changes_kurila @86/AgricultureWorks #Taludas_ZooMuseumBotanicalGardenInEnbesa #enbesa_fur_kurila #enbesa_honey_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "mod_adjustments_production_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "190777",
+        "1500303219"
+      ],
+      "condition": "@1500302855 !#disable_item_changes_kurila @86/AgricultureWorks #new_horizons_cultural",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "mod_adjustments_production_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500302514 @2100118200",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "mod_adjustments_production_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500302514 !#disable_item_changes_kurila @86/ChocolateWorks #RickyTaludas_OWHacienda",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/FactoryBase/FactoryInputs/Item[Product='114370']/Product",
+      "type": "replace",
+      "unit_id": "mod_adjustments_production_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500302514 !#disable_item_changes_kurila @86/ChocolateWorks #RickyTaludas_OWHacienda",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item/ForceIcon",
+      "type": "remove",
+      "unit_id": "mod_adjustments_production_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302138"
+      ],
+      "condition": "@1500302149 //ProductionChain//Item[Building='1500010126']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "//ProductionChain//Item[Building='1500010126']/Building",
+      "type": "merge",
+      "unit_id": "mod_adjustments_production_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "112689",
+        "1500302092",
+        "1500302093"
+      ],
+      "condition": "@1500302149 !#disable_item_changes_kurila @86/ClothWorks #Taludas_ArcticZoo !@117422/ItemCrafter/CraftableItemsInRegion/Arctic/CraftableItems/Item[Item='1500302093']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "mod_adjustments_production_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500301080 //Item[Product='6600']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "//Item[Product='6600']/Product",
+      "type": "replace",
+      "unit_id": "mod_adjustments_production_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500301195"
+      ],
+      "condition": "@1500301080 !#disable_item_changes_kurila @86/DrinkProduction1 @1500301195 //ItemEffect/EffectTargets/Item[GUID='6594']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//ItemEffect/EffectTargets/Item[GUID='6594']",
+      "type": "replace",
+      "unit_id": "mod_adjustments_production_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500302322 #Taludas_sharedproduct_limestone @1999002393",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "mod_adjustments_production_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500302210 #Cattle Needs to be butchered",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "mod_adjustments_production_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500302210 #Cattle Needs to be butchered",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "mod_adjustments_production_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500303195 !#disable_item_changes_kurila @86/MaritimeWorks",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "//RewardPool/ItemsPool/Item[ItemLink='191886']",
+      "type": "remove",
+      "unit_id": "mod_adjustments_production_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500303195 !#disable_item_changes_kurila @86/MaritimeWorks",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "//RewardPool/ItemsPool/Item[ItemLink='191885']",
+      "type": "remove",
+      "unit_id": "mod_adjustments_production_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500303195 !#disable_item_changes_kurila @86/MaritimeWorks",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "//RewardPool/ItemsPool/Item[ItemLink='191884']",
+      "type": "remove",
+      "unit_id": "mod_adjustments_production_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500303195 !#disable_item_changes_kurila @86/MaritimeWorks",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//RewardPool/ItemsPool/Item[ItemLink='191883']",
+      "type": "remove",
+      "unit_id": "mod_adjustments_production_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500301970 !#disable_item_changes_kurila @86/MiningWorks",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "mod_adjustments_production_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500301970 !#disable_item_changes_kurila @86/MiningWorks @2100115701",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "mod_adjustments_production_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500301970 !#disable_item_changes_kurila @86/MiningWorks #jakob_new_world_cities",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "mod_adjustments_production_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500301970 !#disable_item_changes_kurila @86/MiningWorks #jakob_new_world_cities",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "mod_adjustments_production_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500302264",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 6,
+      "path": "//Values/Standard[IconFilename='data/ui/2kimages/main/3dicons/icon_working_cloth.png']/IconFilename",
+      "type": "replace",
+      "unit_id": "mod_adjustments_production_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302272"
+      ],
+      "condition": "@1500302264 #Taludas_VanillaRiverSlotBuildingsOW",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1999003206']",
+      "type": "addprevsibling",
+      "unit_id": "mod_adjustments_production_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302274"
+      ],
+      "condition": "@1500302264 #Taludas_VanillaRiverSlotBuildingsNW",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1999003201']",
+      "type": "addnextsibling",
+      "unit_id": "mod_adjustments_production_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500302264 #cattle_integration_kurila @1500302198",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "mod_adjustments_production_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "@1500302264 #cattle_integration_kurila @1500302198 !Values/FactoryUpgrade/AdditionalOutput/Item[Product='1500301152']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/FactoryUpgrade/AdditionalOutput",
+      "type": "add",
+      "unit_id": "mod_adjustments_production_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "135085",
+        "1010560",
+        "1999005230"
+      ],
+      "condition": "@86/ChemicalWorks @1999005347",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ProductionChain/Tier1/Item[Building='1999005345']/Tier2",
+      "type": "replace",
+      "unit_id": "mod_adjustments_production_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#shared_herb_garden_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "mod_adjustments_production_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "#shared_herb_garden_kurila #ow-herbs-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "mod_adjustments_production_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500302201"
+      ],
+      "condition": "#shared_herb_garden_kurila #ow-herbs-jakob //ProductionChain//Item[Building='1500010848']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "//ProductionChain//Item[Building='1500010848']/Building",
+      "type": "merge",
+      "unit_id": "mod_adjustments_production_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='100519']",
+      "type": "remove",
+      "unit_id": "mod_adjustments_production_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "100519"
+      ],
+      "condition": "/Values/ConstructionCategory/BuildingList/Item[Building='1010519']",
+      "conditional": true,
+      "conservative_removed_anchor": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010519']",
+      "reason": "selector matched a prior menu state but its anchor or parent path was removed; retained as a hide-set superset",
+      "type": "addnextsibling",
+      "unit_id": "mod_adjustments_production_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "100519"
+      ],
+      "condition": "!/Values/ConstructionCategory/BuildingList/Item[Building='1010519']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='100586']",
+      "type": "addnextsibling",
+      "unit_id": "mod_adjustments_production_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500011473",
+        "1500011474"
+      ],
+      "condition": "#ow-flax-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "mod_adjustments_production_works_kurila"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "1500302272": "data/config/export/main/asset/assets.xml",
+    "1500302274": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Colony01": [
+      "1500302274"
+    ],
+    "Moderate": [
+      "1500302272"
+    ]
+  },
+  "relpath": "production-works-kurila/mod_adjustments_production_works_kurila",
+  "removed_entries": {},
+  "source_name": "Mod Adjustment (Kurila)",
+  "version": "2.2.1"
+}

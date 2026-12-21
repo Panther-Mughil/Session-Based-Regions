@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "dfca5a933fb46de41beb11a6031de9faf5d686e4f496e5d09eae0b76cd03c879",
+  "mod_id": "Trade_More_N993",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "more-trade-items",
+  "removed_entries": {},
+  "source_name": "More Trade Items",
+  "version": "1.0.1"
+}

@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "d9828778faf7341330d0be6c7307dfe5d3c863fdc9d055f0c0b060a0d2aeb678",
+  "mod_id": "Peaceful_Pirates_Serp",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "p-peaceful-pirates-serp",
+  "removed_entries": {},
+  "source_name": "P Peaceful Pirates (Serp)",
+  "version": "1.001"
+}

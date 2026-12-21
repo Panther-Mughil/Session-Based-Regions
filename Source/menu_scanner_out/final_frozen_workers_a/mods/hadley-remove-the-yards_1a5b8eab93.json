@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "d80be07e014cf681e3cce6943de0871451ca4f078fa0ffbee8b20ef163849ebe",
+  "mod_id": "[Hadley] Remove the Yards",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "hadley-remove-the-yards",
+  "removed_entries": {},
+  "source_name": "hadley-remove-the-yards",
+  "version": "25.0.0.0"
+}

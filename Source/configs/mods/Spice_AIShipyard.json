@@ -1,0 +1,15 @@
+{
+  "mod_id": "Spice_AIShipyard",
+  "source_name": "AI Shipyard",
+  "version": "1.5.3",
+  "regions": {
+    "Moderate": [
+      "930075",
+      "930100"
+    ]
+  },
+  "provenance": {
+    "930075": "data/config/export/main/asset/assets.xml",
+    "930100": "data/config/export/main/asset/assets.xml"
+  }
+}

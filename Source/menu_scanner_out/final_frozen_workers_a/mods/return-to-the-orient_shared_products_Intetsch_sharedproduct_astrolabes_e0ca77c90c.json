@@ -1,0 +1,46 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [
+        "1404009902"
+      ],
+      "condition": "!//FactoryBase[FactoryOutputs/Item/Product='1404005131']/IsMainFactory[text()='1']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Intetsch_sharedproduct_astrolabes"
+    }
+  ],
+  "content_hash": "c421a814c2a834c75112c7c909cf9a7351d168fb2caeb536d4d808d24fdaf105",
+  "mod_id": "Intetsch_sharedproduct_astrolabes",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1404009902"
+      ],
+      "condition": "!//FactoryBase[FactoryOutputs/Item/Product='1404005131']/IsMainFactory[text()='1']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Intetsch_sharedproduct_astrolabes"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "return-to-the-orient/shared_products/Intetsch_sharedproduct_astrolabes",
+  "removed_entries": {},
+  "source_name": "sharedproduct_astrolabes (Intetsch)",
+  "version": "1.0"
+}

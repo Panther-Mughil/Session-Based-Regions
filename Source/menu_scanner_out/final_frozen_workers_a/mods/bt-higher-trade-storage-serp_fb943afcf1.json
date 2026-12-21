@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "d5438eedb0a4a13451aff08011cdecbb4e1c79d1288755ee702f5826cf721752",
+  "mod_id": "HigherTradeStorage_Serp",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "bt-higher-trade-storage-serp",
+  "removed_entries": {},
+  "source_name": "BT Higher Trade Storage (Serp)",
+  "version": "1.011"
+}

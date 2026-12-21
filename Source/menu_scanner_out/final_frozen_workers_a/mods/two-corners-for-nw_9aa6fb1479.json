@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "95b54addd85dae500d645e4a372810e5ed31a2d5c4ec133686bc2c556176b796",
+  "mod_id": "[Map] TwoCorner NW",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "two-corners-for-nw",
+  "removed_entries": {},
+  "source_name": "Two Corner NW",
+  "version": "1.0.1"
+}

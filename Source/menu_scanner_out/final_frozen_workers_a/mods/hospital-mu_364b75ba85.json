@@ -1,0 +1,673 @@
+{
+  "category_paths": {
+    "Africa:1337500018": [
+      [
+        "114554",
+        "1337500020"
+      ]
+    ],
+    "Africa:1337500019": [
+      [
+        "114554",
+        "1337500020"
+      ]
+    ],
+    "Africa:1337500020": [],
+    "Colony01:1337500015": [],
+    "Colony01:1337500018": [
+      [
+        "25000194",
+        "1337500015"
+      ]
+    ],
+    "Colony01:1337500019": [
+      [
+        "25000194",
+        "1337500015"
+      ]
+    ],
+    "Colony01:1337504402": [
+      [
+        "25000194",
+        "1337504397"
+      ]
+    ],
+    "Colony01:1337504404": [
+      [
+        "25000194",
+        "1337504397"
+      ]
+    ],
+    "Mod2:1337500018": [
+      [
+        "1445603",
+        "1337507001"
+      ]
+    ],
+    "Mod2:1337500019": [
+      [
+        "1445603",
+        "1337507001"
+      ]
+    ],
+    "Mod2:1337507001": [],
+    "Moderate:1337500014": [],
+    "Moderate:1337500018": [
+      [
+        "25000191",
+        "1337500014"
+      ]
+    ],
+    "Moderate:1337500019": [
+      [
+        "25000191",
+        "1337500014"
+      ]
+    ],
+    "Moderate:1337504401": [
+      [
+        "25000191",
+        "1337504396"
+      ]
+    ],
+    "Moderate:1337504403": [
+      [
+        "25000191",
+        "1337504396"
+      ]
+    ]
+  },
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Africa": {
+        "added": [
+          "1337500018",
+          "1337500019"
+        ],
+        "categories_attached": [
+          "1337500020"
+        ],
+        "categories_detached": [],
+        "moved": [
+          {
+            "guid": "117668",
+            "parents_added": [
+              "1337500020"
+            ],
+            "parents_removed": [
+              "114554",
+              "119012"
+            ]
+          }
+        ],
+        "removed": []
+      },
+      "Colony01": {
+        "added": [
+          "1337500018",
+          "1337500019",
+          "1337504402",
+          "1337504404"
+        ],
+        "categories_attached": [
+          "1337500015"
+        ],
+        "categories_detached": [],
+        "moved": [
+          {
+            "guid": "101276",
+            "parents_added": [
+              "1337500015"
+            ],
+            "parents_removed": [
+              "500137",
+              "25000194"
+            ]
+          },
+          {
+            "guid": "8855055",
+            "parents_added": [
+              "1337504397"
+            ],
+            "parents_removed": []
+          }
+        ],
+        "removed": []
+      },
+      "Mod2": {
+        "added": [
+          "1337500018",
+          "1337500019"
+        ],
+        "categories_attached": [
+          "1337507001"
+        ],
+        "categories_detached": [],
+        "moved": [
+          {
+            "guid": "1442523",
+            "parents_added": [
+              "1337507001"
+            ],
+            "parents_removed": [
+              "1445603",
+              "1445608"
+            ]
+          }
+        ],
+        "removed": []
+      },
+      "Moderate": {
+        "added": [
+          "1337500018",
+          "1337500019",
+          "1337504401",
+          "1337504403"
+        ],
+        "categories_attached": [
+          "1337500014"
+        ],
+        "categories_detached": [],
+        "moved": [
+          {
+            "guid": "1010464",
+            "parents_added": [
+              "1337500014"
+            ],
+            "parents_removed": [
+              "500092",
+              "25000191"
+            ]
+          },
+          {
+            "guid": "8855054",
+            "parents_added": [
+              "1337504396"
+            ],
+            "parents_removed": []
+          }
+        ],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [
+        "1337507001"
+      ],
+      "condition": "~/Values/ConstructionCategory/BuildingList/Item[Building='1442523']",
+      "conditional": true,
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1442523']",
+      "type": "replace",
+      "unit_id": "Hospital_MU"
+    },
+    {
+      "affected_guids": [
+        "1337507001"
+      ],
+      "condition": "~/Values/ConstructionCategory/BuildingList/Item[Building='1442523']",
+      "conditional": true,
+      "conservative_removed_anchor": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1442523']",
+      "reason": "selector matched a prior menu state but its anchor or parent path was removed; retained as a hide-set superset",
+      "type": "replace",
+      "unit_id": "Hospital_MU"
+    }
+  ],
+  "content_hash": "baa0b5add9ac2f71f4024da91f77ed3065becaba9af3ea4bee15bb10b94bca35",
+  "mod_id": "Hospital_MU",
+  "moved_entries": {
+    "Africa": [
+      {
+        "guid": "117668",
+        "parents_added": [
+          "1337500020"
+        ],
+        "parents_removed": [
+          "114554",
+          "119012"
+        ]
+      }
+    ],
+    "Colony01": [
+      {
+        "guid": "101276",
+        "parents_added": [
+          "1337500015"
+        ],
+        "parents_removed": [
+          "500137",
+          "25000194"
+        ]
+      },
+      {
+        "guid": "8855055",
+        "parents_added": [
+          "1337504397"
+        ],
+        "parents_removed": []
+      }
+    ],
+    "Mod2": [
+      {
+        "guid": "1442523",
+        "parents_added": [
+          "1337507001"
+        ],
+        "parents_removed": [
+          "1445603",
+          "1445608"
+        ]
+      }
+    ],
+    "Moderate": [
+      {
+        "guid": "1010464",
+        "parents_added": [
+          "1337500014"
+        ],
+        "parents_removed": [
+          "500092",
+          "25000191"
+        ]
+      },
+      {
+        "guid": "8855054",
+        "parents_added": [
+          "1337504396"
+        ],
+        "parents_removed": []
+      }
+    ]
+  },
+  "operations": [
+    {
+      "affected_guids": [
+        "1337504405"
+      ],
+      "asset_collection_projection": true,
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "//Assets[Asset/Values/Standard/GUID='130219']",
+      "selector_anchor_guids": [
+        "130219"
+      ],
+      "selector_unresolved": false,
+      "type": "add",
+      "unit_id": "Hospital_MU"
+    },
+    {
+      "affected_guids": [
+        "1010464",
+        "1337500014",
+        "1337500018",
+        "1337500019"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Hospital_MU"
+    },
+    {
+      "affected_guids": [
+        "101276",
+        "1337500015",
+        "1337500018",
+        "1337500019"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Hospital_MU"
+    },
+    {
+      "affected_guids": [
+        "117668",
+        "1337500018",
+        "1337500019",
+        "1337500020"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Hospital_MU"
+    },
+    {
+      "affected_guids": [
+        "1442523",
+        "1337500018",
+        "1337500019",
+        "1337507001"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Hospital_MU"
+    },
+    {
+      "affected_guids": [
+        "1337500014"
+      ],
+      "condition": null,
+      "conditional": false,
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010464']",
+      "type": "replace",
+      "unit_id": "Hospital_MU"
+    },
+    {
+      "affected_guids": [
+        "1337500014"
+      ],
+      "condition": null,
+      "conditional": false,
+      "conservative_removed_anchor": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1010464']",
+      "reason": "selector matched a prior menu state but its anchor or parent path was removed; retained as a hide-set superset",
+      "type": "replace",
+      "unit_id": "Hospital_MU"
+    },
+    {
+      "affected_guids": [
+        "1337500015"
+      ],
+      "condition": null,
+      "conditional": false,
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='101276']",
+      "type": "replace",
+      "unit_id": "Hospital_MU"
+    },
+    {
+      "affected_guids": [
+        "1337500015"
+      ],
+      "condition": null,
+      "conditional": false,
+      "conservative_removed_anchor": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='101276']",
+      "reason": "selector matched a prior menu state but its anchor or parent path was removed; retained as a hide-set superset",
+      "type": "replace",
+      "unit_id": "Hospital_MU"
+    },
+    {
+      "affected_guids": [
+        "1337500020"
+      ],
+      "condition": null,
+      "conditional": false,
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='117668']",
+      "type": "replace",
+      "unit_id": "Hospital_MU"
+    },
+    {
+      "affected_guids": [
+        "1337500020"
+      ],
+      "condition": null,
+      "conditional": false,
+      "conservative_removed_anchor": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='117668']",
+      "reason": "selector matched a prior menu state but its anchor or parent path was removed; retained as a hide-set superset",
+      "type": "replace",
+      "unit_id": "Hospital_MU"
+    },
+    {
+      "affected_guids": [
+        "1337507001"
+      ],
+      "condition": "~/Values/ConstructionCategory/BuildingList/Item[Building='1442523']",
+      "conditional": true,
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1442523']",
+      "type": "replace",
+      "unit_id": "Hospital_MU"
+    },
+    {
+      "affected_guids": [
+        "1337507001"
+      ],
+      "condition": "~/Values/ConstructionCategory/BuildingList/Item[Building='1442523']",
+      "conditional": true,
+      "conservative_removed_anchor": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='1442523']",
+      "reason": "selector matched a prior menu state but its anchor or parent path was removed; retained as a hide-set superset",
+      "type": "replace",
+      "unit_id": "Hospital_MU"
+    },
+    {
+      "affected_guids": [
+        "8855054",
+        "1337504401",
+        "1337504403"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[last()]",
+      "type": "addnextsibling",
+      "unit_id": "Hospital_MU"
+    },
+    {
+      "affected_guids": [
+        "8855055",
+        "1337504402",
+        "1337504404"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[last()]",
+      "type": "addnextsibling",
+      "unit_id": "Hospital_MU"
+    },
+    {
+      "affected_guids": [
+        "1337500016"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Hospital_MU"
+    },
+    {
+      "affected_guids": [
+        "1337500029"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Hospital_MU"
+    },
+    {
+      "affected_guids": [
+        "1337500028"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Hospital_MU"
+    },
+    {
+      "affected_guids": [
+        "1337500017"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Hospital_MU"
+    },
+    {
+      "affected_guids": [
+        "1337500018"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Hospital_MU"
+    },
+    {
+      "affected_guids": [
+        "1337504401"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Hospital_MU"
+    },
+    {
+      "affected_guids": [
+        "1337504402"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Hospital_MU"
+    },
+    {
+      "affected_guids": [
+        "1337500019"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Hospital_MU"
+    },
+    {
+      "affected_guids": [
+        "1337504403"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Hospital_MU"
+    },
+    {
+      "affected_guids": [
+        "1337504404"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": ".",
+      "type": "addnextsibling",
+      "unit_id": "Hospital_MU"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/hospital_big_tweaks.imya.include.xml",
+      "matches": 3,
+      "path": "/Values/IncidentInfluencer/Influence/Illness/Distance",
+      "type": "replace",
+      "unit_id": "Hospital_MU"
+    },
+    {
+      "affected_guids": [],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/hospital_small_tweaks.imya.include.xml",
+      "matches": 3,
+      "path": "/Values/IncidentInfluencer/Influence/Illness/Distance",
+      "type": "replace",
+      "unit_id": "Hospital_MU"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {
+    "1337504401": "data/config/export/main/asset/assets.xml",
+    "1337504402": "data/config/export/main/asset/assets.xml",
+    "1337504403": "data/config/export/main/asset/assets.xml",
+    "1337504404": "data/config/export/main/asset/assets.xml"
+  },
+  "regions": {
+    "Africa": [
+      "1337500018",
+      "1337500019",
+      "1337500020"
+    ],
+    "Colony01": [
+      "1337500015",
+      "1337500018",
+      "1337500019",
+      "1337504402",
+      "1337504404"
+    ],
+    "Mod2": [
+      "1337500018",
+      "1337500019",
+      "1337507001"
+    ],
+    "Moderate": [
+      "1337500014",
+      "1337500018",
+      "1337500019",
+      "1337504401",
+      "1337504403"
+    ]
+  },
+  "relpath": "hospital-mu",
+  "removed_entries": {},
+  "source_name": "Hospital_MU",
+  "version": "1.4"
+}

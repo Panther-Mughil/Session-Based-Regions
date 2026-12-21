@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "85454710a364eddccbb3bc8e785de0726696f61d06423eb2158ef01ac81b90f3",
+  "mod_id": "CopyPoolsIETPPirateShips_Serp",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "beta-diplomacy-and-sabotage-serp/subs/shared_CopyPools_IETP_PS",
+  "removed_entries": {},
+  "source_name": "Copy Pools IETP PirateShips",
+  "version": "1.001"
+}

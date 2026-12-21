@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "57216d1263fd2b141417c1b3f33e1646d641df644550ed9c3dd5006e4cf8fe13",
+  "mod_id": "NewHorizons",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "new-horizons",
+  "removed_entries": {},
+  "source_name": "New Horizons",
+  "version": "1.0.0"
+}

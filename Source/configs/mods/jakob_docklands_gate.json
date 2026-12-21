@@ -1,0 +1,13 @@
+{
+  "mod_id": "jakob_docklands_gate",
+  "source_name": "Docklands Gate (Jakob)",
+  "version": "1.2.14",
+  "regions": {
+    "Moderate": [
+      "1500010079"
+    ]
+  },
+  "provenance": {
+    "1500010079": "data/config/export/main/asset/assets.xml"
+  }
+}

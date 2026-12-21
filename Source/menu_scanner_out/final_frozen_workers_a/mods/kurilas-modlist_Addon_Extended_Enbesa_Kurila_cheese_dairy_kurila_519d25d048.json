@@ -1,0 +1,73 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {
+      "Africa": {
+        "added": [],
+        "categories_attached": [],
+        "categories_detached": [],
+        "moved": [
+          {
+            "guid": "1500301401",
+            "parents_added": [
+              "114553"
+            ],
+            "parents_removed": []
+          }
+        ],
+        "removed": []
+      }
+    }
+  },
+  "conditional_changes": [],
+  "content_hash": "87c8eb0fdb3497ed643d0a0eacbfb9eeb056d532da8cdd2a565ac9f869cc76d4",
+  "mod_id": "cheese_dairy_kurila",
+  "moved_entries": {
+    "Africa": [
+      {
+        "guid": "1500301401",
+        "parents_added": [
+          "114553"
+        ],
+        "parents_removed": []
+      }
+    ]
+  },
+  "operations": [
+    {
+      "affected_guids": [
+        "1500301401"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='114556']",
+      "type": "addnextsibling",
+      "unit_id": "cheese_dairy_kurila"
+    },
+    {
+      "affected_guids": [
+        "1500301401"
+      ],
+      "condition": null,
+      "conditional": false,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ConstructionCategory/BuildingList/Item[Building='114556']",
+      "type": "addnextsibling",
+      "unit_id": "cheese_dairy_kurila"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied",
+  "provenance": {},
+  "regions": {
+    "Africa": []
+  },
+  "relpath": "kurilas-modlist/[Addon] Extended Enbesa (Kurila)/cheese_dairy_kurila",
+  "removed_entries": {},
+  "source_name": "Enbesa Cheese Dairy (Kurila)",
+  "version": "1.1"
+}

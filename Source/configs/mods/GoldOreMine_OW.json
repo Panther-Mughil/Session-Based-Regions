@@ -1,0 +1,13 @@
+{
+  "mod_id": "GoldOreMine_OW",
+  "source_name": "Gold  Ore Mine",
+  "version": "1.0.4",
+  "regions": {
+    "Moderate": [
+      "1010311"
+    ]
+  },
+  "provenance": {
+    "1010311": "data/config/export/main/asset/Goldmine_OW.include.xml"
+  }
+}

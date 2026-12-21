@@ -1,0 +1,320 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [
+    {
+      "affected_guids": [
+        "1010266",
+        "1999002232"
+      ],
+      "condition": "!#disable_production_works_kurila #ow-olive-soap-jakob !/Values/ProductionChain/Tier1/Item[Building='1999002232']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1",
+      "type": "add",
+      "unit_id": "soap_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #ow-olive-soap-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "soap_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1404423050",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "soap_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1010264",
+        "1010266",
+        "1999002232"
+      ],
+      "condition": "!#disable_production_works_kurila #jakob-modular-factories",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1",
+      "type": "add",
+      "unit_id": "soap_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #jakob-modular-factories",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "soap_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1404423051",
+        "1404423055"
+      ],
+      "condition": "!#disable_production_works_kurila #shared_dynamite_storage_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item/Tier2/Item[Building='1010312']",
+      "type": "replace",
+      "unit_id": "soap_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1404423051",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "soap_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #new_horizons_factories #horai_soap_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "soap_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1441229"
+      ],
+      "condition": "!#disable_production_works_kurila #new_horizons_factories #horai_soap_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain//Item[Building='1010269']/Building",
+      "type": "replace",
+      "unit_id": "soap_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1441203",
+        "1500303266"
+      ],
+      "condition": "!#disable_production_works_kurila #new_horizons_factories #horai_soap_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item[Building='1441279']",
+      "type": "addnextsibling",
+      "unit_id": "soap_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #new_horizons_factories",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "soap_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1441229"
+      ],
+      "condition": "!#disable_production_works_kurila #new_horizons_factories",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ProductionChain//Item[Building='1010269']/Building",
+      "type": "replace",
+      "unit_id": "soap_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1441229"
+      ],
+      "condition": "!#disable_production_works_kurila #new_horizons_factories @1500302439",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain//Item[Building='1010269']/Building",
+      "type": "replace",
+      "unit_id": "soap_works_kurila"
+    }
+  ],
+  "content_hash": "ec8de92756220566248053ed407eef49ee76c511b9ef8340095bbf1a562757a6",
+  "mod_id": "soap_works_kurila",
+  "moved_entries": {},
+  "operations": [
+    {
+      "affected_guids": [
+        "1010266",
+        "1999002232"
+      ],
+      "condition": "!#disable_production_works_kurila #ow-olive-soap-jakob !/Values/ProductionChain/Tier1/Item[Building='1999002232']",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1",
+      "type": "add",
+      "unit_id": "soap_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #ow-olive-soap-jakob",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "soap_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1404423050",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "soap_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1010264",
+        "1010266",
+        "1999002232"
+      ],
+      "condition": "!#disable_production_works_kurila #jakob-modular-factories",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1",
+      "type": "add",
+      "unit_id": "soap_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #jakob-modular-factories",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "soap_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1404423051",
+        "1404423055"
+      ],
+      "condition": "!#disable_production_works_kurila #shared_dynamite_storage_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item/Tier2/Item[Building='1010312']",
+      "type": "replace",
+      "unit_id": "soap_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila @1404423051",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "soap_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #new_horizons_factories #horai_soap_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "soap_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1441229"
+      ],
+      "condition": "!#disable_production_works_kurila #new_horizons_factories #horai_soap_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain//Item[Building='1010269']/Building",
+      "type": "replace",
+      "unit_id": "soap_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1441203",
+        "1500303266"
+      ],
+      "condition": "!#disable_production_works_kurila #new_horizons_factories #horai_soap_kurila",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain/Tier1/Item[Building='1441279']",
+      "type": "addnextsibling",
+      "unit_id": "soap_works_kurila"
+    },
+    {
+      "affected_guids": [],
+      "condition": "!#disable_production_works_kurila #new_horizons_factories",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values",
+      "type": "merge",
+      "unit_id": "soap_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1441229"
+      ],
+      "condition": "!#disable_production_works_kurila #new_horizons_factories",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 2,
+      "path": "/Values/ProductionChain//Item[Building='1010269']/Building",
+      "type": "replace",
+      "unit_id": "soap_works_kurila"
+    },
+    {
+      "affected_guids": [
+        "1441229"
+      ],
+      "condition": "!#disable_production_works_kurila #new_horizons_factories @1500302439",
+      "conditional": true,
+      "file": "data/config/export/main/asset/assets.xml",
+      "matches": 1,
+      "path": "/Values/ProductionChain//Item[Building='1010269']/Building",
+      "type": "replace",
+      "unit_id": "soap_works_kurila"
+    }
+  ],
+  "ornament_regions": {},
+  "outcome": "applied_no_menu_delta",
+  "provenance": {},
+  "regions": {},
+  "relpath": "production-works-kurila/soap_works_kurila",
+  "removed_entries": {},
+  "source_name": "Soap Works (Kurila)",
+  "version": "2.3.1"
+}

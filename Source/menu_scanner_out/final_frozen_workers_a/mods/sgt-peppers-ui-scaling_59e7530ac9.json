@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "c21965c00076b8e40b6f6d441d0cf81ea0b3f4ef50eed8e6df95d57a21978af6",
+  "mod_id": "Sgt.Peppers UI Scaler",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "sgt-peppers-ui-scaling",
+  "removed_entries": {},
+  "source_name": "UI: Better Readability & Dynamic Scaling",
+  "version": "1.0.0"
+}

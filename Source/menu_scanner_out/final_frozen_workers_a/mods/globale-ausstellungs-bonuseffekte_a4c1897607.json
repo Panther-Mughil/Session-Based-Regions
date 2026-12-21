@@ -1,0 +1,20 @@
+{
+  "category_paths": {},
+  "changes": {
+    "ornament_regions": {},
+    "regions": {}
+  },
+  "conditional_changes": [],
+  "content_hash": "e897e555648100869209a87b8b4435902b1fece0a81f85e30beb0a8e0bddb76a",
+  "mod_id": "[Hadleys] BuffSets",
+  "moved_entries": {},
+  "operations": [],
+  "ornament_regions": {},
+  "outcome": "skipped_nonmenu_no_resolved_operations",
+  "provenance": {},
+  "regions": {},
+  "relpath": "globale-ausstellungs-bonuseffekte",
+  "removed_entries": {},
+  "source_name": "globale-ausstellungs-bonuseffekte",
+  "version": "25.1.0.0"
+}
