@@ -181,11 +181,6 @@ local SCAN3 = {
     Mod2 = { kind = "modded", source_mod = "NewHorizons", base = {} },
     Mod3 = { kind = "modded", source_mod = "natoncy_return_to_the_orient", base = {} },
   },
-  sessions = {
-    { guid = "2001204000", region = "Colony01", categories = {"2001204180", "2001204181", "2001204182", "2001204183", "2001204184", "2001204185", "2001204186", "2001204187", "2001204188", "2001204189"}, items = {"2001204020", "2001204100", "2001204101", "2001204102", "2001204103", "2001204104", "2001204105", "2001204106", "2001204107", "2001204108", "2001204109", "2001204110", "2001204111", "2001204112", "2001204113", "2001204114", "2001204115", "2001204116", "2001204117", "2001204118", "2001204126", "2001204131", "2001204132", "2001204133", "2001204134", "2001204135", "2001204140", "2001204141", "2001204142", "2001204143", "2001204144", "2001204145", "2001204147", "2001204148", "2001204149", "2001204150", "2001204155", "2001204167", "2001204174", "2001204175", "2001204176", "2001204177", "2001204178", "2001204231", "2001204232", "2001204605", "2001204610", "2001204611", "2001204612", "2001204613", "2001204614", "2001204617", "2001204619", "2001204620", "2001204621", "2001204622"}, content = {"2001204010", "2001204011", "2001204012", "2001204013", "2001204020", "2001204021", "2001204022", "2001204025", "2001204026", "2001204027", "2001204050", "2001204051", "2001204052", "2001204053", "2001204054", "2001204055", "2001204056", "2001204057", "2001204058", "2001204059", "2001204060", "2001204061", "2001204062", "2001204063", "2001204064", "2001204065", "2001204066", "2001204067", "2001204068", "2001204069", "2001204070", "2001204071", "2001204072", "2001204073", "2001204074", "2001204075", "2001204100", "2001204101", "2001204102", "2001204103", "2001204104", "2001204105", "2001204106", "2001204107", "2001204108", "2001204109", "2001204110", "2001204111", "2001204112", "2001204113", "2001204114", "2001204115", "2001204116", "2001204117", "2001204118", "2001204120", "2001204121", "2001204122", "2001204123", "2001204124", "2001204125", "2001204126", "2001204127", "2001204128", "2001204129", "2001204130", "2001204131", "2001204132", "2001204133", "2001204134", "2001204135", "2001204137", "2001204140", "2001204141", "2001204142", "2001204143", "2001204144", "2001204145", "2001204146", "2001204147", "2001204148", "2001204149", "2001204150", "2001204151", "2001204152", "2001204153", "2001204155", "2001204160", "2001204161", "2001204162", "2001204165", "2001204166", "2001204167", "2001204168", "2001204169", "2001204170", "2001204171", "2001204172", "2001204174", "2001204175", "2001204176", "2001204177", "2001204178", "2001204180", "2001204181", "2001204182", "2001204183", "2001204184", "2001204185", "2001204186", "2001204187", "2001204188", "2001204189", "2001204231", "2001204232", "2001204250", "2001204251", "2001204252", "2001204259", "2001204600", "2001204601", "2001204602", "2001204603", "2001204604", "2001204605", "2001204606", "2001204610", "2001204611", "2001204612", "2001204613", "2001204614", "2001204615", "2001204616", "2001204617", "2001204618", "2001204619", "2001204620", "2001204621", "2001204622"}, keep = {} },
-    { guid = "2001202000", region = "Colony01", categories = {"2001202150", "2001202151", "2001202152", "2001202153", "2001202154", "2001202155", "2001202156"}, items = {"2001202102", "2001202104", "2001202135", "2001202136", "2001202142", "2001202143", "2001202144", "2001202147", "2001202148", "2001202149", "2001202157", "2001202158", "2001202159", "2001202160", "2001202161", "2001202162", "2001202163", "2001202164", "2001202166", "2001202167", "2001202168", "2001202169", "2001202170", "2001202171", "2001202172", "2001202173", "2001202174", "2001202175", "2001202176", "2001202182", "2001202183", "2001202184", "2001202185", "2001202186", "2001202187", "2001202494", "2001202495", "2001202496"}, content = {"1440200", "1888999915", "1900100246", "2001202020", "2001202027", "2001202028", "2001202029", "2001202030", "2001202037", "2001202038", "2001202039", "2001202040", "2001202060", "2001202061", "2001202062", "2001202063", "2001202064", "2001202066", "2001202067", "2001202068", "2001202069", "2001202070", "2001202071", "2001202072", "2001202073", "2001202075", "2001202076", "2001202077", "2001202078", "2001202079", "2001202080", "2001202081", "2001202082", "2001202083", "2001202084", "2001202085", "2001202086", "2001202087", "2001202088", "2001202089", "2001202090", "2001202091", "2001202092", "2001202093", "2001202094", "2001202095", "2001202096", "2001202097", "2001202098", "2001202099", "2001202102", "2001202104", "2001202108", "2001202109", "2001202110", "2001202111", "2001202112", "2001202113", "2001202114", "2001202115", "2001202116", "2001202117", "2001202118", "2001202120", "2001202121", "2001202122", "2001202123", "2001202124", "2001202125", "2001202126", "2001202127", "2001202128", "2001202129", "2001202130", "2001202131", "2001202132", "2001202133", "2001202134", "2001202135", "2001202136", "2001202137", "2001202138", "2001202139", "2001202140", "2001202141", "2001202142", "2001202143", "2001202144", "2001202145", "2001202146", "2001202147", "2001202148", "2001202149", "2001202150", "2001202151", "2001202152", "2001202153", "2001202154", "2001202155", "2001202156", "2001202157", "2001202158", "2001202159", "2001202160", "2001202161", "2001202162", "2001202163", "2001202164", "2001202166", "2001202167", "2001202168", "2001202169", "2001202170", "2001202171", "2001202172", "2001202173", "2001202174", "2001202175", "2001202176", "2001202177", "2001202178", "2001202179", "2001202180", "2001202181", "2001202182", "2001202183", "2001202184", "2001202185", "2001202186", "2001202187", "2001202200", "2001202242", "2001202472", "2001202494", "2001202495", "2001202496"}, keep = {} },
-    { guid = "1405000000", region = "Moderate", categories = {"1405000129", "1405000130", "1405002941", "1405002942", "1405002943", "1405002944", "1405002945", "1405002946", "1405002947"}, items = {"1405000066", "1405000072", "1405000087", "1405000089", "1405000105", "1405000116", "1405000118", "1405000120", "1405000121", "1405000122", "1405000614", "1405000618", "1405000619", "1405000620", "1405000621", "1405000622", "1405000623", "1405000624", "1405000625", "1405000626", "1405000707", "1405000711", "1405000712", "1405000713", "1405000714", "1405000715", "1405000716", "1405000717", "1405000718", "1405000719", "1405002896", "1405002908", "1405002909", "1405002910", "1405002911", "1405002912", "1405002913", "1405002952", "1405002953", "1405002954", "1405003500"}, content = {"1405000066", "1405000072", "1405000087", "1405000089", "1405000105", "1405000116", "1405000118", "1405000120", "1405000121", "1405000122", "1405000129", "1405000130", "1405000614", "1405000618", "1405000619", "1405000620", "1405000621", "1405000622", "1405000623", "1405000624", "1405000625", "1405000626", "1405000707", "1405000711", "1405000712", "1405000713", "1405000714", "1405000715", "1405000716", "1405000717", "1405000718", "1405000719", "1405002896", "1405002908", "1405002909", "1405002910", "1405002911", "1405002912", "1405002913", "1405002941", "1405002942", "1405002943", "1405002944", "1405002945", "1405002946", "1405002947", "1405002952", "1405002953", "1405002954", "1405003500"}, keep = {} },
-  },
   vanilla_categories = {
     { "25000189", {"1000178", "1010372", "1010343", "1010371", "500091", "1010278", "500002", "500505", "1010463", "1010358"} },
     { "25000190", {"1010035", "500024", "25000244", "1010516", "500004", "1010359", "500009", "500952", "500005", "25000220", "500145", "500006", "1010462", "1010360"} },
@@ -1481,21 +1476,7 @@ if (not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD then
         local session_by_guid = {}
         local session_categories = {}
         local session_owned = {}
-        for _, s in ipairs(SCAN3.sessions) do
-            local cats, items, content = {}, {}, {}
-            for _, g in ipairs(s.categories) do cats[g] = true end
-            for _, g in ipairs(s.items) do items[g] = true end
-            for _, g in ipairs(s.content) do content[g] = true end
-            local keep = {}
-            for _, g in ipairs(s.keep or {}) do keep[g] = true end
-            local rec = { guid = s.guid, region = s.region, categories = cats, items = items,
-                content = content, keep = keep }
-            sessions[#sessions + 1] = rec
-            session_by_guid[s.guid] = rec
-            for g in pairs(cats) do session_categories[g] = rec end
-            for g in pairs(cats) do session_owned[g] = rec end
-            for g in pairs(items) do session_owned[g] = rec end
-        end
+        local enclave_out = nil
 
         local vanilla_categories = {}
         local vanilla_order = {}
@@ -1986,6 +1967,946 @@ if (not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD then
                 end
             end
         end
+
+        -- ---------------- Enclave file reader (data only) ------------------
+        -- Reads every loaded mod root's data/sbr/enclave.json and
+        -- data/sbr/addons/<enclave_mod_id>.json from the loader log roots
+        -- above, validates them, merges add-ons and builds the Enclave
+        -- tables. The JSON is parsed as data only and never executed.
+        do
+            local ENCLAVE_MAX_BYTES = 262144
+            local SUPPORTED_ENCLAVE_FORMAT = 1
+            local HOST_TO_REGION = {
+                old_world = "Moderate",
+                new_world = "Colony01",
+                enbesa = "Africa",
+                arctic = "Arctic",
+                new_horizons_asia = "Mod2",
+                return_to_the_orient = "Mod3",
+            }
+            local REGION_KEY_SET = {}
+            for _, k in ipairs(REGION_KEYS) do REGION_KEY_SET[k] = true end
+            local VANILLA_REGION_GUID = {
+                ["5000000"] = "Moderate",
+                ["5000001"] = "Colony01",
+                ["114327"] = "Africa",
+                ["160001"] = "Arctic",
+            }
+            local VANILLA_SESSION_GUID = {
+                ["180023"] = true, ["180025"] = true, ["112132"] = true,
+                ["180045"] = true, ["110934"] = true, ["180039"] = true,
+            }
+            local function enclave_stamp()
+                local ok, s = pcall(function() return os.date("%Y-%m-%d %H:%M:%S") end)
+                if ok and type(s) == "string" and s ~= "" then return s end
+                return "0000-00-00 00:00:00"
+            end
+            local function enclave_log(token, detail)
+                local line = enclave_stamp() .. " | sbr | " .. token
+                    .. (detail and (" " .. detail) or "")
+                if LOG_STATE and LOG_STATE.log_write then
+                    pcall(LOG_STATE.log_write, line)
+                else
+                    pcall(function()
+                        local lf = io.open(((LOG_STATE and LOG_STATE.dir) or "logs") .. "/SBR.log", "a")
+                        if lf then lf:write(line .. "\n") lf:close() end
+                    end)
+                end
+            end
+
+            -- Small JSON decoder (data only). Arrays carry a marker metatable
+            -- so an empty list and an empty object stay distinguishable.
+            local JSON_ARRAY = {}
+            local function json_decode_impl(text)
+                local pos, len = 1, #text
+                local function fail(msg) error({ json_err = msg }, 0) end
+                local function skip_ws()
+                    while pos <= len do
+                        local b = text:byte(pos)
+                        if b == 32 or b == 9 or b == 10 or b == 13 then pos = pos + 1
+                        else break end
+                    end
+                end
+                local function parse_string()
+                    pos = pos + 1
+                    local out = {}
+                    while pos <= len do
+                        local b = text:byte(pos)
+                        if b == 34 then pos = pos + 1 return table.concat(out) end
+                        if b == 92 then
+                            pos = pos + 1
+                            if pos > len then fail("bad escape") end
+                            local e = text:sub(pos, pos)
+                            if e == '"' or e == "\\" or e == "/" then out[#out + 1] = e
+                            elseif e == "b" then out[#out + 1] = "\b"
+                            elseif e == "f" then out[#out + 1] = "\f"
+                            elseif e == "n" then out[#out + 1] = "\n"
+                            elseif e == "r" then out[#out + 1] = "\r"
+                            elseif e == "t" then out[#out + 1] = "\t"
+                            elseif e == "u" then
+                                local h = text:sub(pos + 1, pos + 4)
+                                if not h:match("^%x%x%x%x$") then fail("bad unicode escape") end
+                                local n = tonumber(h, 16)
+                                pos = pos + 4
+                                if n >= 0xD800 and n <= 0xDBFF then
+                                    local h2 = text:match("^\\u(%x%x%x%x)", pos + 1)
+                                    if h2 then
+                                        local n2 = tonumber(h2, 16)
+                                        if n2 >= 0xDC00 and n2 <= 0xDFFF then
+                                            n = 0x10000 + (n - 0xD800) * 0x400 + (n2 - 0xDC00)
+                                            pos = pos + 6
+                                        end
+                                    end
+                                end
+                                out[#out + 1] = encode_utf8(n)
+                            else fail("bad escape") end
+                            pos = pos + 1
+                        else
+                            if b < 32 then fail("control character in string") end
+                            local s = pos
+                            while pos <= len do
+                                local c = text:byte(pos)
+                                if c == 34 or c == 92 or c < 32 then break end
+                                pos = pos + 1
+                            end
+                            out[#out + 1] = text:sub(s, pos - 1)
+                        end
+                    end
+                    fail("unterminated string")
+                end
+                local parse_value
+                local function parse_array(depth)
+                    pos = pos + 1
+                    local arr = setmetatable({}, JSON_ARRAY)
+                    skip_ws()
+                    if text:byte(pos) == 93 then pos = pos + 1 return arr end
+                    local idx = 0
+                    while pos <= len do
+                        skip_ws()
+                        idx = idx + 1
+                        arr[idx] = parse_value(depth + 1)
+                        skip_ws()
+                        local b = text:byte(pos)
+                        if b == 44 then pos = pos + 1
+                        elseif b == 93 then pos = pos + 1 return arr
+                        else fail("expected , or ]") end
+                    end
+                    fail("unterminated array")
+                end
+                local function parse_object(depth)
+                    pos = pos + 1
+                    local obj = {}
+                    skip_ws()
+                    if text:byte(pos) == 125 then pos = pos + 1 return obj end
+                    while pos <= len do
+                        skip_ws()
+                        if text:byte(pos) ~= 34 then fail("expected key") end
+                        local key = parse_string()
+                        skip_ws()
+                        if text:byte(pos) ~= 58 then fail("expected :") end
+                        pos = pos + 1
+                        skip_ws()
+                        obj[key] = parse_value(depth + 1)
+                        skip_ws()
+                        local b = text:byte(pos)
+                        if b == 44 then pos = pos + 1
+                        elseif b == 125 then pos = pos + 1 return obj
+                        else fail("expected comma or close object") end
+                    end
+                    fail("unterminated object")
+                end
+                parse_value = function(depth)
+                    if depth > 64 then fail("too deep") end
+                    skip_ws()
+                    local b = text:byte(pos)
+                    if b == 123 then return parse_object(depth) end
+                    if b == 91 then return parse_array(depth) end
+                    if b == 34 then return parse_string() end
+                    if b == 116 and text:sub(pos, pos + 3) == "true" then pos = pos + 4 return true end
+                    if b == 102 and text:sub(pos, pos + 4) == "false" then pos = pos + 5 return false end
+                    if b == 110 and text:sub(pos, pos + 3) == "null" then pos = pos + 4 return nil end
+                    local num = text:match("^-?%d+%.?%d*[eE][+-]?%d+", pos)
+                        or text:match("^-?%d+%.?%d*", pos)
+                    if num then
+                        pos = pos + #num
+                        local v = tonumber(num)
+                        if not v then fail("bad number") end
+                        return v
+                    end
+                    fail("unexpected character")
+                end
+                skip_ws()
+                if pos > len then fail("empty") end
+                local v = parse_value(0)
+                skip_ws()
+                if pos <= len then fail("trailing data") end
+                return v
+            end
+            local function json_decode(text)
+                local ok, res = pcall(json_decode_impl, text)
+                if not ok then
+                    local err = res
+                    if type(err) == "table" and err.json_err then return nil, err.json_err end
+                    return nil, tostring(err)
+                end
+                return res, nil
+            end
+            local function is_json_array(t)
+                return type(t) == "table" and getmetatable(t) == JSON_ARRAY
+            end
+            local function is_json_object(t)
+                return type(t) == "table" and getmetatable(t) ~= JSON_ARRAY
+            end
+
+            local function raw_guid_digits(v)
+                if type(v) == "number" then
+                    if v ~= math.floor(v) or v <= 0 then return nil end
+                    return string.format("%.0f", v)
+                elseif type(v) == "string" then
+                    local s = v:match("^%s*(%d+)%s*$")
+                    if not s then return nil end
+                    local n = tonumber(s)
+                    if not n then return nil end
+                    return string.format("%d", n)
+                end
+                return nil
+            end
+            local function guid_text(v)
+                local s = raw_guid_digits(v)
+                if not s then return nil end
+                if #s < 7 or #s > 10 then return nil end
+                local n = tonumber(s)
+                if not n then return nil end
+                if n >= 2001229960 and n <= 2001229999 then return nil end
+                return string.format("%d", n)
+            end
+
+            -- Known vanilla GUID set from the baked scanner tables, plus the
+            -- vanilla session GUIDs. A file that claims one is rejected.
+            local vanilla_guids = {}
+            for _, k in ipairs(REGION_KEYS) do
+                local r = SCAN3.regions[k]
+                if r and r.base then
+                    for _, g in ipairs(r.base) do vanilla_guids[tostring(g)] = true end
+                end
+            end
+            for _, pair in ipairs(SCAN3.vanilla_categories or {}) do
+                vanilla_guids[tostring(pair[1])] = true
+                for _, ch in ipairs(pair[2] or {}) do vanilla_guids[tostring(ch)] = true end
+            end
+            for _, info in pairs(SCAN3.menu_regions or {}) do
+                for _, key in ipairs({ "categories", "tier_tabs", "ornaments" }) do
+                    for _, g in ipairs(info[key] or {}) do vanilla_guids[tostring(g)] = true end
+                end
+            end
+            for g in pairs(VANILLA_SESSION_GUID) do vanilla_guids[g] = true end
+
+            -- Per-mod asset definitions, read from assets.xml and its Include
+            -- closure. Parsed lazily only when an Enclave file exists.
+            local mod_defs_cache = {}
+            local function parse_mod_defs(mod)
+                local key = mod.path
+                if mod_defs_cache[key] ~= nil then return mod_defs_cache[key] end
+                local defs = {}
+                mod_defs_cache[key] = defs
+                local seen = {}
+                local function visit(path, depth)
+                    if depth > 32 then return end
+                    local lk = lower(path)
+                    if seen[lk] then return end
+                    seen[lk] = true
+                    local text = open_read(path)
+                    if not text then return end
+                    if text:sub(1, 3) == "\239\187\191" then text = text:sub(4) end
+                    for block in text:gmatch("<Asset[^>]*>(.-)</Asset>") do
+                        local tmpl = block:match("<Template>%s*([%w_]+)%s*</Template>") or ""
+                        local std = block:match("<Standard>(.-)</Standard>")
+                        local g = std and std:match("<GUID>%s*(%d+)%s*</GUID>")
+                        if g then
+                            g = guid_text(g) or g
+                            local d = defs[g]
+                            if not d then d = {} defs[g] = d end
+                            if tmpl ~= "" then d.template = tmpl end
+                            local rid = block:match("<RegionID>%s*([%w_]+)%s*</RegionID>")
+                            if rid then d.region_id = rid end
+                            if tmpl:sub(1, 7) == "Session" or tmpl == "SessionSouthAmerica" then
+                                local reg = block:match("<Region>%s*(%d+)%s*</Region>")
+                                if reg then d.region_guid = reg end
+                            end
+                        end
+                    end
+                    for inc in text:gmatch("<Include[^>]-File%s*=%s*[\"']([^\"']+)[\"']") do
+                        local clean = slash(inc)
+                        local nextp = collapse(dirname(path) .. "/" .. clean)
+                        visit(nextp, depth + 1)
+                    end
+                end
+                visit(slash(mod.path) .. "/data/config/export/main/asset/assets.xml", 0)
+                return defs
+            end
+            local function find_asset_def(guid)
+                for _, mod in ipairs(mods_list) do
+                    local defs = parse_mod_defs(mod)
+                    local d = defs[guid]
+                    if d then return d, mod end
+                end
+                return nil, nil
+            end
+            local function resolve_region(doc, session_def)
+                local host = doc.host
+                if host ~= nil then
+                    if type(host) ~= "string" then return nil, "unknown_host" end
+                    if HOST_TO_REGION[host] then return HOST_TO_REGION[host] end
+                    if REGION_KEY_SET[host] then return host end
+                    return nil, "unknown_host"
+                end
+                if session_def and session_def.region_guid then
+                    local rg = session_def.region_guid
+                    local rdef = find_asset_def(rg)
+                    if rdef and rdef.region_id and REGION_KEY_SET[rdef.region_id] then
+                        return rdef.region_id
+                    end
+                    if VANILLA_REGION_GUID[rg] then return VANILLA_REGION_GUID[rg] end
+                end
+                return nil, "unknown_host"
+            end
+
+            local BASE_GROUPED_FIELDS = {
+                sbr_enclave_format = true, format_version = true, format = true,
+                mod_id = true, mod_name = true, name = true, session = true,
+                host = true, region = true, tiers = true, tabs = true, start = true,
+                entry = true, population = true, tier_good = true, own_trigger = true,
+                keep_visible = true, about = true,
+            }
+            local BASE_ROW_FIELDS = {
+                format_version = true, mod_id = true, mod_name = true, name = true,
+                session = true, host = true, tiers = true, tabs = true, menu = true,
+                other = true, keep_visible = true, about = true,
+            }
+            local ADDON_FIELDS = {
+                sbr_enclave_format = true, format_version = true, format = true,
+                mod_id = true, mod_name = true, adds_to = true, about = true,
+                tiers = true, tabs = true, start = true, entry = true,
+                population = true, tier_good = true, own_trigger = true,
+                menu = true, other = true, keep_visible = true,
+            }
+            local ROW_FIELDS = { guid = true, name = true, unlock = true, trigger = true }
+            local POP_FIELDS = { tier = true, count = true, guids = true }
+
+            local function validate_enclave_doc(doc, opts)
+                -- opts: { is_addon=, path=, mod=, target= }
+                local warnings = {}
+                local function warn(msg) warnings[#warnings + 1] = msg end
+                if not is_json_object(doc) then return nil, "not_object" end
+                local version = doc.sbr_enclave_format
+                if version == nil then version = doc.format_version end
+                if version == nil then version = doc.format end
+                if version == nil then return nil, "missing_field:format" end
+                if type(version) ~= "number" or version ~= math.floor(version) then
+                    return nil, "bad_format"
+                end
+                if version > SUPPORTED_ENCLAVE_FORMAT then
+                    return nil, "unsupported_format:" .. tostring(version)
+                end
+                if version < 1 then return nil, "bad_format" end
+
+                local allowed = opts.is_addon and ADDON_FIELDS or BASE_GROUPED_FIELDS
+                local is_grouped = doc.start ~= nil or doc.entry ~= nil or doc.population ~= nil
+                    or doc.tier_good ~= nil or doc.own_trigger ~= nil
+                    or doc.sbr_enclave_format ~= nil
+                if not is_grouped and (doc.menu ~= nil or doc.other ~= nil) then
+                    if not opts.is_addon then allowed = BASE_ROW_FIELDS end
+                end
+                -- Unknown fields are ignored with a warning (owner setting).
+                for field in pairs(doc) do
+                    if not allowed[field] then warn("unknown_field:" .. tostring(field)) end
+                end
+
+                local mod_id = doc.mod_id
+                if doc.mod_id ~= nil then
+                    if type(doc.mod_id) ~= "string" or not doc.mod_id:match("^[%w_]+$")
+                            or doc.mod_id:find("-", 1, true) then
+                        return nil, "mod_id_mismatch"
+                    end
+                    if doc.mod_id ~= opts.mod.mod_id then
+                        return nil, "mod_id_mismatch:expected=" .. tostring(opts.mod.mod_id)
+                    end
+                    mod_id = doc.mod_id
+                else
+                    if not opts.is_addon and not is_grouped then
+                        return nil, "missing_field:mod_id"
+                    end
+                    mod_id = opts.mod.mod_id
+                end
+                if mod_id == nil or mod_id == "" then return nil, "missing_field:mod_id" end
+
+                local rec = {
+                    path = opts.path, mod_id = mod_id, holding_mod = opts.mod,
+                    tiers = {}, tier_names = {}, tabs = {}, start = {}, entry = {},
+                    population = {}, tier_good = {}, own_trigger = {},
+                    keep_visible = {}, warnings = warnings,
+                }
+                if not opts.is_addon then
+                    if type(doc.name) ~= "string" or doc.name == "" then
+                        return nil, "missing_field:name"
+                    end
+                    rec.name = doc.name
+                    if doc.session == nil then return nil, "missing_field:session" end
+                    local sraw = raw_guid_digits(doc.session)
+                    if sraw and VANILLA_SESSION_GUID[sraw] then
+                        return nil, "session_is_vanilla"
+                    end
+                    local sid = guid_text(doc.session)
+                    if not sid then return nil, "bad_guid:session" end
+                    rec.session = sid
+                    local sdef, smod = find_asset_def(sid)
+                    if not sdef then return nil, "session_not_found" end
+                    rec.session_def = sdef
+                    rec.session_mod = smod
+                    local region, rerr = resolve_region(doc, sdef)
+                    if not region then return nil, rerr end
+                    rec.region = region
+                    if doc.host ~= nil and type(doc.host) ~= "string" then
+                        return nil, "unknown_host"
+                    end
+                    if doc.host == nil and not is_grouped then
+                        return nil, "missing_field:host"
+                    end
+                else
+                    if doc.adds_to ~= nil then
+                        if type(doc.adds_to) ~= "string" or not doc.adds_to:match("^[%w_]+$")
+                                or doc.adds_to:find("-", 1, true) then
+                            return nil, "bad_adds_to"
+                        end
+                        if opts.target and doc.adds_to ~= opts.target then
+                            return nil, "addon_orphan:" .. tostring(doc.adds_to)
+                        end
+                    end
+                end
+
+                -- tiers: object name -> GUID
+                if doc.tiers ~= nil then
+                    if not is_json_object(doc.tiers) then return nil, "bad_tiers" end
+                    for tname, tval in pairs(doc.tiers) do
+                        if type(tname) ~= "string" or not tname:match("^[%a_][%w_]*$")
+                                or tname:find("-", 1, true) then
+                            return nil, "bad_tier_name:" .. tostring(tname)
+                        end
+                        local traw = raw_guid_digits(tval)
+                        if traw and vanilla_guids[traw] then
+                            return nil, "vanilla_claim:" .. traw
+                        end
+                        local g = guid_text(tval)
+                        if not g then return nil, "bad_guid:tier:" .. tostring(tname) end
+                        if rec.tiers[tname] then return nil, "duplicate_tier:" .. tname end
+                        rec.tiers[tname] = g
+                        rec.tier_names[#rec.tier_names + 1] = tname
+                    end
+                end
+
+                local claimed = {}
+                local tabs_seen = {}
+                local function claim_guid(section, v)
+                    local raw = raw_guid_digits(v)
+                    if raw and vanilla_guids[raw] then
+                        return nil, "vanilla_claim:" .. raw
+                    end
+                    local g = guid_text(v)
+                    if not g then return nil, "bad_guid:" .. section end
+                    local n = tonumber(g)
+                    if vanilla_guids[g] then return nil, "vanilla_claim:" .. g end
+                    if section == "tabs" then
+                        if tabs_seen[g] then return nil, "duplicate_guid:" .. g end
+                        tabs_seen[g] = true
+                    else
+                        if claimed[g] then return nil, "duplicate_guid:" .. g end
+                        claimed[g] = section
+                    end
+                    return n
+                end
+                local function add_guid_list(section, raw, dest)
+                    if raw == nil then return nil end
+                    if not is_json_array(raw) then return "bad_" .. section end
+                    for _, v in ipairs(raw) do
+                        local n, err = claim_guid(section, v)
+                        if not n then return err end
+                        dest[#dest + 1] = n
+                    end
+                    return nil
+                end
+
+                if is_grouped then
+                    for _, field in ipairs({ "tabs", "start", "entry", "tier_good", "own_trigger" }) do
+                        local dest = rec[field]
+                        local err = add_guid_list(field, doc[field], dest)
+                        if err then return nil, err end
+                    end
+                    if doc.population ~= nil then
+                        if not is_json_array(doc.population) then return nil, "bad_population" end
+                        for _, row in ipairs(doc.population) do
+                            if not is_json_object(row) then return nil, "bad_population_row" end
+                            for f in pairs(row) do
+                                if not POP_FIELDS[f] then warn("unknown_field:population." .. tostring(f)) end
+                            end
+                            local tname = row.tier
+                            if type(tname) ~= "string" or not rec.tiers[tname] then
+                                return nil, "unknown_tier:" .. tostring(tname)
+                            end
+                            local count = row.count
+                            if type(count) ~= "number" or count ~= math.floor(count) or count <= 0 then
+                                return nil, "bad_count"
+                            end
+                            if not is_json_array(row.guids) then return nil, "bad_population_row" end
+                            local guids = {}
+                            for _, v in ipairs(row.guids) do
+                                local n, err = claim_guid("population", v)
+                                if not n then return nil, err end
+                                guids[#guids + 1] = n
+                            end
+                            rec.population[#rec.population + 1] = {
+                                tier = tname, count = count, guids = guids,
+                            }
+                        end
+                    end
+                else
+                    -- Row-per-GUID format-1 shape.
+                    local section_map = {
+                        tabs = function(row, n)
+                            rec.tabs[#rec.tabs + 1] = n
+                            if row.unlock == "start" then rec.start[#rec.start + 1] = n
+                            elseif row.unlock == "entry" then rec.entry[#rec.entry + 1] = n
+                            elseif row.unlock == "tier_good" then rec.tier_good[#rec.tier_good + 1] = n
+                            elseif row.unlock == "own_trigger" then rec.own_trigger[#rec.own_trigger + 1] = n end
+                        end,
+                        menu = function(row, n)
+                            if row.unlock == "start" then rec.start[#rec.start + 1] = n
+                            elseif row.unlock == "entry" then rec.entry[#rec.entry + 1] = n
+                            elseif row.unlock == "tier_good" then rec.tier_good[#rec.tier_good + 1] = n
+                            elseif row.unlock == "own_trigger" then rec.own_trigger[#rec.own_trigger + 1] = n end
+                        end,
+                        other = function(row, n)
+                            if row.unlock == "start" then rec.start[#rec.start + 1] = n
+                            elseif row.unlock == "entry" then rec.entry[#rec.entry + 1] = n
+                            elseif row.unlock == "tier_good" then rec.tier_good[#rec.tier_good + 1] = n
+                            elseif row.unlock == "own_trigger" then rec.own_trigger[#rec.own_trigger + 1] = n end
+                        end,
+                    }
+                    if not opts.is_addon then
+                        if doc.tabs == nil or doc.menu == nil then
+                            return nil, "missing_field:" .. (doc.tabs == nil and "tabs" or "menu")
+                        end
+                    end
+                    for _, section in ipairs({ "tabs", "menu", "other" }) do
+                        local raw = doc[section]
+                        if raw ~= nil then
+                            if not is_json_array(raw) then return nil, "bad_section:" .. section end
+                            for _, row in ipairs(raw) do
+                                if not is_json_object(row) then return nil, "bad_row:" .. section end
+                                for f in pairs(row) do
+                                    if not ROW_FIELDS[f] then warn("unknown_field:" .. section .. "." .. tostring(f)) end
+                                end
+                                local n, err
+                                if section == "tabs" then
+                                    n, err = claim_guid("tabs", row.guid)
+                                else
+                                    n, err = claim_guid(section, row.guid)
+                                end
+                                if not n then return nil, err end
+                                local rule = row.unlock
+                                if rule == nil then return nil, "bad_row:unlock:" .. section end
+                                if type(rule) == "string" then
+                                    if rule ~= "start" and rule ~= "entry"
+                                            and rule ~= "tier_good" and rule ~= "own_trigger" then
+                                        return nil, "bad_unlock:" .. tostring(rule)
+                                    end
+                                    if row.trigger ~= nil and rule ~= "own_trigger" then
+                                        return nil, "bad_row:trigger_without_own_trigger"
+                                    end
+                                elseif is_json_object(rule) then
+                                    local tname = rule.tier
+                                    local count = rule.count
+                                    if not rec.tiers[tname] then
+                                        return nil, "unknown_tier:" .. tostring(tname)
+                                    end
+                                    if type(count) ~= "number" or count ~= math.floor(count) or count <= 0 then
+                                        return nil, "bad_count"
+                                    end
+                                    for f in pairs(rule) do
+                                        if f ~= "tier" and f ~= "count" then return nil, "bad_unlock_fields" end
+                                    end
+                                    rec.population[#rec.population + 1] = {
+                                        tier = tname, count = count, guids = { n },
+                                    }
+                                    if section == "tabs" then
+                                        rec.tabs[#rec.tabs + 1] = n
+                                    end
+                                else
+                                    return nil, "bad_unlock"
+                                end
+                                if type(rule) == "string" and section_map[section] then
+                                    section_map[section](row, n)
+                                end
+                                if row.trigger ~= nil then
+                                    if guid_text(row.trigger) == nil then
+                                        return nil, "bad_guid:trigger"
+                                    end
+                                end
+                            end
+                        end
+                    end
+                end
+
+                -- keep_visible list
+                if doc.keep_visible ~= nil then
+                    if not is_json_array(doc.keep_visible) then return nil, "bad_keep_visible" end
+                    for _, v in ipairs(doc.keep_visible) do
+                        local n, err = claim_guid("keep_visible", v)
+                        if not n then return nil, err end
+                        rec.keep_visible[#rec.keep_visible + 1] = n
+                    end
+                end
+
+                -- Tier GUIDs are checked for vanilla claims and for a
+                -- duplicate tier GUID inside this file. A tier GUID may also
+                -- appear as a row (Iximil does this in its entry list).
+                local tier_seen = {}
+                for tname, g in pairs(rec.tiers) do
+                    if vanilla_guids[g] then return nil, "vanilla_claim:" .. g end
+                    if tier_seen[g] then return nil, "duplicate_guid:" .. g end
+                    tier_seen[g] = true
+                end
+
+                -- Add-ons may only claim GUIDs their own mod defines.
+                if opts.is_addon then
+                    local own = parse_mod_defs(opts.mod)
+                    local function check_own(g, where)
+                        if not own[g] then
+                            return false, "not_own_guid:" .. where .. ":" .. g
+                        end
+                        return true
+                    end
+                    for tname, g in pairs(rec.tiers) do
+                        local okc, err = check_own(g, "tier")
+                        if not okc then return nil, err end
+                    end
+                    local function check_list(list, where)
+                        for _, n in ipairs(list) do
+                            local okc, err = check_own(tostring(n), where)
+                            if not okc then return nil, err end
+                        end
+                        return true
+                    end
+                    for _, pair in ipairs({
+                        { rec.tabs, "tab" }, { rec.start, "row" }, { rec.entry, "row" },
+                        { rec.tier_good, "row" }, { rec.own_trigger, "row" },
+                        { rec.keep_visible, "keep_visible" },
+                    }) do
+                        local okc, err = check_list(pair[1], pair[2])
+                        if not okc then return nil, err end
+                    end
+                    for _, row in ipairs(rec.population) do
+                        local okc, err = check_list(row.guids, "row")
+                        if not okc then return nil, err end
+                    end
+                end
+                return rec, nil
+            end
+
+            -- ---- read candidate Enclave files ----------------------------
+            local base_candidates = {}
+            local skipped = 0
+            local loaded_count = 0
+            for _, mod in ipairs(mods_list) do
+                local path = slash(mod.path) .. "/data/sbr/enclave.json"
+                local text = open_read(path)
+                if text then
+                    loaded_count = loaded_count + 1
+                    local doc, rerr
+                    if #text > ENCLAVE_MAX_BYTES then rerr = "too_large"
+                    else
+                        if text:sub(1, 3) == "\239\187\191" then text = text:sub(4) end
+                        local jerr
+                        doc, jerr = json_decode(text)
+                        if doc == nil then rerr = "bad_json" end
+                    end
+                    if not doc then
+                        skipped = skipped + 1
+                        enclave_log("enclave_skip", "path=" .. path .. " mod="
+                            .. tostring(mod.mod_id) .. " reason=" .. tostring(rerr))
+                    else
+                        local rec, verr = validate_enclave_doc(doc, {
+                            is_addon = false, path = path, mod = mod,
+                        })
+                        if not rec then
+                            skipped = skipped + 1
+                            enclave_log("enclave_skip", "path=" .. path .. " mod="
+                                .. tostring(mod.mod_id) .. " reason=" .. tostring(verr))
+                        else
+                            rec.kind = "base"
+                            base_candidates[#base_candidates + 1] = rec
+                        end
+                    end
+                end
+            end
+            table.sort(base_candidates, function(a, b)
+                if a.mod_id ~= b.mod_id then return a.mod_id < b.mod_id end
+                return a.path < b.path
+            end)
+
+            local function claimed_set(rec)
+                local set = {}
+                for _, g in ipairs(rec.tabs) do set[g] = true end
+                for _, g in ipairs(rec.start) do set[g] = true end
+                for _, g in ipairs(rec.entry) do set[g] = true end
+                for _, g in ipairs(rec.tier_good) do set[g] = true end
+                for _, g in ipairs(rec.own_trigger) do set[g] = true end
+                for _, g in ipairs(rec.keep_visible) do set[g] = true end
+                for _, row in ipairs(rec.population) do
+                    for _, g in ipairs(row.guids) do set[g] = true end
+                end
+                for _, g in pairs(rec.tiers) do set[tonumber(g)] = true end
+                return set
+            end
+
+            -- R14 owner decision 2026-12-22: two mods claiming one session
+            -- skip both and log it.
+            local by_session = {}
+            for _, rec in ipairs(base_candidates) do
+                local b = by_session[rec.session]
+                if not b then b = {} by_session[rec.session] = b end
+                b[#b + 1] = rec
+            end
+            local remaining = {}
+            for _, rec in ipairs(base_candidates) do
+                local group = by_session[rec.session]
+                if #group > 1 then
+                    skipped = skipped + 1
+                    local names = {}
+                    for _, other in ipairs(group) do names[#names + 1] = other.mod_id end
+                    enclave_log("enclave_skip", "path=" .. rec.path .. " mod="
+                        .. rec.mod_id .. " reason=duplicate_session session="
+                        .. rec.session .. " with=" .. table.concat(names, ","))
+                else
+                    remaining[#remaining + 1] = rec
+                end
+            end
+
+            -- R15/R16: sorted mod_id first wins a claimed-GUID overlap.
+            local accepted = {}
+            local global_claims = {}
+            for _, rec in ipairs(remaining) do
+                local claims = claimed_set(rec)
+                local conflict_with, conflict_guid = nil, nil
+                for g in pairs(claims) do
+                    if global_claims[g] then
+                        conflict_with = global_claims[g]
+                        conflict_guid = g
+                        break
+                    end
+                end
+                if conflict_with then
+                    skipped = skipped + 1
+                    enclave_log("enclave_skip", "path=" .. rec.path .. " mod="
+                        .. rec.mod_id .. " reason=duplicate_guid guid="
+                        .. tostring(conflict_guid) .. " with=" .. conflict_with)
+                else
+                    for g in pairs(claims) do global_claims[g] = rec.mod_id end
+                    accepted[#accepted + 1] = rec
+                end
+            end
+
+            -- ---- add-on files -------------------------------------------
+            -- Path: <add-on mod root>/data/sbr/addons/<enclave_mod_id>.json.
+            local addon_ok_count = 0
+            local final = {}
+            for _, rec in ipairs(accepted) do
+                local merged = {
+                    session = rec.session, name = rec.name, region = rec.region,
+                    mod_id = rec.mod_id, path = rec.path, tiers = {}, tabs = {},
+                    start = {}, entry = {}, population = {}, tier_good = {},
+                    own_trigger = {}, keep_visible = {}, warnings = rec.warnings or {},
+                }
+                for k, v in pairs(rec.tiers) do merged.tiers[k] = v end
+                for _, f in ipairs({ "tabs", "start", "entry", "tier_good", "own_trigger", "keep_visible" }) do
+                    for _, g in ipairs(rec[f]) do merged[f][#merged[f] + 1] = g end
+                end
+                for _, row in ipairs(rec.population) do
+                    local copy = { tier = row.tier, count = row.count, guids = {} }
+                    for _, g in ipairs(row.guids) do copy.guids[#copy.guids + 1] = g end
+                    merged.population[#merged.population + 1] = copy
+                end
+                local own_claims = claimed_set(rec)
+                local addons = {}
+                for _, mod in ipairs(mods_list) do
+                    if mod.mod_id ~= rec.mod_id then
+                        local apath = slash(mod.path) .. "/data/sbr/addons/" .. rec.mod_id .. ".json"
+                        local atext = open_read(apath)
+                        if atext then
+                            loaded_count = loaded_count + 1
+                            local adoc, aerr
+                            if #atext > ENCLAVE_MAX_BYTES then aerr = "too_large"
+                            else
+                                if atext:sub(1, 3) == "\239\187\191" then atext = atext:sub(4) end
+                                local jerr
+                                adoc, jerr = json_decode(atext)
+                                if adoc == nil then aerr = "bad_json" end
+                            end
+                            if not adoc then
+                                skipped = skipped + 1
+                                enclave_log("enclave_skip", "path=" .. apath .. " mod="
+                                    .. tostring(mod.mod_id) .. " reason=" .. tostring(aerr))
+                            else
+                                local arec, verr = validate_enclave_doc(adoc, {
+                                    is_addon = true, path = apath, mod = mod,
+                                    target = rec.mod_id,
+                                })
+                                if not arec then
+                                    skipped = skipped + 1
+                                    enclave_log("enclave_skip", "path=" .. apath .. " mod="
+                                        .. tostring(mod.mod_id) .. " reason=" .. tostring(verr))
+                                else
+                                    arec.kind = "addon"
+                                    arec.addon_id = mod.mod_id
+                                    addons[#addons + 1] = arec
+                                end
+                            end
+                        end
+                    end
+                end
+                table.sort(addons, function(a, b)
+                    if a.addon_id ~= b.addon_id then return a.addon_id < b.addon_id end
+                    return a.path < b.path
+                end)
+                for _, arec in ipairs(addons) do
+                    local conflict = nil
+                    for tname in pairs(arec.tiers) do
+                        if merged.tiers[tname] then
+                            conflict = "tier_conflict:" .. tname
+                            break
+                        end
+                    end
+                    if not conflict then
+                        local aclaims = claimed_set(arec)
+                        for g in pairs(aclaims) do
+                            if own_claims[g] then
+                                conflict = "duplicate_guid:" .. tostring(g)
+                                break
+                            end
+                        end
+                    end
+                    if conflict then
+                        skipped = skipped + 1
+                        enclave_log("enclave_skip", "path=" .. arec.path .. " mod="
+                            .. arec.addon_id .. " reason=" .. conflict)
+                    else
+                        for tname, g in pairs(arec.tiers) do merged.tiers[tname] = g end
+                        for _, f in ipairs({ "tabs", "start", "entry", "tier_good", "own_trigger", "keep_visible" }) do
+                            for _, g in ipairs(arec[f]) do merged[f][#merged[f] + 1] = g end
+                        end
+                        for _, row in ipairs(arec.population) do
+                            merged.population[#merged.population + 1] = row
+                        end
+                        for g in pairs(claimed_set(arec)) do own_claims[g] = true end
+                        for _, w in ipairs(arec.warnings or {}) do
+                            merged.warnings[#merged.warnings + 1] = w
+                        end
+                        addon_ok_count = addon_ok_count + 1
+                        enclave_log("enclave_addon_ok", "addon=" .. arec.addon_id
+                            .. " adds_to=" .. rec.mod_id .. " path=" .. arec.path)
+                    end
+                end
+                final[#final + 1] = merged
+            end
+
+            -- ---- build the runtime tables -------------------------------
+            local progression, thresholds, forced, always, tier_goods = {}, {}, {}, {}, {}
+            local content_by_session = {}
+            local content_items_set = {}
+            local content_owners = {}
+            local function num_sort(a, b) return a < b end
+            local function sorted_copy(list)
+                local out = {}
+                local seen = {}
+                for _, g in ipairs(list) do
+                    if not seen[g] then seen[g] = true out[#out + 1] = g end
+                end
+                table.sort(out, num_sort)
+                return out
+            end
+            for _, rec in ipairs(final) do
+                local sid = tonumber(rec.session)
+                local content = {}
+                for _, f in ipairs({ "tabs", "start", "entry", "tier_good", "own_trigger" }) do
+                    for _, g in ipairs(rec[f]) do content[#content + 1] = g end
+                end
+                local rows = {}
+                local prog_items = {}
+                for _, row in ipairs(rec.population) do
+                    local level = tonumber(rec.tiers[row.tier])
+                    for _, g in ipairs(row.guids) do
+                        content[#content + 1] = g
+                        rows[#rows + 1] = { item = g, level = level, count = row.count }
+                        prog_items[#prog_items + 1] = g
+                    end
+                end
+                table.sort(rows, function(a, b) return a.item < b.item end)
+                local content_sorted = sorted_copy(content)
+                progression[sid] = sorted_copy(prog_items)
+                thresholds[sid] = rows
+                forced[sid] = sorted_copy(rec.entry)
+                always[sid] = sorted_copy(rec.start)
+                local own_plus = {}
+                for _, g in ipairs(rec.tier_good) do own_plus[#own_plus + 1] = g end
+                for _, g in ipairs(rec.own_trigger) do own_plus[#own_plus + 1] = g end
+                tier_goods[sid] = sorted_copy(own_plus)
+                content_by_session[sid] = content_sorted
+                for _, g in ipairs(content_sorted) do
+                    content_items_set[g] = true
+                    content_owners[g] = sid
+                end
+
+                -- scanner session record for the hide sets
+                local cats, items, content_set, keep = {}, {}, {}, {}
+                for _, g in ipairs(rec.tabs) do cats[tostring(g)] = true end
+                for _, g in ipairs(content_sorted) do
+                    items[tostring(g)] = true
+                    content_set[tostring(g)] = true
+                end
+                for _, g in ipairs(rec.keep_visible) do keep[tostring(g)] = true end
+                local srec = {
+                    guid = rec.session, region = rec.region,
+                    categories = cats, items = items, content = content_set, keep = keep,
+                }
+                sessions[#sessions + 1] = srec
+                session_by_guid[rec.session] = srec
+                for g in pairs(cats) do session_categories[g] = srec end
+                for g in pairs(cats) do session_owned[g] = srec end
+                for g in pairs(items) do session_owned[g] = srec end
+            end
+            local content_items = {}
+            for g in pairs(content_items_set) do content_items[#content_items + 1] = g end
+            table.sort(content_items, num_sort)
+            enclave_out = {
+                progression = progression, thresholds = thresholds,
+                forced = forced, always = always, tier_goods = tier_goods,
+                content = content_by_session, content_items = content_items,
+                content_owners = content_owners,
+            }
+            for _, rec in ipairs(final) do
+                enclave_log("enclave_ok", "mod=" .. rec.mod_id .. " session="
+                    .. tostring(rec.session) .. " name=" .. tostring(rec.name)
+                    .. " region=" .. tostring(rec.region) .. " content="
+                    .. tostring(#(content_by_session[tonumber(rec.session)] or {})))
+                for _, w in ipairs(rec.warnings or {}) do
+                    enclave_log("enclave_warn", "mod=" .. rec.mod_id .. " " .. tostring(w))
+                end
+            end
+            enclave_log("enclave_scan", "loaded=" .. tostring(loaded_count)
+                .. " accepted=" .. tostring(#final)
+                .. " skipped=" .. tostring(skipped)
+                .. " addons=" .. tostring(addon_ok_count))
+        end
+        -- ---------------- end Enclave file reader ------------------------
 
         -- ---------------- collect op programs (include closure per mod) ---
         local mod_programs = {}
@@ -4933,6 +5854,50 @@ if (not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD then
             local parts = {}
             for i = 1, #runtime_items_list do parts[i] = tostring(runtime_items_list[i]) end
             cache_lines[#cache_lines + 1] = "ITEMS " .. table.concat(parts, " ") .. "\n"
+            if enclave_out then
+                local sids, seen_s = {}, {}
+                for _, tbl in ipairs({ enclave_out.progression or {}, enclave_out.forced or {},
+                        enclave_out.always or {}, enclave_out.tier_goods or {},
+                        enclave_out.content or {}, enclave_out.thresholds or {} }) do
+                    for sid in pairs(tbl) do
+                        if not seen_s[sid] then seen_s[sid] = true sids[#sids + 1] = sid end
+                    end
+                end
+                table.sort(sids)
+                local function enc_list(tag, sid, list)
+                    local p = {}
+                    for i = 1, #(list or {}) do p[i] = tostring(list[i]) end
+                    cache_lines[#cache_lines + 1] = tag .. " " .. tostring(sid)
+                        .. (#p > 0 and (" " .. table.concat(p, " ")) or "") .. "\n"
+                end
+                for _, sid in ipairs(sids) do
+                    enc_list("ENC_PROG", sid, (enclave_out.progression or {})[sid])
+                    local rows = (enclave_out.thresholds or {})[sid]
+                    local tparts = {}
+                    for i = 1, #(rows or {}) do
+                        local r = rows[i]
+                        tparts[i] = tostring(r.item) .. ":" .. tostring(r.level) .. ":" .. tostring(r.count)
+                    end
+                    cache_lines[#cache_lines + 1] = "ENC_THRESH " .. tostring(sid)
+                        .. (#tparts > 0 and (" " .. table.concat(tparts, " ")) or "") .. "\n"
+                    enc_list("ENC_FORCED", sid, (enclave_out.forced or {})[sid])
+                    enc_list("ENC_ALWAYS", sid, (enclave_out.always or {})[sid])
+                    enc_list("ENC_TIER", sid, (enclave_out.tier_goods or {})[sid])
+                    enc_list("ENC_CONTENT", sid, (enclave_out.content or {})[sid])
+                end
+                local owners = {}
+                for g, sid in pairs(enclave_out.content_owners or {}) do
+                    owners[#owners + 1] = { g, sid }
+                end
+                table.sort(owners, function(a, b) return a[1] < b[1] end)
+                for _, pair in ipairs(owners) do
+                    cache_lines[#cache_lines + 1] = "ENC_OWN " .. tostring(pair[1]) .. " " .. tostring(pair[2]) .. "\n"
+                end
+                local ip = {}
+                for i = 1, #(enclave_out.content_items or {}) do ip[i] = tostring(enclave_out.content_items[i]) end
+                cache_lines[#cache_lines + 1] = "ENC_ITEMS"
+                    .. (#ip > 0 and (" " .. table.concat(ip, " ")) or "") .. "\n"
+            end
             local cache_text = table.concat(cache_lines)
             local tmp_path = OUT_DIR .. "/SBR_scan3_cache.txt.tmp"
             local final_path = OUT_DIR .. "/SBR_scan3_cache.txt"
@@ -4968,6 +5933,7 @@ if (not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD then
         _G.SBR_RUNTIME_SCAN = {
             ready = true, token = token,
             sessions = runtime_sessions, items = runtime_items_list,
+            enclaves = enclave_out,
         }
         -- If SBR's Lua state was reset by a mod reload, the _G probe above
         -- cannot see the old pass. The cache written before the reload still
