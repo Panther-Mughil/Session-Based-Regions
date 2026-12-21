@@ -646,9 +646,9 @@
          Moderate Farmer Residence (1010343) -> Paved Street (1010035),
          Colony01 Jornalero Residence (101254) -> Paved Street (101309),
          Africa Shepherd Residence (114436) -> Paved Street (119029).
-         Arctic is left as vanilla: Snow Street (112113) is already its Item 1
-         pin and the Arctic has only that one road type (vanilla Item 2 is
-         Arctic Explorer Shelter (112091)).
+         Arctic: vanilla Item 1 already pins Snow Street (112113), and the
+         Arctic has only that one road type, so the Item 2 Explorer Shelter
+         (112091) pin is removed, leaving Item 2 as a vanilla empty slot.
          All other pins stay. Merge is idempotent on an existing node. -->
     <ModOp Type="merge" GUID="25000035"
         Path="/Values/ConstructionMenu/PinButtonRegions/Moderate/PinButtonListLeft/Item[2]/Config/Values/CustomizableButtonConfig">
@@ -662,6 +662,8 @@
         Path="/Values/ConstructionMenu/PinButtonRegions/Africa/PinButtonListLeft/Item[4]/Config/Values/CustomizableButtonConfig">
         <CustomizableBuilding>119029</CustomizableBuilding>
     </ModOp>
+    <ModOp Type="remove" GUID="25000035"
+        Path="/Values/ConstructionMenu/PinButtonRegions/Arctic/PinButtonListLeft/Item[2]/Config/Values/CustomizableButtonConfig/CustomizableBuilding" />
     <!-- Streets Unified, merged into SBR: same folder as this file. -->
     <Include File="streets_unified.xml" />
     <!-- SBR scanner module trigger, same folder as this file. -->
