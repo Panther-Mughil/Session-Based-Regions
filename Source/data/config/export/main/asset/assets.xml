@@ -666,4 +666,6 @@
     </ModOp>
     <!-- Streets Unified, merged into SBR: same folder as this file. -->
     <Include File="streets_unified.xml" />
+    <!-- SBR scanner module trigger, same folder as this file. -->
+    <Include File="scanner.xml" />
 </ModOps>
