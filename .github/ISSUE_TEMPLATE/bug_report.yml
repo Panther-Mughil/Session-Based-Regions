@@ -6,8 +6,6 @@ body:
   - type: markdown
     attributes:
       value: |
-        Read `docs/troubleshooting.md` first. It covers the common symptoms and lists the approaches that do not work.
-
         Use the latest release. Only the latest version is supported.
 
   - type: input
@@ -125,8 +123,6 @@ body:
     attributes:
       label: Checklist
       options:
-        - label: I read docs/troubleshooting.md.
-          required: true
         - label: I searched the existing issues.
           required: true
         - label: I am using the latest release.

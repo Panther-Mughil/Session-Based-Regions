@@ -14,11 +14,11 @@ A clear line in your mod description is enough, for example:
 
 > Session menu gate built with Session Based Regions by Panther.
 
-This is a request for credit. It is not an extra condition of the MIT License. The NOTICE section of `LICENSE` holds the wording.
+This is a request for credit. It is not an extra condition of the MIT License.
 
 ## Streets Unified
 
-Streets Unified is by Panther. It ships inside the mod as `Mod/[Component] Streets Unified` under the same MIT license. The earlier standalone copy is kept under `archive/2026_12_21_pre_sbr_import/companions/`.
+Streets Unified is by Panther. It ships inside the mod as `Source/[Component] Streets Unified` under the same MIT license.
 
 ## Verification
 

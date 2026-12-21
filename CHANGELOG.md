@@ -6,6 +6,8 @@ All notable changes to this project are listed here. The format follows [Keep a 
 
 ### Changed
 
+- 2026-12-21 (owner): repository layout. The repo holds only `Source/` (the mod, formerly `Mod/`, including the Streets Unified component), `README.md`, `CHANGELOG.md`, `CREDITS.md` and `LICENSE`. Releases are `Session_Based_Regions_<version>.zip` attached to a GitHub Release. The old offline scanner and generator, `archive/`, `docs/` and the repo `AGENTS.md` are removed from the repo and stay in git history.
+
 - 2026-12-21: prepared for public release as "Session Based Regions". `LICENSE` is the MIT text with the credit and trademark NOTICE appended; the `NOTICE` file moved to `archive/2026_12_21_docs_trim/`. Long tool docs moved to the same folder. README and AGENTS.md shortened.
 - 2026-12-21 (owner): the runtime-scan build is not a test. It is the official rebuild of Session Based Regions with an in-game scanner. Test labels removed from the docs, and the old GitHub workflows (`ci.yml`, `app-build.yml`, which pointed at the archived `pyproject.toml`, `src` and `tests`) moved to `archive/2026_12_21_pre_sbr_import/github_workflows/`. Known untested in game: re-hide watch list scope, right-click restore, fast street guard.
 
