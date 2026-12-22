@@ -3400,9 +3400,24 @@ do
             rehide_due(LOG_STATE.state_path("rehide_full_stamp"), 0)
             rehide_due(LOG_STATE.state_path("rehide_watch_stamp"), 0)
         end
-        -- SBR-26: measure the pass, only when it did hiding work, so the
-        -- 2 s creative re-fire stays quiet. Log only; decides nothing.
-        if via_path == "event" or #unlocked > 0 or _reseeded > 0 then
+        -- SBR-26: measure the pass. Log only; decides nothing. One line per
+        -- arrival, then at most 3 timer lines per trip: in creative mode some
+        -- hide items read unlocked again every few seconds (SBR-57), and
+        -- SBR.log has no size cap. The timer lines name those items.
+        local _cost = _G.__sbr_cost
+        if type(_cost) ~= "table" or _cost.key ~= _rkey then
+            _cost = { key = _rkey, n = 0 }
+            _G.__sbr_cost = _cost
+        end
+        local _timer_hid = via_path ~= "event" and #unlocked > 0
+        if via_path == "event" or _reseeded > 0
+                or (_timer_hid and _cost.n < 3) then
+            local _names = ""
+            if _timer_hid then
+                _cost.n = _cost.n + 1
+                _names = " | guids=" .. table.concat(unlocked, ",", 1,
+                    math.min(#unlocked, 40))
+            end
             LOG_STATE.log_write(log_stamp() .. " | " .. IDENT
                 .. " | entry_cost | session=" .. tostring(sid_num)
                 .. " | via=" .. via_path .. " | trip=" .. tostring(_trip)
@@ -3410,7 +3425,7 @@ do
                     (os.clock() - LOG_STATE.entry_t0) * 1000)
                 .. " | hide=" .. tostring(#hide_items)
                 .. " | relocked=" .. tostring(#unlocked)
-                .. " | reseeded=" .. tostring(_reseeded))
+                .. " | reseeded=" .. tostring(_reseeded) .. _names)
         end
     elseif hide_items then
         pcall(gate_log, sid, "apply", "host_guard", "absent", total, 0, {
