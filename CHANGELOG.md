@@ -4,7 +4,9 @@ All notable changes to this project are listed here. The format follows [Keep a 
 
 ## [Unreleased]
 
-### 2026-12-23
+## [1.0.1] - 2026-12-23
+
+### Fixed
 
 - SBR now waits for its scan of your mods to finish before it changes any menu, and tries again if the scan fails.
 - Fixed a script error that could happen after leaving an Enclave or loading a save inside one.
@@ -12,9 +14,12 @@ All notable changes to this project are listed here. The format follows [Keep a 
 - Fixed New World tabs and earned items staying locked after reloading a save made inside an Enclave. Loading an older save may give back something you unlocked later.
 - SBR no longer has a built-in list of items from other mods. It finds them by scanning your mods.
 - Entering an Enclave does less work, and the log now shows how long it took.
-- The Streets tabs are no longer hidden and unlocked again every few seconds inside an Enclave. The log is shorter and the scan results now save correctly. Not tested in game yet.
+- The Streets tabs are no longer hidden and unlocked again every few seconds inside an Enclave. The log is shorter and the scan results now save correctly.
+- The log shows the real SBR version and takes each Enclave's name from its own Enclave file.
 
-### 2026-12-22
+## [1.0.0] - 2026-12-22
+
+### Added and changed
 
 - Scanner hardening: it matches the official loader and is never worse than the old scanner. It is 3.5 times faster.
 - Enclave files are read at runtime from each Enclave mod (`data/sbr/enclave.json`). The built-in Enclave tables are removed.

@@ -2993,7 +2993,11 @@ if (not _G.SBR_SCAN3_GAVE_UP)
                 content = content_by_session, content_items = content_items,
                 content_owners = content_owners,
             }
+            -- Display names for the log, from each Enclave file.
+            enclave_out.names = {}
             for _, rec in ipairs(final) do
+                local label = tostring(rec.name or ""):gsub("[%c|]", " "):sub(1, 40)
+                if label ~= "" then enclave_out.names[tonumber(rec.session)] = label end
                 enclave_log("enclave_ok", "mod=" .. rec.mod_id .. " session="
                     .. tostring(rec.session) .. " name=" .. tostring(rec.name)
                     .. " region=" .. tostring(rec.region) .. " content="

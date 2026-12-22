@@ -2,7 +2,7 @@
 
 Session Based Regions (SBR) is one shared Anno 1800 mod. Other mods build **Enclaves** on top of it. An Enclave is a session (a separate map you travel to) that a mod makes inside a vanilla region. SBR shows the Enclave's own build menu there and hides the host region's menu.
 
-Mod ID `session_based_regions`, version `1.0.0`. Streets Unified is built in: all seven streets and the four Streets tabs are unlocked from the start in every region, and the bottom bar shows each region's own roads (the Arctic shows Snow Street only). The right-click menu is off inside an Enclave and back on outside.
+Mod ID `session_based_regions`, version `1.0.1`. Streets Unified is built in: all seven streets and the four Streets tabs are unlocked from the start in every region, and the bottom bar shows each region's own roads (the Arctic shows Snow Street only). The right-click menu is off inside an Enclave and back on outside.
 
 ## Install
 
@@ -27,9 +27,17 @@ Ship `data/sbr/enclave.json` in your own mod. It is format 1: plain JSON data, r
 
 The full format description will follow later.
 
-## Known untested in game
+## Test status
 
-The scanner, Enclave files, the right-click switch, road unlocks and the Arctic bottom bar.
+Tested in game on 2026-12-23, in a creative save: the scanner, three Enclave files, and switching between Enclaves and host regions.
+
+Not tested in game yet: returning home in a normal save, reloading a save made inside an Enclave, the right-click switch, the Arctic bottom bar and co-op.
+
+## Known limits
+
+- **Co-op:** two players in different sessions can change each other's build menu.
+- **Older saves:** loading an older save made inside an Enclave may give back something you unlocked later than that save.
+- **Deleted files:** do not delete SBR's `SBR_state_*` files in the game's `logs` folder while your save is inside an Enclave. Some mod buildings and earned items could then stay locked at home.
 
 ## Repository layout
 
