@@ -20,81 +20,23 @@
 -- longer built in. They come from the Enclave files read by scanner.lua and
 -- arrive at runtime in SBR_RUNTIME_SCAN.enclaves.
 
-local EXPECTED_PROGRESSION = {
-    [1405000000] = 37,
-    [2001202000] = 38,
-    [2001204000] = 36,
-}
-
-local EXPECTED_ALWAYS = {
-    [1405000000] = 4,
-    [2001202000] = 12,
-    [2001204000] = 14,
-}
-
 local ALWAYS_UNLOCKED = {
     101308, 101309, 112113, 114523, 119029, 1000178, 1010035, 1500005200
 }
 
--- Base-game lock facts copied from Projects/Session Based Regions/Source/
--- data/vanilla/default_unlocked_census.json and default_locked.json (minus
--- assets named by a vanilla unlock trigger). Vanilla GUIDs only; nothing here
--- came from a mod scan. Lua cannot read the game's packed archives, so these
--- two base-game facts stay embedded.
+-- Base-game lock facts. Every GUID here is a base-game asset in one of the
+-- four base region menus whose own Locked/DefaultLockedState is 0 (or is
+-- inherited as 0), which no base-game trigger unlocks and which names no
+-- DLCDependency (a DLC item must never be forced open): it is open from the
+-- first minute of a game. Never add a mod GUID: mod items come from the scan,
+-- and what they read before SBR hid them is in the ledger.
 local VANILLA_DEFAULT_UNLOCKED = {
-    122967, 850146, 1442527, 1445007, 8855906, 8855907, 8877936, 14683951, 250055000, 250055001, 601127010, 601127011,
-    601127017, 601127018, 1337500738, 1337500754, 1337500755, 1337500770, 1337500774, 1337500778, 1337500779, 1337500780, 1337500784, 1337500790,
-    1337500794, 1337500795, 1337502207, 1337502208, 1337502209, 1337502210, 1337502211, 1337502212, 1337502213, 1337502214, 1337502215, 1337502216,
-    1337502217, 1337502218, 1337502219, 1337502220, 1337502221, 1337502333, 1337502334, 1337502335, 1337502336, 1337502337, 1337504219, 1337504250,
-    1337504251, 1337504252, 1337504253, 1337504254, 1337504255, 1337504893, 1337504897, 1337504901, 1337504905, 1337504909, 1337504913, 1337504917,
-    1337504921, 1337504925, 1337504929, 1337504933, 1337504937, 1337504969, 1337504973, 1337504977, 1337504981, 1337504997, 1337505054, 1337505058,
-    1337505062, 1337505063, 1337505067, 1337505071, 1337505075, 1337507005, 1337507010, 1337507014, 1337507018, 1358000000, 1358000003, 1358000067,
-    1358000072, 1358000075, 1358000078, 1358000083, 1358000089, 1358000095, 1358000096, 1358000105, 1358000106, 1358000107, 1400000061, 1400150100,
-    1400150103, 1400150107, 1400150115, 1400150121, 1400150122, 1400150148, 1400150166, 1400150167, 1400150168, 1400150173, 1400150178, 1400150180,
-    1400150184, 1400150205, 1400150208, 1400150216, 1400150223, 1400150224, 1400150225, 1400150226, 1400150227, 1400150229, 1400150232, 1400150235,
-    1400150288, 1400200000, 1400200001, 1400200002, 1400200003, 1400200004, 1400200005, 1400200006, 1400200007, 1400200008, 1400200009, 1400200010,
-    1400200011, 1400200012, 1400200013, 1400200014, 1400200015, 1400200016, 1400200017, 1400200018, 1400200019, 1400200158, 1400200159, 1400200160,
-    1400200161, 1400200162, 1400200163, 1400200171, 1400200172, 1400200173, 1400200174, 1400200175, 1400200176, 1400200177, 1400200178, 1400200179,
-    1400200180, 1400200181, 1400200182, 1400200183, 1400201005, 1404001138, 1404001142, 1404001143, 1404001251, 1404001252, 1404001253, 1404001254,
-    1404001255, 1404001256, 1404001257, 1404001258, 1404004110, 1404004111, 1404004112, 1404004113, 1404004114, 1475100124, 1500001001, 1500001002,
-    1500001003, 1500001004, 1500010224, 1500010401, 1500010402, 1500010415, 1500010428, 1500010703, 1500010704, 1500010705, 1500010816, 1500011043,
-    1500011044, 1500011110, 1500011232, 1500011233, 1500011236, 1500011238, 1500011250, 1500011350, 1500011380, 1500011381, 1500011382, 1500011566,
-    1500011567, 1500011613, 1500011632, 1500011652, 1500030052, 1500030054, 1500030056, 1500030058, 1500030060, 1500030062, 1500030064, 1500030066,
-    1500030068, 1500030070, 1500030071, 1500030073, 1500030075, 1500030077, 1500030079, 1500030081, 1500030083, 1500030085, 1500030087, 1500030089,
-    1500030091, 1500030093, 1500200630, 1500301412, 1500302373, 1500302374, 1500302570, 1500302680, 1500302681, 1500302682, 1500302686, 1500302688,
-    1500302708, 1500302776, 1500302779, 1500302817, 1500302818, 1500303188, 1500303263, 1500303291, 1500303292, 1500303293, 1500303294, 1500303295,
-    1500303296, 1500303304, 1500303307, 1554900089, 1554900091, 1555000102, 1555000164, 1555000165, 1555000181, 1742004455, 1742004459, 1742100017,
-    1742100215, 1742100216, 1742100217, 1742100218, 1742100219, 1742100220, 1742100221, 1742100244, 1742100356, 1742100357, 1742100358, 1742100359,
-    1742100360, 1742100361, 1742100362, 1742100363, 1742100364, 1742100365, 1742100366, 1742100367, 1742100368, 1742100369, 1742100370, 1742100371,
-    1742100372, 1742100373, 1742100448, 1742100449, 1742100450, 1742100524, 1742100525, 1742100534, 1742100549, 1742100550, 1742100551, 1742100558,
-    1742100602, 1742100603, 1742100630, 1742100651, 1742100652, 1742100689, 1742100695, 1742100696, 1742100697, 1742101027, 1742101028, 1742101029,
-    1742101030, 1742101031, 1742101032, 1742101033, 1742101034, 1742101051, 1742101052, 1742102002, 1742102056, 1742102080, 1742102082, 1742102084,
-    1742102086, 1742102088, 1742102101, 1742102103, 1742102105, 1742102107, 1742102116, 1742102126, 1800000402, 1888999340, 1888999377, 1888999393,
-    1888999396, 1888999405, 1888999408, 1888999440, 1888999442, 1888999471, 1888999479, 1888999491, 1888999496, 1888999499, 1888999503, 1888999504,
-    1888999523, 1888999545, 1888999553, 1888999558, 1888999565, 1888999575, 1888999580, 1888999604, 1888999609, 1888999656, 1888999751, 1888999767,
-    1888999800, 1888999803, 1888999819, 1888999822, 1888999834, 1888999844, 1900100082, 1900100100, 1900100101, 1919811000, 1919811001, 1919811002,
-    1919811003, 1919811004, 1919811005, 1957001165, 1957003404, 1957003405, 1957003441, 1957003442, 1957003443, 1957003444, 1957003445, 1957003448,
-    1957005200, 1957005204, 1957005261, 1957006345, 1957007001, 1957008401, 1957008402, 1957008403, 1957008404, 1957008405, 1957008411, 1957008412,
-    1957008413, 1957008414, 1957008421, 1957008432, 1957008433, 1957008434, 1957009011, 1957009012, 1957009013, 1957009014, 1957009016, 1957009017,
-    1957009018, 1957009019, 1999002110, 1999002112, 2000999602, 2001202020, 2001202027, 2001202028, 2001202029, 2001202030, 2001202037, 2001202038,
-    2001202039, 2001202040, 2001202060, 2001202061, 2001202062, 2001202063, 2001202064, 2001202066, 2001202067, 2001202068, 2001202069, 2001202070,
-    2001202071, 2001202072, 2001202073, 2001202075, 2001202076, 2001202077, 2001202078, 2001202079, 2001202080, 2001202081, 2001202082, 2001202083,
-    2001202084, 2001202085, 2001202087, 2001202088, 2001202089, 2001202090, 2001202091, 2001202092, 2001202093, 2001202094, 2001202095, 2001202096,
-    2001202097, 2001202098, 2001202099, 2001202108, 2001202109, 2001202110, 2001202111, 2001202112, 2001202113, 2001202114, 2001202115, 2001202116,
-    2001202117, 2001202118, 2001202120, 2001202121, 2001202122, 2001202123, 2001202124, 2001202125, 2001202126, 2001202127, 2001202128, 2001202129,
-    2001202130, 2001202131, 2001202132, 2001202133, 2001202134, 2001202137, 2001202138, 2001202139, 2001202140, 2001202141, 2001202152, 2001202153,
-    2001202154, 2001202155, 2001202171, 2001202179, 2001202181, 2001202200, 2001202242, 2001202472, 2001204010, 2001204011, 2001204012, 2001204013,
-    2001204025, 2001204026, 2001204027, 2001204050, 2001204051, 2001204052, 2001204053, 2001204054, 2001204055, 2001204056, 2001204057, 2001204058,
-    2001204059, 2001204060, 2001204061, 2001204062, 2001204063, 2001204064, 2001204065, 2001204066, 2001204067, 2001204068, 2001204069, 2001204070,
-    2001204071, 2001204072, 2001204073, 2001204074, 2001204075, 2001204160, 2001204161, 2001204162, 2001204172, 2001204250, 2001204251, 2001204252,
-    2001204259, 2001229950, 2001229951, 2001229952, 2001229953, 2031330155, 2084100601, 2100115002, 2100115004, 2100115006, 2100115008, 2100115010, 2100115012, 2100115014, 2100115016,
-    2100115018, 2100115020, 2100115022, 2100115024, 2100115026, 2100115028, 2100115030, 2100115200, 2100116100, 2100116106, 2100116127, 2100116128,
-    2100116130, 2100116141, 2100116149, 2100116156, 2100116159, 2100116163, 2100116166, 2100116191, 2100118120, 2100119239, 2100119270, 2100119282,
-    2100119300, 2100119336, 2100119372, 2100119373, 2100119374, 2100119382, 2100119389, 2100119403, 2100119410, 2100119417, 2100119424, 2100119428,
-    2100119432, 2100119472, 2100119479, 2100119499, 2100119500, 2100119657, 2100119660, 2100119661, 2100119662, 2100119670, 2100119673, 2100119710,
-    2143505313, 2143505316, 2143505318, 2143505328, 2143505403, 2143505412, 2143505417, 2143505418, 2143505419, 2143505420, 2143505421, 2143505422,
-    2143505518, 2143505536, 2143505634, 2143505703, 2143505705, 2143505707, 2143505803, 2143505812, 2143505861, 2143505862, 2143505863, 2143505864,
-    2143505865, 2143506018, 2143506019, 2143506029
+    2438, 2457, 5466, 7182, 7281, 7291, 7425, 7431, 112790, 112791, 112792, 114553,
+    114554, 114555, 116342, 116343, 116344, 116345, 117897, 119011, 119012, 119014, 119015, 119024,
+    131777, 131778, 132779, 133887, 133888, 133889, 134879, 134880, 249950, 269083, 269084, 269085,
+    269086, 269549, 500092, 500094, 500111, 500116, 500137, 500138, 500149, 500150, 500447, 500943,
+    500945, 500949, 500950, 500952, 500953, 500954, 501007, 501008, 502107, 601460, 601461, 601462,
+    601463, 25000189, 25000190, 25000191, 25000192, 25000193, 25000194
 }
 
 local VANILLA_SENTINEL_CANDIDATES = {
@@ -1735,6 +1677,56 @@ LOG_STATE.ledger_add = function(unlocked_guids)
     return added
 end
 
+-- Last-trip memory. ledger_return deletes a host line once the item is back.
+-- A save made inside an Enclave can be loaded again after that, with its hide
+-- set still locked and nothing left in the ledger to give back. So the host
+-- set of the last trip is kept beside the ledger, one GUID per line, and a
+-- trip that starts with the hide set already locked puts it back
+-- (ledger_reseed; lines already in the ledger are kept as they are).
+LOG_STATE.lasttrip_path = function(token)
+    return LOG_STATE.dir .. "/SBR_state_lasttrip_" .. participant_key()
+        .. "_" .. tostring(token) .. ".txt"
+end
+LOG_STATE.lasttrip_write = function(token, entries)
+    if LOG_STATE.no_write then return end
+    local lines = { "v1|" .. participant_key() .. "|" .. tostring(token) }
+    for i = 1, #entries do
+        if tostring(entries[i].owner) == "host" then
+            lines[#lines + 1] = tostring(entries[i].guid)
+        end
+    end
+    lines[#lines + 1] = "end"
+    local path = write_path(LOG_STATE.lasttrip_path(token))
+    local ok, err = pcall(function()
+        local out = io.open(path .. ".tmp", "w")
+        if not out then error("cannot open temp for write") end
+        out:write(table.concat(lines, "\n") .. "\n")
+        out:close()
+        if not portable_replace(path .. ".tmp", path) then error("rename failed") end
+    end)
+    if not ok then note_probe(path, "lasttrip_write:" .. tostring(err)) end
+end
+LOG_STATE.ledger_reseed = function(hide_items)
+    local token = LOG_STATE.ledger_token()
+    local f = io_open_any(LOG_STATE.lasttrip_path(token), "r")
+    if not f then return 0 end
+    local rok, data = pcall(function() return f:read("*a") end)
+    pcall(function() f:close() end)
+    local head = "v1|" .. participant_key() .. "|" .. tostring(token) .. "\n"
+    if not rok or type(data) ~= "string" or data:sub(1, #head) ~= head
+            or data:sub(-4) ~= "end\n" then return 0 end
+    local hidden = {}
+    for i = 1, #hide_items do hidden[hide_items[i]] = true end
+    local back = {}
+    for line in data:sub(#head + 1):gmatch("%d+") do
+        local g = tonumber(line)
+        if hidden[g] and LOG_STATE.ledger_owner_of(g) == "host" then
+            back[#back + 1] = g
+        end
+    end
+    return LOG_STATE.ledger_add(back)
+end
+
 -- Read the state of each GUID SBR is about to relock; any GUID that reads
 -- unlocked (read call: ts.Unlock.GetIsUnlocked, the same call the old entry
 -- snapshot used) is added to the ledger BEFORE the caller locks anything.
@@ -1802,12 +1794,34 @@ LOG_STATE.ledger_return = function(owner)
             kept[#kept + 1] = e
         end
     end
+    if want == "host" and fresh > 0 then LOG_STATE.lasttrip_write(token, entries) end
     local tries = 0
     if pending > 0 then
         if fresh > 0 then tries = 1 else tries = (led.tries or 0) + 1 end
     end
+    -- SBR-53: after 5 passes an item that still reads locked will not come
+    -- back (for example its mod was removed). Drop its line and log it; the
+    -- caller latches on the returned tries exactly as before.
+    local file_tries = tries
+    if pending > 0 and tries >= 5 then
+        local live, dropped = {}, {}
+        for i = 1, #kept do
+            local e = kept[i]
+            if tostring(e.owner) == want and e.state == "p" then
+                dropped[#dropped + 1] = tostring(e.guid)
+            else
+                live[#live + 1] = e
+            end
+        end
+        kept = live
+        file_tries = 0
+        LOG_STATE.log_write(log_stamp() .. " | " .. IDENT
+            .. " | ledger_dropped | owner=" .. want
+            .. " | n=" .. tostring(#dropped)
+            .. " | guids=" .. table.concat(dropped, ",", 1, math.min(#dropped, 20)))
+    end
     if returned > 0 then
-        local ok, err = LOG_STATE.ledger_write(token, kept, tries)
+        local ok, err = LOG_STATE.ledger_write(token, kept, file_tries)
         if not ok then note_probe(LOG_STATE.ledger_path(token),
             "ledger_write:" .. tostring(err)) end
     end
@@ -2778,6 +2792,8 @@ local via_path = (via_override == "event") and "event" or "timer"
 -- the next entry whether this process has been ticking outside (arrived
 -- from outside) or is fresh (loaded directly inside).
 local pulse_new = pulse_new_process()
+if pulse_new then _G.__sbr_reseed_done = nil end
+LOG_STATE.entry_t0 = os.clock()
 local sid, sid_num = session_guid()
 LOG_STATE.publish_state()
 if not sid_num then return end
@@ -2877,22 +2893,16 @@ local tier_count = tier_items and #tier_items or 0
 -- latches after a normal-mode pass that deliberately does not unlock them.
 local total = progression_count + forced_count + always_count + tier_count
 
--- Runtime self-check. A fragment that loaded short would lock a session with
--- a partial menu, so refuse the whole session instead of half-applying. Log
--- one BAD-FRAGMENT line (the 60 s dedupe collapses repeats) and take no lock
--- or unlock action.
+-- Runtime self-check: an Enclave with no hide set is not applied. The Enclave
+-- file itself is validated by scanner.lua before it is published, so no item
+-- counts are expected here. Log one BAD-FRAGMENT line (the 60 s dedupe
+-- collapses repeats) and take no lock or unlock action.
 local hide_count = hide_items and #hide_items or 0
-local expected_prog = EXPECTED_PROGRESSION[sid_num]
-local expected_always = EXPECTED_ALWAYS[sid_num]
-if (hide_count == 0)
-        or (expected_prog and progression_count < expected_prog)
-        or (expected_always and always_count < expected_always) then
+if hide_count == 0 then
     pcall(gate_log, sid, "BAD-FRAGMENT", "selfcheck", "none", total, 0, {
         "hide=" .. tostring(hide_count),
-        "progression=" .. tostring(progression_count) .. ":"
-            .. tostring(expected_prog or "?"),
-        "always=" .. tostring(always_count) .. ":"
-            .. tostring(expected_always or "?"),
+        "progression=" .. tostring(progression_count),
+        "always=" .. tostring(always_count),
     })
     return
 end
@@ -3058,7 +3068,9 @@ local rehide_n = 0
 -- Token belt covers rehide too: a stale timer pass is a relock
 -- however it is spelled. No live entered-token for this trip ->
 -- no rehide relock (the pass still verify-reads above, read-only).
-if mode == "normal" and hide_items and LOG_STATE.session_confirm[sid_num] then
+-- On an arrival pass the hide block below does the full read and relock, and
+-- unlock writes land late, so a re-hide here would relock every item twice.
+if apply_already and hide_items and LOG_STATE.session_confirm[sid_num] then
     rehide_n = rehide_pass(hide_items)
     if rehide_n > 0 then
         pcall(gate_log, sid, "apply", "rehide", "absent", total, rehide_n, {
@@ -3353,6 +3365,15 @@ do
         -- an already locked GUID every timer tick did nothing to the lock
         -- state but made the creative-mode apply (which never latches a
         -- marker) issue 300+ relock calls per tick against the menu UI.
+        -- Once per process and trip, read before any relock: the hide set is
+        -- already locked only when this trip did not start from a host, as
+        -- when a save made inside the Enclave is loaded.
+        local _rkey = tostring(sid_num) .. "|" .. tostring(_trip)
+        local _reseed = false
+        if mode ~= "unknown" and _G.__sbr_reseed_done ~= _rkey then
+            _G.__sbr_reseed_done = _rkey
+            _reseed = not sentinel_unlocked(sid_num)
+        end
         local unlocked = {}
         for i = 1, #hide_items do
             local g = hide_items[i]
@@ -3371,6 +3392,25 @@ do
                 local ok, err = pcall(ts.Unlock.SetRelockNet, unlocked[i])
                 if not ok then note_fail(unlocked[i], err) end
             end
+        end
+        local _reseeded = _reseed and LOG_STATE.ledger_reseed(hide_items) or 0
+        -- This pass was a full read, so the 60 s full re-hide starts from
+        -- here; its unlock writes have not landed yet.
+        if mode == "normal" then
+            rehide_due(LOG_STATE.state_path("rehide_full_stamp"), 0)
+            rehide_due(LOG_STATE.state_path("rehide_watch_stamp"), 0)
+        end
+        -- SBR-26: measure the pass, only when it did hiding work, so the
+        -- 2 s creative re-fire stays quiet. Log only; decides nothing.
+        if via_path == "event" or #unlocked > 0 or _reseeded > 0 then
+            LOG_STATE.log_write(log_stamp() .. " | " .. IDENT
+                .. " | entry_cost | session=" .. tostring(sid_num)
+                .. " | via=" .. via_path .. " | trip=" .. tostring(_trip)
+                .. " | ms=" .. string.format("%.0f",
+                    (os.clock() - LOG_STATE.entry_t0) * 1000)
+                .. " | hide=" .. tostring(#hide_items)
+                .. " | relocked=" .. tostring(#unlocked)
+                .. " | reseeded=" .. tostring(_reseeded))
         end
     elseif hide_items then
         pcall(gate_log, sid, "apply", "host_guard", "absent", total, 0, {
