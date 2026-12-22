@@ -443,6 +443,7 @@ end
 local function sbr_runtime_get()
     local rt = _G.SBR_RUNTIME_SCAN
     if rt and rt.ready then
+        if next(rt.sessions or {}) == nil then return nil end
         if rt.built then return rt end
         return sbr_runtime_build(rt)
     end
@@ -956,6 +957,18 @@ LOG_STATE.log_write = function(line)
     return wrote
 end
 
+-- SBR-37: one scan_wait line per wait (scan missing until ready), never one
+-- per timer tick. The flag lives in _G so chunk re-runs share it.
+LOG_STATE.scan_wait_log = function(where)
+    if _G.SBR_SCAN_WAIT_LOGGED then return end
+    _G.SBR_SCAN_WAIT_LOGGED = true
+    LOG_STATE.log_write(log_stamp() .. " | " .. IDENT
+        .. " | scan_wait | where=" .. tostring(where))
+end
+LOG_STATE.scan_wait_clear = function()
+    _G.SBR_SCAN_WAIT_LOGGED = nil
+end
+
 -- Append one block to the opt-in debug log. Off = no reads beyond the cached
 -- flag check above and zero writes. Size is tracked in memory per process
 -- (_G.__sbr_debug_size); the file is rotated once to SBR_debug.prev.log when
@@ -1262,7 +1275,10 @@ LOG_STATE.native_probe = function()
                         local dec = "none"
                         local _n = tonumber(cur)
                         if _n then
-                            if _G.SBR_RT and _G.SBR_RT.is_session(_n) then dec = "apply"
+                            local _scan_ready = _G.SBR_RT and _G.SBR_RT.get
+                                and _G.SBR_RT.get()
+                            if not _scan_ready then dec = "defer"
+                            elseif _G.SBR_RT.is_session(_n) then dec = "apply"
                             else dec = "restore" end
                         end
                         line = line .. " | decision=" .. dec
@@ -1273,6 +1289,19 @@ LOG_STATE.native_probe = function()
                         local cur_n = tonumber(cur)
                         if cur_n and cur_n ~= 180039 then
                             local _P = _G.__sbr_native_probe
+                            local _rt_event = _G.SBR_RT and _G.SBR_RT.get
+                                and _G.SBR_RT.get()
+                            if not _rt_event then
+                                -- SBR-37: scan missing. Defer; never restore
+                                -- or apply on a missing scan. The next timer
+                                -- tick decides once the scan is ready.
+                                if type(LOG_STATE.scan_wait_log) == "function" then
+                                    pcall(LOG_STATE.scan_wait_log, "event")
+                                end
+                            else
+                            if type(LOG_STATE.scan_wait_clear) == "function" then
+                                pcall(LOG_STATE.scan_wait_clear)
+                            end
                             if _G.SBR_RT and _G.SBR_RT.is_session(cur_n) then
                                 -- Enclave entry: event-primary entry work
                                 -- (record -> hide host menus -> unlock).
@@ -1305,6 +1334,7 @@ LOG_STATE.native_probe = function()
                             -- set once more before leaving the callback.
                             if type(LOG_STATE.unlock_always) == "function" then
                                 pcall(LOG_STATE.unlock_always)
+                            end
                             end
                         end
                     else
@@ -2395,10 +2425,16 @@ do
     local ITEMS = _G.SBR_RT and _G.SBR_RT.items()
     if not ITEMS then
         local rsid = session_guid()
+        if type(LOG_STATE.scan_wait_log) == "function" then
+            pcall(LOG_STATE.scan_wait_log, "restore")
+        end
         pcall(gate_log, rsid, "restore", via_override or "heartbeat", "none", 0, 0, {
             "reason=scan_not_ready",
         })
         return
+    end
+    if type(LOG_STATE.scan_wait_clear) == "function" then
+        pcall(LOG_STATE.scan_wait_clear)
     end
     -- Fresh harmony with the save currently loaded: a stale closure must
     -- not keep a previous save's minted ID or cached ledger token.
@@ -2750,10 +2786,16 @@ if not sid_num then return end
 -- Never fall back to an old baked list.
 local scan_rt = _G.SBR_RT and _G.SBR_RT.get()
 if not scan_rt then
+    if type(LOG_STATE.scan_wait_log) == "function" then
+        pcall(LOG_STATE.scan_wait_log, "apply")
+    end
     pcall(gate_log, sid, "apply", "scan_not_ready", "none", 0, 0, {
         "reason=scan3_not_finished",
     })
     return
+end
+if type(LOG_STATE.scan_wait_clear) == "function" then
+    pcall(LOG_STATE.scan_wait_clear)
 end
 local ITEMS = scan_rt.items
 local hide_items = _G.SBR_RT.hide(sid_num)

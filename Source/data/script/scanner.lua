@@ -513,8 +513,11 @@ if not _G.SBR_SCAN3_PROBE then
     end
 end
 _G.SBR_SCAN3_PROBE()
-if (not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD then
-    _G.SBR_SCAN3_DONE = true
+if (not _G.SBR_SCAN3_GAVE_UP)
+        and ((not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD) then
+    _G.SBR_SCAN3_TRIES = (_G.SBR_SCAN3_TRIES or 0) + 1
+    local scan3_try = _G.SBR_SCAN3_TRIES
+    local scan3_published = false
     local scan3_out_dir = nil
     local scan3_pf = nil
     local function scan3_plog(msg)
@@ -546,6 +549,34 @@ if (not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD then
         end
         if not stamp then stamp = "0000-00-00 00:00:00" end
         local line = stamp .. " | sbr | scan3_error | " .. flat
+        pcall(function()
+            if LOG_STATE and LOG_STATE.log_write then
+                LOG_STATE.log_write(line)
+            else
+                local dir = scan3_out_dir or ((LOG_STATE and LOG_STATE.dir) or "logs")
+                local f = io.open(dir .. "/SBR.log", "a")
+                if f then
+                    f:write(line .. "\n")
+                    f:flush()
+                    f:close()
+                end
+            end
+        end)
+    end
+    local function scan3_gave_up_log(tries, text)
+        local flat = tostring(text or ""):gsub("[\r\n]+", "\\n")
+        local stamp = nil
+        if type(log_stamp) == "function" then
+            local oks, s = pcall(log_stamp)
+            if oks and type(s) == "string" and s ~= "" then stamp = s end
+        end
+        if not stamp then
+            local oks, s = pcall(os.date, "%Y-%m-%d %H:%M:%S")
+            if oks and type(s) == "string" and s ~= "" then stamp = s end
+        end
+        if not stamp then stamp = "0000-00-00 00:00:00" end
+        local line = stamp .. " | sbr | scan3_gave_up | tries="
+            .. tostring(tries) .. " | err=" .. flat
         pcall(function()
             if LOG_STATE and LOG_STATE.log_write then
                 LOG_STATE.log_write(line)
@@ -6002,6 +6033,7 @@ if (not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD then
             sessions = runtime_sessions, items = runtime_items_list,
             enclaves = enclave_out,
         }
+        scan3_published = true
         -- If SBR's Lua state was reset by a mod reload, the _G probe above
         -- cannot see the old pass. The cache written before the reload still
         -- holds the old result and pass timestamp, so compare against it and
@@ -6097,11 +6129,25 @@ if (not _G.SBR_SCAN3_DONE) or _G.SBR_SCAN3_RELOAD then
         plog("== SBR_scan3 end ==")
         pcall(function() pf:close() end)
     end, scan3_trace)
-    if not ok3 then
-        scan3_plog("== SBR_scan3 ERROR ==\n" .. tostring(err3))
-        scan3_log_error(err3)
+    if ok3 and scan3_published then
+        _G.SBR_SCAN3_DONE = true
+        _G.SBR_SCAN3_TRIES = 0
+        _G.SBR_SCAN3_GAVE_UP = false
+    else
+        if not ok3 then
+            scan3_plog("== SBR_scan3 ERROR ==\n" .. tostring(err3))
+            scan3_log_error(err3)
+        else
+            scan3_plog("== SBR_scan3 NOT PUBLISHED ==")
+        end
         if scan3_pf then
             pcall(function() scan3_pf:flush() scan3_pf:close() end)
+        end
+        if scan3_try >= 3 then
+            scan3_gave_up_log(scan3_try, ok3 and "scan3_not_published" or err3)
+            _G.SBR_SCAN3_GAVE_UP = true
+            _G.SBR_SCAN3_DONE = true
+            _G.SBR_SCAN3_RELOAD = nil
         end
     end
 end
