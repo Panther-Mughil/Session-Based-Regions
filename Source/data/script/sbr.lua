@@ -151,12 +151,12 @@ local function sentinel_unlocked(session)
     -- back to the old global verdict, true if any listed Enclave has an
     -- unlocked sentinel.
     local rt = _G.SBR_RT
-    local sentinels = rt and rt.sentinels(session) or nil
+    local n = session and tonumber(session) or nil
+    local sentinels = rt and rt.sentinels(n) or nil
     if not sentinels then return false end
-    local list = session and sentinels[tonumber(session)] or nil
-    if list then
-        for i = 1, #list do
-            local ok, v = pcall(function() return ts.Unlock.GetIsUnlocked(list[i]) end)
+    if n then
+        for i = 1, #sentinels do
+            local ok, v = pcall(function() return ts.Unlock.GetIsUnlocked(sentinels[i]) end)
             if ok and (v == true or v == 1) then return true end
         end
         return false
