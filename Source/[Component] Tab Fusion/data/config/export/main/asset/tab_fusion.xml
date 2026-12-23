@@ -1,7 +1,7 @@
 <ModOps>
     <!-- SBR-65: joins two Old World population tabs when the bar has more than 10 tabs,
          which is what fits at the Slim Tabs width. One pair at a time, so it stops as soon
-         as the rest fits. This part replaces Jakob's Merge Tabs (see DeprecateIds in modinfo.json). -->
+         as the rest fits. -->
 
     <!-- Tourists and Scholars -->
     <Group Condition="@25000035/ConstructionMenu/RegionMenu/Moderate/CategoryMode/Tier/Categories/Item[11]">

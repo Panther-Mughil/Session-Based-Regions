@@ -37,7 +37,7 @@ The right-click menu is turned off inside an Enclave. Outside, SBR puts your own
 
 ## Slim Tabs
 
-Construction menu tabs are narrower, so about 10 fit instead of 7. Slim Tabs switches off the **More Construction Menu Tabs** mod, which does the same job.
+Construction menu tabs are narrower, so about 10 fit instead of 7. Another mod that only narrows the tabs is switched off.
 
 ## Tab Fusion
 
@@ -47,11 +47,11 @@ Old World only, in the tier view. It acts only when there are **more than 10 tab
 2. Farmers and Workers
 3. Engineers and Investors
 
-It replaces **Jakob's Merge Tabs**, which does the same job, so SBR switches that mod off. **Jakob's Compact Menus** is not switched off.
+Another mod that only joins these tabs is switched off. Mods that sort buildings into folders keep working.
 
 ## Other
 
-Two AI-only items used by the New Horizons mod are kept locked for the player.
+Two AI-only items are kept locked for the player.
 
 ## Logs and state files
 

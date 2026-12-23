@@ -7,7 +7,7 @@ Mod ID `session_based_regions`, version `1.0.2`. A Network tab in every region h
 Two small parts come nested inside SBR:
 
 - **Slim Tabs** makes the construction menu tabs narrower, so about 10 fit instead of 7.
-- **Tab Fusion** joins population tabs in the Old World when there are more than 10 tabs. It replaces Jakob's Merge Tabs, which SBR switches off.
+- **Tab Fusion** joins population tabs in the Old World when there are more than 10 tabs. Other mods that only join or narrow the tabs are switched off.
 
 ## Install
 

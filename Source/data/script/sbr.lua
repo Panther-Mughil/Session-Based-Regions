@@ -1136,7 +1136,7 @@ LOG_STATE.token_clear = function()
 end
 -- Peer-session probe (log-only): ts.MetaGameManager.
 -- GetActiveSessionGUIDOfPeerInt(i) for i=0..3, each pcall'd.
--- Caveat (Serpens synchronization.md): values can be retained for
+-- Caveat: values can be retained for
 -- disconnected peers, so this never proves presence on its own.
 -- Local peer index is NOT proven (participant id != PeerInt in
 -- general), so all four slots are logged; no behaviour reads them.

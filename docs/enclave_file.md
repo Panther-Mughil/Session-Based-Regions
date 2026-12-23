@@ -125,8 +125,8 @@ The region your session belongs to. It decides which build menu is hidden and wh
 | `new_world` | `Colony01` | New World |
 | `enbesa` | `Africa` | Enbesa |
 | `arctic` | `Arctic` | Arctic |
-| `new_horizons_asia` | `Mod2` | region added by the New Horizons mod |
-| `return_to_the_orient` | `Mod3` | region added by the Return to the Orient mod |
+| `new_horizons_asia` | `Mod2` | a region added by a mod |
+| `return_to_the_orient` | `Mod3` | a region added by a mod |
 
 If you leave it out, SBR reads the session asset's `<Region>` and looks up that region's `RegionID`. If that fails, the file is refused with `unknown_host`.
 
