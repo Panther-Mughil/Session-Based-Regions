@@ -27,7 +27,7 @@ Three scripts in `Source/data/script/`:
 Ship `data/sbr/enclave.json` in your own mod. It is format 1: plain JSON data, read by SBR at runtime and never executed. A mod that adds to someone else's Enclave ships `data/sbr/addons/<enclave_mod_id>.json` (exact name, because SBR cannot list folders).
 - Two mods claiming one session are both skipped.
 - An add-on may list only its own mod's buildings.
-- `start` and `entry` are separate unlock rules.
+- List each tab in `tabs` and also in `start`, `entry` or `population`.
 - Problems go to `SBR.log`. There is no in-game message.
 
 ### Network items
@@ -42,7 +42,7 @@ The optional `network` part sets when `paved_road`, `quay`, `railway` and `canal
 }
 ```
 
-The full format description will follow later.
+Full guides: [The Enclave file](docs/enclave_file.md) and [SBR 1.0.2 features](docs/features.md).
 
 ## Test status
 
@@ -60,7 +60,7 @@ Not tested in game yet: returning home in a normal save, reloading a save made i
 
 ## Repository layout
 
-`Source/` is the mod (zip its contents for a release), plus `CHANGELOG.md`, `CREDITS.md` and `LICENSE`. No zip is stored in the repository.
+`Source/` is the mod (zip its contents for a release) and `docs/` holds the guides, plus `CHANGELOG.md`, `CREDITS.md` and `LICENSE`. No zip is stored in the repository.
 
 ## Licence
 

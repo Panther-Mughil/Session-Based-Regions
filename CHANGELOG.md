@@ -13,6 +13,7 @@ All notable changes to this project are listed here. The format follows [Keep a 
 - Each Enclave file can set its own unlock levels in a new `network` part. It takes `paved_road`, `quay`, `railway` and `canal`, each as `"start"`, `"never"` or a tier and a count. An item left out means paved road from the start and the others hidden.
 - Slim Tabs makes the construction menu tabs narrower, so about 10 fit instead of 7.
 - Tab Fusion joins population tabs in the Old World. It acts only above 10 tabs, and is off when Jakob's Merge Tabs is active.
+- Guides to the Enclave file and to every feature, in `docs/`.
 
 ## [1.0.1] - 2026-12-23
 
