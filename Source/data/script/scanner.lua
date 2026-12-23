@@ -1265,7 +1265,26 @@ if (not _G.SBR_SCAN3_GAVE_UP)
             if has_asset then return nil, stop, direct_asset end
             return stop, stop, false
         end
+        -- SBR-61: note every goods, goods-list, fertility and population asset
+        -- the mods define. These are not construction menu things, so SBR never
+        -- locks them. Reads the raw text because lazy ops skip these bodies.
+        SCAN3.never_lock = {}
+        SCAN3.note_never_lock = function(text)
+            for name, p in text:gmatch("<Template>%s*([%w_]+)%s*</Template>()") do
+                if name == "Product" or name == "ProductList" or name == "ProductStorageList"
+                        or name == "Fertility" or name:find("^PopulationGroup%d*$")
+                        or name:find("^PopulationLevel%d*$") then
+                    local stop = text:find("</Asset>", p, true) or #text
+                    local s = text:find("<Standard>", p, true)
+                    if s and s < stop then
+                        local _, ge, g = text:find("<GUID>%s*(%d+)%s*</GUID>", s)
+                        if g and ge < stop then SCAN3.never_lock[g] = true end
+                    end
+                end
+            end
+        end
         local function parse_program_file(text, file_path, mod, root_path, include_depth)
+            SCAN3.note_never_lock(text)
             local top = { kind = "root", kids = {} }
             local stack = { top }
             local i = 1
@@ -5873,6 +5892,30 @@ if (not _G.SBR_SCAN3_GAVE_UP)
         end
         for _, key in ipairs(REGION_KEYS) do
             if not base_sets[key] then base_sets[key] = region_build_nodes(key) end
+        end
+
+        -- SBR-61: goods, goods lists, fertilities and population assets named in
+        -- an Enclave file are still unlocked inside that Enclave, but never
+        -- enter a hide set and are never relocked at home.
+        do
+            local dropped = 0
+            for _, s in ipairs(sessions) do
+                for g in pairs(s.content) do
+                    if SCAN3.never_lock[g] then
+                        s.content[g] = nil
+                        s.items[g] = nil
+                        dropped = dropped + 1
+                    end
+                end
+            end
+            if enclave_out then
+                local lockable = {}
+                for _, g in ipairs(enclave_out.content_items) do
+                    if not SCAN3.never_lock[tostring(g)] then lockable[#lockable + 1] = g end
+                end
+                enclave_out.content_items = lockable
+            end
+            plog("NEVER_LOCK dropped=" .. tostring(dropped))
         end
 
         local session_owned_region = {}

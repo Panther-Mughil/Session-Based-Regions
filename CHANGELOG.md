@@ -16,6 +16,7 @@ All notable changes to this project are listed here. The format follows [Keep a 
 - Entering an Enclave does less work, and the log now shows how long it took.
 - The Streets tabs are no longer hidden and unlocked again every few seconds inside an Enclave. The log is shorter and the scan results now save correctly.
 - The log shows the real SBR version and takes each Enclave's name from its own Enclave file.
+- SBR now locks construction menu things only. Goods, goods lists, fertilities and population assets named in an Enclave file are no longer locked.
 
 ## [1.0.0] - 2026-12-22
 
