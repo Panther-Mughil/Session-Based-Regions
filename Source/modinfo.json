@@ -1,10 +1,14 @@
 {
   "Anno": 7,
-  "Version": "1.0.1",
+  "Version": "1.0.2",
   "ModID": "session_based_regions",
   "IncompatibleIds": [],
   "ModDependencies": [],
-  "LoadAfterIds": [],
+  "LoadAfterIds": [
+    "shared-pools-and-definitions",
+    "JDG_06_quay_system_fc",
+    "JDG_06_quay_system_fc_2"
+  ],
   "Category": {
     "Chinese": "Component",
     "English": "Component",

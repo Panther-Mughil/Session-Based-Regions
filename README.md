@@ -2,7 +2,12 @@
 
 Session Based Regions (SBR) is one shared Anno 1800 mod. Other mods build **Enclaves** on top of it. An Enclave is a session (a separate map you travel to) that a mod makes inside a vanilla region. SBR shows the Enclave's own build menu there and hides the host region's menu.
 
-Mod ID `session_based_regions`, version `1.0.1`. Streets Unified is built in: all seven streets and the four Streets tabs are unlocked from the start in every region, and the bottom bar shows each region's own roads (the Arctic shows Snow Street only). The right-click menu is off inside an Enclave and back on outside.
+Mod ID `session_based_regions`, version `1.0.2`. A Network tab in every region holds the game's own roads, railways, quays and Enbesa's canal, in both the tier view and the type view. At home they unlock at the same levels as in the base game. Inside an Enclave, that Enclave's file sets the levels. The bottom bar shows each region's own roads (the Arctic shows Snow Street only). The right-click menu is off inside an Enclave and back on outside.
+
+Two small parts come nested inside SBR:
+
+- **Slim Tabs** makes the construction menu tabs narrower, so about 10 fit instead of 7.
+- **Tab Fusion** joins population tabs in the Old World when there are more than 10 tabs. It is off when Jakob's Merge Tabs is active.
 
 ## Install
 
@@ -15,7 +20,7 @@ Enclave makers: download `Session_Based_Regions_<version>.zip` from the [Release
 Three scripts in `Source/data/script/`:
 - `scanner.lua` reads all active mods at each load. It was checked against the official loader on more than 2,700 mod parts.
 - `sbr.lua` locks and unlocks build menus and restores progress per save.
-- `sbr_features.lua` holds the side features: streets and the right-click switch.
+- `sbr_features.lua` holds the side features: roads and the right-click switch.
 
 ## For Enclave mod makers
 
@@ -25,11 +30,25 @@ Ship `data/sbr/enclave.json` in your own mod. It is format 1: plain JSON data, r
 - `start` and `entry` are separate unlock rules.
 - Problems go to `SBR.log`. There is no in-game message.
 
+### Network items
+
+The optional `network` part sets when `paved_road`, `quay`, `railway` and `canal` (Enbesa only) unlock inside your Enclave. Each is `"start"`, `"never"`, or a tier from your file's `tiers` and a population count. If you leave one out, paved road is available from the start and the others stay hidden.
+
+```json
+"network": {
+  "paved_road": "start",
+  "quay": { "tier": "uzhavar", "count": 100 },
+  "railway": "never"
+}
+```
+
 The full format description will follow later.
 
 ## Test status
 
-Tested in game on 2026-12-23, in a creative save: the scanner, three Enclave files, and switching between Enclaves and host regions.
+Version 1.0.2 is not tested in game yet.
+
+Version 1.0.1 was tested in game on 2026-12-23, in a creative save: the scanner, three Enclave files, and switching between Enclaves and host regions.
 
 Not tested in game yet: returning home in a normal save, reloading a save made inside an Enclave, the right-click switch, the Arctic bottom bar and co-op.
 

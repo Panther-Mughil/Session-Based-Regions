@@ -172,10 +172,19 @@ local APPLY_MARKER = LOG_STATE.state_path("apply_marker")
 -- BEGIN SBR_SCAN3
 local SCAN3 = {
   region_keys = {"Moderate", "Colony01", "Arctic", "Africa", "Mod2", "Mod3"},
-  -- Never hidden: the base-game streets and SBR's own four Streets tabs, the
-  -- same set sbr_features.lua keeps unlocked in every session.
+  -- Never in a hide set: the first road of each region, SBR's four Network
+  -- tabs, and the shared Network items (SBR-63). sbr_features.lua keeps the
+  -- first two groups unlocked; sbr.lua sets the Network items per Enclave.
   global_keep = {"101308", "101309", "112113", "114523", "119029", "1000178", "1010035", "1500005200",
+    "1010136", "119035", "1010567", "101339", "117729", "112842",
     "2001229950", "2001229951", "2001229952", "2001229953"},
+  -- Shared base-game items by host region, under the names an Enclave file
+  -- uses in its "network" part. Base game only, never a mod GUID.
+  network = {
+    Moderate = { paved_road = 1010035, quay = 1010567, railway = 1010136 },
+    Colony01 = { paved_road = 101309, quay = 101339, railway = 1010136 },
+    Africa = { paved_road = 119029, quay = 117729, railway = 119035, canal = 112842 },
+  },
   regions = {
     Moderate = { kind = "vanilla", source_mod = false, base = {"403", "538", "625", "648", "736", "924", "934", "935", "936", "937", "962", "964", "966", "2015", "2438", "3700", "3741", "7286", "7291", "7431", "100415", "100429", "100519", "100586", "101642", "110935", "114445", "117559", "118736", "118737", "118738", "118739", "118938", "120286", "120287", "120288", "120289", "120290", "124740", "124741", "124742", "127050", "131777", "131778", "132765", "132779", "132780", "132781", "132782", "133496", "134629", "135099", "135100", "137596", "137597", "137598", "137599", "137600", "137601", "137602", "137603", "137604", "137605", "137606", "137607", "137608", "137609", "249947", "249950", "269083", "269084", "269085", "269086", "269549", "269602", "269756", "500002", "500003", "500004", "500005", "500006", "500008", "500009", "500010", "500012", "500013", "500014", "500015", "500016", "500017", "500018", "500019", "500020", "500021", "500022", "500023", "500024", "500029", "500091", "500092", "500094", "500111", "500116", "500145", "500434", "500447", "500505", "500506", "500901", "500902", "500943", "500945", "500952", "500953", "500954", "502107", "601326", "601445", "601460", "601461", "601462", "601463", "601470", "1000178", "1010035", "1010136", "1010278", "1010343", "1010358", "1010359", "1010360", "1010361", "1010362", "1010364", "1010365", "1010371", "1010372", "1010462", "1010463", "1010464", "1010470", "1010471", "1010489", "1010516", "1010519", "1010520", "1010521", "1010522", "1010523", "1010524", "1010525", "1010560", "1010567", "25000189", "25000190", "25000191", "25000192", "25000220", "25000244"} },
     Colony01 = { kind = "vanilla", source_mod = false, base = {"632", "692", "742", "906", "907", "908", "915", "916", "963", "967", "1351", "1361", "2274", "2276", "2280", "2457", "3661", "3761", "4797", "5465", "5466", "5806", "5808", "5811", "5813", "5823", "5939", "5940", "6086", "6117", "6264", "6610", "6623", "7085", "7178", "7179", "7180", "7181", "7182", "7281", "7300", "7301", "7303", "7305", "7425", "7427", "7879", "7880", "7895", "7919", "24768", "24770", "24775", "24792", "24793", "24794", "24800", "24805", "25224", "101254", "101257", "101258", "101259", "101262", "101274", "101275", "101276", "101277", "101278", "101284", "101285", "101286", "101308", "101309", "101311", "101323", "101339", "101344", "101563", "101570", "101573", "102282", "102283", "102284", "114141", "133004", "133030", "133031", "134614", "137604", "137605", "137606", "269835", "500005", "500137", "500138", "500145", "500149", "500150", "500904", "500905", "500906", "500907", "500908", "500909", "500910", "500911", "500912", "500913", "500914", "500916", "500949", "500950", "501007", "501008", "501254", "501429", "501637", "1010136", "1010333", "1010339", "25000193", "25000194"} },
@@ -2396,12 +2405,12 @@ if (not _G.SBR_SCAN3_GAVE_UP)
                 mod_id = true, mod_name = true, name = true, session = true,
                 host = true, region = true, tiers = true, tabs = true, start = true,
                 entry = true, population = true, tier_good = true, own_trigger = true,
-                keep_visible = true, about = true,
+                keep_visible = true, about = true, network = true,
             }
             local BASE_ROW_FIELDS = {
                 format_version = true, mod_id = true, mod_name = true, name = true,
                 session = true, host = true, tiers = true, tabs = true, menu = true,
-                other = true, keep_visible = true, about = true,
+                other = true, keep_visible = true, about = true, network = true,
             }
             local ADDON_FIELDS = {
                 sbr_enclave_format = true, format_version = true, format = true,
@@ -2522,6 +2531,41 @@ if (not _G.SBR_SCAN3_GAVE_UP)
                         rec.tiers[tname] = g
                         rec.tier_names[#rec.tier_names + 1] = tname
                     end
+                end
+
+                -- SBR-63: unlock levels of the shared Network items. Each name
+                -- is "start", "never" or { tier, count }. A name left out keeps
+                -- the default: paved road from the start, everything else hidden.
+                if not opts.is_addon then
+                    local items = SCAN3.network[rec.region] or {}
+                    local net = doc.network
+                    if net ~= nil and not is_json_object(net) then return nil, "bad_network" end
+                    net = net or {}
+                    for nname in pairs(net) do
+                        if not items[nname] then warn("unknown_network_item:" .. tostring(nname)) end
+                    end
+                    rec.network = {}
+                    for nname, g in pairs(items) do
+                        local rule = net[nname]
+                        if rule == nil then rule = nname == "paved_road" and "start" or "never" end
+                        local row = { item = g, level = 0, count = 0 }
+                        if rule == "never" then
+                            row.count = -1
+                        elseif is_json_object(rule) then
+                            if not rec.tiers[rule.tier] then
+                                return nil, "unknown_tier:" .. tostring(rule.tier)
+                            end
+                            local c = rule.count
+                            if type(c) ~= "number" or c ~= math.floor(c) or c <= 0 then
+                                return nil, "bad_count"
+                            end
+                            row.level, row.count = tonumber(rec.tiers[rule.tier]), c
+                        elseif rule ~= "start" then
+                            return nil, "bad_network:" .. tostring(nname)
+                        end
+                        rec.network[#rec.network + 1] = row
+                    end
+                    table.sort(rec.network, function(a, b) return a.item < b.item end)
                 end
 
                 local claimed = {}
@@ -2845,6 +2889,7 @@ if (not _G.SBR_SCAN3_GAVE_UP)
                     mod_id = rec.mod_id, path = rec.path, tiers = {}, tabs = {},
                     start = {}, entry = {}, population = {}, tier_good = {},
                     own_trigger = {}, keep_visible = {}, warnings = rec.warnings or {},
+                    network = rec.network,
                 }
                 for k, v in pairs(rec.tiers) do merged.tiers[k] = v end
                 for _, f in ipairs({ "tabs", "start", "entry", "tier_good", "own_trigger", "keep_visible" }) do
@@ -3014,7 +3059,9 @@ if (not _G.SBR_SCAN3_GAVE_UP)
             }
             -- Display names for the log, from each Enclave file.
             enclave_out.names = {}
+            enclave_out.network = {}
             for _, rec in ipairs(final) do
+                enclave_out.network[tonumber(rec.session)] = rec.network or {}
                 local label = tostring(rec.name or ""):gsub("[%c|]", " "):sub(1, 40)
                 if label ~= "" then enclave_out.names[tonumber(rec.session)] = label end
                 enclave_log("enclave_ok", "mod=" .. rec.mod_id .. " session="
@@ -6028,6 +6075,12 @@ if (not _G.SBR_SCAN3_GAVE_UP)
                     end
                     cache_lines[#cache_lines + 1] = "ENC_THRESH " .. tostring(sid)
                         .. (#tparts > 0 and (" " .. table.concat(tparts, " ")) or "") .. "\n"
+                    local nparts = {}
+                    for i, r in ipairs((enclave_out.network or {})[sid] or {}) do
+                        nparts[i] = tostring(r.item) .. ":" .. tostring(r.level) .. ":" .. tostring(r.count)
+                    end
+                    cache_lines[#cache_lines + 1] = "ENC_NET " .. tostring(sid)
+                        .. (#nparts > 0 and (" " .. table.concat(nparts, " ")) or "") .. "\n"
                     enc_list("ENC_FORCED", sid, (enclave_out.forced or {})[sid])
                     enc_list("ENC_ALWAYS", sid, (enclave_out.always or {})[sid])
                     enc_list("ENC_TIER", sid, (enclave_out.tier_goods or {})[sid])

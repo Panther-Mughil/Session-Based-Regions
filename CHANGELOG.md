@@ -4,6 +4,16 @@ All notable changes to this project are listed here. The format follows [Keep a 
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-24
+
+### Added
+
+- A Network tab in every region holds the game's own roads, railways, quays and Enbesa's canal, in both menu views. It replaces the Streets tabs.
+- At home these items unlock at the same levels as in the base game.
+- Each Enclave file can set its own unlock levels in a new `network` part. It takes `paved_road`, `quay`, `railway` and `canal`, each as `"start"`, `"never"` or a tier and a count. An item left out means paved road from the start and the others hidden.
+- Slim Tabs makes the construction menu tabs narrower, so about 10 fit instead of 7.
+- Tab Fusion joins population tabs in the Old World. It acts only above 10 tabs, and is off when Jakob's Merge Tabs is active.
+
 ## [1.0.1] - 2026-12-23
 
 ### Fixed

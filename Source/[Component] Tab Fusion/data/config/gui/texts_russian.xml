@@ -1,0 +1,16 @@
+<ModOps>
+    <ModOp Type="add" Path="/TextExport/Texts">
+        <Text>
+            <GUID>2001229957</GUID>
+            <Text>Туристы и учёные</Text>
+        </Text>
+        <Text>
+            <GUID>2001229958</GUID>
+            <Text>Фермеры и рабочие</Text>
+        </Text>
+        <Text>
+            <GUID>2001229959</GUID>
+            <Text>Инженеры и инвесторы</Text>
+        </Text>
+    </ModOp>
+</ModOps>

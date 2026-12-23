@@ -22,7 +22,7 @@
 -- arrive at runtime in SBR_RUNTIME_SCAN.enclaves.
 
 local ALWAYS_UNLOCKED = {
-    101308, 101309, 112113, 114523, 119029, 1000178, 1010035, 1500005200
+    101308, 112113, 114523, 1000178, 1500005200
 }
 
 -- Base-game lock facts. Every GUID here is a base-game asset in one of the
@@ -403,6 +403,7 @@ local function sbr_runtime_get()
     local loaded = { sessions = {}, enclaves = {
         progression = {}, thresholds = {}, forced = {}, always = {},
         tier_goods = {}, content = {}, content_items = {}, content_owners = {},
+        network = {},
     } }
     local enc = loaded.enclaves
     for line in data:gmatch("[^\n]+") do
@@ -430,6 +431,13 @@ local function sbr_runtime_get()
                         count = tonumber(count) }
                 end
                 enc.thresholds[n] = rows
+            elseif tag == "NET" then
+                local rows = {}
+                for item, level, count in rest:gmatch("(%d+):(%d+):(%-?%d+)") do
+                    rows[#rows + 1] = { item = tonumber(item), level = tonumber(level),
+                        count = tonumber(count) }
+                end
+                enc.network[tonumber(sid2)] = rows
             elseif tag == "OWN" then
                 local g = sid2
                 local sid3 = rest:match("(%d+)")
@@ -845,7 +853,7 @@ local KNOWN_SESSIONS = {
 
 -- Startup line identity. BUILD is the version in modinfo.json: change both
 -- together. REGISTRY_HASH is a fixed part of the state file names.
-local BUILD = "1.0.1"
+local BUILD = "1.0.2"
 local REGISTRY_HASH = "88fdb22c"
 
 -- fails/note_fail and marker_exists moved up into the shared Lua helpers
@@ -1716,6 +1724,7 @@ LOG_STATE.ledger_reseed = function(hide_items)
             or data:sub(-4) ~= "end\n" then return 0 end
     local hidden = {}
     for i = 1, #hide_items do hidden[hide_items[i]] = true end
+    for g in pairs(_G.SBR_NETWORK_HOME or {}) do hidden[g] = true end
     local back = {}
     for line in data:sub(#head + 1):gmatch("%d+") do
         local g = tonumber(line)
@@ -2692,6 +2701,23 @@ do
         end
     end
 
+    -- SBR-63: lock again what an Enclave opened early. An item the ledger just
+    -- gave back, or one whose base-game level is reached, stays open.
+    do
+        local early = _G.__sbr_net_early
+        if type(early) == "table" and early.token == LOG_STATE.ledger_token() then
+            for g in pairs(early.items) do
+                if not ret_lookup[g] and not (_G.SBR_NETWORK_HOME_EARNED
+                        and _G.SBR_NETWORK_HOME_EARNED(g)) then
+                    local ok, err = pcall(ts.Unlock.SetRelockNet, g)
+                    if not ok then note_fail(g, "network_relock:" .. tostring(err)) end
+                end
+            end
+        end
+        _G.__sbr_net_early = nil
+        _G.__sbr_net_trip = nil
+    end
+
     -- Never-unlock items are held locked for the current participant.
     for i = 1, #NEVER_UNLOCK do
         local ok, err = pcall(ts.Unlock.SetRelockNet, NEVER_UNLOCK[i])
@@ -3061,6 +3087,58 @@ if mode == "normal" and not apply_already
     -- Mint/read the save ID before the ledger key is used (ledger_token
     -- also mints or reads it in every mode before any ledger use).
     saveid_ensure()
+end
+
+-- SBR-63: shared Network items (paved road, quay, railway, canal). They are in
+-- no hide set. Each pass sets every one to what this Enclave's file says, so an
+-- item opens as soon as its level is reached. On the first pass of a trip that
+-- started at home, an item that reads unlocked is the player's own and goes
+-- into the ledger, which gives it back on return. An item this Enclave opens
+-- early is remembered in __sbr_net_early, and the restore locks it again.
+LOG_STATE.network_pass = function()
+    local key = tostring(sid_num) .. "|" .. tostring(LOG_STATE.trip or 0)
+    -- From home: a host tab that is always open there still reads unlocked. In a
+    -- save made inside an Enclave, or coming from another one, all are locked.
+    local from_home = false
+    if _G.__sbr_net_trip ~= key then
+        local open_at_home = _G.SBR_RT.default_unlocked() or {}
+        for i = 1, #hide_items do
+            if open_at_home[hide_items[i]] then
+                local ok, v = pcall(function() return ts.Unlock.GetIsUnlocked(hide_items[i]) end)
+                if ok and (v == true or v == 1) then from_home = true break end
+            end
+        end
+    end
+    _G.__sbr_net_trip = key
+    local token = LOG_STATE.ledger_token()
+    local early = _G.__sbr_net_early
+    if type(early) ~= "table" or early.token ~= token then
+        early = { token = token, items = {} }
+        _G.__sbr_net_early = early
+    end
+    local home, writes = {}, {}
+    for _, row in ipairs((enclave_tables.network or {})[sid_num] or {}) do
+        local g = row.item
+        local ok, v = pcall(function() return ts.Unlock.GetIsUnlocked(g) end)
+        if ok then
+            local open = v == true or v == 1
+            if open and from_home then home[#home + 1] = g end
+            local want = row.count >= 0 and (mode == "creative" or row.count == 0
+                or (_G.SBR_NETWORK_REACHED and _G.SBR_NETWORK_REACHED(row.level, row.count)))
+            if want and not (open and from_home) then early.items[g] = true end
+            if want and not open then writes[#writes + 1] = { ts.Unlock.SetUnlockNet, g }
+            elseif open and not want then writes[#writes + 1] = { ts.Unlock.SetRelockNet, g } end
+        end
+    end
+    if #home > 0 then LOG_STATE.ledger_add(home) end
+    for i = 1, #writes do
+        local ok, err = pcall(writes[i][1], writes[i][2])
+        if not ok then note_probe(writes[i][2], "network:" .. tostring(err)) end
+    end
+end
+if mode ~= "unknown" and LOG_STATE.session_confirm[sid_num] then
+    local ok, err = pcall(LOG_STATE.network_pass)
+    if not ok then note_probe("network", "pass:" .. tostring(err)) end
 end
 
 local rehide_n = 0

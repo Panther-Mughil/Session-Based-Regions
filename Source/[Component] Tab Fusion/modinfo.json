@@ -1,0 +1,20 @@
+{
+  "Anno": 7,
+  "Version": "1.0.2",
+  "ModID": "sbr_tab_fusion",
+  "LoadAfterIds": [
+    "*",
+    "session_based_regions",
+    "shared-pools-and-definitions"
+  ],
+  "Category": {
+    "English": "Component"
+  },
+  "ModName": {
+    "English": "Tab Fusion"
+  },
+  "Description": {
+    "English": "Joins Old World population tabs when the construction menu has more tabs than fit. Does nothing when Jakob's Merge Tabs is active."
+  },
+  "CreatorName": "Panther"
+}

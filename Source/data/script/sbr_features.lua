@@ -79,12 +79,37 @@ end
 -- Simple Street Colony01 101308 and Fast Street Colony01 101309 (Colony01),
 -- AF | Dirt Street 114523 and AF | Fast Street 119029 (Africa),
 -- Snow Street 112113 (Arctic).
--- Tabs: Streets Moderate 2001229950, Colony01 2001229951, Africa 2001229952,
+-- Tabs: Network Moderate 2001229950, Colony01 2001229951, Africa 2001229952,
 -- Arctic 2001229953.
 local ALWAYS_UNLOCKED = {
-    1000178, 1010035, 101308, 101309, 112113, 114523, 119029,
+    1000178, 101308, 112113, 114523,
     2001229950, 2001229951, 2001229952, 2001229953
 }
+-- SBR-63: at home every shared Network item follows the base game's own
+-- population level. The base game unlocks it; this only puts it back when
+-- another mod locks an item the player has already earned (AncientShores locks
+-- Paved Street 1010035 on every Old World visit). sbr.lua reads the same table.
+-- Enbesa Rails 119035 needs a DLC and Canal 112842 is open from the start, so
+-- the base game keeps both.
+_G.SBR_NETWORK_HOME = {
+    [1010035] = { { 15000001, 1 } },
+    [1010567] = { { 15000001, 150 } },
+    [1010136] = { { 15000003, 1 }, { 15000006, 600 } },
+    [101309] = { { 15000006, 1 } },
+    [101339] = { { 15000005, 100 } },
+    [119029] = { { 114330, 1 } },
+    [117729] = { { 114329, 150 } },
+}
+_G.SBR_NETWORK_REACHED = function(level, count)
+    local ok, v = pcall(function() return ts.Economy.GetMaxReachedPopulationCount(level) end)
+    return ok and type(v) == "number" and v >= count
+end
+_G.SBR_NETWORK_HOME_EARNED = function(g)
+    for _, row in ipairs(_G.SBR_NETWORK_HOME[g] or {}) do
+        if _G.SBR_NETWORK_REACHED(row[1], row[2]) then return true end
+    end
+    return false
+end
 
 local function section_roads()
     if ts and ts.Unlock and ts.Unlock.GetIsUnlocked and ts.Unlock.SetUnlockNet then
@@ -92,6 +117,19 @@ local function section_roads()
             local g = ALWAYS_UNLOCKED[i]
             local ok, v = pcall(function() return ts.Unlock.GetIsUnlocked(g) end)
             if ok and not (v == true or v == 1) then
+                pcall(ts.Unlock.SetUnlockNet, g)
+            end
+        end
+        -- Only in a session SBR knows is not an Enclave: before the scan is
+        -- ready nothing is touched.
+        local rt = _G.SBR_RT
+        local scan = _G.SBR_RUNTIME_SCAN
+        local sok, sid = pcall(function() return session.getSessionGUID() end)
+        if not (rt and scan and scan.ready and sok and tonumber(sid) and tonumber(sid) ~= 0)
+                or tonumber(sid) == 180039 or rt.is_session(sid) then return end
+        for g in pairs(_G.SBR_NETWORK_HOME) do
+            local ok, v = pcall(function() return ts.Unlock.GetIsUnlocked(g) end)
+            if ok and not (v == true or v == 1) and _G.SBR_NETWORK_HOME_EARNED(g) then
                 pcall(ts.Unlock.SetUnlockNet, g)
             end
         end
