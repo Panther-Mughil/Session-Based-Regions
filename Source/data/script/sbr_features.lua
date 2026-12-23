@@ -105,6 +105,9 @@ _G.SBR_NETWORK_REACHED = function(level, count)
     return ok and type(v) == "number" and v >= count
 end
 _G.SBR_NETWORK_HOME_EARNED = function(g)
+    -- Creative mode has no levels: every item in the table is open at home.
+    local ok, creative = pcall(function() return ts.GameSetup.GetIsCreativeMode() end)
+    if ok and creative == true then return _G.SBR_NETWORK_HOME[g] ~= nil end
     for _, row in ipairs(_G.SBR_NETWORK_HOME[g] or {}) do
         if _G.SBR_NETWORK_REACHED(row[1], row[2]) then return true end
     end

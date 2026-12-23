@@ -1,140 +1,134 @@
 <ModOps>
     <!-- SBR-65: joins two Old World population tabs when the bar has more than 10 tabs,
          which is what fits at the Slim Tabs width. One pair at a time, so it stops as soon
-         as the rest fits. Jakob's Merge Tabs does the same job, so this stays off with it. -->
+         as the rest fits. This part replaces Jakob's Merge Tabs (see DeprecateIds in modinfo.json). -->
 
     <!-- Tourists and Scholars -->
-    <Group Condition="!#merge-tabs-jakob">
-        <Group Condition="@25000035/ConstructionMenu/RegionMenu/Moderate/CategoryMode/Tier/Categories/Item[11]">
-            <ModOp Type="addNextSibling" GUID="502107">
-                <Asset>
-                    <Template>ConstructionCategory</Template>
-                    <Values>
-                        <Standard>
-                            <GUID>2001229957</GUID>
-                            <Name>Tourists and Scholars</Name>
-                            <IconFilename>data/ui/2kimages/main/icons/workforce/icon_workforce_2d_scholar.png</IconFilename>
-                        </Standard>
-                        <ConstructionCategory>
-                            <BuildingList />
-                        </ConstructionCategory>
-                        <Text>
-                            <LocaText>
-                                <English>
-                                    <Text>Tourists and Scholars</Text>
-                                    <Status>Exported</Status>
-                                </English>
-                            </LocaText>
-                        </Text>
-                        <Locked />
-                    </Values>
-                </Asset>
-            </ModOp>
-            <ModOp Type="add" GUID="2001229957" Path="/Values/ConstructionCategory/BuildingList"
-                Content="@132779/ConstructionCategory/BuildingList/Item" />
-            <ModOp Type="add" GUID="2001229957" Path="/Values/ConstructionCategory/BuildingList"
-                Content="@502107/ConstructionCategory/BuildingList/Item" />
-            <ModOp Type="remove" GUID="2001229957"
-                Condition="/Values/ConstructionCategory/BuildingList/Item[Building = preceding-sibling::Item/Building]"
-                Path="/Values/ConstructionCategory/BuildingList/Item[Building = preceding-sibling::Item/Building]" />
-            <ModOp Type="addPrevSibling" GUID="25000035"
-                Path="/Values/ConstructionMenu/RegionMenu/Moderate/CategoryMode/Tier/Categories/Item[Category='132779']">
-                <Item>
-                    <Category>2001229957</Category>
-                </Item>
-            </ModOp>
-            <ModOp Type="remove" GUID="25000035"
-                Path="/Values/ConstructionMenu/RegionMenu/Moderate/CategoryMode/Tier/Categories/Item[Category='132779' or Category='502107']" />
-        </Group>
+    <Group Condition="@25000035/ConstructionMenu/RegionMenu/Moderate/CategoryMode/Tier/Categories/Item[11]">
+        <ModOp Type="addNextSibling" GUID="502107">
+            <Asset>
+                <Template>ConstructionCategory</Template>
+                <Values>
+                    <Standard>
+                        <GUID>2001229957</GUID>
+                        <Name>Tourists and Scholars</Name>
+                        <IconFilename>data/ui/2kimages/main/icons/workforce/icon_workforce_2d_scholar.png</IconFilename>
+                    </Standard>
+                    <ConstructionCategory>
+                        <BuildingList />
+                    </ConstructionCategory>
+                    <Text>
+                        <LocaText>
+                            <English>
+                                <Text>Tourists and Scholars</Text>
+                                <Status>Exported</Status>
+                            </English>
+                        </LocaText>
+                    </Text>
+                    <Locked />
+                </Values>
+            </Asset>
+        </ModOp>
+        <ModOp Type="add" GUID="2001229957" Path="/Values/ConstructionCategory/BuildingList"
+            Content="@132779/ConstructionCategory/BuildingList/Item" />
+        <ModOp Type="add" GUID="2001229957" Path="/Values/ConstructionCategory/BuildingList"
+            Content="@502107/ConstructionCategory/BuildingList/Item" />
+        <ModOp Type="remove" GUID="2001229957"
+            Condition="/Values/ConstructionCategory/BuildingList/Item[Building = preceding-sibling::Item/Building]"
+            Path="/Values/ConstructionCategory/BuildingList/Item[Building = preceding-sibling::Item/Building]" />
+        <ModOp Type="addPrevSibling" GUID="25000035"
+            Path="/Values/ConstructionMenu/RegionMenu/Moderate/CategoryMode/Tier/Categories/Item[Category='132779']">
+            <Item>
+                <Category>2001229957</Category>
+            </Item>
+        </ModOp>
+        <ModOp Type="remove" GUID="25000035"
+            Path="/Values/ConstructionMenu/RegionMenu/Moderate/CategoryMode/Tier/Categories/Item[Category='132779' or Category='502107']" />
     </Group>
 
     <!-- Farmers and Workers -->
-    <Group Condition="!#merge-tabs-jakob">
-        <Group Condition="@25000035/ConstructionMenu/RegionMenu/Moderate/CategoryMode/Tier/Categories/Item[11]">
-            <ModOp Type="addNextSibling" GUID="25000190">
-                <Asset>
-                    <Template>ConstructionCategory</Template>
-                    <Values>
-                        <Standard>
-                            <GUID>2001229958</GUID>
-                            <Name>Farmers and Workers</Name>
-                            <IconFilename>data/ui/2kimages/main/icons/workforce/icon_workforce_2d_worker.png</IconFilename>
-                        </Standard>
-                        <ConstructionCategory>
-                            <BuildingList />
-                        </ConstructionCategory>
-                        <Text>
-                            <LocaText>
-                                <English>
-                                    <Text>Farmers and Workers</Text>
-                                    <Status>Exported</Status>
-                                </English>
-                            </LocaText>
-                        </Text>
-                        <Locked />
-                    </Values>
-                </Asset>
-            </ModOp>
-            <ModOp Type="add" GUID="2001229958" Path="/Values/ConstructionCategory/BuildingList"
-                Content="@25000189/ConstructionCategory/BuildingList/Item" />
-            <ModOp Type="add" GUID="2001229958" Path="/Values/ConstructionCategory/BuildingList"
-                Content="@25000190/ConstructionCategory/BuildingList/Item" />
-            <ModOp Type="remove" GUID="2001229958"
-                Condition="/Values/ConstructionCategory/BuildingList/Item[Building = preceding-sibling::Item/Building]"
-                Path="/Values/ConstructionCategory/BuildingList/Item[Building = preceding-sibling::Item/Building]" />
-            <ModOp Type="addPrevSibling" GUID="25000035"
-                Path="/Values/ConstructionMenu/RegionMenu/Moderate/CategoryMode/Tier/Categories/Item[Category='25000189']">
-                <Item>
-                    <Category>2001229958</Category>
-                </Item>
-            </ModOp>
-            <ModOp Type="remove" GUID="25000035"
-                Path="/Values/ConstructionMenu/RegionMenu/Moderate/CategoryMode/Tier/Categories/Item[Category='25000189' or Category='25000190']" />
-        </Group>
+    <Group Condition="@25000035/ConstructionMenu/RegionMenu/Moderate/CategoryMode/Tier/Categories/Item[11]">
+        <ModOp Type="addNextSibling" GUID="25000190">
+            <Asset>
+                <Template>ConstructionCategory</Template>
+                <Values>
+                    <Standard>
+                        <GUID>2001229958</GUID>
+                        <Name>Farmers and Workers</Name>
+                        <IconFilename>data/ui/2kimages/main/icons/workforce/icon_workforce_2d_worker.png</IconFilename>
+                    </Standard>
+                    <ConstructionCategory>
+                        <BuildingList />
+                    </ConstructionCategory>
+                    <Text>
+                        <LocaText>
+                            <English>
+                                <Text>Farmers and Workers</Text>
+                                <Status>Exported</Status>
+                            </English>
+                        </LocaText>
+                    </Text>
+                    <Locked />
+                </Values>
+            </Asset>
+        </ModOp>
+        <ModOp Type="add" GUID="2001229958" Path="/Values/ConstructionCategory/BuildingList"
+            Content="@25000189/ConstructionCategory/BuildingList/Item" />
+        <ModOp Type="add" GUID="2001229958" Path="/Values/ConstructionCategory/BuildingList"
+            Content="@25000190/ConstructionCategory/BuildingList/Item" />
+        <ModOp Type="remove" GUID="2001229958"
+            Condition="/Values/ConstructionCategory/BuildingList/Item[Building = preceding-sibling::Item/Building]"
+            Path="/Values/ConstructionCategory/BuildingList/Item[Building = preceding-sibling::Item/Building]" />
+        <ModOp Type="addPrevSibling" GUID="25000035"
+            Path="/Values/ConstructionMenu/RegionMenu/Moderate/CategoryMode/Tier/Categories/Item[Category='25000189']">
+            <Item>
+                <Category>2001229958</Category>
+            </Item>
+        </ModOp>
+        <ModOp Type="remove" GUID="25000035"
+            Path="/Values/ConstructionMenu/RegionMenu/Moderate/CategoryMode/Tier/Categories/Item[Category='25000189' or Category='25000190']" />
     </Group>
 
     <!-- Engineers and Investors -->
-    <Group Condition="!#merge-tabs-jakob">
-        <Group Condition="@25000035/ConstructionMenu/RegionMenu/Moderate/CategoryMode/Tier/Categories/Item[11]">
-            <ModOp Type="addNextSibling" GUID="500447">
-                <Asset>
-                    <Template>ConstructionCategory</Template>
-                    <Values>
-                        <Standard>
-                            <GUID>2001229959</GUID>
-                            <Name>Engineers and Investors</Name>
-                            <IconFilename>data/ui/2kimages/main/icons/workforce/icon_workforce_2d_investor.png</IconFilename>
-                        </Standard>
-                        <ConstructionCategory>
-                            <BuildingList />
-                        </ConstructionCategory>
-                        <Text>
-                            <LocaText>
-                                <English>
-                                    <Text>Engineers and Investors</Text>
-                                    <Status>Exported</Status>
-                                </English>
-                            </LocaText>
-                        </Text>
-                        <Locked />
-                    </Values>
-                </Asset>
-            </ModOp>
-            <ModOp Type="add" GUID="2001229959" Path="/Values/ConstructionCategory/BuildingList"
-                Content="@25000192/ConstructionCategory/BuildingList/Item" />
-            <ModOp Type="add" GUID="2001229959" Path="/Values/ConstructionCategory/BuildingList"
-                Content="@500447/ConstructionCategory/BuildingList/Item" />
-            <ModOp Type="remove" GUID="2001229959"
-                Condition="/Values/ConstructionCategory/BuildingList/Item[Building = preceding-sibling::Item/Building]"
-                Path="/Values/ConstructionCategory/BuildingList/Item[Building = preceding-sibling::Item/Building]" />
-            <ModOp Type="addPrevSibling" GUID="25000035"
-                Path="/Values/ConstructionMenu/RegionMenu/Moderate/CategoryMode/Tier/Categories/Item[Category='25000192']">
-                <Item>
-                    <Category>2001229959</Category>
-                </Item>
-            </ModOp>
-            <ModOp Type="remove" GUID="25000035"
-                Path="/Values/ConstructionMenu/RegionMenu/Moderate/CategoryMode/Tier/Categories/Item[Category='25000192' or Category='500447']" />
-        </Group>
+    <Group Condition="@25000035/ConstructionMenu/RegionMenu/Moderate/CategoryMode/Tier/Categories/Item[11]">
+        <ModOp Type="addNextSibling" GUID="500447">
+            <Asset>
+                <Template>ConstructionCategory</Template>
+                <Values>
+                    <Standard>
+                        <GUID>2001229959</GUID>
+                        <Name>Engineers and Investors</Name>
+                        <IconFilename>data/ui/2kimages/main/icons/workforce/icon_workforce_2d_investor.png</IconFilename>
+                    </Standard>
+                    <ConstructionCategory>
+                        <BuildingList />
+                    </ConstructionCategory>
+                    <Text>
+                        <LocaText>
+                            <English>
+                                <Text>Engineers and Investors</Text>
+                                <Status>Exported</Status>
+                            </English>
+                        </LocaText>
+                    </Text>
+                    <Locked />
+                </Values>
+            </Asset>
+        </ModOp>
+        <ModOp Type="add" GUID="2001229959" Path="/Values/ConstructionCategory/BuildingList"
+            Content="@25000192/ConstructionCategory/BuildingList/Item" />
+        <ModOp Type="add" GUID="2001229959" Path="/Values/ConstructionCategory/BuildingList"
+            Content="@500447/ConstructionCategory/BuildingList/Item" />
+        <ModOp Type="remove" GUID="2001229959"
+            Condition="/Values/ConstructionCategory/BuildingList/Item[Building = preceding-sibling::Item/Building]"
+            Path="/Values/ConstructionCategory/BuildingList/Item[Building = preceding-sibling::Item/Building]" />
+        <ModOp Type="addPrevSibling" GUID="25000035"
+            Path="/Values/ConstructionMenu/RegionMenu/Moderate/CategoryMode/Tier/Categories/Item[Category='25000192']">
+            <Item>
+                <Category>2001229959</Category>
+            </Item>
+        </ModOp>
+        <ModOp Type="remove" GUID="25000035"
+            Path="/Values/ConstructionMenu/RegionMenu/Moderate/CategoryMode/Tier/Categories/Item[Category='25000192' or Category='500447']" />
     </Group>
 </ModOps>

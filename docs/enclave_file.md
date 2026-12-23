@@ -291,6 +291,8 @@ At home, these items follow the base game:
 
 The base game handles Enbesa's railway and canal itself.
 
+In creative mode every item in this table is open at home.
+
 **An early unlock does not carry home.** If your Enclave opens an item before the player has earned it at home, SBR locks it again on return.
 
 ## What SBR never locks

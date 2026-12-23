@@ -25,7 +25,7 @@ Each base region has a **Network** tab, first in both the tier view and the type
 
 ## Unlock levels
 
-At home the items open at the base-game levels. Inside an Enclave, the Enclave file sets the levels for paved road, quay, railway and canal. By default the paved road is open and the others are closed. An item opened early inside an Enclave is locked again at home. Dirt roads and the Arctic road are always open. Details are in [the network part](enclave_file.md#the-network-part).
+At home the items open at the base-game levels. Inside an Enclave, the Enclave file sets the levels for paved road, quay, railway and canal. By default the paved road is open and the others are closed. An item opened early inside an Enclave is locked again at home. Dirt roads and the Arctic road are always open. In creative mode the paved road, quay and Old World and New World railway are all open at home; Enbesa's railway is left to the base game. Details are in [the network part](enclave_file.md#the-network-part).
 
 ## Quick bar roads
 
@@ -37,7 +37,7 @@ The right-click menu is turned off inside an Enclave. Outside, SBR puts your own
 
 ## Slim Tabs
 
-Construction menu tabs are narrower, so about 10 fit instead of 7.
+Construction menu tabs are narrower, so about 10 fit instead of 7. Slim Tabs switches off the **More Construction Menu Tabs** mod, which does the same job.
 
 ## Tab Fusion
 
@@ -47,7 +47,7 @@ Old World only, in the tier view. It acts only when there are **more than 10 tab
 2. Farmers and Workers
 3. Engineers and Investors
 
-It is off when **Jakob's Merge Tabs** is active, which does the same job.
+It replaces **Jakob's Merge Tabs**, which does the same job, so SBR switches that mod off. **Jakob's Compact Menus** is not switched off.
 
 ## Other
 

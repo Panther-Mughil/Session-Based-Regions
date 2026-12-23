@@ -2,8 +2,12 @@
   "Anno": 7,
   "Version": "1.0.2",
   "ModID": "sbr_tab_fusion",
+  "DeprecateIds": [
+    "merge-tabs-jakob"
+  ],
   "LoadAfterIds": [
     "*",
+    "jakob_compact_menus",
     "session_based_regions",
     "shared-pools-and-definitions"
   ],
@@ -14,7 +18,7 @@
     "English": "Tab Fusion"
   },
   "Description": {
-    "English": "Joins Old World population tabs when the construction menu has more tabs than fit. Does nothing when Jakob's Merge Tabs is active."
+    "English": "Joins Old World population tabs when the construction menu has more tabs than fit. Replaces Jakob's Merge Tabs, which does the same job. Jakob's Compact Menus keeps working."
   },
   "CreatorName": "Panther"
 }
