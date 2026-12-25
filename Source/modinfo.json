@@ -1,13 +1,15 @@
 {
   "Anno": 7,
-  "Version": "1.0.2",
+  "Version": "2.0.0",
   "ModID": "session_based_regions",
   "IncompatibleIds": [],
   "ModDependencies": [],
   "LoadAfterIds": [
     "shared-pools-and-definitions",
     "JDG_06_quay_system_fc",
-    "JDG_06_quay_system_fc_2"
+    "JDG_06_quay_system_fc_2",
+    "new_horizons_session",
+    "NewHorizons"
   ],
   "Category": {
     "Chinese": "Component",
