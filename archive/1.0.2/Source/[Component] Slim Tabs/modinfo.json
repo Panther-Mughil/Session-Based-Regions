@@ -1,0 +1,19 @@
+{
+  "Anno": 7,
+  "Version": "1.0.2",
+  "ModID": "sbr_slim_tabs",
+  "DeprecateIds": [
+    "spice_more_construction_tabs",
+    "panther_narrow_tabs_test"
+  ],
+  "Category": {
+    "English": "Component"
+  },
+  "ModName": {
+    "English": "Slim Tabs"
+  },
+  "Description": {
+    "English": "Makes the construction menu tabs narrower, so about 10 fit instead of 7."
+  },
+  "CreatorName": "Panther"
+}

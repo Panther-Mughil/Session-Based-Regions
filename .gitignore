@@ -12,6 +12,7 @@ dist/
 out/
 generated/
 !Source/\[Component\] Slim Tabs/data/ui/studio/generated/
+!archive/1.0.2/Source/\[Component\] Slim Tabs/data/ui/studio/generated/
 *.restore
 
 # Editors and OS
