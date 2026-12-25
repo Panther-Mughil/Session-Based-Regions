@@ -4,6 +4,33 @@ All notable changes to this project are listed here. The format follows [Keep a 
 
 ## [Unreleased]
 
+## [2.0.0] - unreleased
+
+### Breaking
+
+- SBR 2.0 replaces the 1.0.2 design that borrowed a vanilla region. Every Enclave now lives on the game's free region slot **Mod1**, and each Enclave mod provides its own Region asset with `<RegionID>Mod1</RegionID>`, its own map and its own session.
+- Enclave files must be format 2 (`sbr_enclave_format: 2`). A format-1 file is refused with `unsupported_format:1`.
+- `host` no longer picks a region: only Mod1 (`"mod1"` or `"Mod1"`) is accepted; anything else is refused with `unknown_host`.
+- The `network` part takes nine shared Mod1 street names (`dirt_road`, `brick_road`, `snow_road`, `quay`, `railway`, `canal`, `enbesa_dirt_road`, `enbesa_brick_road`, `enbesa_quay`). `paved_road` is replaced by `brick_road`; `network_style` is removed.
+- SBR no longer hides a host region's build menu or restores it. SBR now shows the current Enclave's earned items and locks the other Enclaves' items.
+- The right-click menu switch and the bottom-bar road shortcut are removed, and so is `sbr_features.lua`.
+- All log and state files now start with `SBR2_` (`SBR2_log.txt`, `SBR2_state_earned_<participant>_<save>.txt`).
+
+### Added
+
+- The Mod1 build menu, empty for both menu views, with the shared Network tab.
+- The Mod1 ornament menu behind the tree button, with Old World, New World, Enbesa, Arctic, Special, Creative, Park, City and Industry tabs, and every vanilla ornament of every region allowed in Mod1.
+- Twelve shared Mod1 streets owned by SBR: nine buildable (SBR Dirt Road, SBR Brick Road, SBR Quay, SBR Rails, SBR Canal, SBR Snow Street, SBR Enbesa Dirt Road, SBR Enbesa Brick Road, SBR Enbesa Quay) and three quay streets laid by a road on water.
+- A Mod1 goods filter with a complete copy of its product lists.
+- Ten Mod1 specialist target pools joined to the game's own target lists.
+- Vanilla special buildings and modules tagged so Mod1 is allowed for them.
+
+### Changed
+
+- `scanner.lua` reads only Enclave files and add-on files (format 2). It reads no asset XML and refuses any GUID below 1,000,000,000, except a shared submod good in `tier_good`.
+- `sbr.lua` locks only the other Enclaves' items and unlocks the current Enclave's earned items. It does nothing in a vanilla region or on the world map.
+- Slim Tabs and Tab Fusion are unchanged.
+
 ## [1.0.2] - 2026-12-24
 
 ### Added

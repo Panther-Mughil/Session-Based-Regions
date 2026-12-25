@@ -1,8 +1,8 @@
 # Session Based Regions
 
-Session Based Regions (SBR) is one shared Anno 1800 mod. Other mods build **Enclaves** on top of it. An Enclave is a session (a separate map you travel to) that a mod makes inside a vanilla region. SBR shows the Enclave's own build menu there and hides the host region's menu.
+Session Based Regions (SBR) is one shared Anno 1800 mod. Other mods build **Enclaves** on top of it. An Enclave is a session (a separate map you travel to) that a mod adds. Since SBR 2.0 every Enclave uses the game's free region slot **Mod1**, with its own buildings and its own build menu.
 
-Mod ID `session_based_regions`, version `1.0.2`. A Network tab in every region holds the game's own roads, railways, quays and Enbesa's canal, in both the tier view and the type view. At home they unlock at the same levels as in the base game. Inside an Enclave, that Enclave's file sets the levels. The bottom bar shows each region's own roads (the Arctic shows Snow Street only). The right-click menu is off inside an Enclave and back on outside.
+Mod ID `session_based_regions`, version `2.0.0`. SBR creates an empty Mod1 build menu with one shared Network tab, a Mod1 ornament menu, a Mod1 goods filter, specialist target lists and the special buildings Mod1 allows. SBR owns twelve shared streets: nine buildable in the Network tab and three quay streets. Inside an Enclave, SBR shows that Enclave's earned items and locks the items of the other Enclaves. Outside every Enclave it changes nothing.
 
 Two small parts come nested inside SBR:
 
@@ -17,46 +17,57 @@ Enclave makers: download `Session_Based_Regions_<version>.zip` from the [Release
 
 ## How it works
 
-Three scripts in `Source/data/script/`:
-- `scanner.lua` reads all active mods at each load. It was checked against the official loader on more than 2,700 mod parts.
-- `sbr.lua` locks and unlocks build menus and restores progress per save.
-- `sbr_features.lua` holds the side features: roads and the right-click switch.
+Two scripts in `Source/data/script/`:
+- `scanner.lua` reads each active mod's Enclave file and add-on files. It reads no asset XML.
+- `sbr.lua` shows the current Enclave's earned items and locks the other Enclaves' items for each save.
 
 ## For Enclave mod makers
 
-Ship `data/sbr/enclave.json` in your own mod. It is format 1: plain JSON data, read by SBR at runtime and never executed. A mod that adds to someone else's Enclave ships `data/sbr/addons/<enclave_mod_id>.json` (exact name, because SBR cannot list folders).
+Ship `data/sbr/enclave.json` in your own mod. It is format 2: plain JSON data, read by SBR at runtime and never executed. A mod that adds to someone else's Enclave ships `data/sbr/addons/<enclave_mod_id>.json` (exact name, because SBR cannot list folders).
+
+Your mod must also provide its own Region asset with `<RegionID>Mod1</RegionID>` and its own map and session. See [The Enclave file](docs/enclave_file.md).
+
+- A format-1 Enclave file is refused: change `sbr_enclave_format` to `2`, use the nine `network` names below, and set `host` to `"mod1"` or leave it out.
 - Two mods claiming one session are both skipped.
-- An add-on may list only its own mod's buildings.
 - List each tab in `tabs` and also in `start`, `entry` or `population`.
-- Problems go to `SBR.log`. There is no in-game message.
+- Problems go to `SBR2_log.txt`. There is no in-game message.
 
 ### Network items
 
-The optional `network` part sets when `paved_road`, `quay`, `railway` and `canal` (Enbesa only) unlock inside your Enclave. Each is `"start"`, `"never"`, or a tier from your file's `tiers` and a population count. If you leave one out, paved road is available from the start and the others stay hidden.
+The optional `network` part sets when the shared Mod1 streets open inside your Enclave. It has nine names: `dirt_road`, `brick_road`, `snow_road`, `quay`, `railway`, `canal`, `enbesa_dirt_road`, `enbesa_brick_road` and `enbesa_quay`. Each is `"start"`, `"never"`, or a tier from your file's `tiers` and a population count. Dirt road and brick road are open from the start; the rest stay closed if left out.
 
 ```json
 "network": {
-  "paved_road": "start",
+  "dirt_road": "start",
+  "brick_road": "start",
   "quay": { "tier": "uzhavar", "count": 100 },
   "railway": "never"
 }
 ```
 
-Full guides: [The Enclave file](docs/enclave_file.md) and [SBR 1.0.2 features](docs/features.md).
+Full guides: [The Enclave file](docs/enclave_file.md) and [SBR 2.0.0 features](docs/features.md).
+
+## What breaks from 1.0.2
+
+- Every Enclave file must be format 2 (`sbr_enclave_format: 2`) and every Enclave must live on Region Mod1.
+- `host` no longer picks a region; only Mod1 is accepted.
+- `network` uses the nine shared Mod1 street names; `paved_road` is now `brick_road`, and `network_style` is removed.
+- SBR no longer hides a host region's menu or restores it, and the right-click menu switch and quick-bar road shortcut are removed.
+- Logs and state files now start with `SBR2_`.
 
 ## Test status
 
-Version 1.0.2 is not tested in game yet.
+Version 2.0.0 is not tested in game yet.
 
-Version 1.0.1 was tested in game on 2026-12-23, in a creative save: the scanner, three Enclave files, and switching between Enclaves and host regions.
-
-Not tested in game yet: returning home in a normal save, reloading a save made inside an Enclave, the right-click switch, the Arctic bottom bar and co-op.
+An earlier Mod1 trial build was seen in game on 2026-12-24: four Enclave files were accepted and three Enclaves opened in one save, with no errors in SBR's log. The final 2.0.0 source, including the three Enbesa streets, the ornament menu, the goods filter, the specialist lists and the special buildings, was built after that test and is unseen in game.
 
 ## Known limits
 
-- **Co-op:** two players in different sessions can change each other's build menu.
-- **Older saves:** loading an older save made inside an Enclave may give back something you unlocked later than that save.
-- **Deleted files:** do not delete SBR's `SBR_state_*` files in the game's `logs` folder while your save is inside an Enclave. Some mod buildings and earned items could then stay locked at home.
+- **Co-op:** locks count for the whole company, so two players in different sessions can change each other's build menu.
+- **Shared Mod1 lists:** all Enclaves on Mod1 share one festival list, one goods filter, one right-click menu, one island pool and one set of animals.
+- **Computer rivals:** nothing in the files keeps a rival in one Enclave from using another Enclave's buildings.
+- **Other mods' buildings:** they need the Mod1 tag before they can be built in an Enclave.
+- **State files:** do not delete SBR's `SBR2_state_earned_*` files in the game's `logs` folder while your save is inside an Enclave. Some mod buildings and earned items could then stay locked.
 
 ## Repository layout
 
