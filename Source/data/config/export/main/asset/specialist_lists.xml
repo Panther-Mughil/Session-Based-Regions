@@ -1,0 +1,471 @@
+<ModOps>
+    <!-- SBR 2.0 specialist target lists for the Mod1 trial (brief 3 Part B).
+         Ten new ItemEffectTargetPool assets in SBR band 2001228000-2001228499.
+         Sub-band: 2001228014-2001228023 (10 target pools).
+         Each block is a copy of the vanilla ItemEffectTargetPool wrapper (All Residences,
+         190762) with its member list replaced; Standard, Text and ItemEffectTargetPool
+         keep the vanilla order (templates.xml:30107-30114).
+         Empty EffectTargetGUIDs is valid: assets.xsd:78662 EffectTargetGUIDs minOccurs 0,
+         assets.xsd:78665 Item minOccurs 0.
+         Each pool is placed inside the general vanilla target lists it belongs to by the
+         add ModOps at the end, each with a negative Condition so a reload cannot double it.
+         The member buildings are added by the Enclave mods (except the vanilla service
+         buildings allowed in Mod1 listed in the three service pools below). -->
+
+    <!-- SBR Enclave Houses (2001228014), sub-band 2001228014. Anchor/copy base:
+         All Residences (190762). -->
+    <ModOp Type="addNextSibling" GUID="190762">
+        <Asset>
+            <Template>ItemEffectTargetPool</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001228014</GUID>
+                    <Name>SBR Enclave Houses</Name>
+                    <IconFilename>data/ui/2kimages/main/icons/icon_arrowpoint_right.png</IconFilename>
+                </Standard>
+                <Text>
+                    <LocaText>
+                        <English>
+                            <Text>SBR Enclave Houses</Text>
+                            <Status>Exported</Status>
+                        </English>
+                    </LocaText>
+                </Text>
+                <ItemEffectTargetPool>
+                    <EffectTargetGUIDs />
+                </ItemEffectTargetPool>
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- SBR Crop Farms (2001228015), sub-band 2001228015. Anchor/copy base:
+         All Crop Farms (190865). -->
+    <ModOp Type="addNextSibling" GUID="190865">
+        <Asset>
+            <Template>ItemEffectTargetPool</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001228015</GUID>
+                    <Name>SBR Crop Farms</Name>
+                    <IconFilename>data/ui/2kimages/main/icons/icon_arrowpoint_right.png</IconFilename>
+                </Standard>
+                <Text>
+                    <LocaText>
+                        <English>
+                            <Text>SBR Crop Farms</Text>
+                            <Status>Exported</Status>
+                        </English>
+                    </LocaText>
+                </Text>
+                <ItemEffectTargetPool>
+                    <EffectTargetGUIDs />
+                </ItemEffectTargetPool>
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- SBR Animal Farms (2001228016), sub-band 2001228016. Anchor/copy base:
+         All Animal Farms (190872). -->
+    <ModOp Type="addNextSibling" GUID="190872">
+        <Asset>
+            <Template>ItemEffectTargetPool</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001228016</GUID>
+                    <Name>SBR Animal Farms</Name>
+                    <IconFilename>data/ui/2kimages/main/icons/icon_arrowpoint_right.png</IconFilename>
+                </Standard>
+                <Text>
+                    <LocaText>
+                        <English>
+                            <Text>SBR Animal Farms</Text>
+                            <Status>Exported</Status>
+                        </English>
+                    </LocaText>
+                </Text>
+                <ItemEffectTargetPool>
+                    <EffectTargetGUIDs />
+                </ItemEffectTargetPool>
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- SBR Orchards (2001228017), sub-band 2001228017. Anchor/copy base:
+         All Orchards (194008). -->
+    <ModOp Type="addNextSibling" GUID="194008">
+        <Asset>
+            <Template>ItemEffectTargetPool</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001228017</GUID>
+                    <Name>SBR Orchards</Name>
+                    <IconFilename>data/ui/2kimages/main/icons/icon_arrowpoint_right.png</IconFilename>
+                </Standard>
+                <Text>
+                    <LocaText>
+                        <English>
+                            <Text>SBR Orchards</Text>
+                            <Status>Exported</Status>
+                        </English>
+                    </LocaText>
+                </Text>
+                <ItemEffectTargetPool>
+                    <EffectTargetGUIDs />
+                </ItemEffectTargetPool>
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- SBR Workshops (2001228018), sub-band 2001228018. Anchor/copy base:
+         All Production Buildings (193856). -->
+    <ModOp Type="addNextSibling" GUID="193856">
+        <Asset>
+            <Template>ItemEffectTargetPool</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001228018</GUID>
+                    <Name>SBR Workshops</Name>
+                    <IconFilename>data/ui/2kimages/main/icons/icon_arrowpoint_right.png</IconFilename>
+                </Standard>
+                <Text>
+                    <LocaText>
+                        <English>
+                            <Text>SBR Workshops</Text>
+                            <Status>Exported</Status>
+                        </English>
+                    </LocaText>
+                </Text>
+                <ItemEffectTargetPool>
+                    <EffectTargetGUIDs />
+                </ItemEffectTargetPool>
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- SBR Public Services (2001228019), sub-band 2001228019. Anchor/copy base:
+         All Public Services (191501).
+         Vanilla service buildings allowed in Mod1 and not already on 190136 or 191501:
+         Police Station (1010462), Fire Station (1010463), Hospital (1010464). -->
+    <ModOp Type="addNextSibling" GUID="191501">
+        <Asset>
+            <Template>ItemEffectTargetPool</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001228019</GUID>
+                    <Name>SBR Public Services</Name>
+                    <IconFilename>data/ui/2kimages/main/icons/icon_arrowpoint_right.png</IconFilename>
+                </Standard>
+                <Text>
+                    <LocaText>
+                        <English>
+                            <Text>SBR Public Services</Text>
+                            <Status>Exported</Status>
+                        </English>
+                    </LocaText>
+                </Text>
+                <ItemEffectTargetPool>
+                    <EffectTargetGUIDs>
+                        <Item>
+                            <GUID>1010462</GUID>
+                        </Item>
+                        <Item>
+                            <GUID>1010463</GUID>
+                        </Item>
+                        <Item>
+                            <GUID>1010464</GUID>
+                        </Item>
+                    </EffectTargetGUIDs>
+                </ItemEffectTargetPool>
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- SBR Harbour Buildings (2001228020), sub-band 2001228020. Anchor/copy base:
+         All Harbour Buildings (191508). -->
+    <ModOp Type="addNextSibling" GUID="191508">
+        <Asset>
+            <Template>ItemEffectTargetPool</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001228020</GUID>
+                    <Name>SBR Harbour Buildings</Name>
+                    <IconFilename>data/ui/2kimages/main/icons/icon_arrowpoint_right.png</IconFilename>
+                </Standard>
+                <Text>
+                    <LocaText>
+                        <English>
+                            <Text>SBR Harbour Buildings</Text>
+                            <Status>Exported</Status>
+                        </English>
+                    </LocaText>
+                </Text>
+                <ItemEffectTargetPool>
+                    <EffectTargetGUIDs />
+                </ItemEffectTargetPool>
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- SBR Town Halls (2001228021), sub-band 2001228021. Anchor/copy base:
+         All Town Halls (190781).
+         Vanilla Town Hall allowed in Mod1 and not already on 190781: Town Hall (117859). -->
+    <ModOp Type="addNextSibling" GUID="190781">
+        <Asset>
+            <Template>ItemEffectTargetPool</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001228021</GUID>
+                    <Name>SBR Town Halls</Name>
+                    <IconFilename>data/ui/2kimages/main/icons/icon_arrowpoint_right.png</IconFilename>
+                </Standard>
+                <Text>
+                    <LocaText>
+                        <English>
+                            <Text>SBR Town Halls</Text>
+                            <Status>Exported</Status>
+                        </English>
+                    </LocaText>
+                </Text>
+                <ItemEffectTargetPool>
+                    <EffectTargetGUIDs>
+                        <Item>
+                            <GUID>117859</GUID>
+                        </Item>
+                    </EffectTargetGUIDs>
+                </ItemEffectTargetPool>
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- SBR Trade Unions (2001228022), sub-band 2001228022. Anchor/copy base:
+         All Trade Unions (193860).
+         Vanilla Trade Unions allowed in Mod1 not already on every general list:
+         Trade Union (101284), Trade Union (117858), Arctic Lodge (112678).
+         Trade Union (1010516) is already in both 193860 and 193990, so it is not repeated. -->
+    <ModOp Type="addNextSibling" GUID="193860">
+        <Asset>
+            <Template>ItemEffectTargetPool</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001228022</GUID>
+                    <Name>SBR Trade Unions</Name>
+                    <IconFilename>data/ui/2kimages/main/icons/icon_arrowpoint_right.png</IconFilename>
+                </Standard>
+                <Text>
+                    <LocaText>
+                        <English>
+                            <Text>SBR Trade Unions</Text>
+                            <Status>Exported</Status>
+                        </English>
+                    </LocaText>
+                </Text>
+                <ItemEffectTargetPool>
+                    <EffectTargetGUIDs>
+                        <Item>
+                            <GUID>101284</GUID>
+                        </Item>
+                        <Item>
+                            <GUID>117858</GUID>
+                        </Item>
+                        <Item>
+                            <GUID>112678</GUID>
+                        </Item>
+                    </EffectTargetGUIDs>
+                </ItemEffectTargetPool>
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- SBR Harbourmaster's Offices (2001228023), sub-band 2001228023. Anchor/copy base:
+         All Harbourmaster's Offices (193865).
+         Vanilla Harbourmaster's Offices allowed in Mod1 not already on 193865:
+         Harbourmaster's Office (101286), Harbourmaster's Office (117860).
+         Harbourmaster's Office (100586) is already in both 193865 and 191508, so it is
+         not repeated. -->
+    <ModOp Type="addNextSibling" GUID="193865">
+        <Asset>
+            <Template>ItemEffectTargetPool</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001228023</GUID>
+                    <Name>SBR Harbourmaster's Offices</Name>
+                    <IconFilename>data/ui/2kimages/main/icons/icon_arrowpoint_right.png</IconFilename>
+                </Standard>
+                <Text>
+                    <LocaText>
+                        <English>
+                            <Text>SBR Harbourmaster's Offices</Text>
+                            <Status>Exported</Status>
+                        </English>
+                    </LocaText>
+                </Text>
+                <ItemEffectTargetPool>
+                    <EffectTargetGUIDs>
+                        <Item>
+                            <GUID>101286</GUID>
+                        </Item>
+                        <Item>
+                            <GUID>117860</GUID>
+                        </Item>
+                    </EffectTargetGUIDs>
+                </ItemEffectTargetPool>
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- Place SBR Enclave Houses (2001228014) inside the general residence lists. -->
+    <ModOp Type="add" GUID="190762" Condition="!~/Values/ItemEffectTargetPool/EffectTargetGUIDs/Item[GUID='2001228014']" Path="/Values/ItemEffectTargetPool/EffectTargetGUIDs">
+        <Item>
+            <GUID>2001228014</GUID>
+        </Item>
+    </ModOp>
+    <ModOp Type="add" GUID="193957" Condition="!~/Values/ItemEffectTargetPool/EffectTargetGUIDs/Item[GUID='2001228014']" Path="/Values/ItemEffectTargetPool/EffectTargetGUIDs">
+        <Item>
+            <GUID>2001228014</GUID>
+        </Item>
+    </ModOp>
+
+    <!-- Place SBR Crop Farms (2001228015) inside the general farm/production lists. -->
+    <ModOp Type="add" GUID="190865" Condition="!~/Values/ItemEffectTargetPool/EffectTargetGUIDs/Item[GUID='2001228015']" Path="/Values/ItemEffectTargetPool/EffectTargetGUIDs">
+        <Item>
+            <GUID>2001228015</GUID>
+        </Item>
+    </ModOp>
+    <ModOp Type="add" GUID="190011" Condition="!~/Values/ItemEffectTargetPool/EffectTargetGUIDs/Item[GUID='2001228015']" Path="/Values/ItemEffectTargetPool/EffectTargetGUIDs">
+        <Item>
+            <GUID>2001228015</GUID>
+        </Item>
+    </ModOp>
+    <ModOp Type="add" GUID="144187" Condition="!~/Values/ItemEffectTargetPool/EffectTargetGUIDs/Item[GUID='2001228015']" Path="/Values/ItemEffectTargetPool/EffectTargetGUIDs">
+        <Item>
+            <GUID>2001228015</GUID>
+        </Item>
+    </ModOp>
+    <ModOp Type="add" GUID="6000018" Condition="!~/Values/ItemEffectTargetPool/EffectTargetGUIDs/Item[GUID='2001228015']" Path="/Values/ItemEffectTargetPool/EffectTargetGUIDs">
+        <Item>
+            <GUID>2001228015</GUID>
+        </Item>
+    </ModOp>
+    <ModOp Type="add" GUID="193856" Condition="!~/Values/ItemEffectTargetPool/EffectTargetGUIDs/Item[GUID='2001228015']" Path="/Values/ItemEffectTargetPool/EffectTargetGUIDs">
+        <Item>
+            <GUID>2001228015</GUID>
+        </Item>
+    </ModOp>
+    <ModOp Type="add" GUID="193875" Condition="!~/Values/ItemEffectTargetPool/EffectTargetGUIDs/Item[GUID='2001228015']" Path="/Values/ItemEffectTargetPool/EffectTargetGUIDs">
+        <Item>
+            <GUID>2001228015</GUID>
+        </Item>
+    </ModOp>
+
+    <!-- Place SBR Animal Farms (2001228016) inside the general farm/production lists. -->
+    <ModOp Type="add" GUID="190872" Condition="!~/Values/ItemEffectTargetPool/EffectTargetGUIDs/Item[GUID='2001228016']" Path="/Values/ItemEffectTargetPool/EffectTargetGUIDs">
+        <Item>
+            <GUID>2001228016</GUID>
+        </Item>
+    </ModOp>
+    <ModOp Type="add" GUID="190011" Condition="!~/Values/ItemEffectTargetPool/EffectTargetGUIDs/Item[GUID='2001228016']" Path="/Values/ItemEffectTargetPool/EffectTargetGUIDs">
+        <Item>
+            <GUID>2001228016</GUID>
+        </Item>
+    </ModOp>
+    <ModOp Type="add" GUID="144187" Condition="!~/Values/ItemEffectTargetPool/EffectTargetGUIDs/Item[GUID='2001228016']" Path="/Values/ItemEffectTargetPool/EffectTargetGUIDs">
+        <Item>
+            <GUID>2001228016</GUID>
+        </Item>
+    </ModOp>
+    <ModOp Type="add" GUID="6000018" Condition="!~/Values/ItemEffectTargetPool/EffectTargetGUIDs/Item[GUID='2001228016']" Path="/Values/ItemEffectTargetPool/EffectTargetGUIDs">
+        <Item>
+            <GUID>2001228016</GUID>
+        </Item>
+    </ModOp>
+    <ModOp Type="add" GUID="193856" Condition="!~/Values/ItemEffectTargetPool/EffectTargetGUIDs/Item[GUID='2001228016']" Path="/Values/ItemEffectTargetPool/EffectTargetGUIDs">
+        <Item>
+            <GUID>2001228016</GUID>
+        </Item>
+    </ModOp>
+    <ModOp Type="add" GUID="193875" Condition="!~/Values/ItemEffectTargetPool/EffectTargetGUIDs/Item[GUID='2001228016']" Path="/Values/ItemEffectTargetPool/EffectTargetGUIDs">
+        <Item>
+            <GUID>2001228016</GUID>
+        </Item>
+    </ModOp>
+
+    <!-- Place SBR Orchards (2001228017) inside the general orchard list. -->
+    <ModOp Type="add" GUID="194008" Condition="!~/Values/ItemEffectTargetPool/EffectTargetGUIDs/Item[GUID='2001228017']" Path="/Values/ItemEffectTargetPool/EffectTargetGUIDs">
+        <Item>
+            <GUID>2001228017</GUID>
+        </Item>
+    </ModOp>
+
+    <!-- Place SBR Workshops (2001228018) inside the general production lists. -->
+    <ModOp Type="add" GUID="6000018" Condition="!~/Values/ItemEffectTargetPool/EffectTargetGUIDs/Item[GUID='2001228018']" Path="/Values/ItemEffectTargetPool/EffectTargetGUIDs">
+        <Item>
+            <GUID>2001228018</GUID>
+        </Item>
+    </ModOp>
+    <ModOp Type="add" GUID="193856" Condition="!~/Values/ItemEffectTargetPool/EffectTargetGUIDs/Item[GUID='2001228018']" Path="/Values/ItemEffectTargetPool/EffectTargetGUIDs">
+        <Item>
+            <GUID>2001228018</GUID>
+        </Item>
+    </ModOp>
+    <ModOp Type="add" GUID="193875" Condition="!~/Values/ItemEffectTargetPool/EffectTargetGUIDs/Item[GUID='2001228018']" Path="/Values/ItemEffectTargetPool/EffectTargetGUIDs">
+        <Item>
+            <GUID>2001228018</GUID>
+        </Item>
+    </ModOp>
+
+    <!-- Place SBR Public Services (2001228019) inside the general public lists. -->
+    <ModOp Type="add" GUID="191501" Condition="!~/Values/ItemEffectTargetPool/EffectTargetGUIDs/Item[GUID='2001228019']" Path="/Values/ItemEffectTargetPool/EffectTargetGUIDs">
+        <Item>
+            <GUID>2001228019</GUID>
+        </Item>
+    </ModOp>
+    <ModOp Type="add" GUID="190136" Condition="!~/Values/ItemEffectTargetPool/EffectTargetGUIDs/Item[GUID='2001228019']" Path="/Values/ItemEffectTargetPool/EffectTargetGUIDs">
+        <Item>
+            <GUID>2001228019</GUID>
+        </Item>
+    </ModOp>
+
+    <!-- Place SBR Harbour Buildings (2001228020) inside the general harbour lists. -->
+    <ModOp Type="add" GUID="191508" Condition="!~/Values/ItemEffectTargetPool/EffectTargetGUIDs/Item[GUID='2001228020']" Path="/Values/ItemEffectTargetPool/EffectTargetGUIDs">
+        <Item>
+            <GUID>2001228020</GUID>
+        </Item>
+    </ModOp>
+    <ModOp Type="add" GUID="193480" Condition="!~/Values/ItemEffectTargetPool/EffectTargetGUIDs/Item[GUID='2001228020']" Path="/Values/ItemEffectTargetPool/EffectTargetGUIDs">
+        <Item>
+            <GUID>2001228020</GUID>
+        </Item>
+    </ModOp>
+
+    <!-- Place SBR Town Halls (2001228021) inside the general town hall list. -->
+    <ModOp Type="add" GUID="190781" Condition="!~/Values/ItemEffectTargetPool/EffectTargetGUIDs/Item[GUID='2001228021']" Path="/Values/ItemEffectTargetPool/EffectTargetGUIDs">
+        <Item>
+            <GUID>2001228021</GUID>
+        </Item>
+    </ModOp>
+
+    <!-- Place SBR Trade Unions (2001228022) inside the general trade union lists. -->
+    <ModOp Type="add" GUID="193860" Condition="!~/Values/ItemEffectTargetPool/EffectTargetGUIDs/Item[GUID='2001228022']" Path="/Values/ItemEffectTargetPool/EffectTargetGUIDs">
+        <Item>
+            <GUID>2001228022</GUID>
+        </Item>
+    </ModOp>
+    <ModOp Type="add" GUID="193990" Condition="!~/Values/ItemEffectTargetPool/EffectTargetGUIDs/Item[GUID='2001228022']" Path="/Values/ItemEffectTargetPool/EffectTargetGUIDs">
+        <Item>
+            <GUID>2001228022</GUID>
+        </Item>
+    </ModOp>
+
+    <!-- Place SBR Harbourmaster's Offices (2001228023) inside the general harbourmaster
+         list and the general harbour buildings list. -->
+    <ModOp Type="add" GUID="193865" Condition="!~/Values/ItemEffectTargetPool/EffectTargetGUIDs/Item[GUID='2001228023']" Path="/Values/ItemEffectTargetPool/EffectTargetGUIDs">
+        <Item>
+            <GUID>2001228023</GUID>
+        </Item>
+    </ModOp>
+    <ModOp Type="add" GUID="191508" Condition="!~/Values/ItemEffectTargetPool/EffectTargetGUIDs/Item[GUID='2001228023']" Path="/Values/ItemEffectTargetPool/EffectTargetGUIDs">
+        <Item>
+            <GUID>2001228023</GUID>
+        </Item>
+    </ModOp>
+</ModOps>

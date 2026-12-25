@@ -1,7 +1,10 @@
 <ModOps>
     <Include File="network_mod1.xml" />
     <Include File="mod1_slot.xml" />
+    <Include File="mod1_special_buildings.xml" />
     <Include File="mod1_menu.xml" />
     <Include File="mod1_ornaments.xml" />
+    <Include File="mod1_goods_filter.xml" />
     <Include File="sbr.xml" />
+    <Include File="specialist_lists.xml" />
 </ModOps>

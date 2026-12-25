@@ -1,0 +1,161 @@
+<ModOps>
+    <!-- SBR 2.0 on region slot Mod1: vanilla special buildings and modules that lacked
+         Mod1 in building/AssociatedRegions (brief 2026-12-24T210000-mod1-14-islands-and-core,
+         part 2 item 1; capability_matrix.md "SBR core must add" row 1).
+         Tag only: no menu entry is added, an Enclave lists what it wants.
+         Per template, the cost of a vanilla asset is untouched; the tag is appended to its
+         own AssociatedRegions value, so a Mod2/Mod3 tag another mod added is kept. The
+         condition skips an asset that already carries Mod1.
+         Four assets have no AssociatedRegions element of their own and take the template
+         default (Moderate) plus Mod1 instead: Dockland - Main (601470),
+         Dockland_Module_SpeedUp (131778), Dockland_Module_Export (601462),
+         Palace (249947).
+         Left out on purpose:
+         - campaign, scenario and quest objects: DLC12Dam_01_03 (6006), Scenario02 modules
+           25547, 25548, 25549, test module 270041, NewCanon1-5 (123074, 123075, 123076,
+           124528, 124529), Fake Ornament [test 2nd party] (100448), GGJDam_01_00..03
+           (949, 680, 685, 686), Basin_Base (24828), CO_Tunnel_* (101040, 101186, 101135),
+           CourtOfJustice_* (101951, 101952, 101953, 102035);
+         - templates not in matrix row 1: PalaceModule (6), AirshipPlatform modules (6),
+           DocklandModuleRepair (131777), MonumentColony (3 stadium, 3 DLC12Dam phases).
+         A monument phase chain is tagged whole: World's Fair 1010489, 1010490, 101336,
+         1010491, 1010492; High Life 403, 404, 135709; Tourist 132765, 132766;
+         airship hangars 636/648/649/651, 635/692/693/695; Arctic hangar 112685, 112687,
+         112688, 112689. -->
+
+    <!-- PowerplantBuilding (4; 0 -> 4 of 5; 6006 scenario dam left out) -->
+    <ModOp Type="add" GUID="5164" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="7399" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="100780" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="117547" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+
+    <!-- Heater_Arctic (1; 0 -> 1 of 1) -->
+    <ModOp Type="add" GUID="114751" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+
+    <!-- BuffFactoryModule (14; 5 -> 19 of 23; 3 Scenario02 and 1 test module left out) -->
+    <ModOp Type="add" GUID="24845" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="24861" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="25240" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="25241" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="25242" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="119025" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="119026" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="119027" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="269837" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="269839" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="269848" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="269849" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="269957" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="269958" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+
+    <!-- DocklandMain (1; 0 -> 1 of 1), template default Moderate -->
+    <ModOp Type="add" GUID="601470" Path="/Values/Building" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">
+        <AssociatedRegions>Moderate;Mod1</AssociatedRegions>
+    </ModOp>
+
+    <!-- DocklandModule (2; 0 -> 2 of 2), template default Moderate -->
+    <ModOp Type="add" GUID="131778" Path="/Values/Building" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">
+        <AssociatedRegions>Moderate;Mod1</AssociatedRegions>
+    </ModOp>
+    <ModOp Type="add" GUID="601462" Path="/Values/Building" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">
+        <AssociatedRegions>Moderate;Mod1</AssociatedRegions>
+    </ModOp>
+
+    <!-- HarborBuildingAttacker (18; 4 -> 22 of 27; NewCanon1-5 campaign objects left out) -->
+    <ModOp Type="add" GUID="625" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="632" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="736" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="742" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="743" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="822" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="823" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="824" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="3700" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="4797" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="4798" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="4799" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="102448" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="102449" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="102450" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="1010522" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="1010523" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="1010524" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+
+    <!-- Shipyard (2; 0 -> 2 of 2) -->
+    <ModOp Type="add" GUID="1010520" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="1010521" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+
+    <!-- AirshipPlatform (2; 0 -> 2 of 2) -->
+    <ModOp Type="add" GUID="962" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="4258" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+
+    <!-- CultureBuilding (3; 0 -> 3 of 4; Fake Ornament test left out) -->
+    <ModOp Type="add" GUID="110935" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="1010470" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="1010471" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+
+    <!-- CultureBuildingColony (3; 0 -> 3 of 3) -->
+    <ModOp Type="add" GUID="102282" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="102283" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="114141" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+
+    <!-- Monument (10; 0 -> 10 of 22; 12 campaign/scenario/event objects left out).
+         World's Fair chain: 1010489, 1010490, 101336, 1010491, 1010492.
+         High Life chain: 403, 404, 135709. Tourist chain: 132765, 132766. -->
+    <ModOp Type="add" GUID="1010489" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="1010490" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="101336" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="1010491" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="1010492" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="403" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="404" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="135709" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="132765" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="132766" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+
+    <!-- Monument_with_Shipyard (12; 0 -> 12 of 12).
+         Moderate airship hangar: 648, 649, 651, 636. Colony01: 692, 693, 695, 635.
+         Arctic hangar: 112685, 112687, 112688, 112689. -->
+    <ModOp Type="add" GUID="648" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="649" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="651" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="636" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="692" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="693" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="695" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="635" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="112685" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="112687" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="112688" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="112689" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+
+    <!-- Palace (1; 0 -> 1 of 1), template default Moderate -->
+    <ModOp Type="add" GUID="249947" Path="/Values/Building" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">
+        <AssociatedRegions>Moderate;Mod1</AssociatedRegions>
+    </ModOp>
+
+    <!-- ResearchCenter (3; 0 -> 3 of 3) -->
+    <ModOp Type="add" GUID="118938" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="118939" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="118940" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+
+    <!-- PostBoxBuildingWithDepot (6; 2 -> 8 of 8) -->
+    <ModOp Type="add" GUID="538" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="3661" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="3741" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="3761" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="7413" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="7438" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+
+    <!-- HarborWarehouseStrategic (5; 0 -> 5 of 5) -->
+    <ModOp Type="add" GUID="100781" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="100783" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="101403" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="101404" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="119259" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+
+    <!-- HarborDepot (3; 6 -> 9 of 9) -->
+    <ModOp Type="add" GUID="24775" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="100782" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="100784" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+</ModOps>

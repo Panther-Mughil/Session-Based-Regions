@@ -1,0 +1,1363 @@
+<ModOps>
+    <!-- SBR 2.0 Mod1 goods filter and product lists (brief 9, 2026-12-24).
+         Sub-band: 2001228057-2001228104 (48 assets).
+         guid_free 2001228057-2001228499 on 2026-12-24: 0 used, 443 free;
+         2001228057-2001228104 taken here.
+
+         Copies of the vanilla South America good-type filter and its complete product-list
+         tree: Filter by Good Type - KontorSouthAmerica (502029) and all 47 ProductList
+         assets it reaches. Every reference inside the tree points at an SBR copy, so no
+         vanilla list (and no patch another mod applies to a vanilla list) leaks into the
+         Mod1 filter. New World-only products (AssociatedRegion exactly Colony01) are
+         removed. Shared goods (AssociatedRegion includes Moderate, Arctic or Africa)
+         are kept. Vanilla icons, the six filter categories and the list structure are
+         kept.
+
+         ProductFilter 2001228057 -> category lists:
+           All Goods            17624 -> 2001228058 (copy of 502067)
+           Consumer Goods       11511 -> 2001228059 (copy of 502034)
+           Construction Material 11510 -> 2001228060 (copy of 501957)
+           Raw Materials        11512 -> 2001228061 (copy of 502053)
+           Agricultural Products 11513 -> 2001228062 (copy of 502041)
+           Intermediate Products 11514 -> 2001228063 (copy of 502047)
+
+         Copied sublists (trimmed):
+           2001228064 JornaleroUnlockGoods_Mod1       <- 502022
+           2001228065 ObreroUnlockGoods_Mod1          <- 502023
+           2001228066 ArtistaUnlockGoods_Mod1         <- 7397 (all items New World-only; empty)
+           2001228067 ArtisanUnlockGoods_Mod1         <- 502019
+           2001228068 EngineerUnlockGoods_Mod1        <- 502066
+           2001228069 TouristUnlockGoods_Mod1         <- 502308
+           2001228070 InvestorUnlockGoods_Mod1        <- 502021
+           2001228071 TechnicianUnlockGoods_Mod1      <- 502025
+           2001228072 JornaleroConsumerGoods_Mod1     <- 502000
+           2001228073 ObreroConsumerGoods_Mod1        <- 502001
+           2001228074 ArtistaConsumerGoods_Mod1       <- 7398
+           2001228075 EngineerConsumerGoods_Mod1      <- 501998
+           2001228076 InvestorConsumerGoods_Mod1      <- 501999
+           2001228077 TechnicianConsumerGoods_Mod1    <- 502003
+           2001228078 AgriculturalGoods_Mod1SouthAmerica <- 502038
+           2001228079 IntermediateGoods_Mod1SouthAmerica <- 502044
+           2001228080 RawMaterials_Mod1SouthAmerica   <- 502050
+
+         Unchanged copies of the clean lists (no New World-only product):
+           2001228081 FarmerConsumerGoods_Mod1        <- 501995
+           2001228082 WorkerConsumerGoods_Mod1        <- 501996
+           2001228083 ArtisansConsumerGoods_Mod1      <- 501997
+           2001228084 ExplorerConsumerGoods_Mod1      <- 502002
+           2001228085 FarmerUnlockGoods_Mod1          <- 502017
+           2001228086 WorkerUnlockGoods_Mod1          <- 502018
+           2001228087 ExplorerUnlockGoods_Mod1        <- 502024
+           2001228088 AgriculturalGoods_Mod1Europe    <- 502037
+           2001228089 AgriculturalGoods_Mod1Arctic    <- 502039
+           2001228090 IntermediateGoods_Mod1Europe    <- 502043
+           2001228091 IntermediateGoods_Mod1Arctic    <- 502045
+           2001228092 RawMaterials_Mod1Europe         <- 502049
+           2001228093 RawMaterials_Mod1Arctic         <- 502051
+           2001228094 ShepherdUnlockGoods_Mod1        <- 502071
+           2001228095 ElderUnlockGoods_Mod1           <- 502072
+           2001228096 ShepherdConsumerGoods_Mod1      <- 502073
+           2001228097 ElderConsumerGoods_Mod1         <- 502074
+           2001228098 RawMaterials_Mod1Africa         <- 502075
+           2001228099 AgriculturalGoods_Mod1Africa    <- 502076
+           2001228100 IntermediateGoods_Mod1Africa    <- 502077
+           2001228101 ScholarConsumerGoods_Mod1       <- 502133
+           2001228102 ScholarUnlockGoods_Mod1         <- 502134
+           2001228103 ScrapForInKontorFilter_Mod1     <- 502175
+           2001228104 TouristConsumerGoods_Mod1       <- 502309 -->
+
+    <!-- Filter by Good Type - Mod1 (2001228057), copy of Filter by Good Type - KontorSouthAmerica (502029) -->
+    <ModOp Type="addNextSibling" GUID="502029">
+        <Asset>
+            <Template>ProductFilter</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001228057</GUID>
+                    <Name>Filter by Good Type - Mod1</Name>
+                </Standard>
+                <ProductFilter>
+                    <Categories>
+                        <Item>
+                            <Icon>17624</Icon>
+                            <ProductList>2001228058</ProductList>
+                        </Item>
+                        <Item>
+                            <Icon>11511</Icon>
+                            <ProductList>2001228059</ProductList>
+                        </Item>
+                        <Item>
+                            <Icon>11510</Icon>
+                            <ProductList>2001228060</ProductList>
+                        </Item>
+                        <Item>
+                            <Icon>11512</Icon>
+                            <ProductList>2001228061</ProductList>
+                        </Item>
+                        <Item>
+                            <Icon>11513</Icon>
+                            <ProductList>2001228062</ProductList>
+                        </Item>
+                        <Item>
+                            <Icon>11514</Icon>
+                            <ProductList>2001228063</ProductList>
+                        </Item>
+                    </Categories>
+                    <ProductFilterInfoTip>500680</ProductFilterInfoTip>
+                </ProductFilter>
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- All goods category: AllGoodsUnlock_Mod1Sort_WithoutOil (2001228058), copy of AllGoodsUnlock_SouthAmericaSort_WithoutOil (502067) -->
+    <ModOp Type="addNextSibling" GUID="502067">
+        <Asset>
+            <Template>ProductList</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001228058</GUID>
+                    <Name>AllGoodsUnlock_Mod1Sort_WithoutOil</Name>
+                    <IconFilename>data/ui/2kimages/main/icons/icon_session_southamerica.png</IconFilename>
+                </Standard>
+                <ProductList>
+                    <List>
+                        <Item><Product>2001228064</Product></Item>
+                        <Item><Product>2001228065</Product></Item>
+                        <Item><Product>2001228066</Product></Item>
+                        <Item><Product>2001228085</Product></Item>
+                        <Item><Product>2001228086</Product></Item>
+                        <Item><Product>2001228067</Product></Item>
+                        <Item><Product>2001228068</Product></Item>
+                        <Item><Product>2001228069</Product></Item>
+                        <Item><Product>2001228070</Product></Item>
+                        <Item><Product>2001228102</Product></Item>
+                        <Item><Product>2001228103</Product></Item>
+                        <Item><Product>2001228087</Product></Item>
+                        <Item><Product>2001228071</Product></Item>
+                        <Item><Product>2001228094</Product></Item>
+                        <Item><Product>2001228095</Product></Item>
+                    </List>
+                </ProductList>
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- Consumer goods category: AllConsumerGoods_Mod1Sort (2001228059), copy of AllConsumerGoods_SouthAmericaSort (502034) -->
+    <ModOp Type="addNextSibling" GUID="502034">
+        <Asset>
+            <Template>ProductList</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001228059</GUID>
+                    <Name>AllConsumerGoods_Mod1Sort</Name>
+                    <IconFilename>data/ui/2kimages/main/icons/icon_session_southamerica.png</IconFilename>
+                </Standard>
+                <ProductList>
+                    <List>
+                        <Item><Product>2001228072</Product></Item>
+                        <Item><Product>2001228073</Product></Item>
+                        <Item><Product>2001228074</Product></Item>
+                        <Item><Product>2001228081</Product></Item>
+                        <Item><Product>2001228082</Product></Item>
+                        <Item><Product>2001228083</Product></Item>
+                        <Item><Product>2001228075</Product></Item>
+                        <Item><Product>2001228104</Product></Item>
+                        <Item><Product>2001228076</Product></Item>
+                        <Item><Product>2001228101</Product></Item>
+                        <Item><Product>2001228084</Product></Item>
+                        <Item><Product>2001228077</Product></Item>
+                        <Item><Product>2001228096</Product></Item>
+                        <Item><Product>2001228097</Product></Item>
+                    </List>
+                </ProductList>
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- Construction materials category: ConstructionMaterials_Mod1 (2001228060), copy of ConstructionMaterials (501957) -->
+    <ModOp Type="addNextSibling" GUID="501957">
+        <Asset>
+            <Template>ProductList</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001228060</GUID>
+                    <Name>ConstructionMaterials_Mod1</Name>
+                </Standard>
+                <ProductList>
+                    <List>
+                        <Item><Product>1010196</Product></Item>
+                        <Item><Product>1010205</Product></Item>
+                        <Item><Product>1010210</Product></Item>
+                        <Item><Product>1010218</Product></Item>
+                        <Item><Product>1010221</Product></Item>
+                        <Item><Product>1010207</Product></Item>
+                        <Item><Product>1010202</Product></Item>
+                        <Item><Product>1010224</Product></Item>
+                        <Item><Product>1010223</Product></Item>
+                        <Item><Product>112706</Product></Item>
+                        <Item><Product>112518</Product></Item>
+                        <Item><Product>112520</Product></Item>
+                        <Item><Product>112523</Product></Item>
+                        <Item><Product>115980</Product></Item>
+                        <Item><Product>114356</Product></Item>
+                        <Item><Product>114402</Product></Item>
+                        <Item><Product>134623</Product></Item>
+                        <Item><Product>846</Product></Item>
+                        <Item><Product>847</Product></Item>
+                        <Item><Product>848</Product></Item>
+                        <Item><Product>849</Product></Item>
+                        <Item><Product>850</Product></Item>
+                        <Item><Product>838</Product></Item>
+                        <Item><Product>840</Product></Item>
+                    </List>
+                </ProductList>
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- Raw materials category: AllRawMaterials_Mod1Sort (2001228061), copy of AllRawMaterials_SouthAmericaSort (502053) -->
+    <ModOp Type="addNextSibling" GUID="502053">
+        <Asset>
+            <Template>ProductList</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001228061</GUID>
+                    <Name>AllRawMaterials_Mod1Sort</Name>
+                    <IconFilename>data/ui/2kimages/main/icons/icon_session_southamerica.png</IconFilename>
+                </Standard>
+                <ProductList>
+                    <List>
+                        <Item><Product>2001228080</Product></Item>
+                        <Item><Product>2001228092</Product></Item>
+                        <Item><Product>2001228093</Product></Item>
+                        <Item><Product>2001228098</Product></Item>
+                    </List>
+                </ProductList>
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- Agriculture category: AllAgricultureGoods_Mod1Sort (2001228062), copy of AllAgricultureGoods_SouthAmericaSort (502041) -->
+    <ModOp Type="addNextSibling" GUID="502041">
+        <Asset>
+            <Template>ProductList</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001228062</GUID>
+                    <Name>AllAgricultureGoods_Mod1Sort</Name>
+                    <IconFilename>data/ui/2kimages/main/icons/icon_session_southamerica.png</IconFilename>
+                </Standard>
+                <ProductList>
+                    <List>
+                        <Item><Product>2001228078</Product></Item>
+                        <Item><Product>2001228088</Product></Item>
+                        <Item><Product>2001228089</Product></Item>
+                        <Item><Product>2001228099</Product></Item>
+                    </List>
+                </ProductList>
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- Intermediate goods category: AllIntermediateGoods_Mod1Sort (2001228063), copy of AllIntermediateGoods_SouthAmericaSort (502047) -->
+    <ModOp Type="addNextSibling" GUID="502047">
+        <Asset>
+            <Template>ProductList</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001228063</GUID>
+                    <Name>AllIntermediateGoods_Mod1Sort</Name>
+                    <IconFilename>data/ui/2kimages/main/icons/icon_session_southamerica.png</IconFilename>
+                </Standard>
+                <ProductList>
+                    <List>
+                        <Item><Product>2001228079</Product></Item>
+                        <Item><Product>2001228090</Product></Item>
+                        <Item><Product>2001228091</Product></Item>
+                        <Item><Product>2001228100</Product></Item>
+                    </List>
+                </ProductList>
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- JornaleroUnlockGoods_Mod1 (2001228064), copy of JornaleroUnlockGoods (502022) -->
+    <ModOp Type="addNextSibling" GUID="502022">
+        <Asset>
+            <Template>ProductList</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001228064</GUID>
+                    <Name>JornaleroUnlockGoods_Mod1</Name>
+                    <IconFilename>data/ui/2kimages/main/3dicons/resident/icon_resident_jornalero.png</IconFilename>
+                </Standard>
+                <ProductList>
+                    <List>
+                        <Item><Product>120008</Product></Item>
+                        <Item><Product>1010196</Product></Item>
+                        <Item><Product>1010257</Product></Item>
+                        <Item><Product>1010253</Product></Item>
+                        <Item><Product>1010240</Product></Item>
+                        <Item><Product>1010210</Product></Item>
+                        <Item><Product>1010255</Product></Item>
+                    </List>
+                </ProductList>
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- ObreroUnlockGoods_Mod1 (2001228065), copy of ObreroUnlockGoods (502023) -->
+    <ModOp Type="addNextSibling" GUID="502023">
+        <Asset>
+            <Template>ProductList</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001228065</GUID>
+                    <Name>ObreroUnlockGoods_Mod1</Name>
+                    <IconFilename>data/ui/2kimages/main/3dicons/resident/icon_resident_obrera.png</IconFilename>
+                </Standard>
+                <ProductList>
+                    <List>
+                        <Item><Product>1010201</Product></Item>
+                        <Item><Product>1010205</Product></Item>
+                        <Item><Product>1010193</Product></Item>
+                        <Item><Product>1010233</Product></Item>
+                        <Item><Product>120037</Product></Item>
+                        <Item><Product>1010194</Product></Item>
+                        <Item><Product>1010192</Product></Item>
+                        <Item><Product>1010236</Product></Item>
+                        <Item><Product>1010214</Product></Item>
+                        <Item><Product>1010226</Product></Item>
+                        <Item><Product>1010227</Product></Item>
+                        <Item><Product>1010219</Product></Item>
+                        <Item><Product>1010206</Product></Item>
+                        <Item><Product>1010259</Product></Item>
+                        <Item><Product>1010252</Product></Item>
+                        <Item><Product>1010242</Product></Item>
+                        <Item><Product>1010258</Product></Item>
+                        <Item><Product>836</Product></Item>
+                        <Item><Product>838</Product></Item>
+                        <Item><Product>840</Product></Item>
+                        <Item><Product>1414</Product></Item>
+                        <Item><Product>846</Product></Item>
+                        <Item><Product>847</Product></Item>
+                        <Item><Product>848</Product></Item>
+                        <Item><Product>849</Product></Item>
+                        <Item><Product>850</Product></Item>
+                    </List>
+                </ProductList>
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- ArtistaUnlockGoods_Mod1 (2001228066), copy of ArtistaUnlockGoods (7397), all items New World-only so the list is empty -->
+    <ModOp Type="addNextSibling" GUID="7397">
+        <Asset>
+            <Template>ProductList</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001228066</GUID>
+                    <Name>ArtistaUnlockGoods_Mod1</Name>
+                </Standard>
+                <ProductList>
+                    <List />
+                </ProductList>
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- ArtisanUnlockGoods_Mod1 (2001228067), copy of ArtisanUnlockGoods (502019) -->
+    <ModOp Type="addNextSibling" GUID="502019">
+        <Asset>
+            <Template>ProductList</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001228067</GUID>
+                    <Name>ArtisanUnlockGoods_Mod1</Name>
+                    <IconFilename>data/ui/2kimages/main/3dicons/resident/icon_resident_artisan.png</IconFilename>
+                </Standard>
+                <ProductList>
+                    <List>
+                        <Item><Product>1010228</Product></Item>
+                        <Item><Product>1010241</Product></Item>
+                        <Item><Product>1010207</Product></Item>
+                        <Item><Product>1010193</Product></Item>
+                        <Item><Product>1010198</Product></Item>
+                        <Item><Product>1010215</Product></Item>
+                        <Item><Product>1010217</Product></Item>
+                        <Item><Product>1010206</Product></Item>
+                        <Item><Product>1010257</Product></Item>
+                        <Item><Product>1010209</Product></Item>
+                        <Item><Product>1010253</Product></Item>
+                        <Item><Product>1010240</Product></Item>
+                        <Item><Product>1010247</Product></Item>
+                    </List>
+                </ProductList>
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- EngineerUnlockGoods_Mod1 (2001228068), copy of EngineerUnlockGoods_WithoutOil (502066) -->
+    <ModOp Type="addNextSibling" GUID="502066">
+        <Asset>
+            <Template>ProductList</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001228068</GUID>
+                    <Name>EngineerUnlockGoods_Mod1</Name>
+                    <IconFilename>data/ui/2kimages/main/3dicons/resident/icon_resident_engineer.png</IconFilename>
+                </Standard>
+                <ProductList>
+                    <List>
+                        <Item><Product>1010231</Product></Item>
+                        <Item><Product>1010202</Product></Item>
+                        <Item><Product>1010229</Product></Item>
+                        <Item><Product>1010230</Product></Item>
+                        <Item><Product>1010204</Product></Item>
+                        <Item><Product>120030</Product></Item>
+                        <Item><Product>1010232</Product></Item>
+                        <Item><Product>1010222</Product></Item>
+                        <Item><Product>1010223</Product></Item>
+                        <Item><Product>1010255</Product></Item>
+                        <Item><Product>1010245</Product></Item>
+                        <Item><Product>1010224</Product></Item>
+                        <Item><Product>1010233</Product></Item>
+                        <Item><Product>1010249</Product></Item>
+                        <Item><Product>1010246</Product></Item>
+                        <Item><Product>1010243</Product></Item>
+                        <Item><Product>1010208</Product></Item>
+                    </List>
+                </ProductList>
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- TouristUnlockGoods_Mod1 (2001228069), copy of TouristUnlockGoods (502308) -->
+    <ModOp Type="addNextSibling" GUID="502308">
+        <Asset>
+            <Template>ProductList</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001228069</GUID>
+                    <Name>TouristUnlockGoods_Mod1</Name>
+                    <IconFilename>data/ui/2kimages/main/3dicons/resident/icon_resident_tourist.png</IconFilename>
+                </Standard>
+                <ProductList>
+                    <List>
+                        <Item><Product>133183</Product></Item>
+                        <Item><Product>133181</Product></Item>
+                        <Item><Product>133185</Product></Item>
+                        <Item><Product>133532</Product></Item>
+                    </List>
+                </ProductList>
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- InvestorUnlockGoods_Mod1 (2001228070), copy of InvestorUnlockGoods (502021) -->
+    <ModOp Type="addNextSibling" GUID="502021">
+        <Asset>
+            <Template>ProductList</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001228070</GUID>
+                    <Name>InvestorUnlockGoods_Mod1</Name>
+                    <IconFilename>data/ui/2kimages/main/3dicons/resident/icon_resident_investor.png</IconFilename>
+                </Standard>
+                <ProductList>
+                    <List>
+                        <Item><Product>112706</Product></Item>
+                        <Item><Product>120014</Product></Item>
+                        <Item><Product>120016</Product></Item>
+                        <Item><Product>1010252</Product></Item>
+                        <Item><Product>1010242</Product></Item>
+                        <Item><Product>1010259</Product></Item>
+                        <Item><Product>1010258</Product></Item>
+                        <Item><Product>1010256</Product></Item>
+                        <Item><Product>1010250</Product></Item>
+                        <Item><Product>1010248</Product></Item>
+                        <Item><Product>1010211</Product></Item>
+                        <Item><Product>1010225</Product></Item>
+                        <Item><Product>134623</Product></Item>
+                        <Item><Product>135230</Product></Item>
+                        <Item><Product>135229</Product></Item>
+                        <Item><Product>135086</Product></Item>
+                        <Item><Product>135087</Product></Item>
+                        <Item><Product>135129</Product></Item>
+                        <Item><Product>135231</Product></Item>
+                        <Item><Product>135232</Product></Item>
+                        <Item><Product>135233</Product></Item>
+                        <Item><Product>135234</Product></Item>
+                    </List>
+                </ProductList>
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- TechnicianUnlockGoods_Mod1 (2001228071), copy of TechnicianUnlockGoods (502025) -->
+    <ModOp Type="addNextSibling" GUID="502025">
+        <Asset>
+            <Template>ProductList</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001228071</GUID>
+                    <Name>TechnicianUnlockGoods_Mod1</Name>
+                    <IconFilename>data/ui/2kimages/main/3dicons/resident/icon_resident_colony03_tier02.png</IconFilename>
+                </Standard>
+                <ProductList>
+                    <List>
+                        <Item><Product>1010227</Product></Item>
+                        <Item><Product>1010193</Product></Item>
+                        <Item><Product>1010198</Product></Item>
+                        <Item><Product>1010215</Product></Item>
+                        <Item><Product>1010217</Product></Item>
+                        <Item><Product>112695</Product></Item>
+                        <Item><Product>112700</Product></Item>
+                        <Item><Product>1010209</Product></Item>
+                        <Item><Product>112698</Product></Item>
+                        <Item><Product>112704</Product></Item>
+                        <Item><Product>112703</Product></Item>
+                        <Item><Product>1010233</Product></Item>
+                        <Item><Product>112706</Product></Item>
+                        <Item><Product>115980</Product></Item>
+                    </List>
+                </ProductList>
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- JornaleroConsumerGoods_Mod1 (2001228072), copy of JornaleroConsumerGoods (502000) -->
+    <ModOp Type="addNextSibling" GUID="502000">
+        <Asset>
+            <Template>ProductList</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001228072</GUID>
+                    <Name>JornaleroConsumerGoods_Mod1</Name>
+                    <IconFilename>data/ui/2kimages/main/3dicons/resident/icon_resident_jornalero.png</IconFilename>
+                </Standard>
+                <ProductList>
+                    <List>
+                        <Item><Product>1010257</Product></Item>
+                        <Item><Product>1010216</Product></Item>
+                    </List>
+                </ProductList>
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- ObreroConsumerGoods_Mod1 (2001228073), copy of ObreroConsumerGoods (502001) -->
+    <ModOp Type="addNextSibling" GUID="502001">
+        <Asset>
+            <Template>ProductList</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001228073</GUID>
+                    <Name>ObreroConsumerGoods_Mod1</Name>
+                    <IconFilename>data/ui/2kimages/main/3dicons/resident/icon_resident_obrera.png</IconFilename>
+                </Standard>
+                <ProductList>
+                    <List>
+                        <Item><Product>1010257</Product></Item>
+                        <Item><Product>1010214</Product></Item>
+                        <Item><Product>120037</Product></Item>
+                        <Item><Product>1010206</Product></Item>
+                        <Item><Product>1010259</Product></Item>
+                        <Item><Product>1010258</Product></Item>
+                    </List>
+                </ProductList>
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- ArtistaConsumerGoods_Mod1 (2001228074), copy of ArtistaConsumerGoods (7398) -->
+    <ModOp Type="addNextSibling" GUID="7398">
+        <Asset>
+            <Template>ProductList</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001228074</GUID>
+                    <Name>ArtistaConsumerGoods_Mod1</Name>
+                </Standard>
+                <ProductList>
+                    <List>
+                        <Item><Product>1010206</Product></Item>
+                        <Item><Product>120037</Product></Item>
+                        <Item><Product>1010259</Product></Item>
+                    </List>
+                </ProductList>
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- EngineerConsumerGoods_Mod1 (2001228075), copy of EngineerConsumerGoods (501998) -->
+    <ModOp Type="addNextSibling" GUID="501998">
+        <Asset>
+            <Template>ProductList</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001228075</GUID>
+                    <Name>EngineerConsumerGoods_Mod1</Name>
+                    <IconFilename>data/ui/2kimages/main/3dicons/resident/icon_resident_engineer.png</IconFilename>
+                </Standard>
+                <ProductList>
+                    <List>
+                        <Item><Product>1010217</Product></Item>
+                        <Item><Product>1010206</Product></Item>
+                        <Item><Product>1010257</Product></Item>
+                        <Item><Product>1010247</Product></Item>
+                        <Item><Product>120030</Product></Item>
+                        <Item><Product>1010245</Product></Item>
+                        <Item><Product>1010246</Product></Item>
+                        <Item><Product>1010208</Product></Item>
+                        <Item><Product>135230</Product></Item>
+                        <Item><Product>135229</Product></Item>
+                        <Item><Product>135233</Product></Item>
+                    </List>
+                </ProductList>
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- InvestorConsumerGoods_Mod1 (2001228076), copy of InvestorConsumerGoods (501999) -->
+    <ModOp Type="addNextSibling" GUID="501999">
+        <Asset>
+            <Template>ProductList</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001228076</GUID>
+                    <Name>InvestorConsumerGoods_Mod1</Name>
+                    <IconFilename>data/ui/2kimages/main/3dicons/resident/icon_resident_investor.png</IconFilename>
+                </Standard>
+                <ProductList>
+                    <List>
+                        <Item><Product>120030</Product></Item>
+                        <Item><Product>1010245</Product></Item>
+                        <Item><Product>1010246</Product></Item>
+                        <Item><Product>1010208</Product></Item>
+                        <Item><Product>120016</Product></Item>
+                        <Item><Product>1010259</Product></Item>
+                        <Item><Product>1010258</Product></Item>
+                        <Item><Product>1010250</Product></Item>
+                        <Item><Product>1010248</Product></Item>
+                        <Item><Product>1010225</Product></Item>
+                        <Item><Product>135229</Product></Item>
+                        <Item><Product>135230</Product></Item>
+                        <Item><Product>135231</Product></Item>
+                        <Item><Product>135232</Product></Item>
+                        <Item><Product>135234</Product></Item>
+                        <Item><Product>135233</Product></Item>
+                    </List>
+                </ProductList>
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- TechnicianConsumerGoods_Mod1 (2001228077), copy of TechnicianConsumerGoods (502003) -->
+    <ModOp Type="addNextSibling" GUID="502003">
+        <Asset>
+            <Template>ProductList</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001228077</GUID>
+                    <Name>TechnicianConsumerGoods_Mod1</Name>
+                    <IconFilename>data/ui/2kimages/main/3dicons/resident/icon_resident_colony03_tier02.png</IconFilename>
+                </Standard>
+                <ProductList>
+                    <List>
+                        <Item><Product>112705</Product></Item>
+                        <Item><Product>112701</Product></Item>
+                        <Item><Product>112702</Product></Item>
+                        <Item><Product>1010216</Product></Item>
+                        <Item><Product>1010217</Product></Item>
+                        <Item><Product>112700</Product></Item>
+                        <Item><Product>112703</Product></Item>
+                    </List>
+                </ProductList>
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- AgriculturalGoods_Mod1SouthAmerica (2001228078), copy of AgriculturalGoods_SouthAmerica (502038) -->
+    <ModOp Type="addNextSibling" GUID="502038">
+        <Asset>
+            <Template>ProductList</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001228078</GUID>
+                    <Name>AgriculturalGoods_Mod1SouthAmerica</Name>
+                </Standard>
+                <ProductList>
+                    <List>
+                        <Item><Product>1010253</Product></Item>
+                        <Item><Product>1010255</Product></Item>
+                        <Item><Product>1010193</Product></Item>
+                        <Item><Product>1010252</Product></Item>
+                    </List>
+                </ProductList>
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- IntermediateGoods_Mod1SouthAmerica (2001228079), copy of IntermediateGoods_SouthAmerica (502044) -->
+    <ModOp Type="addNextSibling" GUID="502044">
+        <Asset>
+            <Template>ProductList</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001228079</GUID>
+                    <Name>IntermediateGoods_Mod1SouthAmerica</Name>
+                </Standard>
+                <ProductList>
+                    <List>
+                        <Item><Product>1010240</Product></Item>
+                        <Item><Product>1010242</Product></Item>
+                        <Item><Product>1414</Product></Item>
+                    </List>
+                </ProductList>
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- RawMaterials_Mod1SouthAmerica (2001228080), copy of RawMaterials_SouthAmerica (502050) -->
+    <ModOp Type="addNextSibling" GUID="502050">
+        <Asset>
+            <Template>ProductList</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001228080</GUID>
+                    <Name>RawMaterials_Mod1SouthAmerica</Name>
+                </Standard>
+                <ProductList>
+                    <List>
+                        <Item><Product>120008</Product></Item>
+                        <Item><Product>1010256</Product></Item>
+                        <Item><Product>1010201</Product></Item>
+                        <Item><Product>1010233</Product></Item>
+                        <Item><Product>836</Product></Item>
+                    </List>
+                </ProductList>
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- FarmerConsumerGoods_Mod1 (2001228081), copy of FarmerConsumerGoods (501995) -->
+    <ModOp Type="addNextSibling" GUID="501995">
+        <Asset>
+            <Template>ProductList</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001228081</GUID>
+                    <Name>FarmerConsumerGoods_Mod1</Name>
+                    <IconFilename>data/ui/2kimages/main/3dicons/resident/icon_resident_farmer.png</IconFilename>
+                </Standard>
+                <ProductList>
+                    <List>
+                        <Item><Product>1010200</Product></Item>
+                        <Item><Product>1010216</Product></Item>
+                        <Item><Product>1010237</Product></Item>
+                    </List>
+                </ProductList>
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- WorkerConsumerGoods_Mod1 (2001228082), copy of WorkerConsumerGoods (501996) -->
+    <ModOp Type="addNextSibling" GUID="501996">
+        <Asset>
+            <Template>ProductList</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001228082</GUID>
+                    <Name>WorkerConsumerGoods_Mod1</Name>
+                    <IconFilename>data/ui/2kimages/main/3dicons/resident/icon_resident_worker.png</IconFilename>
+                </Standard>
+                <ProductList>
+                    <List>
+                        <Item><Product>1010200</Product></Item>
+                        <Item><Product>1010216</Product></Item>
+                        <Item><Product>1010237</Product></Item>
+                        <Item><Product>1010238</Product></Item>
+                        <Item><Product>1010213</Product></Item>
+                        <Item><Product>1010203</Product></Item>
+                        <Item><Product>1010214</Product></Item>
+                    </List>
+                </ProductList>
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- ArtisansConsumerGoods_Mod1 (2001228083), copy of ArtisansConsumerGoods (501997) -->
+    <ModOp Type="addNextSibling" GUID="501997">
+        <Asset>
+            <Template>ProductList</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001228083</GUID>
+                    <Name>ArtisansConsumerGoods_Mod1</Name>
+                    <IconFilename>data/ui/2kimages/main/3dicons/resident/icon_resident_artisan.png</IconFilename>
+                </Standard>
+                <ProductList>
+                    <List>
+                        <Item><Product>1010238</Product></Item>
+                        <Item><Product>1010213</Product></Item>
+                        <Item><Product>1010203</Product></Item>
+                        <Item><Product>1010214</Product></Item>
+                        <Item><Product>1010217</Product></Item>
+                        <Item><Product>1010206</Product></Item>
+                        <Item><Product>1010257</Product></Item>
+                        <Item><Product>1010247</Product></Item>
+                    </List>
+                </ProductList>
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- ExplorerConsumerGoods_Mod1 (2001228084), copy of ExplorerConsumerGoods (502002) -->
+    <ModOp Type="addNextSibling" GUID="502002">
+        <Asset>
+            <Template>ProductList</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001228084</GUID>
+                    <Name>ExplorerConsumerGoods_Mod1</Name>
+                    <IconFilename>data/ui/2kimages/main/3dicons/resident/icon_resident_colony03_tier01.png</IconFilename>
+                </Standard>
+                <ProductList>
+                    <List>
+                        <Item><Product>112705</Product></Item>
+                        <Item><Product>112701</Product></Item>
+                        <Item><Product>112702</Product></Item>
+                        <Item><Product>1010216</Product></Item>
+                    </List>
+                </ProductList>
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- FarmerUnlockGoods_Mod1 (2001228085), copy of FarmerUnlockGoods (502017) -->
+    <ModOp Type="addNextSibling" GUID="502017">
+        <Asset>
+            <Template>ProductList</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001228085</GUID>
+                    <Name>FarmerUnlockGoods_Mod1</Name>
+                    <IconFilename>data/ui/2kimages/main/3dicons/resident/icon_resident_farmer.png</IconFilename>
+                </Standard>
+                <ProductList>
+                    <List>
+                        <Item><Product>120008</Product></Item>
+                        <Item><Product>1010196</Product></Item>
+                        <Item><Product>1010200</Product></Item>
+                        <Item><Product>1010195</Product></Item>
+                        <Item><Product>1010216</Product></Item>
+                        <Item><Product>1010197</Product></Item>
+                        <Item><Product>1010237</Product></Item>
+                    </List>
+                </ProductList>
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- WorkerUnlockGoods_Mod1 (2001228086), copy of WorkerUnlockGoods (502018) -->
+    <ModOp Type="addNextSibling" GUID="502018">
+        <Asset>
+            <Template>ProductList</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001228086</GUID>
+                    <Name>WorkerUnlockGoods_Mod1</Name>
+                    <IconFilename>data/ui/2kimages/main/3dicons/resident/icon_resident_worker.png</IconFilename>
+                </Standard>
+                <ProductList>
+                    <List>
+                        <Item><Product>1010201</Product></Item>
+                        <Item><Product>1010205</Product></Item>
+                        <Item><Product>1010199</Product></Item>
+                        <Item><Product>1010238</Product></Item>
+                        <Item><Product>1010192</Product></Item>
+                        <Item><Product>1010235</Product></Item>
+                        <Item><Product>1010213</Product></Item>
+                        <Item><Product>1010210</Product></Item>
+                        <Item><Product>1010226</Product></Item>
+                        <Item><Product>1010227</Product></Item>
+                        <Item><Product>1010219</Product></Item>
+                        <Item><Product>1010218</Product></Item>
+                        <Item><Product>1010234</Product></Item>
+                        <Item><Product>1010203</Product></Item>
+                        <Item><Product>1010221</Product></Item>
+                        <Item><Product>1010194</Product></Item>
+                        <Item><Product>1010236</Product></Item>
+                        <Item><Product>1010214</Product></Item>
+                    </List>
+                </ProductList>
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- ExplorerUnlockGoods_Mod1 (2001228087), copy of ExplorerUnlockGoods (502024) -->
+    <ModOp Type="addNextSibling" GUID="502024">
+        <Asset>
+            <Template>ProductList</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001228087</GUID>
+                    <Name>ExplorerUnlockGoods_Mod1</Name>
+                    <IconFilename>data/ui/2kimages/main/3dicons/resident/icon_resident_colony03_tier01.png</IconFilename>
+                </Standard>
+                <ProductList>
+                    <List>
+                        <Item><Product>1010226</Product></Item>
+                        <Item><Product>120008</Product></Item>
+                        <Item><Product>1010196</Product></Item>
+                        <Item><Product>112699</Product></Item>
+                        <Item><Product>112694</Product></Item>
+                        <Item><Product>112705</Product></Item>
+                        <Item><Product>112696</Product></Item>
+                        <Item><Product>112697</Product></Item>
+                        <Item><Product>112701</Product></Item>
+                        <Item><Product>1010229</Product></Item>
+                        <Item><Product>1010230</Product></Item>
+                        <Item><Product>1010204</Product></Item>
+                        <Item><Product>112702</Product></Item>
+                        <Item><Product>1010195</Product></Item>
+                        <Item><Product>1010216</Product></Item>
+                    </List>
+                </ProductList>
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- AgriculturalGoods_Mod1Europe (2001228088), copy of AgriculturalGoods_Europe (502037) -->
+    <ModOp Type="addNextSibling" GUID="502037">
+        <Asset>
+            <Template>ProductList</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001228088</GUID>
+                    <Name>AgriculturalGoods_Mod1Europe</Name>
+                </Standard>
+                <ProductList>
+                    <List>
+                        <Item><Product>1010195</Product></Item>
+                        <Item><Product>1010197</Product></Item>
+                        <Item><Product>1010199</Product></Item>
+                        <Item><Product>1010192</Product></Item>
+                        <Item><Product>1010194</Product></Item>
+                        <Item><Product>1010193</Product></Item>
+                        <Item><Product>1010198</Product></Item>
+                        <Item><Product>1010209</Product></Item>
+                        <Item><Product>120014</Product></Item>
+                    </List>
+                </ProductList>
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- AgriculturalGoods_Mod1Arctic (2001228089), copy of AgriculturalGoods_Arctic (502039) -->
+    <ModOp Type="addNextSibling" GUID="502039">
+        <Asset>
+            <Template>ProductList</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001228089</GUID>
+                    <Name>AgriculturalGoods_Mod1Arctic</Name>
+                </Standard>
+                <ProductList>
+                    <List>
+                        <Item><Product>112699</Product></Item>
+                        <Item><Product>112694</Product></Item>
+                        <Item><Product>112696</Product></Item>
+                        <Item><Product>112697</Product></Item>
+                        <Item><Product>112695</Product></Item>
+                        <Item><Product>1010209</Product></Item>
+                        <Item><Product>112698</Product></Item>
+                    </List>
+                </ProductList>
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- IntermediateGoods_Mod1Europe (2001228090), copy of IntermediateGoods_Europe (502043) -->
+    <ModOp Type="addNextSibling" GUID="502043">
+        <Asset>
+            <Template>ProductList</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001228090</GUID>
+                    <Name>IntermediateGoods_Mod1Europe</Name>
+                </Standard>
+                <ProductList>
+                    <List>
+                        <Item><Product>1010235</Product></Item>
+                        <Item><Product>1010219</Product></Item>
+                        <Item><Product>1010234</Product></Item>
+                        <Item><Product>1010236</Product></Item>
+                        <Item><Product>1010241</Product></Item>
+                        <Item><Product>1010215</Product></Item>
+                        <Item><Product>1010204</Product></Item>
+                        <Item><Product>1010224</Product></Item>
+                        <Item><Product>1010249</Product></Item>
+                        <Item><Product>1010243</Product></Item>
+                        <Item><Product>1010222</Product></Item>
+                        <Item><Product>1010242</Product></Item>
+                        <Item><Product>1010211</Product></Item>
+                        <Item><Product>135129</Product></Item>
+                    </List>
+                </ProductList>
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- IntermediateGoods_Mod1Arctic (2001228091), copy of IntermediateGoods_Arctic (502045) -->
+    <ModOp Type="addNextSibling" GUID="502045">
+        <Asset>
+            <Template>ProductList</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001228091</GUID>
+                    <Name>IntermediateGoods_Mod1Arctic</Name>
+                </Standard>
+                <ProductList>
+                    <List>
+                        <Item><Product>112704</Product></Item>
+                    </List>
+                </ProductList>
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- RawMaterials_Mod1Europe (2001228092), copy of RawMaterials_Europe (502049) -->
+    <ModOp Type="addNextSibling" GUID="502049">
+        <Asset>
+            <Template>ProductList</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001228092</GUID>
+                    <Name>RawMaterials_Mod1Europe</Name>
+                </Standard>
+                <ProductList>
+                    <List>
+                        <Item><Product>120008</Product></Item>
+                        <Item><Product>1010201</Product></Item>
+                        <Item><Product>1010227</Product></Item>
+                        <Item><Product>1010226</Product></Item>
+                        <Item><Product>1010228</Product></Item>
+                        <Item><Product>1010229</Product></Item>
+                        <Item><Product>1010230</Product></Item>
+                        <Item><Product>1010231</Product></Item>
+                        <Item><Product>1010232</Product></Item>
+                        <Item><Product>135086</Product></Item>
+                        <Item><Product>135087</Product></Item>
+                    </List>
+                </ProductList>
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- RawMaterials_Mod1Arctic (2001228093), copy of RawMaterials_Arctic (502051) -->
+    <ModOp Type="addNextSibling" GUID="502051">
+        <Asset>
+            <Template>ProductList</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001228093</GUID>
+                    <Name>RawMaterials_Mod1Arctic</Name>
+                </Standard>
+                <ProductList>
+                    <List>
+                        <Item><Product>1010226</Product></Item>
+                        <Item><Product>120008</Product></Item>
+                        <Item><Product>1010233</Product></Item>
+                    </List>
+                </ProductList>
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- ShepherdUnlockGoods_Mod1 (2001228094), copy of ShepherdUnlockGoods (502071) -->
+    <ModOp Type="addNextSibling" GUID="502071">
+        <Asset>
+            <Template>ProductList</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001228094</GUID>
+                    <Name>ShepherdUnlockGoods_Mod1</Name>
+                    <IconFilename>data/ui/2kimages/main/3dicons/resident/icon_resident_farmer.png</IconFilename>
+                </Standard>
+                <ProductList>
+                    <List>
+                        <Item><Product>114356</Product></Item>
+                        <Item><Product>114371</Product></Item>
+                        <Item><Product>114365</Product></Item>
+                        <Item><Product>114391</Product></Item>
+                        <Item><Product>114401</Product></Item>
+                        <Item><Product>114357</Product></Item>
+                        <Item><Product>114358</Product></Item>
+                        <Item><Product>114359</Product></Item>
+                        <Item><Product>114364</Product></Item>
+                        <Item><Product>114390</Product></Item>
+                    </List>
+                </ProductList>
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- ElderUnlockGoods_Mod1 (2001228095), copy of ElderUnlockGoods (502072) -->
+    <ModOp Type="addNextSibling" GUID="502072">
+        <Asset>
+            <Template>ProductList</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001228095</GUID>
+                    <Name>ElderUnlockGoods_Mod1</Name>
+                    <IconFilename>data/ui/2kimages/main/3dicons/resident/icon_resident_farmer.png</IconFilename>
+                </Standard>
+                <ProductList>
+                    <List>
+                        <Item><Product>1010201</Product></Item>
+                        <Item><Product>114367</Product></Item>
+                        <Item><Product>114402</Product></Item>
+                        <Item><Product>114368</Product></Item>
+                        <Item><Product>118724</Product></Item>
+                        <Item><Product>114404</Product></Item>
+                        <Item><Product>114369</Product></Item>
+                        <Item><Product>114408</Product></Item>
+                        <Item><Product>118728</Product></Item>
+                        <Item><Product>114410</Product></Item>
+                        <Item><Product>1010252</Product></Item>
+                        <Item><Product>114414</Product></Item>
+                        <Item><Product>117702</Product></Item>
+                        <Item><Product>117698</Product></Item>
+                        <Item><Product>120030</Product></Item>
+                        <Item><Product>1010253</Product></Item>
+                        <Item><Product>114370</Product></Item>
+                        <Item><Product>1010241</Product></Item>
+                        <Item><Product>117701</Product></Item>
+                        <Item><Product>117699</Product></Item>
+                    </List>
+                </ProductList>
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- ShepherdConsumerGoods_Mod1 (2001228096), copy of ShepherdConsumerGoods (502073) -->
+    <ModOp Type="addNextSibling" GUID="502073">
+        <Asset>
+            <Template>ProductList</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001228096</GUID>
+                    <Name>ShepherdConsumerGoods_Mod1</Name>
+                    <IconFilename>data/ui/2kimages/main/3dicons/resident/icon_resident_sheperd.png</IconFilename>
+                </Standard>
+                <ProductList>
+                    <List>
+                        <Item><Product>114371</Product></Item>
+                        <Item><Product>114401</Product></Item>
+                        <Item><Product>114359</Product></Item>
+                        <Item><Product>114390</Product></Item>
+                    </List>
+                </ProductList>
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- ElderConsumerGoods_Mod1 (2001228097), copy of ElderConsumerGoods (502074) -->
+    <ModOp Type="addNextSibling" GUID="502074">
+        <Asset>
+            <Template>ProductList</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001228097</GUID>
+                    <Name>ElderConsumerGoods_Mod1</Name>
+                    <IconFilename>data/ui/2kimages/main/3dicons/resident/icon_resident_elder.png</IconFilename>
+                </Standard>
+                <ProductList>
+                    <List>
+                        <Item><Product>114390</Product></Item>
+                        <Item><Product>114371</Product></Item>
+                        <Item><Product>114401</Product></Item>
+                        <Item><Product>114359</Product></Item>
+                        <Item><Product>118724</Product></Item>
+                        <Item><Product>114404</Product></Item>
+                        <Item><Product>117698</Product></Item>
+                        <Item><Product>114410</Product></Item>
+                        <Item><Product>114414</Product></Item>
+                        <Item><Product>117699</Product></Item>
+                    </List>
+                </ProductList>
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- RawMaterials_Mod1Africa (2001228098), copy of RawMaterials_Africa (502075) -->
+    <ModOp Type="addNextSibling" GUID="502075">
+        <Asset>
+            <Template>ProductList</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001228098</GUID>
+                    <Name>RawMaterials_Mod1Africa</Name>
+                </Standard>
+                <ProductList>
+                    <List>
+                        <Item><Product>1010201</Product></Item>
+                        <Item><Product>1010227</Product></Item>
+                        <Item><Product>1010229</Product></Item>
+                        <Item><Product>1010230</Product></Item>
+                        <Item><Product>1010228</Product></Item>
+                    </List>
+                </ProductList>
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- AgriculturalGoods_Mod1Africa (2001228099), copy of AgriculturalGoods_Africa (502076) -->
+    <ModOp Type="addNextSibling" GUID="502076">
+        <Asset>
+            <Template>ProductList</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001228099</GUID>
+                    <Name>AgriculturalGoods_Mod1Africa</Name>
+                </Standard>
+                <ProductList>
+                    <List>
+                        <Item><Product>114357</Product></Item>
+                        <Item><Product>114358</Product></Item>
+                        <Item><Product>114365</Product></Item>
+                        <Item><Product>114364</Product></Item>
+                        <Item><Product>114367</Product></Item>
+                        <Item><Product>114368</Product></Item>
+                        <Item><Product>118728</Product></Item>
+                        <Item><Product>114369</Product></Item>
+                        <Item><Product>114370</Product></Item>
+                    </List>
+                </ProductList>
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- IntermediateGoods_Mod1Africa (2001228100), copy of IntermediateGoods_Africa (502077) -->
+    <ModOp Type="addNextSibling" GUID="502077">
+        <Asset>
+            <Template>ProductList</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001228100</GUID>
+                    <Name>IntermediateGoods_Mod1Africa</Name>
+                </Standard>
+                <ProductList>
+                    <List>
+                        <Item><Product>114391</Product></Item>
+                        <Item><Product>114408</Product></Item>
+                        <Item><Product>117702</Product></Item>
+                        <Item><Product>117701</Product></Item>
+                    </List>
+                </ProductList>
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- ScholarConsumerGoods_Mod1 (2001228101), copy of ScholarConsumerGoods (502133) -->
+    <ModOp Type="addNextSibling" GUID="502133">
+        <Asset>
+            <Template>ProductList</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001228101</GUID>
+                    <Name>ScholarConsumerGoods_Mod1</Name>
+                    <IconFilename>data/ui/2kimages/main/3dicons/resident/icon_resident_scholars.png</IconFilename>
+                </Standard>
+                <ProductList>
+                    <List>
+                        <Item><Product>1010217</Product></Item>
+                        <Item><Product>114428</Product></Item>
+                        <Item><Product>1010257</Product></Item>
+                        <Item><Product>114430</Product></Item>
+                        <Item><Product>120037</Product></Item>
+                        <Item><Product>114390</Product></Item>
+                        <Item><Product>114410</Product></Item>
+                        <Item><Product>114404</Product></Item>
+                        <Item><Product>114431</Product></Item>
+                        <Item><Product>114414</Product></Item>
+                        <Item><Product>1010248</Product></Item>
+                    </List>
+                </ProductList>
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- ScholarUnlockGoods_Mod1 (2001228102), copy of ScholarUnlockGoods (502134) -->
+    <ModOp Type="addNextSibling" GUID="502134">
+        <Asset>
+            <Template>ProductList</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001228102</GUID>
+                    <Name>ScholarUnlockGoods_Mod1</Name>
+                    <IconFilename>data/ui/2kimages/main/3dicons/resident/icon_resident_farmer.png</IconFilename>
+                </Standard>
+                <ProductList>
+                    <List>
+                        <Item><Product>114428</Product></Item>
+                        <Item><Product>114430</Product></Item>
+                        <Item><Product>120037</Product></Item>
+                        <Item><Product>114390</Product></Item>
+                        <Item><Product>114410</Product></Item>
+                        <Item><Product>114404</Product></Item>
+                        <Item><Product>114431</Product></Item>
+                        <Item><Product>114414</Product></Item>
+                    </List>
+                </ProductList>
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- ScrapForInKontorFilter_Mod1 (2001228103), copy of ScrapForInKontorFilter (502175) -->
+    <ModOp Type="addNextSibling" GUID="502175">
+        <Asset>
+            <Template>ProductList</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001228103</GUID>
+                    <Name>ScrapForInKontorFilter_Mod1</Name>
+                    <IconFilename>data/ui/2kimages/main/3dicons/resident/icon_resident_investor.png</IconFilename>
+                </Standard>
+                <ProductList>
+                    <List>
+                        <Item><Product>112518</Product></Item>
+                        <Item><Product>112520</Product></Item>
+                        <Item><Product>112523</Product></Item>
+                    </List>
+                </ProductList>
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- TouristConsumerGoods_Mod1 (2001228104), copy of TouristConsumerGoods (502309) -->
+    <ModOp Type="addNextSibling" GUID="502309">
+        <Asset>
+            <Template>ProductList</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001228104</GUID>
+                    <Name>TouristConsumerGoods_Mod1</Name>
+                    <IconFilename>data/ui/2kimages/main/3dicons/resident/icon_resident_tourist.png</IconFilename>
+                </Standard>
+                <ProductList>
+                    <List>
+                        <Item><Product>1010213</Product></Item>
+                        <Item><Product>133183</Product></Item>
+                        <Item><Product>133181</Product></Item>
+                        <Item><Product>1010247</Product></Item>
+                        <Item><Product>133185</Product></Item>
+                        <Item><Product>1010250</Product></Item>
+                        <Item><Product>133532</Product></Item>
+                    </List>
+                </ProductList>
+            </Values>
+        </Asset>
+    </ModOp>
+</ModOps>
