@@ -582,7 +582,7 @@
         </Asset>
     </ModOp>
     <!-- 2001229993 (side features: roads and right-click switch) is retired
-         in SBR 2.0; its script sbr_features.lua is archived. The GUID is
+         in SBR 1.0.3; its script sbr_features.lua is archived. The GUID is
          never reused. -->
     <!-- SBR scanner module: same Trigger shape as Run Session Based Regions
          (2001229992), 2 s ConditionTimer, auto-registered, running the

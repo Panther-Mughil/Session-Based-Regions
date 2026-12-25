@@ -1,5 +1,5 @@
 <ModOps>
-    <!-- SBR 2.0 on region slot Mod1: the slot-level rows of
+    <!-- SBR 1.0.3 on region slot Mod1: the slot-level rows of
          Scratch/mod1_region_research_2026_12_24/01_slot_settings.md that sit on a vanilla
          holder. Each value starts from vanilla Colony01 for that holder.
          Row 5 RegionPathColors already holds Mod1 in vanilla (assets.xml:736393) and is left.

@@ -1,8 +1,8 @@
 # Session Based Regions
 
-Session Based Regions (SBR) is one shared Anno 1800 mod. Other mods build **Enclaves** on top of it. An Enclave is a session (a separate map you travel to) that a mod adds. Since SBR 2.0 every Enclave uses the game's free region slot **Mod1**, with its own buildings and its own build menu.
+Session Based Regions (SBR) is one shared Anno 1800 mod. Other mods build **Enclaves** on top of it. An Enclave is a session (a separate map you travel to) that a mod adds. Since SBR 1.0.3 every Enclave uses the game's free region slot **Mod1**, with its own buildings and its own build menu.
 
-Mod ID `session_based_regions`, version `2.0.0`. SBR creates an empty Mod1 build menu with one shared Network tab, a Mod1 ornament menu, a Mod1 goods filter, specialist target lists and the special buildings Mod1 allows. SBR owns twelve shared streets: nine buildable in the Network tab and three quay streets. Inside an Enclave, SBR shows that Enclave's earned items and locks the items of the other Enclaves. Outside every Enclave it changes nothing.
+Mod ID `session_based_regions`, version `1.0.3`. SBR creates an empty Mod1 build menu with one shared Network tab, a Mod1 ornament menu, a Mod1 goods filter, specialist target lists and the special buildings Mod1 allows. SBR owns twelve shared streets: nine buildable in the Network tab and three quay streets. Inside an Enclave, SBR shows that Enclave's earned items and locks the items of the other Enclaves. Outside every Enclave it changes nothing.
 
 Two small parts come nested inside SBR:
 
@@ -45,7 +45,26 @@ The optional `network` part sets when the shared Mod1 streets open inside your E
 }
 ```
 
-Full guides: [The Enclave file](docs/enclave_file.md) and [SBR 2.0.0 features](docs/features.md).
+Full guides: [The Enclave file](docs/enclave_file.md) and [SBR 1.0.3 features](docs/features.md).
+
+## Community GuidRanges claims
+
+SBR's claims in the community GuidRanges list (pull request 184, merged 2026-12-24): region **Mod1**, and the street InternalIDs 103 to 114. Each ID matches the `InternalID` in `Source/data/config/export/main/asset/network_mod1.xml`.
+
+| InternalID | Street | GUID |
+|---|---|---|
+| 103 | SBR Dirt Road | 2001228002 |
+| 104 | SBR Brick Road | 2001228003 |
+| 105 | SBR Quay | 2001228004 |
+| 106 | SBR Rails | 2001228007 |
+| 107 | SBR Canal | 2001228011 |
+| 108 | SBR Snow Street | 2001228115 |
+| 109 | SBR Quay Street | 2001228119 |
+| 110 | SBR Enbesa Dirt Road | 2001228120 |
+| 111 | SBR Enbesa Brick Road | 2001228121 |
+| 112 | SBR Enbesa Quay | 2001228122 |
+| 113 | SBR Enbesa Quay Street | 2001228123 |
+| 114 | SBR Arctic Quay Street | 2001228124 |
 
 ## What breaks from 1.0.2
 
@@ -57,7 +76,7 @@ Full guides: [The Enclave file](docs/enclave_file.md) and [SBR 2.0.0 features](d
 
 ## Test status
 
-Version 2.0.0 has been tested in creative mode only.
+Version 1.0.3 has been tested in creative mode only.
 
 SBR ran in a creative save on 2026-12-25: its log shows four Enclave files accepted, none skipped, and Marudia's items applied. On 2026-12-24 the owner tested the shared streets with internal IDs 103 to 109 in game, and four Enclave files were accepted and three Enclaves opened in one save.
 

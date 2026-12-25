@@ -1,5 +1,5 @@
 <ModOps>
-    <!-- SBR 2.0 specialist target lists for the Mod1 trial (brief 3 Part B).
+    <!-- SBR 1.0.3 specialist target lists for the Mod1 trial (brief 3 Part B).
          Ten new ItemEffectTargetPool assets in SBR band 2001228000-2001228499.
          Sub-band: 2001228014-2001228023 (10 target pools).
          Each block is a copy of the vanilla ItemEffectTargetPool wrapper (All Residences,

@@ -4,11 +4,11 @@ All notable changes to this project are listed here. The format follows [Keep a 
 
 ## [Unreleased]
 
-## [2.0.0] - unreleased
+## [1.0.3] - unreleased
 
 ### Breaking
 
-- SBR 2.0 replaces the 1.0.2 design that borrowed a vanilla region. Every Enclave now lives on the game's free region slot **Mod1**, and each Enclave mod provides its own Region asset with `<RegionID>Mod1</RegionID>`, its own map and its own session.
+- SBR 1.0.3 replaces the 1.0.2 design that borrowed a vanilla region. Every Enclave now lives on the game's free region slot **Mod1**, and each Enclave mod provides its own Region asset with `<RegionID>Mod1</RegionID>`, its own map and its own session.
 - Enclave files must be format 2 (`sbr_enclave_format: 2`). A format-1 file is refused with `unsupported_format:1`.
 - `host` no longer picks a region: only Mod1 (`"mod1"` or `"Mod1"`) is accepted; anything else is refused with `unknown_host`.
 - The `network` part takes nine shared Mod1 street names (`dirt_road`, `brick_road`, `snow_road`, `quay`, `railway`, `canal`, `enbesa_dirt_road`, `enbesa_brick_road`, `enbesa_quay`). `paved_road` is replaced by `brick_road`; `network_style` is removed.

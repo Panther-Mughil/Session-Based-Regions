@@ -1,8 +1,8 @@
-# SBR 2.0.0 features
+# SBR 1.0.3 features
 
-This is a short guide for players and mod makers. **Version 2.0.0 has been tested in creative mode only.**
+This is a short guide for players and mod makers. **Version 1.0.3 has been tested in creative mode only.**
 
-SBR comes inside mods that add Enclaves. An Enclave is a session (a separate map you travel to) with its own build menu. Since SBR 2.0 every Enclave uses the game's free region slot **Mod1**.
+SBR comes inside mods that add Enclaves. An Enclave is a session (a separate map you travel to) with its own build menu. Since SBR 1.0.3 every Enclave uses the game's free region slot **Mod1**.
 
 ## Runtime scan
 
@@ -85,8 +85,8 @@ They are in the game's `logs` folder, or in `Documents/Anno 1800/logs` if that c
 
 ## Known limits
 
-- **Tested in creative mode only** in version 2.0.0. SBR ran in a creative save on 25 December 2026: its log shows four Enclave files accepted, none skipped, and Marudia's items applied. On 24 December 2026 the owner tested the shared streets with internal IDs 103 to 109.
-- **Not tested** in version 2.0.0: a normal game, saving and reloading inside an Enclave, co-op, the three Enbesa streets (internal IDs 110 to 112; the quay streets 113 and 114 are never in a tab), the goods filter and the specialist lists.
+- **Tested in creative mode only** in version 1.0.3. SBR ran in a creative save on 25 December 2026: its log shows four Enclave files accepted, none skipped, and Marudia's items applied. On 24 December 2026 the owner tested the shared streets with internal IDs 103 to 109.
+- **Not tested** in version 1.0.3: a normal game, saving and reloading inside an Enclave, co-op, the three Enbesa streets (internal IDs 110 to 112; the quay streets 113 and 114 are never in a tab), the goods filter and the specialist lists.
 - **Co-op:** locks count for the whole company, while the script runs on each player's computer. Two players in different sessions can change each other's build menu.
 - **Shared Mod1 lists:** all Enclaves on Mod1 share one festival list, one goods filter, one right-click menu, one island pool and one set of animals.
 - **Computer rivals:** nothing in the files keeps a rival in one Enclave from using another Enclave's buildings.

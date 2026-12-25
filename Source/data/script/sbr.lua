@@ -1,4 +1,4 @@
--- Session Based Regions 2.0 (Mod1) core. Runs on trigger "Run Session Based
+-- Session Based Regions 1.0.3 (Mod1) core. Runs on trigger "Run Session Based
 -- Regions" (Session Based Regions 2001229992) every 2 s, beside scanner.lua.
 --
 -- One job: when the active session is a registered Enclave, show that
@@ -20,7 +20,7 @@
 -- Every unlock and relock is read-before-write (ts.Unlock.GetIsUnlocked):
 -- an item already in the wanted state causes no write. Lock calls stay in
 -- Lua. There is no host hide set, no host restore, no ledger and no
--- base-game scan in 2.0. Files use the SBR2_ prefix.
+-- base-game scan in 1.0.3. Files use the SBR2_ prefix.
 
 -- Per-save ID flags (kept from 1.0.2; SBR's reserved numbers are never
 -- reused). They are read only when an earned record must be located, and
@@ -33,7 +33,7 @@ local SAVEID_FLAGS = {
 local SAVEID_CHECK = 2001229991
 
 local IDENT = "sbr"
-local BUILD = "2.0.0"
+local BUILD = "1.0.3"
 
 local function log_stamp()
     local ok, s = pcall(function() return os.date("%Y-%m-%d %H:%M:%S") end)

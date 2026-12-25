@@ -1,5 +1,5 @@
 <ModOps>
-    <!-- SBR 2.0 on region slot Mod1: vanilla special buildings and modules that lacked
+    <!-- SBR 1.0.3 on region slot Mod1: vanilla special buildings and modules that lacked
          Mod1 in building/AssociatedRegions (brief 2026-12-24T210000-mod1-14-islands-and-core,
          part 2 item 1; capability_matrix.md "SBR core must add" row 1).
          Tag only: no menu entry is added, an Enclave lists what it wants.

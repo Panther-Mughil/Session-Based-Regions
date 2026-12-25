@@ -1,5 +1,5 @@
 <ModOps>
-    <!-- SBR 2.0 on region slot Mod1: the Network shared tab, the empty Mod1 build menu
+    <!-- SBR 1.0.3 on region slot Mod1: the Network shared tab, the empty Mod1 build menu
          for both sort orders, the Mod1 ornament menu (RegionMenu/Mod1/OrnamentsMode, tabs
          and cleaned copies in mod1_ornaments.xml), the Mod1 pin and right-click containers,
          and the bulk AssociatedRegions edit that allows vanilla ornaments (all regions) and

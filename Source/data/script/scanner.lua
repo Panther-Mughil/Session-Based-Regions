@@ -1,4 +1,4 @@
--- SBR 2.0 runtime scanner. Runs as its own chunk (trigger "Run SBR scanner",
+-- SBR 1.0.3 runtime scanner. Runs as its own chunk (trigger "Run SBR scanner",
 -- Session Based Regions 2001229994) beside sbr.lua. Scripts run through
 -- ActionExecuteScript share one _G, but not locals, so the helpers this
 -- chunk calls live here.
@@ -9,7 +9,7 @@
 -- the Enclave tables in _G.SBR_RUNTIME_SCAN.enclaves.
 --
 -- There is no base-game scan, no construction-menu scan, no host hide set and
--- no asset-XML reading in 2.0. A GUID below 1,000,000,000 is in the base-game
+-- no asset-XML reading in 1.0.3. A GUID below 1,000,000,000 is in the base-game
 -- range and is refused (the offline tools/check_enclave_file.py checks that
 -- every GUID exists in the Enclave mod). Files use the SBR2_ prefix.
 

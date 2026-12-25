@@ -1,10 +1,10 @@
 # The Enclave file
 
-This guide is for mod makers who have never used Session Based Regions (SBR). It describes SBR 2.0.0, which has been tested in creative mode only.
+This guide is for mod makers who have never used Session Based Regions (SBR). It describes SBR 1.0.3, which has been tested in creative mode only.
 
 ## What an Enclave is
 
-An **Enclave** is a session (a separate map you travel to) that your mod adds. Since SBR 2.0 every Enclave lives on the game's unused region slot **Mod1**. It has its own buildings and its own build menu.
+An **Enclave** is a session (a separate map you travel to) that your mod adds. Since SBR 1.0.3 every Enclave lives on the game's unused region slot **Mod1**. It has its own buildings and its own build menu.
 
 The game gives every session in a region the same build menu. SBR changes that:
 
@@ -117,7 +117,7 @@ A non-empty name. It is used in the log. It does not change any text in the game
 
 ### `host`
 
-Optional, kept only for files that already have it. Since SBR 2.0 every Enclave lives on Mod1, and SBR does not read a host from the session asset or its `RegionID`.
+Optional, kept only for files that already have it. Since SBR 1.0.3 every Enclave lives on Mod1, and SBR does not read a host from the session asset or its `RegionID`.
 
 | Value | Result |
 |---|---|
@@ -232,7 +232,7 @@ The nine shared Mod1 Network items owned by SBR. See [The network part](#the-net
 
 ### `keep_visible`
 
-A field kept from 1.0.2 for existing files; SBR 2.0 accepts it and does not use it. You cannot list base-game menu items or tabs. A GUID here cannot also be in an unlock list. You also cannot keep another Enclave's item this way, because two Enclaves cannot claim the same GUID.
+A field kept from 1.0.2 for existing files; SBR 1.0.3 accepts it and does not use it. You cannot list base-game menu items or tabs. A GUID here cannot also be in an unlock list. You also cannot keep another Enclave's item this way, because two Enclaves cannot claim the same GUID.
 
 ```json
 "keep_visible": [1999000060]
