@@ -11,6 +11,7 @@ dist/
 # Local output
 out/
 generated/
+!Source/\[Component\] Slim Tabs/data/ui/studio/generated/
 *.restore
 
 # Editors and OS
