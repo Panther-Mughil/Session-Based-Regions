@@ -1,5 +1,6 @@
 <ModOps>
     <Include File="network.xml" />
     <Include File="quickbar.xml" />
+    <Include File="mod1_slot.xml" />
     <Include File="sbr.xml" />
 </ModOps>

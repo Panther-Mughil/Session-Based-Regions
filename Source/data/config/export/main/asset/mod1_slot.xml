@@ -1,0 +1,727 @@
+<ModOps>
+    <!-- SBR 2.0 on region slot Mod1: the slot-level rows of
+         Scratch/mod1_region_research_2026_12_24/01_slot_settings.md that sit on a vanilla
+         holder. Each value starts from vanilla Colony01 for that holder.
+         Row 5 RegionPathColors already holds Mod1 in vanilla (assets.xml:736393) and is left.
+         Rival-only rows 32, 34, 35 and 47 are skipped (rivals are off).
+         Menu rows 23, 24 and 25 are in mod1_menu.xml. -->
+
+    <!-- Row 4: AutoSpawnProps on HarborPropFeature (142306) -->
+    <ModOp Type="merge" GUID="142306" Path="/Values/HarborPropFeature/AutoSpawnProps">
+        <Mod1>
+            <AutoSpawnProps>
+                <Item>
+                    <PropAsset>80173</PropAsset>
+                </Item>
+            </AutoSpawnProps>
+            <AutoSpawnPropsFlat>
+                <Item>
+                    <PropAsset>80163</PropAsset>
+                </Item>
+            </AutoSpawnPropsFlat>
+        </Mod1>
+    </ModOp>
+
+    <!-- Row 6: RegionSpecialistPools on TourismBalancing (2001173) -->
+    <ModOp Type="merge" GUID="2001173" Path="/Values/TourismFeature/RegionSpecialistPools">
+        <Mod1>
+            <SpecialistPools>
+                <Item>
+                    <CityLevel>Fair</CityLevel>
+                    <Pool>190130</Pool>
+                </Item>
+                <Item>
+                    <CityLevel>Quaint</CityLevel>
+                    <Pool>193374</Pool>
+                </Item>
+                <Item>
+                    <CityLevel>Curious</CityLevel>
+                    <Pool>193375</Pool>
+                </Item>
+                <Item>
+                    <CityLevel>Pleasant</CityLevel>
+                    <Pool>190131</Pool>
+                </Item>
+                <Item>
+                    <CityLevel>Appealing</CityLevel>
+                    <Pool>193376</Pool>
+                </Item>
+                <Item>
+                    <CityLevel>Picturesque</CityLevel>
+                    <Pool>190132</Pool>
+                </Item>
+                <Item>
+                    <CityLevel>Attractive</CityLevel>
+                    <Pool>193377</Pool>
+                </Item>
+                <Item>
+                    <CityLevel>Beguiling</CityLevel>
+                    <Pool>190133</Pool>
+                </Item>
+                <Item>
+                    <CityLevel>Enticing</CityLevel>
+                    <Pool>190409</Pool>
+                </Item>
+                <Item>
+                    <CityLevel>Delightful</CityLevel>
+                    <Pool>193373</Pool>
+                </Item>
+                <Item>
+                    <CityLevel>Beautiful</CityLevel>
+                    <Pool>193379</Pool>
+                </Item>
+                <Item>
+                    <CityLevel>Glamorous</CityLevel>
+                    <Pool>193380</Pool>
+                </Item>
+                <Item>
+                    <CityLevel>Impeccable</CityLevel>
+                    <Pool>193381</Pool>
+                </Item>
+                <Item>
+                    <CityLevel>Grand</CityLevel>
+                    <Pool>193382</Pool>
+                </Item>
+                <Item>
+                    <CityLevel>Superior</CityLevel>
+                    <Pool>193383</Pool>
+                </Item>
+                <Item>
+                    <CityLevel>Exquisite</CityLevel>
+                    <Pool>193384</Pool>
+                </Item>
+            </SpecialistPools>
+        </Mod1>
+    </ModOp>
+
+    <!-- Row 7: TransferShipForRegion on WorkforceTransferFeature (141647) -->
+    <ModOp Type="merge" GUID="141647" Path="/Values/WorkforceTransferFeature/TransferShipForRegion">
+        <Mod1>
+            <WorkforceTransferShip>328</WorkforceTransferShip>
+        </Mod1>
+    </ModOp>
+
+    <!-- Row 13: RegionSettledArticles on IslandSettledNewsTracker (140951) -->
+    <ModOp Type="merge" GUID="140951" Path="/Values/IslandSettledNewsTracker/RegionSettledArticles">
+        <Mod1>
+            <Article>140953</Article>
+        </Mod1>
+    </ModOp>
+
+    <!-- Row 14: ActiveInRegion on NewspaperBalancing (140066). Text-append, not merge:
+         New Horizons (Mod2) also writes this value and a merge would erase its Mod2. -->
+    <ModOp Type="add" GUID="140066" Path="/Values/NewspaperBalancing/ActiveInRegion" Condition="!/Values/NewspaperBalancing/ActiveInRegion[contains(text(), 'Mod1')]">;Mod1</ModOp>
+
+    <!-- Rows 15, 16, 17: colors on ColorConfig (140577) -->
+    <ModOp Type="merge" GUID="140577" Path="/Values/ColorConfig/SlotGhostColor">
+        <Mod1>
+            <Color>-6697481</Color>
+        </Mod1>
+    </ModOp>
+    <ModOp Type="merge" GUID="140577" Path="/Values/ColorConfig/QuestOutlineColor">
+        <Mod1>
+            <Color>-11938067</Color>
+        </Mod1>
+    </ModOp>
+    <ModOp Type="merge" GUID="140577" Path="/Values/ColorConfig/BlueprintColorPerRegion">
+        <Mod1>
+            <ConsoleDecalColor>1176403176</ConsoleDecalColor>
+        </Mod1>
+    </ModOp>
+
+    <!-- Row 18: GUIDRegionReplacements on GlobalBalancing (2001270).
+         Brief 18 (2026-12-24): with one road set, the build hotkeys S and Shift+S
+         work again. Group 1 (Moderate Dirt Road 1000178) maps to SBR Dirt Road
+         (2001228002) for Mod1, and group 2 (Moderate Paved Street 1010035) maps to
+         SBR Paved Road (2001228003). The four building groups are left as they
+         were; the owner decides those. -->
+    <ModOp Type="add" GUID="2001270" Path="/Values/GlobalConfig/GUIDRegionReplacements/Item/GUIDGroup[Moderate/AssetGUID = '1000178']">
+        <Mod1>
+            <AssetGUID>2001228002</AssetGUID>
+        </Mod1>
+    </ModOp>
+    <ModOp Type="add" GUID="2001270" Path="/Values/GlobalConfig/GUIDRegionReplacements/Item/GUIDGroup[Moderate/AssetGUID = '1010035']">
+        <Mod1>
+            <AssetGUID>2001228003</AssetGUID>
+        </Mod1>
+    </ModOp>
+    <ModOp Type="add" GUID="2001270" Path="/Values/GlobalConfig/GUIDRegionReplacements/Item/GUIDGroup[Moderate/AssetGUID = '1010343']">
+        <Mod1>
+            <AssetGUID>101254</AssetGUID>
+        </Mod1>
+    </ModOp>
+    <ModOp Type="add" GUID="2001270" Path="/Values/GlobalConfig/GUIDRegionReplacements/Item/GUIDGroup[Moderate/AssetGUID = '1010371']">
+        <Mod1>
+            <AssetGUID>101323</AssetGUID>
+        </Mod1>
+    </ModOp>
+    <ModOp Type="add" GUID="2001270" Path="/Values/GlobalConfig/GUIDRegionReplacements/Item/GUIDGroup[Moderate/AssetGUID = '101331']">
+        <Mod1>
+            <AssetGUID>1010561</AssetGUID>
+        </Mod1>
+    </ModOp>
+    <ModOp Type="add" GUID="2001270" Path="/Values/GlobalConfig/GUIDRegionReplacements/Item/GUIDGroup[Moderate/AssetGUID = '1010372']">
+        <Mod1>
+            <AssetGUID>101257</AssetGUID>
+        </Mod1>
+    </ModOp>
+
+    <!-- Row 19: WorkforceData on GoodValueBalancing (142977) -->
+    <ModOp Type="merge" GUID="142977" Path="/Values/GoodValueBalancing/WorkforceData">
+        <Mod1>
+            <Tiers>
+                <Item>
+                    <WorkforceValue>1.262857</WorkforceValue>
+                    <WorkforceGUID>1010366</WorkforceGUID>
+                </Item>
+                <Item>
+                    <WorkforceValue>3.00122</WorkforceValue>
+                    <WorkforceGUID>1010367</WorkforceGUID>
+                </Item>
+                <Item>
+                    <WorkforceValue>4.203594</WorkforceValue>
+                    <WorkforceGUID>5406</WorkforceGUID>
+                </Item>
+            </Tiers>
+            <GeneralModifier>1.4</GeneralModifier>
+        </Mod1>
+    </ModOp>
+
+    <!-- Row 20: WorkforceToRegion on ObjectmenuCommuterHarbourScene (501065) -->
+    <ModOp Type="merge" GUID="501065" Path="/Values/ObjectmenuCommuterHarbourScene/WorkforceToRegion">
+        <Mod1>
+            <WorkforceList>
+                <Item>
+                    <Workforce>1010366</Workforce>
+                </Item>
+                <Item>
+                    <Workforce>1010367</Workforce>
+                </Item>
+                <Item>
+                    <Workforce>5406</Workforce>
+                </Item>
+            </WorkforceList>
+        </Mod1>
+    </ModOp>
+
+    <!-- Row 21: Regions on ObjectmenuKontorScene (25000231).
+         Filter by Good Type - Mod1 (2001228057), SBR's New World-free copy of
+         Filter by Good Type - KontorSouthAmerica (502029). -->
+    <ModOp Type="merge" GUID="25000231" Path="/Values/ObjectmenuKontorScene/Regions">
+        <Mod1>
+            <ProductFilter>2001228057</ProductFilter>
+        </Mod1>
+    </ModOp>
+
+    <!-- Row 26: ItemFilterPerRegion on CraftingPopupScene (113427) -->
+    <ModOp Type="merge" GUID="113427" Path="/Values/CraftingPopup/ItemFilterPerRegion">
+        <Mod1>
+            <CraftingItemFilter>24345</CraftingItemFilter>
+        </Mod1>
+    </ModOp>
+
+    <!-- Row 27: RegionFilter on ItemFiltersScene (485).
+         Filter by Good Type - Mod1 (2001228057). -->
+    <ModOp Type="merge" GUID="485" Path="/Values/ItemFiltersScene/RegionFilter">
+        <Mod1>
+            <Filter>2001228057</Filter>
+        </Mod1>
+    </ModOp>
+
+    <!-- Row 28: FilterPerRegion on SessionTradeRoutesScene (500344).
+         Normal uses Filter by Good Type - Mod1 (2001228057); Oil keeps Filter Oil Routes
+         (501593) and Mail keeps Filter Mail Routes (1063). -->
+    <ModOp Type="merge" GUID="500344" Path="/Values/SessionTradeRoutesScene/GoodFilter/Normal/FilterPerRegion">
+        <Mod1>
+            <Filter>2001228057</Filter>
+        </Mod1>
+    </ModOp>
+    <ModOp Type="merge" GUID="500344" Path="/Values/SessionTradeRoutesScene/GoodFilter/Oil/FilterPerRegion">
+        <Mod1>
+            <Filter>501593</Filter>
+        </Mod1>
+    </ModOp>
+    <ModOp Type="merge" GUID="500344" Path="/Values/SessionTradeRoutesScene/GoodFilter/Mail/FilterPerRegion">
+        <Mod1>
+            <Filter>1063</Filter>
+        </Mod1>
+    </ModOp>
+
+    <!-- Row 29: STRegionConfig on MetaSoundConfig (9899005) -->
+    <ModOp Type="merge" GUID="9899005" Path="/Values/MetaSoundConfig/STRegionConfig">
+        <Mod1>
+            <State>203335</State>
+        </Mod1>
+    </ModOp>
+
+    <!-- Row 37: RegionSetBuff on the five ItemSets -->
+    <ModOp Type="merge" GUID="193653" Path="/Values/ItemSocketSet/RegionSetBuff">
+        <Mod1>
+            <SetBuff>193652</SetBuff>
+        </Mod1>
+    </ModOp>
+    <ModOp Type="merge" GUID="193658" Path="/Values/ItemSocketSet/RegionSetBuff">
+        <Mod1>
+            <SetBuff>193659</SetBuff>
+        </Mod1>
+    </ModOp>
+    <ModOp Type="merge" GUID="193662" Path="/Values/ItemSocketSet/RegionSetBuff">
+        <Mod1>
+            <SetBuff>193663</SetBuff>
+        </Mod1>
+    </ModOp>
+    <ModOp Type="merge" GUID="193665" Path="/Values/ItemSocketSet/RegionSetBuff">
+        <Mod1>
+            <SetBuff>193664</SetBuff>
+        </Mod1>
+    </ModOp>
+    <ModOp Type="merge" GUID="193672" Path="/Values/ItemSocketSet/RegionSetBuff">
+        <Mod1>
+            <SetBuff>193671</SetBuff>
+        </Mod1>
+    </ModOp>
+
+    <!-- Row 38: MaxDecorationIslands on MapGenerator (2002538) -->
+    <ModOp Type="merge" GUID="2002538" Path="/Values/MapGenerator/MaxDecorationIslands">
+        <Mod1>
+            <Count>8</Count>
+        </Mod1>
+    </ModOp>
+
+    <!-- Row 42: PerRegionUnlocks on GeneralIncidentConfiguration (2001023) -->
+    <ModOp Type="merge" GUID="2001023" Path="/Values/GeneralIncidentConfiguration/PerRegionUnlocks">
+        <Mod1>
+            <IncidentUnlocks>
+                <Fire>
+                    <RegionIncidentUnlock>101275</RegionIncidentUnlock>
+                    <AreaPopulationUnlocks>
+                        <Item>
+                            <Population>15000005</Population>
+                            <Amount>200</Amount>
+                        </Item>
+                    </AreaPopulationUnlocks>
+                </Fire>
+                <Riot>
+                    <RegionIncidentUnlock>101274</RegionIncidentUnlock>
+                    <AreaPopulationUnlocks>
+                        <Item>
+                            <Population>15000005</Population>
+                            <Amount>250</Amount>
+                        </Item>
+                    </AreaPopulationUnlocks>
+                </Riot>
+                <Illness>
+                    <RegionIncidentUnlock>101276</RegionIncidentUnlock>
+                    <AreaPopulationUnlocks>
+                        <Item>
+                            <Population>15000006</Population>
+                            <Amount>1</Amount>
+                        </Item>
+                    </AreaPopulationUnlocks>
+                </Illness>
+                <Explosion>
+                    <RegionIncidentUnlock>101275</RegionIncidentUnlock>
+                    <AreaPopulationUnlocks>
+                        <Item>
+                            <Population>15000005</Population>
+                            <Amount>200</Amount>
+                        </Item>
+                    </AreaPopulationUnlocks>
+                </Explosion>
+                <ArcticIllness>
+                    <RegionIncidentUnlock>116039</RegionIncidentUnlock>
+                    <AreaPopulationUnlocks>
+                        <Item>
+                            <Population>112642</Population>
+                            <Amount>1</Amount>
+                        </Item>
+                    </AreaPopulationUnlocks>
+                </ArcticIllness>
+            </IncidentUnlocks>
+        </Mod1>
+    </ModOp>
+
+    <!-- Row 43: IncidentCommunication on GeneralIncidentConfiguration (2001023) -->
+    <ModOp Type="merge" GUID="2001023" Path="/Values/GeneralIncidentConfiguration/IncidentCommunication">
+        <Mod1>
+            <Communication>
+                <FireDefault>
+                    <CommunicationDefinition>141666</CommunicationDefinition>
+                </FireDefault>
+                <FireIndustry>
+                    <CommunicationDefinition>141713</CommunicationDefinition>
+                </FireIndustry>
+                <FireBombardment>
+                    <CommunicationDefinition>141718</CommunicationDefinition>
+                </FireBombardment>
+                <FireExplosion>
+                    <CommunicationDefinition>141717</CommunicationDefinition>
+                </FireExplosion>
+                <FireShipped>
+                    <CommunicationDefinition>141719</CommunicationDefinition>
+                </FireShipped>
+                <FireFromMob>
+                    <CommunicationDefinition>141716</CommunicationDefinition>
+                </FireFromMob>
+                <FireCheat>
+                    <CommunicationDefinition>141666</CommunicationDefinition>
+                </FireCheat>
+                <RiotDefault>
+                    <CommunicationDefinition>141667</CommunicationDefinition>
+                </RiotDefault>
+                <RiotIndustry>
+                    <CommunicationDefinition>141672</CommunicationDefinition>
+                </RiotIndustry>
+                <RiotCheat>
+                    <CommunicationDefinition>141667</CommunicationDefinition>
+                </RiotCheat>
+                <IllnessDefault>
+                    <CommunicationDefinition>141668</CommunicationDefinition>
+                </IllnessDefault>
+                <IllnessIndustry>
+                    <CommunicationDefinition>141720</CommunicationDefinition>
+                </IllnessIndustry>
+                <IllnessCheat>
+                    <CommunicationDefinition>141668</CommunicationDefinition>
+                </IllnessCheat>
+                <IllnessShipped>
+                    <CommunicationDefinition>142369</CommunicationDefinition>
+                </IllnessShipped>
+                <ExplosionDefault>
+                    <CommunicationDefinition>141669</CommunicationDefinition>
+                </ExplosionDefault>
+                <ExplosionIndustry>
+                    <CommunicationDefinition>141721</CommunicationDefinition>
+                </ExplosionIndustry>
+                <ExplosionFromMob>
+                    <CommunicationDefinition>141722</CommunicationDefinition>
+                </ExplosionFromMob>
+                <ExplosionCheat>
+                    <CommunicationDefinition>141669</CommunicationDefinition>
+                </ExplosionCheat>
+                <ExplosionFromDamage>
+                    <CommunicationDefinition>141669</CommunicationDefinition>
+                </ExplosionFromDamage>
+                <AnarchyFire>
+                    <CommunicationDefinition>142651</CommunicationDefinition>
+                </AnarchyFire>
+                <AnarchyRiot>
+                    <CommunicationDefinition>142652</CommunicationDefinition>
+                </AnarchyRiot>
+                <AnarchyExplosion>
+                    <CommunicationDefinition>142653</CommunicationDefinition>
+                </AnarchyExplosion>
+            </Communication>
+        </Mod1>
+    </ModOp>
+
+    <!-- Row 44: ResolverConfigurationPerRegion on the three incidents -->
+    <ModOp Type="merge" GUID="2001025" Path="/Values/Incident/ResolverConfigurationPerRegion">
+        <Mod1>
+            <ResolverConfigs>
+                <Item>
+                    <FileName>data/graphics/effects/city_incidents/fire/stories/ci_fire_story_02.cfg</FileName>
+                </Item>
+            </ResolverConfigs>
+            <ResolverNextToCarSpawnRight>data/graphics/effects/city_incidents/fire/stories/ci_fire_story_01.cfg</ResolverNextToCarSpawnRight>
+            <ResolverNextToCarSpawnLeft>data/graphics/effects/city_incidents/fire/stories/ci_fire_story_03.cfg</ResolverNextToCarSpawnLeft>
+        </Mod1>
+    </ModOp>
+    <ModOp Type="merge" GUID="2001040" Path="/Values/Incident/ResolverConfigurationPerRegion">
+        <Mod1>
+            <ResolverConfigs>
+                <Item>
+                    <FileName>data/graphics/effects/city_incidents/riot/stories/ci_riot_story_01.cfg</FileName>
+                    <SpawnPlace>DEMAGOGUE</SpawnPlace>
+                </Item>
+            </ResolverConfigs>
+            <ResolverNextToCarSpawnRight>data/graphics/effects/city_incidents/riot/stories/ci_riot_story_03.cfg</ResolverNextToCarSpawnRight>
+            <ResolverNextToCarSpawnLeft>data/graphics/effects/city_incidents/riot/stories/ci_riot_story_02.cfg</ResolverNextToCarSpawnLeft>
+        </Mod1>
+    </ModOp>
+    <ModOp Type="merge" GUID="140585" Path="/Values/Incident/ResolverConfigurationPerRegion">
+        <Mod1>
+            <ResolverConfigs>
+                <Item>
+                    <FileName>data/graphics/effects/city_incidents/illness/stories/ci_illness_story_01.cfg</FileName>
+                </Item>
+            </ResolverConfigs>
+            <ResolverNextToCarSpawnRight>data/graphics/effects/city_incidents/illness/stories/ci_illness_story_04.cfg</ResolverNextToCarSpawnRight>
+            <ResolverNextToCarSpawnLeft>data/graphics/effects/city_incidents/illness/stories/ci_illness_story_03.cfg</ResolverNextToCarSpawnLeft>
+        </Mod1>
+    </ModOp>
+
+    <!-- Row 45: IncidentMurmur on the three incidents -->
+    <ModOp Type="merge" GUID="2001025" Path="/Values/Incident/IncidentMurmur">
+        <Mod1>
+            <Murmur>IncidentFire</Murmur>
+        </Mod1>
+    </ModOp>
+    <ModOp Type="merge" GUID="2001040" Path="/Values/Incident/IncidentMurmur">
+        <Mod1>
+            <Murmur>IncidentRiot</Murmur>
+        </Mod1>
+    </ModOp>
+    <ModOp Type="merge" GUID="140585" Path="/Values/Incident/IncidentMurmur">
+        <Mod1>
+            <Murmur>IncidentIllness</Murmur>
+        </Mod1>
+    </ModOp>
+
+    <!-- Row 44: ResolverConfigurationPerRegion on ArcticIllnessIncident (142753),
+         copy of its Arctic row -->
+    <ModOp Type="merge" GUID="142753" Path="/Values/Incident/ResolverConfigurationPerRegion">
+        <Mod1>
+            <ResolverConfigs>
+                <Item>
+                    <FileName>data/graphics/effects/city_incidents/illness/stories/ci_arctic_illness_story_01.cfg</FileName>
+                </Item>
+            </ResolverConfigs>
+        </Mod1>
+    </ModOp>
+
+    <!-- Row 45: IncidentMurmur on ArcticIllnessIncident (142753), copy of its Arctic row -->
+    <ModOp Type="merge" GUID="142753" Path="/Values/Incident/IncidentMurmur">
+        <Mod1>
+            <Murmur>Arctic_IncidentIllness</Murmur>
+        </Mod1>
+    </ModOp>
+
+    <!-- Row 32: AttractivenessConfig on HappinessBalancing (141576).
+         Mod1 starts switched off: FeatureEnabled is the vanilla Flag on the same asset
+         (Moderate carries 1), set to 0 here, and CitySizes is left empty. An Enclave fills
+         CitySizes with its own population GUIDs and sets FeatureEnabled to 1. -->
+    <ModOp Type="merge" GUID="141576" Path="/Values/HappinessFeature/AttractivenessConfig/Region">
+        <Mod1>
+            <FeatureEnabled>0</FeatureEnabled>
+        </Mod1>
+    </ModOp>
+
+    <!-- Row 46: FestivalsPerRegion on FestivalConfig (141893) -->
+    <ModOp Type="merge" GUID="141893" Path="/Values/IncidentFestival/FestivalsPerRegion">
+        <Mod1>
+            <AllowedFestivals>BeerFestival;HarvestFestival;ArtsFestival;Commemoration;Carnival;AnarchyFest</AllowedFestivals>
+        </Mod1>
+    </ModOp>
+
+    <!-- Row 48: slot counts. MapGenerator (2002538) mine slots. -->
+    <ModOp Type="add" GUID="2002538" Path="/Values/MapGenerator/MineSlotCountPerResourceAmount/Low/Region">
+        <Mod1>
+            <IslandSize>
+                <Small>
+                    <Min>1</Min>
+                    <Max>3</Max>
+                </Small>
+                <Medium>
+                    <Min>2</Min>
+                    <Max>4</Max>
+                </Medium>
+                <Large>
+                    <Min>3</Min>
+                    <Max>5</Max>
+                </Large>
+            </IslandSize>
+        </Mod1>
+    </ModOp>
+    <ModOp Type="add" GUID="2002538" Path="/Values/MapGenerator/MineSlotCountPerResourceAmount/Medium/Region">
+        <Mod1>
+            <IslandSize>
+                <Small>
+                    <Min>2</Min>
+                    <Max>4</Max>
+                </Small>
+                <Medium>
+                    <Min>3</Min>
+                    <Max>5</Max>
+                </Medium>
+                <Large>
+                    <Min>4</Min>
+                    <Max>6</Max>
+                </Large>
+            </IslandSize>
+        </Mod1>
+    </ModOp>
+    <ModOp Type="add" GUID="2002538" Path="/Values/MapGenerator/MineSlotCountPerResourceAmount/High/Region">
+        <Mod1>
+            <IslandSize>
+                <Small>
+                    <Min>3</Min>
+                    <Max>5</Max>
+                </Small>
+                <Medium>
+                    <Min>4</Min>
+                    <Max>6</Max>
+                </Medium>
+                <Large>
+                    <Min>5</Min>
+                    <Max>7</Max>
+                </Large>
+            </IslandSize>
+        </Mod1>
+    </ModOp>
+
+    <!-- Row 48: random slot clay (100417) -->
+    <ModOp Type="add" GUID="100417" Path="/Values/RandomMapObject/MapGeneratorSlotCountOverride/Low/Region">
+        <Mod1>
+            <IslandSize>
+                <Small>
+                    <Max>1</Max>
+                </Small>
+                <Medium>
+                    <Min>1</Min>
+                    <Max>2</Max>
+                </Medium>
+                <Large>
+                    <Min>1</Min>
+                    <Max>2</Max>
+                </Large>
+            </IslandSize>
+        </Mod1>
+    </ModOp>
+    <ModOp Type="add" GUID="100417" Path="/Values/RandomMapObject/MapGeneratorSlotCountOverride/Medium/Region">
+        <Mod1>
+            <IslandSize>
+                <Small>
+                    <Max>1</Max>
+                </Small>
+                <Medium>
+                    <Min>1</Min>
+                    <Max>2</Max>
+                </Medium>
+                <Large>
+                    <Min>2</Min>
+                    <Max>3</Max>
+                </Large>
+            </IslandSize>
+        </Mod1>
+    </ModOp>
+    <ModOp Type="add" GUID="100417" Path="/Values/RandomMapObject/MapGeneratorSlotCountOverride/High/Region">
+        <Mod1>
+            <IslandSize>
+                <Small>
+                    <Max>3</Max>
+                </Small>
+                <Medium>
+                    <Min>2</Min>
+                    <Max>3</Max>
+                </Medium>
+                <Large>
+                    <Min>2</Min>
+                    <Max>4</Max>
+                </Large>
+            </IslandSize>
+        </Mod1>
+    </ModOp>
+
+    <!-- Row 48: random slot gas arctic (113750), copy of its Arctic row -->
+    <ModOp Type="add" GUID="113750" Path="/Values/RandomMapObject/MapGeneratorSlotCountOverride/Low/Region">
+        <Mod1>
+            <IslandSize>
+                <Small>
+                    <Min>13</Min>
+                    <Max>13</Max>
+                </Small>
+                <Medium>
+                    <Min>13</Min>
+                    <Max>13</Max>
+                </Medium>
+                <Large>
+                    <Min>13</Min>
+                    <Max>13</Max>
+                </Large>
+            </IslandSize>
+        </Mod1>
+    </ModOp>
+    <ModOp Type="add" GUID="113750" Path="/Values/RandomMapObject/MapGeneratorSlotCountOverride/Medium/Region">
+        <Mod1>
+            <IslandSize>
+                <Small>
+                    <Min>13</Min>
+                    <Max>13</Max>
+                </Small>
+                <Medium>
+                    <Min>13</Min>
+                    <Max>13</Max>
+                </Medium>
+                <Large>
+                    <Min>13</Min>
+                    <Max>13</Max>
+                </Large>
+            </IslandSize>
+        </Mod1>
+    </ModOp>
+    <ModOp Type="add" GUID="113750" Path="/Values/RandomMapObject/MapGeneratorSlotCountOverride/High/Region">
+        <Mod1>
+            <IslandSize>
+                <Small>
+                    <Min>13</Min>
+                    <Max>13</Max>
+                </Small>
+                <Medium>
+                    <Min>13</Min>
+                    <Max>13</Max>
+                </Medium>
+                <Large>
+                    <Min>13</Min>
+                    <Max>13</Max>
+                </Large>
+            </IslandSize>
+        </Mod1>
+    </ModOp>
+
+    <!-- Row 48: random slot oil pump (100849) -->
+    <ModOp Type="add" GUID="100849" Path="/Values/RandomMapObject/MapGeneratorSlotCountOverride/Low/Region">
+        <Mod1>
+            <IslandSize>
+                <Small>
+                    <Min>3</Min>
+                    <Max>6</Max>
+                </Small>
+                <Medium>
+                    <Min>4</Min>
+                    <Max>9</Max>
+                </Medium>
+                <Large>
+                    <Min>9</Min>
+                    <Max>17</Max>
+                </Large>
+            </IslandSize>
+        </Mod1>
+    </ModOp>
+    <ModOp Type="add" GUID="100849" Path="/Values/RandomMapObject/MapGeneratorSlotCountOverride/Medium/Region">
+        <Mod1>
+            <IslandSize>
+                <Small>
+                    <Min>4</Min>
+                    <Max>9</Max>
+                </Small>
+                <Medium>
+                    <Min>6</Min>
+                    <Max>13</Max>
+                </Medium>
+                <Large>
+                    <Min>10</Min>
+                    <Max>19</Max>
+                </Large>
+            </IslandSize>
+        </Mod1>
+    </ModOp>
+    <ModOp Type="add" GUID="100849" Path="/Values/RandomMapObject/MapGeneratorSlotCountOverride/High/Region">
+        <Mod1>
+            <IslandSize>
+                <Small>
+                    <Min>6</Min>
+                    <Max>12</Max>
+                </Small>
+                <Medium>
+                    <Min>8</Min>
+                    <Max>15</Max>
+                </Medium>
+                <Large>
+                    <Min>12</Min>
+                    <Max>22</Max>
+                </Large>
+            </IslandSize>
+        </Mod1>
+    </ModOp>
+</ModOps>
