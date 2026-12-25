@@ -24,5 +24,37 @@
             <GUID>2001229953</GUID>
             <Text>Netzwerk</Text>
         </Text>
+        <Text>
+            <GUID>2001228000</GUID>
+            <Text>Netzwerk</Text>
+        </Text>
+        <Text>
+            <GUID>2001228001</GUID>
+            <Text>Ornaments</Text>
+        </Text>
+        <Text>
+            <GUID>2001228002</GUID>
+            <Text>SBR Dirt Road</Text>
+        </Text>
+        <Text>
+            <GUID>2001228003</GUID>
+            <Text>SBR Brick Road</Text>
+        </Text>
+        <Text>
+            <GUID>2001228004</GUID>
+            <Text>SBR Quay</Text>
+        </Text>
+        <Text>
+            <GUID>2001228007</GUID>
+            <Text>SBR Rails</Text>
+        </Text>
+        <Text>
+            <GUID>2001228011</GUID>
+            <Text>SBR Canal</Text>
+        </Text>
+        <Text>
+            <GUID>2001228037</GUID>
+            <Text>Arctic</Text>
+        </Text>
     </ModOp>
 </ModOps>
