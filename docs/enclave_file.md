@@ -1,6 +1,6 @@
 # The Enclave file
 
-This guide is for mod makers who have never used Session Based Regions (SBR). It describes SBR 2.0.0, which is not tested in game yet.
+This guide is for mod makers who have never used Session Based Regions (SBR). It describes SBR 2.0.0, which has been tested in creative mode only.
 
 ## What an Enclave is
 

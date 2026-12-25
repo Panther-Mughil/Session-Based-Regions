@@ -57,9 +57,11 @@ Full guides: [The Enclave file](docs/enclave_file.md) and [SBR 2.0.0 features](d
 
 ## Test status
 
-Version 2.0.0 is not tested in game yet.
+Version 2.0.0 has been tested in creative mode only.
 
-An earlier Mod1 trial build was seen in game on 2026-12-24: four Enclave files were accepted and three Enclaves opened in one save, with no errors in SBR's log. The final 2.0.0 source, including the three Enbesa streets, the ornament menu, the goods filter, the specialist lists and the special buildings, was built after that test and is unseen in game.
+SBR ran in a creative save on 2026-12-25: its log shows four Enclave files accepted, none skipped, and Marudia's items applied. On 2026-12-24 the owner tested the shared streets with internal IDs 103 to 109 in game, and four Enclave files were accepted and three Enclaves opened in one save.
+
+Not tested: a normal game, saving and reloading inside an Enclave, co-op, the three Enbesa streets (internal IDs 110 to 112; the quay streets 113 and 114 are never in a tab), the goods filter and the specialist lists.
 
 ## Known limits
 
