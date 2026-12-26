@@ -380,8 +380,9 @@ local function apply()
                 local list = encl.lockable and encl.lockable[other]
                 if not list then
                     list = {}
+                    local nl = encl.never_lock and encl.never_lock[other]
                     for _, g in ipairs((encl.content or {})[other] or {}) do
-                        if not (encl.never_lock and encl.never_lock[g]) then
+                        if not (nl and nl[g]) then
                             list[#list + 1] = g
                         end
                     end

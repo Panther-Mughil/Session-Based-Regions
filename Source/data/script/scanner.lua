@@ -995,7 +995,8 @@ local ok_scan, err_scan = xpcall(function()
         return set
     end
 
-    -- Two mods claiming one session: skip both and log it.
+    -- Two mods claiming one session: the first by mod_id order stays, the
+    -- other file is refused and named.
     local by_session = {}
     for _, rec in ipairs(base_candidates) do
         local b = by_session[rec.session]
@@ -1003,42 +1004,124 @@ local ok_scan, err_scan = xpcall(function()
         b[#b + 1] = rec
     end
     local remaining = {}
+    local session_winner = {}
     for _, rec in ipairs(base_candidates) do
-        local group = by_session[rec.session]
-        if #group > 1 then
+        local winner = session_winner[rec.session]
+        if winner then
             skipped = skipped + 1
-            local names = {}
-            for _, other in ipairs(group) do names[#names + 1] = other.mod_id end
             enclave_log("enclave_skip", "path=" .. rec.path .. " mod="
                 .. rec.mod_id .. " reason=duplicate_session session="
-                .. rec.session .. " with=" .. table.concat(names, ","))
+                .. rec.session .. " with=" .. winner.mod_id)
         else
+            session_winner[rec.session] = rec
             remaining[#remaining + 1] = rec
         end
     end
 
-    -- Sorted mod_id first wins a claimed-GUID overlap.
+    -- One GUID used by two Enclaves: refuse that entry only, never the whole
+    -- file. The mod_id that sorts first keeps the GUID.
+    local refused_entries = 0
+    local function refuse_entry(rec, section, g, owner)
+        refused_entries = refused_entries + 1
+        enclave_log("enclave_warn", "mod=" .. rec.mod_id
+            .. " entry_refused:duplicate_guid:" .. section .. ":"
+            .. tostring(g) .. ":with:" .. tostring(owner))
+    end
     local accepted = {}
     local global_claims = {}
+    local base_owner = {}
     for _, rec in ipairs(remaining) do
-        local claims = claimed_set(rec)
-        local conflict_with, conflict_guid = nil, nil
-        for g in pairs(claims) do
-            if global_claims[g] then
-                conflict_with = global_claims[g]
-                conflict_guid = g
-                break
+        -- tiers first: a refused tier drops its population rows too.
+        local dropped_tiers = {}
+        local dropped_levels = {}
+        local tier_names = {}
+        for tname in pairs(rec.tiers) do tier_names[#tier_names + 1] = tname end
+        table.sort(tier_names)
+        for _, tname in ipairs(tier_names) do
+            local g = rec.tiers[tname]
+            local owner = global_claims[g]
+            if owner and owner ~= rec.mod_id then
+                refuse_entry(rec, "tier", g, owner)
+                dropped_tiers[tname] = true
+                dropped_levels[g] = true
+                rec.tiers[tname] = nil
             end
         end
-        if conflict_with then
-            skipped = skipped + 1
-            enclave_log("enclave_skip", "path=" .. rec.path .. " mod="
-                .. rec.mod_id .. " reason=duplicate_guid guid="
-                .. tostring(conflict_guid) .. " with=" .. conflict_with)
-        else
-            for g in pairs(claims) do global_claims[g] = rec.mod_id end
-            accepted[#accepted + 1] = rec
+        -- plain GUID lists
+        for _, section in ipairs({ "tabs", "start", "entry", "tier_good",
+                "own_trigger", "keep_visible" }) do
+            local list = rec[section]
+            local kept = {}
+            for i = 1, #list do
+                local g = list[i]
+                local owner = global_claims[g]
+                if owner and owner ~= rec.mod_id then
+                    refuse_entry(rec, section, g, owner)
+                else
+                    kept[#kept + 1] = g
+                end
+            end
+            rec[section] = kept
         end
+        -- population rows: refuse one guid, keep the row and file
+        local rows = {}
+        for i = 1, #rec.population do
+            local row = rec.population[i]
+            if not dropped_tiers[row.tier] then
+                local kept = {}
+                for j = 1, #row.guids do
+                    local g = row.guids[j]
+                    local owner = global_claims[g]
+                    if owner and owner ~= rec.mod_id then
+                        refuse_entry(rec, "population", g, owner)
+                    else
+                        kept[#kept + 1] = g
+                    end
+                end
+                if #kept > 0 then
+                    row.guids = kept
+                    rows[#rows + 1] = row
+                end
+            end
+        end
+        rec.population = rows
+        -- flags rows: refuse a conflicting flag row or one guid of its list
+        local flags = {}
+        for i = 1, #(rec.flags or {}) do
+            local row = rec.flags[i]
+            local fowner = global_claims[row.flag]
+            if fowner and fowner ~= rec.mod_id then
+                refuse_entry(rec, "flag", row.flag, fowner)
+            else
+                local kept = {}
+                for j = 1, #row.guids do
+                    local g = row.guids[j]
+                    local owner = global_claims[g]
+                    if owner and owner ~= rec.mod_id then
+                        refuse_entry(rec, "flags", g, owner)
+                    else
+                        kept[#kept + 1] = g
+                    end
+                end
+                if #kept > 0 then
+                    row.guids = kept
+                    flags[#flags + 1] = row
+                end
+            end
+        end
+        rec.flags = flags
+        -- network rules whose tier was refused stay closed
+        for i = 1, #(rec.network or {}) do
+            local row = rec.network[i]
+            if row.level and dropped_levels[row.level] then
+                row.count = -1
+            end
+        end
+        for g in pairs(claimed_set(rec)) do
+            global_claims[g] = rec.mod_id
+            if base_owner[g] == nil then base_owner[g] = rec.mod_id end
+        end
+        accepted[#accepted + 1] = rec
     end
 
     -- ---- add-on files ------------------------------------------------
@@ -1231,14 +1314,17 @@ local ok_scan, err_scan = xpcall(function()
             content_items_set[g] = true
             if content_owners[g] == nil then content_owners[g] = sid end
         end
-        -- Lockable items: content minus tier_good. Goods, lists, fertilities
-        -- and populations belong in tier_good; the offline
-        -- tools/check_enclave_file.py checks the kinds. SBR reads no asset
-        -- XML at runtime.
-        for _, g in ipairs(rec.tier_good) do never_lock[g] = true end
+        -- Lockable items: content minus this Enclave's tier_good. Goods,
+        -- lists, fertilities and populations belong in tier_good; the
+        -- offline tools/check_enclave_file.py checks the kinds. SBR reads no
+        -- asset XML at runtime. tier_good and keep_visible count only for
+        -- the Enclave that lists them.
+        local nl = {}
+        for _, g in ipairs(rec.tier_good) do nl[g] = true end
+        never_lock[sid] = nl
         local lockable = {}
         for _, g in ipairs(content_sorted) do
-            if not never_lock[g] then
+            if not nl[g] then
                 lockable[#lockable + 1] = g
             end
         end
