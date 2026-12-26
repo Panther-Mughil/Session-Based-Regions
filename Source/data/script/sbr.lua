@@ -1,5 +1,5 @@
 -- Session Based Regions 1.0.3 (Mod1) core. Runs on trigger "Run Session Based
--- Regions" (Session Based Regions 2001229992) every 2 s, beside scanner.lua.
+-- Regions" (Session Based Regions 2001229992) every 500 ms, beside scanner.lua.
 --
 -- One job: when the active session is a registered Enclave, show that
 -- Enclave's earned items and lock the items of the OTHER Enclaves. Earned
@@ -10,6 +10,20 @@
 -- Network items follow the Enclave's network rows: start opens on entry, a
 -- tier and count opens at that max-ever population, never stays closed
 -- (creative opens all but never).
+--
+-- Speed:
+--   * first thing in a tick: read the session. An unchanged session inside
+--     the 2 s tier-check window returns at once. A changed session applies in
+--     that same tick, never delayed by the 2 s window.
+--   * tier, flag and creative checks run at most every 2 s; a full pass runs
+--     at least every 30 s as the safety net for another save loaded in the
+--     same process. Nothing read from the savegame is cached for an unlock
+--     decision.
+--   * the functions are built once and kept in _G under SBR2_CORE_<BUILD>;
+--     a normal tick is only a call.
+--   * each Enclave's sorted lock list is built once after a successful scan
+--     and reused. The creative unlock list is cached too; no other unlock
+--     list is cached.
 --
 -- No writes:
 --   * outside every Enclave (vanilla regions and the world map);
@@ -25,6 +39,16 @@
 
 local IDENT = "sbr"
 local BUILD = "1.0.3"
+local CORE_KEY = "SBR2_CORE_" .. BUILD
+
+local core = _G[CORE_KEY]
+if core then
+    local ok, err = xpcall(core.tick, function(e)
+        return tostring(e) .. "\n" .. (debug and debug.traceback and debug.traceback() or "")
+    end)
+    if not ok then core.log_error(err) end
+    return
+end
 
 local function log_stamp()
     local ok, s = pcall(function() return os.date("%Y-%m-%d %H:%M:%S") end)
@@ -34,6 +58,12 @@ end
 
 local function now_seconds()
     local ok, t = pcall(function() return os.time() end)
+    if ok and type(t) == "number" then return t end
+    return nil
+end
+
+local function clock_seconds()
+    local ok, t = pcall(function() return os.clock() end)
     if ok and type(t) == "number" then return t end
     return nil
 end
@@ -121,6 +151,11 @@ local function log_clean(value)
     s = s:gsub("|", "/")
     if #s > 120 then s = s:sub(1, 120) end
     return s
+end
+
+local function log_error(err)
+    log_write(log_stamp() .. " | " .. IDENT .. " | error | "
+        .. tostring(err):gsub("[\r\n]+", "\\n"):sub(1, 300))
 end
 
 local function startup_log()
@@ -240,10 +275,99 @@ local function signature_equal(a, b)
     return true
 end
 
-local function apply()
-    startup_log()
+-- Cached per-scan tables: each Enclave's sorted lock list (items an add-on
+-- removed in this Enclave plus every OTHER Enclave's lockable items), and
+-- the sorted creative unlock list (creative mode only). Both come from the
+-- scan result, not from the savegame.
+local function build_scan_cache(rt, encl)
+    local session_ids = encl.session_ids or {}
+    local by_session = encl.by_session or {}
+    if #session_ids == 0 then
+        for sid in pairs(by_session) do session_ids[#session_ids + 1] = sid end
+    end
+    local multi = #session_ids > 1
+    local lockable_cache = {}
+    local function lockable_of(other)
+        local cached = lockable_cache[other]
+        if cached then return cached end
+        local list = encl.lockable and encl.lockable[other]
+        if not list then
+            list = {}
+            local nl = encl.never_lock and encl.never_lock[other]
+            for _, g in ipairs((encl.content or {})[other] or {}) do
+                if not (nl and nl[g]) then
+                    list[#list + 1] = g
+                end
+            end
+        end
+        lockable_cache[other] = list
+        return list
+    end
+    local lock_lists = {}
+    local creative_lists = {}
+    for _, sid in ipairs(session_ids) do
+        local seen, list = {}, {}
+        local function add(g)
+            if not seen[g] then
+                seen[g] = true
+                list[#list + 1] = g
+            end
+        end
+        local removed = (encl.removed and encl.removed[sid]) or {}
+        for g in pairs(removed) do add(g) end
+        if multi then
+            for _, other in ipairs(session_ids) do
+                if other ~= sid then
+                    for _, g in ipairs(lockable_of(other)) do add(g) end
+                end
+            end
+        end
+        table.sort(list)
+        lock_lists[sid] = list
+
+        local cseen, clist = {}, {}
+        for _, g in ipairs((encl.content or {})[sid] or {}) do
+            if not cseen[g] then
+                cseen[g] = true
+                clist[#clist + 1] = g
+            end
+        end
+        table.sort(clist)
+        creative_lists[sid] = clist
+    end
+    return {
+        scan = rt.token,
+        rt = rt,
+        enclaves = encl,
+        lock_lists = lock_lists,
+        creative_lists = creative_lists,
+    }
+end
+
+local function ensure_scan_cache(rt, encl)
+    local cache = _G.SBR2_LOCK_CACHE
+    if cache and cache.rt == rt and cache.enclaves == encl and cache.scan == rt.token then
+        return cache
+    end
+    cache = build_scan_cache(rt, encl)
+    _G.SBR2_LOCK_CACHE = cache
+    return cache
+end
+
+local function tick()
+    local t0 = clock_seconds()
     local sid = session_guid()
+    startup_log()
     if not sid then return end
+
+    local now = now_seconds()
+    local session_changed = (_G.SBR2_SEEN_SESSION ~= sid)
+    local last_tier = _G.SBR2_LAST_TIER_AT
+    if not session_changed and now ~= nil and last_tier ~= nil
+            and (now - last_tier) < 2 then
+        return
+    end
+
     local rt = _G.SBR_RUNTIME_SCAN
     local encl = rt and rt.ready and rt.enclaves
     if not encl then
@@ -255,6 +379,9 @@ local function apply()
     end
     _G.SBR2_SCAN_WAIT_LOGGED = nil
 
+    _G.SBR2_SEEN_SESSION = sid
+    _G.SBR2_LAST_TIER_AT = now
+
     local sessions = encl.by_session or {}
     local cur = sessions[sid]
     if not cur then
@@ -264,6 +391,7 @@ local function apply()
         return
     end
 
+    local cache = ensure_scan_cache(rt, encl)
     local creative = creative_mode()
     local is_creative = (creative == true)
 
@@ -274,11 +402,10 @@ local function apply()
     -- full pass is the safety net; nothing read from the save is cached for
     -- an unlock decision.
     local sig = build_signature(encl, sid, is_creative)
-    local now = now_seconds()
     local last_full = _G.SBR2_LAST_FULL_AT
     local due = (last_full == nil) or (now == nil)
         or ((now - last_full) >= 30)
-    if not due and signature_equal(sig, _G.SBR2_LAST) then
+    if not session_changed and not due and signature_equal(sig, _G.SBR2_LAST) then
         return
     end
     _G.SBR2_LAST = sig
@@ -307,7 +434,7 @@ local function apply()
         return value
     end
     if is_creative then
-        for _, g in ipairs(encl.content[sid] or {}) do add_unlock(g) end
+        for _, g in ipairs(cache.creative_lists[sid] or {}) do add_unlock(g) end
     else
         for _, g in ipairs(encl.always[sid] or {}) do add_unlock(g) end
         for _, g in ipairs(encl.forced[sid] or {}) do add_unlock(g) end
@@ -360,39 +487,15 @@ local function apply()
     table.sort(net_items)
 
     -- ---- lock set: items an add-on removed in this Enclave, plus every
-    -- OTHER Enclave's lockable items ---------------------------------
+    -- OTHER Enclave's lockable items (cached sorted list for this scan) --
     local lock_set = {}
     local lock_owner = {}
-    local removed = (encl.removed and encl.removed[sid]) or {}
-    for g in pairs(removed) do
+    for _, g in ipairs(cache.lock_lists[sid] or {}) do
         if not unlock_seen[g] and not lock_owner[g] then
-            lock_owner[g] = sid
+            lock_owner[g] = true
             lock_set[#lock_set + 1] = g
         end
     end
-    if multi then
-        for _, other in ipairs(session_ids) do
-            if other ~= sid then
-                local list = encl.lockable and encl.lockable[other]
-                if not list then
-                    list = {}
-                    local nl = encl.never_lock and encl.never_lock[other]
-                    for _, g in ipairs((encl.content or {})[other] or {}) do
-                        if not (nl and nl[g]) then
-                            list[#list + 1] = g
-                        end
-                    end
-                end
-                for _, g in ipairs(list) do
-                    if not unlock_seen[g] and not lock_owner[g] then
-                        lock_owner[g] = other
-                        lock_set[#lock_set + 1] = g
-                    end
-                end
-            end
-        end
-    end
-    table.sort(lock_set)
 
     -- Mods' own triggers register themselves (AutoRegisterTrigger); SBR does
     -- not register them and never calls RegisterTriggerForCurrentParticipant.
@@ -434,20 +537,32 @@ local function apply()
     end
 
     if unlocked_count > 0 or locked_count > 0 then
+        local ms_text = ""
+        if t0 ~= nil then
+            local t1 = clock_seconds()
+            if t1 ~= nil then
+                local ms = (t1 - t0) * 1000
+                if ms < 0 then ms = 0 end
+                ms_text = " | ms=" .. string.format("%.0f", ms)
+            end
+        end
         log_write(log_stamp() .. " | " .. IDENT .. " | apply"
             .. " | session=" .. tostring(sid)
             .. " | name=" .. log_clean(cur.name or (encl.names or {})[sid] or "")
             .. " | mode=" .. (creative == nil and "unknown" or (is_creative and "creative" or "normal"))
             .. " | unlocked=" .. tostring(unlocked_count)
             .. " | locked=" .. tostring(locked_count)
-            .. " | participant=" .. participant_key())
+            .. " | participant=" .. participant_key()
+            .. ms_text)
     end
 end
 
-local ok_apply, err_apply = xpcall(apply, function(err)
+core = { tick = tick, log_error = log_error }
+_G[CORE_KEY] = core
+
+local ok_apply, err_apply = xpcall(core.tick, function(err)
     return tostring(err) .. "\n" .. (debug and debug.traceback and debug.traceback() or "")
 end)
 if not ok_apply then
-    log_write(log_stamp() .. " | " .. IDENT .. " | error | "
-        .. tostring(err_apply):gsub("[\r\n]+", "\\n"):sub(1, 300))
+    core.log_error(err_apply)
 end

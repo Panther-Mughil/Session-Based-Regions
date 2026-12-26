@@ -17,7 +17,7 @@
                         <Values>
                             <Condition />
                             <ConditionTimer>
-                                <TimeLimit>2000</TimeLimit>
+                                <TimeLimit>500</TimeLimit>
                             </ConditionTimer>
                         </Values>
                     </TriggerCondition>
@@ -43,7 +43,7 @@
                                     <Values>
                                         <Condition />
                                         <ConditionTimer>
-                                            <TimeLimit>2000</TimeLimit>
+                                            <TimeLimit>500</TimeLimit>
                                         </ConditionTimer>
                                     </Values>
                                 </TriggerCondition>
@@ -62,7 +62,8 @@
          in SBR 1.0.3; its script sbr_features.lua is archived. The GUID is
          never reused. -->
     <!-- SBR scanner module: same Trigger shape as Run Session Based Regions
-         (2001229992), 2 s ConditionTimer, auto-registered, running the
+         (2001229992), 2 s ConditionTimer (the sbr.lua trigger is 500 ms),
+         auto-registered, running the
          scanner module data/script/scanner.lua. GUID 2001229994 is the first
          free slot in SBR's reserved block 2001229994-2001229999. -->
     <ModOp Type="addNextSibling" GUID="130248">

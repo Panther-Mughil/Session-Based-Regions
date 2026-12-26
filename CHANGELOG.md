@@ -32,8 +32,14 @@ All notable changes to this project are listed here. The format follows [Keep a 
 - Add-ons: the old form `data/sbr/addons/<enclave_mod_id>.json` and the new form `data/sbr/addons.json` with `"enclaves": { "<enclave_mod_id>": { ... } }`. A section has `add`, `change` and `remove`; one add-on item may be listed for several Enclaves; two add-ons changing one item resolve by `ModID` order (first wins, the other logged); a section for an absent Enclave is ignored; a bad section or entry never stops the others.
 - Scanner retries: a failed scan or missing `mod-loader.log` retries up to 5 tries, then writes one clear `enclave_scan_skip reason=no_mod_loader_log ...` line. The log folder is probed once per game start. No in-game message is shown.
 
+### Fixed
+
+- The Region card ghost slots Harbour Slot (Ghost) Colony01 (101629) and Airship Platform Slot (Ghost) (2632) now carry `AssociatedRegions` with Mod1, so the see-through trading post preview draws near an unclaimed island in Marudia and Zinjira. Harbour Slot (Ghost) Colony01 keeps the global Building default (`Meta;Moderate;Colony01;Arctic`) and appends Mod1, following Harbour Slot (Ghost) Africa (114758); Airship Platform Slot (Ghost) keeps `Colony01` and appends `;Mod1`.
+
 ### Changed
 
+- The `sbr.lua` trigger Run Session Based Regions (2001229992) now uses a 500 ms timer and reset timer; the scanner trigger Run SBR scanner (2001229994) stays at 2000 ms. A tick reads the session first: an unchanged session inside the 2 s window returns at once, while a changed session applies in that same tick. Tier, flag and creative checks run at most every 2 s, the full safety pass stays at least every 30 s, all functions are built once into `_G` under `SBR2_CORE_1.0.3`, each Enclave's sorted lock list is built once per scan and reused (creative unlock list cached too; no other unlock list cached), nothing read from the savegame is cached for an unlock decision, and the `apply` log line carries `| ms=<n>` from a protected `os.clock`.
+- The Clove Monsoon enclave file adds Zinjira Clay Pit (2001203380) to `start`, so it unlocks in Zinjira and locks in Marudia.
 - `scanner.lua` scans once per game start and reads only Enclave files and add-on files (format 2). It reads `modinfo.json` only for a mod that has an Enclave or add-on file, never base-game data or other mod files, and no asset XML. It refuses any GUID below 1,000,000,000, except a shared submod good in `tier_good`.
 - `keep_visible` and `tier_good` are per Enclave. `tier_good` entries may share a GUID across Enclaves and add-ons, but a `tier_good` entry is refused when another Enclave lists that GUID as a lockable item; `keep_visible` still claims its GUID. An add-on tab may stand in `tabs` and in an unlock list, as in an Enclave file.
 - A `population` row of an add-on may use a tier declared in the add-on or a tier of the target Enclave.
