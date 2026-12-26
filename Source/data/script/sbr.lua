@@ -32,6 +32,12 @@ local function log_stamp()
     return "0000-00-00 00:00:00"
 end
 
+local function now_seconds()
+    local ok, t = pcall(function() return os.time() end)
+    if ok and type(t) == "number" then return t end
+    return nil
+end
+
 local function participant_id()
     local ok, id = pcall(function()
         if ts.Participants and ts.Participants.GetGetCurrentParticipantID then
@@ -200,6 +206,45 @@ local function register_triggers(sid, progression_items)
     end
 end
 
+local function build_signature(encl, sid, is_creative)
+    local sig = { sid = sid, creative = is_creative, levels = {}, flags = {} }
+    local cur = (encl.by_session or {})[sid] or {}
+    local tiers = cur.tiers or {}
+    for _, g in pairs(tiers) do
+        local level = tonumber(g)
+        if level and sig.levels[level] == nil then
+            local value = max_ever_count(level)
+            if value == nil then value = false end
+            sig.levels[level] = value
+        end
+    end
+    local flag_rows = (encl.flags and encl.flags[sid]) or {}
+    for _, row in ipairs(flag_rows) do
+        if sig.flags[row.flag] == nil then
+            sig.flags[row.flag] = (read_unlocked(row.flag) == true)
+        end
+    end
+    return sig
+end
+
+local function signature_equal(a, b)
+    if not a or not b then return false end
+    if a.sid ~= b.sid or a.creative ~= b.creative then return false end
+    for k, v in pairs(a.levels) do
+        if b.levels[k] ~= v then return false end
+    end
+    for k in pairs(b.levels) do
+        if a.levels[k] == nil then return false end
+    end
+    for k, v in pairs(a.flags) do
+        if b.flags[k] ~= v then return false end
+    end
+    for k in pairs(b.flags) do
+        if a.flags[k] == nil then return false end
+    end
+    return true
+end
+
 local function apply()
     startup_log()
     local sid = session_guid()
@@ -219,13 +264,35 @@ local function apply()
     local cur = sessions[sid]
     if not cur then
         -- Outside every Enclave (vanilla region, world map): write nothing.
+        -- Forget the last pass so returning to any Enclave is a full pass.
+        _G.SBR2_LAST = nil
         return
     end
 
-    local session_ids = encl.session_ids or {}
-    local multi = #session_ids > 1
     local creative = creative_mode()
     local is_creative = (creative == true)
+
+    -- Light tick: compare the session, creative mode, each tier's highest
+    -- count and each author flag with the last pass. Stop when all equal,
+    -- except for a full pass at least every 30 s. There is no proven signal
+    -- that another save was loaded in the same game process, so the regular
+    -- full pass is the safety net; nothing read from the save is cached for
+    -- an unlock decision.
+    local sig = build_signature(encl, sid, is_creative)
+    local now = now_seconds()
+    local forced = _G.SBR2_FORCE_FULL
+    _G.SBR2_FORCE_FULL = nil
+    local last_full = _G.SBR2_LAST_FULL_AT
+    local due = (forced == true) or (last_full == nil) or (now == nil)
+        or ((now - last_full) >= 30)
+    if not due and signature_equal(sig, _G.SBR2_LAST) then
+        return
+    end
+    _G.SBR2_LAST = sig
+    _G.SBR2_LAST_FULL_AT = now
+
+    local session_ids = encl.session_ids or {}
+    local multi = #session_ids > 1
 
     -- ---- wanted-unlocked set for the current Enclave ---------------
     local unlock_set = {}
@@ -236,6 +303,7 @@ local function apply()
         unlock_set[#unlock_set + 1] = g
     end
     local level_cache = {}
+    for level, value in pairs(sig.levels) do level_cache[level] = value end
     local function cached_level(level)
         local value = level_cache[level]
         if value == nil then
@@ -261,7 +329,7 @@ local function apply()
         local flag_rows = (encl.flags and encl.flags[sid]) or {}
         for i = 1, #flag_rows do
             local row = flag_rows[i]
-            if read_unlocked(row.flag) == true then
+            if sig.flags[row.flag] == true then
                 for _, g in ipairs(row.guids or {}) do add_unlock(g) end
             end
         end
@@ -373,6 +441,20 @@ local function apply()
             .. " | locked=" .. tostring(locked_count)
             .. " | participant=" .. participant_key())
     end
+end
+
+-- A full pass at once on entering a session. The timer also catches a
+-- session change, but the native event makes the entry pass immediate.
+if not _G.SBR2_EVENT_HOOKED then
+    _G.SBR2_EVENT_HOOKED = true
+    pcall(function()
+        if event and event.OnSessionEnter then
+            local cb = function()
+                pcall(function() _G.SBR2_FORCE_FULL = true end)
+            end
+            event.OnSessionEnter[#event.OnSessionEnter + 1] = cb
+        end
+    end)
 end
 
 local ok_apply, err_apply = xpcall(apply, function(err)
