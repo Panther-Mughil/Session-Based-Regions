@@ -50,7 +50,9 @@ Inside an Enclave, its file sets when each of the nine buildable items opens: fr
 
 ## Goods filter
 
-SBR adds its own **Filter by Good Type - Mod1** and a complete copy of the product lists behind it. New World-only products are left out and shared goods are included, so the Mod1 trading posts use the Mod1 list.
+SBR adds its own **Filter by Good Type - Mod1** with six main lists. They match the New World originals, point at the vanilla small lists and include the New World goods, so the Mod1 trading posts use the Mod1 list.
+
+An Enclave makes the product lists for its own people and its own goods, then adds the goods to SBR's six main lists (2001228058-2001228063).
 
 ## Specialist lists
 
