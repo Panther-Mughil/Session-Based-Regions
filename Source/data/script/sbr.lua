@@ -182,22 +182,17 @@ local function max_ever_count(level)
     return nil
 end
 
--- Register the Enclave's own population unlock triggers once per process,
--- so an item also opens the moment its count is reached while inside.
+-- Register the Enclave's own population unlock triggers for the current
+-- participant. This is done on every full pass and never cached in _G: the
+-- participant and the save can change inside one game process.
 local function register_triggers(sid, progression_items)
     if type(progression_items) ~= "table" or #progression_items == 0 then return end
-    local reg = _G.SBR2_REGISTERED
-    if not reg then reg = {} _G.SBR2_REGISTERED = reg end
     local triggers = {}
     for i = 1, #progression_items do
         local g = progression_items[i]
-        local key = tostring(sid) .. ":" .. tostring(g)
-        if not reg[key] then
-            reg[key] = true
-            local qok, t = pcall(ts.ToolOneDataHelper.GetUnlockTriggerForAsset, g)
-            if qok and t and tonumber(t) and tonumber(t) ~= 0 then
-                triggers[tonumber(t)] = true
-            end
+        local qok, t = pcall(ts.ToolOneDataHelper.GetUnlockTriggerForAsset, g)
+        if qok and t and tonumber(t) and tonumber(t) ~= 0 then
+            triggers[tonumber(t)] = true
         end
     end
     for t in pairs(triggers) do
