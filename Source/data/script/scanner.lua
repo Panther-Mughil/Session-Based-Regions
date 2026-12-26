@@ -1654,11 +1654,42 @@ local ok_scan, err_scan = xpcall(function()
             addon_owner[g] = addon_id
         end
     end
+    local function can_claim_addon_tab(addon_id, target_id, g, tab_claims)
+        if tab_claims[g] then return false, "duplicate_guid" end
+        local bo = base_owner[g]
+        if bo and bo ~= target_id then
+            return false, "other_enclave_item:" .. tostring(bo)
+        end
+        local ao = addon_owner[g]
+        if ao and ao ~= addon_id then
+            return false, "other_addon_item:" .. tostring(ao)
+        end
+        return true, nil
+    end
 
     for _, rec in ipairs(accepted) do
         local target_id = rec.mod_id
         local merged = merged_by_mod[target_id]
+        -- Tabs are claimed apart from unlock lists: as in the Enclave file a
+        -- tab may stand once in tabs and once in an unlock list.
         local own_claims = claimed_set(rec)
+        local tab_claims = {}
+        for _, g in ipairs(rec.tabs) do
+            tab_claims[g] = true
+            own_claims[g] = nil
+        end
+        for _, field in ipairs({ "start", "entry", "tier_good", "own_trigger",
+                "keep_visible" }) do
+            for _, g in ipairs(rec[field]) do own_claims[g] = true end
+        end
+        for _, row in ipairs(rec.population) do
+            for _, g in ipairs(row.guids) do own_claims[g] = true end
+        end
+        for _, row in ipairs(rec.flags or {}) do
+            own_claims[row.flag] = true
+            for _, g in ipairs(row.guids) do own_claims[g] = true end
+        end
+        for _, g in pairs(rec.tiers) do own_claims[tonumber(g)] = true end
         local protected = {}
         for _, g in ipairs(rec.protected or {}) do protected[g] = true end
         local changed_by = {}
@@ -1698,6 +1729,18 @@ local ok_scan, err_scan = xpcall(function()
                     if field == "tier_good" then
                         -- never locked, so it claims nothing between add-ons
                         merged.tier_good[#merged.tier_good + 1] = g
+                    elseif field == "tabs" then
+                        local ok, why = can_claim_addon_tab(addon_id, target_id,
+                            g, tab_claims)
+                        if ok then
+                            merged.tabs[#merged.tabs + 1] = g
+                            tab_claims[g] = true
+                            if base_owner[g] == nil and addon_owner[g] == nil then
+                                addon_owner[g] = addon_id
+                            end
+                        else
+                            log_addon_refuse(arec, target_id, why, field, g)
+                        end
                     else
                         local ok, why = can_claim_addon(addon_id, target_id, g, own_claims)
                         if ok then
