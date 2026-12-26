@@ -1,7 +1,14 @@
 -- SBR 1.0.3 runtime scanner. Runs as its own chunk (trigger "Run SBR scanner",
 -- Session Based Regions 2001229994) beside sbr.lua. Scripts run through
 -- ActionExecuteScript share one _G, but not locals, so the helpers this
--- chunk calls live here.
+-- chunk calls live here. It scans once per game start: after the first
+-- attempt (success or failure) every later timer tick returns here before
+-- touching any file.
+
+if _G.SBR_SCAN3_DONE or _G.SBR_SCAN3_ATTEMPTED then
+    return
+end
+_G.SBR_SCAN3_ATTEMPTED = true
 --
 -- One job only: read every loaded mod's data/sbr/enclave.json (format 2) and
 -- data/sbr/addons/<enclave_mod_id>.json from the roots named in
@@ -113,6 +120,7 @@ local function find_mod_loader_log(physical)
     if userprofile then
         local base = userprofile:gsub("[/\\]+$", "")
         candidates[#candidates + 1] = base .. "/Documents/Anno 1800/log/mod-loader.log"
+        candidates[#candidates + 1] = base .. "/Documents/Anno 1800/logs/mod-loader.log"
         candidates[#candidates + 1] = base .. "/OneDrive/Documents/Anno 1800/log/mod-loader.log"
     end
     local onedrive = getenv("OneDrive")
@@ -121,7 +129,14 @@ local function find_mod_loader_log(physical)
         candidates[#candidates + 1] = base .. "/Documents/Anno 1800/log/mod-loader.log"
     end
     candidates[#candidates + 1] = "C:\\users\\steamuser/Documents/Anno 1800/log/mod-loader.log"
+    candidates[#candidates + 1] = "C:\\users\\steamuser/Documents/Anno 1800/logs/mod-loader.log"
     candidates[#candidates + 1] = "C:\\Users\\Public/Documents/Anno 1800/log/mod-loader.log"
+    -- Field evidence for the loader's <install>/logs folder (the game's
+    -- logs directory exists beside the install); relative to the game's
+    -- working directory (Bin/Win64, so two levels up is the install root).
+    candidates[#candidates + 1] = "logs/mod-loader.log"
+    candidates[#candidates + 1] = "../logs/mod-loader.log"
+    candidates[#candidates + 1] = "../../logs/mod-loader.log"
     local tried = {}
     for _, path in ipairs(candidates) do
         tried[#tried + 1] = path
@@ -137,11 +152,8 @@ local function find_mod_loader_log(physical)
     return nil, tried
 end
 
-if _G.SBR_SCAN3_DONE and _G.SBR_RUNTIME_SCAN and _G.SBR_RUNTIME_SCAN.ready then
-    return
-end
-
 local scan3_published = false
+local scan3_skipped = false
 local ok_scan, err_scan = xpcall(function()
     local function slash(p) return (p:gsub("\\", "/")) end
     local function collapse(p)
@@ -286,7 +298,9 @@ local ok_scan, err_scan = xpcall(function()
     local loader_path, loader_tried = find_mod_loader_log(physical)
     local loader_text = loader_path and open_read(loader_path) or nil
     if not loader_text then
-        scan_log("enclave_scan_skip", "reason=no_mod_loader_log tried="
+        scan3_skipped = true
+        scan_log("enclave_scan_skip", "reason=no_mod_loader_log message="
+            .. "SBR could not find mod-loader.log, so no Enclave files were read; tried="
             .. table.concat(loader_tried or {}, " ; "))
         return
     end
@@ -390,18 +404,41 @@ local ok_scan, err_scan = xpcall(function()
         end
         return false
     end
-    local mods_list, mods_by_id = {}, {}
-    for _, root in ipairs(roots) do
+    -- Look for an Enclave or add-on file FIRST; read modinfo only for a root
+    -- where one exists. Base-game data and other mod files are never read.
+    local all_roots = {}
+    for i = 1, #roots do
+        all_roots[#all_roots + 1] = slash(roots[i]):gsub("/+$", "")
+    end
+    local modinfo_cache = {}
+    local function mod_record_for(root)
+        local cached = modinfo_cache[root]
+        if cached then return cached end
         local mid, ver = read_mod_id(root)
-        if mid then
-            local existing = mods_by_id[mid]
-            local rec = { path = root, root = root, mod_id = mid, version = ver }
-            if not existing then
-                mods_by_id[mid] = rec
-                mods_list[#mods_list + 1] = rec
-            elseif version_gt(ver, existing.version) then
-                mods_by_id[mid] = rec
-                for i = 1, #mods_list do if mods_list[i].mod_id == mid then mods_list[i] = rec end end
+        local rec = { path = root, root = root, mod_id = mid, version = ver }
+        modinfo_cache[root] = rec
+        return rec
+    end
+    local mods_list, mods_by_id = {}, {}
+    for _, root in ipairs(all_roots) do
+        local et = open_read(root .. "/data/sbr/enclave.json")
+        local at = open_read(root .. "/data/sbr/addons.json")
+        if et ~= nil or at ~= nil then
+            local base = mod_record_for(root)
+            local mid, ver = base.mod_id, base.version
+            if mid then
+                local existing = mods_by_id[mid]
+                local rec = {
+                    path = root, root = root, mod_id = mid, version = ver,
+                    enclave_text = et, addons_text = at,
+                }
+                if not existing then
+                    mods_by_id[mid] = rec
+                    mods_list[#mods_list + 1] = rec
+                elseif version_gt(ver, existing.version) then
+                    mods_by_id[mid] = rec
+                    for i = 1, #mods_list do if mods_list[i].mod_id == mid then mods_list[i] = rec end end
+                end
             end
         end
     end
@@ -904,7 +941,7 @@ local ok_scan, err_scan = xpcall(function()
     local loaded_count = 0
     for _, mod in ipairs(mods_list) do
         local path = slash(mod.path) .. "/data/sbr/enclave.json"
-        local text = open_read(path)
+        local text = mod.enclave_text
         if text then
             loaded_count = loaded_count + 1
             local doc, rerr
@@ -1032,11 +1069,12 @@ local ok_scan, err_scan = xpcall(function()
         end
         local own_claims = claimed_set(rec)
         local addons = {}
-        for _, mod in ipairs(mods_list) do
-            if mod.mod_id ~= rec.mod_id then
-                local apath = slash(mod.path) .. "/data/sbr/addons/" .. rec.mod_id .. ".json"
-                local atext = open_read(apath)
-                if atext then
+        for _, root in ipairs(all_roots) do
+            local apath = root .. "/data/sbr/addons/" .. rec.mod_id .. ".json"
+            local atext = open_read(apath)
+            if atext ~= nil then
+                local mod = mod_record_for(root)
+                if mod.mod_id ~= rec.mod_id then
                     loaded_count = loaded_count + 1
                     local adoc, aerr
                     if #atext > ENCLAVE_MAX_BYTES then aerr = "too_large"
@@ -1258,7 +1296,12 @@ end)
 
 if ok_scan and scan3_published then
     _G.SBR_SCAN3_DONE = true
+    _G.SBR_SCAN3_ATTEMPTED = true
+elseif ok_scan and scan3_skipped then
+    _G.SBR_SCAN3_DONE = nil
+    _G.SBR_SCAN3_ATTEMPTED = true
 else
     _G.SBR_SCAN3_DONE = nil
+    _G.SBR_SCAN3_ATTEMPTED = true
     scan_log("scan2_error", "err=" .. tostring(err_scan):gsub("[\r\n]+", "\\n"))
 end

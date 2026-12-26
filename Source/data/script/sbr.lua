@@ -62,36 +62,41 @@ local function participant_key()
     return "?"
 end
 
-local LOG_STATE = { dir = "logs", alt = nil, no_write = false }
-do
-    local function try_dir(dir)
-        local ok, f = pcall(function() return io.open(dir .. "/SBR2_probe.tmp", "a") end)
-        if ok and f then
-            pcall(function() f:close() end)
-            pcall(function() os.remove(dir .. "/SBR2_probe.tmp") end)
-            return true
+-- The log folder is probed once per game start; the result is kept in _G.
+local LOG_STATE = _G.SBR2_LOG_STATE
+if not LOG_STATE then
+    LOG_STATE = { dir = "logs", alt = nil, no_write = false }
+    do
+        local function try_dir(dir)
+            local ok, f = pcall(function() return io.open(dir .. "/SBR2_probe.tmp", "a") end)
+            if ok and f then
+                pcall(function() f:close() end)
+                pcall(function() os.remove(dir .. "/SBR2_probe.tmp") end)
+                return true
+            end
+            return false
         end
-        return false
+        local home = nil
+        local okh, hv = pcall(function() return os.getenv("USERPROFILE") end)
+        if okh and type(hv) == "string" and hv ~= "" then home = hv end
+        if not home then
+            local okh2, hv2 = pcall(function() return os.getenv("HOME") end)
+            if okh2 and type(hv2) == "string" and hv2 ~= "" then home = hv2 end
+        end
+        local alt_root = nil
+        if home then alt_root = home .. "/Documents/Anno 1800/logs" end
+        if try_dir("logs") then
+            LOG_STATE.dir = "logs"
+            LOG_STATE.alt = alt_root
+        elseif alt_root and try_dir(alt_root) then
+            LOG_STATE.dir = alt_root
+            LOG_STATE.alt = "logs"
+        else
+            LOG_STATE.no_write = true
+            LOG_STATE.alt = alt_root
+        end
     end
-    local home = nil
-    local okh, hv = pcall(function() return os.getenv("USERPROFILE") end)
-    if okh and type(hv) == "string" and hv ~= "" then home = hv end
-    if not home then
-        local okh2, hv2 = pcall(function() return os.getenv("HOME") end)
-        if okh2 and type(hv2) == "string" and hv2 ~= "" then home = hv2 end
-    end
-    local alt_root = nil
-    if home then alt_root = home .. "/Documents/Anno 1800/logs" end
-    if try_dir("logs") then
-        LOG_STATE.dir = "logs"
-        LOG_STATE.alt = alt_root
-    elseif alt_root and try_dir(alt_root) then
-        LOG_STATE.dir = alt_root
-        LOG_STATE.alt = "logs"
-    else
-        LOG_STATE.no_write = true
-        LOG_STATE.alt = alt_root
-    end
+    _G.SBR2_LOG_STATE = LOG_STATE
 end
 
 local LOGFILE = LOG_STATE.dir .. "/SBR2_log.txt"
