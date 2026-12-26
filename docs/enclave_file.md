@@ -198,7 +198,7 @@ In game:
 
 ### `tier_good`
 
-Items that SBR never unlocks in a normal game. The game or your mod opens them, for example goods that follow a population tier. SBR never locks an item listed in `tier_good`, so it stays as the game leaves it while you are inside any Enclave. `tier_good` does not claim a GUID between Enclaves or add-ons; the same shared good may appear in several.
+Items that SBR never unlocks in a normal game. The game or your mod opens them, for example goods that follow a population tier. SBR never locks an item listed in `tier_good`, so it stays as the game leaves it while you are inside any Enclave. Several Enclaves and add-ons may share the same `tier_good` GUID. A `tier_good` entry is refused if another Enclave lists that GUID as a lockable item (`tabs`, `start`, `entry`, `population`, `flags` or `own_trigger`); `keep_visible` and a tier GUID also count as claims. Only tier_good-to-tier_good sharing is free.
 
 ```json
 "tier_good": [1999000040]
@@ -390,7 +390,7 @@ Rules:
 - Every GUID must be defined in the add-on mod's own assets, written as a full `<Asset>`. SBR reads no XML at runtime, so check this yourself.
 - An add-on file has no `name`, `session`, `host` or `network`; those fields are ignored with an `unknown_field` warning.
 - `change` moves an item that is already in the Enclave (or was added by an earlier add-on) to the new rule. `remove` hides an item while the add-on is installed; uninstalling the add-on brings it back. SBR never deletes an asset.
-- `add.tabs` may also list the same GUID in an unlock list, as in an Enclave file. `tier_good` never claims a GUID between Enclaves or add-ons.
+- `add.tabs` may also list the same GUID in an unlock list, as in an Enclave file. `add.tier_good` may share a GUID with other `tier_good` entries, including the target's or another Enclave's, but a `tier_good` entry is refused if the GUID is a lockable claim of the target or another Enclave or add-on.
 - A `population` row may use a tier declared in the add-on's own `add.tiers` or a tier of the target Enclave.
 - A tier name the Enclave already uses is refused (`tier_conflict`). A GUID the Enclave or another add-on already claims is refused for that entry (`duplicate_guid`, `other_enclave_item`, `other_addon_item`); the rest of the section still loads. An add-on may not claim another Enclave's own item for a different Enclave.
 - One add-on item may be listed for several Enclaves: the same add-on may add the same GUID to more than one target section. It opens in each Enclave when that Enclave's rule is met and is locked while you are inside an Enclave that does not open it.
@@ -429,7 +429,7 @@ The old form uses the same section at `data/sbr/addons/your_mod_id.json`, either
 - **GUID range:** 1,000,000,000 or higher (7 to 10 digits). A GUID below 1,000,000,000 is refused with `base_game_guid`; the one exception is a shared submod good in `tier_good`. Any other badly formed GUID is `bad_guid`.
 - **Reserved ranges:** 2001228000 to 2001228499 and 2001229950 to 2001229999 are refused.
 - **Base game and typos:** the runtime only checks the number. SBR does not read asset XML, so check yourself that every GUID is defined in your mod, has the right template, and is not a good in a menu list. See [What SBR never locks](#what-sbr-never-locks).
-- **Duplicates in one file:** a GUID can be in one unlock list, `flags` row or `keep_visible`, once; within `tiers` each GUID can appear once; `protected` does not count as a claim. `tabs` is counted separately. A repeated GUID refuses the whole file with `duplicate_guid:G`.
+- **Duplicates in one file:** a GUID can be in one unlock list, `flags` row or `keep_visible`, once; within `tiers` each GUID can appear once; `protected` does not count as a claim. `tabs` is counted separately. A repeated GUID refuses the whole file with `duplicate_guid:G`. Across files, `tier_good` entries may share a GUID with each other; a `tier_good` entry is refused when another Enclave claims that GUID outside `tier_good`.
 - **Two mods on one session:** the mod whose `ModID` sorts first keeps the session; the other file is refused and logged (`duplicate_session session=... with=<winner>`).
 - **Two mods claiming one GUID:** the mod whose `ModID` sorts first keeps the GUID; the other entry is refused and logged (`entry_refused:duplicate_guid:...`), and the rest of its file still loads. A refused tier also drops that tier's population rows, and its network rules stay closed.
 - **The same mod twice:** the highest version is read.

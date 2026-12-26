@@ -35,7 +35,7 @@ All notable changes to this project are listed here. The format follows [Keep a 
 ### Changed
 
 - `scanner.lua` scans once per game start and reads only Enclave files and add-on files (format 2). It reads `modinfo.json` only for a mod that has an Enclave or add-on file, never base-game data or other mod files, and no asset XML. It refuses any GUID below 1,000,000,000, except a shared submod good in `tier_good`.
-- `keep_visible` and `tier_good` are per Enclave. `tier_good` never claims a GUID between Enclaves or add-ons; `keep_visible` still claims its GUID. An add-on tab may stand in `tabs` and in an unlock list, as in an Enclave file.
+- `keep_visible` and `tier_good` are per Enclave. `tier_good` entries may share a GUID across Enclaves and add-ons, but a `tier_good` entry is refused when another Enclave lists that GUID as a lockable item; `keep_visible` still claims its GUID. An add-on tab may stand in `tabs` and in an unlock list, as in an Enclave file.
 - A `population` row of an add-on may use a tier declared in the add-on or a tier of the target Enclave.
 - `sbr.lua` locks only the other Enclaves' items and unlocks the current Enclave's earned items. It does nothing in a vanilla region or on the world map. It reads no save-ID, earned cache or trigger registration cache; the light tick compares the session, creative mode, every Enclave's tier peaks and every author flag, and a full pass runs at least every 30 s.
 - `sbr.lua` no longer registers or runs triggers; mod triggers auto-register themselves. The `OnSessionEnter` hook is removed.

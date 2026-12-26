@@ -16,7 +16,7 @@ SBR scans once per game start and reads only each active mod's Enclave file and 
 - When only one Enclave is installed, there is nothing to lock from another Enclave.
 - SBR stores no state file. On each pass it works out an Enclave's open items from its `start`, `entry` and `population` rows (using the save's highest-ever counts), the author's own FeatureUnlock flags in `flags` rows, and creative mode.
 - In creative mode every item the Enclave lists is open.
-- Items listed in `tier_good` are never locked. Goods, goods lists, fertilities and population assets belong there.
+- Items listed in `tier_good` are never locked. Goods, goods lists, fertilities and population assets belong there. Enclaves and add-ons may share a `tier_good` GUID, but a `tier_good` entry is refused when another Enclave lists that GUID as a lockable item.
 
 Mod makers: see [The Enclave file](enclave_file.md).
 
