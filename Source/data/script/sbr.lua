@@ -195,20 +195,28 @@ end
 
 local function build_signature(encl, sid, is_creative)
     local sig = { sid = sid, creative = is_creative, levels = {}, flags = {} }
-    local cur = (encl.by_session or {})[sid] or {}
-    local tiers = cur.tiers or {}
-    for _, g in pairs(tiers) do
-        local level = tonumber(g)
-        if level and sig.levels[level] == nil then
-            local value = max_ever_count(level)
-            if value == nil then value = false end
-            sig.levels[level] = value
-        end
+    local by_session = encl.by_session or {}
+    local sids = encl.session_ids or {}
+    if #sids == 0 then
+        for other_sid in pairs(by_session) do sids[#sids + 1] = other_sid end
     end
-    local flag_rows = (encl.flags and encl.flags[sid]) or {}
-    for _, row in ipairs(flag_rows) do
-        if sig.flags[row.flag] == nil then
-            sig.flags[row.flag] = (read_unlocked(row.flag) == true)
+    -- Every Enclave's tiers and flags are in the comparison, not only the
+    -- current one: an item another Enclave just earned is locked at once here.
+    for _, other_sid in ipairs(sids) do
+        local other = by_session[other_sid] or {}
+        for _, g in pairs(other.tiers or {}) do
+            local level = tonumber(g)
+            if level and sig.levels[level] == nil then
+                local value = max_ever_count(level)
+                if value == nil then value = false end
+                sig.levels[level] = value
+            end
+        end
+        local flag_rows = (encl.flags and encl.flags[other_sid]) or {}
+        for _, row in ipairs(flag_rows) do
+            if sig.flags[row.flag] == nil then
+                sig.flags[row.flag] = (read_unlocked(row.flag) == true)
+            end
         end
     end
     return sig
