@@ -23,6 +23,7 @@ All notable changes to this project are listed here. The format follows [Keep a 
 - Twelve shared Mod1 streets owned by SBR: nine buildable (SBR Dirt Road, SBR Brick Road, SBR Quay, SBR Rails, SBR Canal, SBR Snow Street, SBR Enbesa Dirt Road, SBR Enbesa Brick Road, SBR Enbesa Quay) and three quay streets laid by a road on water.
 - A Mod1 goods filter with a complete copy of its product lists.
 - Ten Mod1 specialist target pools joined to the game's own target lists.
+- Four Mod1-only animal sets copied from the base game: seagull, small fish, blue whale and orca.
 
 ### Changed
 
