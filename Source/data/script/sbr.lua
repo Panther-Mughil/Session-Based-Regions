@@ -4,33 +4,24 @@
 -- One job: when the active session is a registered Enclave, show that
 -- Enclave's earned items and lock the items of the OTHER Enclaves. Earned
 -- items are its start and entry lists, every population row whose population
--- level has ever reached the row's count (the save's max-ever count), plus
--- anything already recorded as earned for that Enclave, and in creative mode
--- everything the Enclave lists. The six shared Network items (brief 18) follow
--- the Enclave's network rows: start opens on entry, a tier and count opens at
--- that max-ever population, never stays closed (creative opens all but never).
+-- level has ever reached the row's count (the save's max-ever count), and
+-- every item of a flags row whose author FeatureUnlock flag is open in the
+-- savegame; in creative mode everything the Enclave lists. The nine shared
+-- Network items follow the Enclave's network rows: start opens on entry, a
+-- tier and count opens at that max-ever population, never stays closed
+-- (creative opens all but never).
 --
 -- No writes:
 --   * outside every Enclave (vanilla regions and the world map);
 --   * when the same Enclave is revisited and every item already reads right;
---   * when only one Enclave is installed (nothing of another Enclave to lock);
---   * the earned-record write only happens when a foreign unlocked item is
---     locked, so a revisit that locks nothing writes no state file either.
+--   * when only one Enclave is installed (nothing of another Enclave to lock).
 --
 -- Every unlock and relock is read-before-write (ts.Unlock.GetIsUnlocked):
 -- an item already in the wanted state causes no write. Lock calls stay in
 -- Lua. There is no host hide set, no host restore, no ledger and no
--- base-game scan in 1.0.3. Files use the SBR2_ prefix.
-
--- Per-save ID flags (kept from 1.0.2; SBR's reserved numbers are never
--- reused). They are read only when an earned record must be located, and
--- written only when the first earned record for a save is stored.
-local SAVEID_FLAGS = {
-    2001229975, 2001229976, 2001229977, 2001229978, 2001229979, 2001229980,
-    2001229981, 2001229982, 2001229983, 2001229984, 2001229985, 2001229986,
-    2001229987, 2001229988, 2001229989, 2001229990,
-}
-local SAVEID_CHECK = 2001229991
+-- base-game scan in 1.0.3. Files use the SBR2_ prefix. There is no earned
+-- file and no save ID: an Enclave's own FeatureUnlock flags in the savegame
+-- say which of its flag-listed items are open.
 
 local IDENT = "sbr"
 local BUILD = "1.0.3"
@@ -39,12 +30,6 @@ local function log_stamp()
     local ok, s = pcall(function() return os.date("%Y-%m-%d %H:%M:%S") end)
     if ok and type(s) == "string" and s ~= "" then return s end
     return "0000-00-00 00:00:00"
-end
-
-local function now_seconds()
-    local ok, t = pcall(function() return os.time() end)
-    if ok and type(t) == "number" then return t end
-    return nil
 end
 
 local function participant_id()
@@ -105,56 +90,6 @@ end
 
 local LOGFILE = LOG_STATE.dir .. "/SBR2_log.txt"
 
-local function alt_path(path)
-    if type(path) ~= "string" then return nil end
-    if LOG_STATE.alt and path:sub(1, 5) == "logs/" then
-        return LOG_STATE.alt .. path:sub(5)
-    end
-    if LOG_STATE.dir ~= "logs"
-            and path:sub(1, #LOG_STATE.dir + 1) == LOG_STATE.dir .. "/" then
-        return "logs" .. path:sub(#LOG_STATE.dir + 1)
-    end
-    return nil
-end
-
-local function write_path(path)
-    if LOG_STATE.dir ~= "logs" and type(path) == "string"
-            and path:sub(1, 5) == "logs/" then
-        return LOG_STATE.dir .. path:sub(5)
-    end
-    return path
-end
-
-local function io_open_any(path, mode)
-    local ok, f = pcall(function() return io.open(path, mode or "r") end)
-    if ok and f then return f, path end
-    local alt = alt_path(path)
-    if alt then
-        local ok2, f2 = pcall(function() return io.open(alt, mode or "r") end)
-        if ok2 and f2 then return f2, alt end
-    end
-    return nil, path
-end
-
--- Portable replace (Windows os.rename refuses to overwrite an existing file).
-local function portable_replace(src, dst)
-    local r = os.rename(src, dst)
-    if r then return true end
-    local exists = false
-    pcall(function()
-        local f = io.open(dst, "r")
-        if f then exists = true pcall(function() f:close() end) end
-    end)
-    if exists then
-        local rok = os.remove(dst)
-        if rok then
-            local r2 = os.rename(src, dst)
-            if r2 then return true end
-        end
-    end
-    return false
-end
-
 local function log_write(line)
     if LOG_STATE.no_write then return false end
     local wrote = false
@@ -200,143 +135,6 @@ local function read_unlocked(g)
     local ok, v = pcall(function() return ts.Unlock.GetIsUnlocked(g) end)
     if not ok then return nil end
     return (v == true or v == 1)
-end
-
--- ---------------------------------------------------------------------------
--- Per-save earned record: one map per Enclave of items that were unlocked
--- when this Enclave's own items had to be locked for another Enclave. It is
--- a plain text file, not the retired host ledger: no token, no tries, no
--- host owner. Keyed by participant and SBR's per-save ID flags.
--- ---------------------------------------------------------------------------
-local function saveid_read()
-    local value = 0
-    local complete = true
-    for i = 1, #SAVEID_FLAGS do
-        local ok, v = pcall(function() return ts.Unlock.GetIsUnlocked(SAVEID_FLAGS[i]) end)
-        if not ok then complete = false
-        elseif v == true or v == 1 then value = value + (1 << (i - 1)) end
-    end
-    local cok, cv = pcall(function() return ts.Unlock.GetIsUnlocked(SAVEID_CHECK) end)
-    local confirmed = cok and (cv == true or cv == 1)
-    return value, complete, confirmed
-end
-
-local function saveid_cached()
-    if _G.SBR2_SAVEID then return _G.SBR2_SAVEID end
-    if _G.SBR2_SAVEID_STATE ~= nil then
-        if _G.SBR2_SAVEID_STATE then return _G.SBR2_SAVEID_STATE end
-        return nil
-    end
-    local value, complete, confirmed = saveid_read()
-    if value ~= 0 and confirmed then
-        _G.SBR2_SAVEID = value
-        _G.SBR2_SAVEID_STATE = value
-        return value
-    end
-    if value ~= 0 and not confirmed then
-        -- Half-written flags: leave them alone and do not persist a record.
-        _G.SBR2_SAVEID_STATE = false
-        return nil
-    end
-    _G.SBR2_SAVEID_STATE = false
-    return nil
-end
-
-local function saveid_mint()
-    if _G.SBR2_SAVEID then return _G.SBR2_SAVEID end
-    local drawn = 0
-    local tries = 0
-    while drawn == 0 and tries < 8 do
-        tries = tries + 1
-        local ok, r = pcall(function() return math.random(1, 65535) end)
-        if ok and type(r) == "number" then drawn = math.floor(r) end
-        if drawn == 0 then
-            local t = now_seconds()
-            if t then drawn = (t % 65535) + 1 end
-        end
-    end
-    if drawn == 0 then drawn = 1 end
-    for i = 1, #SAVEID_FLAGS do
-        if drawn & (1 << (i - 1)) ~= 0 then
-            pcall(ts.Unlock.SetUnlockNet, SAVEID_FLAGS[i])
-        end
-    end
-    pcall(ts.Unlock.SetUnlockNet, SAVEID_CHECK)
-    _G.SBR2_SAVEID = drawn
-    _G.SBR2_SAVEID_STATE = drawn
-    return drawn
-end
-
-local function earned_path(id)
-    return LOG_STATE.dir .. "/SBR2_state_earned_" .. participant_key()
-        .. "_" .. string.format("%04x", id) .. ".txt"
-end
-
-local function earned_load(id)
-    local path = earned_path(id)
-    local f = io_open_any(path, "r")
-    if not f then return {}, path end
-    local ok, data = pcall(function() return f:read("*a") end)
-    pcall(function() f:close() end)
-    local out = {}
-    if not (ok and type(data) == "string") then return out, path end
-    local lines = {}
-    for line in data:gmatch("[^\r\n]+") do lines[#lines + 1] = line end
-    local head = lines[1] or ""
-    local part = head:match("^v2|([^|]+)|")
-    if part ~= participant_key() then return out, path end
-    for i = 2, #lines do
-        local sid_text, body = lines[i]:match("^(%d+)|(.*)$")
-        if sid_text then
-            local sid = tonumber(sid_text)
-            local set = out[sid]
-            if not set then set = {} out[sid] = set end
-            for g in body:gmatch("%d+") do set[tonumber(g)] = true end
-        end
-    end
-    return out, path
-end
-
-local function earned_serialize(earned)
-    local lines = { "v2|" .. participant_key() .. "|" .. tostring(now_seconds() or 0) }
-    local sids = {}
-    for sid in pairs(earned) do sids[#sids + 1] = sid end
-    table.sort(sids)
-    for _, sid in ipairs(sids) do
-        local set = earned[sid]
-        local list = {}
-        for g in pairs(set) do list[#list + 1] = g end
-        table.sort(list)
-        if #list > 0 then
-            local parts = {}
-            for i = 1, #list do parts[i] = tostring(list[i]) end
-            lines[#lines + 1] = tostring(sid) .. "|" .. table.concat(parts, ",")
-        end
-    end
-    return table.concat(lines, "\n") .. "\n"
-end
-
-local function earned_save(earned)
-    if LOG_STATE.no_write then return false end
-    local id = saveid_cached() or saveid_mint()
-    if not id then return false end
-    local path = write_path(earned_path(id))
-    local tmp = path .. ".tmp"
-    local body = earned_serialize(earned)
-    local ok = pcall(function()
-        local out = io.open(tmp, "w")
-        if not out then error("cannot open temp") end
-        out:write(body)
-        out:close()
-        if portable_replace(tmp, path) then return end
-        local direct = io.open(path, "w")
-        if not direct then error("cannot open path") end
-        direct:write(body)
-        direct:close()
-        pcall(function() os.remove(tmp) end)
-    end)
-    if not ok then pcall(function() os.remove(tmp) end) end
-    return ok
 end
 
 -- Population max-ever for a level (fallbacks mirror the 1.0.2 order).
@@ -434,30 +232,6 @@ local function apply()
     local creative = creative_mode()
     local is_creative = (creative == true)
 
-    -- Earned record is only needed when there is another Enclave to protect.
-    local earned_all = nil
-    if multi then
-        local id = saveid_cached()
-        if id then
-            earned_all = (_G.SBR2_EARNED_CACHE and _G.SBR2_EARNED_CACHE.id == id)
-                and _G.SBR2_EARNED_CACHE.earned or nil
-            if not earned_all then
-                earned_all = earned_load(id)
-                _G.SBR2_EARNED_CACHE = { id = id, earned = earned_all }
-            end
-        else
-            if not _G.SBR2_EARNED_CACHE then
-                earned_all = {}
-                _G.SBR2_EARNED_CACHE = { id = false, earned = earned_all }
-            else
-                earned_all = _G.SBR2_EARNED_CACHE.earned or {}
-            end
-        end
-    else
-        earned_all = {}
-    end
-    local record = earned_all[sid] or {}
-
     -- ---- wanted-unlocked set for the current Enclave ---------------
     local unlock_set = {}
     local unlock_seen = {}
@@ -481,13 +255,19 @@ local function apply()
     else
         for _, g in ipairs(encl.always[sid] or {}) do add_unlock(g) end
         for _, g in ipairs(encl.forced[sid] or {}) do add_unlock(g) end
-        for g in pairs(record) do add_unlock(g) end
         local rows = encl.thresholds[sid] or {}
         for i = 1, #rows do
             local row = rows[i]
             local value = cached_level(row.level)
             if value and value ~= false and value >= row.count then
                 add_unlock(row.item)
+            end
+        end
+        local flag_rows = (encl.flags and encl.flags[sid]) or {}
+        for i = 1, #flag_rows do
+            local row = flag_rows[i]
+            if read_unlocked(row.flag) == true then
+                for _, g in ipairs(row.guids or {}) do add_unlock(g) end
             end
         end
     end
@@ -555,7 +335,6 @@ local function apply()
 
     -- ---- read before write -----------------------------------------
     local unlocked_count, locked_count = 0, 0
-    local earned_dirty = false
     for i = 1, #unlock_set do
         local g = unlock_set[i]
         local open = read_unlocked(g)
@@ -585,20 +364,10 @@ local function apply()
         local g = lock_set[i]
         local open = read_unlocked(g)
         if open == true then
-            local owner = lock_owner[g]
-            if multi and owner then
-                local set = earned_all[owner]
-                if not set then set = {} earned_all[owner] = set end
-                if not set[g] then
-                    set[g] = true
-                    earned_dirty = true
-                end
-            end
             local ok = pcall(ts.Unlock.SetRelockNet, g)
             if ok then locked_count = locked_count + 1 end
         end
     end
-    if earned_dirty then earned_save(earned_all) end
 
     if unlocked_count > 0 or locked_count > 0 then
         log_write(log_stamp() .. " | " .. IDENT .. " | apply"

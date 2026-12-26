@@ -617,16 +617,18 @@ local ok_scan, err_scan = xpcall(function()
         mod_id = true, mod_name = true, name = true, session = true,
         host = true, region = true, tiers = true, tabs = true, start = true,
         entry = true, population = true, tier_good = true, own_trigger = true,
-        keep_visible = true, about = true, network = true,
+        keep_visible = true, about = true, network = true, flags = true,
+        protected = true,
     }
     local ADDON_FIELDS = {
         sbr_enclave_format = true, format_version = true, format = true,
         mod_id = true, mod_name = true, adds_to = true, about = true,
         tiers = true, tabs = true, start = true, entry = true,
         population = true, tier_good = true, own_trigger = true,
-        menu = true, other = true, keep_visible = true,
+        menu = true, other = true, keep_visible = true, flags = true,
     }
     local POP_FIELDS = { tier = true, count = true, guids = true }
+    local FLAG_FIELDS = { flag = true, guids = true }
 
     local function validate_enclave_doc(doc, opts)
         local warnings = {}
@@ -668,7 +670,7 @@ local ok_scan, err_scan = xpcall(function()
             path = opts.path, mod_id = mod_id, holding_mod = opts.mod,
             tiers = {}, tier_names = {}, tabs = {}, start = {}, entry = {},
             population = {}, tier_good = {}, own_trigger = {},
-            keep_visible = {}, warnings = warnings,
+            keep_visible = {}, flags = {}, protected = {}, warnings = warnings,
         }
         if not opts.is_addon then
             if type(doc.name) ~= "string" or doc.name == "" then
@@ -834,6 +836,59 @@ local ok_scan, err_scan = xpcall(function()
             end
         end
 
+        -- flags: [{ "flag": GUID, "guids": [GUID, ...] }]. When the author's
+        -- own FeatureUnlock flag is open in the savegame, its items open in
+        -- this Enclave. The flag asset itself is claimed so two Enclaves
+        -- cannot share one flag.
+        if doc.flags ~= nil then
+            if not is_json_array(doc.flags) then return nil, "bad_flags" end
+            for _, row in ipairs(doc.flags) do
+                if not is_json_object(row) then return nil, "bad_flags_row" end
+                for f in pairs(row) do
+                    if not FLAG_FIELDS[f] then warn("unknown_field:flags." .. tostring(f)) end
+                end
+                local fraw = raw_guid_digits(row.flag)
+                if fraw and tonumber(fraw) < MIN_MOD_GUID then
+                    return nil, "base_game_guid:" .. fraw
+                end
+                local fn, ferr = claim_guid("flags", row.flag)
+                if not fn then return nil, ferr end
+                if not is_json_array(row.guids) then return nil, "bad_flags_row" end
+                local guids = {}
+                for _, v in ipairs(row.guids) do
+                    local n, err = claim_guid("flags", v)
+                    if not n then return nil, err end
+                    guids[#guids + 1] = n
+                end
+                rec.flags[#rec.flags + 1] = { flag = fn, guids = guids }
+            end
+        end
+
+        -- protected: GUIDs an add-on may not remove. Without the list, the
+        -- Enclave's tabs and start items are protected.
+        if doc.protected ~= nil then
+            if not is_json_array(doc.protected) then return nil, "bad_protected" end
+            for _, v in ipairs(doc.protected) do
+                local raw = raw_guid_digits(v)
+                if raw and tonumber(raw) < MIN_MOD_GUID then
+                    return nil, "base_game_guid:" .. raw
+                end
+                local g = guid_text(v)
+                if not g then return nil, "bad_guid:protected" end
+                rec.protected[#rec.protected + 1] = tonumber(g)
+            end
+        else
+            local seen_protected = {}
+            for _, list in ipairs({ rec.tabs, rec.start }) do
+                for _, g in ipairs(list) do
+                    if not seen_protected[g] then
+                        seen_protected[g] = true
+                        rec.protected[#rec.protected + 1] = g
+                    end
+                end
+            end
+        end
+
         local tier_seen = {}
         for tname, g in pairs(rec.tiers) do
             if tier_seen[g] then return nil, "duplicate_guid:" .. g end
@@ -895,6 +950,10 @@ local ok_scan, err_scan = xpcall(function()
         for _, row in ipairs(rec.population) do
             for _, g in ipairs(row.guids) do set[g] = true end
         end
+        for _, row in ipairs(rec.flags or {}) do
+            set[row.flag] = true
+            for _, g in ipairs(row.guids) do set[g] = true end
+        end
         for _, g in pairs(rec.tiers) do set[tonumber(g)] = true end
         return set
     end
@@ -953,7 +1012,8 @@ local ok_scan, err_scan = xpcall(function()
             session = rec.session, name = rec.name, region = rec.region,
             mod_id = rec.mod_id, path = rec.path, tiers = {}, tabs = {},
             start = {}, entry = {}, population = {}, tier_good = {},
-            own_trigger = {}, keep_visible = {}, warnings = rec.warnings or {},
+            own_trigger = {}, keep_visible = {}, flags = {},
+            protected = rec.protected or {}, warnings = rec.warnings or {},
             network = rec.network,
         }
         for k, v in pairs(rec.tiers) do merged.tiers[k] = v end
@@ -964,6 +1024,11 @@ local ok_scan, err_scan = xpcall(function()
             local copy = { tier = row.tier, count = row.count, guids = {} }
             for _, g in ipairs(row.guids) do copy.guids[#copy.guids + 1] = g end
             merged.population[#merged.population + 1] = copy
+        end
+        for _, row in ipairs(rec.flags or {}) do
+            local copy = { flag = row.flag, guids = {} }
+            for _, g in ipairs(row.guids) do copy.guids[#copy.guids + 1] = g end
+            merged.flags[#merged.flags + 1] = copy
         end
         local own_claims = claimed_set(rec)
         local addons = {}
@@ -1036,6 +1101,9 @@ local ok_scan, err_scan = xpcall(function()
                 for _, row in ipairs(arec.population) do
                     merged.population[#merged.population + 1] = row
                 end
+                for _, row in ipairs(arec.flags or {}) do
+                    merged.flags[#merged.flags + 1] = row
+                end
                 for g in pairs(claimed_set(arec)) do own_claims[g] = true end
                 for _, w in ipairs(arec.warnings or {}) do
                     merged.warnings[#merged.warnings + 1] = w
@@ -1056,6 +1124,8 @@ local ok_scan, err_scan = xpcall(function()
     local keep_by_session = {}
     local lockable_by_session = {}
     local never_lock = {}
+    local flags_out = {}
+    local protected_out = {}
     local by_session_full = {}
     local names = {}
     local network_out = {}
@@ -1086,6 +1156,23 @@ local ok_scan, err_scan = xpcall(function()
                 prog_items[#prog_items + 1] = g
             end
         end
+        local flag_rows = {}
+        local flag_covered = {}
+        for _, row in ipairs(rec.flags or {}) do
+            local guids = sorted_copy(row.guids)
+            for _, g in ipairs(guids) do
+                content[#content + 1] = g
+                flag_covered[g] = true
+            end
+            flag_rows[#flag_rows + 1] = { flag = row.flag, guids = guids }
+        end
+        table.sort(flag_rows, function(a, b) return a.flag < b.flag end)
+        for _, g in ipairs(rec.own_trigger or {}) do
+            if not flag_covered[g] then
+                local msg = "own_trigger_unremembered:" .. tostring(g)
+                rec.warnings[#rec.warnings + 1] = msg
+            end
+        end
         table.sort(rows, function(a, b) return a.item < b.item end)
         local content_sorted = sorted_copy(content)
         progression[sid] = sorted_copy(prog_items)
@@ -1098,9 +1185,13 @@ local ok_scan, err_scan = xpcall(function()
         tier_goods[sid] = sorted_copy(own_plus)
         content_by_session[sid] = content_sorted
         keep_by_session[sid] = sorted_copy(rec.keep_visible)
+        flags_out[sid] = flag_rows
+        local prot = {}
+        for _, g in ipairs(rec.protected or {}) do prot[g] = true end
+        protected_out[sid] = prot
         for _, g in ipairs(content_sorted) do
             content_items_set[g] = true
-            content_owners[g] = sid
+            if content_owners[g] == nil then content_owners[g] = sid end
         end
         -- Lockable items: content minus tier_good. Goods, lists, fertilities
         -- and populations belong in tier_good; the offline
@@ -1124,6 +1215,7 @@ local ok_scan, err_scan = xpcall(function()
             population = rec.population, tier_good = sorted_copy(rec.tier_good),
             own_trigger = sorted_copy(rec.own_trigger),
             keep_visible = keep_by_session[sid], network = rec.network,
+            flags = flag_rows, protected = sorted_copy(rec.protected or {}),
         }
         enclave_log("enclave_ok", "mod=" .. rec.mod_id .. " session="
             .. tostring(rec.session) .. " name=" .. tostring(rec.name)
@@ -1145,6 +1237,7 @@ local ok_scan, err_scan = xpcall(function()
         content_owners = content_owners, keep = keep_by_session,
         lockable = lockable_by_session, never_lock = never_lock,
         names = names, network = network_out, session_ids = session_ids,
+        flags = flags_out, protected = protected_out,
         by_session = by_session_full,
     }
     enclave_log("enclave_scan", "loaded=" .. tostring(loaded_count)
