@@ -371,9 +371,17 @@ local function apply()
     end
     table.sort(net_items)
 
-    -- ---- lock set: every OTHER Enclave's lockable items ------------
+    -- ---- lock set: items an add-on removed in this Enclave, plus every
+    -- OTHER Enclave's lockable items ---------------------------------
     local lock_set = {}
     local lock_owner = {}
+    local removed = (encl.removed and encl.removed[sid]) or {}
+    for g in pairs(removed) do
+        if not unlock_seen[g] and not lock_owner[g] then
+            lock_owner[g] = sid
+            lock_set[#lock_set + 1] = g
+        end
+    end
     if multi then
         for _, other in ipairs(session_ids) do
             if other ~= sid then
@@ -395,8 +403,8 @@ local function apply()
                 end
             end
         end
-        table.sort(lock_set)
     end
+    table.sort(lock_set)
 
     if not is_creative then
         register_triggers(sid, (encl.progression or {})[sid])
