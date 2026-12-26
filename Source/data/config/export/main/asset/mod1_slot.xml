@@ -210,6 +210,7 @@
     <ModOp Type="merge" GUID="25000231" Path="/Values/ObjectmenuKontorScene/Regions">
         <Mod1>
             <ProductFilter>2001228057</ProductFilter>
+            <ItemFilter>501516</ItemFilter>
         </Mod1>
     </ModOp>
 

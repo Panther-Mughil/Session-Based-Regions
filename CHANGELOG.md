@@ -35,6 +35,7 @@ All notable changes to this project are listed here. The format follows [Keep a 
 ### Fixed
 
 - The Region card ghost slots Harbour Slot (Ghost) Colony01 (101629) and Airship Platform Slot (Ghost) (2632) now carry `AssociatedRegions` with Mod1, so the see-through trading post preview draws near an unclaimed island in Marudia and Zinjira. Harbour Slot (Ghost) Colony01 keeps the global Building default (`Meta;Moderate;Colony01;Arctic`) and appends Mod1, following Harbour Slot (Ghost) Africa (114758); Airship Platform Slot (Ghost) keeps `Colony01` and appends `;Mod1`.
+- The Mod1 trading post menu (`ObjectmenuKontorScene` 25000231) carries `<ItemFilter>501516</ItemFilter>` beside its `ProductFilter` 2001228057, copying New Horizons, Return to the Orient and the vanilla Colony01 form.
 - Mod1 now gets the vanilla blueprint colour from `templates.xml`: `ColorConfig` `BlueprintColorPerRegion` holds a Mod1 row with `BlueprintColor`, `ConsoleBlueprintColor` and `ConsoleDecalColor` 1713274088, matching Meta, Moderate, Colony01, Arctic and Africa, so the see-through trading post draws in Marudia and Zinjira. Mod1 keeps its `ConsoleDecalColor` row 1176403176 in `mod1_slot.xml`.
 
 ### Changed
