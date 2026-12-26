@@ -2,8 +2,8 @@
     <!-- SBR 1.0.3 on region slot Mod1: the Network shared tab, the empty Mod1 build menu
          for both sort orders, the Mod1 ornament menu (RegionMenu/Mod1/OrnamentsMode, tabs
          and cleaned copies in mod1_ornaments.xml), the Mod1 pin and right-click containers,
-         and the bulk AssociatedRegions edit that allows vanilla ornaments (all regions) and
-         the shared harbour/service buildings in Mod1. -->
+         and the bulk AssociatedRegions edit that allows vanilla ornaments (all regions) only.
+         Base-game service buildings are not tagged Mod1; each Enclave brings its own copies. -->
 
     <!-- Network Mod1 (2001228000): shared network tab. Brief 18 (2026-12-24):
          it lists exactly the six shared streets (Dirt Road 2001228002, Paved Road
@@ -1071,10 +1071,10 @@
 
     <!-- Bulk AssociatedRegions edit: every vanilla ornament from all four regions
          (OrnamentalBuilding, HarborOrnament, OrnamentalBuildingRuin, OrnamentalModule,
-         OrnamentalNotes = 1025 assets) plus the 19 shared harbour/service buildings
-         the four Enclaves reuse (1010517, 100510, 100511, 1010540, 100514, 100515,
-         1010371, 100516, 100517, 1010372, 1010519, 100586, 100519, 1010525, 1010516,
-         100415, 1010462, 1010463, 1010464). 1044 assets, none repeated.
+         OrnamentalNotes = 1025 assets). 1025 assets, none repeated. The 26 base-game
+         service buildings (trading posts, warehouses, marketplace, police, fire station,
+         hospital, town halls, trade unions, harbourmaster's offices, pier, depot, repair
+         crane) no longer carry the Mod1 tag; each Enclave brings its own copies.
          One ModOp per asset appends ;Mod1 to the current AssociatedRegions value, so a
          region tag another mod already added (Mod2 New Horizons, Mod3 Return to the Orient)
          is kept. The condition skips an asset that already carries Mod1. This is the
@@ -1335,15 +1335,6 @@
     <ModOp Type="add" GUID="11398" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
     <ModOp Type="add" GUID="11399" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
     <ModOp Type="add" GUID="11400" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
-    <ModOp Type="add" GUID="100415" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
-    <ModOp Type="add" GUID="100510" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
-    <ModOp Type="add" GUID="100511" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
-    <ModOp Type="add" GUID="100514" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
-    <ModOp Type="add" GUID="100515" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
-    <ModOp Type="add" GUID="100516" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
-    <ModOp Type="add" GUID="100517" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
-    <ModOp Type="add" GUID="100519" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
-    <ModOp Type="add" GUID="100586" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
     <ModOp Type="add" GUID="101497" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
     <ModOp Type="add" GUID="101498" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
     <ModOp Type="add" GUID="101511" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
@@ -1391,16 +1382,6 @@
     <ModOp Type="add" GUID="269306" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
     <ModOp Type="add" GUID="269308" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
     <ModOp Type="add" GUID="269357" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
-    <ModOp Type="add" GUID="1010371" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
-    <ModOp Type="add" GUID="1010372" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
-    <ModOp Type="add" GUID="1010462" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
-    <ModOp Type="add" GUID="1010463" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
-    <ModOp Type="add" GUID="1010464" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
-    <ModOp Type="add" GUID="1010516" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
-    <ModOp Type="add" GUID="1010517" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
-    <ModOp Type="add" GUID="1010519" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
-    <ModOp Type="add" GUID="1010525" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
-    <ModOp Type="add" GUID="1010540" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
     <!-- vanilla AssociatedRegions: Moderate;Africa;Colony01 (65 assets) -->
     <ModOp Type="add" GUID="25871" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
     <ModOp Type="add" GUID="25888" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
@@ -2137,19 +2118,6 @@
     <ModOp Type="add" GUID="269842" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
     <ModOp Type="add" GUID="269844" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
     <ModOp Type="add" GUID="270038" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
-
-    <!-- Additions from Part B specialist_lists.xml: the non-Old-World vanilla service
-         buildings added to SBR's specialist pools. 7 assets (vanilla AssociatedRegions:
-         Colony01 / Africa / Arctic). The other vanilla service buildings Part B lists
-         (1010462, 1010463, 1010464, 1010516, 100586) are already in the 1,044 above.
-         Same append form and condition. -->
-    <ModOp Type="add" GUID="101284" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
-    <ModOp Type="add" GUID="117858" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
-    <ModOp Type="add" GUID="112678" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
-    <ModOp Type="add" GUID="101285" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
-    <ModOp Type="add" GUID="117859" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
-    <ModOp Type="add" GUID="101286" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
-    <ModOp Type="add" GUID="117860" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
 
     <!-- Ornament fix (brief 6 Part 1): seventy-three vanilla ornaments that the Ornaments Mod1
          tab lists but that lacked Mod1 in AssociatedRegions. They are not in the 1,025-asset
