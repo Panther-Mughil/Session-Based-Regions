@@ -53,6 +53,7 @@
                 </Trigger>
                 <TriggerSetup>
                     <AutoRegisterTrigger>1</AutoRegisterTrigger>
+                    <UsedBySecondParties>0</UsedBySecondParties>
                 </TriggerSetup>
             </Values>
         </Asset>
@@ -114,6 +115,7 @@
                 </Trigger>
                 <TriggerSetup>
                     <AutoRegisterTrigger>1</AutoRegisterTrigger>
+                    <UsedBySecondParties>0</UsedBySecondParties>
                 </TriggerSetup>
             </Values>
         </Asset>
