@@ -488,12 +488,14 @@
     </ModOp>
 
     <!-- Row 32: AttractivenessConfig on HappinessBalancing (141576).
-         Mod1 starts switched off: FeatureEnabled is the vanilla Flag on the same asset
-         (Moderate carries 1), set to 0 here, and CitySizes is left empty. An Enclave fills
-         CitySizes with its own population GUIDs and sets FeatureEnabled to 1. -->
+         Copy of the vanilla Moderate row: FeatureEnabled 1 and an empty CitySizes list
+         (vanilla's population rows are left out). Each Enclave adds its own population
+         rows to CitySizes. -->
     <ModOp Type="merge" GUID="141576" Path="/Values/HappinessFeature/AttractivenessConfig/Region">
         <Mod1>
-            <FeatureEnabled>0</FeatureEnabled>
+            <FeatureEnabled>1</FeatureEnabled>
+            <CitySizes />
+            <HappinessPerAttractivenessLevelDif>3</HappinessPerAttractivenessLevelDif>
         </Mod1>
     </ModOp>
 
