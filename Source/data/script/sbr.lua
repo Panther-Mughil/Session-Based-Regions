@@ -275,10 +275,8 @@ local function apply()
     -- an unlock decision.
     local sig = build_signature(encl, sid, is_creative)
     local now = now_seconds()
-    local forced = _G.SBR2_FORCE_FULL
-    _G.SBR2_FORCE_FULL = nil
     local last_full = _G.SBR2_LAST_FULL_AT
-    local due = (forced == true) or (last_full == nil) or (now == nil)
+    local due = (last_full == nil) or (now == nil)
         or ((now - last_full) >= 30)
     if not due and signature_equal(sig, _G.SBR2_LAST) then
         return
@@ -444,20 +442,6 @@ local function apply()
             .. " | locked=" .. tostring(locked_count)
             .. " | participant=" .. participant_key())
     end
-end
-
--- A full pass at once on entering a session. The timer also catches a
--- session change, but the native event makes the entry pass immediate.
-if not _G.SBR2_EVENT_HOOKED then
-    _G.SBR2_EVENT_HOOKED = true
-    pcall(function()
-        if event and event.OnSessionEnter then
-            local cb = function()
-                pcall(function() _G.SBR2_FORCE_FULL = true end)
-            end
-            event.OnSessionEnter[#event.OnSessionEnter + 1] = cb
-        end
-    end)
 end
 
 local ok_apply, err_apply = xpcall(apply, function(err)
