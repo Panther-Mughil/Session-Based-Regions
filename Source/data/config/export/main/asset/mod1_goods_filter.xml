@@ -86,7 +86,7 @@
                         <Item><Product>502025</Product></Item>
                         <Item><Product>502071</Product></Item>
                         <Item><Product>502072</Product></Item>
-                        <Item><Product>25588</Product></Item>
+                        <!-- 25588 is omitted: vanilla 502067 names it but the game defines no asset 25588, so no real good is lost. -->
                     </List>
                 </ProductList>
             </Values>
