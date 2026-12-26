@@ -1284,7 +1284,8 @@ local ok_scan, err_scan = xpcall(function()
         for _, g in ipairs(rec.tabs) do set[g] = true end
         for _, g in ipairs(rec.start) do set[g] = true end
         for _, g in ipairs(rec.entry) do set[g] = true end
-        for _, g in ipairs(rec.tier_good) do set[g] = true end
+        -- tier_good is never locked, so it never claims a GUID between
+        -- Enclaves or add-ons (shared goods may repeat in any number).
         for _, g in ipairs(rec.own_trigger) do set[g] = true end
         for _, g in ipairs(rec.keep_visible) do set[g] = true end
         for _, row in ipairs(rec.population) do
@@ -1349,8 +1350,8 @@ local ok_scan, err_scan = xpcall(function()
                 rec.tiers[tname] = nil
             end
         end
-        -- plain GUID lists
-        for _, section in ipairs({ "tabs", "start", "entry", "tier_good",
+        -- plain GUID lists; tier_good never claims between Enclaves
+        for _, section in ipairs({ "tabs", "start", "entry",
                 "own_trigger", "keep_visible" }) do
             local list = rec[section]
             local kept = {}
@@ -1688,12 +1689,17 @@ local ok_scan, err_scan = xpcall(function()
                 local items = arec[field]
                 for i = 1, #items do
                     local g = items[i]
-                    local ok, why = can_claim_addon(addon_id, target_id, g, own_claims)
-                    if ok then
-                        merged[field][#merged[field] + 1] = g
-                        claim_addon(addon_id, g, own_claims)
+                    if field == "tier_good" then
+                        -- never locked, so it claims nothing between add-ons
+                        merged.tier_good[#merged.tier_good + 1] = g
                     else
-                        log_addon_refuse(arec, target_id, why, field, g)
+                        local ok, why = can_claim_addon(addon_id, target_id, g, own_claims)
+                        if ok then
+                            merged[field][#merged[field] + 1] = g
+                            claim_addon(addon_id, g, own_claims)
+                        else
+                            log_addon_refuse(arec, target_id, why, field, g)
+                        end
                     end
                 end
             end
