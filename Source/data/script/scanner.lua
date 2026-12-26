@@ -1,13 +1,20 @@
 -- SBR 1.0.3 runtime scanner. Runs as its own chunk (trigger "Run SBR scanner",
 -- Session Based Regions 2001229994) beside sbr.lua. Scripts run through
 -- ActionExecuteScript share one _G, but not locals, so the helpers this
--- chunk calls live here. It scans once per game start: after the first
--- attempt (success or failure) every later timer tick returns here before
--- touching any file.
+-- chunk calls live here. It scans once per game start; after an error or a
+-- missing mod-loader.log it retries on later ticks, at most 5 tries, then
+-- stops with one clear line. A successful scan stops every later tick here.
 
-if _G.SBR_SCAN3_DONE or _G.SBR_SCAN3_ATTEMPTED then
+local MAX_SCAN_TRIES = 5
+if _G.SBR_SCAN3_DONE then
     return
 end
+local prev_tries = tonumber(_G.SBR_SCAN3_TRIES) or 0
+if prev_tries >= MAX_SCAN_TRIES then
+    return
+end
+local scan_attempt = prev_tries + 1
+_G.SBR_SCAN3_TRIES = scan_attempt
 _G.SBR_SCAN3_ATTEMPTED = true
 --
 -- One job only: read every loaded mod's data/sbr/enclave.json (format 2) and
@@ -50,36 +57,41 @@ local function participant_key()
     return "?"
 end
 
-local LOG_STATE = { dir = "logs", alt = nil, no_write = false }
-do
-    local function try_dir(dir)
-        local ok, f = pcall(function() return io.open(dir .. "/SBR2_probe.tmp", "a") end)
-        if ok and f then
-            pcall(function() f:close() end)
-            pcall(function() os.remove(dir .. "/SBR2_probe.tmp") end)
-            return true
+-- The log folder is probed once per game start, even across scan retries.
+local LOG_STATE = _G.SBR2_SCAN_LOG_STATE
+if not LOG_STATE then
+    LOG_STATE = { dir = "logs", alt = nil, no_write = false }
+    do
+        local function try_dir(dir)
+            local ok, f = pcall(function() return io.open(dir .. "/SBR2_probe.tmp", "a") end)
+            if ok and f then
+                pcall(function() f:close() end)
+                pcall(function() os.remove(dir .. "/SBR2_probe.tmp") end)
+                return true
+            end
+            return false
         end
-        return false
+        local home = nil
+        local okh, hv = pcall(function() return os.getenv("USERPROFILE") end)
+        if okh and type(hv) == "string" and hv ~= "" then home = hv end
+        if not home then
+            local okh2, hv2 = pcall(function() return os.getenv("HOME") end)
+            if okh2 and type(hv2) == "string" and hv2 ~= "" then home = hv2 end
+        end
+        local alt_root = nil
+        if home then alt_root = home .. "/Documents/Anno 1800/logs" end
+        if try_dir("logs") then
+            LOG_STATE.dir = "logs"
+            LOG_STATE.alt = alt_root
+        elseif alt_root and try_dir(alt_root) then
+            LOG_STATE.dir = alt_root
+            LOG_STATE.alt = "logs"
+        else
+            LOG_STATE.no_write = true
+            LOG_STATE.alt = alt_root
+        end
     end
-    local home = nil
-    local okh, hv = pcall(function() return os.getenv("USERPROFILE") end)
-    if okh and type(hv) == "string" and hv ~= "" then home = hv end
-    if not home then
-        local okh2, hv2 = pcall(function() return os.getenv("HOME") end)
-        if okh2 and type(hv2) == "string" and hv2 ~= "" then home = hv2 end
-    end
-    local alt_root = nil
-    if home then alt_root = home .. "/Documents/Anno 1800/logs" end
-    if try_dir("logs") then
-        LOG_STATE.dir = "logs"
-        LOG_STATE.alt = alt_root
-    elseif alt_root and try_dir(alt_root) then
-        LOG_STATE.dir = alt_root
-        LOG_STATE.alt = "logs"
-    else
-        LOG_STATE.no_write = true
-        LOG_STATE.alt = alt_root
-    end
+    _G.SBR2_SCAN_LOG_STATE = LOG_STATE
 end
 
 local SCAN_OUT_DIR = os.getenv("SBR_SCAN3_OUT_DIR") or LOG_STATE.dir
@@ -154,6 +166,7 @@ end
 
 local scan3_published = false
 local scan3_skipped = false
+local scan3_fail_reason = nil
 local ok_scan, err_scan = xpcall(function()
     local function slash(p) return (p:gsub("\\", "/")) end
     local function collapse(p)
@@ -299,9 +312,9 @@ local ok_scan, err_scan = xpcall(function()
     local loader_text = loader_path and open_read(loader_path) or nil
     if not loader_text then
         scan3_skipped = true
-        scan_log("enclave_scan_skip", "reason=no_mod_loader_log message="
+        scan3_fail_reason = "reason=no_mod_loader_log message="
             .. "SBR could not find mod-loader.log, so no Enclave files were read; tried="
-            .. table.concat(loader_tried or {}, " ; "))
+            .. table.concat(loader_tried or {}, " ; ")
         return
     end
     local lines = {}
@@ -2084,8 +2097,15 @@ if ok_scan and scan3_published then
 elseif ok_scan and scan3_skipped then
     _G.SBR_SCAN3_DONE = nil
     _G.SBR_SCAN3_ATTEMPTED = true
+    if scan_attempt >= MAX_SCAN_TRIES then
+        scan_log("enclave_scan_skip", "tries=" .. tostring(scan_attempt)
+            .. " " .. tostring(scan3_fail_reason or "reason=no_mod_loader_log"))
+    end
 else
     _G.SBR_SCAN3_DONE = nil
     _G.SBR_SCAN3_ATTEMPTED = true
-    scan_log("scan2_error", "err=" .. tostring(err_scan):gsub("[\r\n]+", "\\n"))
+    if scan_attempt >= MAX_SCAN_TRIES then
+        scan_log("scan2_error", "tries=" .. tostring(scan_attempt) .. " err="
+            .. tostring(err_scan):gsub("[\r\n]+", "\\n"))
+    end
 end
