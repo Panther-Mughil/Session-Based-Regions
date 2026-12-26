@@ -6,15 +6,15 @@ SBR comes inside mods that add Enclaves. An Enclave is a session (a separate map
 
 ## Runtime scan
 
-SBR reads your active mods when the game runs and reads each mod's Enclave file and add-on files. It does not read asset XML and does not scan the game's construction menus, so a GUID below 1,000,000,000 is refused and plain GUID mistakes are not caught. Problems are written to the log, not shown in game.
+SBR scans once per game start and reads only each active mod's Enclave file and add-on files. It reads `modinfo.json` only for a mod that has such a file, and it never reads asset XML, base-game data or other mod files. A GUID below 1,000,000,000 is refused and plain GUID mistakes are not caught. If the scan fails or `mod-loader.log` is not found, SBR retries up to 5 tries and then writes one line `enclave_scan_skip reason=no_mod_loader_log ...`; the log folder is probed once per game start. Problems are written to `SBR2_log.txt`, not shown in game.
 
 ## Enclaves
 
-- Each Enclave has its own region, map and session on Mod1. SBR does not make them for you.
+- Each Enclave has its own region, map and session on Mod1, and makes its own Mod1 copies of its buildings, slots and animals. SBR does not make them for you.
 - Inside an Enclave, its earned items are shown and the items of the other Enclaves are locked.
 - Outside every Enclave (a vanilla region or the world map) SBR changes nothing.
 - When only one Enclave is installed, there is nothing to lock from another Enclave.
-- Earned progress is remembered per Enclave across trips and reloads: the start and entry lists, the highest population each tier has ever reached, and any item that was unlocked when it had to be locked for another Enclave.
+- SBR stores no state file. On each pass it works out an Enclave's open items from its `start`, `entry` and `population` rows (using the save's highest-ever counts), the author's own FeatureUnlock flags in `flags` rows, and creative mode.
 - In creative mode every item the Enclave lists is open.
 - Items listed in `tier_good` are never locked. Goods, goods lists, fertilities and population assets belong there.
 
@@ -50,33 +50,38 @@ Inside an Enclave, its file sets when each of the nine buildable items opens: fr
 
 ## Goods filter
 
-SBR adds its own **Filter by Good Type - Mod1** with six main lists. They match the New World originals, point at the vanilla small lists and include the New World goods, so the Mod1 trading posts use the Mod1 list.
+SBR's goods menu is seven assets: the **Filter by Good Type - Mod1** (2001228057) and six main lists (2001228058 to 2001228063). Each main list is a copy of its New World original, points at the vanilla small lists and includes the New World goods.
 
-An Enclave makes the product lists for its own people and its own goods, then adds the goods to SBR's six main lists (2001228058-2001228063).
+An Enclave makes the product lists for its own people and its own goods, then adds the goods to SBR's six main lists.
 
 ## Specialist lists
 
 SBR defines ten Mod1 specialist target pools and joins them to the game's own lists. Enclave mods add their buildings to SBR's lists instead of joining the game's lists one by one.
 
-## Special buildings
+## Base-game content, slots and animals
 
-SBR tags the game's special buildings and modules (power plants, docklands, monuments, harbours and others) so Mod1 is allowed for them. The tag adds no menu entry; an Enclave file lists what it wants.
+SBR tags no base-game building, module, slot or animal with `Mod1`, apart from its own four animal copies (see below). An Enclave makes its own Mod1 copy of any base-game building it wants.
+
+A mine, clay, oil, gas or river slot is an ordinary asset that needs only a GUID. Each Enclave brings its own slot copies, and its Region asset's `SlotBuildings` names the building for each slot type. SBR shares no slot, including the base-game Clay Deposit (101061).
+
+SBR owns four Mod1-only animal sets copied from the base game: seagull, small fish, blue whale and orca. They show in every Enclave. Authors place other animals on their own map instead and never add to the shared Mod1 animal list. **Placing animals on your own map is not proven yet** and needs a game test.
+
+## Attractiveness and incidents
+
+SBR enables `AttractivenessConfig` on HappinessBalancing (141576) for Mod1 with an empty `CitySizes` list. Each Enclave adds `CitySizes` rows for its own population levels.
+
+SBR keeps the shared base for fire, riot, illness, explosion and arctic illness. Per-building chance is the author's own: `IncidentInfectable/IncidentInfectionChanceFactors` (such as `BaseChance`, `DensityFactor` and `DensityDistance`) on each building asset.
 
 ## Logs and state files
 
-They are in the game's `logs` folder, or in `Documents/Anno 1800/logs` if that cannot be written. All names start with `SBR2_`.
-
-| File | What it is |
-|---|---|
-| `SBR2_log.txt` | main log, including `enclave_ok` and `enclave_skip` |
-| `SBR2_state_earned_<participant>_<save>.txt` | earned items remembered per Enclave for this save |
+SBR writes one log file, `SBR2_log.txt`, in the game's `logs` folder, or in `Documents/Anno 1800/logs` if that cannot be written. There are no state files and no earned-item file in SBR 1.0.3. Flag progress lives in the savegame through the author's own FeatureUnlock flags.
 
 ## Known limits
 
-- **Tested in creative mode only** in version 1.0.3. SBR ran in a creative save on 25 December 2026: its log shows four Enclave files accepted, none skipped, and Marudia's items applied. On 24 December 2026 the owner tested the shared streets with internal IDs 103 to 109.
-- **Not tested** in version 1.0.3: a normal game, saving and reloading inside an Enclave, co-op, the three Enbesa streets (internal IDs 110 to 112; the quay streets 113 and 114 are never in a tab), the goods filter and the specialist lists.
+- **Tested in creative mode only** in version 1.0.3. SBR ran in a creative save on 25 December 2026: its log shows four Enclave files accepted, none skipped, and items applied. On 24 December 2026 the shared streets with internal IDs 103 to 109 were tested in game.
+- **Not tested** in version 1.0.3: a normal game, saving and reloading inside an Enclave, two saves loaded in one game process, co-op, the three Enbesa streets (internal IDs 110 to 112; the quay streets 113 and 114 are never in a tab), the goods filter, the specialist lists, add-on files, FeatureUnlock flag rows, `protected` removal rules, attractiveness `CitySizes` rows from two Enclaves, and placing other animals on an Enclave's own map.
 - **Co-op:** locks count for the whole company, while the script runs on each player's computer. Two players in different sessions can change each other's build menu.
 - **Shared Mod1 lists:** all Enclaves on Mod1 share one festival list, one goods filter, one right-click menu, one island pool and one set of animals.
 - **Computer rivals:** nothing in the files keeps a rival in one Enclave from using another Enclave's buildings.
 - **Other mods' buildings:** they need the Mod1 tag before they can be built in an Enclave.
-- **State files:** do not delete `SBR2_state_earned_*` while your save is inside an Enclave. Some mod buildings and earned items could stay locked.
+- **Flags and `own_trigger`:** SBR cannot remember an `own_trigger` item across Enclaves unless a `flags` row covers it; an uncovered item gets `own_trigger_unremembered:<GUID>` in the log.

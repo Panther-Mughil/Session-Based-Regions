@@ -11,10 +11,10 @@ The game gives every session in a region the same build menu. SBR changes that:
 - Inside your Enclave, its earned items are shown. Other Enclaves' items are locked.
 - Outside every Enclave (a vanilla region or the world map) SBR writes nothing.
 - When only one Enclave is installed, there is nothing to lock from another Enclave.
-- Earned progress is remembered per Enclave across trips and reloads: the start and entry lists, the highest population each tier has ever reached, and any item that was unlocked when it had to be locked for another Enclave.
+- SBR stores no progress file and no save ID of its own. On each pass it works out the Enclave's open items from its `start`, `entry` and `population` rows (using the save's highest-ever counts), the author's own FeatureUnlock flags for `flags` rows, and creative mode.
 - In creative mode every item the Enclave lists is open.
 
-SBR does not make your buildings or menu tabs. Your mod adds them to the Mod1 construction menu itself. The Enclave file tells SBR which of them belong to your Enclave.
+SBR does not make your buildings or menu tabs. Your mod adds them to the Mod1 construction menu itself. The Enclave file tells SBR which of them belong to your Enclave. SBR also tags no base-game building, module, slot or animal: make your own Mod1 copy of anything you want.
 
 ## Quick start
 
@@ -59,7 +59,9 @@ Start the game, load a save, and open `SBR2_log.txt`. It is in the game's `logs`
 2026-01-01 12:00:00 | sbr | enclave_scan loaded=1 accepted=1 skipped=0 addons=0
 ```
 
-`enclave_ok` means the file was accepted. `content` is the number of different GUIDs in your unlock lists and `tabs`. `enclave_skip` means the whole file was refused. `enclave_warn` means the file was accepted but part of it was ignored. See [Problems](#problems).
+`enclave_ok` means the file was accepted. `content` is the number of different GUIDs in your unlock lists, `flags` item lists and `tabs`. `enclave_skip` means the whole file was refused. `enclave_warn` means the file was accepted but part of it was ignored. `enclave_addon_ok` means an add-on section was accepted. See [Problems](#problems).
+
+SBR scans once per game start and reads only mods that have an Enclave or add-on file; it reads `modinfo.json` only where such a file exists and never reads asset XML. If the scan fails or `mod-loader.log` is not found, SBR retries up to 5 tries and then writes one line `enclave_scan_skip reason=no_mod_loader_log ...`. The log folder is probed once per game start. SBR shows no message in game.
 
 `enclave_ok` does not prove that your item GUIDs exist or are the right kind. SBR does not read asset XML at runtime, so check your GUIDs against your mod's assets yourself before release (see the checklist).
 
@@ -85,6 +87,8 @@ A **GUID** may be written as a number or as a string of digits. It must be **1,0
 | `population` | list of objects | optional | empty |
 | `tier_good` | list of GUIDs | optional | empty |
 | `own_trigger` | list of GUIDs | optional | empty |
+| `flags` | list of objects | optional | empty |
+| `protected` | list of GUIDs | optional | your `tabs` and `start` items |
 | `network` | object | optional | dirt road and brick road from the start, the rest closed |
 | `keep_visible` | list of GUIDs | optional | empty |
 | `about`, `mod_name`, `region` | any | optional | ignored |
@@ -146,7 +150,7 @@ Your names for population levels, each with the GUID of a population level. A na
 "tiers": { "settler": 1999000001, "trader": 1999000002 }
 ```
 
-Use your own population levels. A base-game GUID is refused (it is below 1,000,000,000). Two Enclaves that use the same tier GUID clash.
+Use your own population levels. A base-game GUID is refused (it is below 1,000,000,000). When two Enclaves use the same tier GUID, the later tier is refused and its population rows are dropped; the rest of its file stays.
 
 ### `tabs`
 
@@ -187,14 +191,14 @@ A list of rows. Each row has a `tier` (a name from `tiers`), a `count` (a whole 
 
 In game:
 
-- **Your mod must ship an unlock trigger for each item.** SBR asks the game for that trigger and registers it when you enter.
-- SBR also checks the count on every visit. If you have ever had that many residents of that tier, the item opens at once.
-- An item with no trigger does not open at the moment you reach the count. It waits for SBR's check on a later visit.
-- Use the same count in the file and in your trigger.
+- **Your mod must ship an unlock trigger for each item, and the game must register it.** SBR does not ask for or register triggers. The game registers a Trigger asset with `AutoRegisterTrigger` 1 (the vanilla default, unless the trigger sets it to 0). SBR does not run your trigger.
+- SBR checks the count on each full pass: on every visit, and whenever the save's highest-ever count for that level changes. If you have ever had that many residents of that tier, the item opens.
+- An item with no trigger does not open at the moment you reach the count. It waits for SBR's check on a later pass.
+- **The count in the file and the count in your trigger must be equal.** SBR cannot read triggers at runtime, so check both by hand before release.
 
 ### `tier_good`
 
-Items that SBR never unlocks in a normal game. The game or your mod opens them, for example goods that follow a population tier. If such an item is unlocked and then locked while you are inside another Enclave, SBR remembers it as earned for your Enclave and restores it when you return.
+Items that SBR never unlocks in a normal game. The game or your mod opens them, for example goods that follow a population tier. SBR never locks an item listed in `tier_good`, so it stays as the game leaves it while you are inside any Enclave. `tier_good` does not claim a GUID between Enclaves or add-ons; the same shared good may appear in several.
 
 ```json
 "tier_good": [1999000040]
@@ -202,10 +206,28 @@ Items that SBR never unlocks in a normal game. The game or your mod opens them, 
 
 ### `own_trigger`
 
-Items that your own trigger unlocks. SBR treats these exactly like `tier_good`. SBR does not register or run your trigger.
+Items that your own trigger unlocks. SBR treats these like `tier_good` and never unlocks them itself. SBR does not register or run your trigger. SBR cannot remember an `own_trigger` item while it is locked inside another Enclave. Use a `flags` row for an item your own FeatureUnlock flag opens; a GUID may be in only one list, so list such an item under `flags`, not under `own_trigger`. Every item left in `own_trigger` gets the warning `own_trigger_unremembered:<GUID>` in the log.
 
 ```json
 "own_trigger": [1999000050]
+```
+
+### `flags`
+
+Rows that connect your own FeatureUnlock flag to the items it opens. Each row has `flag` (a GUID) and `guids` (a list of GUIDs). When the flag is unlocked in the savegame, those items are open in this Enclave. The flag GUID and the item GUIDs are claimed by this Enclave; two Enclaves cannot share one flag. SBR reads the flag from the savegame and keeps no state file and no save ID of its own. The flag asset must be in your mod and its GUID at least 1,000,000,000.
+
+```json
+"flags": [
+  { "flag": 1999000002, "guids": [1999000050, 1999000051] }
+]
+```
+
+### `protected`
+
+GUIDs an add-on may not remove. Without this list, your `tabs` and `start` items are protected. Population levels and other items are not automatic; list them here if you want them protected.
+
+```json
+"protected": [1999000001, 1999000020, 1999000021]
 ```
 
 ### When does an item open?
@@ -217,8 +239,9 @@ Items that your own trigger unlocks. SBR treats these exactly like `tier_good`. 
 | `population` | when the count is reached | your trigger, plus SBR's check |
 | `tier_good` | when the game or your mod unlocks it | not SBR |
 | `own_trigger` | when your trigger fires | not SBR |
+| `flags` | while your FeatureUnlock flag is open in the savegame | SBR (reads the flag) |
 
-In creative mode SBR opens everything in all five lists.
+In creative mode SBR opens everything in every list.
 
 Each item may be in only **one** of these lists, or in `keep_visible`.
 
@@ -241,6 +264,8 @@ A field kept from 1.0.2 for existing files; SBR 1.0.3 accepts it and does not us
 ## What SBR changes in the build menu
 
 SBR locks the items of the **other** Enclaves while you are inside one Enclave, and unlocks that Enclave's earned items. It does not hide a host region's menu and does not touch vanilla items. A building of yours that is in the Mod1 menu but not in your file is never locked or unlocked by SBR.
+
+SBR adds no `;Mod1` tag to any base-game building, module, slot or animal (apart from its own four animal copies). Make your own Mod1 copy of anything you want.
 
 SBR's scripts do not change the ornament menu or ornament mode.
 
@@ -272,9 +297,29 @@ It has nine names, each `"start"`, `"never"` or `{ "tier": "...", "count": N }` 
 
 ## What SBR never locks
 
-SBR does not read asset XML at runtime, so it cannot see an asset's template. The rule is by field: **an item listed in `tier_good` is never locked**. Keep goods (`Product`), goods lists (`ProductList`, `ProductStorageList`), fertilities and population assets (`PopulationGroup`, `PopulationLevel`) out of `start`, `population` and `keep_visible`, because SBR will lock them while you are in another Enclave.
+SBR does not read asset XML at runtime, so it cannot see an asset's template. The rule is by field: **an item listed in `tier_good` is never locked**. Keep goods (`Product`), goods lists (`ProductList`, `ProductStorageList`), fertilities and population assets (`PopulationGroup`, `PopulationLevel`) out of `start`, `population`, `flags` and `keep_visible`, because SBR will lock them while you are in another Enclave.
 
 Legacy `entry` lists that still name these kinds are treated like any other entry item, so SBR will lock them while you are in another Enclave. Move them to `tier_good` or out of the file before release.
+
+## Your own slots and the Region's `SlotBuildings`
+
+A mine, clay, oil, gas or river slot is an ordinary asset that needs only a GUID. Each Enclave brings its own copy, copied from the base-game slot and tagged `Mod1`. There is no shared slot asset, including the base-game Clay Deposit (101061). Your Region asset's `SlotBuildings` names the building that goes on each slot type, for example `Clay` to your own clay pit building. SBR tags no base-game slot.
+
+## Animals on your own map
+
+SBR owns four Mod1-only animal sets copied from the base game: seagull, small fish, blue whale and orca. They are tagged `Mod1` only and show in every Enclave. Do not add your own animals to the shared Mod1 animal list, because the list shows in every Enclave. Place other animals on your own map instead. **Placing animals on your own map is not proven yet** and needs a game test.
+
+## Fire, riot and illness chance
+
+SBR keeps the shared base for fire, riot, illness, explosion and arctic illness. Per-building risk is set on your own buildings, not in the Enclave file: `IncidentInfectable/IncidentInfectionChanceFactors` on the building asset (for example `BaseChance`, `DensityFactor` and `DensityDistance`, plus the other factors the template accepts). SBR adds nothing per Enclave for this.
+
+## Attractiveness and `CitySizes`
+
+SBR sets `AttractivenessConfig` on HappinessBalancing (141576) for `Mod1` with `FeatureEnabled` 1 and an empty `CitySizes` list. Each Enclave adds its own `CitySizes` rows for its own population levels. Two Enclaves adding rows should not clash, but that has not been tested in game.
+
+## Goods lists
+
+SBR's goods menu is seven assets: the filter 2001228057 and six main lists 2001228058 to 2001228063, copied from the New World originals and pointing at the vanilla small lists. An Enclave makes the product lists for its own people and its own goods, then adds its goods to SBR's six main lists.
 
 ## A full example
 
@@ -298,7 +343,10 @@ Legacy `entry` lists that still name these kinds are treated like any other entr
     { "tier": "trader", "count": 1, "guids": [1999000011, 1999000031] }
   ],
   "tier_good": [1999000040],
-  "own_trigger": [1999000050],
+  "flags": [
+    { "flag": 1999000002, "guids": [1999000050] }
+  ],
+  "protected": [1999000001, 1999000020],
   "network": {
     "dirt_road": "start",
     "brick_road": { "tier": "trader", "count": 1 },
@@ -314,53 +362,76 @@ Legacy `entry` lists that still name these kinds are treated like any other entr
 - Tab 1999000010 and two buildings are open from the start.
 - Tab 1999000011 opens with the first trader, together with building 1999000031.
 - Building 1999000030 opens at 100 settlers.
-- SBR leaves 1999000040 and 1999000050 to the game and your triggers.
+- SBR leaves 1999000040 to the game and your triggers. Item 1999000050 opens while your FeatureUnlock flag 1999000002 is open in the savegame.
+- `protected` keeps the population level 1999000001 and start item 1999000020 from being removed by an add-on.
 - SBR Dirt Road and SBR Brick Road open from the start. SBR Quay opens at 100 settlers. `railway` stays closed; `canal` and `snow_road` are left out, so they stay closed too.
 
 ## Add-on files
 
-Another mod can add its own items to your Enclave.
+Another mod can add, change and remove items of your Enclave. The add-on's author needs no permission from the Enclave's author.
 
-The file goes in the add-on mod, at `data/sbr/addons/<enclave_mod_id>.json`. `<enclave_mod_id>` is the `ModID` of the Enclave mod. SBR cannot list folders, so the name must be exact. The Enclave mod itself cannot have an add-on for its own Enclave.
+An add-on mod ships one of two forms:
+
+- **New form:** `data/sbr/addons.json`, one file with `"enclaves": { "<enclave_mod_id>": { ... } }`. Each section names one Enclave mod.
+- **Old form:** `data/sbr/addons/<enclave_mod_id>.json`, one file per Enclave. The file can be a section with `add`, `change` and `remove`, or the older flat form where `tiers`, `tabs`, `start`, `entry`, `population`, `tier_good`, `own_trigger`, `keep_visible` and `flags` are read as `add`. SBR cannot list folders, so the name must be exact.
 
 | Field | Rule |
 |---|---|
-| `sbr_enclave_format` | required, `2` |
+| `sbr_enclave_format` | required `2` at the root; a section inherits the root when omitted |
 | `mod_id` | optional, the add-on's own `ModID` |
-| `adds_to` | optional, the Enclave mod's `ModID` |
-| `tiers` | optional, new tier names only |
-| `tabs`, `start`, `entry`, `population`, `tier_good`, `own_trigger`, `keep_visible` | optional, as above |
+| `adds_to` | optional; must match the target Enclave's `ModID` / section name |
+| `add` | optional object with the Enclave fields: `tiers`, `tabs`, `start`, `entry`, `population`, `tier_good`, `own_trigger`, `keep_visible`, `flags` |
+| `change` | optional list of `{ "guid": GUID, "rule": "start" }`, `{ "guid": GUID, "rule": { "tier": "name", "count": N } }` or `{ "guid": GUID, "rule": { "flag": GUID } }` |
+| `remove` | optional list of GUIDs, hidden while the add-on is installed |
 | `about`, `mod_name` | ignored |
 
 Rules:
 
-- Every GUID must be defined in the add-on mod's own `assets.xml`, written as a full `<Asset>`. SBR does not read XML at runtime, so check this yourself.
+- Every GUID must be defined in the add-on mod's own assets, written as a full `<Asset>`. SBR reads no XML at runtime, so check this yourself.
 - An add-on file has no `name`, `session`, `host` or `network`; those fields are ignored with an `unknown_field` warning.
-- A tier name that the Enclave already uses is refused.
-- A `population` row can only use a tier declared in the add-on file itself. So an add-on **cannot** tie a building to the Enclave's own tiers. Use `start`, or `own_trigger` with your own trigger.
-- A GUID that the Enclave already claims is refused.
-- A refused add-on does not affect the Enclave. Add-ons are read in order of their `ModID`. If two clash, the first one wins.
-- An add-on for an Enclave that is not installed, or was refused, is not read and not logged.
+- `change` moves an item that is already in the Enclave (or was added by an earlier add-on) to the new rule. `remove` hides an item while the add-on is installed; uninstalling the add-on brings it back. SBR never deletes an asset.
+- `add.tabs` may also list the same GUID in an unlock list, as in an Enclave file. `tier_good` never claims a GUID between Enclaves or add-ons.
+- A `population` row may use a tier declared in the add-on's own `add.tiers` or a tier of the target Enclave.
+- A tier name the Enclave already uses is refused (`tier_conflict`). A GUID the Enclave or another add-on already claims is refused for that entry (`duplicate_guid`, `other_enclave_item`, `other_addon_item`); the rest of the section still loads. An add-on may not claim another Enclave's own item for a different Enclave.
+- One add-on item may be listed for several Enclaves: the same add-on may add the same GUID to more than one target section. It opens in each Enclave when that Enclave's rule is met and is locked while you are inside an Enclave that does not open it.
+- Two add-ons that change one item: add-ons are read in `ModID` order, the first wins, and the other entry is refused and logged with `already_changed_by:<mod_id>`.
+- Removal respects the Enclave's `protected` list, or its `tabs` and `start` items when the list is missing. A protected removal is refused (`protected`).
+- A section for an Enclave that is not installed is ignored without an error. A bad section or entry is refused and logged; it never stops the other sections, entries or add-on files. An Enclave mod itself cannot have an add-on for its own Enclave.
+- Log lines: `enclave_addon_ok addon=<id> adds_to=<target> path=...`, `enclave_warn addon=<id> adds_to=<target> entry_refused:<reason>:<section>:<value>` and `enclave_warn addon=<id> adds_to=<target> section_refused:<reason> path=...`.
 
 <!-- example: addon -->
 ```json
 {
   "sbr_enclave_format": 2,
   "mod_id": "your_addon_id",
-  "adds_to": "your_mod_id",
-  "start": [1999500010],
-  "own_trigger": [1999500011]
+  "enclaves": {
+    "your_mod_id": {
+      "sbr_enclave_format": 2,
+      "add": {
+        "start": [1999500010],
+        "population": [
+          { "tier": "settler", "count": 100, "guids": [1999500012] }
+        ]
+      },
+      "change": [
+        { "guid": 1999500013, "rule": { "flag": 1999500001 } }
+      ],
+      "remove": [1999500014]
+    }
+  }
 }
 ```
+
+The old form uses the same section at `data/sbr/addons/your_mod_id.json`, either with `add`, `change` and `remove`, or with the old flat lists at the top level.
 
 ## Rules and limits
 
 - **GUID range:** 1,000,000,000 or higher (7 to 10 digits). A GUID below 1,000,000,000 is refused with `base_game_guid`; the one exception is a shared submod good in `tier_good`. Any other badly formed GUID is `bad_guid`.
 - **Reserved ranges:** 2001228000 to 2001228499 and 2001229950 to 2001229999 are refused.
 - **Base game and typos:** the runtime only checks the number. SBR does not read asset XML, so check yourself that every GUID is defined in your mod, has the right template, and is not a good in a menu list. See [What SBR never locks](#what-sbr-never-locks).
-- **Duplicates in one file:** a GUID can be in one unlock list or `keep_visible`, once. `tabs` is counted separately.
-- **Two mods on one session:** both files are refused.
-- **Two mods claiming one GUID** (tiers included): the mod whose `ModID` sorts first is kept, the other file is refused.
+- **Duplicates in one file:** a GUID can be in one unlock list, `flags` row or `keep_visible`, once; within `tiers` each GUID can appear once; `protected` does not count as a claim. `tabs` is counted separately. A repeated GUID refuses the whole file with `duplicate_guid:G`.
+- **Two mods on one session:** the mod whose `ModID` sorts first keeps the session; the other file is refused and logged (`duplicate_session session=... with=<winner>`).
+- **Two mods claiming one GUID:** the mod whose `ModID` sorts first keeps the GUID; the other entry is refused and logged (`entry_refused:duplicate_guid:...`), and the rest of its file still loads. A refused tier also drops that tier's population rows, and its network rules stay closed.
 - **The same mod twice:** the highest version is read.
 - **No row-per-GUID form:** the older format-1 row form (`format_version`, `menu`, `other` rows) is not read in format 2. Write the lists above.
 
@@ -386,6 +457,9 @@ The log line reads `enclave_skip path=... mod=... reason=<token>`. SBR stops at 
 | `bad_tier_name:X` | a tier name has a character that is not allowed | letters, digits, underscores, not starting with a digit |
 | `duplicate_tier:X` | a tier name appears twice | keep one (JSON normally keeps only the last) |
 | `bad_tabs`, `bad_start`, `bad_entry`, `bad_tier_good`, `bad_own_trigger`, `bad_keep_visible` | that field is not a list | use `[ ]` |
+| `bad_flags` | `flags` is not a list | use `[ ]` |
+| `bad_flags_row` | a flags row is not an object, or its `guids` is not a list | fix the row |
+| `bad_protected` | `protected` is not a list | use `[ ]` |
 | `bad_population` | `population` is not a list | use `[ ]` |
 | `bad_population_row` | a row is not an object, or `guids` is not a list | fix the row |
 | `unknown_tier:X` | a row or `network` names a tier not in `tiers` | add it to `tiers` |
@@ -393,41 +467,49 @@ The log line reads `enclave_skip path=... mod=... reason=<token>`. SBR stops at 
 | `bad_network` | `network` is not an object | use `{ }` |
 | `bad_network:NAME` | a rule is not `"start"`, `"never"` or a tier and count | fix the rule |
 | `bad_adds_to` | add-on: `adds_to` is badly formed | use the Enclave's `ModID` |
-| `addon_orphan:X` | add-on: `adds_to` does not match the file name | make them match |
+| `addon_orphan:X` | add-on: `adds_to` does not match the target Enclave | make them match |
+| `bad_add` | add-on section: `add` is not an object | use `{ }` |
+| `bad_change`, `bad_change_row` | add-on: `change` is not a list, or a row is not an object | fix the list or row |
+| `bad_remove` | add-on: `remove` is not a list | use `[ ]` |
 | `tier_conflict:X` | add-on: the Enclave already has tier X | pick another name |
 | `duplicate_guid:G` (add-on) | the Enclave or an earlier add-on claims G | remove it |
-| `duplicate_session session=S with=A,B` | two mods claim session S | only one can have it |
+| `duplicate_session session=S with=A` | two mods claim session S | only one can have it; the first by `ModID` stays |
 | `duplicate_guid guid=G with=M` | mod M already claims G | use your own GUIDs |
+| `entry_refused:...` | one add-on or Enclave entry was refused (`base_game_guid`, `bad_guid`, `duplicate_guid`, `protected`, `item_not_in_enclave`, `other_enclave_item`, `other_addon_item`, `already_changed_by`, `unknown_tier`, `bad_count`, `bad_change_rule`, `bad_tier_name`) | fix that entry; the rest of the section or file still loads |
+| `section_refused:<reason>` | add-on: one section in `addons.json` is not an object or has a bad format, `mod_id`, `adds_to` or `add` | fix that section; other sections still load |
 
-Warnings read `enclave_warn mod=<id> <token>`. The file is still accepted. For add-ons, the line names the Enclave's mod.
+Warnings read `enclave_warn mod=<id> <token>` for an Enclave file or `enclave_warn addon=<id> adds_to=<target> ...` for an add-on. The section or file is still accepted. The `entry_refused` and `section_refused` lines count refused entries; refused entries do not stop the rest.
 
 | Warning | Meaning | Fix |
 |---|---|---|
 | `unknown_field:X` | field X is not known and was ignored | check the spelling |
 | `unknown_field:population.X` | unknown field in a population row | remove it |
+| `unknown_field:flags.X` | unknown field in a flags row | remove it |
+| `unknown_field:add.X` | unknown field inside an add-on `add` object | remove it |
+| `own_trigger_unremembered:G` | own_trigger item G is not covered by a flags row, so SBR cannot remember it | list it under `flags` with your FeatureUnlock flag, or accept the warning |
 | `unknown_network_item:X` | X is not one of the nine network names (`paved_road` is a 1.0.2 name) | use `dirt_road`, `brick_road`, `snow_road`, `quay`, `railway`, `canal`, `enbesa_dirt_road`, `enbesa_brick_road` or `enbesa_quay` |
 | `unknown_field:network_style` | `network_style` was dropped (one street set on Mod1) | remove `network_style` |
 
-If there is no `enclave_ok` and no `enclave_skip` for your file, SBR did not see it. Check the folder and file name, that the mod is loaded, and that SBR is loaded. A line saying `enclave_scan_skip reason=no_mod_loader_log` means SBR could not list your mods.
+If there is no `enclave_ok`, `enclave_skip`, `enclave_addon_ok` or `section_refused` for your file, SBR did not see it. Check the folder and file name, that the mod is loaded, and that SBR is loaded. A line saying `enclave_scan_skip reason=no_mod_loader_log` means SBR could not list your mods after 5 tries.
 
 ## Logs and state files
 
-They are in the game's `logs` folder, or in `Documents/Anno 1800/logs` if that cannot be written. All names start with `SBR2_`.
-
-| File | What it is |
-|---|---|
-| `SBR2_log.txt` | main log, including `enclave_ok` and `enclave_skip` |
-| `SBR2_state_earned_<participant>_<save>.txt` | earned items remembered per Enclave for this save |
+SBR writes one log file, `SBR2_log.txt`, in the game's `logs` folder, or in `Documents/Anno 1800/logs` if that cannot be written. There are no state files and no earned-item file in SBR 1.0.3. The only file SBR creates besides the log is a short-lived `SBR2_probe.tmp` to test whether the log folder can be written, and it removes it at once. Flag progress lives in the savegame through the author's own FeatureUnlock flags.
 
 ## Checklist before release
 
 - [ ] Every GUID is your own (1,000,000,000 or higher). No placeholders are left.
 - [ ] Every GUID exists in your mod's assets, has the right template, is not base-game, and no good is in a menu list (SBR cannot check this itself).
-- [ ] `SBR2_log.txt` shows `enclave_ok` for your mod, with no `enclave_warn`.
+- [ ] Every slot, building, animal and goods list your Enclave needs is your own Mod1 copy; the Region's `SlotBuildings` names your own slot buildings.
+- [ ] `SBR2_log.txt` shows `enclave_ok` for your mod and `enclave_addon_ok` for each accepted add-on, with no `enclave_warn`.
 - [ ] Every building, module and tab of your Enclave is in the file.
 - [ ] Every tab is also in `start`, `entry` or `population`.
-- [ ] Every `population` item has a trigger with the same count.
+- [ ] Every `population` item has a trigger with exactly the same count as the file.
+- [ ] Every `flags` row names your own FeatureUnlock flag and its items; no `own_trigger` item is left without a `flags` row unless you accept the warning.
 - [ ] No base-game goods, fertilities or population levels are listed; goods, goods lists, fertilities and population assets stay out of `start`, `population` and `keep_visible`.
+- [ ] Your mod makes the lists for its own people and its own goods, then adds its goods to SBR's six main goods lists (2001228058 to 2001228063).
+- [ ] If your people need attractiveness, your mod adds `CitySizes` rows to HappinessBalancing (141576) for its own population levels.
+- [ ] If your buildings need fire, riot or illness chance, `IncidentInfectable/IncidentInfectionChanceFactors` is set on your own building assets.
 - [ ] `network` uses only `dirt_road`, `brick_road`, `snow_road`, `quay`, `railway`, `canal`, `enbesa_dirt_road`, `enbesa_brick_road` and `enbesa_quay`.
 - [ ] `network_style` is removed; the Region asset names `Street` 2001228002, `QuayGroundDecal` 100446 and `QuayInvisibleGroundDecal` 101008.
 - [ ] SBR is bundled in your mod, and your `modinfo.json` depends on it.
