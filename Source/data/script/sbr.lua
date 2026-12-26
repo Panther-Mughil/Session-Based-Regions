@@ -193,24 +193,6 @@ local function max_ever_count(level)
     return nil
 end
 
--- Register the Enclave's own population unlock triggers for the current
--- participant. This is done on every full pass and never cached in _G: the
--- participant and the save can change inside one game process.
-local function register_triggers(sid, progression_items)
-    if type(progression_items) ~= "table" or #progression_items == 0 then return end
-    local triggers = {}
-    for i = 1, #progression_items do
-        local g = progression_items[i]
-        local qok, t = pcall(ts.ToolOneDataHelper.GetUnlockTriggerForAsset, g)
-        if qok and t and tonumber(t) and tonumber(t) ~= 0 then
-            triggers[tonumber(t)] = true
-        end
-    end
-    for t in pairs(triggers) do
-        pcall(ts.Conditions.RegisterTriggerForCurrentParticipant, t)
-    end
-end
-
 local function build_signature(encl, sid, is_creative)
     local sig = { sid = sid, creative = is_creative, levels = {}, flags = {} }
     local cur = (encl.by_session or {})[sid] or {}
@@ -406,9 +388,8 @@ local function apply()
     end
     table.sort(lock_set)
 
-    if not is_creative then
-        register_triggers(sid, (encl.progression or {})[sid])
-    end
+    -- Mods' own triggers register themselves (AutoRegisterTrigger); SBR does
+    -- not register them and never calls RegisterTriggerForCurrentParticipant.
 
     -- ---- read before write -----------------------------------------
     local unlocked_count, locked_count = 0, 0
