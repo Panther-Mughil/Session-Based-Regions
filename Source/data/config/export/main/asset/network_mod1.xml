@@ -1648,6 +1648,18 @@
         <AssociatedRegions>Meta;Moderate;Colony01;Arctic;Mod1</AssociatedRegions>
     </ModOp>
 
+    <!-- Region card ghost slots. Harbour Slot (Ghost) Colony01 (101629) has
+         no AssociatedRegions of its own: keep the global Building default
+         (properties.xml: Meta;Moderate;Colony01;Arctic) and append Mod1, the
+         same shape as the vanilla Harbour Slot (Ghost) Africa (114758) which
+         carries Meta;Moderate;Colony01;Arctic;Africa.
+         Airship Platform Slot (Ghost) (2632) carries Colony01 only: append
+         ;Mod1 and keep the existing region. -->
+    <ModOp Type="add" GUID="101629" Path="/Values/Building" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">
+        <AssociatedRegions>Meta;Moderate;Colony01;Arctic;Mod1</AssociatedRegions>
+    </ModOp>
+    <ModOp Type="add" GUID="2632" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+
     <!-- Bridges (BridgeBuilding) have no AssociatedRegions element of their own:
          keep the global Building default and append Mod1. -->
     <ModOp Type="add" GUID="101328" Path="/Values/Building" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">
