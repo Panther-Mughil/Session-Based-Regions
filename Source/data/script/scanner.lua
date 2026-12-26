@@ -1444,6 +1444,22 @@ local ok_scan, err_scan = xpcall(function()
         accepted[#accepted + 1] = rec
     end
 
+    -- tier_good may share a GUID with another tier_good entry (goods are
+    -- shared between Enclaves and add-ons), but not with a lockable item of
+    -- another Enclave. Refuse that tier_good entry only.
+    for _, rec in ipairs(accepted) do
+        local kept = {}
+        for _, g in ipairs(rec.tier_good) do
+            local owner = global_claims[g]
+            if owner and owner ~= rec.mod_id then
+                refuse_entry(rec, "tier_good", g, owner)
+            else
+                kept[#kept + 1] = g
+            end
+        end
+        rec.tier_good = kept
+    end
+
     -- ---- add-on files ------------------------------------------------
     -- Base merged records first, then all add-on files are collected:
     -- old form data/sbr/addons/<enclave_mod_id>.json and new form
@@ -1679,6 +1695,21 @@ local ok_scan, err_scan = xpcall(function()
         end
         return true, nil
     end
+    -- tier_good is free to share with any tier_good entry, but not with a
+    -- lockable claim of another Enclave or an add-on.
+    local function can_claim_tier_good(target_id, g)
+        local bo = base_owner[g]
+        if bo then
+            if bo ~= target_id then
+                return false, "other_enclave_item:" .. tostring(bo)
+            end
+            return false, "duplicate_guid"
+        end
+        local ao = addon_owner[g]
+        if ao then return false, "other_addon_item:" .. tostring(ao) end
+        return true, nil
+    end
+    local tier_good_addon_src = {}
 
     for _, rec in ipairs(accepted) do
         local target_id = rec.mod_id
@@ -1740,8 +1771,23 @@ local ok_scan, err_scan = xpcall(function()
                 for i = 1, #items do
                     local g = items[i]
                     if field == "tier_good" then
-                        -- never locked, so it claims nothing between add-ons
-                        merged.tier_good[#merged.tier_good + 1] = g
+                        -- Shared goods may repeat in any number of tier_good
+                        -- entries, but a tier_good entry may not name another
+                        -- Enclave's lockable item.
+                        local ok, why = can_claim_tier_good(target_id, g)
+                        if ok then
+                            merged.tier_good[#merged.tier_good + 1] = g
+                            local by_target = tier_good_addon_src[target_id]
+                            if not by_target then
+                                by_target = {}
+                                tier_good_addon_src[target_id] = by_target
+                            end
+                            local srcs = by_target[g]
+                            if not srcs then srcs = {} by_target[g] = srcs end
+                            srcs[addon_id] = true
+                        else
+                            log_addon_refuse(arec, target_id, why, field, g)
+                        end
                     elseif field == "tabs" then
                         local ok, why = can_claim_addon_tab(addon_id, target_id,
                             g, tab_claims)
@@ -1944,6 +1990,62 @@ local ok_scan, err_scan = xpcall(function()
     local final = {}
     for _, rec in ipairs(accepted) do
         final[#final + 1] = merged_by_mod[rec.mod_id]
+    end
+
+    -- Final cross-check: a tier_good entry from any base file or add-on is
+    -- refused when any Enclave (including its own) claims that GUID as a
+    -- lockable item. tier_good-to-tier_good sharing stays free.
+    local final_lockable = {}
+    for _, rec in ipairs(final) do
+        for g in pairs(claimed_set(rec)) do
+            if final_lockable[g] == nil then final_lockable[g] = rec.mod_id end
+        end
+    end
+    for _, rec in ipairs(final) do
+        local base_rec = base_by_mod[rec.mod_id]
+        local base_tg = {}
+        if base_rec then
+            for _, g in ipairs(base_rec.tier_good) do base_tg[g] = true end
+        end
+        local kept = {}
+        local refused_g = {}
+        for _, g in ipairs(rec.tier_good) do
+            local owner = final_lockable[g]
+            if owner then
+                if not refused_g[g] then
+                    refused_g[g] = true
+                    if base_tg[g] then
+                        refused_entries = refused_entries + 1
+                        enclave_log("enclave_warn", "mod=" .. rec.mod_id
+                            .. " entry_refused:duplicate_guid:tier_good:"
+                            .. tostring(g) .. ":with:" .. tostring(owner))
+                    end
+                    local by_target = tier_good_addon_src[rec.mod_id]
+                    local srcs = by_target and by_target[g]
+                    if srcs then
+                        local why = (owner ~= rec.mod_id)
+                            and ("other_enclave_item:" .. tostring(owner))
+                            or "duplicate_guid"
+                        for src_addon in pairs(srcs) do
+                            refused_entries = refused_entries + 1
+                            enclave_log("enclave_warn", "addon=" .. tostring(src_addon)
+                                .. " adds_to=" .. tostring(rec.mod_id)
+                                .. " entry_refused:" .. why .. ":tier_good:"
+                                .. tostring(g))
+                        end
+                    end
+                    if not base_tg[g] and not srcs then
+                        refused_entries = refused_entries + 1
+                        enclave_log("enclave_warn", "mod=" .. rec.mod_id
+                            .. " entry_refused:duplicate_guid:tier_good:"
+                            .. tostring(g) .. ":with:" .. tostring(owner))
+                    end
+                end
+            else
+                kept[#kept + 1] = g
+            end
+        end
+        rec.tier_good = kept
     end
 
     -- ---- build the runtime tables ------------------------------------
