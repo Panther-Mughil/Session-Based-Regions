@@ -8,28 +8,44 @@ All notable changes to this project are listed here. The format follows [Keep a 
 
 ### Breaking
 
-- SBR 1.0.3 replaces the 1.0.2 design that borrowed a vanilla region. Every Enclave now lives on the game's free region slot **Mod1**, and each Enclave mod provides its own Region asset with `<RegionID>Mod1</RegionID>`, its own map and its own session.
+- SBR 1.0.3 replaces the 1.0.2 design that borrowed a vanilla region. Every Enclave now lives on the game's free region slot **Mod1**, and each Enclave mod provides its own Region asset with `<RegionID>Mod1</RegionID>`, its own map and its own session. SBR tags no base-game building, module, slot or animal: an Enclave makes its own Mod1 copies.
 - Enclave files must be format 2 (`sbr_enclave_format: 2`). A format-1 file is refused with `unsupported_format:1`.
 - `host` no longer picks a region: only Mod1 (`"mod1"` or `"Mod1"`) is accepted; anything else is refused with `unknown_host`.
 - The `network` part takes nine shared Mod1 street names (`dirt_road`, `brick_road`, `snow_road`, `quay`, `railway`, `canal`, `enbesa_dirt_road`, `enbesa_brick_road`, `enbesa_quay`). `paved_road` is replaced by `brick_road`; `network_style` is removed.
 - SBR no longer hides a host region's build menu or restores it. SBR now shows the current Enclave's earned items and locks the other Enclaves' items.
 - The right-click menu switch and the bottom-bar road shortcut are removed, and so is `sbr_features.lua`.
-- All log and state files now start with `SBR2_` (`SBR2_log.txt`, `SBR2_state_earned_<participant>_<save>.txt`).
+- SBR writes only `SBR2_log.txt`. There is no earned-item state file and no ledger; `SBR2_state_earned_<participant>_<save>.txt` is gone. Progress uses the author's own FeatureUnlock flags in `flags` rows.
+- Base-game content tags are removed: the 90 `;Mod1` tags on special buildings and modules and the 26 `Mod1` tags on base-game service buildings. The shared Clay Deposit slot (101061) and the 15 New World animal tags are removed from the Mod1 slot file.
+- Two mods claiming one session: the first by `ModID` stays, the other file is refused and named (1.0.2 refused both).
+- Two mods claiming one GUID: only that entry is refused and logged; the rest of the file still loads (1.0.2 refused the whole file).
 
 ### Added
 
 - The Mod1 build menu, empty for both menu views, with the shared Network tab.
 - The Mod1 ornament menu behind the tree button, with Old World, New World, Enbesa, Arctic, Special, Creative, Park, City and Industry tabs, and every vanilla ornament of every region allowed in Mod1.
 - Twelve shared Mod1 streets owned by SBR: nine buildable (SBR Dirt Road, SBR Brick Road, SBR Quay, SBR Rails, SBR Canal, SBR Snow Street, SBR Enbesa Dirt Road, SBR Enbesa Brick Road, SBR Enbesa Quay) and three quay streets laid by a road on water.
-- A Mod1 goods filter with a complete copy of its product lists.
+- A Mod1 goods menu of seven assets: the goods filter 2001228057 and six main lists 2001228058 to 2001228063, each a verbatim copy of its New World original pointing at the vanilla small lists (48 assets become 7; the 41 copied list assets 2001228064 to 2001228104 are removed).
 - Ten Mod1 specialist target pools joined to the game's own target lists.
-- Four Mod1-only animal sets copied from the base game: seagull, small fish, blue whale and orca.
+- Four Mod1-only animal sets copied verbatim from the base game: BirdFlock Seagull 2001228125 (from 1000071), FishFlock Small 2001228126 (from 1003272), FishShoal BlueWhale 2001228127 (from 1001789) and FishShoal Orca 2001228128 (from 1003234), tagged `AutoSpawn_Regions` `Mod1`.
+- `AttractivenessConfig` on HappinessBalancing (141576) for Mod1 with `FeatureEnabled` 1 and an empty `CitySizes` list; each Enclave adds its own population rows.
+- Enclave file `flags` rows (`[{ "flag": GUID, "guids": [GUID, ...] }]`) for the author's own FeatureUnlock flags, and optional `protected` GUIDs that add-ons may not remove (default: the Enclave's `tabs` and `start` items).
+- Add-ons: the old form `data/sbr/addons/<enclave_mod_id>.json` and the new form `data/sbr/addons.json` with `"enclaves": { "<enclave_mod_id>": { ... } }`. A section has `add`, `change` and `remove`; one add-on item may be listed for several Enclaves; two add-ons changing one item resolve by `ModID` order (first wins, the other logged); a section for an absent Enclave is ignored; a bad section or entry never stops the others.
+- Scanner retries: a failed scan or missing `mod-loader.log` retries up to 5 tries, then writes one clear `enclave_scan_skip reason=no_mod_loader_log ...` line. The log folder is probed once per game start. No in-game message is shown.
 
 ### Changed
 
-- `scanner.lua` reads only Enclave files and add-on files (format 2). It reads no asset XML and refuses any GUID below 1,000,000,000, except a shared submod good in `tier_good`.
-- `sbr.lua` locks only the other Enclaves' items and unlocks the current Enclave's earned items. It does nothing in a vanilla region or on the world map.
-- Slim Tabs and Tab Fusion are removed from SBR. Their retired category GUIDs 2001229957, 2001229958 and 2001229959 are never reused.
+- `scanner.lua` scans once per game start and reads only Enclave files and add-on files (format 2). It reads `modinfo.json` only for a mod that has an Enclave or add-on file, never base-game data or other mod files, and no asset XML. It refuses any GUID below 1,000,000,000, except a shared submod good in `tier_good`.
+- `keep_visible` and `tier_good` are per Enclave. `tier_good` never claims a GUID between Enclaves or add-ons; `keep_visible` still claims its GUID. An add-on tab may stand in `tabs` and in an unlock list, as in an Enclave file.
+- A `population` row of an add-on may use a tier declared in the add-on or a tier of the target Enclave.
+- `sbr.lua` locks only the other Enclaves' items and unlocks the current Enclave's earned items. It does nothing in a vanilla region or on the world map. It reads no save-ID, earned cache or trigger registration cache; the light tick compares the session, creative mode, every Enclave's tier peaks and every author flag, and a full pass runs at least every 30 s.
+- `sbr.lua` no longer registers or runs triggers; mod triggers auto-register themselves. The `OnSessionEnter` hook is removed.
+- The `own_trigger_unremembered:<GUID>` warning is logged for an `own_trigger` item not covered by a `flags` row.
+- Slim Tabs and Tab Fusion are removed from SBR and archived. Their retired category GUIDs 2001229957, 2001229958 and 2001229959 are never reused.
+
+### Removed and retired
+
+- Removed: the earned-item state file and ledger, the save ID and its 17 flags 2001229975 to 2001229991, `sbr_features.lua` and side-feature GUID 2001229993, the 90 special-building tags, the 26 base-game service-building menu tags, the 15 New World animal tags, the shared Clay Deposit slot row (101061), and the 41 copied goods list assets 2001228064 to 2001228104.
+- Slim Tabs and Tab Fusion are archived under `archive/2026-12-26-slim_tabs_and_tab_fusion/`; `mod1_special_buildings.xml` is archived under `archive/2026-12-26-mod1_special_buildings/`. Both are repository reference only and are not part of `Source/` or a release.
 
 ## [1.0.2] - 2026-12-24
 
