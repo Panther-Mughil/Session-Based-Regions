@@ -950,7 +950,8 @@ local ok_scan, err_scan = xpcall(function()
         return tonumber(g)
     end
 
-    local function parse_addon_section(section, addon_mod, target_id, root_format, path)
+    local function parse_addon_section(section, addon_mod, target_id, root_format, path,
+            target_tiers)
         if not is_json_object(section) then return nil, "not_object" end
         local warnings = {}
         local rec = {
@@ -1098,7 +1099,10 @@ local ok_scan, err_scan = xpcall(function()
                         end
                         local tname = row.tier
                         local count = row.count
-                        if type(tname) ~= "string" or not rec.tiers[tname] then
+                        local tier_ok = type(tname) == "string"
+                            and (rec.tiers[tname] ~= nil
+                                or (target_tiers and target_tiers[tname] ~= nil))
+                        if not tier_ok then
                             drop("unknown_tier", "population", tostring(tname))
                         elseif type(count) ~= "number" or count ~= math.floor(count)
                                 or count <= 0 then
@@ -1527,7 +1531,8 @@ local ok_scan, err_scan = xpcall(function()
                         -- An Enclave that is not installed is ignored without an error.
                         if base_by_mod[tid] and mod.mod_id ~= tid then
                             local arec, verr = parse_addon_section(
-                                adoc.enclaves[tid], mod, tid, root_format, apath)
+                                adoc.enclaves[tid], mod, tid, root_format, apath,
+                                base_by_mod[tid].tiers)
                             if not arec then
                                 refused_entries = refused_entries + 1
                                 enclave_log("enclave_warn", "addon=" .. tostring(mod.mod_id)
@@ -1591,7 +1596,8 @@ local ok_scan, err_scan = xpcall(function()
                             end
                         end
                         local arec, verr = parse_addon_section(
-                            section, mod, target.mod_id, root_format, apath)
+                            section, mod, target.mod_id, root_format, apath,
+                            target.tiers)
                         if not arec then
                             skipped = skipped + 1
                             enclave_log("enclave_skip", "path=" .. apath .. " mod="
