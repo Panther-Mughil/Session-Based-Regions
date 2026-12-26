@@ -1048,9 +1048,11 @@
         </Mod1>
     </ModOp>
 
-    <!-- Mod1 RightClickMenuRegions: SBR Dirt Road (2001228002) in the vanilla
-         CustomizableButtonConfig shape; Enclaves add their own first house, marketplace,
-         small warehouse and timber chain to the same RightClickBuildings list. -->
+    <!-- Mod1 RightClickMenuRegions: one neutral right-click wheel owned by SBR alone,
+         in the vanilla nine-entry order and shape: SBR Quay (2001228004), an empty
+         button, the four vanilla tool buttons 2001775, 2001044, 2001043, 2001042,
+         SBR Dirt Road (2001228002), SBR Paved Road (2001228003), an empty button.
+         Enclaves do not add to this list. -->
     <ModOp Type="add" GUID="500107" Path="/Values/RightClickMenu/RightClickMenuRegions">
         <Mod1>
             <RightClickBuildings>
@@ -1059,7 +1061,93 @@
                         <Template>CustomizableButtonConfig</Template>
                         <Values>
                             <CustomizableButtonConfig>
+                                <CustomizableBuilding>2001228004</CustomizableBuilding>
+                                <BuildingInfotip>500132</BuildingInfotip>
+                            </CustomizableButtonConfig>
+                        </Values>
+                    </Config>
+                </Item>
+                <Item>
+                    <Config>
+                        <Template>CustomizableButtonConfig</Template>
+                        <Values>
+                            <CustomizableButtonConfig>
+                                <BuildingInfotip>500132</BuildingInfotip>
+                            </CustomizableButtonConfig>
+                        </Values>
+                    </Config>
+                </Item>
+                <Item>
+                    <Config>
+                        <Template>CustomizableButtonConfig</Template>
+                        <Values>
+                            <CustomizableButtonConfig>
+                                <CustomizableBuilding>2001775</CustomizableBuilding>
+                                <BuildingInfotip>500132</BuildingInfotip>
+                            </CustomizableButtonConfig>
+                        </Values>
+                    </Config>
+                </Item>
+                <Item>
+                    <Config>
+                        <Template>CustomizableButtonConfig</Template>
+                        <Values>
+                            <CustomizableButtonConfig>
+                                <CustomizableBuilding>2001044</CustomizableBuilding>
+                                <BuildingInfotip>500132</BuildingInfotip>
+                            </CustomizableButtonConfig>
+                        </Values>
+                    </Config>
+                </Item>
+                <Item>
+                    <Config>
+                        <Template>CustomizableButtonConfig</Template>
+                        <Values>
+                            <CustomizableButtonConfig>
+                                <CustomizableBuilding>2001043</CustomizableBuilding>
+                                <BuildingInfotip>500132</BuildingInfotip>
+                            </CustomizableButtonConfig>
+                        </Values>
+                    </Config>
+                </Item>
+                <Item>
+                    <Config>
+                        <Template>CustomizableButtonConfig</Template>
+                        <Values>
+                            <CustomizableButtonConfig>
+                                <CustomizableBuilding>2001042</CustomizableBuilding>
+                                <BuildingInfotip>500132</BuildingInfotip>
+                            </CustomizableButtonConfig>
+                        </Values>
+                    </Config>
+                </Item>
+                <Item>
+                    <Config>
+                        <Template>CustomizableButtonConfig</Template>
+                        <Values>
+                            <CustomizableButtonConfig>
                                 <CustomizableBuilding>2001228002</CustomizableBuilding>
+                                <BuildingInfotip>500132</BuildingInfotip>
+                            </CustomizableButtonConfig>
+                        </Values>
+                    </Config>
+                </Item>
+                <Item>
+                    <Config>
+                        <Template>CustomizableButtonConfig</Template>
+                        <Values>
+                            <CustomizableButtonConfig>
+                                <CustomizableBuilding>2001228003</CustomizableBuilding>
+                                <BuildingInfotip>500132</BuildingInfotip>
+                            </CustomizableButtonConfig>
+                        </Values>
+                    </Config>
+                </Item>
+                <Item>
+                    <Config>
+                        <Template>CustomizableButtonConfig</Template>
+                        <Values>
+                            <CustomizableButtonConfig>
                                 <BuildingInfotip>500132</BuildingInfotip>
                             </CustomizableButtonConfig>
                         </Values>

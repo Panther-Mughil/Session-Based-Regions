@@ -40,6 +40,7 @@ All notable changes to this project are listed here. The format follows [Keep a 
 
 ### Changed
 
+- The Mod1 right-click menu is now one neutral nine-entry wheel owned by SBR alone: SBR Quay, the four vanilla tool buttons, SBR Dirt Road and SBR Paved Road, with two empty buttons. Enclaves no longer add their buildings to it.
 - The `sbr.lua` trigger Run Session Based Regions (2001229992) now uses a 500 ms timer and reset timer; the scanner trigger Run SBR scanner (2001229994) stays at 2000 ms. A tick reads the session first: an unchanged session inside the 2 s window returns at once, while a changed session applies in that same tick. Tier, flag and creative checks run at most every 2 s, the full safety pass stays at least every 30 s, all functions are built once into `_G` under `SBR2_CORE_1.0.3`, each Enclave's sorted lock list is built once per scan and reused (creative unlock list cached too; no other unlock list cached), nothing read from the savegame is cached for an unlock decision, and the `apply` log line carries `| ms=<n>` from a protected `os.clock`.
 - The Clove Monsoon enclave file adds Zinjira Clay Pit (2001203380) to `start`, so it unlocks in Zinjira and locks in Marudia.
 - `scanner.lua` scans once per game start and reads only Enclave files and add-on files (format 2). It reads `modinfo.json` only for a mod that has an Enclave or add-on file, never base-game data or other mod files, and no asset XML. It refuses any GUID below 1,000,000,000, except a shared submod good in `tier_good`.

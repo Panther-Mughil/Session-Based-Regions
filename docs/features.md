@@ -22,7 +22,7 @@ Mod makers: see [The Enclave file](enclave_file.md).
 
 ## Mod1 build menu
 
-SBR creates an empty Mod1 build menu for both menu views. It holds one shared **Network** tab. SBR also creates the Mod1 containers for the pin buttons and the right-click menu. An Enclave mod adds its own tabs and buildings to the Mod1 build menu.
+SBR creates an empty Mod1 build menu for both menu views. It holds one shared **Network** tab. SBR also owns the Mod1 pin buttons and the Mod1 right-click menu. The right-click menu is one neutral wheel for every Enclave (SBR Quay, the vanilla tool buttons, SBR Dirt Road and SBR Paved Road); Enclave mods do not add their own buildings to it. An Enclave mod adds its own tabs and buildings to the Mod1 build menu.
 
 ## Ornament menu
 
