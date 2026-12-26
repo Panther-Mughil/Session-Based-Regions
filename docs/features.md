@@ -60,20 +60,6 @@ SBR defines ten Mod1 specialist target pools and joins them to the game's own li
 
 SBR tags the game's special buildings and modules (power plants, docklands, monuments, harbours and others) so Mod1 is allowed for them. The tag adds no menu entry; an Enclave file lists what it wants.
 
-## Slim Tabs
-
-Construction menu tabs are narrower, so about 10 fit instead of 7. Another mod that only narrows the tabs is switched off.
-
-## Tab Fusion
-
-Old World only, in the tier view. It acts only when there are **more than 10 tabs**. It joins one pair at a time until the tabs fit:
-
-1. Tourists and Scholars
-2. Farmers and Workers
-3. Engineers and Investors
-
-Another mod that only joins these tabs is switched off. Mods that sort buildings into folders keep working.
-
 ## Logs and state files
 
 They are in the game's `logs` folder, or in `Documents/Anno 1800/logs` if that cannot be written. All names start with `SBR2_`.

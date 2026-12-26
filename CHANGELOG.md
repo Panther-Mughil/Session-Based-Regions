@@ -29,7 +29,7 @@ All notable changes to this project are listed here. The format follows [Keep a 
 
 - `scanner.lua` reads only Enclave files and add-on files (format 2). It reads no asset XML and refuses any GUID below 1,000,000,000, except a shared submod good in `tier_good`.
 - `sbr.lua` locks only the other Enclaves' items and unlocks the current Enclave's earned items. It does nothing in a vanilla region or on the world map.
-- Slim Tabs and Tab Fusion are unchanged.
+- Slim Tabs and Tab Fusion are removed from SBR. Their retired category GUIDs 2001229957, 2001229958 and 2001229959 are never reused.
 
 ## [1.0.2] - 2026-12-24
 

@@ -4,11 +4,6 @@ Session Based Regions (SBR) is one shared Anno 1800 mod. Other mods build **Encl
 
 Mod ID `session_based_regions`, version `1.0.3`. SBR creates an empty Mod1 build menu with one shared Network tab, a Mod1 ornament menu, a Mod1 goods filter, specialist target lists and the special buildings Mod1 allows. SBR owns twelve shared streets: nine buildable in the Network tab and three quay streets. Inside an Enclave, SBR shows that Enclave's earned items and locks the items of the other Enclaves. Outside every Enclave it changes nothing.
 
-Two small parts come nested inside SBR:
-
-- **Slim Tabs** makes the construction menu tabs narrower, so about 10 fit instead of 7.
-- **Tab Fusion** joins population tabs in the Old World when there are more than 10 tabs. Other mods that only join or narrow the tabs are switched off.
-
 ## Install
 
 Players do not install SBR on its own. It comes inside an Enclave mod (for example Land of Harvests or The Golden Fibre), as a nested folder in that mod. Install the Enclave mod and start the game with the mod loader (GU17 or later).
