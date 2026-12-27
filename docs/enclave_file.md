@@ -11,7 +11,7 @@ The game gives every session in a region the same build menu. SBR changes that:
 - Inside your Enclave, its earned items are shown. Other Enclaves' items are locked.
 - Outside every Enclave (a vanilla region or the world map) SBR writes nothing.
 - When only one Enclave is installed, there is nothing to lock from another Enclave.
-- SBR stores no progress file and no save ID of its own. On each pass it works out the Enclave's open items from its `start`, `entry` and `population` rows (using the save's highest-ever counts), the author's own FeatureUnlock flags for `flags` rows, and creative mode.
+- SBR stores no progress file and no save ID of its own; its only state file is the short-lived `SBR2_rightclick.txt` holding the player's own right-click setting while the wheel is off inside an Enclave. On each pass it works out the Enclave's open items from its `start`, `entry` and `population` rows (using the save's highest-ever counts), the author's own FeatureUnlock flags for `flags` rows, and creative mode.
 - In creative mode every item the Enclave lists is open.
 
 SBR does not make your buildings or menu tabs. Your mod adds them to the Mod1 construction menu itself. The Enclave file tells SBR which of them belong to your Enclave. SBR also tags no base-game building, module, slot or animal: make your own Mod1 copy of anything you want.
@@ -494,7 +494,7 @@ If there is no `enclave_ok`, `enclave_skip`, `enclave_addon_ok` or `section_refu
 
 ## Logs and state files
 
-SBR writes one log file, `SBR2_log.txt`, in the game's `logs` folder, or in `Documents/Anno 1800/logs` if that cannot be written. There are no state files and no earned-item file in SBR 1.0.3. The only file SBR creates besides the log is a short-lived `SBR2_probe.tmp` to test whether the log folder can be written, and it removes it at once. Flag progress lives in the savegame through the author's own FeatureUnlock flags.
+SBR writes one log file, `SBR2_log.txt`, in the game's `logs` folder, or in `Documents/Anno 1800/logs` if that cannot be written. Its only state file is the short-lived `SBR2_rightclick.txt` (the player's own right-click setting while the wheel is off inside an Enclave, removed after the restore holds for 5 s). There is no earned-item file in SBR 1.0.3. The only other file SBR creates is a short-lived `SBR2_probe.tmp` to test whether the log folder can be written, and it removes it at once. Flag progress lives in the savegame through the author's own FeatureUnlock flags.
 
 ## Checklist before release
 

@@ -1,0 +1,71 @@
+<ModOps>
+    <!-- Quick-build bar pin defaults: the Old World (Moderate) row's second
+         pin is Paved Street (1010035) instead of Farmer Residence (1010343).
+         Same ModOp as SBR 1.0.2 quickbar.xml, Moderate block only.
+         Colony01, Arctic and Africa stay vanilla. Mod1's own pin row is in
+         mod1_menu.xml and is not touched here. Merge is idempotent. -->
+    <ModOp Type="merge" GUID="25000035"
+        Path="/Values/ConstructionMenu/PinButtonRegions/Moderate/PinButtonListLeft/Item[2]/Config/Values/CustomizableButtonConfig">
+        <CustomizableBuilding>1010035</CustomizableBuilding>
+    </ModOp>
+    <!-- SBR quick_menus module: same Trigger shape as Run SBR scanner
+         (2001229994), 500 ms ConditionTimer like sbr.lua, auto-registered,
+         running the quick_menus module data/script/quick_menus.lua. GUID
+         2001229995 was proven free in SBR's reserved block. 2001229993 is
+         retired and never reused. Remove this Include and SBR still works. -->
+    <ModOp Type="addNextSibling" GUID="130248">
+        <Asset>
+            <Template>Trigger</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001229995</GUID>
+                    <Name>Run SBR quick menus</Name>
+                </Standard>
+                <Trigger>
+                    <TriggerCondition>
+                        <Template>ConditionTimer</Template>
+                        <Values>
+                            <Condition />
+                            <ConditionTimer>
+                                <TimeLimit>500</TimeLimit>
+                            </ConditionTimer>
+                        </Values>
+                    </TriggerCondition>
+                    <TriggerActions>
+                        <Item>
+                            <TriggerAction>
+                                <Template>ActionExecuteScript</Template>
+                                <Values>
+                                    <Action />
+                                    <ActionExecuteScript>
+                                        <ScriptFileName>data/script/quick_menus.lua</ScriptFileName>
+                                    </ActionExecuteScript>
+                                </Values>
+                            </TriggerAction>
+                        </Item>
+                    </TriggerActions>
+                    <ResetTrigger>
+                        <Template>AutoCreateTrigger</Template>
+                        <Values>
+                            <Trigger>
+                                <TriggerCondition>
+                                    <Template>ConditionTimer</Template>
+                                    <Values>
+                                        <Condition />
+                                        <ConditionTimer>
+                                            <TimeLimit>500</TimeLimit>
+                                        </ConditionTimer>
+                                    </Values>
+                                </TriggerCondition>
+                            </Trigger>
+                        </Values>
+                    </ResetTrigger>
+                </Trigger>
+                <TriggerSetup>
+                    <AutoRegisterTrigger>1</AutoRegisterTrigger>
+                    <UsedBySecondParties>0</UsedBySecondParties>
+                </TriggerSetup>
+            </Values>
+        </Asset>
+    </ModOp>
+</ModOps>

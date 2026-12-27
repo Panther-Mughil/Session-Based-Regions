@@ -12,9 +12,10 @@ Enclave makers: download `Session_Based_Regions_<version>.zip` from the [Release
 
 ## How it works
 
-Two scripts in `Source/data/script/`:
+Three scripts in `Source/data/script/`:
 - `scanner.lua` scans once per game start and reads only each active mod's Enclave file and add-on files. It retries a failed scan up to 5 tries, then writes one clear line. It reads no asset XML and no base-game data.
-- `sbr.lua` shows the current Enclave's earned items and locks the other Enclaves' items for each save. It uses a light tick and a full pass at least every 30 s; it writes no state file.
+- `sbr.lua` shows the current Enclave's earned items and locks the other Enclaves' items for each save. It uses a light tick and a full pass at least every 30 s.
+- `quick_menus.lua` (trigger Run SBR quick menus 2001229995, 500 ms) is the quick bar and wheel module. It turns the right-click wheel off inside an Enclave, restores the player's own setting outside, and remembers it once in a short-lived `SBR2_rightclick.txt`. It reads Enclave sessions only from the scanner's published result and is independent of `sbr.lua`.
 
 ## For Enclave mod makers
 
@@ -67,8 +68,8 @@ SBR's claims in the community GuidRanges list (pull request 184, merged 2026-12-
 - Every Enclave file must be format 2 (`sbr_enclave_format: 2`) and every Enclave must live on Region Mod1.
 - `host` no longer picks a region; only Mod1 is accepted.
 - `network` uses the nine shared Mod1 street names; `paved_road` is now `brick_road`, and `network_style` is removed.
-- SBR no longer hides a host region's menu or restores it, and the right-click menu switch and quick-bar road shortcut are removed.
-- SBR writes only `SBR2_log.txt`; the earned-item state file and ledger are removed, and progress uses the author's own FeatureUnlock flags in `flags` rows.
+- SBR no longer hides a host region's menu or restores it. The right-click menu switch returns as the separate `quick_menus` module (wheel off inside Enclaves, player's setting restored outside), and the Old World quick bar's second pin is Paved Street (1010035).
+- SBR writes `SBR2_log.txt` and the temporary right-click state file `SBR2_rightclick.txt`; the earned-item state file and ledger are removed, and progress uses the author's own FeatureUnlock flags in `flags` rows.
 - SBR adds no Mod1 tag to base-game content: authors make their own copies of buildings, slots and animals (except SBR's four shared animal sets). 
 
 ## Test status
@@ -86,6 +87,7 @@ Not tested: a normal game, saving and reloading inside an Enclave, two saves loa
 - **Computer rivals:** nothing in the files keeps a rival in one Enclave from using another Enclave's buildings.
 - **Other mods' buildings:** they need the Mod1 tag before they can be built in an Enclave.
 - **Flags and `own_trigger`:** SBR stores no earned file; an `own_trigger` item is remembered across Enclaves only while a `flags` row covers it. Otherwise the log carries `own_trigger_unremembered:<GUID>`.
+- **One region slot shows one wheel:** the game keys the right-click wheel and quick bar by region, so Mod1 shows one right-click wheel for every Enclave. Every Enclave keeps its own region card in the map and region menus. The Old World quick bar row carries both Dirt Road and Paved Street as a workaround for a second Enclave falling back to that row.
 
 ## Repository layout
 
