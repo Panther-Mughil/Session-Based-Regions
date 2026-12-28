@@ -3,28 +3,28 @@
          Sub-band: 2001228057-2001228063 (7 assets). The old sub-band
          2001228064-2001228104 (48 assets) is retired and never reused.
 
-         ProductFilter 2001228057 (Filter by Good Type - Mod1) is a copy of the vanilla
+         ProductFilter 2001228057 (SBR Goods Filter) is a copy of the vanilla
          Filter by Good Type - KontorSouthAmerica (502029); its six category lists keep
          their GUIDs and each is now a verbatim copy of its New World original, with the
          original entries unchanged and pointing at the vanilla small lists, New World
          goods included:
-           All Goods            17624 -> 2001228058 (copy of 502067)
-           Consumer Goods       11511 -> 2001228059 (copy of 502034)
-           Construction Material 11510 -> 2001228060 (copy of 501957)
-           Raw Materials        11512 -> 2001228061 (copy of 502053)
-           Agricultural Products 11513 -> 2001228062 (copy of 502041)
-           Intermediate Products 11514 -> 2001228063 (copy of 502047)
+           SBR All Goods            17624 -> 2001228058 (copy of 502067)
+           SBR Consumer Goods       11511 -> 2001228059 (copy of 502034)
+           SBR Construction Materials 11510 -> 2001228060 (copy of 501957)
+           SBR Raw Materials        11512 -> 2001228061 (copy of 502053)
+           SBR Agricultural Products 11513 -> 2001228062 (copy of 502041)
+           SBR Intermediate Products 11514 -> 2001228063 (copy of 502047)
          An Enclave makes the lists for its own people and its own goods, then adds the
          goods to these six main lists. Vanilla lists are only read, never edited. -->
 
-    <!-- Filter by Good Type - Mod1 (2001228057), copy of Filter by Good Type - KontorSouthAmerica (502029) -->
+    <!-- SBR Goods Filter (2001228057), copy of Filter by Good Type - KontorSouthAmerica (502029) -->
     <ModOp Type="addNextSibling" GUID="502029">
         <Asset>
             <Template>ProductFilter</Template>
             <Values>
                 <Standard>
                     <GUID>2001228057</GUID>
-                    <Name>Filter by Good Type - Mod1</Name>
+                    <Name>SBR Goods Filter</Name>
                 </Standard>
                 <ProductFilter>
                     <Categories>
@@ -59,14 +59,14 @@
         </Asset>
     </ModOp>
 
-    <!-- All goods category: AllGoodsUnlock_Mod1Sort_WithoutOil (2001228058), copy of AllGoodsUnlock_SouthAmericaSort_WithoutOil (502067) -->
+    <!-- All goods category: SBR All Goods (2001228058), copy of AllGoodsUnlock_SouthAmericaSort_WithoutOil (502067) -->
     <ModOp Type="addNextSibling" GUID="502067">
         <Asset>
             <Template>ProductList</Template>
             <Values>
                 <Standard>
                     <GUID>2001228058</GUID>
-                    <Name>AllGoodsUnlock_Mod1Sort_WithoutOil</Name>
+                    <Name>SBR All Goods</Name>
                     <IconFilename>data/ui/2kimages/main/icons/icon_session_southamerica.png</IconFilename>
                 </Standard>
                 <ProductList>
@@ -93,14 +93,14 @@
         </Asset>
     </ModOp>
 
-    <!-- Consumer goods category: AllConsumerGoods_Mod1Sort (2001228059), copy of AllConsumerGoods_SouthAmericaSort (502034) -->
+    <!-- Consumer goods category: SBR Consumer Goods (2001228059), copy of AllConsumerGoods_SouthAmericaSort (502034) -->
     <ModOp Type="addNextSibling" GUID="502034">
         <Asset>
             <Template>ProductList</Template>
             <Values>
                 <Standard>
                     <GUID>2001228059</GUID>
-                    <Name>AllConsumerGoods_Mod1Sort</Name>
+                    <Name>SBR Consumer Goods</Name>
                     <IconFilename>data/ui/2kimages/main/icons/icon_session_southamerica.png</IconFilename>
                 </Standard>
                 <ProductList>
@@ -125,14 +125,14 @@
         </Asset>
     </ModOp>
 
-    <!-- Construction materials category: ConstructionMaterials_Mod1 (2001228060), copy of ConstructionMaterials (501957) -->
+    <!-- Construction materials category: SBR Construction Materials (2001228060), copy of ConstructionMaterials (501957) -->
     <ModOp Type="addNextSibling" GUID="501957">
         <Asset>
             <Template>ProductList</Template>
             <Values>
                 <Standard>
                     <GUID>2001228060</GUID>
-                    <Name>ConstructionMaterials_Mod1</Name>
+                    <Name>SBR Construction Materials</Name>
                 </Standard>
                 <ProductList>
                     <List>
@@ -166,14 +166,14 @@
         </Asset>
     </ModOp>
 
-    <!-- Raw materials category: AllRawMaterials_Mod1Sort (2001228061), copy of AllRawMaterials_SouthAmericaSort (502053) -->
+    <!-- Raw materials category: SBR Raw Materials (2001228061), copy of AllRawMaterials_SouthAmericaSort (502053) -->
     <ModOp Type="addNextSibling" GUID="502053">
         <Asset>
             <Template>ProductList</Template>
             <Values>
                 <Standard>
                     <GUID>2001228061</GUID>
-                    <Name>AllRawMaterials_Mod1Sort</Name>
+                    <Name>SBR Raw Materials</Name>
                     <IconFilename>data/ui/2kimages/main/icons/icon_session_southamerica.png</IconFilename>
                 </Standard>
                 <ProductList>
@@ -188,14 +188,14 @@
         </Asset>
     </ModOp>
 
-    <!-- Agriculture category: AllAgricultureGoods_Mod1Sort (2001228062), copy of AllAgricultureGoods_SouthAmericaSort (502041) -->
+    <!-- Agriculture category: SBR Agricultural Products (2001228062), copy of AllAgricultureGoods_SouthAmericaSort (502041) -->
     <ModOp Type="addNextSibling" GUID="502041">
         <Asset>
             <Template>ProductList</Template>
             <Values>
                 <Standard>
                     <GUID>2001228062</GUID>
-                    <Name>AllAgricultureGoods_Mod1Sort</Name>
+                    <Name>SBR Agricultural Products</Name>
                     <IconFilename>data/ui/2kimages/main/icons/icon_session_southamerica.png</IconFilename>
                 </Standard>
                 <ProductList>
@@ -210,14 +210,14 @@
         </Asset>
     </ModOp>
 
-    <!-- Intermediate goods category: AllIntermediateGoods_Mod1Sort (2001228063), copy of AllIntermediateGoods_SouthAmericaSort (502047) -->
+    <!-- Intermediate goods category: SBR Intermediate Products (2001228063), copy of AllIntermediateGoods_SouthAmericaSort (502047) -->
     <ModOp Type="addNextSibling" GUID="502047">
         <Asset>
             <Template>ProductList</Template>
             <Values>
                 <Standard>
                     <GUID>2001228063</GUID>
-                    <Name>AllIntermediateGoods_Mod1Sort</Name>
+                    <Name>SBR Intermediate Products</Name>
                     <IconFilename>data/ui/2kimages/main/icons/icon_session_southamerica.png</IconFilename>
                 </Standard>
                 <ProductList>

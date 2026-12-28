@@ -58,7 +58,7 @@ Inside an Enclave, its file sets when each of the nine buildable items opens: fr
 
 ## Goods filter
 
-SBR's goods menu is seven assets: the **Filter by Good Type - Mod1** (2001228057) and six main lists (2001228058 to 2001228063). Each main list is a copy of its New World original, points at the vanilla small lists and includes the New World goods.
+SBR's goods menu is seven assets: the **SBR Goods Filter** (2001228057) and six main lists (2001228058 to 2001228063): SBR All Goods, SBR Consumer Goods, SBR Construction Materials, SBR Raw Materials, SBR Agricultural Products and SBR Intermediate Products. Each main list is a copy of its New World original, points at the vanilla small lists and includes the New World goods.
 
 An Enclave makes the product lists for its own people and its own goods, then adds the goods to SBR's six main lists.
 

@@ -5,6 +5,7 @@ All notable changes to this project are listed here. The format follows [Keep a 
 ## [Unreleased]
 
 - Removed and retired: SBR's ten Mod1 specialist target pools 2001228014 to 2001228023 and their joins to the base game's lists; Enclave mods now add their buildings directly to the base game's own specialist lists (`ItemEffectTargetPool`). The numbers are never reused. The old `specialist_lists.include.xml` is archived under `archive/2026-12-28-specialist_groups/`.
+- The seven Mod1 goods menu assets get plain names: SBR Goods Filter, SBR All Goods, SBR Consumer Goods, SBR Construction Materials, SBR Raw Materials, SBR Agricultural Products and SBR Intermediate Products (2001228057 to 2001228063). GUIDs, contents and order unchanged.
 - Layout tidy only: `data/sbr/slot.include.xml` is renamed to `data/sbr/region_settings.include.xml`; `assets.xml` keeps it in the same Include position and every mention is updated. No behaviour change.
 - Layout tidy only: the six `data/sbr/` files whose names carried a `mod1` module prefix are renamed to plain names (`animals`, `goods_filter`, `menu`, `ornaments`, `slot`, `network`); the nine `assets.xml` Includes keep the same order and every mention is updated. No behaviour change.
 - Layout tidy only: the nine asset XML parts moved from `Source/data/config/export/main/asset/` into `Source/data/sbr/` with `.include.xml` names, and `dependency-guids.json` moved to `archive/2026-12-28-dependency_guids/`. No behaviour change; `assets.xml` Includes the same nine files in the same order.
