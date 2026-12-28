@@ -43,6 +43,7 @@ All notable changes to this project are listed here. The format follows [Keep a 
 
 ### Changed
 
+- The Mod1 ornament menu is now one **Ornaments** tab (2001228065) holding 16 merged groups (2001228066 to 2001228081) in menu order: Old World Parks, New World and Enbesa Parks, City Themes, Trees and Plants, Paths and Promenades, Fences and Archways, Statues and Fountains, Park Decorations, City Decorations, Benches and Lamps, Banners and Billboards, Market Stalls, Entertainment and Beach, Industry and Railway, Harbour and Docklands, Rewards and Special. Every ornament sits once in the first group that has it (701 ornaments; vanilla's largest group holds 61, the largest here 60), and the vanilla creative Culture tab (17914) stays beside it unchanged at depth 2.
 - The Mod1 right-click menu is now one neutral nine-entry wheel owned by SBR alone: SBR Quay, the four vanilla tool buttons, SBR Dirt Road and SBR Paved Road, with two empty buttons. Enclaves no longer add their buildings to it.
 - The `sbr.lua` trigger Run Session Based Regions (2001229992) now uses a 500 ms timer and reset timer; the scanner trigger Run SBR scanner (2001229994) stays at 2000 ms. A tick reads the session first: an unchanged session inside the 2 s window returns at once, while a changed session applies in that same tick. Tier, flag and creative checks run at most every 2 s, the full safety pass stays at least every 30 s, all functions are built once into `_G` under `SBR2_CORE_1.0.3`, each Enclave's sorted lock list is built once per scan and reused (creative unlock list cached too; no other unlock list cached), nothing read from the savegame is cached for an unlock decision, and the `apply` log line carries `| ms=<n>` from a protected `os.clock`.
 - The Clove Monsoon enclave file adds Zinjira Clay Pit (2001203380) to `start`, so it unlocks in Zinjira and locks in Marudia.
@@ -57,6 +58,7 @@ All notable changes to this project are listed here. The format follows [Keep a 
 ### Removed and retired
 
 - Removed: the earned-item state file and ledger, the save ID and its 17 flags 2001229975 to 2001229991, `sbr_features.lua` and side-feature GUID 2001229993, the 90 special-building tags, the 26 base-game service-building menu tags, the 15 New World animal tags, the shared Clay Deposit slot row (101061), and the 41 copied goods list assets 2001228064 to 2001228104.
+- Removed and retired: the old ornament menu tabs and cleaned category copies 2001228024 to 2001228056, plus the Arctic text 2001228037. The numbers are not reused. The old `mod1_ornaments.xml` and `mod1_menu.xml` are archived under `archive/2026-12-28-mod1_one_ornament_tab/`.
 - Slim Tabs and Tab Fusion are archived under `archive/2026-12-26-slim_tabs_and_tab_fusion/`; `mod1_special_buildings.xml` is archived under `archive/2026-12-26-mod1_special_buildings/`. Both are repository reference only and are not part of `Source/` or a release.
 
 ## [1.0.2] - 2026-12-24

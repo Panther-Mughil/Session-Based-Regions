@@ -1,125 +1,105 @@
 <ModOps>
-    <!-- SBR 1.0.3 on region slot Mod1: the ornament menu tabs, groups and cleaned
-         category copies for RegionMenu/Mod1/OrnamentsMode (brief 7, 2026-12-24).
-         Every new GUID is in SBR's band 2001228000-2001228499; this batch uses the
-         sub-band 2001228034-2001228056 (23 ConstructionCategory assets).
-         Cleaned copies repeat a vanilla category block with only the items that would
-         duplicate another group in the same tab, or forbidden leaves, removed. -->
+    <!-- SBR 1.0.3 on region slot Mod1: the ornament menu behind the tree button.
+         One tab "Ornaments" (2001228065) holds 16 groups (2001228066-2001228081)
+         with the ornaments directly inside, so every ornament sits at depth 2
+         like vanilla (tab > group > ornament). The vanilla creative Culture tab
+         (17914) stays beside it, unchanged. The old tabs and cleaned copies
+         2001228024-2001228056 are retired and archived at
+         archive/2026-12-28-mod1_one_ornament_tab/. New GUIDs use the sub-band
+         2001228065-2001228081 (17 ConstructionCategory assets), proven free with
+         guid_free. No ornament's AssociatedRegions tag changes. -->
 
-    <!-- First view tab: Old World (2001228034). Holds Classic (500069) and the cleaned
-         Seasons copy SBR_Seasons_Moderate_Mod1 (2001228031). -->
+    <!-- Ornaments tab (2001228065). Groups in menu order, one ornament each,
+         first group wins: 2001228066-2001228081. Tab text reuses vanilla
+         Ornaments (19564). -->
     <ModOp Type="addNextSibling" GUID="500069">
         <Asset>
             <Template>ConstructionCategory</Template>
             <Values>
                 <Standard>
-                    <GUID>2001228034</GUID>
-                    <Name>SBR_Ornaments_Mod1_OldWorld</Name>
-                    <IconFilename>data/ui/2kimages/main/icons/icon_session_moderate.png</IconFilename>
+                    <GUID>2001228065</GUID>
+                    <Name>SBR_Ornaments_Mod1_Ornaments</Name>
+                    <IconFilename>data/ui/2kimages/main/icons/icon_tree_progress.png</IconFilename>
                 </Standard>
                 <ConstructionCategory>
                     <BuildingList>
-                        <Item>
-                            <Building>500069</Building>
-                        </Item>
-                        <Item>
-                            <Building>2001228031</Building>
-                        </Item>
+                        <Item><Building>2001228066</Building></Item>
+                        <Item><Building>2001228067</Building></Item>
+                        <Item><Building>2001228068</Building></Item>
+                        <Item><Building>2001228069</Building></Item>
+                        <Item><Building>2001228070</Building></Item>
+                        <Item><Building>2001228071</Building></Item>
+                        <Item><Building>2001228072</Building></Item>
+                        <Item><Building>2001228073</Building></Item>
+                        <Item><Building>2001228074</Building></Item>
+                        <Item><Building>2001228075</Building></Item>
+                        <Item><Building>2001228076</Building></Item>
+                        <Item><Building>2001228077</Building></Item>
+                        <Item><Building>2001228078</Building></Item>
+                        <Item><Building>2001228079</Building></Item>
+                        <Item><Building>2001228080</Building></Item>
+                        <Item><Building>2001228081</Building></Item>
                     </BuildingList>
                 </ConstructionCategory>
                 <Text>
-                    <TextOverride>130881</TextOverride>
+                    <TextOverride>19564</TextOverride>
                 </Text>
                 <Locked />
             </Values>
         </Asset>
     </ModOp>
 
-    <!-- First view tab: New World (2001228035). Holds Classic (500079) and the cleaned
-         Seasons copy SBR_Seasons_SA_Mod1 (2001228033). -->
-    <ModOp Type="addNextSibling" GUID="500079">
+    <!-- 1. Old World Parks (2001228066), 31 ornaments. Made from 501412,
+         501482, 501483, 501484, 501485. Icon from 501412. -->
+    <ModOp Type="addNextSibling" GUID="501412">
         <Asset>
             <Template>ConstructionCategory</Template>
             <Values>
                 <Standard>
-                    <GUID>2001228035</GUID>
-                    <Name>SBR_Ornaments_Mod1_NewWorld</Name>
-                    <IconFilename>data/ui/2kimages/main/icons/icon_session_southamerica.png</IconFilename>
+                    <GUID>2001228066</GUID>
+                    <Name>SBR_Ornaments_Mod1_OldWorldParks</Name>
+                    <IconFilename>data/ui/2kimages/main/3dicons/ornaments/icon_park_ornament_1.png</IconFilename>
                 </Standard>
                 <ConstructionCategory>
                     <BuildingList>
-                        <Item>
-                            <Building>500079</Building>
-                        </Item>
-                        <Item>
-                            <Building>2001228033</Building>
-                        </Item>
+                        <Item><Building>102083</Building></Item>
+                        <Item><Building>102087</Building></Item>
+                        <Item><Building>103111</Building></Item>
+                        <Item><Building>102085</Building></Item>
+                        <Item><Building>103116</Building></Item>
+                        <Item><Building>103118</Building></Item>
+                        <Item><Building>103124</Building></Item>
+                        <Item><Building>102086</Building></Item>
+                        <Item><Building>102113</Building></Item>
+                        <Item><Building>103109</Building></Item>
+                        <Item><Building>103110</Building></Item>
+                        <Item><Building>103117</Building></Item>
+                        <Item><Building>103115</Building></Item>
+                        <Item><Building>103113</Building></Item>
+                        <Item><Building>102099</Building></Item>
+                        <Item><Building>102088</Building></Item>
+                        <Item><Building>103112</Building></Item>
+                        <Item><Building>102104</Building></Item>
+                        <Item><Building>102105</Building></Item>
+                        <Item><Building>102481</Building></Item>
+                        <Item><Building>102107</Building></Item>
+                        <Item><Building>102108</Building></Item>
+                        <Item><Building>102109</Building></Item>
+                        <Item><Building>102093</Building></Item>
+                        <Item><Building>102098</Building></Item>
+                        <Item><Building>102462</Building></Item>
+                        <Item><Building>102106</Building></Item>
+                        <Item><Building>102112</Building></Item>
+                        <Item><Building>102862</Building></Item>
+                        <Item><Building>102110</Building></Item>
+                        <Item><Building>102111</Building></Item>
                     </BuildingList>
-                </ConstructionCategory>
-                <Text>
-                    <TextOverride>130893</TextOverride>
-                </Text>
-                <Locked />
-            </Values>
-        </Asset>
-    </ModOp>
-
-    <!-- First view tab: Enbesa (2001228036). Enbesa has no OrnamentsMode in vanilla; its
-         ornaments sit in Africa Ornaments Park (130700), Africa Ornaments Fences (130698)
-         and africa natural trees (134879), which are the three groups here. -->
-    <ModOp Type="addNextSibling" GUID="130700">
-        <Asset>
-            <Template>ConstructionCategory</Template>
-            <Values>
-                <Standard>
-                    <GUID>2001228036</GUID>
-                    <Name>SBR_Ornaments_Mod1_Enbesa</Name>
-                    <IconFilename>data/ui/2kimages/main/icons/icon_session_landoflions.png</IconFilename>
-                </Standard>
-                <ConstructionCategory>
-                    <BuildingList>
-                        <Item>
-                            <Building>130700</Building>
-                        </Item>
-                        <Item>
-                            <Building>130698</Building>
-                        </Item>
-                        <Item>
-                            <Building>134879</Building>
-                        </Item>
-                    </BuildingList>
-                </ConstructionCategory>
-                <Text>
-                    <TextOverride>112132</TextOverride>
-                </Text>
-                <Locked />
-            </Values>
-        </Asset>
-    </ModOp>
-
-    <!-- First view tab: Arctic (2001228037). Arctic has no OrnamentsMode in vanilla; its
-         ornament is arctic natural trees (134880), the one group here. New text "Arctic"
-         in the 11 texts files (vanilla has no text with exactly that name). -->
-    <ModOp Type="addNextSibling" GUID="134880">
-        <Asset>
-            <Template>ConstructionCategory</Template>
-            <Values>
-                <Standard>
-                    <GUID>2001228037</GUID>
-                    <Name>SBR_Ornaments_Mod1_Arctic</Name>
-                    <IconFilename>data/ui/2kimages/main/icons/icon_session_passage.png</IconFilename>
-                </Standard>
-                <ConstructionCategory>
-                    <BuildingList>
-                        <Item>
-                            <Building>134880</Building>
-                        </Item>
-                    </BuildingList>
+                    <CategoryDescription>19564</CategoryDescription>
                 </ConstructionCategory>
                 <Text>
                     <LocaText>
                         <English>
-                            <Text>Arctic</Text>
+                            <Text>Old World Parks</Text>
                             <Status>Exported</Status>
                         </English>
                     </LocaText>
@@ -129,448 +109,534 @@
         </Asset>
     </ModOp>
 
-    <!-- First view tab: Special (2001228038). Groups: Moderate Special Reward Menu (6577)
-         and the cleaned SA-only copy SBR_Special_SA_Only_Mod1 (2001228044). -->
-    <ModOp Type="addNextSibling" GUID="6577">
+    <!-- 2. New World and Enbesa Parks (2001228067), 41 ornaments. Made from
+         501577, 501578, 130700. Icon from 501577. -->
+    <ModOp Type="addNextSibling" GUID="501577">
         <Asset>
             <Template>ConstructionCategory</Template>
             <Values>
                 <Standard>
-                    <GUID>2001228038</GUID>
-                    <Name>SBR_Ornaments_Mod1_Special</Name>
-                    <IconFilename>data/ui/2kimages/main/icons/achievement/icon_achievement_category_items.png</IconFilename>
+                    <GUID>2001228067</GUID>
+                    <Name>SBR_Ornaments_Mod1_NewWorldEnbesaParks</Name>
+                    <IconFilename>data/ui/2kimages/main/3dicons/ornaments/icon_park_ornament_1.png</IconFilename>
                 </Standard>
                 <ConstructionCategory>
                     <BuildingList>
-                        <Item>
-                            <Building>6577</Building>
-                        </Item>
-                        <Item>
-                            <Building>2001228044</Building>
-                        </Item>
-                    </BuildingList>
-                </ConstructionCategory>
-                <Text>
-                    <TextOverride>6577</TextOverride>
-                </Text>
-                <Locked />
-            </Values>
-        </Asset>
-    </ModOp>
-
-    <!-- First view and second view tab: Creative (2001228039). Groups: SBR_Creative_Mod1
-         (2001228024) and the cleaned SA-only copy SBR_Creative_Assets_SA_Only_Mod1
-         (2001228043). -->
-    <ModOp Type="addNextSibling" GUID="10140">
-        <Asset>
-            <Template>ConstructionCategory</Template>
-            <Values>
-                <Standard>
-                    <GUID>2001228039</GUID>
-                    <Name>SBR_Ornaments_Mod1_Creative</Name>
-                    <IconFilename>data/ui/2kimages/main/icons/icon_session_moderate.png</IconFilename>
-                </Standard>
-                <ConstructionCategory>
-                    <BuildingList>
-                        <Item>
-                            <Building>2001228024</Building>
-                        </Item>
-                        <Item>
-                            <Building>2001228043</Building>
-                        </Item>
-                    </BuildingList>
-                </ConstructionCategory>
-                <Text>
-                    <TextOverride>10140</TextOverride>
-                </Text>
-                <Locked />
-            </Values>
-        </Asset>
-    </ModOp>
-
-    <!-- Second view tab: Park (2001228040). Joins all regions: Old World Park (500067),
-         the non-duplicate SA Park groups (502339, 2001228045, 501581, 2001228046, 501583,
-         501584, 500043, 2001228047), Enbesa Park (130700) and trees (134879), Arctic trees
-         (134880). SA group 8612 Beach Ornament Type is omitted because 500067 already
-         holds it. -->
-    <ModOp Type="addNextSibling" GUID="500067">
-        <Asset>
-            <Template>ConstructionCategory</Template>
-            <Values>
-                <Standard>
-                    <GUID>2001228040</GUID>
-                    <Name>SBR_Ornaments_Mod1_Park</Name>
-                    <IconFilename>data/ui/2kimages/main/icons/icon_tree_progress.png</IconFilename>
-                </Standard>
-                <ConstructionCategory>
-                    <BuildingList>
-                        <Item>
-                            <Building>500067</Building>
-                        </Item>
-                        <Item>
-                            <Building>502339</Building>
-                        </Item>
-                        <Item>
-                            <Building>2001228045</Building>
-                        </Item>
-                        <Item>
-                            <Building>501581</Building>
-                        </Item>
-                        <Item>
-                            <Building>2001228046</Building>
-                        </Item>
-                        <Item>
-                            <Building>501583</Building>
-                        </Item>
-                        <Item>
-                            <Building>501584</Building>
-                        </Item>
-                        <Item>
-                            <Building>500043</Building>
-                        </Item>
-                        <Item>
-                            <Building>2001228047</Building>
-                        </Item>
-                        <Item>
-                            <Building>130700</Building>
-                        </Item>
-                        <Item>
-                            <Building>134879</Building>
-                        </Item>
-                        <Item>
-                            <Building>134880</Building>
-                        </Item>
-                    </BuildingList>
-                </ConstructionCategory>
-                <Text>
-                    <TextOverride>500067</TextOverride>
-                </Text>
-                <Locked />
-            </Values>
-        </Asset>
-    </ModOp>
-
-    <!-- Second view tab: City (2001228041). Joins all regions: the cleaned Old World
-         City copy SBR_City_OldWorld_Mod1 (2001228056, which also removes the two items
-         vanilla lists twice), the non-duplicate SA City groups (501824, 2001228048,
-         2001228049, 2001228050, 500047, 2001228051, 2001228052, 2001228053) and Enbesa
-         Fences (130698). SA groups 8534, 8535, 500026 and 500028 are omitted because
-         the cleansed Old World City copy already holds them. -->
-    <ModOp Type="addNextSibling" GUID="500068">
-        <Asset>
-            <Template>ConstructionCategory</Template>
-            <Values>
-                <Standard>
-                    <GUID>2001228041</GUID>
-                    <Name>SBR_Ornaments_Mod1_City</Name>
-                    <IconFilename>data/ui/2kimages/main/icons/icon_promo_ministries_2d.png</IconFilename>
-                </Standard>
-                <ConstructionCategory>
-                    <BuildingList>
-                        <Item>
-                            <Building>2001228056</Building>
-                        </Item>
-                        <Item>
-                            <Building>501824</Building>
-                        </Item>
-                        <Item>
-                            <Building>2001228048</Building>
-                        </Item>
-                        <Item>
-                            <Building>2001228049</Building>
-                        </Item>
-                        <Item>
-                            <Building>2001228050</Building>
-                        </Item>
-                        <Item>
-                            <Building>500047</Building>
-                        </Item>
-                        <Item>
-                            <Building>2001228051</Building>
-                        </Item>
-                        <Item>
-                            <Building>2001228052</Building>
-                        </Item>
-                        <Item>
-                            <Building>2001228053</Building>
-                        </Item>
-                        <Item>
-                            <Building>130698</Building>
-                        </Item>
-                    </BuildingList>
-                </ConstructionCategory>
-                <Text>
-                    <TextOverride>500068</TextOverride>
-                </Text>
-                <Locked />
-            </Values>
-        </Asset>
-    </ModOp>
-
-    <!-- Second view tab: Industry (2001228042). Joins all regions: the five shared
-         Industry groups (500174, 500154, 500153, 500166, 500164) and the two cleaned
-         harbour copies SBR_Harbour_Moderate_Mod1 (2001228026) and SBR_Harbour_SA_Mod1
-         (2001228028). -->
-    <ModOp Type="addNextSibling" GUID="500059">
-        <Asset>
-            <Template>ConstructionCategory</Template>
-            <Values>
-                <Standard>
-                    <GUID>2001228042</GUID>
-                    <Name>SBR_Ornaments_Mod1_Industry</Name>
-                    <IconFilename>data/ui/2kimages/main/icons/icon_loading_bay.png</IconFilename>
-                </Standard>
-                <ConstructionCategory>
-                    <BuildingList>
-                        <Item>
-                            <Building>500174</Building>
-                        </Item>
-                        <Item>
-                            <Building>500154</Building>
-                        </Item>
-                        <Item>
-                            <Building>500153</Building>
-                        </Item>
-                        <Item>
-                            <Building>500166</Building>
-                        </Item>
-                        <Item>
-                            <Building>500164</Building>
-                        </Item>
-                        <Item>
-                            <Building>2001228026</Building>
-                        </Item>
-                        <Item>
-                            <Building>2001228028</Building>
-                        </Item>
-                    </BuildingList>
-                </ConstructionCategory>
-                <Text>
-                    <TextOverride>500059</TextOverride>
-                </Text>
-                <Locked />
-            </Values>
-        </Asset>
-    </ModOp>
-
-    <!-- Cleaned copy of SBR_Creative_Assets_Mod1 (2001228025): only the three SA creative
-         groups not in SBR_Creative_Mod1 (2001228024) remain (SA Stadium 11402, Hotel
-         13011, SA Ruins 10203). The shared palace, docklands, hacienda, hangar, pastures
-         and fields groups are omitted. -->
-    <ModOp Type="addNextSibling" GUID="10166">
-        <Asset>
-            <Template>ConstructionCategory</Template>
-            <Values>
-                <Standard>
-                    <GUID>2001228043</GUID>
-                    <Name>SBR_Creative_Assets_SA_Only_Mod1</Name>
-                    <IconFilename>data/ui/2kimages/main/icons/icon_session_southamerica.png</IconFilename>
-                </Standard>
-                <ConstructionCategory>
-                    <BuildingList>
-                        <Item>
-                            <Building>11402</Building>
-                        </Item>
-                        <Item>
-                            <Building>13011</Building>
-                        </Item>
-                        <Item>
-                            <Building>10203</Building>
-                        </Item>
-                    </BuildingList>
-                    <RevelantForAI>0</RevelantForAI>
-                </ConstructionCategory>
-                <Text>
-                    <LocaText>
-                        <English>
-                            <Text>Creative Assets</Text>
-                        </English>
-                    </LocaText>
-                    <TextOverride>10166</TextOverride>
-                </Text>
-                <Locked>
-                    <DefaultLockedState>1</DefaultLockedState>
-                </Locked>
-            </Values>
-        </Asset>
-    </ModOp>
-
-    <!-- Cleaned copy of SA Special Reward Menu (6621): only the three SA-only entries
-         103047, 103049 and 103048 remain; the twenty-two items shared with Moderate
-         Special Reward Menu (6577) are omitted. -->
-    <ModOp Type="addNextSibling" GUID="6621">
-        <Asset>
-            <Template>ConstructionCategory</Template>
-            <Values>
-                <Standard>
-                    <GUID>2001228044</GUID>
-                    <Name>SBR_Special_SA_Only_Mod1</Name>
-                    <IconFilename>data/ui/2kimages/main/icons/achievement/icon_achievement_category_items.png</IconFilename>
-                </Standard>
-                <ConstructionCategory>
-                    <BuildingList>
-                        <Item>
-                            <Building>103047</Building>
-                        </Item>
-                        <Item>
-                            <Building>103049</Building>
-                        </Item>
-                        <Item>
-                            <Building>103048</Building>
-                        </Item>
+                        <Item><Building>102824</Building></Item>
+                        <Item><Building>102819</Building></Item>
+                        <Item><Building>103122</Building></Item>
+                        <Item><Building>102812</Building></Item>
+                        <Item><Building>102813</Building></Item>
+                        <Item><Building>102814</Building></Item>
+                        <Item><Building>102815</Building></Item>
+                        <Item><Building>102863</Building></Item>
+                        <Item><Building>102864</Building></Item>
+                        <Item><Building>102817</Building></Item>
+                        <Item><Building>102818</Building></Item>
+                        <Item><Building>103121</Building></Item>
+                        <Item><Building>102829</Building></Item>
+                        <Item><Building>102834</Building></Item>
+                        <Item><Building>102835</Building></Item>
+                        <Item><Building>102836</Building></Item>
+                        <Item><Building>102837</Building></Item>
+                        <Item><Building>103125</Building></Item>
+                        <Item><Building>102816</Building></Item>
+                        <Item><Building>102838</Building></Item>
+                        <Item><Building>103120</Building></Item>
+                        <Item><Building>102839</Building></Item>
+                        <Item><Building>102840</Building></Item>
+                        <Item><Building>102841</Building></Item>
+                        <Item><Building>102842</Building></Item>
+                        <Item><Building>102843</Building></Item>
+                        <Item><Building>102844</Building></Item>
+                        <Item><Building>131423</Building></Item>
+                        <Item><Building>130719</Building></Item>
+                        <Item><Building>130715</Building></Item>
+                        <Item><Building>130716</Building></Item>
+                        <Item><Building>130717</Building></Item>
+                        <Item><Building>130718</Building></Item>
+                        <Item><Building>130720</Building></Item>
+                        <Item><Building>130721</Building></Item>
+                        <Item><Building>130722</Building></Item>
+                        <Item><Building>130723</Building></Item>
+                        <Item><Building>130724</Building></Item>
+                        <Item><Building>130725</Building></Item>
+                        <Item><Building>130726</Building></Item>
+                        <Item><Building>130727</Building></Item>
                     </BuildingList>
                     <CategoryDescription>19564</CategoryDescription>
                 </ConstructionCategory>
                 <Text>
                     <LocaText>
                         <English>
-                            <Text>Special</Text>
+                            <Text>New World and Enbesa Parks</Text>
+                            <Status>Exported</Status>
                         </English>
                     </LocaText>
-                    <LineID>60392</LineID>
-                    <TextOverride>6621</TextOverride>
                 </Text>
                 <Locked />
             </Values>
         </Asset>
     </ModOp>
 
-    <!-- Cleaned copy of sa park path (501580): keeps park_1x1_path (102824); the five
-         CDLC12 path/bridge entries are omitted because Old World Park already has them. -->
-    <ModOp Type="addNextSibling" GUID="501580">
+    <!-- 3. City Themes (2001228068), 50 ornaments. Made from 501486, 501487,
+         501488, 501579, 501695, 502399 and the direct items of old City tab
+         2001228041. Icon from 501486. -->
+    <ModOp Type="addNextSibling" GUID="501486">
         <Asset>
             <Template>ConstructionCategory</Template>
             <Values>
                 <Standard>
-                    <GUID>2001228045</GUID>
-                    <Name>SBR_Park_Path_Mod1</Name>
+                    <GUID>2001228068</GUID>
+                    <Name>SBR_Ornaments_Mod1_CityThemes</Name>
+                    <IconFilename>data/ui/2kimages/main/3dicons/ornaments/icon_city_ornament_1.png</IconFilename>
+                </Standard>
+                <ConstructionCategory>
+                    <BuildingList>
+                        <Item><Building>114435</Building></Item>
+                        <Item><Building>101513</Building></Item>
+                        <Item><Building>103119</Building></Item>
+                        <Item><Building>101497</Building></Item>
+                        <Item><Building>102482</Building></Item>
+                        <Item><Building>101516</Building></Item>
+                        <Item><Building>101498</Building></Item>
+                        <Item><Building>101510</Building></Item>
+                        <Item><Building>102466</Building></Item>
+                        <Item><Building>102464</Building></Item>
+                        <Item><Building>102465</Building></Item>
+                        <Item><Building>102467</Building></Item>
+                        <Item><Building>102472</Building></Item>
+                        <Item><Building>102470</Building></Item>
+                        <Item><Building>102471</Building></Item>
+                        <Item><Building>102468</Building></Item>
+                        <Item><Building>102469</Building></Item>
+                        <Item><Building>102473</Building></Item>
+                        <Item><Building>102474</Building></Item>
+                        <Item><Building>102475</Building></Item>
+                        <Item><Building>102461</Building></Item>
+                        <Item><Building>102463</Building></Item>
+                        <Item><Building>114894</Building></Item>
+                        <Item><Building>102855</Building></Item>
+                        <Item><Building>103123</Building></Item>
+                        <Item><Building>102849</Building></Item>
+                        <Item><Building>102854</Building></Item>
+                        <Item><Building>102846</Building></Item>
+                        <Item><Building>102847</Building></Item>
+                        <Item><Building>102848</Building></Item>
+                        <Item><Building>601933</Building></Item>
+                        <Item><Building>453</Building></Item>
+                        <Item><Building>137772</Building></Item>
+                        <Item><Building>137773</Building></Item>
+                        <Item><Building>137774</Building></Item>
+                        <Item><Building>454</Building></Item>
+                        <Item><Building>137764</Building></Item>
+                        <Item><Building>137765</Building></Item>
+                        <Item><Building>137789</Building></Item>
+                        <Item><Building>137790</Building></Item>
+                        <Item><Building>137766</Building></Item>
+                        <Item><Building>137767</Building></Item>
+                        <Item><Building>137768</Building></Item>
+                        <Item><Building>137771</Building></Item>
+                        <Item><Building>137769</Building></Item>
+                        <Item><Building>137770</Building></Item>
+                        <Item><Building>137775</Building></Item>
+                        <Item><Building>137776</Building></Item>
+                        <Item><Building>501824</Building></Item>
+                        <Item><Building>500047</Building></Item>
+                    </BuildingList>
+                    <CategoryDescription>19564</CategoryDescription>
+                </ConstructionCategory>
+                <Text>
+                    <LocaText>
+                        <English>
+                            <Text>City Themes</Text>
+                            <Status>Exported</Status>
+                        </English>
+                    </LocaText>
+                </Text>
+                <Locked />
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- 4. Trees and Plants (2001228069), 58 ornaments. Made from 502338,
+         502339, 134879, 134880, 501489, 2001228046, 502337, 2001228049.
+         Icon from 502338. -->
+    <ModOp Type="addNextSibling" GUID="502338">
+        <Asset>
+            <Template>ConstructionCategory</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001228069</GUID>
+                    <Name>SBR_Ornaments_Mod1_TreesPlants</Name>
+                    <IconFilename>data/ui/2kimages/main/3dicons/ornaments/regrowing_trees/icon_tee_regrowing.png</IconFilename>
+                </Standard>
+                <ConstructionCategory>
+                    <BuildingList>
+                        <Item><Building>100721</Building></Item>
+                        <Item><Building>24301</Building></Item>
+                        <Item><Building>80174</Building></Item>
+                        <Item><Building>80175</Building></Item>
+                        <Item><Building>133497</Building></Item>
+                        <Item><Building>414</Building></Item>
+                        <Item><Building>415</Building></Item>
+                        <Item><Building>133885</Building></Item>
+                        <Item><Building>133886</Building></Item>
+                        <Item><Building>133003</Building></Item>
+                        <Item><Building>133026</Building></Item>
+                        <Item><Building>133027</Building></Item>
+                        <Item><Building>133887</Building></Item>
+                        <Item><Building>133888</Building></Item>
+                        <Item><Building>133889</Building></Item>
+                        <Item><Building>134764</Building></Item>
+                        <Item><Building>137564</Building></Item>
+                        <Item><Building>25907</Building></Item>
+                        <Item><Building>25908</Building></Item>
+                        <Item><Building>25910</Building></Item>
+                        <Item><Building>25960</Building></Item>
+                        <Item><Building>114295</Building></Item>
+                        <Item><Building>114299</Building></Item>
+                        <Item><Building>114297</Building></Item>
+                        <Item><Building>114296</Building></Item>
+                        <Item><Building>114300</Building></Item>
+                        <Item><Building>114293</Building></Item>
+                        <Item><Building>114298</Building></Item>
+                        <Item><Building>114294</Building></Item>
+                        <Item><Building>114301</Building></Item>
+                        <Item><Building>114302</Building></Item>
+                        <Item><Building>114303</Building></Item>
+                        <Item><Building>269294</Building></Item>
+                        <Item><Building>269295</Building></Item>
+                        <Item><Building>116621</Building></Item>
+                        <Item><Building>116620</Building></Item>
+                        <Item><Building>134736</Building></Item>
+                        <Item><Building>137563</Building></Item>
+                        <Item><Building>134720</Building></Item>
+                        <Item><Building>134741</Building></Item>
+                        <Item><Building>134742</Building></Item>
+                        <Item><Building>24589</Building></Item>
+                        <Item><Building>114776</Building></Item>
+                        <Item><Building>893</Building></Item>
+                        <Item><Building>895</Building></Item>
+                        <Item><Building>896</Building></Item>
+                        <Item><Building>25081</Building></Item>
+                        <Item><Building>25077</Building></Item>
+                        <Item><Building>9265</Building></Item>
+                        <Item><Building>20861</Building></Item>
+                        <Item><Building>20862</Building></Item>
+                        <Item><Building>20863</Building></Item>
+                        <Item><Building>20868</Building></Item>
+                        <Item><Building>20869</Building></Item>
+                        <Item><Building>30681</Building></Item>
+                        <Item><Building>30684</Building></Item>
+                        <Item><Building>25173</Building></Item>
+                        <Item><Building>25174</Building></Item>
+                    </BuildingList>
+                    <CategoryDescription>19564</CategoryDescription>
+                </ConstructionCategory>
+                <Text>
+                    <LocaText>
+                        <English>
+                            <Text>Trees and Plants</Text>
+                            <Status>Exported</Status>
+                        </English>
+                    </LocaText>
+                </Text>
+                <Locked />
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- 5. Paths and Promenades (2001228070), 19 ornaments. Made from 501490,
+         2001228045, 500174, 501823. Icon from 501490. -->
+    <ModOp Type="addNextSibling" GUID="501490">
+        <Asset>
+            <Template>ConstructionCategory</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001228070</GUID>
+                    <Name>SBR_Ornaments_Mod1_PathsPromenades</Name>
                     <IconFilename>data/ui/2kimages/main/3dicons/ornaments/park_props_1x1_27.png</IconFilename>
                 </Standard>
                 <ConstructionCategory>
                     <BuildingList>
-                        <Item>
-                            <Building>102824</Building>
-                        </Item>
+                        <Item><Building>25926</Building></Item>
+                        <Item><Building>25927</Building></Item>
+                        <Item><Building>25911</Building></Item>
+                        <Item><Building>25912</Building></Item>
+                        <Item><Building>25913</Building></Item>
+                        <Item><Building>270038</Building></Item>
+                        <Item><Building>117633</Building></Item>
+                        <Item><Building>269303</Building></Item>
+                        <Item><Building>5213</Building></Item>
+                        <Item><Building>5208</Building></Item>
+                        <Item><Building>6871</Building></Item>
+                        <Item><Building>20864</Building></Item>
+                        <Item><Building>20865</Building></Item>
+                        <Item><Building>30702</Building></Item>
+                        <Item><Building>30721</Building></Item>
+                        <Item><Building>33020</Building></Item>
+                        <Item><Building>37188</Building></Item>
+                        <Item><Building>37189</Building></Item>
+                        <Item><Building>50353</Building></Item>
                     </BuildingList>
                     <CategoryDescription>19564</CategoryDescription>
                 </ConstructionCategory>
                 <Text>
                     <LocaText>
                         <English>
-                            <Text>Promenades</Text>
+                            <Text>Paths and Promenades</Text>
+                            <Status>Exported</Status>
                         </English>
                     </LocaText>
-                    <LineID>29583</LineID>
-                    <TextOverride>501580</TextOverride>
                 </Text>
                 <Locked />
             </Values>
         </Asset>
     </ModOp>
 
-    <!-- Cleaned copy of sa park vegetation (501582): keeps the ten SA plants; the two
-         cherry-tree-grass and four CDLC12 entries are omitted because Old World Park
-         already has them. -->
-    <ModOp Type="addNextSibling" GUID="501582">
+    <!-- 6. Fences and Archways (2001228071), 60 ornaments. Made from 501491,
+         501497, 2001228048, 130698, 500154. Icon from 501491. -->
+    <ModOp Type="addNextSibling" GUID="501491">
         <Asset>
             <Template>ConstructionCategory</Template>
             <Values>
                 <Standard>
-                    <GUID>2001228046</GUID>
-                    <Name>SBR_Park_Vegetation_Mod1</Name>
-                    <IconFilename>data/ui/2kimages/main/3dicons/ornaments/colony_sa/col_park_props_system_1x1_17_front.png</IconFilename>
+                    <GUID>2001228071</GUID>
+                    <Name>SBR_Ornaments_Mod1_FencesArchways</Name>
+                    <IconFilename>data/ui/2kimages/main/3dicons/ornaments/park_props_1x1_08.png</IconFilename>
                 </Standard>
                 <ConstructionCategory>
                     <BuildingList>
-                        <Item>
-                            <Building>103125</Building>
-                        </Item>
-                        <Item>
-                            <Building>102812</Building>
-                        </Item>
-                        <Item>
-                            <Building>102813</Building>
-                        </Item>
-                        <Item>
-                            <Building>102814</Building>
-                        </Item>
-                        <Item>
-                            <Building>102815</Building>
-                        </Item>
-                        <Item>
-                            <Building>102816</Building>
-                        </Item>
-                        <Item>
-                            <Building>102863</Building>
-                        </Item>
-                        <Item>
-                            <Building>102864</Building>
-                        </Item>
-                        <Item>
-                            <Building>102817</Building>
-                        </Item>
-                        <Item>
-                            <Building>102818</Building>
-                        </Item>
+                        <Item><Building>269785</Building></Item>
+                        <Item><Building>269790</Building></Item>
+                        <Item><Building>25095</Building></Item>
+                        <Item><Building>25108</Building></Item>
+                        <Item><Building>6859</Building></Item>
+                        <Item><Building>6858</Building></Item>
+                        <Item><Building>116615</Building></Item>
+                        <Item><Building>116614</Building></Item>
+                        <Item><Building>116605</Building></Item>
+                        <Item><Building>116610</Building></Item>
+                        <Item><Building>80052</Building></Item>
+                        <Item><Building>80015</Building></Item>
+                        <Item><Building>25083</Building></Item>
+                        <Item><Building>25082</Building></Item>
+                        <Item><Building>25139</Building></Item>
+                        <Item><Building>25137</Building></Item>
+                        <Item><Building>25931</Building></Item>
+                        <Item><Building>25194</Building></Item>
+                        <Item><Building>25227</Building></Item>
+                        <Item><Building>25169</Building></Item>
+                        <Item><Building>25168</Building></Item>
+                        <Item><Building>3340</Building></Item>
+                        <Item><Building>3341</Building></Item>
+                        <Item><Building>5211</Building></Item>
+                        <Item><Building>5212</Building></Item>
+                        <Item><Building>6007</Building></Item>
+                        <Item><Building>6009</Building></Item>
+                        <Item><Building>9271</Building></Item>
+                        <Item><Building>9334</Building></Item>
+                        <Item><Building>20877</Building></Item>
+                        <Item><Building>20878</Building></Item>
+                        <Item><Building>20918</Building></Item>
+                        <Item><Building>30705</Building></Item>
+                        <Item><Building>30717</Building></Item>
+                        <Item><Building>50343</Building></Item>
+                        <Item><Building>50344</Building></Item>
+                        <Item><Building>50345</Building></Item>
+                        <Item><Building>50892</Building></Item>
+                        <Item><Building>50349</Building></Item>
+                        <Item><Building>50350</Building></Item>
+                        <Item><Building>3363</Building></Item>
+                        <Item><Building>3368</Building></Item>
+                        <Item><Building>130703</Building></Item>
+                        <Item><Building>130708</Building></Item>
+                        <Item><Building>130709</Building></Item>
+                        <Item><Building>269772</Building></Item>
+                        <Item><Building>269777</Building></Item>
+                        <Item><Building>269844</Building></Item>
+                        <Item><Building>269779</Building></Item>
+                        <Item><Building>269784</Building></Item>
+                        <Item><Building>269809</Building></Item>
+                        <Item><Building>1819</Building></Item>
+                        <Item><Building>612</Building></Item>
+                        <Item><Building>678</Building></Item>
+                        <Item><Building>613</Building></Item>
+                        <Item><Building>1820</Building></Item>
+                        <Item><Building>1821</Building></Item>
+                        <Item><Building>677</Building></Item>
+                        <Item><Building>2478</Building></Item>
+                        <Item><Building>2474</Building></Item>
                     </BuildingList>
                     <CategoryDescription>19564</CategoryDescription>
                 </ConstructionCategory>
                 <Text>
                     <LocaText>
                         <English>
-                            <Text>Vegetation</Text>
+                            <Text>Fences and Archways</Text>
+                            <Status>Exported</Status>
                         </English>
                     </LocaText>
-                    <LineID>29585</LineID>
-                    <TextOverride>501582</TextOverride>
                 </Text>
                 <Locked />
             </Values>
         </Asset>
     </ModOp>
 
-    <!-- Cleaned copy of sa park misc decorations (501585, base 501494): keeps the six
-         SA entries; CDLC12 Tents Small (25896) is omitted because Old World Park already
-         has it. -->
-    <ModOp Type="addNextSibling" GUID="501585">
+    <!-- 7. Statues and Fountains (2001228072), 46 ornaments. Made from 501493,
+         501576, 2001228050, 501492, 501583, 2001228054. Icon from 501493. -->
+    <ModOp Type="addNextSibling" GUID="501493">
         <Asset>
             <Template>ConstructionCategory</Template>
             <Values>
                 <Standard>
-                    <GUID>2001228047</GUID>
-                    <Name>SBR_Park_Misc_Mod1</Name>
+                    <GUID>2001228072</GUID>
+                    <Name>SBR_Ornaments_Mod1_StatuesFountains</Name>
+                    <IconFilename>data/ui/2kimages/main/3dicons/ornaments/park_props_1x1_14.png</IconFilename>
+                </Standard>
+                <ConstructionCategory>
+                    <BuildingList>
+                        <Item><Building>102483</Building></Item>
+                        <Item><Building>102383</Building></Item>
+                        <Item><Building>113325</Building></Item>
+                        <Item><Building>113326</Building></Item>
+                        <Item><Building>113324</Building></Item>
+                        <Item><Building>269792</Building></Item>
+                        <Item><Building>6861</Building></Item>
+                        <Item><Building>6862</Building></Item>
+                        <Item><Building>269298</Building></Item>
+                        <Item><Building>111929</Building></Item>
+                        <Item><Building>116619</Building></Item>
+                        <Item><Building>118240</Building></Item>
+                        <Item><Building>117736</Building></Item>
+                        <Item><Building>80129</Building></Item>
+                        <Item><Building>136240</Building></Item>
+                        <Item><Building>136410</Building></Item>
+                        <Item><Building>25930</Building></Item>
+                        <Item><Building>5207</Building></Item>
+                        <Item><Building>9274</Building></Item>
+                        <Item><Building>9275</Building></Item>
+                        <Item><Building>12948</Building></Item>
+                        <Item><Building>20875</Building></Item>
+                        <Item><Building>30687</Building></Item>
+                        <Item><Building>30690</Building></Item>
+                        <Item><Building>30709</Building></Item>
+                        <Item><Building>30710</Building></Item>
+                        <Item><Building>33015</Building></Item>
+                        <Item><Building>102229</Building></Item>
+                        <Item><Building>103047</Building></Item>
+                        <Item><Building>114778</Building></Item>
+                        <Item><Building>269296</Building></Item>
+                        <Item><Building>269297</Building></Item>
+                        <Item><Building>136242</Building></Item>
+                        <Item><Building>416</Building></Item>
+                        <Item><Building>25929</Building></Item>
+                        <Item><Building>80064</Building></Item>
+                        <Item><Building>118723</Building></Item>
+                        <Item><Building>118239</Building></Item>
+                        <Item><Building>80130</Building></Item>
+                        <Item><Building>25172</Building></Item>
+                        <Item><Building>5206</Building></Item>
+                        <Item><Building>20866</Building></Item>
+                        <Item><Building>20867</Building></Item>
+                        <Item><Building>30675</Building></Item>
+                        <Item><Building>30678</Building></Item>
+                        <Item><Building>33014</Building></Item>
+                    </BuildingList>
+                    <CategoryDescription>19564</CategoryDescription>
+                </ConstructionCategory>
+                <Text>
+                    <LocaText>
+                        <English>
+                            <Text>Statues and Fountains</Text>
+                            <Status>Exported</Status>
+                        </English>
+                    </LocaText>
+                </Text>
+                <Locked />
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- 8. Park Decorations (2001228073), 60 ornaments. Made from 501494,
+         2001228047 and the direct items of old Park tab 2001228040. Icon from
+         501494. Text reuses vanilla Park Decorations (501585). -->
+    <ModOp Type="addNextSibling" GUID="501494">
+        <Asset>
+            <Template>ConstructionCategory</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001228073</GUID>
+                    <Name>SBR_Ornaments_Mod1_ParkDecorations</Name>
                     <IconFilename>data/ui/2kimages/main/3dicons/ornaments/park_props_1x1_13.png</IconFilename>
                 </Standard>
                 <ConstructionCategory>
                     <BuildingList>
-                        <Item>
-                            <Building>103121</Building>
-                        </Item>
-                        <Item>
-                            <Building>102835</Building>
-                        </Item>
-                        <Item>
-                            <Building>102841</Building>
-                        </Item>
-                        <Item>
-                            <Building>102842</Building>
-                        </Item>
-                        <Item>
-                            <Building>102844</Building>
-                        </Item>
-                        <Item>
-                            <Building>103049</Building>
-                        </Item>
+                        <Item><Building>102892</Building></Item>
+                        <Item><Building>269791</Building></Item>
+                        <Item><Building>269793</Building></Item>
+                        <Item><Building>269794</Building></Item>
+                        <Item><Building>269795</Building></Item>
+                        <Item><Building>269796</Building></Item>
+                        <Item><Building>269797</Building></Item>
+                        <Item><Building>269842</Building></Item>
+                        <Item><Building>25094</Building></Item>
+                        <Item><Building>25092</Building></Item>
+                        <Item><Building>25093</Building></Item>
+                        <Item><Building>25101</Building></Item>
+                        <Item><Building>25103</Building></Item>
+                        <Item><Building>25105</Building></Item>
+                        <Item><Building>25106</Building></Item>
+                        <Item><Building>5200</Building></Item>
+                        <Item><Building>6860</Building></Item>
+                        <Item><Building>6863</Building></Item>
+                        <Item><Building>6864</Building></Item>
+                        <Item><Building>6865</Building></Item>
+                        <Item><Building>6866</Building></Item>
+                        <Item><Building>6867</Building></Item>
+                        <Item><Building>6868</Building></Item>
+                        <Item><Building>6869</Building></Item>
+                        <Item><Building>25871</Building></Item>
+                        <Item><Building>25888</Building></Item>
+                        <Item><Building>25895</Building></Item>
+                        <Item><Building>25896</Building></Item>
+                        <Item><Building>25898</Building></Item>
+                        <Item><Building>25899</Building></Item>
+                        <Item><Building>25900</Building></Item>
+                        <Item><Building>25901</Building></Item>
+                        <Item><Building>25902</Building></Item>
+                        <Item><Building>25903</Building></Item>
+                        <Item><Building>25904</Building></Item>
+                        <Item><Building>25905</Building></Item>
+                        <Item><Building>25906</Building></Item>
+                        <Item><Building>25909</Building></Item>
+                        <Item><Building>25957</Building></Item>
+                        <Item><Building>26059</Building></Item>
+                        <Item><Building>41505</Building></Item>
+                        <Item><Building>41506</Building></Item>
+                        <Item><Building>41507</Building></Item>
+                        <Item><Building>41508</Building></Item>
+                        <Item><Building>41509</Building></Item>
+                        <Item><Building>41510</Building></Item>
+                        <Item><Building>41511</Building></Item>
+                        <Item><Building>41512</Building></Item>
+                        <Item><Building>41513</Building></Item>
+                        <Item><Building>41514</Building></Item>
+                        <Item><Building>41515</Building></Item>
+                        <Item><Building>41516</Building></Item>
+                        <Item><Building>41517</Building></Item>
+                        <Item><Building>41520</Building></Item>
+                        <Item><Building>41521</Building></Item>
+                        <Item><Building>41611</Building></Item>
+                        <Item><Building>103049</Building></Item>
+                        <Item><Building>501581</Building></Item>
+                        <Item><Building>501584</Building></Item>
+                        <Item><Building>500043</Building></Item>
                     </BuildingList>
                     <CategoryDescription>19564</CategoryDescription>
                 </ConstructionCategory>
                 <Text>
-                    <LocaText>
-                        <English>
-                            <Text>Misc. Decorations</Text>
-                        </English>
-                    </LocaText>
-                    <LineID>27177</LineID>
                     <TextOverride>501585</TextOverride>
                 </Text>
                 <Locked />
@@ -578,589 +644,565 @@
         </Asset>
     </ModOp>
 
-    <!-- Cleaned copy of sa city fences & archways (501587, base 501497): keeps six SA
-         entries; the four Hacienda entries, Season 4 Gate and CDLC09 Wall A Large Gate
-         are omitted because Old World City already has them. -->
-    <ModOp Type="addNextSibling" GUID="501587">
-        <Asset>
-            <Template>ConstructionCategory</Template>
-            <Values>
-                <Standard>
-                    <GUID>2001228048</GUID>
-                    <Name>SBR_City_Fences_Mod1</Name>
-                    <IconFilename>data/ui/2kimages/main/3dicons/ornaments/cultural_props_1x1_03.png</IconFilename>
-                </Standard>
-                <ConstructionCategory>
-                    <BuildingList>
-                        <Item>
-                            <Building>102855</Building>
-                        </Item>
-                        <Item>
-                            <Building>103123</Building>
-                        </Item>
-                        <Item>
-                            <Building>102849</Building>
-                        </Item>
-                        <Item>
-                            <Building>102854</Building>
-                        </Item>
-                        <Item>
-                            <Building>3363</Building>
-                        </Item>
-                        <Item>
-                            <Building>3368</Building>
-                        </Item>
-                    </BuildingList>
-                    <CategoryDescription>19564</CategoryDescription>
-                </ConstructionCategory>
-                <Text>
-                    <LocaText>
-                        <English>
-                            <Text>Fences &amp; Archways</Text>
-                        </English>
-                    </LocaText>
-                    <LineID>27179</LineID>
-                    <TextOverride>501587</TextOverride>
-                </Text>
-                <Locked />
-            </Values>
-        </Asset>
-    </ModOp>
-
-    <!-- Cleaned copy of sa city vegetation (8533): keeps the two Hacienda tree entries
-         25173 and 25174; the other thirty-seven entries are omitted because Old World
-         City already has them. -->
-    <ModOp Type="addNextSibling" GUID="8533">
-        <Asset>
-            <Template>ConstructionCategory</Template>
-            <Values>
-                <Standard>
-                    <GUID>2001228049</GUID>
-                    <Name>SBR_City_Vegetation_Mod1</Name>
-                    <IconFilename>data/ui/2kimages/main/3dicons/ornaments/tourism/cherry_tree_01.png</IconFilename>
-                </Standard>
-                <ConstructionCategory>
-                    <BuildingList>
-                        <Item>
-                            <Building>25173</Building>
-                        </Item>
-                        <Item>
-                            <Building>25174</Building>
-                        </Item>
-                    </BuildingList>
-                    <CategoryDescription>19564</CategoryDescription>
-                </ConstructionCategory>
-                <Text>
-                    <LocaText>
-                        <English>
-                            <Text>Vegetation</Text>
-                        </English>
-                    </LocaText>
-                    <LineID>60396</LineID>
-                    <TextOverride>8533</TextOverride>
-                </Text>
-                <Locked />
-            </Values>
-        </Asset>
-    </ModOp>
-
-    <!-- Cleaned copy of sa city statues (501692, base 501576): keeps culture_1x1_statue
-         (102848); the four CDLC13/CDLC14 entries are omitted because Old World City
-         already has them. -->
-    <ModOp Type="addNextSibling" GUID="501692">
-        <Asset>
-            <Template>ConstructionCategory</Template>
-            <Values>
-                <Standard>
-                    <GUID>2001228050</GUID>
-                    <Name>SBR_City_Statues_Mod1</Name>
-                    <IconFilename>data/ui/2kimages/main/3dicons/ornaments/cultural_props_1x1_10.png</IconFilename>
-                </Standard>
-                <ConstructionCategory>
-                    <BuildingList>
-                        <Item>
-                            <Building>102848</Building>
-                        </Item>
-                    </BuildingList>
-                    <CategoryDescription>19564</CategoryDescription>
-                </ConstructionCategory>
-                <Text>
-                    <LocaText>
-                        <English>
-                            <Text>Statues</Text>
-                        </English>
-                    </LocaText>
-                    <LineID>29579</LineID>
-                    <TextOverride>501692</TextOverride>
-                </Text>
-                <Locked />
-            </Values>
-        </Asset>
-    </ModOp>
-
-    <!-- Cleaned copy of sa city tables & benches (500044, base 500007): keeps four SA
-         entries; CDLC16 Umbrellas (50351) is omitted because Old World City already has
-         it. -->
-    <ModOp Type="addNextSibling" GUID="500044">
-        <Asset>
-            <Template>ConstructionCategory</Template>
-            <Values>
-                <Standard>
-                    <GUID>2001228051</GUID>
-                    <Name>SBR_City_Tables_Benches_Mod1</Name>
-                    <IconFilename>data/ui/2kimages/main/3dicons/ornaments/cultural_props_1x1_02.png</IconFilename>
-                </Standard>
-                <ConstructionCategory>
-                    <BuildingList>
-                        <Item>
-                            <Building>102846</Building>
-                        </Item>
-                        <Item>
-                            <Building>3357</Building>
-                        </Item>
-                        <Item>
-                            <Building>3361</Building>
-                        </Item>
-                        <Item>
-                            <Building>3362</Building>
-                        </Item>
-                    </BuildingList>
-                    <CategoryDescription>19564</CategoryDescription>
-                </ConstructionCategory>
-                <Text>
-                    <LocaText>
-                        <English>
-                            <Text>Tables &amp; Benches</Text>
-                        </English>
-                    </LocaText>
-                    <LineID>60373</LineID>
-                    <TextOverride>500044</TextOverride>
-                </Text>
-                <Locked />
-            </Values>
-        </Asset>
-    </ModOp>
-
-    <!-- Cleaned copy of sa city posts & poles (8537): keeps DLC11 Flagpole Colony01
-         (3360); the other twenty-one entries are omitted because Old World City already
-         has them. -->
-    <ModOp Type="addNextSibling" GUID="8537">
-        <Asset>
-            <Template>ConstructionCategory</Template>
-            <Values>
-                <Standard>
-                    <GUID>2001228052</GUID>
-                    <Name>SBR_City_Posts_Poles_Mod1</Name>
-                    <IconFilename>data/ui/2kimages/main/3dicons/ornaments/monument_01_1x1_03.png</IconFilename>
-                </Standard>
-                <ConstructionCategory>
-                    <BuildingList>
-                        <Item>
-                            <Building>3360</Building>
-                        </Item>
-                    </BuildingList>
-                    <CategoryDescription>19564</CategoryDescription>
-                </ConstructionCategory>
-                <Text>
-                    <LocaText>
-                        <English>
-                            <Text>Posts &amp; Poles</Text>
-                        </English>
-                    </LocaText>
-                    <LineID>60399</LineID>
-                    <TextOverride>8537</TextOverride>
-                </Text>
-                <Locked />
-            </Values>
-        </Asset>
-    </ModOp>
-
-    <!-- Cleaned copy of sa city misc decorations (8536): keeps DLC11 Clock Colony01
-         (3358); the other fifty-three entries (including a duplicated CDLC14 Pipe System
-         row in vanilla) are omitted because Old World City already has them. -->
-    <ModOp Type="addNextSibling" GUID="8536">
-        <Asset>
-            <Template>ConstructionCategory</Template>
-            <Values>
-                <Standard>
-                    <GUID>2001228053</GUID>
-                    <Name>SBR_City_Misc_Mod1</Name>
-                    <IconFilename>data/ui/2kimages/main/3dicons/ornaments/icon_ornament_botanica01.png</IconFilename>
-                </Standard>
-                <ConstructionCategory>
-                    <BuildingList>
-                        <Item>
-                            <Building>3358</Building>
-                        </Item>
-                    </BuildingList>
-                    <CategoryDescription>19564</CategoryDescription>
-                </ConstructionCategory>
-                <Text>
-                    <LocaText>
-                        <English>
-                            <Text>Misc. Decorations</Text>
-                        </English>
-                    </LocaText>
-                    <LineID>60400</LineID>
-                    <TextOverride>8536</TextOverride>
-                </Text>
-                <Locked />
-            </Values>
-        </Asset>
-    </ModOp>
-
-    <!-- Cleaned copy of moderate city fountains (502335): removes the second identical
-         Season 4 - Fountain (25929) row that vanilla lists twice. -->
-    <ModOp Type="addNextSibling" GUID="502335">
-        <Asset>
-            <Template>ConstructionCategory</Template>
-            <Values>
-                <Standard>
-                    <GUID>2001228054</GUID>
-                    <Name>SBR_City_Fountains_Mod1</Name>
-                    <IconFilename>data/ui/2kimages/main/3dicons/ornaments/palace_ornament/icon_ornament_cascading_fountain.png</IconFilename>
-                </Standard>
-                <ConstructionCategory>
-                    <BuildingList>
-                        <Item>
-                            <Building>102472</Building>
-                        </Item>
-                        <Item>
-                            <Building>102470</Building>
-                        </Item>
-                        <Item>
-                            <Building>102471</Building>
-                        </Item>
-                        <Item>
-                            <Building>102468</Building>
-                        </Item>
-                        <Item>
-                            <Building>102469</Building>
-                        </Item>
-                        <Item>
-                            <Building>114778</Building>
-                        </Item>
-                        <Item>
-                            <Building>269296</Building>
-                        </Item>
-                        <Item>
-                            <Building>269297</Building>
-                        </Item>
-                        <Item>
-                            <Building>136242</Building>
-                        </Item>
-                        <Item>
-                            <Building>416</Building>
-                        </Item>
-                        <Item>
-                            <Building>25929</Building>
-                        </Item>
-                        <Item>
-                            <Building>80064</Building>
-                        </Item>
-                        <Item>
-                            <Building>118723</Building>
-                        </Item>
-                        <Item>
-                            <Building>118239</Building>
-                        </Item>
-                        <Item>
-                            <Building>80130</Building>
-                        </Item>
-                        <Item>
-                            <Building>25172</Building>
-                        </Item>
-                        <Item>
-                            <Building>5206</Building>
-                        </Item>
-                        <Item>
-                            <Building>20866</Building>
-                        </Item>
-                        <Item>
-                            <Building>20867</Building>
-                        </Item>
-                        <Item>
-                            <Building>30675</Building>
-                        </Item>
-                        <Item>
-                            <Building>30678</Building>
-                        </Item>
-                        <Item>
-                            <Building>33014</Building>
-                        </Item>
-                    </BuildingList>
-                    <CategoryDescription>19564</CategoryDescription>
-                </ConstructionCategory>
-                <Text>
-                    <LocaText>
-                        <English>
-                            <Text>Fountains</Text>
-                        </English>
-                    </LocaText>
-                    <LineID>50242</LineID>
-                    <TextOverride>502335</TextOverride>
-                </Text>
-                <Locked />
-            </Values>
-        </Asset>
-    </ModOp>
-
-    <!-- Cleaned copy of moderate city misc decorations (501496): removes Annoversary
-         Ornament Free (12948) because the Old World city statues group (501576) already
-         lists it once. -->
+    <!-- 9. City Decorations (2001228074), 49 ornaments. Made from 2001228055,
+         2001228053, 5249. Icon from old 2001228055 (vanilla 501496). -->
     <ModOp Type="addNextSibling" GUID="501496">
         <Asset>
             <Template>ConstructionCategory</Template>
             <Values>
                 <Standard>
-                    <GUID>2001228055</GUID>
-                    <Name>SBR_City_Misc_OW_Mod1</Name>
+                    <GUID>2001228074</GUID>
+                    <Name>SBR_Ornaments_Mod1_CityDecorations</Name>
                     <IconFilename>data/ui/2kimages/main/3dicons/ornaments/icon_ornament_botanica01.png</IconFilename>
                 </Standard>
                 <ConstructionCategory>
                     <BuildingList>
-                        <Item>
-                            <Building>102473</Building>
-                        </Item>
-                        <Item>
-                            <Building>102474</Building>
-                        </Item>
-                        <Item>
-                            <Building>102475</Building>
-                        </Item>
-                        <Item>
-                            <Building>114777</Building>
-                        </Item>
-                        <Item>
-                            <Building>134721</Building>
-                        </Item>
-                        <Item>
-                            <Building>134722</Building>
-                        </Item>
-                        <Item>
-                            <Building>134728</Building>
-                        </Item>
-                        <Item>
-                            <Building>134729</Building>
-                        </Item>
-                        <Item>
-                            <Building>134737</Building>
-                        </Item>
-                        <Item>
-                            <Building>134738</Building>
-                        </Item>
-                        <Item>
-                            <Building>136238</Building>
-                        </Item>
-                        <Item>
-                            <Building>136239</Building>
-                        </Item>
-                        <Item>
-                            <Building>80059</Building>
-                        </Item>
-                        <Item>
-                            <Building>80063</Building>
-                        </Item>
-                        <Item>
-                            <Building>137766</Building>
-                        </Item>
-                        <Item>
-                            <Building>137767</Building>
-                        </Item>
-                        <Item>
-                            <Building>137768</Building>
-                        </Item>
-                        <Item>
-                            <Building>137769</Building>
-                        </Item>
-                        <Item>
-                            <Building>25093</Building>
-                        </Item>
-                        <Item>
-                            <Building>25703</Building>
-                        </Item>
-                        <Item>
-                            <Building>25704</Building>
-                        </Item>
-                        <Item>
-                            <Building>25705</Building>
-                        </Item>
-                        <Item>
-                            <Building>25706</Building>
-                        </Item>
-                        <Item>
-                            <Building>3331</Building>
-                        </Item>
-                        <Item>
-                            <Building>5187</Building>
-                        </Item>
-                        <Item>
-                            <Building>5191</Building>
-                        </Item>
-                        <Item>
-                            <Building>5194</Building>
-                        </Item>
-                        <Item>
-                            <Building>5199</Building>
-                        </Item>
-                        <Item>
-                            <Building>9262</Building>
-                        </Item>
-                        <Item>
-                            <Building>9264</Building>
-                        </Item>
-                        <Item>
-                            <Building>9266</Building>
-                        </Item>
-                        <Item>
-                            <Building>9308</Building>
-                        </Item>
-                        <Item>
-                            <Building>9267</Building>
-                        </Item>
-                        <Item>
-                            <Building>9270</Building>
-                        </Item>
-                        <Item>
-                            <Building>9273</Building>
-                        </Item>
-                        <Item>
-                            <Building>10293</Building>
-                        </Item>
-                        <Item>
-                            <Building>10306</Building>
-                        </Item>
-                        <Item>
-                            <Building>10310</Building>
-                        </Item>
-                        <Item>
-                            <Building>10336</Building>
-                        </Item>
-                        <Item>
-                            <Building>20870</Building>
-                        </Item>
-                        <Item>
-                            <Building>30672</Building>
-                        </Item>
-                        <Item>
-                            <Building>30696</Building>
-                        </Item>
-                        <Item>
-                            <Building>30671</Building>
-                        </Item>
-                        <Item>
-                            <Building>33013</Building>
-                        </Item>
-                        <Item>
-                            <Building>33021</Building>
-                        </Item>
-                        <Item>
-                            <Building>33016</Building>
-                        </Item>
-                        <Item>
-                            <Building>33018</Building>
-                        </Item>
-                        <Item>
-                            <Building>50333</Building>
-                        </Item>
-                        <Item>
-                            <Building>50334</Building>
-                        </Item>
-                        <Item>
-                            <Building>50335</Building>
-                        </Item>
-                        <Item>
-                            <Building>50336</Building>
-                        </Item>
-                        <Item>
-                            <Building>50340</Building>
-                        </Item>
-                        <Item>
-                            <Building>50341</Building>
-                        </Item>
-                        <Item>
-                            <Building>50342</Building>
-                        </Item>
-                        <Item>
-                            <Building>50352</Building>
-                        </Item>
+                        <Item><Building>114777</Building></Item>
+                        <Item><Building>134721</Building></Item>
+                        <Item><Building>134722</Building></Item>
+                        <Item><Building>134728</Building></Item>
+                        <Item><Building>134729</Building></Item>
+                        <Item><Building>134737</Building></Item>
+                        <Item><Building>134738</Building></Item>
+                        <Item><Building>136238</Building></Item>
+                        <Item><Building>136239</Building></Item>
+                        <Item><Building>80059</Building></Item>
+                        <Item><Building>80063</Building></Item>
+                        <Item><Building>25703</Building></Item>
+                        <Item><Building>25704</Building></Item>
+                        <Item><Building>25705</Building></Item>
+                        <Item><Building>25706</Building></Item>
+                        <Item><Building>3331</Building></Item>
+                        <Item><Building>5187</Building></Item>
+                        <Item><Building>5191</Building></Item>
+                        <Item><Building>5194</Building></Item>
+                        <Item><Building>5199</Building></Item>
+                        <Item><Building>9262</Building></Item>
+                        <Item><Building>9264</Building></Item>
+                        <Item><Building>9266</Building></Item>
+                        <Item><Building>9308</Building></Item>
+                        <Item><Building>9267</Building></Item>
+                        <Item><Building>9270</Building></Item>
+                        <Item><Building>9273</Building></Item>
+                        <Item><Building>10293</Building></Item>
+                        <Item><Building>10306</Building></Item>
+                        <Item><Building>10310</Building></Item>
+                        <Item><Building>10336</Building></Item>
+                        <Item><Building>20870</Building></Item>
+                        <Item><Building>30672</Building></Item>
+                        <Item><Building>30696</Building></Item>
+                        <Item><Building>30671</Building></Item>
+                        <Item><Building>33013</Building></Item>
+                        <Item><Building>33021</Building></Item>
+                        <Item><Building>33016</Building></Item>
+                        <Item><Building>33018</Building></Item>
+                        <Item><Building>50333</Building></Item>
+                        <Item><Building>50334</Building></Item>
+                        <Item><Building>50335</Building></Item>
+                        <Item><Building>50336</Building></Item>
+                        <Item><Building>50340</Building></Item>
+                        <Item><Building>50341</Building></Item>
+                        <Item><Building>50342</Building></Item>
+                        <Item><Building>50352</Building></Item>
+                        <Item><Building>3358</Building></Item>
+                        <Item><Building>5203</Building></Item>
                     </BuildingList>
                     <CategoryDescription>19564</CategoryDescription>
                 </ConstructionCategory>
                 <Text>
                     <LocaText>
                         <English>
-                            <Text>Misc. Decorations</Text>
+                            <Text>City Decorations</Text>
+                            <Status>Exported</Status>
                         </English>
                     </LocaText>
-                    <LineID>27180</LineID>
-                    <TextOverride>501496</TextOverride>
                 </Text>
                 <Locked />
             </Values>
         </Asset>
     </ModOp>
 
-    <!-- Cleaned copy of Moderate Ornament Menu City (500068): holds the same twelve child
-         groups with the two duplicate lists replaced by SBR_City_Fountains_Mod1
-         (2001228054) and SBR_City_Misc_OW_Mod1 (2001228055), so no item repeats. -->
-    <ModOp Type="addNextSibling" GUID="500068">
+    <!-- 10. Benches and Lamps (2001228075), 39 ornaments. Made from 500007,
+         2001228051, 500011, 2001228052. Icon from 500007. -->
+    <ModOp Type="addNextSibling" GUID="500007">
         <Asset>
             <Template>ConstructionCategory</Template>
             <Values>
                 <Standard>
-                    <GUID>2001228056</GUID>
-                    <Name>SBR_City_OldWorld_Mod1</Name>
-                    <IconFilename>data/ui/2kimages/main/icons/icon_promo_ministries_2d.png</IconFilename>
+                    <GUID>2001228075</GUID>
+                    <Name>SBR_Ornaments_Mod1_BenchesLamps</Name>
+                    <IconFilename>data/ui/2kimages/main/3dicons/ornaments/cultural_props_1x1_02.png</IconFilename>
                 </Standard>
                 <ConstructionCategory>
                     <BuildingList>
-                        <Item>
-                            <Building>501823</Building>
-                        </Item>
-                        <Item>
-                            <Building>501497</Building>
-                        </Item>
-                        <Item>
-                            <Building>502337</Building>
-                        </Item>
-                        <Item>
-                            <Building>2001228054</Building>
-                        </Item>
-                        <Item>
-                            <Building>501576</Building>
-                        </Item>
-                        <Item>
-                            <Building>500025</Building>
-                        </Item>
-                        <Item>
-                            <Building>6216</Building>
-                        </Item>
-                        <Item>
-                            <Building>500007</Building>
-                        </Item>
-                        <Item>
-                            <Building>500011</Building>
-                        </Item>
-                        <Item>
-                            <Building>500026</Building>
-                        </Item>
-                        <Item>
-                            <Building>500028</Building>
-                        </Item>
-                        <Item>
-                            <Building>2001228055</Building>
-                        </Item>
+                        <Item><Building>134730</Building></Item>
+                        <Item><Building>134731</Building></Item>
+                        <Item><Building>134732</Building></Item>
+                        <Item><Building>134733</Building></Item>
+                        <Item><Building>116618</Building></Item>
+                        <Item><Building>80049</Building></Item>
+                        <Item><Building>80050</Building></Item>
+                        <Item><Building>80051</Building></Item>
+                        <Item><Building>80017</Building></Item>
+                        <Item><Building>3330</Building></Item>
+                        <Item><Building>3338</Building></Item>
+                        <Item><Building>3339</Building></Item>
+                        <Item><Building>20860</Building></Item>
+                        <Item><Building>30699</Building></Item>
+                        <Item><Building>50332</Building></Item>
+                        <Item><Building>50351</Building></Item>
+                        <Item><Building>3357</Building></Item>
+                        <Item><Building>3361</Building></Item>
+                        <Item><Building>3362</Building></Item>
+                        <Item><Building>112305</Building></Item>
+                        <Item><Building>80131</Building></Item>
+                        <Item><Building>80133</Building></Item>
+                        <Item><Building>80136</Building></Item>
+                        <Item><Building>118241</Building></Item>
+                        <Item><Building>80060</Building></Item>
+                        <Item><Building>80061</Building></Item>
+                        <Item><Building>80062</Building></Item>
+                        <Item><Building>116617</Building></Item>
+                        <Item><Building>134734</Building></Item>
+                        <Item><Building>3337</Building></Item>
+                        <Item><Building>9259</Building></Item>
+                        <Item><Building>9261</Building></Item>
+                        <Item><Building>9263</Building></Item>
+                        <Item><Building>20876</Building></Item>
+                        <Item><Building>30693</Building></Item>
+                        <Item><Building>50346</Building></Item>
+                        <Item><Building>50347</Building></Item>
+                        <Item><Building>50348</Building></Item>
+                        <Item><Building>3360</Building></Item>
                     </BuildingList>
+                    <CategoryDescription>19564</CategoryDescription>
                 </ConstructionCategory>
                 <Text>
                     <LocaText>
                         <English>
-                            <Text>City</Text>
+                            <Text>Benches and Lamps</Text>
+                            <Status>Exported</Status>
                         </English>
                     </LocaText>
-                    <LineID>60370</LineID>
-                    <TextOverride>500068</TextOverride>
+                </Text>
+                <Locked />
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- 11. Banners and Billboards (2001228076), 29 ornaments. Made from
+         500026, 500028. Icon from 500026. -->
+    <ModOp Type="addNextSibling" GUID="500026">
+        <Asset>
+            <Template>ConstructionCategory</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001228076</GUID>
+                    <Name>SBR_Ornaments_Mod1_BannersBillboards</Name>
+                    <IconFilename>data/ui/2kimages/main/3dicons/ornaments/monument_01_1x1_04.png</IconFilename>
+                </Standard>
+                <ConstructionCategory>
+                    <BuildingList>
+                        <Item><Building>112297</Building></Item>
+                        <Item><Building>112298</Building></Item>
+                        <Item><Building>116706</Building></Item>
+                        <Item><Building>117511</Building></Item>
+                        <Item><Building>112299</Building></Item>
+                        <Item><Building>112300</Building></Item>
+                        <Item><Building>112301</Building></Item>
+                        <Item><Building>112302</Building></Item>
+                        <Item><Building>118230</Building></Item>
+                        <Item><Building>118232</Building></Item>
+                        <Item><Building>118234</Building></Item>
+                        <Item><Building>136243</Building></Item>
+                        <Item><Building>80215</Building></Item>
+                        <Item><Building>80216</Building></Item>
+                        <Item><Building>80217</Building></Item>
+                        <Item><Building>7231</Building></Item>
+                        <Item><Building>112133</Building></Item>
+                        <Item><Building>112303</Building></Item>
+                        <Item><Building>112304</Building></Item>
+                        <Item><Building>118229</Building></Item>
+                        <Item><Building>269293</Building></Item>
+                        <Item><Building>118231</Building></Item>
+                        <Item><Building>118233</Building></Item>
+                        <Item><Building>80135</Building></Item>
+                        <Item><Building>80134</Building></Item>
+                        <Item><Building>80132</Building></Item>
+                        <Item><Building>80212</Building></Item>
+                        <Item><Building>80213</Building></Item>
+                        <Item><Building>80214</Building></Item>
+                    </BuildingList>
+                    <CategoryDescription>19564</CategoryDescription>
+                </ConstructionCategory>
+                <Text>
+                    <LocaText>
+                        <English>
+                            <Text>Banners and Billboards</Text>
+                            <Status>Exported</Status>
+                        </English>
+                    </LocaText>
+                </Text>
+                <Locked />
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- 12. Market Stalls (2001228077), 38 ornaments. Made from 500025,
+         500001. Icon from 500025. Text reuses vanilla Market Stalls (120479). -->
+    <ModOp Type="addNextSibling" GUID="500025">
+        <Asset>
+            <Template>ConstructionCategory</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001228077</GUID>
+                    <Name>SBR_Ornaments_Mod1_MarketStalls</Name>
+                    <IconFilename>data/ui/2kimages/main/3dicons/ornaments/cultural_props_1x1_15.png</IconFilename>
+                </Standard>
+                <ConstructionCategory>
+                    <BuildingList>
+                        <Item><Building>80128</Building></Item>
+                        <Item><Building>134723</Building></Item>
+                        <Item><Building>134724</Building></Item>
+                        <Item><Building>134725</Building></Item>
+                        <Item><Building>80040</Building></Item>
+                        <Item><Building>80041</Building></Item>
+                        <Item><Building>80042</Building></Item>
+                        <Item><Building>80043</Building></Item>
+                        <Item><Building>80044</Building></Item>
+                        <Item><Building>80045</Building></Item>
+                        <Item><Building>80046</Building></Item>
+                        <Item><Building>80047</Building></Item>
+                        <Item><Building>80048</Building></Item>
+                        <Item><Building>117514</Building></Item>
+                        <Item><Building>117515</Building></Item>
+                        <Item><Building>117516</Building></Item>
+                        <Item><Building>80003</Building></Item>
+                        <Item><Building>80004</Building></Item>
+                        <Item><Building>80005</Building></Item>
+                        <Item><Building>80006</Building></Item>
+                        <Item><Building>80007</Building></Item>
+                        <Item><Building>80008</Building></Item>
+                        <Item><Building>80009</Building></Item>
+                        <Item><Building>25080</Building></Item>
+                        <Item><Building>25079</Building></Item>
+                        <Item><Building>25089</Building></Item>
+                        <Item><Building>25091</Building></Item>
+                        <Item><Building>25135</Building></Item>
+                        <Item><Building>3327</Building></Item>
+                        <Item><Building>9268</Building></Item>
+                        <Item><Building>20871</Building></Item>
+                        <Item><Building>20872</Building></Item>
+                        <Item><Building>20873</Building></Item>
+                        <Item><Building>20874</Building></Item>
+                        <Item><Building>50337</Building></Item>
+                        <Item><Building>50338</Building></Item>
+                        <Item><Building>50339</Building></Item>
+                        <Item><Building>25107</Building></Item>
+                    </BuildingList>
+                    <CategoryDescription>19564</CategoryDescription>
+                </ConstructionCategory>
+                <Text>
+                    <TextOverride>120479</TextOverride>
+                </Text>
+                <Locked />
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- 13. Entertainment and Beach (2001228078), 32 ornaments. Made from
+         6216, 8612. Icon from 6216. -->
+    <ModOp Type="addNextSibling" GUID="6216">
+        <Asset>
+            <Template>ConstructionCategory</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001228078</GUID>
+                    <Name>SBR_Ornaments_Mod1_EntertainmentBeach</Name>
+                    <IconFilename>data/ui/2kimages/main/3dicons/ornaments/christmas_carousel.png</IconFilename>
+                </Standard>
+                <ConstructionCategory>
+                    <BuildingList>
+                        <Item><Building>117527</Building></Item>
+                        <Item><Building>117528</Building></Item>
+                        <Item><Building>117529</Building></Item>
+                        <Item><Building>25136</Building></Item>
+                        <Item><Building>25138</Building></Item>
+                        <Item><Building>25134</Building></Item>
+                        <Item><Building>80001</Building></Item>
+                        <Item><Building>80002</Building></Item>
+                        <Item><Building>80010</Building></Item>
+                        <Item><Building>80011</Building></Item>
+                        <Item><Building>80012</Building></Item>
+                        <Item><Building>80013</Building></Item>
+                        <Item><Building>80014</Building></Item>
+                        <Item><Building>80057</Building></Item>
+                        <Item><Building>80058</Building></Item>
+                        <Item><Building>134727</Building></Item>
+                        <Item><Building>134735</Building></Item>
+                        <Item><Building>134726</Building></Item>
+                        <Item><Building>136241</Building></Item>
+                        <Item><Building>33017</Building></Item>
+                        <Item><Building>33019</Building></Item>
+                        <Item><Building>50324</Building></Item>
+                        <Item><Building>50330</Building></Item>
+                        <Item><Building>50331</Building></Item>
+                        <Item><Building>7895</Building></Item>
+                        <Item><Building>7181</Building></Item>
+                        <Item><Building>7879</Building></Item>
+                        <Item><Building>7880</Building></Item>
+                        <Item><Building>7179</Building></Item>
+                        <Item><Building>7085</Building></Item>
+                        <Item><Building>7178</Building></Item>
+                        <Item><Building>7180</Building></Item>
+                    </BuildingList>
+                    <CategoryDescription>19564</CategoryDescription>
+                </ConstructionCategory>
+                <Text>
+                    <LocaText>
+                        <English>
+                            <Text>Entertainment and Beach</Text>
+                            <Status>Exported</Status>
+                        </English>
+                    </LocaText>
+                </Text>
+                <Locked />
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- 14. Industry and Railway (2001228079), 41 ornaments. Made from 500153,
+         500166, 500164, 5731. Icon from 500153. -->
+    <ModOp Type="addNextSibling" GUID="500153">
+        <Asset>
+            <Template>ConstructionCategory</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001228079</GUID>
+                    <Name>SBR_Ornaments_Mod1_IndustryRailway</Name>
+                    <IconFilename>data/ui/2kimages/main/3dicons/ornaments/tractor_ornament/icon_water_tower.png</IconFilename>
+                </Standard>
+                <ConstructionCategory>
+                    <BuildingList>
+                        <Item><Building>269798</Building></Item>
+                        <Item><Building>269799</Building></Item>
+                        <Item><Building>269800</Building></Item>
+                        <Item><Building>269801</Building></Item>
+                        <Item><Building>269802</Building></Item>
+                        <Item><Building>269804</Building></Item>
+                        <Item><Building>269805</Building></Item>
+                        <Item><Building>269806</Building></Item>
+                        <Item><Building>269807</Building></Item>
+                        <Item><Building>269808</Building></Item>
+                        <Item><Building>2470</Building></Item>
+                        <Item><Building>2231</Building></Item>
+                        <Item><Building>2233</Building></Item>
+                        <Item><Building>2234</Building></Item>
+                        <Item><Building>2465</Building></Item>
+                        <Item><Building>2466</Building></Item>
+                        <Item><Building>2467</Building></Item>
+                        <Item><Building>2468</Building></Item>
+                        <Item><Building>398</Building></Item>
+                        <Item><Building>402</Building></Item>
+                        <Item><Building>405</Building></Item>
+                        <Item><Building>407</Building></Item>
+                        <Item><Building>408</Building></Item>
+                        <Item><Building>409</Building></Item>
+                        <Item><Building>417</Building></Item>
+                        <Item><Building>418</Building></Item>
+                        <Item><Building>2235</Building></Item>
+                        <Item><Building>2469</Building></Item>
+                        <Item><Building>388</Building></Item>
+                        <Item><Building>389</Building></Item>
+                        <Item><Building>390</Building></Item>
+                        <Item><Building>391</Building></Item>
+                        <Item><Building>392</Building></Item>
+                        <Item><Building>393</Building></Item>
+                        <Item><Building>394</Building></Item>
+                        <Item><Building>395</Building></Item>
+                        <Item><Building>396</Building></Item>
+                        <Item><Building>679</Building></Item>
+                        <Item><Building>681</Building></Item>
+                        <Item><Building>690</Building></Item>
+                        <Item><Building>691</Building></Item>
+                    </BuildingList>
+                    <CategoryDescription>19564</CategoryDescription>
+                </ConstructionCategory>
+                <Text>
+                    <LocaText>
+                        <English>
+                            <Text>Industry and Railway</Text>
+                            <Status>Exported</Status>
+                        </English>
+                    </LocaText>
+                </Text>
+                <Locked />
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- 15. Harbour and Docklands (2001228080), 57 ornaments. Made from
+         2001228026, 2001228028, 2001228030, 2001228032, 12905. Icon from old
+         2001228026 (vanilla 500156). -->
+    <ModOp Type="addNextSibling" GUID="500156">
+        <Asset>
+            <Template>ConstructionCategory</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001228080</GUID>
+                    <Name>SBR_Ornaments_Mod1_HarbourDocklands</Name>
+                    <IconFilename>data/ui/2kimages/main/3dicons/ornaments/docklands/docks_lighthouse_02.png</IconFilename>
+                </Standard>
+                <ConstructionCategory>
+                    <BuildingList>
+                        <Item><Building>132370</Building></Item>
+                        <Item><Building>132371</Building></Item>
+                        <Item><Building>132383</Building></Item>
+                        <Item><Building>132385</Building></Item>
+                        <Item><Building>132389</Building></Item>
+                        <Item><Building>132532</Building></Item>
+                        <Item><Building>132539</Building></Item>
+                        <Item><Building>132540</Building></Item>
+                        <Item><Building>132594</Building></Item>
+                        <Item><Building>132595</Building></Item>
+                        <Item><Building>132376</Building></Item>
+                        <Item><Building>132375</Building></Item>
+                        <Item><Building>132377</Building></Item>
+                        <Item><Building>132378</Building></Item>
+                        <Item><Building>132381</Building></Item>
+                        <Item><Building>132380</Building></Item>
+                        <Item><Building>132382</Building></Item>
+                        <Item><Building>132372</Building></Item>
+                        <Item><Building>132373</Building></Item>
+                        <Item><Building>132379</Building></Item>
+                        <Item><Building>132386</Building></Item>
+                        <Item><Building>132374</Building></Item>
+                        <Item><Building>132384</Building></Item>
+                        <Item><Building>132387</Building></Item>
+                        <Item><Building>132388</Building></Item>
+                        <Item><Building>132506</Building></Item>
+                        <Item><Building>132503</Building></Item>
+                        <Item><Building>132518</Building></Item>
+                        <Item><Building>132520</Building></Item>
+                        <Item><Building>132524</Building></Item>
+                        <Item><Building>132542</Building></Item>
+                        <Item><Building>132543</Building></Item>
+                        <Item><Building>132541</Building></Item>
+                        <Item><Building>132596</Building></Item>
+                        <Item><Building>132597</Building></Item>
+                        <Item><Building>132511</Building></Item>
+                        <Item><Building>132510</Building></Item>
+                        <Item><Building>132512</Building></Item>
+                        <Item><Building>132513</Building></Item>
+                        <Item><Building>132516</Building></Item>
+                        <Item><Building>132515</Building></Item>
+                        <Item><Building>132517</Building></Item>
+                        <Item><Building>132507</Building></Item>
+                        <Item><Building>132508</Building></Item>
+                        <Item><Building>132514</Building></Item>
+                        <Item><Building>132521</Building></Item>
+                        <Item><Building>132509</Building></Item>
+                        <Item><Building>132519</Building></Item>
+                        <Item><Building>132522</Building></Item>
+                        <Item><Building>132523</Building></Item>
+                        <Item><Building>12885</Building></Item>
+                        <Item><Building>12956</Building></Item>
+                        <Item><Building>12911</Building></Item>
+                        <Item><Building>12954</Building></Item>
+                        <Item><Building>12957</Building></Item>
+                        <Item><Building>12955</Building></Item>
+                        <Item><Building>12958</Building></Item>
+                    </BuildingList>
+                    <CategoryDescription>19564</CategoryDescription>
+                </ConstructionCategory>
+                <Text>
+                    <LocaText>
+                        <English>
+                            <Text>Harbour and Docklands</Text>
+                            <Status>Exported</Status>
+                        </English>
+                    </LocaText>
+                </Text>
+                <Locked />
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- 16. Rewards and Special (2001228081), 51 ornaments. Made from 6577,
+         2001228044, 4751, 2001228024, 2001228043, 13977, 13975, 12707, 14177,
+         6370, and the one ornament only in 7229 (3356). Icon from 6577. -->
+    <ModOp Type="addNextSibling" GUID="6577">
+        <Asset>
+            <Template>ConstructionCategory</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001228081</GUID>
+                    <Name>SBR_Ornaments_Mod1_RewardsSpecial</Name>
+                    <IconFilename>data/ui/2kimages/main/icons/achievement/icon_achievement_category_items.png</IconFilename>
+                </Standard>
+                <ConstructionCategory>
+                    <BuildingList>
+                        <Item><Building>103048</Building></Item>
+                        <Item><Building>10285</Building></Item>
+                        <Item><Building>11400</Building></Item>
+                        <Item><Building>11399</Building></Item>
+                        <Item><Building>11398</Building></Item>
+                        <Item><Building>13911</Building></Item>
+                        <Item><Building>13910</Building></Item>
+                        <Item><Building>10187</Building></Item>
+                        <Item><Building>10202</Building></Item>
+                        <Item><Building>10244</Building></Item>
+                        <Item><Building>11402</Building></Item>
+                        <Item><Building>13011</Building></Item>
+                        <Item><Building>10203</Building></Item>
+                        <Item><Building>13914</Building></Item>
+                        <Item><Building>13916</Building></Item>
+                        <Item><Building>13917</Building></Item>
+                        <Item><Building>13928</Building></Item>
+                        <Item><Building>13930</Building></Item>
+                        <Item><Building>13934</Building></Item>
+                        <Item><Building>13935</Building></Item>
+                        <Item><Building>13940</Building></Item>
+                        <Item><Building>13942</Building></Item>
+                        <Item><Building>13943</Building></Item>
+                        <Item><Building>13944</Building></Item>
+                        <Item><Building>13948</Building></Item>
+                        <Item><Building>13957</Building></Item>
+                        <Item><Building>14179</Building></Item>
+                        <Item><Building>13993</Building></Item>
+                        <Item><Building>13994</Building></Item>
+                        <Item><Building>16233</Building></Item>
+                        <Item><Building>16605</Building></Item>
+                        <Item><Building>16604</Building></Item>
+                        <Item><Building>16603</Building></Item>
+                        <Item><Building>16602</Building></Item>
+                        <Item><Building>13919</Building></Item>
+                        <Item><Building>13920</Building></Item>
+                        <Item><Building>13915</Building></Item>
+                        <Item><Building>13976</Building></Item>
+                        <Item><Building>13979</Building></Item>
+                        <Item><Building>13990</Building></Item>
+                        <Item><Building>13991</Building></Item>
+                        <Item><Building>13992</Building></Item>
+                        <Item><Building>13995</Building></Item>
+                        <Item><Building>12665</Building></Item>
+                        <Item><Building>12673</Building></Item>
+                        <Item><Building>12689</Building></Item>
+                        <Item><Building>12666</Building></Item>
+                        <Item><Building>13996</Building></Item>
+                        <Item><Building>14176</Building></Item>
+                        <Item><Building>14175</Building></Item>
+                        <Item><Building>3356</Building></Item>
+                    </BuildingList>
+                    <CategoryDescription>19564</CategoryDescription>
+                </ConstructionCategory>
+                <Text>
+                    <LocaText>
+                        <English>
+                            <Text>Rewards and Special</Text>
+                            <Status>Exported</Status>
+                        </English>
+                    </LocaText>
                 </Text>
                 <Locked />
             </Values>
