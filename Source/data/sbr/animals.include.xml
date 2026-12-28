@@ -1,7 +1,8 @@
 <ModOps>
     <!-- SBR 1.0.3 on region slot Mod1: four Mod1-only animal sets, each a verbatim copy
          of the vanilla asset with its own GUID and AutoSpawn_Regions set to Mod1 only.
-         Original copies stay untouched for their own regions. -->
+         Original copies stay untouched for their own regions.
+         These four animal sets are shared by several regions. -->
 
     <!-- Mod1 copy of BirdFlock Seagull (1000071) -->
     <ModOp Type="addNextSibling" GUID="1000071">

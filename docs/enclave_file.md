@@ -305,6 +305,8 @@ Legacy `entry` lists that still name these kinds are treated like any other entr
 
 A mine, clay, oil, gas or river slot is an ordinary asset that needs only a GUID. Each Enclave brings its own copy, copied from the base-game slot and tagged `Mod1`. There is no shared slot asset, including the base-game Clay Deposit (101061). Your Region asset's `SlotBuildings` names the building that goes on each slot type, for example `Clay` to your own clay pit building. SBR tags no base-game slot.
 
+**How spots work.** The map holds a marker, not a deposit: mining (1000029), clay (100417), oil (100849) and, for cold Enclaves, Arctic gas (113750) and Arctic mining (116037). The map's own mapping, or the game, swaps the marker for a deposit from the Enclave's own slot list. SBR sets the Mod1 slot counts per island on the map generator, halfway between the Old World and New World values. Your Enclave brings its own deposit assets for the markers on its map.
+
 ## Animals on your own map
 
 SBR owns four Mod1-only animal sets copied from the base game: seagull, small fish, blue whale and orca. They are tagged `Mod1` only and show in every Enclave. Do not add your own animals to the shared Mod1 animal list, because the list shows in every Enclave. Place other animals on your own map instead. **Placing animals on your own map is not proven yet** and needs a game test.
@@ -362,6 +364,44 @@ SBR sets `AttractivenessConfig` on HappinessBalancing (141576) for `Mod1` with `
 ## Goods lists
 
 SBR's goods menu is seven assets: the filter 2001228057 and six main lists 2001228058 to 2001228063. SBR's lists are its own, built region by region: New World, Old World, Arctic and Enbesa entries sit directly in each list, and other region mods' lists are added only when that region mod is installed. SBR Construction Materials uses the shared Construction Materials list (501957) for the Old World, New World and Arctic, and Enbesa's own (502168). Vanilla and other mods' lists are never edited. An Enclave makes the product lists for its own people and its own goods, then puts its goods at the **top** of SBR's six main lists, as each base-game region shows its own goods first: use `Type="addPrevSibling"` before the first New World entry.
+
+## Shared Mod1 settings
+
+SBR's own Mod1 rows use the game's shapes. These notes show how an Enclave adds its own content.
+
+### Garden bonuses
+
+The five botanical garden sets point at SBR's own GuildhouseBuff copies (2001228129 to 2001228133): Amazonas, Near East, Subalpine, Andean and Enchanted. Each keeps the game's name and +25% productivity, with an empty `EffectTargets` list and no `AddedFertility`. The Enclave needs its own botanical garden building. Add your farms to the bonus's `EffectTargets`:
+
+```xml
+<ModOp Type="add" GUID="2001228129"
+    Condition="!~/Values/ItemEffect/EffectTargets/Item[GUID='1999000100']"
+    Path="/Values/ItemEffect/EffectTargets">
+    <Item>
+        <GUID>1999000100</GUID>
+    </Item>
+</ModOp>
+```
+
+### Tourist specialists
+
+The Mod1 tourist city levels use sixteen SBR pools (2001228139 to 2001228154), which point at five SBR reward lists: SBR Visiting Specialists Common (2001228134), Uncommon (2001228135), Rare (2001228136), Epic (2001228137) and Legendary (2001228138). Add your own specialist to the lists it can appear in:
+
+```xml
+<ModOp Type="add" GUID="2001228134"
+    Condition="!~/Values/RewardPool/ItemsPool/Item[ItemLink='1999000200']"
+    Path="/Values/RewardPool/ItemsPool">
+    <Item>
+        <ItemLink>1999000200</ItemLink>
+    </Item>
+</ModOp>
+```
+
+Use the same shape on lists 2001228135 to 2001228138. The vanilla Old and New World pools are not changed.
+
+### Festivals
+
+Mod1 allows four festivals: `ArtsFestival;Commemoration;Carnival;AnarchyFest`. Beer Festival and Harvest Festival are left out. All Enclaves share this one list; SBR's row on FestivalConfig (141893) sets it.
 
 ## A full example
 

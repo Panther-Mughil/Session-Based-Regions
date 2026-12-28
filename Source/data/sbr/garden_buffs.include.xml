@@ -1,0 +1,232 @@
+<ModOps>
+    <!-- SBR 1.0.3 on region slot Mod1: the five GuildhouseBuff copies for the
+         botanical garden ItemSets AMAZONAS (193653), NEAR EAST (193658),
+         SUBALPINE (193662), ANDEAN (193665) and ENCHANTED (193672).
+         Sub-band: 2001228129-2001228133 (5 assets), proven free with guid_free.
+
+         Each is a copy of the vanilla New World buff (193652, 193659, 193663,
+         193664, 193671): +25% productivity and the game's displayed name stay,
+         EffectTargets is empty so each Enclave adds its own farms, and
+         AddedFertility is removed (a buff holds one fertility and all Enclaves
+         share it). The vanilla description and fertility fluff texts are dropped. -->
+
+    <!-- SBR Amazonas Garden Bonus (2001228129), copy of Amazon Garden (193652) -->
+    <ModOp Type="addNextSibling" GUID="193652">
+        <Asset>
+            <Template>GuildhouseBuff</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001228129</GUID>
+                    <Name>SBR Amazonas Garden Bonus</Name>
+                    <IconFilename>data/ui/2kimages/main/3dicons/plants/icon_lianas.png</IconFilename>
+                </Standard>
+                <ItemEffect>
+                    <EffectTargets />
+                </ItemEffect>
+                <Text>
+                    <LocaText>
+                        <English>
+                            <Text>Amazon Garden</Text>
+                            <Status>Exported</Status>
+                        </English>
+                    </LocaText>
+                    <LineID>33501</LineID>
+                </Text>
+                <FactoryUpgrade>
+                    <ProductivityUpgrade>
+                        <Value>25</Value>
+                        <Percental>1</Percental>
+                    </ProductivityUpgrade>
+                </FactoryUpgrade>
+                <BuildingUpgrade />
+                <Buff />
+                <CultureUpgrade />
+                <ModuleOwnerUpgrade />
+                <IncidentInfectableUpgrade />
+                <PowerplantUpgrade />
+                <IndustrializableUpgrade />
+                <ItemContainerUpgrade />
+                <IncidentInfluencerUpgrade />
+                <IrrigationUpgrade />
+                <EcoSystemProviderUpgrade />
+                <ResourceUpgrade />
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- SBR Near East Garden Bonus (2001228130), copy of Near East Garden (193659) -->
+    <ModOp Type="addNextSibling" GUID="193659">
+        <Asset>
+            <Template>GuildhouseBuff</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001228130</GUID>
+                    <Name>SBR Near East Garden Bonus</Name>
+                    <IconFilename>data/ui/2kimages/main/3dicons/plants/icon_blue_lotus.png</IconFilename>
+                </Standard>
+                <ItemEffect>
+                    <EffectTargets />
+                </ItemEffect>
+                <Text>
+                    <LocaText>
+                        <English>
+                            <Text>Near East Garden</Text>
+                            <Status>Exported</Status>
+                        </English>
+                    </LocaText>
+                    <LineID>33504</LineID>
+                </Text>
+                <FactoryUpgrade>
+                    <ProductivityUpgrade>
+                        <Value>25</Value>
+                        <Percental>1</Percental>
+                    </ProductivityUpgrade>
+                </FactoryUpgrade>
+                <BuildingUpgrade />
+                <Buff />
+                <CultureUpgrade />
+                <ModuleOwnerUpgrade />
+                <IncidentInfectableUpgrade />
+                <PowerplantUpgrade />
+                <IndustrializableUpgrade />
+                <ItemContainerUpgrade />
+                <IncidentInfluencerUpgrade />
+                <IrrigationUpgrade />
+                <EcoSystemProviderUpgrade />
+                <ResourceUpgrade />
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- SBR Subalpine Garden Bonus (2001228131), copy of Subalpine Garden (193663) -->
+    <ModOp Type="addNextSibling" GUID="193663">
+        <Asset>
+            <Template>GuildhouseBuff</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001228131</GUID>
+                    <Name>SBR Subalpine Garden Bonus</Name>
+                    <IconFilename>data/ui/2kimages/main/3dicons/plants/icon_rocky_mountain_fir.png</IconFilename>
+                </Standard>
+                <ItemEffect>
+                    <EffectTargets />
+                </ItemEffect>
+                <Text>
+                    <LocaText>
+                        <English>
+                            <Text>Subalpine Garden</Text>
+                            <Status>Exported</Status>
+                        </English>
+                    </LocaText>
+                    <LineID>33506</LineID>
+                </Text>
+                <FactoryUpgrade>
+                    <ProductivityUpgrade>
+                        <Value>25</Value>
+                        <Percental>1</Percental>
+                    </ProductivityUpgrade>
+                </FactoryUpgrade>
+                <BuildingUpgrade />
+                <Buff />
+                <CultureUpgrade />
+                <ModuleOwnerUpgrade />
+                <IncidentInfectableUpgrade />
+                <PowerplantUpgrade />
+                <IndustrializableUpgrade />
+                <ItemContainerUpgrade />
+                <IncidentInfluencerUpgrade />
+                <IrrigationUpgrade />
+                <EcoSystemProviderUpgrade />
+                <ResourceUpgrade />
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- SBR Andean Garden Bonus (2001228132), copy of Andean Garden (193664) -->
+    <ModOp Type="addNextSibling" GUID="193664">
+        <Asset>
+            <Template>GuildhouseBuff</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001228132</GUID>
+                    <Name>SBR Andean Garden Bonus</Name>
+                    <IconFilename>data/ui/2kimages/main/3dicons/plants/icon_frailejones.png</IconFilename>
+                </Standard>
+                <ItemEffect>
+                    <EffectTargets />
+                </ItemEffect>
+                <Text>
+                    <LocaText>
+                        <English>
+                            <Text>Andean Garden</Text>
+                            <Status>Exported</Status>
+                        </English>
+                    </LocaText>
+                    <LineID>33507</LineID>
+                </Text>
+                <FactoryUpgrade>
+                    <ProductivityUpgrade>
+                        <Value>25</Value>
+                        <Percental>1</Percental>
+                    </ProductivityUpgrade>
+                </FactoryUpgrade>
+                <BuildingUpgrade />
+                <Buff />
+                <CultureUpgrade />
+                <ModuleOwnerUpgrade />
+                <IncidentInfectableUpgrade />
+                <PowerplantUpgrade />
+                <IndustrializableUpgrade />
+                <ItemContainerUpgrade />
+                <IncidentInfluencerUpgrade />
+                <IrrigationUpgrade />
+                <EcoSystemProviderUpgrade />
+                <ResourceUpgrade />
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- SBR Enchanted Garden Bonus (2001228133), copy of Enchanted Garden (193671) -->
+    <ModOp Type="addNextSibling" GUID="193671">
+        <Asset>
+            <Template>GuildhouseBuff</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001228133</GUID>
+                    <Name>SBR Enchanted Garden Bonus</Name>
+                    <IconFilename>data/ui/2kimages/main/3dicons/plants/icon_jujube.png</IconFilename>
+                </Standard>
+                <ItemEffect>
+                    <EffectTargets />
+                </ItemEffect>
+                <Text>
+                    <LocaText>
+                        <English>
+                            <Text>Enchanted Garden</Text>
+                            <Status>Exported</Status>
+                        </English>
+                    </LocaText>
+                    <LineID>33509</LineID>
+                </Text>
+                <FactoryUpgrade>
+                    <ProductivityUpgrade>
+                        <Value>25</Value>
+                        <Percental>1</Percental>
+                    </ProductivityUpgrade>
+                </FactoryUpgrade>
+                <BuildingUpgrade />
+                <Buff />
+                <CultureUpgrade />
+                <ModuleOwnerUpgrade />
+                <IncidentInfectableUpgrade />
+                <PowerplantUpgrade />
+                <IndustrializableUpgrade />
+                <ItemContainerUpgrade />
+                <IncidentInfluencerUpgrade />
+                <IrrigationUpgrade />
+                <EcoSystemProviderUpgrade />
+                <ResourceUpgrade />
+            </Values>
+        </Asset>
+    </ModOp>
+</ModOps>

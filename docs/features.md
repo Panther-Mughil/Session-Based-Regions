@@ -64,13 +64,20 @@ An Enclave makes the product lists for its own people and its own goods, then pu
 
 ## Specialist lists
 
-SBR defines no specialist target pool of its own. Enclave mods add their buildings directly to the base game's own specialist target lists (`ItemEffectTargetPool`), as New Horizons does. SBR's former ten Mod1 groups 2001228014 to 2001228023 are retired and never reused.
+SBR owns five tourist reward lists of its own: SBR Visiting Specialists Common (2001228134), Uncommon (2001228135), Rare (2001228136), Epic (2001228137) and Legendary (2001228138). Sixteen own Mod1 city-level pools (2001228139 to 2001228154) point at them, with the game's weights. An Enclave adds its specialists to those five lists without changing the Old and New World pools. The former ten Mod1 specialist target groups 2001228014 to 2001228023 are retired and never reused; Enclave buildings still join the base game's own specialist target lists (`ItemEffectTargetPool`).
+
+## Shared Mod1 region settings
+
+- **Garden bonuses:** the five botanical garden sets point at SBR's own GuildhouseBuff copies (2001228129 to 2001228133), each with +25% productivity, an empty `EffectTargets` list and no `AddedFertility`. An Enclave adds its farms to `EffectTargets` and brings its own botanical garden building.
+- **Festivals:** Mod1 allows `ArtsFestival;Commemoration;Carnival;AnarchyFest`.
+- **Newspaper and music:** Mod1 has no first-island settled article row; the newspaper is on. Region music state is Default (205079).
+- **Map spots:** the map holds a marker (mining 1000029, clay 100417, oil 100849, Arctic gas 113750, Arctic mining 116037); the map's own mapping or the game swaps it for a deposit, and the Enclave brings its own deposits. Mod1 slot counts per island sit halfway between the Old World and New World values, and MaxDecorationIslands is 10.
 
 ## Base-game content, slots and animals
 
 SBR tags no base-game building, module, slot or animal with `Mod1`, apart from its own four animal copies (see below). An Enclave makes its own Mod1 copy of any base-game building it wants.
 
-A mine, clay, oil, gas or river slot is an ordinary asset that needs only a GUID. Each Enclave brings its own slot copies, and its Region asset's `SlotBuildings` names the building for each slot type. SBR shares no slot, including the base-game Clay Deposit (101061).
+A mine, clay, oil, gas or river slot is an ordinary asset that needs only a GUID. Each Enclave brings its own slot copies, and its Region asset's `SlotBuildings` names the building for each slot type. SBR shares no slot, including the base-game Clay Deposit (101061). The map holds a marker (mining 1000029, clay 100417, oil 100849, Arctic gas 113750, Arctic mining 116037); the map's own mapping or the game swaps it for a deposit from the Enclave's own deposits.
 
 SBR owns four Mod1-only animal sets copied from the base game: seagull, small fish, blue whale and orca. They show in every Enclave. Authors place other animals on their own map instead and never add to the shared Mod1 animal list. **Placing animals on your own map is not proven yet** and needs a game test.
 
@@ -91,7 +98,7 @@ SBR writes one log file, `SBR2_log.txt`, in the game's `logs` folder, or in `Doc
 - **Tested in creative mode only** in version 1.0.3. SBR ran in a creative save on 25 December 2026: its log shows four Enclave files accepted, none skipped, and items applied. On 24 December 2026 the shared streets with internal IDs 103 to 109 were tested in game.
 - **Not tested** in version 1.0.3: a normal game, saving and reloading inside an Enclave, two saves loaded in one game process, co-op, the three Enbesa streets (internal IDs 110 to 112; the quay streets 113 and 114 are never in a tab), the goods filter, add-on files, FeatureUnlock flag rows, `protected` removal rules, attractiveness `CitySizes` rows from two Enclaves, and placing other animals on an Enclave's own map.
 - **Co-op:** locks count for the whole company, while the script runs on each player's computer. Two players in different sessions can change each other's build menu.
-- **Shared Mod1 lists:** all Enclaves on Mod1 share one festival list, one goods filter, one right-click menu, one island pool and one set of animals.
+- **Shared Mod1 lists:** all Enclaves on Mod1 share one four-festival list, one goods filter, one right-click menu, one island pool, one set of garden bonuses and one set of animals.
 - **One region slot shows one wheel and one quick bar row:** the game keys the right-click wheel and the quick bar by region, so one region slot (Mod1) shows one right-click wheel for every Enclave. Every Enclave keeps its own region card in the map and region menus. The Old World row carries two roads (Dirt Road and Paved Street) as a workaround for a second Enclave falling back to that row.
 - **Computer rivals:** nothing in the files keeps a rival in one Enclave from using another Enclave's buildings.
 - **Other mods' buildings:** they need the Mod1 tag before they can be built in an Enclave.

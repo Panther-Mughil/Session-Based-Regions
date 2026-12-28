@@ -7,7 +7,7 @@
          Rival-only rows 32, 34, 35 and 47 are skipped (rivals are off).
          Menu rows 23, 24 and 25 are in menu.include.xml. -->
 
-    <!-- Row 4: AutoSpawnProps on HarborPropFeature (142306) -->
+    <!-- Row 4: AutoSpawnProps on HarborPropFeature (142306), shared by several regions -->
     <ModOp Type="merge" GUID="142306" Path="/Values/HarborPropFeature/AutoSpawnProps">
         <Mod1>
             <AutoSpawnProps>
@@ -23,91 +23,94 @@
         </Mod1>
     </ModOp>
 
-    <!-- Row 6: RegionSpecialistPools on TourismBalancing (2001173) -->
+    <!-- Row 6: RegionSpecialistPools on TourismBalancing (2001173).
+         The sixteen Mod1 level pools are SBR's own copies of the vanilla pools
+         (tourists.include.xml); their five reward lists are SBR's own too, so an
+         Enclave can add specialists for its people without changing the Old and
+         New World. -->
     <ModOp Type="merge" GUID="2001173" Path="/Values/TourismFeature/RegionSpecialistPools">
         <Mod1>
             <SpecialistPools>
                 <Item>
                     <CityLevel>Fair</CityLevel>
-                    <Pool>190130</Pool>
+                    <Pool>2001228139</Pool>
                 </Item>
                 <Item>
                     <CityLevel>Quaint</CityLevel>
-                    <Pool>193374</Pool>
+                    <Pool>2001228140</Pool>
                 </Item>
                 <Item>
                     <CityLevel>Curious</CityLevel>
-                    <Pool>193375</Pool>
+                    <Pool>2001228141</Pool>
                 </Item>
                 <Item>
                     <CityLevel>Pleasant</CityLevel>
-                    <Pool>190131</Pool>
+                    <Pool>2001228142</Pool>
                 </Item>
                 <Item>
                     <CityLevel>Appealing</CityLevel>
-                    <Pool>193376</Pool>
+                    <Pool>2001228143</Pool>
                 </Item>
                 <Item>
                     <CityLevel>Picturesque</CityLevel>
-                    <Pool>190132</Pool>
+                    <Pool>2001228144</Pool>
                 </Item>
                 <Item>
                     <CityLevel>Attractive</CityLevel>
-                    <Pool>193377</Pool>
+                    <Pool>2001228145</Pool>
                 </Item>
                 <Item>
                     <CityLevel>Beguiling</CityLevel>
-                    <Pool>190133</Pool>
+                    <Pool>2001228146</Pool>
                 </Item>
                 <Item>
                     <CityLevel>Enticing</CityLevel>
-                    <Pool>190409</Pool>
+                    <Pool>2001228147</Pool>
                 </Item>
                 <Item>
                     <CityLevel>Delightful</CityLevel>
-                    <Pool>193373</Pool>
+                    <Pool>2001228148</Pool>
                 </Item>
                 <Item>
                     <CityLevel>Beautiful</CityLevel>
-                    <Pool>193379</Pool>
+                    <Pool>2001228149</Pool>
                 </Item>
                 <Item>
                     <CityLevel>Glamorous</CityLevel>
-                    <Pool>193380</Pool>
+                    <Pool>2001228150</Pool>
                 </Item>
                 <Item>
                     <CityLevel>Impeccable</CityLevel>
-                    <Pool>193381</Pool>
+                    <Pool>2001228151</Pool>
                 </Item>
                 <Item>
                     <CityLevel>Grand</CityLevel>
-                    <Pool>193382</Pool>
+                    <Pool>2001228152</Pool>
                 </Item>
                 <Item>
                     <CityLevel>Superior</CityLevel>
-                    <Pool>193383</Pool>
+                    <Pool>2001228153</Pool>
                 </Item>
                 <Item>
                     <CityLevel>Exquisite</CityLevel>
-                    <Pool>193384</Pool>
+                    <Pool>2001228154</Pool>
                 </Item>
             </SpecialistPools>
         </Mod1>
     </ModOp>
 
-    <!-- Row 7: TransferShipForRegion on WorkforceTransferFeature (141647) -->
+    <!-- Row 7: TransferShipForRegion on WorkforceTransferFeature (141647).
+         Workforce Ship (101743) carries commuters between an Enclave and its
+         workforce islands. -->
     <ModOp Type="merge" GUID="141647" Path="/Values/WorkforceTransferFeature/TransferShipForRegion">
         <Mod1>
-            <WorkforceTransferShip>328</WorkforceTransferShip>
+            <WorkforceTransferShip>101743</WorkforceTransferShip>
         </Mod1>
     </ModOp>
 
-    <!-- Row 13: RegionSettledArticles on IslandSettledNewsTracker (140951) -->
-    <ModOp Type="merge" GUID="140951" Path="/Values/IslandSettledNewsTracker/RegionSettledArticles">
-        <Mod1>
-            <Article>140953</Article>
-        </Mod1>
-    </ModOp>
+    <!-- Row 13 is removed: Mod1 has no RegionSettledArticles row, so its first
+         island is not announced with the New World article. The newspaper stays
+         on through Row 14 ActiveInRegion. -->
 
     <!-- Row 14: ActiveInRegion on NewspaperBalancing (140066). Text-append, not merge:
          New Horizons (Mod2) also writes this value and a merge would erase its Mod2. -->
@@ -116,9 +119,10 @@
     <!-- Rows 15, 16, 17: colors on ColorConfig (140577) -->
     <ModOp Type="merge" GUID="140577" Path="/Values/ColorConfig/SlotGhostColor">
         <Mod1>
-            <Color>-6697481</Color>
+            <Color>-1</Color>
         </Mod1>
     </ModOp>
+    <!-- Row 16: shared by several regions -->
     <ModOp Type="merge" GUID="140577" Path="/Values/ColorConfig/QuestOutlineColor">
         <Mod1>
             <Color>-11938067</Color>
@@ -126,7 +130,7 @@
     </ModOp>
     <ModOp Type="merge" GUID="140577" Path="/Values/ColorConfig/BlueprintColorPerRegion">
         <Mod1>
-            <ConsoleDecalColor>1176403176</ConsoleDecalColor>
+            <ConsoleDecalColor>1092517096</ConsoleDecalColor>
         </Mod1>
     </ModOp>
 
@@ -180,7 +184,7 @@
     <!-- Row 26: ItemFilterPerRegion on CraftingPopupScene (113427) -->
     <ModOp Type="merge" GUID="113427" Path="/Values/CraftingPopup/ItemFilterPerRegion">
         <Mod1>
-            <CraftingItemFilter>24345</CraftingItemFilter>
+            <CraftingItemFilter>501516</CraftingItemFilter>
         </Mod1>
     </ModOp>
 
@@ -194,7 +198,8 @@
 
     <!-- Row 28: FilterPerRegion on SessionTradeRoutesScene (500344).
          Normal uses SBR Goods Filter (2001228057); Oil keeps Filter Oil Routes
-         (501593) and Mail keeps Filter Mail Routes (1063). -->
+         (501593) and Mail keeps Filter Mail Routes (1063), both shared by
+         several regions. -->
     <ModOp Type="merge" GUID="500344" Path="/Values/SessionTradeRoutesScene/GoodFilter/Normal/FilterPerRegion">
         <Mod1>
             <Filter>2001228057</Filter>
@@ -214,41 +219,43 @@
     <!-- Row 29: STRegionConfig on MetaSoundConfig (9899005) -->
     <ModOp Type="merge" GUID="9899005" Path="/Values/MetaSoundConfig/STRegionConfig">
         <Mod1>
-            <State>203335</State>
+            <State>205079</State>
         </Mod1>
     </ModOp>
 
-    <!-- Row 37: RegionSetBuff on the five ItemSets -->
+    <!-- Row 37: RegionSetBuff on the five ItemSets. Each points at SBR's own
+         GuildhouseBuff copies (garden_buffs.include.xml), with an empty
+         EffectTargets list so each Enclave adds its own farms. -->
     <ModOp Type="merge" GUID="193653" Path="/Values/ItemSocketSet/RegionSetBuff">
         <Mod1>
-            <SetBuff>193652</SetBuff>
+            <SetBuff>2001228129</SetBuff>
         </Mod1>
     </ModOp>
     <ModOp Type="merge" GUID="193658" Path="/Values/ItemSocketSet/RegionSetBuff">
         <Mod1>
-            <SetBuff>193659</SetBuff>
+            <SetBuff>2001228130</SetBuff>
         </Mod1>
     </ModOp>
     <ModOp Type="merge" GUID="193662" Path="/Values/ItemSocketSet/RegionSetBuff">
         <Mod1>
-            <SetBuff>193663</SetBuff>
+            <SetBuff>2001228131</SetBuff>
         </Mod1>
     </ModOp>
     <ModOp Type="merge" GUID="193665" Path="/Values/ItemSocketSet/RegionSetBuff">
         <Mod1>
-            <SetBuff>193664</SetBuff>
+            <SetBuff>2001228132</SetBuff>
         </Mod1>
     </ModOp>
     <ModOp Type="merge" GUID="193672" Path="/Values/ItemSocketSet/RegionSetBuff">
         <Mod1>
-            <SetBuff>193671</SetBuff>
+            <SetBuff>2001228133</SetBuff>
         </Mod1>
     </ModOp>
 
     <!-- Row 38: MaxDecorationIslands on MapGenerator (2002538) -->
     <ModOp Type="merge" GUID="2002538" Path="/Values/MapGenerator/MaxDecorationIslands">
         <Mod1>
-            <Count>8</Count>
+            <Count>10</Count>
         </Mod1>
     </ModOp>
 
@@ -425,7 +432,8 @@
 
     <!-- Row 43: IncidentCommunication on GeneralIncidentConfiguration (2001023).
          Kept: the Old World and New World use the same fire crews, voices and notices,
-         and the game needs a crew. Mod1 uses the same shared definitions. -->
+         and the game needs a crew. Mod1 uses the same shared definitions, shared by
+         several regions. -->
     <ModOp Type="merge" GUID="2001023" Path="/Values/GeneralIncidentConfiguration/IncidentCommunication">
         <Mod1>
             <Communication>
@@ -501,7 +509,7 @@
 
     <!-- Row 44: ResolverConfigurationPerRegion on the three incidents.
          Kept: the Old World and New World use the same fire crews, and the game needs
-         a crew. Mod1 uses the same shared resolver stories. -->
+         a crew. Mod1 uses the same shared resolver stories, shared by several regions. -->
     <ModOp Type="merge" GUID="2001025" Path="/Values/Incident/ResolverConfigurationPerRegion">
         <Mod1>
             <ResolverConfigs>
@@ -539,7 +547,7 @@
 
     <!-- Row 45: IncidentMurmur on the three incidents.
          Kept: the Old World and New World use the same voices, and the game needs a
-         crew. Mod1 uses the same shared murmurs. -->
+         crew. Mod1 uses the same shared murmurs, shared by several regions. -->
     <ModOp Type="merge" GUID="2001025" Path="/Values/Incident/IncidentMurmur">
         <Mod1>
             <Murmur>IncidentFire</Murmur>
@@ -557,7 +565,7 @@
     </ModOp>
 
     <!-- Row 44: ResolverConfigurationPerRegion on ArcticIllnessIncident (142753),
-         copy of its Arctic row -->
+         copy of its Arctic row, shared by several regions -->
     <ModOp Type="merge" GUID="142753" Path="/Values/Incident/ResolverConfigurationPerRegion">
         <Mod1>
             <ResolverConfigs>
@@ -568,7 +576,7 @@
         </Mod1>
     </ModOp>
 
-    <!-- Row 45: IncidentMurmur on ArcticIllnessIncident (142753), copy of its Arctic row -->
+    <!-- Row 45: IncidentMurmur on ArcticIllnessIncident (142753), copy of its Arctic row, shared by several regions -->
     <ModOp Type="merge" GUID="142753" Path="/Values/Incident/IncidentMurmur">
         <Mod1>
             <Murmur>Arctic_IncidentIllness</Murmur>
@@ -578,7 +586,7 @@
     <!-- Row 32: AttractivenessConfig on HappinessBalancing (141576).
          Copy of the vanilla Moderate row: FeatureEnabled 1 and an empty CitySizes list
          (vanilla's population rows are left out). Each Enclave adds its own population
-         rows to CitySizes. -->
+         rows to CitySizes. The feature row is shared by several regions. -->
     <ModOp Type="merge" GUID="141576" Path="/Values/HappinessFeature/AttractivenessConfig/Region">
         <Mod1>
             <FeatureEnabled>1</FeatureEnabled>
@@ -587,51 +595,35 @@
         </Mod1>
     </ModOp>
 
-    <!-- Row 46: FestivalsPerRegion on FestivalConfig (141893) -->
+    <!-- Row 46: FestivalsPerRegion on FestivalConfig (141893).
+         Four festivals only; FestivalTypes is untouched. -->
     <ModOp Type="merge" GUID="141893" Path="/Values/IncidentFestival/FestivalsPerRegion">
         <Mod1>
-            <AllowedFestivals>BeerFestival;HarvestFestival;ArtsFestival;Commemoration;Carnival;AnarchyFest</AllowedFestivals>
+            <AllowedFestivals>ArtsFestival;Commemoration;Carnival;AnarchyFest</AllowedFestivals>
         </Mod1>
     </ModOp>
 
-    <!-- Row 48: slot counts. MapGenerator (2002538) mine slots. -->
+    <!-- Row 48: slot counts. MapGenerator (2002538) mine slots, halfway between
+         the Old World (Moderate) and New World (Colony01) values, halves rounded up. -->
     <ModOp Type="add" GUID="2002538" Path="/Values/MapGenerator/MineSlotCountPerResourceAmount/Low/Region">
         <Mod1>
             <IslandSize>
                 <Small>
-                    <Min>1</Min>
-                    <Max>3</Max>
+                    <Min>2</Min>
+                    <Max>4</Max>
                 </Small>
                 <Medium>
-                    <Min>2</Min>
+                    <Min>3</Min>
                     <Max>4</Max>
                 </Medium>
                 <Large>
-                    <Min>3</Min>
+                    <Min>4</Min>
                     <Max>5</Max>
                 </Large>
             </IslandSize>
         </Mod1>
     </ModOp>
     <ModOp Type="add" GUID="2002538" Path="/Values/MapGenerator/MineSlotCountPerResourceAmount/Medium/Region">
-        <Mod1>
-            <IslandSize>
-                <Small>
-                    <Min>2</Min>
-                    <Max>4</Max>
-                </Small>
-                <Medium>
-                    <Min>3</Min>
-                    <Max>5</Max>
-                </Medium>
-                <Large>
-                    <Min>4</Min>
-                    <Max>6</Max>
-                </Large>
-            </IslandSize>
-        </Mod1>
-    </ModOp>
-    <ModOp Type="add" GUID="2002538" Path="/Values/MapGenerator/MineSlotCountPerResourceAmount/High/Region">
         <Mod1>
             <IslandSize>
                 <Small>
@@ -649,8 +641,27 @@
             </IslandSize>
         </Mod1>
     </ModOp>
+    <ModOp Type="add" GUID="2002538" Path="/Values/MapGenerator/MineSlotCountPerResourceAmount/High/Region">
+        <Mod1>
+            <IslandSize>
+                <Small>
+                    <Min>4</Min>
+                    <Max>6</Max>
+                </Small>
+                <Medium>
+                    <Min>5</Min>
+                    <Max>7</Max>
+                </Medium>
+                <Large>
+                    <Min>6</Min>
+                    <Max>8</Max>
+                </Large>
+            </IslandSize>
+        </Mod1>
+    </ModOp>
 
-    <!-- Row 48: random slot clay (100417) -->
+    <!-- Row 48: random slot clay (100417), halfway between the Old and New World
+         values, never lower than New World except High Small at most 2. -->
     <ModOp Type="add" GUID="100417" Path="/Values/RandomMapObject/MapGeneratorSlotCountOverride/Low/Region">
         <Mod1>
             <IslandSize>
@@ -662,8 +673,8 @@
                     <Max>2</Max>
                 </Medium>
                 <Large>
-                    <Min>1</Min>
-                    <Max>2</Max>
+                    <Min>2</Min>
+                    <Max>3</Max>
                 </Large>
             </IslandSize>
         </Mod1>
@@ -689,21 +700,21 @@
         <Mod1>
             <IslandSize>
                 <Small>
-                    <Max>3</Max>
+                    <Max>2</Max>
                 </Small>
                 <Medium>
                     <Min>2</Min>
                     <Max>3</Max>
                 </Medium>
                 <Large>
-                    <Min>2</Min>
+                    <Min>3</Min>
                     <Max>4</Max>
                 </Large>
             </IslandSize>
         </Mod1>
     </ModOp>
 
-    <!-- Row 48: random slot gas arctic (113750), copy of its Arctic row -->
+    <!-- Row 48: random slot gas arctic (113750), copy of its Arctic row (unchanged) -->
     <ModOp Type="add" GUID="113750" Path="/Values/RandomMapObject/MapGeneratorSlotCountOverride/Low/Region">
         <Mod1>
             <IslandSize>
@@ -759,21 +770,23 @@
         </Mod1>
     </ModOp>
 
-    <!-- Row 48: random slot oil pump (100849) -->
+    <!-- Row 48: random slot oil pump (100849), halfway between the Old World
+         (Moderate) and New World (Colony01) values, halves rounded up; a missing
+         Old World small-island row is half the New World value, rounded up. -->
     <ModOp Type="add" GUID="100849" Path="/Values/RandomMapObject/MapGeneratorSlotCountOverride/Low/Region">
         <Mod1>
             <IslandSize>
                 <Small>
-                    <Min>3</Min>
-                    <Max>6</Max>
+                    <Min>2</Min>
+                    <Max>3</Max>
                 </Small>
                 <Medium>
-                    <Min>4</Min>
-                    <Max>9</Max>
+                    <Min>3</Min>
+                    <Max>7</Max>
                 </Medium>
                 <Large>
-                    <Min>9</Min>
-                    <Max>17</Max>
+                    <Min>6</Min>
+                    <Max>11</Max>
                 </Large>
             </IslandSize>
         </Mod1>
@@ -782,16 +795,16 @@
         <Mod1>
             <IslandSize>
                 <Small>
-                    <Min>4</Min>
-                    <Max>9</Max>
+                    <Min>2</Min>
+                    <Max>5</Max>
                 </Small>
                 <Medium>
-                    <Min>6</Min>
-                    <Max>13</Max>
+                    <Min>4</Min>
+                    <Max>9</Max>
                 </Medium>
                 <Large>
-                    <Min>10</Min>
-                    <Max>19</Max>
+                    <Min>7</Min>
+                    <Max>13</Max>
                 </Large>
             </IslandSize>
         </Mod1>
@@ -800,16 +813,16 @@
         <Mod1>
             <IslandSize>
                 <Small>
-                    <Min>6</Min>
-                    <Max>12</Max>
+                    <Min>3</Min>
+                    <Max>6</Max>
                 </Small>
                 <Medium>
-                    <Min>8</Min>
-                    <Max>15</Max>
+                    <Min>6</Min>
+                    <Max>10</Max>
                 </Medium>
                 <Large>
-                    <Min>12</Min>
-                    <Max>22</Max>
+                    <Min>8</Min>
+                    <Max>15</Max>
                 </Large>
             </IslandSize>
         </Mod1>
