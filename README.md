@@ -2,7 +2,7 @@
 
 Session Based Regions (SBR) is one shared Anno 1800 mod. Other mods build **Enclaves** on top of it. An Enclave is a session (a separate map you travel to) that a mod adds. Since SBR 1.0.3 every Enclave uses the game's free region slot **Mod1**, with its own buildings and its own build menu.
 
-Mod ID `session_based_regions`, version `1.0.3`. SBR creates an empty Mod1 build menu with one shared Network tab, a Mod1 ornament menu, a Mod1 goods filter (seven assets), Mod1 specialist target lists and an empty Mod1 `AttractivenessConfig` (`CitySizes`). It owns twelve shared streets: nine buildable in the Network tab and three quay streets, and four Mod1-only animal copies. It tags no base-game building, module, slot or animal. Inside an Enclave, SBR shows that Enclave's earned items and locks the items of the other Enclaves. Outside every Enclave it changes nothing.
+Mod ID `session_based_regions`, version `1.0.3`. SBR creates an empty Mod1 build menu with one shared Network tab, a Mod1 ornament menu, a Mod1 goods filter (seven assets) and an empty Mod1 `AttractivenessConfig` (`CitySizes`). It owns twelve shared streets: nine buildable in the Network tab and three quay streets, and four Mod1-only animal copies. It tags no base-game building, module, slot or animal. Inside an Enclave, SBR shows that Enclave's earned items and locks the items of the other Enclaves. Outside every Enclave it changes nothing.
 
 ## Install
 
@@ -78,7 +78,7 @@ Version 1.0.3 has been tested in creative mode only.
 
 SBR ran in a creative save on 2026-12-25: its log shows four Enclave files accepted, none skipped, and items applied. On 2026-12-24 the owner tested the shared streets with internal IDs 103 to 109 in game, and four Enclave files were accepted and three Enclaves opened in one save.
 
-Not tested: a normal game, saving and reloading inside an Enclave, two saves loaded in one game process, co-op, the three Enbesa streets (internal IDs 110 to 112; the quay streets 113 and 114 are never in a tab), the goods filter, the specialist lists, add-on files, FeatureUnlock flag rows, `protected` removal rules, attractiveness `CitySizes` rows from two Enclaves, and placing other animals on an Enclave's own map.
+Not tested: a normal game, saving and reloading inside an Enclave, two saves loaded in one game process, co-op, the three Enbesa streets (internal IDs 110 to 112; the quay streets 113 and 114 are never in a tab), the goods filter, add-on files, FeatureUnlock flag rows, `protected` removal rules, attractiveness `CitySizes` rows from two Enclaves, and placing other animals on an Enclave's own map.
 
 ## Known limits
 

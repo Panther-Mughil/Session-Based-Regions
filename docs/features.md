@@ -64,7 +64,7 @@ An Enclave makes the product lists for its own people and its own goods, then ad
 
 ## Specialist lists
 
-SBR defines ten Mod1 specialist target pools and joins them to the game's own lists. Enclave mods add their buildings to SBR's lists instead of joining the game's lists one by one.
+SBR defines no specialist target pool of its own. Enclave mods add their buildings directly to the base game's own specialist target lists (`ItemEffectTargetPool`), as New Horizons does. SBR's former ten Mod1 groups 2001228014 to 2001228023 are retired and never reused.
 
 ## Base-game content, slots and animals
 
@@ -87,7 +87,7 @@ SBR writes one log file, `SBR2_log.txt`, in the game's `logs` folder, or in `Doc
 ## Known limits
 
 - **Tested in creative mode only** in version 1.0.3. SBR ran in a creative save on 25 December 2026: its log shows four Enclave files accepted, none skipped, and items applied. On 24 December 2026 the shared streets with internal IDs 103 to 109 were tested in game.
-- **Not tested** in version 1.0.3: a normal game, saving and reloading inside an Enclave, two saves loaded in one game process, co-op, the three Enbesa streets (internal IDs 110 to 112; the quay streets 113 and 114 are never in a tab), the goods filter, the specialist lists, add-on files, FeatureUnlock flag rows, `protected` removal rules, attractiveness `CitySizes` rows from two Enclaves, and placing other animals on an Enclave's own map.
+- **Not tested** in version 1.0.3: a normal game, saving and reloading inside an Enclave, two saves loaded in one game process, co-op, the three Enbesa streets (internal IDs 110 to 112; the quay streets 113 and 114 are never in a tab), the goods filter, add-on files, FeatureUnlock flag rows, `protected` removal rules, attractiveness `CitySizes` rows from two Enclaves, and placing other animals on an Enclave's own map.
 - **Co-op:** locks count for the whole company, while the script runs on each player's computer. Two players in different sessions can change each other's build menu.
 - **Shared Mod1 lists:** all Enclaves on Mod1 share one festival list, one goods filter, one right-click menu, one island pool and one set of animals.
 - **One region slot shows one wheel and one quick bar row:** the game keys the right-click wheel and the quick bar by region, so one region slot (Mod1) shows one right-click wheel for every Enclave. Every Enclave keeps its own region card in the map and region menus. The Old World row carries two roads (Dirt Road and Paved Street) as a workaround for a second Enclave falling back to that row.

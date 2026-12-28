@@ -205,8 +205,8 @@
     </ModOp>
 
     <!-- Row 21: Regions on ObjectmenuKontorScene (25000231).
-         Filter by Good Type - Mod1 (2001228057), SBR's New World-free copy of
-         Filter by Good Type - KontorSouthAmerica (502029). -->
+         SBR Goods Filter (2001228057), SBR's copy of Filter by Good Type -
+         KontorSouthAmerica (502029); its lists include the New World goods. -->
     <ModOp Type="merge" GUID="25000231" Path="/Values/ObjectmenuKontorScene/Regions">
         <Mod1>
             <ProductFilter>2001228057</ProductFilter>
@@ -222,7 +222,7 @@
     </ModOp>
 
     <!-- Row 27: RegionFilter on ItemFiltersScene (485).
-         Filter by Good Type - Mod1 (2001228057). -->
+         SBR Goods Filter (2001228057). -->
     <ModOp Type="merge" GUID="485" Path="/Values/ItemFiltersScene/RegionFilter">
         <Mod1>
             <Filter>2001228057</Filter>
@@ -230,7 +230,7 @@
     </ModOp>
 
     <!-- Row 28: FilterPerRegion on SessionTradeRoutesScene (500344).
-         Normal uses Filter by Good Type - Mod1 (2001228057); Oil keeps Filter Oil Routes
+         Normal uses SBR Goods Filter (2001228057); Oil keeps Filter Oil Routes
          (501593) and Mail keeps Filter Mail Routes (1063). -->
     <ModOp Type="merge" GUID="500344" Path="/Values/SessionTradeRoutesScene/GoodFilter/Normal/FilterPerRegion">
         <Mod1>

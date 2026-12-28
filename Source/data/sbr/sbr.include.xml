@@ -1,4 +1,8 @@
 <ModOps>
+    <!-- The ten specialist target pools 2001228014-2001228023 were retired in
+         SBR 1.0.3 and removed (archived at archive/2026-12-28-specialist_groups/).
+         Their GUIDs are never reused. Enclave mods add their buildings to the
+         base game's own ItemEffectTargetPool lists instead. -->
     <!-- The 16 save-id FeatureUnlock flags 2001229975-2001229991 were retired in
          SBR 1.0.3 and removed. Their GUIDs are never reused. Enclave reward flags
          are the Enclave author's own FeatureUnlock assets, named in the Enclave
