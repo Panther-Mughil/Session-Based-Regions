@@ -78,7 +78,9 @@ SBR owns four Mod1-only animal sets copied from the base game: seagull, small fi
 
 SBR enables `AttractivenessConfig` on HappinessBalancing (141576) for Mod1 with an empty `CitySizes` list. Each Enclave adds `CitySizes` rows for its own population levels.
 
-SBR keeps the shared base for fire, riot, illness, explosion and arctic illness. Per-building chance is the author's own: `IncidentInfectable/IncidentInfectionChanceFactors` (such as `BaseChance`, `DensityFactor` and `DensityDistance`) on each building asset.
+SBR keeps the shared base for fire, riot, illness, explosion and arctic illness, with its own Mod1 incident flags: SBR Fire Incidents (2001228005), SBR Riot Incidents (2001228006), SBR Illness Incidents (2001228008) and SBR Explosion Incidents (2001228009). The Mod1 incident start row on GeneralIncidentConfiguration (2001023), the Mod1 workforce value row on GoodValueBalancing (142977) and the Mod1 commuter pier row on ObjectmenuCommuterHarbourScene (501065) are empty. Each Enclave adds its own workers, workforce values and a population and count for each incident it wants; see [Fire, riot and illness chance](enclave_file.md#fire-riot-and-illness-chance) for short examples. Without an incident entry for your people, the behaviour is not tested.
+
+Per-building chance is the author's own: `IncidentInfectable/IncidentInfectionChanceFactors` (such as `BaseChance`, `DensityFactor` and `DensityDistance`) on each building asset.
 
 ## Logs and state files
 

@@ -311,7 +311,49 @@ SBR owns four Mod1-only animal sets copied from the base game: seagull, small fi
 
 ## Fire, riot and illness chance
 
-SBR keeps the shared base for fire, riot, illness, explosion and arctic illness. Per-building risk is set on your own buildings, not in the Enclave file: `IncidentInfectable/IncidentInfectionChanceFactors` on the building asset (for example `BaseChance`, `DensityFactor` and `DensityDistance`, plus the other factors the template accepts). SBR adds nothing per Enclave for this.
+SBR keeps the shared base for fire, riot, illness, explosion and arctic illness, with its own Mod1 incident flags (SBR Fire Incidents 2001228005, SBR Riot Incidents 2001228006, SBR Illness Incidents 2001228008 and SBR Explosion Incidents 2001228009) and an empty incident start row on GeneralIncidentConfiguration (2001023) for Fire, Riot, Illness and Explosion. SBR also owns the Mod1 workforce value row on GoodValueBalancing (142977) and the Mod1 commuter pier row on ObjectmenuCommuterHarbourScene (501065), both with empty lists. **Each Enclave adds its own workers, workforce values and an incident population and count for each incident it wants. Without an incident entry for your people, the behaviour is not tested.**
+
+Per-building risk is set on your own buildings, not in the Enclave file: `IncidentInfectable/IncidentInfectionChanceFactors` on the building asset (for example `BaseChance`, `DensityFactor` and `DensityDistance`, plus the other factors the template accepts).
+
+Add your own workers to the Mod1 commuter pier list:
+
+```xml
+<ModOp Type="add" GUID="501065"
+    Condition="!~/Values/ObjectmenuCommuterHarbourScene/WorkforceToRegion/Mod1/WorkforceList/Item[Workforce='1999000001']"
+    Path="/Values/ObjectmenuCommuterHarbourScene/WorkforceToRegion/Mod1/WorkforceList">
+    <Item>
+        <Workforce>1999000001</Workforce>
+    </Item>
+</ModOp>
+```
+
+Add your own workforce value:
+
+```xml
+<ModOp Type="add" GUID="142977"
+    Condition="!~/Values/GoodValueBalancing/WorkforceData/Mod1/Tiers/Item[WorkforceGUID='1999000001']"
+    Path="/Values/GoodValueBalancing/WorkforceData/Mod1/Tiers">
+    <Item>
+        <WorkforceValue>1.262857</WorkforceValue>
+        <WorkforceGUID>1999000001</WorkforceGUID>
+    </Item>
+</ModOp>
+```
+
+Add a population and count for each incident you want. Put the row under `Fire`, `Riot`, `Illness` or `Explosion`; the vanilla counts are Fire 200, Riot 250, Illness 1 and Explosion 200:
+
+```xml
+<ModOp Type="add" GUID="2001023"
+    Condition="!~/Values/GeneralIncidentConfiguration/PerRegionUnlocks/Mod1/IncidentUnlocks/Fire/AreaPopulationUnlocks/Item[Population='1999000001']"
+    Path="/Values/GeneralIncidentConfiguration/PerRegionUnlocks/Mod1/IncidentUnlocks/Fire/AreaPopulationUnlocks">
+    <Item>
+        <Population>1999000001</Population>
+        <Amount>200</Amount>
+    </Item>
+</ModOp>
+```
+
+Repeat the last example for Riot, Illness and Explosion with your own population GUID and count. Without an incident entry for your people, the behaviour is not tested.
 
 ## Attractiveness and `CitySizes`
 
@@ -509,6 +551,7 @@ SBR writes one log file, `SBR2_log.txt`, in the game's `logs` folder, or in `Doc
 - [ ] No base-game goods, fertilities or population levels are listed; goods, goods lists, fertilities and population assets stay out of `start`, `population` and `keep_visible`.
 - [ ] Your mod makes the lists for its own people and its own goods, then adds its goods to SBR's six main goods lists (2001228058 to 2001228063) at the top, using `Type="addPrevSibling"` before the first New World entry.
 - [ ] If your people need attractiveness, your mod adds `CitySizes` rows to HappinessBalancing (141576) for its own population levels.
+- [ ] Your mod adds its own workers, workforce values and incident population rows; without an incident entry the behaviour is not tested.
 - [ ] If your buildings need fire, riot or illness chance, `IncidentInfectable/IncidentInfectionChanceFactors` is set on your own building assets.
 - [ ] `network` uses only `dirt_road`, `brick_road`, `snow_road`, `quay`, `railway`, `canal`, `enbesa_dirt_road`, `enbesa_brick_road` and `enbesa_quay`.
 - [ ] `network_style` is removed; the Region asset names `Street` 2001228002, `QuayGroundDecal` 100446 and `QuayInvisibleGroundDecal` 101008.

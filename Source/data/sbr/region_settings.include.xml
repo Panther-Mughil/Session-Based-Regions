@@ -1,7 +1,8 @@
 <ModOps>
     <!-- SBR 1.0.3 on region slot Mod1: the slot-level rows of
          Scratch/mod1_region_research_2026_12_24/01_slot_settings.md that sit on a vanilla
-         holder. Each value starts from vanilla Colony01 for that holder.
+         holder. Each Mod1 value is SBR's own: it follows the vanilla shape named on its row
+         and copies no base-game region's people, buildings or flags.
          Row 5 RegionPathColors already holds Mod1 in vanilla (assets.xml:736393) and is left.
          Rival-only rows 32, 34, 35 and 47 are skipped (rivals are off).
          Menu rows 23, 24 and 25 are in menu.include.xml. -->
@@ -130,11 +131,12 @@
     </ModOp>
 
     <!-- Row 18: GUIDRegionReplacements on GlobalBalancing (2001270).
-         Brief 18 (2026-12-24): with one road set, the build hotkeys S and Shift+S
-         work again. Group 1 (Moderate Dirt Road 1000178) maps to SBR Dirt Road
-         (2001228002) for Mod1, and group 2 (Moderate Paved Street 1010035) maps to
-         SBR Paved Road (2001228003). The four building groups are left as they
-         were; the owner decides those. -->
+         Only the two road rows are added for Mod1: Group 1 (Moderate Dirt Road 1000178)
+         maps to SBR Dirt Road (2001228002), and group 2 (Moderate Paved Street 1010035)
+         maps to SBR Paved Road (2001228003), so the build hotkeys S and Shift+S work
+         again. The four building rows (house 101254, warehouse 101323, 1010561 and
+         marketplace 101257) are removed: a missing row is vanilla practice (the Arctic
+         has none for the paved street). -->
     <ModOp Type="add" GUID="2001270" Path="/Values/GlobalConfig/GUIDRegionReplacements/Item/GUIDGroup[Moderate/AssetGUID = '1000178']">
         <Mod1>
             <AssetGUID>2001228002</AssetGUID>
@@ -145,62 +147,23 @@
             <AssetGUID>2001228003</AssetGUID>
         </Mod1>
     </ModOp>
-    <ModOp Type="add" GUID="2001270" Path="/Values/GlobalConfig/GUIDRegionReplacements/Item/GUIDGroup[Moderate/AssetGUID = '1010343']">
-        <Mod1>
-            <AssetGUID>101254</AssetGUID>
-        </Mod1>
-    </ModOp>
-    <ModOp Type="add" GUID="2001270" Path="/Values/GlobalConfig/GUIDRegionReplacements/Item/GUIDGroup[Moderate/AssetGUID = '1010371']">
-        <Mod1>
-            <AssetGUID>101323</AssetGUID>
-        </Mod1>
-    </ModOp>
-    <ModOp Type="add" GUID="2001270" Path="/Values/GlobalConfig/GUIDRegionReplacements/Item/GUIDGroup[Moderate/AssetGUID = '101331']">
-        <Mod1>
-            <AssetGUID>1010561</AssetGUID>
-        </Mod1>
-    </ModOp>
-    <ModOp Type="add" GUID="2001270" Path="/Values/GlobalConfig/GUIDRegionReplacements/Item/GUIDGroup[Moderate/AssetGUID = '1010372']">
-        <Mod1>
-            <AssetGUID>101257</AssetGUID>
-        </Mod1>
-    </ModOp>
 
-    <!-- Row 19: WorkforceData on GoodValueBalancing (142977) -->
+    <!-- Row 19: WorkforceData on GoodValueBalancing (142977).
+         SBR owns the Mod1 row with an empty Tiers list and GeneralModifier 1.
+         Each Enclave adds its own workforce rows to Tiers. -->
     <ModOp Type="merge" GUID="142977" Path="/Values/GoodValueBalancing/WorkforceData">
         <Mod1>
-            <Tiers>
-                <Item>
-                    <WorkforceValue>1.262857</WorkforceValue>
-                    <WorkforceGUID>1010366</WorkforceGUID>
-                </Item>
-                <Item>
-                    <WorkforceValue>3.00122</WorkforceValue>
-                    <WorkforceGUID>1010367</WorkforceGUID>
-                </Item>
-                <Item>
-                    <WorkforceValue>4.203594</WorkforceValue>
-                    <WorkforceGUID>5406</WorkforceGUID>
-                </Item>
-            </Tiers>
-            <GeneralModifier>1.4</GeneralModifier>
+            <Tiers />
+            <GeneralModifier>1</GeneralModifier>
         </Mod1>
     </ModOp>
 
-    <!-- Row 20: WorkforceToRegion on ObjectmenuCommuterHarbourScene (501065) -->
+    <!-- Row 20: WorkforceToRegion on ObjectmenuCommuterHarbourScene (501065).
+         SBR keeps the Mod1 row with an empty WorkforceList; each Enclave adds its
+         own workforce rows for the commuter pier. -->
     <ModOp Type="merge" GUID="501065" Path="/Values/ObjectmenuCommuterHarbourScene/WorkforceToRegion">
         <Mod1>
-            <WorkforceList>
-                <Item>
-                    <Workforce>1010366</Workforce>
-                </Item>
-                <Item>
-                    <Workforce>1010367</Workforce>
-                </Item>
-                <Item>
-                    <Workforce>5406</Workforce>
-                </Item>
-            </WorkforceList>
+            <WorkforceList />
         </Mod1>
     </ModOp>
 
@@ -289,45 +252,163 @@
         </Mod1>
     </ModOp>
 
-    <!-- Row 42: PerRegionUnlocks on GeneralIncidentConfiguration (2001023) -->
+    <!-- SBR's own Mod1 incident flags. Copies of the four vanilla Old World incident
+         flags: FireIncidents (140595), RiotIncidents (140596), IllnessIncidents (140597)
+         and ExplosionIncidents (141671). Each has SBR's own GUID. The vanilla flags carry
+         an inline Trigger (not a separate Trigger asset); here the condition is
+         ConditionAlwaysTrue so the flag unlocks itself and Mod1 incidents depend on no
+         vanilla building. Each Enclave's AreaPopulationUnlocks rows set when incidents
+         start. -->
+
+    <!-- Mod1 copy of FireIncidents (140595) -->
+    <ModOp Type="addNextSibling" GUID="140595">
+        <Asset>
+            <Template>FeatureUnlock</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001228005</GUID>
+                    <Name>SBR Fire Incidents</Name>
+                    <IconFilename>data/ui/2kimages/main/3dicons/icon_fire_house.png</IconFilename>
+                </Standard>
+                <Locked />
+                <Trigger>
+                    <TriggerCondition>
+                        <Template>ConditionAlwaysTrue</Template>
+                        <Values>
+                            <Condition />
+                            <ConditionAlwaysTrue />
+                        </Values>
+                    </TriggerCondition>
+                    <ResetTrigger>
+                        <IsBaseAutoCreateAsset>1</IsBaseAutoCreateAsset>
+                        <Values>
+                            <EmptyAutoCreateValue />
+                        </Values>
+                    </ResetTrigger>
+                </Trigger>
+                <TriggerSetup />
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- Mod1 copy of RiotIncidents (140596) -->
+    <ModOp Type="addNextSibling" GUID="140596">
+        <Asset>
+            <Template>FeatureUnlock</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001228006</GUID>
+                    <Name>SBR Riot Incidents</Name>
+                    <IconFilename>data/ui/2kimages/main/3dicons/icon_police.png</IconFilename>
+                </Standard>
+                <Locked />
+                <Trigger>
+                    <TriggerCondition>
+                        <Template>ConditionAlwaysTrue</Template>
+                        <Values>
+                            <Condition />
+                            <ConditionAlwaysTrue />
+                        </Values>
+                    </TriggerCondition>
+                    <ResetTrigger>
+                        <IsBaseAutoCreateAsset>1</IsBaseAutoCreateAsset>
+                        <Values>
+                            <EmptyAutoCreateValue />
+                        </Values>
+                    </ResetTrigger>
+                </Trigger>
+                <TriggerSetup />
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- Mod1 copy of IllnessIncidents (140597) -->
+    <ModOp Type="addNextSibling" GUID="140597">
+        <Asset>
+            <Template>FeatureUnlock</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001228008</GUID>
+                    <Name>SBR Illness Incidents</Name>
+                    <IconFilename>data/ui/2kimages/main/3dicons/icon_hospital.png</IconFilename>
+                </Standard>
+                <Locked />
+                <Trigger>
+                    <TriggerCondition>
+                        <Template>ConditionAlwaysTrue</Template>
+                        <Values>
+                            <Condition />
+                            <ConditionAlwaysTrue />
+                        </Values>
+                    </TriggerCondition>
+                    <ResetTrigger>
+                        <IsBaseAutoCreateAsset>1</IsBaseAutoCreateAsset>
+                        <Values>
+                            <EmptyAutoCreateValue />
+                        </Values>
+                    </ResetTrigger>
+                </Trigger>
+                <TriggerSetup />
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- Mod1 copy of ExplosionIncidents (141671) -->
+    <ModOp Type="addNextSibling" GUID="141671">
+        <Asset>
+            <Template>FeatureUnlock</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001228009</GUID>
+                    <Name>SBR Explosion Incidents</Name>
+                    <IconFilename>data/ui/2kimages/main/icons/icon_bomb.png</IconFilename>
+                </Standard>
+                <Locked />
+                <Trigger>
+                    <TriggerCondition>
+                        <Template>ConditionAlwaysTrue</Template>
+                        <Values>
+                            <Condition />
+                            <ConditionAlwaysTrue />
+                        </Values>
+                    </TriggerCondition>
+                    <ResetTrigger>
+                        <IsBaseAutoCreateAsset>1</IsBaseAutoCreateAsset>
+                        <Values>
+                            <EmptyAutoCreateValue />
+                        </Values>
+                    </ResetTrigger>
+                </Trigger>
+                <TriggerSetup />
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- Row 42: PerRegionUnlocks on GeneralIncidentConfiguration (2001023).
+         Mod1 has its own incident flags (SBR Fire 2001228005, SBR Riot 2001228006,
+         SBR Illness 2001228008, SBR Explosion 2001228009) and empty
+         AreaPopulationUnlocks; each Enclave adds its own population rows and counts
+         per incident. ArcticIllness stays as vanilla: its area unlock needs Explorers
+         (112642), who cannot live in Mod1, so vanilla switches Arctic Illness off
+         outside the Arctic. -->
     <ModOp Type="merge" GUID="2001023" Path="/Values/GeneralIncidentConfiguration/PerRegionUnlocks">
         <Mod1>
             <IncidentUnlocks>
                 <Fire>
-                    <RegionIncidentUnlock>101275</RegionIncidentUnlock>
-                    <AreaPopulationUnlocks>
-                        <Item>
-                            <Population>15000005</Population>
-                            <Amount>200</Amount>
-                        </Item>
-                    </AreaPopulationUnlocks>
+                    <RegionIncidentUnlock>2001228005</RegionIncidentUnlock>
+                    <AreaPopulationUnlocks />
                 </Fire>
                 <Riot>
-                    <RegionIncidentUnlock>101274</RegionIncidentUnlock>
-                    <AreaPopulationUnlocks>
-                        <Item>
-                            <Population>15000005</Population>
-                            <Amount>250</Amount>
-                        </Item>
-                    </AreaPopulationUnlocks>
+                    <RegionIncidentUnlock>2001228006</RegionIncidentUnlock>
+                    <AreaPopulationUnlocks />
                 </Riot>
                 <Illness>
-                    <RegionIncidentUnlock>101276</RegionIncidentUnlock>
-                    <AreaPopulationUnlocks>
-                        <Item>
-                            <Population>15000006</Population>
-                            <Amount>1</Amount>
-                        </Item>
-                    </AreaPopulationUnlocks>
+                    <RegionIncidentUnlock>2001228008</RegionIncidentUnlock>
+                    <AreaPopulationUnlocks />
                 </Illness>
                 <Explosion>
-                    <RegionIncidentUnlock>101275</RegionIncidentUnlock>
-                    <AreaPopulationUnlocks>
-                        <Item>
-                            <Population>15000005</Population>
-                            <Amount>200</Amount>
-                        </Item>
-                    </AreaPopulationUnlocks>
+                    <RegionIncidentUnlock>2001228009</RegionIncidentUnlock>
+                    <AreaPopulationUnlocks />
                 </Explosion>
                 <ArcticIllness>
                     <RegionIncidentUnlock>116039</RegionIncidentUnlock>
@@ -342,7 +423,9 @@
         </Mod1>
     </ModOp>
 
-    <!-- Row 43: IncidentCommunication on GeneralIncidentConfiguration (2001023) -->
+    <!-- Row 43: IncidentCommunication on GeneralIncidentConfiguration (2001023).
+         Kept: the Old World and New World use the same fire crews, voices and notices,
+         and the game needs a crew. Mod1 uses the same shared definitions. -->
     <ModOp Type="merge" GUID="2001023" Path="/Values/GeneralIncidentConfiguration/IncidentCommunication">
         <Mod1>
             <Communication>
@@ -416,7 +499,9 @@
         </Mod1>
     </ModOp>
 
-    <!-- Row 44: ResolverConfigurationPerRegion on the three incidents -->
+    <!-- Row 44: ResolverConfigurationPerRegion on the three incidents.
+         Kept: the Old World and New World use the same fire crews, and the game needs
+         a crew. Mod1 uses the same shared resolver stories. -->
     <ModOp Type="merge" GUID="2001025" Path="/Values/Incident/ResolverConfigurationPerRegion">
         <Mod1>
             <ResolverConfigs>
@@ -452,7 +537,9 @@
         </Mod1>
     </ModOp>
 
-    <!-- Row 45: IncidentMurmur on the three incidents -->
+    <!-- Row 45: IncidentMurmur on the three incidents.
+         Kept: the Old World and New World use the same voices, and the game needs a
+         crew. Mod1 uses the same shared murmurs. -->
     <ModOp Type="merge" GUID="2001025" Path="/Values/Incident/IncidentMurmur">
         <Mod1>
             <Murmur>IncidentFire</Murmur>
