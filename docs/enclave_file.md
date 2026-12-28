@@ -290,7 +290,9 @@ YourMod/
 </ModOps>
 ```
 
-`infotips_region.include.xml` holds one ModOp. Replace 1999000000 with your Region asset's GUID and 1999000001 with your session asset's GUID (it has your name in all 11 languages and your icon; if the text number does not resolve, use your Region asset's own text GUID instead):
+`infotips_region.include.xml` holds one ModOp. Replace 1999000001 with your session asset's GUID (it has your name in all 11 languages and your icon; if the text number does not resolve, use your Region asset's own text GUID instead) and replace 1999000100 and 1999000101 with the GUIDs of the goods your Enclave makes. The row shows when `[RefGuid]` equals one of those goods, joined with OR. A new good made in your Enclave must be added to this list.
+
+The region card condition that vanilla uses (`[ToolOneHelper IsProductInProductionRegionList([RefGuid], <region card GUID>)]`) does not work when several Enclaves are installed. A product names only the region slot (`ProductionRegions/Item/RegionType` Mod1), and the game turns the slot into one card, the first one, so every Enclave's card shows the same first name. Listing your goods instead tells each Enclave's row apart.
 
 ```xml
 <ModOps>
@@ -305,11 +307,34 @@ YourMod/
         <ChildCount>1</ChildCount>
         <VisibilityElement>
           <ElementType>
-            <ElementType>1</ElementType>
+            <ElementType>2</ElementType>
           </ElementType>
-          <CompareOperator />
-          <ResultType />
-          <Condition>[ToolOneHelper IsProductInProductionRegionList([RefGuid], 1999000000)]</Condition>
+          <ChildCount>2</ChildCount>
+          <VisibilityElement>
+            <ElementType>
+              <ElementType>1</ElementType>
+            </ElementType>
+            <CompareOperator />
+            <ResultType>
+              <ResultType>1</ResultType>
+            </ResultType>
+            <ExpectedValueInt>1999000100</ExpectedValueInt>
+            <Condition>[RefGuid]</Condition>
+          </VisibilityElement>
+          <VisibilityElement>
+            <ElementType>
+              <ElementType>1</ElementType>
+            </ElementType>
+            <CompareOperator />
+            <ResultType>
+              <ResultType>1</ResultType>
+            </ResultType>
+            <ExpectedValueInt>1999000101</ExpectedValueInt>
+            <Condition>[RefGuid]</Condition>
+          </VisibilityElement>
+          <OperatorType>
+            <OperatorType>1</OperatorType>
+          </OperatorType>
         </VisibilityElement>
         <OperatorType />
       </VisibilityElement>
@@ -389,7 +414,7 @@ YourMod/
 </ModOps>
 ```
 
-The example is the vanilla row for Enbesa (114327) copied for your Region asset, with the region card in the condition and your session's name and icon on the row.
+The example is the vanilla row for Enbesa (114327) copied for your Enclave, with the goods condition list and your session's name and icon on the row. `ChildCount` on the inner `VisibilityElement` must equal the number of goods listed, and `OperatorType` 1 on it joins them with OR.
 
 ## The network part
 
