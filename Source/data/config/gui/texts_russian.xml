@@ -108,5 +108,9 @@
             <GUID>2001229836</GUID>
             <Text>Награды и особое</Text>
         </Text>
+        <Text>
+            <GUID>2001229854</GUID>
+            <Text>Доступно только в анклавах</Text>
+        </Text>
     </ModOp>
 </ModOps>

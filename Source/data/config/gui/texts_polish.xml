@@ -108,5 +108,9 @@
             <GUID>2001229836</GUID>
             <Text>Nagrody i specjalne</Text>
         </Text>
+        <Text>
+            <GUID>2001229854</GUID>
+            <Text>Można zbudować tylko w enklawach</Text>
+        </Text>
     </ModOp>
 </ModOps>

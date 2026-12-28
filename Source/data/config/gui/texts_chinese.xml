@@ -108,5 +108,9 @@
             <GUID>2001229836</GUID>
             <Text>奖励与特殊</Text>
         </Text>
+        <Text>
+            <GUID>2001229854</GUID>
+            <Text>仅限在飞地建造</Text>
+        </Text>
     </ModOp>
 </ModOps>

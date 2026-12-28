@@ -108,5 +108,9 @@
             <GUID>2001229836</GUID>
             <Text>Rewards and Special</Text>
         </Text>
+        <Text>
+            <GUID>2001229854</GUID>
+            <Text>Constructable only in Enclaves</Text>
+        </Text>
     </ModOp>
 </ModOps>

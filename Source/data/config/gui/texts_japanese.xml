@@ -108,5 +108,9 @@
             <GUID>2001229836</GUID>
             <Text>報酬と特殊</Text>
         </Text>
+        <Text>
+            <GUID>2001229854</GUID>
+            <Text>エンクレーブでのみ建設可能</Text>
+        </Text>
     </ModOp>
 </ModOps>

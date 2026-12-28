@@ -108,5 +108,9 @@
             <GUID>2001229836</GUID>
             <Text>보상 및 특별</Text>
         </Text>
+        <Text>
+            <GUID>2001229854</GUID>
+            <Text>엔클레이브에만 건설 가능</Text>
+        </Text>
     </ModOp>
 </ModOps>

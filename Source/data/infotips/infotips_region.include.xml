@@ -1,0 +1,45 @@
+<ModOps>
+    <!-- SBR 1.0.3 tooltip row: "Constructable only in Enclaves" for Mod1.
+         The game names the four base-game regions in the four build-menu
+         tooltips (1 Old World, 2 New World, 3 Arctic, 4 Enbesa) with the
+         condition [StaticData Building AllowedInRegion(N, [RefGuid])].
+         SBR uses the free region slot Mod1 (5): after each region-4 row it
+         adds a copy with region 5, the Globe Icon (501342) and
+         Enclave Constructable Only Text (2001229854). -->
+    <ModOp Type="addNextSibling" Path="//InfoElement[VisibilityElement/VisibilityElement/Condition = '[StaticData Building AllowedInRegion(4, [RefGuid])]']">
+        <InfoElement>
+            <ElementType>4</ElementType>
+            <VisibilityElement>
+                <ElementType>
+                    <ElementType>2</ElementType>
+                </ElementType>
+                <ChildCount>1</ChildCount>
+                <VisibilityElement>
+                    <ElementType>
+                        <ElementType>1</ElementType>
+                    </ElementType>
+                    <CompareOperator />
+                    <ResultType />
+                    <Condition>[StaticData Building AllowedInRegion(5, [RefGuid])]</Condition>
+                    <OperatorType />
+                </VisibilityElement>
+                <OperatorType />
+            </VisibilityElement>
+            <Icon>
+                <IconGUID>501342</IconGUID>
+                <Style />
+            </Icon>
+            <Text>
+                <TextGUID>2001229854</TextGUID>
+                <Style />
+            </Text>
+            <Value>
+                <Style />
+            </Value>
+            <WarningType>
+                <WarningType>2</WarningType>
+            </WarningType>
+            <BackgroundType />
+        </InfoElement>
+    </ModOp>
+</ModOps>

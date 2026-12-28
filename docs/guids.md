@@ -49,6 +49,7 @@ An **Enclave author** (a mod maker who builds an Enclave on top of SBR) uses a G
 | 2001229851 | Enclave Riot Incidents | — | FeatureUnlock | Mod1 riot incident flag used by the Mod1 incident start row | data/sbr/region_settings.include.xml | | No |
 | 2001229852 | Enclave Illness Incidents | — | FeatureUnlock | Mod1 illness incident flag used by the Mod1 incident start row | data/sbr/region_settings.include.xml | | No |
 | 2001229853 | Enclave Explosion Incidents | — | FeatureUnlock | Mod1 explosion incident flag used by the Mod1 incident start row | data/sbr/region_settings.include.xml | | No |
+| 2001229854 | Enclave Constructable Only Text | Constructable only in Enclaves | Text | Build-menu tooltip row naming Mod1 as the Enclave region | data/sbr/region_settings.include.xml | | No |
 | 2001229860 | Enclave Amazonas Garden Bonus | Amazon Garden | GuildhouseBuff | Mod1 botanical garden bonus (+25% productivity) for Amazonas farms | data/sbr/garden_buffs.include.xml | | Yes, adds its farms to `EffectTargets` |
 | 2001229861 | Enclave Near East Garden Bonus | Near East Garden | GuildhouseBuff | Mod1 botanical garden bonus (+25% productivity) for Near East farms | data/sbr/garden_buffs.include.xml | | Yes, adds its farms to `EffectTargets` |
 | 2001229862 | Enclave Subalpine Garden Bonus | Subalpine Garden | GuildhouseBuff | Mod1 botanical garden bonus (+25% productivity) for Subalpine farms | data/sbr/garden_buffs.include.xml | | Yes, adds its farms to `EffectTargets` |
@@ -90,7 +91,7 @@ These numbers in SBR's block are free and not used by any asset:
 - 2001229813 to 2001229819
 - 2001229837 to 2001229839
 - 2001229847 to 2001229849
-- 2001229854 to 2001229859
+- 2001229855 to 2001229859
 - 2001229865 to 2001229869
 - 2001229891 to 2001229899
 - 2001229904 to 2001229996

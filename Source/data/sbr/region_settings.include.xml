@@ -828,4 +828,27 @@
             </IslandSize>
         </Mod1>
     </ModOp>
+
+    <!-- Enclave Constructable Only Text (2001229854), a Text asset for the
+         Mod1 build-menu tooltip row "Constructable only in Enclaves". Copy
+         of the vanilla Text shape; the 11 languages are in texts_*.xml. -->
+    <ModOp Type="addNextSibling" GUID="23427">
+        <Asset>
+            <Template>Text</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001229854</GUID>
+                    <Name>Enclave Constructable Only Text</Name>
+                </Standard>
+                <Text>
+                    <LocaText>
+                        <English>
+                            <Text>Constructable only in Enclaves</Text>
+                            <Status>Exported</Status>
+                        </English>
+                    </LocaText>
+                </Text>
+            </Values>
+        </Asset>
+    </ModOp>
 </ModOps>

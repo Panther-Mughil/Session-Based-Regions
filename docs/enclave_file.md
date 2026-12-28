@@ -269,6 +269,128 @@ SBR adds no `;Mod1` tag to any base-game building, module, slot or animal (apart
 
 SBR's scripts do not change the ornament menu or ornament mode.
 
+## Tooltips naming your Enclave
+
+SBR adds one row to the four build-menu tooltips (10000117, 10000118, 25000020 and 25000125): **Constructable only in Enclaves**, with the Globe Icon (501342), shown for a building allowed in Mod1. You do not add this row. It uses Enclave Constructable Only Text (2001229854) and the condition `[StaticData Building AllowedInRegion(5, [RefGuid])]`.
+
+The "The Required Good can be Produced in:" tooltip (25000205) names each production region by hand, so your Enclave does not appear there by itself. To show your own name and icon for your Enclave, add the infotip file to your mod:
+
+```
+YourMod/
+  modinfo.json
+  data/infotips/export.bin.xml
+  data/infotips/infotips_region.include.xml
+```
+
+`export.bin.xml` holds only the Include:
+
+```xml
+<ModOps>
+  <Include File="infotips_region.include.xml" />
+</ModOps>
+```
+
+`infotips_region.include.xml` holds one ModOp. Replace 1999000000 with your Region asset's GUID and 1999000001 with your session asset's GUID (it has your name in all 11 languages and your icon; if the text number does not resolve, use your Region asset's own text GUID instead):
+
+```xml
+<ModOps>
+  <ModOp Type="addNextSibling" Path="//InfoElement[VisibilityElement/VisibilityElement/Condition = '[ToolOneHelper IsProductInProductionRegionList([RefGuid], 114327)]']">
+    <InfoElement>
+      <ElementType>4</ElementType>
+      <ChildCount>2</ChildCount>
+      <VisibilityElement>
+        <ElementType>
+          <ElementType>2</ElementType>
+        </ElementType>
+        <ChildCount>1</ChildCount>
+        <VisibilityElement>
+          <ElementType>
+            <ElementType>1</ElementType>
+          </ElementType>
+          <CompareOperator />
+          <ResultType />
+          <Condition>[ToolOneHelper IsProductInProductionRegionList([RefGuid], 1999000000)]</Condition>
+        </VisibilityElement>
+        <OperatorType />
+      </VisibilityElement>
+      <InfoElement>
+        <ElementType>5</ElementType>
+        <VisibilityElement>
+          <ElementType>
+            <ElementType>2</ElementType>
+          </ElementType>
+          <ChildCount>1</ChildCount>
+          <VisibilityElement>
+            <ElementType>
+              <ElementType>1</ElementType>
+            </ElementType>
+            <CompareOperator />
+            <ResultType />
+            <ExpectedValueBool>False</ExpectedValueBool>
+            <Condition>[ProductAssetData([RefGuid]) CanBeProducedInCurrentRegion]</Condition>
+          </VisibilityElement>
+          <OperatorType />
+        </VisibilityElement>
+        <Text>
+          <TextGUID>11477</TextGUID>
+          <Style />
+        </Text>
+        <BackgroundType />
+      </InfoElement>
+      <InfoElement>
+        <ElementType>4</ElementType>
+        <VisibilityElement>
+          <ElementType>
+            <ElementType>2</ElementType>
+          </ElementType>
+          <ChildCount>1</ChildCount>
+          <VisibilityElement>
+            <ElementType>
+              <ElementType>1</ElementType>
+            </ElementType>
+            <CompareOperator>
+              <CompareOperator>5</CompareOperator>
+            </CompareOperator>
+            <ResultType>
+              <ResultType>1</ResultType>
+            </ResultType>
+            <Condition>[ToolOneHelper GetProductInProductionRegionListDLC([RefGuid], regionGUID)]</Condition>
+          </VisibilityElement>
+          <OperatorType />
+        </VisibilityElement>
+        <Icon>
+          <Style />
+        </Icon>
+        <Text>
+          <Text>DLC dependency if applicable  </Text>
+          <Style />
+        </Text>
+        <Value>
+          <Style />
+        </Value>
+        <WarningType />
+        <BackgroundType />
+      </InfoElement>
+      <Icon>
+        <IconGUID>1999000001</IconGUID>
+        <Style />
+      </Icon>
+      <Text>
+        <TextGUID>1999000001</TextGUID>
+        <Style />
+      </Text>
+      <Value>
+        <Style />
+      </Value>
+      <WarningType />
+      <BackgroundType />
+    </InfoElement>
+  </ModOp>
+</ModOps>
+```
+
+The example is the vanilla row for Enbesa (114327) copied for your Region asset, with the region card in the condition and your session's name and icon on the row.
+
 ## The network part
 
 SBR owns nine shared Network items on Mod1, copied from the vanilla streets. Your file sets when each one opens inside your Enclave. SBR also owns the three quay streets, Enclave Quay Street (2001229804), Enclave Desert Quay Street (2001229812) and Enclave Snow Quay Street (2001229808), which a road becomes when it is laid on water; they are never in a tab, the quick bar or your Enclave file.
