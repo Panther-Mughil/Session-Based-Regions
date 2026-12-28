@@ -4,6 +4,8 @@ All notable changes to this project are listed here. The format follows [Keep a 
 
 ## [Unreleased]
 
+- Layout tidy only: the nine asset XML parts moved from `Source/data/config/export/main/asset/` into `Source/data/sbr/` with `.include.xml` names, and `dependency-guids.json` moved to `archive/2026-12-28-dependency_guids/`. No behaviour change; `assets.xml` Includes the same nine files in the same order.
+
 ## [1.0.3] - unreleased
 
 ### Breaking
@@ -31,7 +33,7 @@ All notable changes to this project are listed here. The format follows [Keep a 
 - Enclave file `flags` rows (`[{ "flag": GUID, "guids": [GUID, ...] }]`) for the author's own FeatureUnlock flags, and optional `protected` GUIDs that add-ons may not remove (default: the Enclave's `tabs` and `start` items).
 - Add-ons: the old form `data/sbr/addons/<enclave_mod_id>.json` and the new form `data/sbr/addons.json` with `"enclaves": { "<enclave_mod_id>": { ... } }`. A section has `add`, `change` and `remove`; one add-on item may be listed for several Enclaves; two add-ons changing one item resolve by `ModID` order (first wins, the other logged); a section for an absent Enclave is ignored; a bad section or entry never stops the others.
 - Scanner retries: a failed scan or missing `mod-loader.log` retries up to 5 tries, then writes one clear `enclave_scan_skip reason=no_mod_loader_log ...` line. The log folder is probed once per game start. No in-game message is shown.
-- The `quick_menus` module holds both the quick bar ModOp and the right-click wheel switch in `quick_menus.xml` and `quick_menus.lua`, with trigger Run SBR quick menus (2001229995, 500 ms, same shape as the scanner trigger). It reads Enclave sessions only from the scanner's published `_G.SBR_RUNTIME_SCAN`; if the scan is not ready it does nothing and retries. Its files are separate from `sbr.lua`, so either failing or removing its Include leaves SBR working.
+- The `quick_menus` module holds both the quick bar ModOp and the right-click wheel switch in `data/sbr/quick_menus.include.xml` and `quick_menus.lua`, with trigger Run SBR quick menus (2001229995, 500 ms, same shape as the scanner trigger). It reads Enclave sessions only from the scanner's published `_G.SBR_RUNTIME_SCAN`; if the scan is not ready it does nothing and retries. Its files are separate from `sbr.lua`, so either failing or removing its Include leaves SBR working.
 - The Old World quick-build bar second pin is Paved Street (1010035) instead of Farmer Residence (1010343), the same ModOp as SBR 1.0.2 (Moderate block only). Colony01, Arctic and Africa stay vanilla; Mod1 keeps its own pin row.
 - The right-click wheel is turned off inside every registered Enclave and the player's own setting is restored outside (vanilla regions and the world map). The original setting is remembered once in `SBR2_rightclick.txt` and never overwritten by SBR's off. The restore is verified by reading the option back and the file is removed only after the value holds for 5 s, so a quit or crash inside an Enclave or loading another save still restores it. An unchanged tick does no file access and no option write; a failed option call never stops the unlock code; each real change writes one `rightclick` log line.
 
@@ -39,7 +41,7 @@ All notable changes to this project are listed here. The format follows [Keep a 
 
 - The Region card ghost slots Harbour Slot (Ghost) Colony01 (101629) and Airship Platform Slot (Ghost) (2632) now carry `AssociatedRegions` with Mod1, so the see-through trading post preview draws near an unclaimed island in Marudia and Zinjira. Harbour Slot (Ghost) Colony01 keeps the global Building default (`Meta;Moderate;Colony01;Arctic`) and appends Mod1, following Harbour Slot (Ghost) Africa (114758); Airship Platform Slot (Ghost) keeps `Colony01` and appends `;Mod1`.
 - The Mod1 trading post menu (`ObjectmenuKontorScene` 25000231) carries `<ItemFilter>501516</ItemFilter>` beside its `ProductFilter` 2001228057, copying New Horizons, Return to the Orient and the vanilla Colony01 form.
-- Mod1 now gets the vanilla blueprint colour from `templates.xml`: `ColorConfig` `BlueprintColorPerRegion` holds a Mod1 row with `BlueprintColor`, `ConsoleBlueprintColor` and `ConsoleDecalColor` 1713274088, matching Meta, Moderate, Colony01, Arctic and Africa, so the see-through trading post draws in Marudia and Zinjira. Mod1 keeps its `ConsoleDecalColor` row 1176403176 in `mod1_slot.xml`.
+- Mod1 now gets the vanilla blueprint colour from `templates.xml`: `ColorConfig` `BlueprintColorPerRegion` holds a Mod1 row with `BlueprintColor`, `ConsoleBlueprintColor` and `ConsoleDecalColor` 1713274088, matching Meta, Moderate, Colony01, Arctic and Africa, so the see-through trading post draws in Marudia and Zinjira. Mod1 keeps its `ConsoleDecalColor` row 1176403176 in `data/sbr/mod1_slot.include.xml`.
 
 ### Changed
 

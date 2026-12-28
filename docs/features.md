@@ -27,7 +27,7 @@ SBR creates an empty Mod1 build menu for both menu views. It holds one shared **
 
 The Old World quick-build bar second pin is Paved Street (1010035) instead of Farmer Residence (1010343). Colony01, Arctic and Africa keep their vanilla pins, and Mod1 keeps its own two-road pin row.
 
-The quick bar change and the right-click wheel switch live in the separate `quick_menus` module (`quick_menus.xml`, `quick_menus.lua`; trigger Run SBR quick menus 2001229995, 500 ms). It reads which sessions are Enclaves only from the scanner's published result. If the scan is not ready it does nothing and retries. The module and `sbr.lua` do not depend on each other's order, and either failing leaves the other working.
+The quick bar change and the right-click wheel switch live in the separate `quick_menus` module (`data/sbr/quick_menus.include.xml`, `quick_menus.lua`; trigger Run SBR quick menus 2001229995, 500 ms). It reads which sessions are Enclaves only from the scanner's published result. If the scan is not ready it does nothing and retries. The module and `sbr.lua` do not depend on each other's order, and either failing leaves the other working.
 
 ## Ornament menu
 

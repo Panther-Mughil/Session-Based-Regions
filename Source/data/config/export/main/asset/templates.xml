@@ -3,7 +3,7 @@
          Meta, Moderate, Colony01, Arctic and Africa BlueprintColor 1713274088 in
          BlueprintColorPerRegion. Mod1 has no entry, so the see-through construction
          preview draws only its outline. Same shape as New Horizons Mod2 and Return
-         to the Orient Mod3. Mod1's ConsoleDecalColor row stays in mod1_slot.xml. -->
+         to the Orient Mod3. Mod1's ConsoleDecalColor row stays in data/sbr/mod1_slot.include.xml. -->
     <ModOp Type="add" Path="//Template[Name='ColorConfig']/Properties/ColorConfig/BlueprintColorPerRegion">
         <Mod1>
             <BlueprintColor>1713274088</BlueprintColor>

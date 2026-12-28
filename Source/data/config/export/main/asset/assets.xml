@@ -1,11 +1,11 @@
 <ModOps>
-    <Include File="network_mod1.xml" />
-    <Include File="mod1_slot.xml" />
-    <Include File="mod1_animals.xml" />
-    <Include File="mod1_menu.xml" />
-    <Include File="quick_menus.xml" />
-    <Include File="mod1_ornaments.xml" />
-    <Include File="mod1_goods_filter.xml" />
-    <Include File="sbr.xml" />
-    <Include File="specialist_lists.xml" />
+    <Include File="../../../../sbr/network_mod1.include.xml" />
+    <Include File="../../../../sbr/mod1_slot.include.xml" />
+    <Include File="../../../../sbr/mod1_animals.include.xml" />
+    <Include File="../../../../sbr/mod1_menu.include.xml" />
+    <Include File="../../../../sbr/quick_menus.include.xml" />
+    <Include File="../../../../sbr/mod1_ornaments.include.xml" />
+    <Include File="../../../../sbr/mod1_goods_filter.include.xml" />
+    <Include File="../../../../sbr/sbr.include.xml" />
+    <Include File="../../../../sbr/specialist_lists.include.xml" />
 </ModOps>

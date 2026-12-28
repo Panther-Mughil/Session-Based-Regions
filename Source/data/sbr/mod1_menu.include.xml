@@ -1,7 +1,7 @@
 <ModOps>
     <!-- SBR 1.0.3 on region slot Mod1: the Network shared tab, the empty Mod1 build menu
          for both sort orders, the Mod1 ornament menu (RegionMenu/Mod1/OrnamentsMode, one
-         Ornaments tab holding 16 groups in mod1_ornaments.xml, plus vanilla Culture 17914),
+         Ornaments tab holding 16 groups in mod1_ornaments.include.xml, plus vanilla Culture 17914),
          the Mod1 pin and right-click containers, and the bulk AssociatedRegions edit that
          allows vanilla ornaments (all regions) only. Base-game service buildings are not
          tagged Mod1; each Enclave brings its own copies. -->
