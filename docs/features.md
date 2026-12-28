@@ -31,7 +31,7 @@ The quick bar change and the right-click wheel switch live in the separate `quic
 
 ## Ornament menu
 
-SBR adds a Mod1 ornament menu behind the tree button with one **Ornaments** tab (2001229820), holding 16 groups (2001229821 to 2001229836) with the ornaments directly inside, so every ornament is two clicks from the bar like vanilla. The vanilla creative Culture tab (17914) stays beside it unchanged. Every vanilla ornament of every region is allowed in Mod1, and SBR never hides ornaments.
+SBR adds a Mod1 ornament menu behind the tree button with one **Ornaments** tab (2001229820), holding 16 groups (2001229821 to 2001229836) with the ornaments directly inside, so every ornament is two clicks from the bar like vanilla. The vanilla creative Culture tab (17914) stays beside it unchanged. Every vanilla ornament of every region is allowed in Mod1, and SBR never hides ornaments. No group contains another group: the former nested base-game groups City Tiling, Vending Stalls, Park Fences and Park Statues are flattened into the 16 groups.
 
 An Enclave mod adds its own tab beside Ornaments with two `add` ModOps on ConstructionMenu (25000035): `Path="/Values/ConstructionMenu/RegionMenu/Mod1/OrnamentsMode/OrnamentsSource/Categories"` and `Path="/Values/ConstructionMenu/RegionMenu/Mod1/OrnamentsMode/OrnamentsCategory/Categories"`.
 Each adds one `<Item><Category>YOUR_TAB</Category></Item>`; load after `session_based_regions` so the Mod1 row exists first.

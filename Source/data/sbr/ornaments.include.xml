@@ -177,8 +177,10 @@
         </Asset>
     </ModOp>
 
-    <!-- 3. City Themes (2001229823), 50 ornaments. Made from 501486, 501487,
-         501488, 501579, 501695, 502399. Icon from 501486. -->
+    <!-- 3. City Themes (2001229823), 48 ornaments. Made from 501486, 501487,
+         501488, 501579, 501695, 502399. Icon from 501486. The nested base-game
+         groups City Tiling (501824) and Vending Stalls (500047) are removed;
+         their resolved ornaments were already in the 16 groups. -->
     <ModOp Type="addNextSibling" GUID="501486">
         <Asset>
             <Template>ConstructionCategory</Template>
@@ -238,8 +240,6 @@
                         <Item><Building>137770</Building></Item>
                         <Item><Building>137775</Building></Item>
                         <Item><Building>137776</Building></Item>
-                        <Item><Building>501824</Building></Item>
-                        <Item><Building>500047</Building></Item>
                     </BuildingList>
                     <CategoryDescription>19564</CategoryDescription>
                 </ConstructionCategory>
@@ -555,8 +555,11 @@
         </Asset>
     </ModOp>
 
-    <!-- 8. Park Decorations (2001229828), 60 ornaments. Made from 501494.
-         Icon from 501494. Text reuses vanilla Park Decorations (501585). -->
+    <!-- 8. Park Decorations (2001229828), 57 ornaments. Made from 501494.
+         Icon from 501494. Text reuses vanilla Park Decorations (501585). The
+         nested base-game groups Park Fences (501581), Park Statues (501584) and
+         Vending Stalls (500043) are removed; their resolved ornaments were
+         already in the 16 groups. -->
     <ModOp Type="addNextSibling" GUID="501494">
         <Asset>
             <Template>ConstructionCategory</Template>
@@ -625,9 +628,6 @@
                         <Item><Building>41521</Building></Item>
                         <Item><Building>41611</Building></Item>
                         <Item><Building>103049</Building></Item>
-                        <Item><Building>501581</Building></Item>
-                        <Item><Building>501584</Building></Item>
-                        <Item><Building>500043</Building></Item>
                     </BuildingList>
                     <CategoryDescription>19564</CategoryDescription>
                 </ConstructionCategory>
