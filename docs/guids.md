@@ -82,7 +82,7 @@ An **Enclave author** (a mod maker who builds an Enclave on top of SBR) uses a G
 | 2001229903 | Enclave Orcas | — | FishShoal | Mod1-only orca shoal shared by every Enclave | data/sbr/animals.include.xml | | No, authors place their own animals |
 | 2001229997 | Run Enclaves | — | Trigger | Starts `sbr.lua`, which unlocks and locks items inside Enclaves | data/sbr/sbr.include.xml | | No |
 | 2001229998 | Run Enclave Scanner | — | Trigger | Starts `scanner.lua`, which reads the Enclave and add-on files once per game start | data/sbr/sbr.include.xml | | No |
-| 2001229999 | Run Enclave Quick Menus | — | Trigger | Starts `quick_menus.lua`, which switches the right-click wheel and quick bar | data/sbr/quick_menus.include.xml | | No |
+| 2001229999 | Run Enclave Quick Menus | — | Trigger | Starts `quick_menus.lua`, which switches the right-click wheel | data/sbr/quick_menus.include.xml | | No |
 
 ## Spare numbers
 

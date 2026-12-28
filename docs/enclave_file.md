@@ -8,7 +8,7 @@ An **Enclave** is a session (a separate map you travel to) that your mod adds. S
 
 The game gives every session in a region the same build menu. SBR changes that:
 
-- Inside your Enclave, its earned items are shown. Other Enclaves' items are locked.
+- Inside your Enclave, its earned items are shown. Other Enclaves' items are locked, and relocked on every pass even when already locked, so a grey preview left visible by another Enclave's trigger does not stay in your menu.
 - Outside every Enclave (a vanilla region or the world map) SBR writes nothing.
 - When only one Enclave is installed, there is nothing to lock from another Enclave.
 - SBR stores no progress file and no save ID of its own; its only state file is the short-lived `SBR2_rightclick.txt` holding the player's own right-click setting while the wheel is off inside an Enclave. On each pass it works out the Enclave's open items from its `start`, `entry` and `population` rows (using the save's highest-ever counts), the author's own FeatureUnlock flags for `flags` rows, and creative mode.
@@ -263,11 +263,11 @@ A field kept from 1.0.2 for existing files; SBR 1.0.3 accepts it and does not us
 
 ## What SBR changes in the build menu
 
-SBR locks the items of the **other** Enclaves while you are inside one Enclave, and unlocks that Enclave's earned items. It does not hide a host region's menu and does not touch vanilla items. A building of yours that is in the Mod1 menu but not in your file is never locked or unlocked by SBR.
+SBR locks the items of the **other** Enclaves while you are inside one Enclave, and unlocks that Enclave's earned items. It relocks another Enclave's lockable items on every session change and full pass, even when already locked, so a grey preview left visible by another Enclave's trigger is hidden again; base-game items, `tier_good` items, the current Enclave's own items and shared Network items are not touched. It does not hide a host region's menu and does not touch vanilla items. A building of yours that is in the Mod1 menu but not in your file is never locked or unlocked by SBR.
 
 SBR adds no `;Mod1` tag to any base-game building, module, slot or animal (apart from its own four animal copies). Make your own Mod1 copy of anything you want.
 
-SBR's scripts do not change the ornament menu or ornament mode.
+SBR's scripts do not change the ornament menu or ornament mode. SBR empties the ready-made quick bar buttons in the base regions and Mod1 (all eight slots stay, empty); no script touches pins and the road hotkeys stay.
 
 ## Tooltips naming your Enclave
 

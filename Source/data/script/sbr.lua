@@ -27,15 +27,23 @@
 --
 -- No writes:
 --   * outside every Enclave (vanilla regions and the world map);
---   * when the same Enclave is revisited and every item already reads right;
+--   * when the same Enclave is revisited and everything already reads right,
+--     apart from the relock of the other Enclaves' lockable items below;
 --   * when only one Enclave is installed (nothing of another Enclave to lock).
 --
 -- Every unlock and relock is read-before-write (ts.Unlock.GetIsUnlocked):
--- an item already in the wanted state causes no write. Lock calls stay in
--- Lua. There is no host hide set, no host restore, no ledger and no
--- base-game scan in 1.0.3. Files use the SBR2_ prefix. There is no earned
--- file and no save ID: an Enclave's own FeatureUnlock flags in the savegame
--- say which of its flag-listed items are open.
+-- an item already in the wanted state causes no write, except the other
+-- Enclaves' lockable items. On a session change and on each regular full
+-- pass those always receive SetRelockNet, also when they already read
+-- locked, so a grey preview (visible, still locked) left by another Enclave's
+-- trigger is hidden again. The current Enclave's own items, base-game items,
+-- tier_good items and shared Network items are never in that list. The count
+-- of relocks sent while the item already read locked is logged as
+-- relocked_grey=<n> on a session change only. Lock calls stay in Lua. There
+-- is no host hide set, no host restore, no ledger and no base-game scan in
+-- 1.0.3. Files use the SBR2_ prefix. There is no earned file and no save ID:
+-- an Enclave's own FeatureUnlock flags in the savegame say which of its
+-- flag-listed items are open.
 
 local IDENT = "sbr"
 local BUILD = "1.0.3"
@@ -304,6 +312,7 @@ local function build_scan_cache(rt, encl)
         return list
     end
     local lock_lists = {}
+    local other_owners = {}
     local creative_lists = {}
     for _, sid in ipairs(session_ids) do
         local seen, list = {}, {}
@@ -315,15 +324,20 @@ local function build_scan_cache(rt, encl)
         end
         local removed = (encl.removed and encl.removed[sid]) or {}
         for g in pairs(removed) do add(g) end
+        local other_owner = {}
         if multi then
             for _, other in ipairs(session_ids) do
                 if other ~= sid then
-                    for _, g in ipairs(lockable_of(other)) do add(g) end
+                    for _, g in ipairs(lockable_of(other)) do
+                        add(g)
+                        other_owner[g] = true
+                    end
                 end
             end
         end
         table.sort(list)
         lock_lists[sid] = list
+        other_owners[sid] = other_owner
 
         local cseen, clist = {}, {}
         for _, g in ipairs((encl.content or {})[sid] or {}) do
@@ -340,6 +354,7 @@ local function build_scan_cache(rt, encl)
         rt = rt,
         enclaves = encl,
         lock_lists = lock_lists,
+        other_owners = other_owners,
         creative_lists = creative_lists,
     }
 end
@@ -496,12 +511,13 @@ local function tick()
             lock_set[#lock_set + 1] = g
         end
     end
+    local other_owner = (cache.other_owners and cache.other_owners[sid]) or {}
 
     -- Mods' own triggers register themselves (AutoRegisterTrigger); SBR does
     -- not register them and never calls RegisterTriggerForCurrentParticipant.
 
     -- ---- read before write -----------------------------------------
-    local unlocked_count, locked_count = 0, 0
+    local unlocked_count, locked_count, relocked_grey = 0, 0, 0
     for i = 1, #unlock_set do
         local g = unlock_set[i]
         local open = read_unlocked(g)
@@ -530,13 +546,23 @@ local function tick()
     for i = 1, #lock_set do
         local g = lock_set[i]
         local open = read_unlocked(g)
-        if open == true then
+        if other_owner[g] then
+            -- Another Enclave's lockable item: a grey preview stays visible
+            -- while already locked, so send the relock also when locked.
+            local ok = pcall(ts.Unlock.SetRelockNet, g)
+            if open == true then
+                if ok then locked_count = locked_count + 1 end
+            elseif open == false and ok then
+                relocked_grey = relocked_grey + 1
+            end
+        elseif open == true then
             local ok = pcall(ts.Unlock.SetRelockNet, g)
             if ok then locked_count = locked_count + 1 end
         end
     end
 
-    if unlocked_count > 0 or locked_count > 0 then
+    if unlocked_count > 0 or locked_count > 0
+            or (session_changed and relocked_grey > 0) then
         local ms_text = ""
         if t0 ~= nil then
             local t1 = clock_seconds()
@@ -546,12 +572,17 @@ local function tick()
                 ms_text = " | ms=" .. string.format("%.0f", ms)
             end
         end
+        local grey_text = ""
+        if session_changed then
+            grey_text = " | relocked_grey=" .. tostring(relocked_grey)
+        end
         log_write(log_stamp() .. " | " .. IDENT .. " | apply"
             .. " | session=" .. tostring(sid)
             .. " | name=" .. log_clean(cur.name or (encl.names or {})[sid] or "")
             .. " | mode=" .. (creative == nil and "unknown" or (is_creative and "creative" or "normal"))
             .. " | unlocked=" .. tostring(unlocked_count)
             .. " | locked=" .. tostring(locked_count)
+            .. grey_text
             .. " | participant=" .. participant_key()
             .. ms_text)
     end

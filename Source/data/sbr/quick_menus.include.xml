@@ -1,13 +1,4 @@
 <ModOps>
-    <!-- Quick-build bar pin defaults: the Old World (Moderate) row's second
-         pin is Paved Street (1010035) instead of Farmer Residence (1010343).
-         Same ModOp as SBR 1.0.2 quickbar.xml, Moderate block only.
-         Colony01, Arctic and Africa stay vanilla. Mod1's own pin row is in
-         menu.include.xml and is not touched here. Merge is idempotent. -->
-    <ModOp Type="merge" GUID="25000035"
-        Path="/Values/ConstructionMenu/PinButtonRegions/Moderate/PinButtonListLeft/Item[2]/Config/Values/CustomizableButtonConfig">
-        <CustomizableBuilding>1010035</CustomizableBuilding>
-    </ModOp>
     <!-- SBR quick_menus module: same Trigger shape as Run Enclave Scanner
          (2001229998), 500 ms ConditionTimer like sbr.lua, auto-registered,
          running the quick_menus module data/script/quick_menus.lua. Remove

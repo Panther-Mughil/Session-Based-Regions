@@ -6,12 +6,12 @@ SBR comes inside mods that add Enclaves. An Enclave is a session (a separate map
 
 ## Runtime scan
 
-SBR runs three scripts: `scanner.lua` (scan), `sbr.lua` (unlock and lock items) and `quick_menus.lua` (quick bar and right-click wheel). SBR scans once per game start and reads only each active mod's Enclave file and add-on files. It reads `modinfo.json` only for a mod that has such a file, and it never reads asset XML, base-game data or other mod files. A GUID below 1,000,000,000 is refused and plain GUID mistakes are not caught. If the scan fails or `mod-loader.log` is not found, SBR retries up to 5 tries and then writes one line `enclave_scan_skip reason=no_mod_loader_log ...`; the log folder is probed once per game start. Problems are written to `SBR2_log.txt`, not shown in game.
+SBR runs three scripts: `scanner.lua` (scan), `sbr.lua` (unlock and lock items) and `quick_menus.lua` (right-click wheel switch). SBR scans once per game start and reads only each active mod's Enclave file and add-on files. It reads `modinfo.json` only for a mod that has such a file, and it never reads asset XML, base-game data or other mod files. A GUID below 1,000,000,000 is refused and plain GUID mistakes are not caught. If the scan fails or `mod-loader.log` is not found, SBR retries up to 5 tries and then writes one line `enclave_scan_skip reason=no_mod_loader_log ...`; the log folder is probed once per game start. Problems are written to `SBR2_log.txt`, not shown in game.
 
 ## Enclaves
 
 - Each Enclave has its own region, map and session on Mod1, and makes its own Mod1 copies of its buildings, slots and animals. SBR does not make them for you.
-- Inside an Enclave, its earned items are shown and the items of the other Enclaves are locked.
+- Inside an Enclave, its earned items are shown and the items of the other Enclaves are locked. On a session change and on each full pass (about every 30 s) the other Enclaves' lockable items are relocked even when already locked, so a grey preview left visible by another Enclave's trigger is hidden again; the current Enclave's own items, base-game items, `tier_good` items and shared Network items are never touched.
 - Outside every Enclave (a vanilla region or the world map) SBR changes nothing.
 - When only one Enclave is installed, there is nothing to lock from another Enclave.
 - SBR stores no earned-item state file. The only state file is `SBR2_rightclick.txt`, the player's own right-click menu setting remembered while the wheel is turned off inside an Enclave. On each pass SBR works out an Enclave's open items from its `start`, `entry` and `population` rows (using the save's highest-ever counts), the author's own FeatureUnlock flags in `flags` rows, and creative mode.
@@ -23,11 +23,11 @@ Mod makers: see [The Enclave file](enclave_file.md) and [SBR GUIDs](guids.md).
 
 ## Mod1 build menu
 
-SBR creates an empty Mod1 build menu for both menu views. It holds one shared **Networks** tab. SBR also owns the Mod1 pin buttons and the Mod1 right-click menu. The right-click menu is one neutral wheel for every Enclave (Enclave Quay, the vanilla tool buttons, Enclave Dirt Road and Enclave Paved Street); Enclave mods do not add their own buildings to it. An Enclave mod adds its own tabs and buildings to the Mod1 build menu.
+SBR creates an empty Mod1 build menu for both menu views. It holds one shared **Networks** tab. SBR also empties the ready-made pin buttons in every base region and in Mod1 (all eight slots stay, empty; the road hotkeys stay) and owns the Mod1 right-click menu. The right-click menu is one neutral wheel for every Enclave (Enclave Quay, the vanilla tool buttons, Enclave Dirt Road and Enclave Paved Street); Enclave mods do not add their own buildings to it. An Enclave mod adds its own tabs and buildings to the Mod1 build menu.
 
-The Old World quick-build bar second pin is Paved Street (1010035) instead of Farmer Residence (1010343). Colony01, Arctic and Africa keep their vanilla pins, and Mod1 keeps its own two-road pin row.
+The quick bar starts empty in every base region (Old World, New World, Arctic and Enbesa), so the second Enclave starts empty too; the player pins the buttons they like, and the game keeps pins already saved. SBR empties the ready-made buttons in all base regions, so a player with SBR knows why; other mods' rows (Mod2, Mod3) are not touched.
 
-The quick bar change and the right-click wheel switch live in the separate `quick_menus` module (`data/sbr/quick_menus.include.xml`, `quick_menus.lua`; trigger Run Enclave Quick Menus 2001229999, 500 ms). It reads which sessions are Enclaves only from the scanner's published result. If the scan is not ready it does nothing and retries. The module and `sbr.lua` do not depend on each other's order, and either failing leaves the other working.
+The right-click wheel switch lives in the separate `quick_menus` module (`data/sbr/quick_menus.include.xml`, `quick_menus.lua`; trigger Run Enclave Quick Menus 2001229999, 500 ms). The quick bar itself is emptied by plain ModOps in `data/sbr/menu.include.xml`; no script touches pins. It reads which sessions are Enclaves only from the scanner's published result. If the scan is not ready it does nothing and retries. The module and `sbr.lua` do not depend on each other's order, and either failing leaves the other working.
 
 ## Ornament menu
 
@@ -91,7 +91,7 @@ Per-building chance is the author's own: `IncidentInfectable/IncidentInfectionCh
 
 ## Logs and state files
 
-SBR writes one log file, `SBR2_log.txt`, in the game's `logs` folder, or in `Documents/Anno 1800/logs` if that cannot be written. Its one state file is `SBR2_rightclick.txt`, which holds the player's own right-click setting while the wheel is off inside an Enclave; it is removed after the setting is restored and has held for 5 s outside Enclaves. There is no earned-item file in SBR 1.0.3. Flag progress lives in the savegame through the author's own FeatureUnlock flags.
+SBR writes one log file, `SBR2_log.txt`, in the game's `logs` folder, or in `Documents/Anno 1800/logs` if that cannot be written. The `apply` line carries `relocked_grey=<n>` on a session change. Its one state file is `SBR2_rightclick.txt`, which holds the player's own right-click setting while the wheel is off inside an Enclave; it is removed after the setting is restored and has held for 5 s outside Enclaves. There is no earned-item file in SBR 1.0.3. Flag progress lives in the savegame through the author's own FeatureUnlock flags.
 
 ## Known limits
 
@@ -99,7 +99,7 @@ SBR writes one log file, `SBR2_log.txt`, in the game's `logs` folder, or in `Doc
 - **Not tested** in version 1.0.3: a normal game, saving and reloading inside an Enclave, two saves loaded in one game process, co-op, the three Enbesa streets (internal IDs 110 to 112; the quay streets 113 and 114 are never in a tab), the goods filter, add-on files, FeatureUnlock flag rows, `protected` removal rules, attractiveness `CitySizes` rows from two Enclaves, and placing other animals on an Enclave's own map.
 - **Co-op:** locks count for the whole company, while the script runs on each player's computer. Two players in different sessions can change each other's build menu.
 - **Shared Mod1 lists:** all Enclaves on Mod1 share one four-festival list, one goods filter, one right-click menu, one island pool, one set of garden bonuses and one set of animals.
-- **One region slot shows one wheel and one quick bar row:** the game keys the right-click wheel and the quick bar by region, so one region slot (Mod1) shows one right-click wheel for every Enclave. Every Enclave keeps its own region card in the map and region menus. The Old World row carries two roads (Dirt Road and Paved Street) as a workaround for a second Enclave falling back to that row.
+- **One region slot shows one wheel and one quick bar row:** the game keys the right-click wheel and the quick bar by region, so one region slot (Mod1) shows one right-click wheel for every Enclave. Every Enclave keeps its own region card in the map and region menus. The Old World row is the fallback for a second Enclave, and SBR empties the ready-made buttons there too, so it starts empty like every other row.
 - **Computer rivals:** nothing in the files keeps a rival in one Enclave from using another Enclave's buildings.
 - **Other mods' buildings:** they need the Mod1 tag before they can be built in an Enclave.
 - **Flags and `own_trigger`:** SBR cannot remember an `own_trigger` item across Enclaves unless a `flags` row covers it; an uncovered item gets `own_trigger_unremembered:<GUID>` in the log.

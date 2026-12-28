@@ -100,6 +100,9 @@ local function setup(player_value, with_unlock, fail_set_before, scan_ready)
         drop_sets = 0,
         fail_set = fail_set_before == true,
         unlock_set_calls = 0,
+        unlocked = {},
+        unlock_calls = {},
+        relock_calls = {},
     }
     ts = {
         Options = {
@@ -125,11 +128,16 @@ local function setup(player_value, with_unlock, fail_set_before, scan_ready)
             GetIsCreativeMode = function() return false end,
         },
         Unlock = {
-            GetIsUnlocked = function() return false end,
-            SetUnlockNet = function()
+            GetIsUnlocked = function(g) return state.unlocked[g] == true end,
+            SetUnlockNet = function(g)
                 state.unlock_set_calls = state.unlock_set_calls + 1
+                state.unlock_calls[#state.unlock_calls + 1] = g
+                state.unlocked[g] = true
             end,
-            SetRelockNet = function() end,
+            SetRelockNet = function(g)
+                state.relock_calls[#state.relock_calls + 1] = g
+                state.unlocked[g] = false
+            end,
         },
         Economy = {},
     }
@@ -147,6 +155,102 @@ local function setup(player_value, with_unlock, fail_set_before, scan_ready)
 end
 
 local function fresh_everything() clean_dir() end
+
+local function apply_logs()
+    local out = {}
+    local f = io.open(LOGDIR .. "/SBR2_log.txt", "r")
+    if not f then return out end
+    for line in f:lines() do
+        if line:find("| apply |", 1, true) then out[#out + 1] = line end
+    end
+    f:close()
+    return out
+end
+
+local function contains(list, value)
+    for _, v in ipairs(list) do
+        if v == value then return true end
+    end
+    return false
+end
+
+-- Enclave 1 (session 111): 2001229001 is a grey preview item (locked),
+-- 2001229002 is unlocked; 1010196 is a base-game good in tier_good.
+-- Enclave 2 (session 222, current): 2001229003 is its own locked item,
+-- 2001229004 its start item. Shared Network items 2001229801 (start) and
+-- 2001229807 (never).
+local function make_sbr_encl()
+    return {
+        by_session = {
+            [111] = { name = "Alpha", tiers = {} },
+            [222] = { name = "Beta", tiers = {} },
+        },
+        session_ids = { 111, 222 },
+        always = { [111] = {}, [222] = { 2001229004 } },
+        forced = { [111] = {}, [222] = {} },
+        thresholds = { [111] = {}, [222] = {} },
+        flags = { [111] = {}, [222] = {} },
+        network = {
+            [111] = {},
+            [222] = {
+                { item = 2001229801, level = 0, count = 0 },
+                { item = 2001229807, level = 0, count = -1 },
+            },
+        },
+        content = {
+            [111] = { 1010196, 2001229001, 2001229002 },
+            [222] = { 2001229003, 2001229004 },
+        },
+        -- 111 uses the fallback lockable_of() path, so the base-game
+        -- tier_good item 1010196 is excluded by never_lock.
+        lockable = {
+            [222] = { 2001229003, 2001229004 },
+        },
+        never_lock = {
+            [111] = { [1010196] = true },
+            [222] = {},
+        },
+        removed = { [111] = {}, [222] = {} },
+    }
+end
+
+local function setup_sbr(encl_table, unlocked_map, sid)
+    state = {
+        value = true, get = 0, set = 0, set_values = {}, drop_sets = 0,
+        fail_set = false, unlock_set_calls = 0,
+        unlocked = {}, unlock_calls = {}, relock_calls = {},
+    }
+    for g, v in pairs(unlocked_map or {}) do state.unlocked[g] = v end
+    ts = {
+        Options = {
+            GetRightclickMenuEnabled = function() return true end,
+            SetRightclickMenuEnabled = function() end,
+        },
+        Participants = { GetGetCurrentParticipantID = function() return 1 end },
+        GameSetup = { GetIsCreativeMode = function() return false end },
+        Unlock = {
+            GetIsUnlocked = function(g) return state.unlocked[g] == true end,
+            SetUnlockNet = function(g)
+                state.unlock_set_calls = state.unlock_set_calls + 1
+                state.unlock_calls[#state.unlock_calls + 1] = g
+                state.unlocked[g] = true
+            end,
+            SetRelockNet = function(g)
+                state.relock_calls[#state.relock_calls + 1] = g
+                state.unlocked[g] = false
+            end,
+        },
+        Economy = {},
+    }
+    _G.ts = ts
+    current_sid = sid
+    _G.session = { getSessionGUID = function() return current_sid end }
+    encl = encl_table
+    reset_globals()
+    _G.SBR_RUNTIME_SCAN = { ready = true, token = 1, enclaves = encl }
+    dofile(SBR_SRC)
+    return _G["SBR2_CORE_1.0.3"].tick
+end
 
 -- 1. Enter an Enclave: remembered once, turned off, then unchanged ticks do
 --    no file access and no option write; leaving restores and forgets.
@@ -315,6 +419,68 @@ _G.SBR2_LOG_STATE = { dir = LOGDIR, alt = nil, no_write = false }
 _G.SBR_RUNTIME_SCAN = { ready = true, token = 1, enclaves = encl }
 dofile(SBR_SRC)
 check(state.unlock_set_calls > 0, "sbr.lua unlock code still ran after module option failure")
+
+-- 8. sbr.lua: grey preview of Enclave 1 relocked in Enclave 2; current
+--    Enclave's own items, base-game/tier_good and shared Network untouched.
+print("-- scenario 8: grey item of Enclave 1 relocked in Enclave 2")
+fresh_everything()
+fake_now = 8000
+local sbr_tick = setup_sbr(make_sbr_encl(), {
+    [2001229001] = false, -- grey preview item (locked, still visible)
+    [2001229002] = true,  -- earned item of Enclave 1
+    [2001229003] = false, -- current Enclave's own locked item
+    [2001229004] = false, -- current Enclave's start item
+}, 222)
+check(contains(state.relock_calls, 2001229001), "grey item of Enclave 1 relocked in Enclave 2")
+check(contains(state.relock_calls, 2001229002), "unlocked item of Enclave 1 relocked in Enclave 2")
+check(#state.relock_calls == 2, "only the other Enclave's lockable items relocked (cost 2)")
+check(not contains(state.relock_calls, 2001229003), "current Enclave's own locked item not relocked")
+check(not contains(state.relock_calls, 2001229004), "current Enclave's own start item not relocked")
+check(not contains(state.relock_calls, 1010196), "base-game tier_good item not relocked")
+check(not contains(state.unlock_calls, 1010196), "base-game tier_good item not unlocked")
+check(not contains(state.relock_calls, 2001229807), "shared Network never item not relocked")
+check(contains(state.unlock_calls, 2001229004), "current Enclave's start item unlocked")
+check(contains(state.unlock_calls, 2001229801), "shared Network start item unlocked")
+local logs8 = apply_logs()
+check(#logs8 == 1, "one apply log line on session change")
+check(logs8[1]:find("relocked_grey=1", 1, true) ~= nil, "relocked_grey=1 on session change")
+check(logs8[1]:find("| locked=1", 1, true) ~= nil, "locked=1 (earned item of Enclave 1)")
+
+-- 9. Light tick does no lock writes; a regular full pass relocks every other
+--    Enclave lockable item again (cost per pass) and adds no log line.
+print("-- scenario 9: light tick and regular full pass cost")
+state.relock_calls = {}
+state.unlock_calls = {}
+fake_now = fake_now + 1
+sbr_tick()
+check(#state.relock_calls == 0 and #state.unlock_calls == 0, "light tick does no lock writes")
+check(#apply_logs() == 1, "light tick writes no log line")
+state.relock_calls = {}
+state.unlock_calls = {}
+fake_now = fake_now + 30
+sbr_tick()
+check(#state.relock_calls == 2, "full pass relocks each other-Enclave lockable item once")
+check(contains(state.relock_calls, 2001229001) and contains(state.relock_calls, 2001229002),
+    "full pass covers both Enclave 1 items")
+check(#state.unlock_calls == 0, "full pass unlocks nothing already open")
+check(#apply_logs() == 1, "full pass with only grey relocks writes no log line")
+
+-- 10. Switch to Enclave 1: Enclave 2's items relocked, Enclave 1's own not.
+print("-- scenario 10: switch to Enclave 1 relocks Enclave 2's items only")
+state.relock_calls = {}
+state.unlock_calls = {}
+current_sid = 111
+fake_now = fake_now + 1
+sbr_tick()
+check(contains(state.relock_calls, 2001229003), "Enclave 2's own locked item relocked as other Enclave")
+check(contains(state.relock_calls, 2001229004), "Enclave 2's unlocked item relocked as other Enclave")
+check(#state.relock_calls == 2, "only Enclave 2's lockable items relocked")
+check(not contains(state.relock_calls, 2001229001), "Enclave 1's own locked item not relocked")
+check(not contains(state.relock_calls, 2001229002), "Enclave 1's own unlocked item not relocked")
+check(not contains(state.relock_calls, 1010196), "base-game item untouched on session change")
+local logs10 = apply_logs()
+check(#logs10 == 2, "session change adds one apply log line")
+check(logs10[2]:find("relocked_grey=1", 1, true) ~= nil, "relocked_grey=1 on second session change")
 
 clean_dir()
 if failures == 0 then

@@ -119,9 +119,9 @@
         </Mod1>
     </ModOp>
 
-    <!-- Mod1 PinButtonRegions: with one road set, only the Enclave Dirt Road
-         (2001229801) and Enclave Paved Street (2001229802) are pinned. The vanilla
-         four-per-side layout stays, so the other 6 buttons are free for the player. -->
+    <!-- Mod1 PinButtonRegions: all eight pin slots start empty in the vanilla
+         empty-slot form (only BuildingInfotip 500132, no CustomizableBuilding).
+         The road hotkeys stay in region_settings.include.xml. -->
     <ModOp Type="add" GUID="25000035" Path="/Values/ConstructionMenu/PinButtonRegions">
         <Mod1>
             <PinButtonListLeft>
@@ -130,7 +130,6 @@
                         <Template>CustomizableButtonConfig</Template>
                         <Values>
                             <CustomizableButtonConfig>
-                                <CustomizableBuilding>2001229801</CustomizableBuilding>
                                 <BuildingInfotip>500132</BuildingInfotip>
                             </CustomizableButtonConfig>
                         </Values>
@@ -141,7 +140,6 @@
                         <Template>CustomizableButtonConfig</Template>
                         <Values>
                             <CustomizableButtonConfig>
-                                <CustomizableBuilding>2001229802</CustomizableBuilding>
                                 <BuildingInfotip>500132</BuildingInfotip>
                             </CustomizableButtonConfig>
                         </Values>
@@ -212,6 +210,20 @@
             </PinButtonListRight>
         </Mod1>
     </ModOp>
+
+    <!-- All base-region quick bar rows start empty too: remove every ready-made
+         pin building from Moderate, Colony01, Arctic and Africa; the eight
+         empty slots per row stay in the vanilla empty-slot form. Mod1 is above.
+         Other mods' rows (Mod2, Mod3) are not touched. Player pins already in a
+         savegame are kept by the game. No script touches pins. -->
+    <ModOp Type="remove" GUID="25000035"
+        Path="/Values/ConstructionMenu/PinButtonRegions/Moderate/PinButtonListLeft/Item/Config/Values/CustomizableButtonConfig/CustomizableBuilding" />
+    <ModOp Type="remove" GUID="25000035"
+        Path="/Values/ConstructionMenu/PinButtonRegions/Colony01/PinButtonListLeft/Item/Config/Values/CustomizableButtonConfig/CustomizableBuilding" />
+    <ModOp Type="remove" GUID="25000035"
+        Path="/Values/ConstructionMenu/PinButtonRegions/Arctic/PinButtonListLeft/Item/Config/Values/CustomizableButtonConfig/CustomizableBuilding" />
+    <ModOp Type="remove" GUID="25000035"
+        Path="/Values/ConstructionMenu/PinButtonRegions/Africa/PinButtonListLeft/Item/Config/Values/CustomizableButtonConfig/CustomizableBuilding" />
 
     <!-- Mod1 RightClickMenuRegions: one neutral right-click wheel owned by SBR alone,
          in the vanilla nine-entry order and shape: Enclave Quay (2001229803), an empty
