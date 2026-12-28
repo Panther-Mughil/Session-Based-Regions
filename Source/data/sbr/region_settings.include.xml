@@ -33,67 +33,67 @@
             <SpecialistPools>
                 <Item>
                     <CityLevel>Fair</CityLevel>
-                    <Pool>2001228139</Pool>
+                    <Pool>2001229875</Pool>
                 </Item>
                 <Item>
                     <CityLevel>Quaint</CityLevel>
-                    <Pool>2001228140</Pool>
+                    <Pool>2001229876</Pool>
                 </Item>
                 <Item>
                     <CityLevel>Curious</CityLevel>
-                    <Pool>2001228141</Pool>
+                    <Pool>2001229877</Pool>
                 </Item>
                 <Item>
                     <CityLevel>Pleasant</CityLevel>
-                    <Pool>2001228142</Pool>
+                    <Pool>2001229878</Pool>
                 </Item>
                 <Item>
                     <CityLevel>Appealing</CityLevel>
-                    <Pool>2001228143</Pool>
+                    <Pool>2001229879</Pool>
                 </Item>
                 <Item>
                     <CityLevel>Picturesque</CityLevel>
-                    <Pool>2001228144</Pool>
+                    <Pool>2001229880</Pool>
                 </Item>
                 <Item>
                     <CityLevel>Attractive</CityLevel>
-                    <Pool>2001228145</Pool>
+                    <Pool>2001229881</Pool>
                 </Item>
                 <Item>
                     <CityLevel>Beguiling</CityLevel>
-                    <Pool>2001228146</Pool>
+                    <Pool>2001229882</Pool>
                 </Item>
                 <Item>
                     <CityLevel>Enticing</CityLevel>
-                    <Pool>2001228147</Pool>
+                    <Pool>2001229883</Pool>
                 </Item>
                 <Item>
                     <CityLevel>Delightful</CityLevel>
-                    <Pool>2001228148</Pool>
+                    <Pool>2001229884</Pool>
                 </Item>
                 <Item>
                     <CityLevel>Beautiful</CityLevel>
-                    <Pool>2001228149</Pool>
+                    <Pool>2001229885</Pool>
                 </Item>
                 <Item>
                     <CityLevel>Glamorous</CityLevel>
-                    <Pool>2001228150</Pool>
+                    <Pool>2001229886</Pool>
                 </Item>
                 <Item>
                     <CityLevel>Impeccable</CityLevel>
-                    <Pool>2001228151</Pool>
+                    <Pool>2001229887</Pool>
                 </Item>
                 <Item>
                     <CityLevel>Grand</CityLevel>
-                    <Pool>2001228152</Pool>
+                    <Pool>2001229888</Pool>
                 </Item>
                 <Item>
                     <CityLevel>Superior</CityLevel>
-                    <Pool>2001228153</Pool>
+                    <Pool>2001229889</Pool>
                 </Item>
                 <Item>
                     <CityLevel>Exquisite</CityLevel>
-                    <Pool>2001228154</Pool>
+                    <Pool>2001229890</Pool>
                 </Item>
             </SpecialistPools>
         </Mod1>
@@ -136,19 +136,19 @@
 
     <!-- Row 18: GUIDRegionReplacements on GlobalBalancing (2001270).
          Only the two road rows are added for Mod1: Group 1 (Moderate Dirt Road 1000178)
-         maps to SBR Dirt Road (2001228002), and group 2 (Moderate Paved Street 1010035)
-         maps to SBR Paved Road (2001228003), so the build hotkeys S and Shift+S work
+         maps to Enclave Dirt Road (2001229801), and group 2 (Moderate Paved Street 1010035)
+         maps to Enclave Paved Street (2001229802), so the build hotkeys S and Shift+S work
          again. The four building rows (house 101254, warehouse 101323, 1010561 and
          marketplace 101257) are removed: a missing row is vanilla practice (the Arctic
          has none for the paved street). -->
     <ModOp Type="add" GUID="2001270" Path="/Values/GlobalConfig/GUIDRegionReplacements/Item/GUIDGroup[Moderate/AssetGUID = '1000178']">
         <Mod1>
-            <AssetGUID>2001228002</AssetGUID>
+            <AssetGUID>2001229801</AssetGUID>
         </Mod1>
     </ModOp>
     <ModOp Type="add" GUID="2001270" Path="/Values/GlobalConfig/GUIDRegionReplacements/Item/GUIDGroup[Moderate/AssetGUID = '1010035']">
         <Mod1>
-            <AssetGUID>2001228003</AssetGUID>
+            <AssetGUID>2001229802</AssetGUID>
         </Mod1>
     </ModOp>
 
@@ -172,11 +172,11 @@
     </ModOp>
 
     <!-- Row 21: Regions on ObjectmenuKontorScene (25000231).
-         SBR Goods Filter (2001228057), SBR's copy of Filter by Good Type -
+         Enclave Product Filter (2001229840), SBR's copy of Filter by Good Type -
          KontorSouthAmerica (502029); its lists are built region by region. -->
     <ModOp Type="merge" GUID="25000231" Path="/Values/ObjectmenuKontorScene/Regions">
         <Mod1>
-            <ProductFilter>2001228057</ProductFilter>
+            <ProductFilter>2001229840</ProductFilter>
             <ItemFilter>501516</ItemFilter>
         </Mod1>
     </ModOp>
@@ -189,20 +189,20 @@
     </ModOp>
 
     <!-- Row 27: RegionFilter on ItemFiltersScene (485).
-         SBR Goods Filter (2001228057). -->
+         Enclave Product Filter (2001229840). -->
     <ModOp Type="merge" GUID="485" Path="/Values/ItemFiltersScene/RegionFilter">
         <Mod1>
-            <Filter>2001228057</Filter>
+            <Filter>2001229840</Filter>
         </Mod1>
     </ModOp>
 
     <!-- Row 28: FilterPerRegion on SessionTradeRoutesScene (500344).
-         Normal uses SBR Goods Filter (2001228057); Oil keeps Filter Oil Routes
+         Normal uses Enclave Product Filter (2001229840); Oil keeps Filter Oil Routes
          (501593) and Mail keeps Filter Mail Routes (1063), both shared by
          several regions. -->
     <ModOp Type="merge" GUID="500344" Path="/Values/SessionTradeRoutesScene/GoodFilter/Normal/FilterPerRegion">
         <Mod1>
-            <Filter>2001228057</Filter>
+            <Filter>2001229840</Filter>
         </Mod1>
     </ModOp>
     <ModOp Type="merge" GUID="500344" Path="/Values/SessionTradeRoutesScene/GoodFilter/Oil/FilterPerRegion">
@@ -228,27 +228,27 @@
          EffectTargets list so each Enclave adds its own farms. -->
     <ModOp Type="merge" GUID="193653" Path="/Values/ItemSocketSet/RegionSetBuff">
         <Mod1>
-            <SetBuff>2001228129</SetBuff>
+            <SetBuff>2001229860</SetBuff>
         </Mod1>
     </ModOp>
     <ModOp Type="merge" GUID="193658" Path="/Values/ItemSocketSet/RegionSetBuff">
         <Mod1>
-            <SetBuff>2001228130</SetBuff>
+            <SetBuff>2001229861</SetBuff>
         </Mod1>
     </ModOp>
     <ModOp Type="merge" GUID="193662" Path="/Values/ItemSocketSet/RegionSetBuff">
         <Mod1>
-            <SetBuff>2001228131</SetBuff>
+            <SetBuff>2001229862</SetBuff>
         </Mod1>
     </ModOp>
     <ModOp Type="merge" GUID="193665" Path="/Values/ItemSocketSet/RegionSetBuff">
         <Mod1>
-            <SetBuff>2001228132</SetBuff>
+            <SetBuff>2001229863</SetBuff>
         </Mod1>
     </ModOp>
     <ModOp Type="merge" GUID="193672" Path="/Values/ItemSocketSet/RegionSetBuff">
         <Mod1>
-            <SetBuff>2001228133</SetBuff>
+            <SetBuff>2001229864</SetBuff>
         </Mod1>
     </ModOp>
 
@@ -273,8 +273,8 @@
             <Template>FeatureUnlock</Template>
             <Values>
                 <Standard>
-                    <GUID>2001228005</GUID>
-                    <Name>SBR Fire Incidents</Name>
+                    <GUID>2001229850</GUID>
+                    <Name>Enclave Fire Incidents</Name>
                     <IconFilename>data/ui/2kimages/main/3dicons/icon_fire_house.png</IconFilename>
                 </Standard>
                 <Locked />
@@ -304,8 +304,8 @@
             <Template>FeatureUnlock</Template>
             <Values>
                 <Standard>
-                    <GUID>2001228006</GUID>
-                    <Name>SBR Riot Incidents</Name>
+                    <GUID>2001229851</GUID>
+                    <Name>Enclave Riot Incidents</Name>
                     <IconFilename>data/ui/2kimages/main/3dicons/icon_police.png</IconFilename>
                 </Standard>
                 <Locked />
@@ -335,8 +335,8 @@
             <Template>FeatureUnlock</Template>
             <Values>
                 <Standard>
-                    <GUID>2001228008</GUID>
-                    <Name>SBR Illness Incidents</Name>
+                    <GUID>2001229852</GUID>
+                    <Name>Enclave Illness Incidents</Name>
                     <IconFilename>data/ui/2kimages/main/3dicons/icon_hospital.png</IconFilename>
                 </Standard>
                 <Locked />
@@ -366,8 +366,8 @@
             <Template>FeatureUnlock</Template>
             <Values>
                 <Standard>
-                    <GUID>2001228009</GUID>
-                    <Name>SBR Explosion Incidents</Name>
+                    <GUID>2001229853</GUID>
+                    <Name>Enclave Explosion Incidents</Name>
                     <IconFilename>data/ui/2kimages/main/icons/icon_bomb.png</IconFilename>
                 </Standard>
                 <Locked />
@@ -392,8 +392,9 @@
     </ModOp>
 
     <!-- Row 42: PerRegionUnlocks on GeneralIncidentConfiguration (2001023).
-         Mod1 has its own incident flags (SBR Fire 2001228005, SBR Riot 2001228006,
-         SBR Illness 2001228008, SBR Explosion 2001228009) and empty
+         Mod1 has its own incident flags (Enclave Fire Incidents 2001229850,
+         Enclave Riot Incidents 2001229851, Enclave Illness Incidents 2001229852,
+         Enclave Explosion Incidents 2001229853) and empty
          AreaPopulationUnlocks; each Enclave adds its own population rows and counts
          per incident. ArcticIllness stays as vanilla: its area unlock needs Explorers
          (112642), who cannot live in Mod1, so vanilla switches Arctic Illness off
@@ -402,19 +403,19 @@
         <Mod1>
             <IncidentUnlocks>
                 <Fire>
-                    <RegionIncidentUnlock>2001228005</RegionIncidentUnlock>
+                    <RegionIncidentUnlock>2001229850</RegionIncidentUnlock>
                     <AreaPopulationUnlocks />
                 </Fire>
                 <Riot>
-                    <RegionIncidentUnlock>2001228006</RegionIncidentUnlock>
+                    <RegionIncidentUnlock>2001229851</RegionIncidentUnlock>
                     <AreaPopulationUnlocks />
                 </Riot>
                 <Illness>
-                    <RegionIncidentUnlock>2001228008</RegionIncidentUnlock>
+                    <RegionIncidentUnlock>2001229852</RegionIncidentUnlock>
                     <AreaPopulationUnlocks />
                 </Illness>
                 <Explosion>
-                    <RegionIncidentUnlock>2001228009</RegionIncidentUnlock>
+                    <RegionIncidentUnlock>2001229853</RegionIncidentUnlock>
                     <AreaPopulationUnlocks />
                 </Explosion>
                 <ArcticIllness>

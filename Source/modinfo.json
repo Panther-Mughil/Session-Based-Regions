@@ -40,17 +40,17 @@
     "Taiwanese": "Session Based Regions"
   },
   "Description": {
-    "Chinese": "Shared session-based region menu gate. Locks each registered session's construction menu while the player is inside another session, and restores progression everywhere else.",
-    "English": "Shared session-based region menu gate. Locks each registered session's construction menu while the player is inside another session, and restores progression everywhere else.",
-    "French": "Shared session-based region menu gate. Locks each registered session's construction menu while the player is inside another session, and restores progression everywhere else.",
-    "German": "Shared session-based region menu gate. Locks each registered session's construction menu while the player is inside another session, and restores progression everywhere else.",
-    "Italian": "Shared session-based region menu gate. Locks each registered session's construction menu while the player is inside another session, and restores progression everywhere else.",
-    "Japanese": "Shared session-based region menu gate. Locks each registered session's construction menu while the player is inside another session, and restores progression everywhere else.",
-    "Korean": "Shared session-based region menu gate. Locks each registered session's construction menu while the player is inside another session, and restores progression everywhere else.",
-    "Polish": "Shared session-based region menu gate. Locks each registered session's construction menu while the player is inside another session, and restores progression everywhere else.",
-    "Russian": "Shared session-based region menu gate. Locks each registered session's construction menu while the player is inside another session, and restores progression everywhere else.",
-    "Spanish": "Shared session-based region menu gate. Locks each registered session's construction menu while the player is inside another session, and restores progression everywhere else.",
-    "Taiwanese": "Shared session-based region menu gate. Locks each registered session's construction menu while the player is inside another session, and restores progression everywhere else."
+    "Chinese": "为飞地（由其他模块添加的新区域）提供的通用基础。它为每个飞地提供道路、菜单、装饰、货物清单和区域设置，并且在每个飞地中只显示该飞地自己的建筑。它本身不会添加任何区域。",
+    "English": "A shared base for Enclaves: new regions added by other mods. It gives every Enclave roads, menus, ornaments, goods lists and region settings, and shows each Enclave only its own buildings. It adds no region by itself.",
+    "French": "Une base commune pour les enclaves : de nouvelles régions ajoutées par d'autres mods. Elle fournit à chaque enclave des routes, des menus, des embellissements, des listes de marchandises et des réglages de région, et n'affiche dans chaque enclave que ses propres bâtiments. À elle seule, elle n'ajoute aucune région.",
+    "German": "Eine gemeinsame Grundlage für Enklaven: neue Regionen, die durch andere Mods hinzugefügt werden. Sie gibt jeder Enklave Straßen, Menüs, Ornamente, Warenlisten und Regionseinstellungen und zeigt jeder Enklave nur ihre eigenen Gebäude. Für sich allein fügt sie keine Region hinzu.",
+    "Italian": "Una base comune per le enclave: nuove regioni aggiunte da altre mod. Fornisce a ogni enclave strade, menu, ornamenti, elenchi di merci e impostazioni della regione, e mostra in ogni enclave solo i suoi edifici. Da sola non aggiunge alcuna regione.",
+    "Japanese": "エンクレーブ（他のModが追加する新しい地域）のための共通基盤です。すべてのエンクレーブに道路、メニュー、装飾、品物リスト、地域設定を提供し、各エンクレーブにはそのエンクレーブ専用の建物だけを表示します。このMod単体では地域は追加されません。",
+    "Korean": "엔클레이브(다른 모드가 추가하는 새로운 지역)를 위한 공통 기반입니다. 모든 엔클레이브에 도로, 메뉴, 장식, 상품 목록, 지역 설정을 제공하며, 각 엔클레이브에서는 해당 영토의 건물만 표시합니다. 이 모드만으로는 지역이 추가되지 않습니다.",
+    "Polish": "Wspólna podstawa dla enklaw, czyli nowych regionów dodawanych przez inne mody. Zapewnia każdej enklawie drogi, menu, ozdoby, listy towarów i ustawienia regionu, a w każdej enklawie pokazuje tylko jej własne budynki. Sama nie dodaje żadnego regionu.",
+    "Russian": "Общая основа для анклавов — новых регионов, добавляемых другими модификациями. Она дает каждому анклаву дороги, меню, декоративные элементы, списки товаров и настройки региона и показывает в каждом анклаве только его собственные здания. Сама по себе она не добавляет ни одного региона.",
+    "Spanish": "Una base común para los enclaves: nuevas regiones añadidas por otros mods. Proporciona a cada enclave caminos, menús, adornos, listas de mercancías y ajustes de región, y muestra en cada enclave solo sus propios edificios. Por sí sola no añade ninguna región.",
+    "Taiwanese": "為飛地（由其他模組新增的新區域）提供的通用基礎。它為每個飛地提供道路、選單、裝飾、貨物清單和區域設定，並且在每個飛地中只顯示該飛地自己的建築。它本身不會新增任何區域。"
   },
   "KnownIssues": [],
   "CreatorName": "Panther",

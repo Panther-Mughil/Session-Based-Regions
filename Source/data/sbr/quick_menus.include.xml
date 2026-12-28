@@ -8,18 +8,17 @@
         Path="/Values/ConstructionMenu/PinButtonRegions/Moderate/PinButtonListLeft/Item[2]/Config/Values/CustomizableButtonConfig">
         <CustomizableBuilding>1010035</CustomizableBuilding>
     </ModOp>
-    <!-- SBR quick_menus module: same Trigger shape as Run SBR scanner
-         (2001229994), 500 ms ConditionTimer like sbr.lua, auto-registered,
-         running the quick_menus module data/script/quick_menus.lua. GUID
-         2001229995 was proven free in SBR's reserved block. 2001229993 is
-         retired and never reused. Remove this Include and SBR still works. -->
+    <!-- SBR quick_menus module: same Trigger shape as Run Enclave Scanner
+         (2001229998), 500 ms ConditionTimer like sbr.lua, auto-registered,
+         running the quick_menus module data/script/quick_menus.lua. Remove
+         this Include and SBR still works. -->
     <ModOp Type="addNextSibling" GUID="130248">
         <Asset>
             <Template>Trigger</Template>
             <Values>
                 <Standard>
-                    <GUID>2001229995</GUID>
-                    <Name>Run SBR quick menus</Name>
+                    <GUID>2001229999</GUID>
+                    <Name>Run Enclave Quick Menus</Name>
                 </Standard>
                 <Trigger>
                     <TriggerCondition>

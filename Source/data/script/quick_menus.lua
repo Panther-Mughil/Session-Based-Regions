@@ -1,5 +1,5 @@
 -- Session Based Regions 1.0.3 quick_menus module. Runs on its own trigger
--- "Run SBR quick menus" (Session Based Regions 2001229995) every 500 ms,
+-- "Run Enclave Quick Menus" (2001229999) every 500 ms,
 -- beside sbr.lua and scanner.lua.
 --
 -- One job: turn the right-click wheel off inside every registered Enclave

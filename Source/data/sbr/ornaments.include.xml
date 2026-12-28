@@ -1,44 +1,42 @@
 <ModOps>
     <!-- SBR 1.0.3 on region slot Mod1: the ornament menu behind the tree button.
-         One tab "Ornaments" (2001228065) holds 16 groups (2001228066-2001228081)
+         One tab "Ornaments" (2001229820) holds 16 groups (2001229821-2001229836)
          with the ornaments directly inside, so every ornament sits at depth 2
          like vanilla (tab > group > ornament). The vanilla creative Culture tab
-         (17914) stays beside it, unchanged. The old tabs and cleaned copies
-         2001228024-2001228056 are retired and archived at
-         archive/2026-12-28-mod1_one_ornament_tab/. New GUIDs use the sub-band
-         2001228065-2001228081 (17 ConstructionCategory assets), proven free with
-         guid_free. No ornament's AssociatedRegions tag changes. -->
+         (17914) stays beside it, unchanged. The sub-band is
+         2001229820-2001229836 (17 ConstructionCategory assets). No ornament's
+         AssociatedRegions tag changes. -->
 
-    <!-- Ornaments tab (2001228065). Groups in menu order, one ornament each,
-         first group wins: 2001228066-2001228081. Tab text reuses vanilla
+    <!-- Ornaments tab (2001229820). Groups in menu order, one ornament each,
+         first group wins: 2001229821-2001229836. Tab text reuses vanilla
          Ornaments (19564). -->
     <ModOp Type="addNextSibling" GUID="500069">
         <Asset>
             <Template>ConstructionCategory</Template>
             <Values>
                 <Standard>
-                    <GUID>2001228065</GUID>
-                    <Name>SBR_Ornaments_Mod1_Ornaments</Name>
+                    <GUID>2001229820</GUID>
+                    <Name>Enclave Ornaments</Name>
                     <IconFilename>data/ui/2kimages/main/icons/icon_tree_progress.png</IconFilename>
                 </Standard>
                 <ConstructionCategory>
                     <BuildingList>
-                        <Item><Building>2001228066</Building></Item>
-                        <Item><Building>2001228067</Building></Item>
-                        <Item><Building>2001228068</Building></Item>
-                        <Item><Building>2001228069</Building></Item>
-                        <Item><Building>2001228070</Building></Item>
-                        <Item><Building>2001228071</Building></Item>
-                        <Item><Building>2001228072</Building></Item>
-                        <Item><Building>2001228073</Building></Item>
-                        <Item><Building>2001228074</Building></Item>
-                        <Item><Building>2001228075</Building></Item>
-                        <Item><Building>2001228076</Building></Item>
-                        <Item><Building>2001228077</Building></Item>
-                        <Item><Building>2001228078</Building></Item>
-                        <Item><Building>2001228079</Building></Item>
-                        <Item><Building>2001228080</Building></Item>
-                        <Item><Building>2001228081</Building></Item>
+                        <Item><Building>2001229821</Building></Item>
+                        <Item><Building>2001229822</Building></Item>
+                        <Item><Building>2001229823</Building></Item>
+                        <Item><Building>2001229824</Building></Item>
+                        <Item><Building>2001229825</Building></Item>
+                        <Item><Building>2001229826</Building></Item>
+                        <Item><Building>2001229827</Building></Item>
+                        <Item><Building>2001229828</Building></Item>
+                        <Item><Building>2001229829</Building></Item>
+                        <Item><Building>2001229830</Building></Item>
+                        <Item><Building>2001229831</Building></Item>
+                        <Item><Building>2001229832</Building></Item>
+                        <Item><Building>2001229833</Building></Item>
+                        <Item><Building>2001229834</Building></Item>
+                        <Item><Building>2001229835</Building></Item>
+                        <Item><Building>2001229836</Building></Item>
                     </BuildingList>
                 </ConstructionCategory>
                 <Text>
@@ -49,15 +47,15 @@
         </Asset>
     </ModOp>
 
-    <!-- 1. Old World Parks (2001228066), 31 ornaments. Made from 501412,
+    <!-- 1. Old World Parks (2001229821), 31 ornaments. Made from 501412,
          501482, 501483, 501484, 501485. Icon from 501412. -->
     <ModOp Type="addNextSibling" GUID="501412">
         <Asset>
             <Template>ConstructionCategory</Template>
             <Values>
                 <Standard>
-                    <GUID>2001228066</GUID>
-                    <Name>SBR_Ornaments_Mod1_OldWorldParks</Name>
+                    <GUID>2001229821</GUID>
+                    <Name>Enclave Ornaments (Old World Parks)</Name>
                     <IconFilename>data/ui/2kimages/main/3dicons/ornaments/icon_park_ornament_1.png</IconFilename>
                 </Standard>
                 <ConstructionCategory>
@@ -109,15 +107,15 @@
         </Asset>
     </ModOp>
 
-    <!-- 2. New World and Enbesa Parks (2001228067), 41 ornaments. Made from
+    <!-- 2. New World and Enbesa Parks (2001229822), 41 ornaments. Made from
          501577, 501578, 130700. Icon from 501577. -->
     <ModOp Type="addNextSibling" GUID="501577">
         <Asset>
             <Template>ConstructionCategory</Template>
             <Values>
                 <Standard>
-                    <GUID>2001228067</GUID>
-                    <Name>SBR_Ornaments_Mod1_NewWorldEnbesaParks</Name>
+                    <GUID>2001229822</GUID>
+                    <Name>Enclave Ornaments (New World and Enbesa Parks)</Name>
                     <IconFilename>data/ui/2kimages/main/3dicons/ornaments/icon_park_ornament_1.png</IconFilename>
                 </Standard>
                 <ConstructionCategory>
@@ -179,16 +177,15 @@
         </Asset>
     </ModOp>
 
-    <!-- 3. City Themes (2001228068), 50 ornaments. Made from 501486, 501487,
-         501488, 501579, 501695, 502399 and the direct items of old City tab
-         2001228041. Icon from 501486. -->
+    <!-- 3. City Themes (2001229823), 50 ornaments. Made from 501486, 501487,
+         501488, 501579, 501695, 502399. Icon from 501486. -->
     <ModOp Type="addNextSibling" GUID="501486">
         <Asset>
             <Template>ConstructionCategory</Template>
             <Values>
                 <Standard>
-                    <GUID>2001228068</GUID>
-                    <Name>SBR_Ornaments_Mod1_CityThemes</Name>
+                    <GUID>2001229823</GUID>
+                    <Name>Enclave Ornaments (City Themes)</Name>
                     <IconFilename>data/ui/2kimages/main/3dicons/ornaments/icon_city_ornament_1.png</IconFilename>
                 </Standard>
                 <ConstructionCategory>
@@ -259,16 +256,15 @@
         </Asset>
     </ModOp>
 
-    <!-- 4. Trees and Plants (2001228069), 58 ornaments. Made from 502338,
-         502339, 134879, 134880, 501489, 2001228046, 502337, 2001228049.
-         Icon from 502338. -->
+    <!-- 4. Trees and Plants (2001229824), 58 ornaments. Made from 502338,
+         502339, 134879, 134880, 501489, 502337. Icon from 502338. -->
     <ModOp Type="addNextSibling" GUID="502338">
         <Asset>
             <Template>ConstructionCategory</Template>
             <Values>
                 <Standard>
-                    <GUID>2001228069</GUID>
-                    <Name>SBR_Ornaments_Mod1_TreesPlants</Name>
+                    <GUID>2001229824</GUID>
+                    <Name>Enclave Ornaments (Trees and Plants)</Name>
                     <IconFilename>data/ui/2kimages/main/3dicons/ornaments/regrowing_trees/icon_tee_regrowing.png</IconFilename>
                 </Standard>
                 <ConstructionCategory>
@@ -347,15 +343,15 @@
         </Asset>
     </ModOp>
 
-    <!-- 5. Paths and Promenades (2001228070), 19 ornaments. Made from 501490,
-         2001228045, 500174, 501823. Icon from 501490. -->
+    <!-- 5. Paths and Promenades (2001229825), 19 ornaments. Made from 501490,
+         500174, 501823. Icon from 501490. -->
     <ModOp Type="addNextSibling" GUID="501490">
         <Asset>
             <Template>ConstructionCategory</Template>
             <Values>
                 <Standard>
-                    <GUID>2001228070</GUID>
-                    <Name>SBR_Ornaments_Mod1_PathsPromenades</Name>
+                    <GUID>2001229825</GUID>
+                    <Name>Enclave Ornaments (Paths and Promenades)</Name>
                     <IconFilename>data/ui/2kimages/main/3dicons/ornaments/park_props_1x1_27.png</IconFilename>
                 </Standard>
                 <ConstructionCategory>
@@ -395,15 +391,15 @@
         </Asset>
     </ModOp>
 
-    <!-- 6. Fences and Archways (2001228071), 60 ornaments. Made from 501491,
-         501497, 2001228048, 130698, 500154. Icon from 501491. -->
+    <!-- 6. Fences and Archways (2001229826), 60 ornaments. Made from 501491,
+         501497, 130698, 500154. Icon from 501491. -->
     <ModOp Type="addNextSibling" GUID="501491">
         <Asset>
             <Template>ConstructionCategory</Template>
             <Values>
                 <Standard>
-                    <GUID>2001228071</GUID>
-                    <Name>SBR_Ornaments_Mod1_FencesArchways</Name>
+                    <GUID>2001229826</GUID>
+                    <Name>Enclave Ornaments (Fences and Archways)</Name>
                     <IconFilename>data/ui/2kimages/main/3dicons/ornaments/park_props_1x1_08.png</IconFilename>
                 </Standard>
                 <ConstructionCategory>
@@ -484,15 +480,15 @@
         </Asset>
     </ModOp>
 
-    <!-- 7. Statues and Fountains (2001228072), 46 ornaments. Made from 501493,
-         501576, 2001228050, 501492, 501583, 2001228054. Icon from 501493. -->
+    <!-- 7. Statues and Fountains (2001229827), 46 ornaments. Made from 501493,
+         501576, 501492, 501583. Icon from 501493. -->
     <ModOp Type="addNextSibling" GUID="501493">
         <Asset>
             <Template>ConstructionCategory</Template>
             <Values>
                 <Standard>
-                    <GUID>2001228072</GUID>
-                    <Name>SBR_Ornaments_Mod1_StatuesFountains</Name>
+                    <GUID>2001229827</GUID>
+                    <Name>Enclave Ornaments (Statues and Fountains)</Name>
                     <IconFilename>data/ui/2kimages/main/3dicons/ornaments/park_props_1x1_14.png</IconFilename>
                 </Standard>
                 <ConstructionCategory>
@@ -559,16 +555,15 @@
         </Asset>
     </ModOp>
 
-    <!-- 8. Park Decorations (2001228073), 60 ornaments. Made from 501494,
-         2001228047 and the direct items of old Park tab 2001228040. Icon from
-         501494. Text reuses vanilla Park Decorations (501585). -->
+    <!-- 8. Park Decorations (2001229828), 60 ornaments. Made from 501494.
+         Icon from 501494. Text reuses vanilla Park Decorations (501585). -->
     <ModOp Type="addNextSibling" GUID="501494">
         <Asset>
             <Template>ConstructionCategory</Template>
             <Values>
                 <Standard>
-                    <GUID>2001228073</GUID>
-                    <Name>SBR_Ornaments_Mod1_ParkDecorations</Name>
+                    <GUID>2001229828</GUID>
+                    <Name>Enclave Ornaments (Park Decorations)</Name>
                     <IconFilename>data/ui/2kimages/main/3dicons/ornaments/park_props_1x1_13.png</IconFilename>
                 </Standard>
                 <ConstructionCategory>
@@ -644,15 +639,15 @@
         </Asset>
     </ModOp>
 
-    <!-- 9. City Decorations (2001228074), 49 ornaments. Made from 2001228055,
-         2001228053, 5249. Icon from old 2001228055 (vanilla 501496). -->
+    <!-- 9. City Decorations (2001229829), 49 ornaments. Made from 5249.
+         Icon from vanilla 501496. -->
     <ModOp Type="addNextSibling" GUID="501496">
         <Asset>
             <Template>ConstructionCategory</Template>
             <Values>
                 <Standard>
-                    <GUID>2001228074</GUID>
-                    <Name>SBR_Ornaments_Mod1_CityDecorations</Name>
+                    <GUID>2001229829</GUID>
+                    <Name>Enclave Ornaments (City Decorations)</Name>
                     <IconFilename>data/ui/2kimages/main/3dicons/ornaments/icon_ornament_botanica01.png</IconFilename>
                 </Standard>
                 <ConstructionCategory>
@@ -722,15 +717,15 @@
         </Asset>
     </ModOp>
 
-    <!-- 10. Benches and Lamps (2001228075), 39 ornaments. Made from 500007,
-         2001228051, 500011, 2001228052. Icon from 500007. -->
+    <!-- 10. Benches and Lamps (2001229830), 39 ornaments. Made from 500007,
+         500011. Icon from 500007. -->
     <ModOp Type="addNextSibling" GUID="500007">
         <Asset>
             <Template>ConstructionCategory</Template>
             <Values>
                 <Standard>
-                    <GUID>2001228075</GUID>
-                    <Name>SBR_Ornaments_Mod1_BenchesLamps</Name>
+                    <GUID>2001229830</GUID>
+                    <Name>Enclave Ornaments (Benches and Lamps)</Name>
                     <IconFilename>data/ui/2kimages/main/3dicons/ornaments/cultural_props_1x1_02.png</IconFilename>
                 </Standard>
                 <ConstructionCategory>
@@ -790,15 +785,15 @@
         </Asset>
     </ModOp>
 
-    <!-- 11. Banners and Billboards (2001228076), 29 ornaments. Made from
+    <!-- 11. Banners and Billboards (2001229831), 29 ornaments. Made from
          500026, 500028. Icon from 500026. -->
     <ModOp Type="addNextSibling" GUID="500026">
         <Asset>
             <Template>ConstructionCategory</Template>
             <Values>
                 <Standard>
-                    <GUID>2001228076</GUID>
-                    <Name>SBR_Ornaments_Mod1_BannersBillboards</Name>
+                    <GUID>2001229831</GUID>
+                    <Name>Enclave Ornaments (Banners and Billboards)</Name>
                     <IconFilename>data/ui/2kimages/main/3dicons/ornaments/monument_01_1x1_04.png</IconFilename>
                 </Standard>
                 <ConstructionCategory>
@@ -848,15 +843,15 @@
         </Asset>
     </ModOp>
 
-    <!-- 12. Market Stalls (2001228077), 38 ornaments. Made from 500025,
+    <!-- 12. Market Stalls (2001229832), 38 ornaments. Made from 500025,
          500001. Icon from 500025. Text reuses vanilla Market Stalls (120479). -->
     <ModOp Type="addNextSibling" GUID="500025">
         <Asset>
             <Template>ConstructionCategory</Template>
             <Values>
                 <Standard>
-                    <GUID>2001228077</GUID>
-                    <Name>SBR_Ornaments_Mod1_MarketStalls</Name>
+                    <GUID>2001229832</GUID>
+                    <Name>Enclave Ornaments (Market Stalls)</Name>
                     <IconFilename>data/ui/2kimages/main/3dicons/ornaments/cultural_props_1x1_15.png</IconFilename>
                 </Standard>
                 <ConstructionCategory>
@@ -910,15 +905,15 @@
         </Asset>
     </ModOp>
 
-    <!-- 13. Entertainment and Beach (2001228078), 32 ornaments. Made from
+    <!-- 13. Entertainment and Beach (2001229833), 32 ornaments. Made from
          6216, 8612. Icon from 6216. -->
     <ModOp Type="addNextSibling" GUID="6216">
         <Asset>
             <Template>ConstructionCategory</Template>
             <Values>
                 <Standard>
-                    <GUID>2001228078</GUID>
-                    <Name>SBR_Ornaments_Mod1_EntertainmentBeach</Name>
+                    <GUID>2001229833</GUID>
+                    <Name>Enclave Ornaments (Entertainment and Beach)</Name>
                     <IconFilename>data/ui/2kimages/main/3dicons/ornaments/christmas_carousel.png</IconFilename>
                 </Standard>
                 <ConstructionCategory>
@@ -971,15 +966,15 @@
         </Asset>
     </ModOp>
 
-    <!-- 14. Industry and Railway (2001228079), 41 ornaments. Made from 500153,
+    <!-- 14. Industry and Railway (2001229834), 41 ornaments. Made from 500153,
          500166, 500164, 5731. Icon from 500153. -->
     <ModOp Type="addNextSibling" GUID="500153">
         <Asset>
             <Template>ConstructionCategory</Template>
             <Values>
                 <Standard>
-                    <GUID>2001228079</GUID>
-                    <Name>SBR_Ornaments_Mod1_IndustryRailway</Name>
+                    <GUID>2001229834</GUID>
+                    <Name>Enclave Ornaments (Industry and Railway)</Name>
                     <IconFilename>data/ui/2kimages/main/3dicons/ornaments/tractor_ornament/icon_water_tower.png</IconFilename>
                 </Standard>
                 <ConstructionCategory>
@@ -1041,16 +1036,15 @@
         </Asset>
     </ModOp>
 
-    <!-- 15. Harbour and Docklands (2001228080), 57 ornaments. Made from
-         2001228026, 2001228028, 2001228030, 2001228032, 12905. Icon from old
-         2001228026 (vanilla 500156). -->
+    <!-- 15. Harbour and Docklands (2001229835), 57 ornaments. Made from
+         12905. Icon from vanilla 500156. -->
     <ModOp Type="addNextSibling" GUID="500156">
         <Asset>
             <Template>ConstructionCategory</Template>
             <Values>
                 <Standard>
-                    <GUID>2001228080</GUID>
-                    <Name>SBR_Ornaments_Mod1_HarbourDocklands</Name>
+                    <GUID>2001229835</GUID>
+                    <Name>Enclave Ornaments (Harbour and Docklands)</Name>
                     <IconFilename>data/ui/2kimages/main/3dicons/ornaments/docklands/docks_lighthouse_02.png</IconFilename>
                 </Standard>
                 <ConstructionCategory>
@@ -1128,16 +1122,16 @@
         </Asset>
     </ModOp>
 
-    <!-- 16. Rewards and Special (2001228081), 51 ornaments. Made from 6577,
-         2001228044, 4751, 2001228024, 2001228043, 13977, 13975, 12707, 14177,
-         6370, and the one ornament only in 7229 (3356). Icon from 6577. -->
+    <!-- 16. Rewards and Special (2001229836), 51 ornaments. Made from 6577,
+         4751, 13977, 13975, 12707, 14177, 6370, and the one ornament only in
+         7229 (3356). Icon from 6577. -->
     <ModOp Type="addNextSibling" GUID="6577">
         <Asset>
             <Template>ConstructionCategory</Template>
             <Values>
                 <Standard>
-                    <GUID>2001228081</GUID>
-                    <Name>SBR_Ornaments_Mod1_RewardsSpecial</Name>
+                    <GUID>2001229836</GUID>
+                    <Name>Enclave Ornaments (Rewards and Special)</Name>
                     <IconFilename>data/ui/2kimages/main/icons/achievement/icon_achievement_category_items.png</IconFilename>
                 </Standard>
                 <ConstructionCategory>

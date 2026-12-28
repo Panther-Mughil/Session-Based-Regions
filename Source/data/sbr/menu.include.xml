@@ -1,64 +1,64 @@
 <ModOps>
-    <!-- SBR 1.0.3 on region slot Mod1: the Network shared tab, the empty Mod1 build menu
+    <!-- SBR 1.0.3 on region slot Mod1: the Enclave Networks shared tab, the empty Mod1 build menu
          for both sort orders, the Mod1 ornament menu (RegionMenu/Mod1/OrnamentsMode, one
          Ornaments tab holding 16 groups in ornaments.include.xml, plus vanilla Culture 17914),
          the Mod1 pin and right-click containers, and the bulk AssociatedRegions edit that
          allows vanilla ornaments (all regions) only. Base-game service buildings are not
          tagged Mod1; each Enclave brings its own copies. -->
 
-    <!-- Network Mod1 (2001228000): shared network tab. Brief 18 (2026-12-24):
-         it lists exactly the six shared streets (Dirt Road 2001228002, Paved Road
-         2001228003, Quay 2001228004, Rails 2001228007, Canal 2001228011, Snow
-         Street 2001228115). Brief 20 (2026-12-25) adds the three Enbesa buildable
-         streets after them: SBR Enbesa Dirt Road (2001228120), SBR Enbesa Brick
-         Road (2001228121) and SBR Enbesa Quay (2001228122). The two quay streets
-         (2001228123, 2001228124) are never in the tab. sbr.lua locks whichever
-         listed street an Enclave sets to never; the rest follow the Enclave's
-         network levels. -->
+    <!-- Enclave Networks (2001229800): shared network tab. It lists the six
+         shared streets (Enclave Dirt Road 2001229801, Enclave Paved Street
+         2001229802, Enclave Quay 2001229803, Enclave Railway 2001229805,
+         Enclave Canal 2001229806, Enclave Snow Road 2001229807) and then the
+         three Enclave buildable streets: Enclave Desert Road (2001229809),
+         Enclave Desert Paved Street (2001229810) and Enclave Desert Quay
+         (2001229811). The two quay streets (2001229812, 2001229808) are never
+         in the tab. sbr.lua locks whichever listed street an Enclave sets to
+         never; the rest follow the Enclave's network levels. -->
     <ModOp Type="addNextSibling" GUID="25000189">
         <Asset>
             <Template>ConstructionCategory</Template>
             <Values>
                 <Standard>
-                    <GUID>2001228000</GUID>
-                    <Name>Network Mod1</Name>
+                    <GUID>2001229800</GUID>
+                    <Name>Enclave Networks</Name>
                     <IconFilename>data/graphics/icon_street_menu.png</IconFilename>
                 </Standard>
                 <ConstructionCategory>
                     <BuildingList>
                         <Item>
-                            <Building>2001228002</Building>
+                            <Building>2001229801</Building>
                         </Item>
                         <Item>
-                            <Building>2001228003</Building>
+                            <Building>2001229802</Building>
                         </Item>
                         <Item>
-                            <Building>2001228004</Building>
+                            <Building>2001229803</Building>
                         </Item>
                         <Item>
-                            <Building>2001228007</Building>
+                            <Building>2001229805</Building>
                         </Item>
                         <Item>
-                            <Building>2001228011</Building>
+                            <Building>2001229806</Building>
                         </Item>
                         <Item>
-                            <Building>2001228115</Building>
+                            <Building>2001229807</Building>
                         </Item>
                         <Item>
-                            <Building>2001228120</Building>
+                            <Building>2001229809</Building>
                         </Item>
                         <Item>
-                            <Building>2001228121</Building>
+                            <Building>2001229810</Building>
                         </Item>
                         <Item>
-                            <Building>2001228122</Building>
+                            <Building>2001229811</Building>
                         </Item>
                     </BuildingList>
                 </ConstructionCategory>
                 <Text>
                     <LocaText>
                         <English>
-                            <Text>Network</Text>
+                            <Text>Networks</Text>
                             <Status>Exported</Status>
                         </English>
                     </LocaText>
@@ -68,15 +68,10 @@
         </Asset>
     </ModOp>
 
-    <!-- Ornaments Mod1 (2001228001) is RETIRED (brief 7, 2026-12-24): the Mod1 ornament
-         menu is now RegionMenu/Mod1/OrnamentsMode; the old tab's definition is archived at
-         _archive/2026-12-24-mod1-drops/mod1_ornaments_2001228001_retired.xml. The number
-         is not reused. -->
-
-    <!-- Mod1 RegionMenu: both sort orders with the Network tab only, and the ornament
+    <!-- Mod1 RegionMenu: both sort orders with the Enclave Networks tab only, and the ornament
          menu (OrnamentsMode) behind the tree button, in the vanilla shape:
          OrnamentsSource (first view) and OrnamentsCategory (second view). Both lists
-         carry exactly two tabs: the Ornaments tab (2001228065) with the 16 merged
+         carry exactly two tabs: the Ornaments tab (2001229820) with the 16 merged
          groups directly inside, and the vanilla creative Culture tab (17914), unchanged.
          An Enclave adds its own tab beside them with two ModOp Type="add" entries, on
          Path="/Values/ConstructionMenu/RegionMenu/Mod1/OrnamentsMode/OrnamentsSource/Categories"
@@ -87,14 +82,14 @@
                 <Tier>
                     <Categories>
                         <Item>
-                            <Category>2001228000</Category>
+                            <Category>2001229800</Category>
                         </Item>
                     </Categories>
                 </Tier>
                 <BuildingCategory>
                     <Categories>
                         <Item>
-                            <Category>2001228000</Category>
+                            <Category>2001229800</Category>
                         </Item>
                     </Categories>
                 </BuildingCategory>
@@ -103,7 +98,7 @@
                 <OrnamentsSource>
                     <Categories>
                         <Item>
-                            <Category>2001228065</Category>
+                            <Category>2001229820</Category>
                         </Item>
                         <Item>
                             <Category>17914</Category>
@@ -113,7 +108,7 @@
                 <OrnamentsCategory>
                     <Categories>
                         <Item>
-                            <Category>2001228065</Category>
+                            <Category>2001229820</Category>
                         </Item>
                         <Item>
                             <Category>17914</Category>
@@ -124,8 +119,8 @@
         </Mod1>
     </ModOp>
 
-    <!-- Mod1 PinButtonRegions: brief 18 (2026-12-24) with one road set, only the
-         Dirt Road (2001228002) and Paved Road (2001228003) are pinned. The vanilla
+    <!-- Mod1 PinButtonRegions: with one road set, only the Enclave Dirt Road
+         (2001229801) and Enclave Paved Street (2001229802) are pinned. The vanilla
          four-per-side layout stays, so the other 6 buttons are free for the player. -->
     <ModOp Type="add" GUID="25000035" Path="/Values/ConstructionMenu/PinButtonRegions">
         <Mod1>
@@ -135,7 +130,7 @@
                         <Template>CustomizableButtonConfig</Template>
                         <Values>
                             <CustomizableButtonConfig>
-                                <CustomizableBuilding>2001228002</CustomizableBuilding>
+                                <CustomizableBuilding>2001229801</CustomizableBuilding>
                                 <BuildingInfotip>500132</BuildingInfotip>
                             </CustomizableButtonConfig>
                         </Values>
@@ -146,7 +141,7 @@
                         <Template>CustomizableButtonConfig</Template>
                         <Values>
                             <CustomizableButtonConfig>
-                                <CustomizableBuilding>2001228003</CustomizableBuilding>
+                                <CustomizableBuilding>2001229802</CustomizableBuilding>
                                 <BuildingInfotip>500132</BuildingInfotip>
                             </CustomizableButtonConfig>
                         </Values>
@@ -219,9 +214,9 @@
     </ModOp>
 
     <!-- Mod1 RightClickMenuRegions: one neutral right-click wheel owned by SBR alone,
-         in the vanilla nine-entry order and shape: SBR Quay (2001228004), an empty
+         in the vanilla nine-entry order and shape: Enclave Quay (2001229803), an empty
          button, the four vanilla tool buttons 2001775, 2001044, 2001043, 2001042,
-         SBR Dirt Road (2001228002), SBR Paved Road (2001228003), an empty button.
+         Enclave Dirt Road (2001229801), Enclave Paved Street (2001229802), an empty button.
          Enclaves do not add to this list. -->
     <ModOp Type="add" GUID="500107" Path="/Values/RightClickMenu/RightClickMenuRegions">
         <Mod1>
@@ -231,7 +226,7 @@
                         <Template>CustomizableButtonConfig</Template>
                         <Values>
                             <CustomizableButtonConfig>
-                                <CustomizableBuilding>2001228004</CustomizableBuilding>
+                                <CustomizableBuilding>2001229803</CustomizableBuilding>
                                 <BuildingInfotip>500132</BuildingInfotip>
                             </CustomizableButtonConfig>
                         </Values>
@@ -296,7 +291,7 @@
                         <Template>CustomizableButtonConfig</Template>
                         <Values>
                             <CustomizableButtonConfig>
-                                <CustomizableBuilding>2001228002</CustomizableBuilding>
+                                <CustomizableBuilding>2001229801</CustomizableBuilding>
                                 <BuildingInfotip>500132</BuildingInfotip>
                             </CustomizableButtonConfig>
                         </Values>
@@ -307,7 +302,7 @@
                         <Template>CustomizableButtonConfig</Template>
                         <Values>
                             <CustomizableButtonConfig>
-                                <CustomizableBuilding>2001228003</CustomizableBuilding>
+                                <CustomizableBuilding>2001229802</CustomizableBuilding>
                                 <BuildingInfotip>500132</BuildingInfotip>
                             </CustomizableButtonConfig>
                         </Values>
@@ -1377,7 +1372,7 @@
     <ModOp Type="add" GUID="269844" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
     <ModOp Type="add" GUID="270038" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
 
-    <!-- Ornament fix (brief 6 Part 1): seventy-three vanilla ornaments that the Ornaments Mod1
+    <!-- Ornament fix: seventy-three vanilla ornaments that the Ornaments tab
          tab lists but that lacked Mod1 in AssociatedRegions. They are not in the 1,025-asset
          ornament bulk edit above because they use other templates (BuildPermitBuilding,
          BuildPermitModules, Farmfield, Street, Tree).

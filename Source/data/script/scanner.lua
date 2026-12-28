@@ -1,5 +1,5 @@
--- SBR 1.0.3 runtime scanner. Runs as its own chunk (trigger "Run SBR scanner",
--- Session Based Regions 2001229994) beside sbr.lua. Scripts run through
+-- SBR 1.0.3 runtime scanner. Runs as its own chunk (trigger "Run Enclave Scanner",
+-- 2001229998) beside sbr.lua. Scripts run through
 -- ActionExecuteScript share one _G, but not locals, so the helpers this
 -- chunk calls live here. It scans once per game start; after an error or a
 -- missing mod-loader.log it retries on later ticks, at most 5 tries, then
@@ -461,17 +461,17 @@ local ok_scan, err_scan = xpcall(function()
     -- -----------------------------------------------------------------------
     local ENCLAVE_MAX_BYTES = 262144
     local SUPPORTED_ENCLAVE_FORMAT = 2
-    -- The nine shared Mod1 Network items (briefs 18 and 20) and their default level.
+    -- The nine shared Mod1 Network items and their default level.
     local NETWORK_ITEMS = {
-        dirt_road = 2001228002,
-        brick_road = 2001228003,
-        snow_road = 2001228115,
-        quay = 2001228004,
-        railway = 2001228007,
-        canal = 2001228011,
-        enbesa_dirt_road = 2001228120,
-        enbesa_brick_road = 2001228121,
-        enbesa_quay = 2001228122,
+        dirt_road = 2001229801,
+        brick_road = 2001229802,
+        snow_road = 2001229807,
+        quay = 2001229803,
+        railway = 2001229805,
+        canal = 2001229806,
+        enbesa_dirt_road = 2001229809,
+        enbesa_brick_road = 2001229810,
+        enbesa_quay = 2001229811,
     }
     local NETWORK_DEFAULT = {
         dirt_road = "start",
@@ -656,9 +656,8 @@ local ok_scan, err_scan = xpcall(function()
         if #s < 7 or #s > 10 then return nil end
         local n = tonumber(s)
         if not n then return nil end
-        -- Reserved: SBR's own Mod1 shared band and its existing GUID block.
-        if (n >= 2001228000 and n <= 2001228499) then return nil end
-        if (n >= 2001229950 and n <= 2001229999) then return nil end
+        -- Reserved: SBR's own GUID block.
+        if (n >= 2001229800 and n <= 2001229999) then return nil end
         return string.format("%d", n)
     end
 

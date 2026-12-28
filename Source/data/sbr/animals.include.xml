@@ -4,7 +4,7 @@
          Original copies stay untouched for their own regions.
          These four animal sets are shared by several regions. -->
 
-    <!-- Mod1 copy of BirdFlock Seagull (1000071) -->
+    <!-- Enclave Seagulls (2001229900), copy of BirdFlock Seagull (1000071) -->
     <ModOp Type="addNextSibling" GUID="1000071">
         <Asset>
             <Template>Flock</Template>
@@ -21,8 +21,8 @@
                     <DynamicAutoSpawning>Coast</DynamicAutoSpawning>
                 </AnimalFlock>
                 <Standard>
-                    <GUID>2001228125</GUID>
-                    <Name>BirdFlock Seagull Mod1</Name>
+                    <GUID>2001229900</GUID>
+                    <Name>Enclave Seagulls</Name>
                     <IconFilename>data/ui/2kimages/main/3dicons/icon_parrot.png</IconFilename>
                 </Standard>
                 <Mesh>
@@ -53,7 +53,7 @@
         </Asset>
     </ModOp>
 
-    <!-- Mod1 copy of FishFlock Small (1003272) -->
+    <!-- Enclave Small Fish (2001229901), copy of FishFlock Small (1003272) -->
     <ModOp Type="addNextSibling" GUID="1003272">
         <Asset>
             <Template>Flock</Template>
@@ -66,8 +66,8 @@
                     <IsCatchableFish>1</IsCatchableFish>
                 </AnimalFlock>
                 <Standard>
-                    <GUID>2001228126</GUID>
-                    <Name>FishFlock Small Mod1</Name>
+                    <GUID>2001229901</GUID>
+                    <Name>Enclave Small Fish</Name>
                     <IconFilename>data/ui/2kimages/main/3dicons/icon_fish.png</IconFilename>
                 </Standard>
                 <Mesh>
@@ -97,14 +97,14 @@
         </Asset>
     </ModOp>
 
-    <!-- Mod1 copy of FishShoal BlueWhale (1001789) -->
+    <!-- Enclave Blue Whales (2001229902), copy of FishShoal BlueWhale (1001789) -->
     <ModOp Type="addNextSibling" GUID="1001789">
         <Asset>
             <Template>FishShoal</Template>
             <Values>
                 <Standard>
-                    <GUID>2001228127</GUID>
-                    <Name>FishShoal BlueWhale Mod1</Name>
+                    <GUID>2001229902</GUID>
+                    <Name>Enclave Blue Whales</Name>
                     <IconFilename>data/ui/2kimages/main/3dicons/icon_rich_sea.png</IconFilename>
                 </Standard>
                 <Mesh />
@@ -138,14 +138,14 @@
         </Asset>
     </ModOp>
 
-    <!-- Mod1 copy of FishShoal Orca (1003234) -->
+    <!-- Enclave Orcas (2001229903), copy of FishShoal Orca (1003234) -->
     <ModOp Type="addNextSibling" GUID="1003234">
         <Asset>
             <Template>FishShoal</Template>
             <Values>
                 <Standard>
-                    <GUID>2001228128</GUID>
-                    <Name>FishShoal Orca Mod1</Name>
+                    <GUID>2001229903</GUID>
+                    <Name>Enclave Orcas</Name>
                     <IconFilename>data/ui/2kimages/main/3dicons/icon_rich_sea.png</IconFilename>
                 </Standard>
                 <Mesh />

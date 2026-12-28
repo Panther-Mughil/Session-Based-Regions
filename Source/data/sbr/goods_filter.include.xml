@@ -1,56 +1,55 @@
 <ModOps>
-    <!-- SBR 1.0.3 Mod1 goods filter and six category lists (Stage 1b, 2026-12-26).
-         Sub-band: 2001228057-2001228063 (7 assets). The old sub-band
-         2001228064-2001228104 (48 assets) is retired and never reused.
+    <!-- SBR 1.0.3 Mod1 goods filter and six category lists.
+         Sub-band: 2001229840-2001229846 (7 assets).
 
-         ProductFilter 2001228057 (SBR Goods Filter) is a copy of the vanilla
+         ProductFilter 2001229840 (Enclave Product Filter) is a copy of the vanilla
          Filter by Good Type - KontorSouthAmerica (502029); its six category lists are
          SBR's own lists, built region by region: New World, Old World, Arctic and Enbesa
          entries sit directly in each list in that order, and other region mods' lists are
          added only when that region mod is installed. Each SBR list keeps its own GUID:
-           SBR All Goods            17624 -> 2001228058
-           SBR Consumer Goods       11511 -> 2001228059
-           SBR Construction Materials 11510 -> 2001228060
-           SBR Raw Materials        11512 -> 2001228061
-           SBR Agricultural Products 11513 -> 2001228062
-           SBR Intermediate Products 11514 -> 2001228063
+           Enclave Product List (All Goods)            17624 -> 2001229841
+           Enclave Product List (Consumer Goods)       11511 -> 2001229842
+           Enclave Product List (Construction Materials) 11510 -> 2001229843
+           Enclave Product List (Raw Materials)        11512 -> 2001229844
+           Enclave Product List (Agricultural Products) 11513 -> 2001229845
+           Enclave Product List (Intermediate Products) 11514 -> 2001229846
          An Enclave makes the lists for its own people and its own goods, then adds the
          goods to these six main lists. Vanilla lists are only read, never edited. -->
 
-    <!-- SBR Goods Filter (2001228057), copy of Filter by Good Type - KontorSouthAmerica (502029) -->
+    <!-- Enclave Product Filter (2001229840), copy of Filter by Good Type - KontorSouthAmerica (502029) -->
     <ModOp Type="addNextSibling" GUID="502029">
         <Asset>
             <Template>ProductFilter</Template>
             <Values>
                 <Standard>
-                    <GUID>2001228057</GUID>
-                    <Name>SBR Goods Filter</Name>
+                    <GUID>2001229840</GUID>
+                    <Name>Enclave Product Filter</Name>
                 </Standard>
                 <ProductFilter>
                     <Categories>
                         <Item>
                             <Icon>17624</Icon>
-                            <ProductList>2001228058</ProductList>
+                            <ProductList>2001229841</ProductList>
                         </Item>
                         <Item>
                             <Icon>11511</Icon>
-                            <ProductList>2001228059</ProductList>
+                            <ProductList>2001229842</ProductList>
                         </Item>
                         <Item>
                             <Icon>11510</Icon>
-                            <ProductList>2001228060</ProductList>
+                            <ProductList>2001229843</ProductList>
                         </Item>
                         <Item>
                             <Icon>11512</Icon>
-                            <ProductList>2001228061</ProductList>
+                            <ProductList>2001229844</ProductList>
                         </Item>
                         <Item>
                             <Icon>11513</Icon>
-                            <ProductList>2001228062</ProductList>
+                            <ProductList>2001229845</ProductList>
                         </Item>
                         <Item>
                             <Icon>11514</Icon>
-                            <ProductList>2001228063</ProductList>
+                            <ProductList>2001229846</ProductList>
                         </Item>
                     </Categories>
                     <ProductFilterInfoTip>500680</ProductFilterInfoTip>
@@ -59,14 +58,14 @@
         </Asset>
     </ModOp>
 
-    <!-- All goods category: SBR All Goods (2001228058), SBR's own list built region by region -->
+    <!-- All goods category: Enclave Product List (All Goods) (2001229841), SBR's own list built region by region -->
     <ModOp Type="addNextSibling" GUID="502067">
         <Asset>
             <Template>ProductList</Template>
             <Values>
                 <Standard>
-                    <GUID>2001228058</GUID>
-                    <Name>SBR All Goods</Name>
+                    <GUID>2001229841</GUID>
+                    <Name>Enclave Product List (All Goods)</Name>
                     <IconFilename>data/ui/2kimages/main/icons/icon_session_southamerica.png</IconFilename>
                 </Standard>
                 <ProductList>
@@ -111,14 +110,14 @@
         </Asset>
     </ModOp>
 
-    <!-- Consumer goods category: SBR Consumer Goods (2001228059), SBR's own list built region by region -->
+    <!-- Consumer goods category: Enclave Product List (Consumer Goods) (2001229842), SBR's own list built region by region -->
     <ModOp Type="addNextSibling" GUID="502034">
         <Asset>
             <Template>ProductList</Template>
             <Values>
                 <Standard>
-                    <GUID>2001228059</GUID>
-                    <Name>SBR Consumer Goods</Name>
+                    <GUID>2001229842</GUID>
+                    <Name>Enclave Product List (Consumer Goods)</Name>
                     <IconFilename>data/ui/2kimages/main/icons/icon_session_southamerica.png</IconFilename>
                 </Standard>
                 <ProductList>
@@ -161,14 +160,14 @@
         </Asset>
     </ModOp>
 
-    <!-- Construction materials category: SBR Construction Materials (2001228060), SBR's own list built region by region -->
+    <!-- Construction materials category: Enclave Product List (Construction Materials) (2001229843), SBR's own list built region by region -->
     <ModOp Type="addNextSibling" GUID="501957">
         <Asset>
             <Template>ProductList</Template>
             <Values>
                 <Standard>
-                    <GUID>2001228060</GUID>
-                    <Name>SBR Construction Materials</Name>
+                    <GUID>2001229843</GUID>
+                    <Name>Enclave Product List (Construction Materials)</Name>
                 </Standard>
                 <ProductList>
                     <List>
@@ -184,14 +183,14 @@
         </Asset>
     </ModOp>
 
-    <!-- Raw materials category: SBR Raw Materials (2001228061), SBR's own list built region by region -->
+    <!-- Raw materials category: Enclave Product List (Raw Materials) (2001229844), SBR's own list built region by region -->
     <ModOp Type="addNextSibling" GUID="502053">
         <Asset>
             <Template>ProductList</Template>
             <Values>
                 <Standard>
-                    <GUID>2001228061</GUID>
-                    <Name>SBR Raw Materials</Name>
+                    <GUID>2001229844</GUID>
+                    <Name>Enclave Product List (Raw Materials)</Name>
                     <IconFilename>data/ui/2kimages/main/icons/icon_session_southamerica.png</IconFilename>
                 </Standard>
                 <ProductList>
@@ -214,14 +213,14 @@
         </Asset>
     </ModOp>
 
-    <!-- Agriculture category: SBR Agricultural Products (2001228062), SBR's own list built region by region -->
+    <!-- Agriculture category: Enclave Product List (Agricultural Products) (2001229845), SBR's own list built region by region -->
     <ModOp Type="addNextSibling" GUID="502041">
         <Asset>
             <Template>ProductList</Template>
             <Values>
                 <Standard>
-                    <GUID>2001228062</GUID>
-                    <Name>SBR Agricultural Products</Name>
+                    <GUID>2001229845</GUID>
+                    <Name>Enclave Product List (Agricultural Products)</Name>
                     <IconFilename>data/ui/2kimages/main/icons/icon_session_southamerica.png</IconFilename>
                 </Standard>
                 <ProductList>
@@ -244,14 +243,14 @@
         </Asset>
     </ModOp>
 
-    <!-- Intermediate goods category: SBR Intermediate Products (2001228063), SBR's own list built region by region -->
+    <!-- Intermediate goods category: Enclave Product List (Intermediate Products) (2001229846), SBR's own list built region by region -->
     <ModOp Type="addNextSibling" GUID="502047">
         <Asset>
             <Template>ProductList</Template>
             <Values>
                 <Standard>
-                    <GUID>2001228063</GUID>
-                    <Name>SBR Intermediate Products</Name>
+                    <GUID>2001229846</GUID>
+                    <Name>Enclave Product List (Intermediate Products)</Name>
                     <IconFilename>data/ui/2kimages/main/icons/icon_session_southamerica.png</IconFilename>
                 </Standard>
                 <ProductList>
@@ -276,7 +275,7 @@
 
     <!-- Other region mods: only added when that mod is installed. -->
     <!-- New Horizons -->
-    <ModOp Type="add" GUID="2001228058" Path="/Values/ProductList/List" Condition="#new_horizons_products">
+    <ModOp Type="add" GUID="2001229841" Path="/Values/ProductList/List" Condition="#new_horizons_products">
         <Item>
             <!-- NongminUnlockGoods (15504011) -->
             <Product>15504011</Product>
@@ -294,7 +293,7 @@
             <Product>15504019</Product>
         </Item>
     </ModOp>
-    <ModOp Type="add" GUID="2001228059" Path="/Values/ProductList/List" Condition="#new_horizons_products">
+    <ModOp Type="add" GUID="2001229842" Path="/Values/ProductList/List" Condition="#new_horizons_products">
         <Item>
             <!-- NongminConsumerGoods (15504012) -->
             <Product>15504012</Product>
@@ -308,19 +307,19 @@
             <Product>15504003</Product>
         </Item>
     </ModOp>
-    <ModOp Type="add" GUID="2001228061" Path="/Values/ProductList/List" Condition="#new_horizons_products">
+    <ModOp Type="add" GUID="2001229844" Path="/Values/ProductList/List" Condition="#new_horizons_products">
         <Item>
             <!-- RawMaterials_Asia (15504016) -->
             <Product>15504016</Product>
         </Item>
     </ModOp>
-    <ModOp Type="add" GUID="2001228062" Path="/Values/ProductList/List" Condition="#new_horizons_products">
+    <ModOp Type="add" GUID="2001229845" Path="/Values/ProductList/List" Condition="#new_horizons_products">
         <Item>
             <!-- AgricultureGoods_Asia (15504013) -->
             <Product>15504013</Product>
         </Item>
     </ModOp>
-    <ModOp Type="add" GUID="2001228063" Path="/Values/ProductList/List" Condition="#new_horizons_products">
+    <ModOp Type="add" GUID="2001229846" Path="/Values/ProductList/List" Condition="#new_horizons_products">
         <Item>
             <!-- IntermediateGoods_Asia (15504018) -->
             <Product>15504018</Product>
@@ -328,7 +327,7 @@
     </ModOp>
 
     <!-- Return to the Orient -->
-    <ModOp Type="add" GUID="2001228058" Path="/Values/ProductList/List" Condition="#natoncy_return_to_the_orient">
+    <ModOp Type="add" GUID="2001229841" Path="/Values/ProductList/List" Condition="#natoncy_return_to_the_orient">
         <Item>
             <!-- NomadUnlockGoods (1404000029) -->
             <Product>1404000029</Product>
@@ -338,7 +337,7 @@
             <Product>1404000035</Product>
         </Item>
     </ModOp>
-    <ModOp Type="add" GUID="2001228059" Path="/Values/ProductList/List" Condition="#natoncy_return_to_the_orient">
+    <ModOp Type="add" GUID="2001229842" Path="/Values/ProductList/List" Condition="#natoncy_return_to_the_orient">
         <Item>
             <!-- NomadConsumerGoods (1404000032) -->
             <Product>1404000032</Product>
@@ -348,7 +347,7 @@
             <Product>1404000039</Product>
         </Item>
     </ModOp>
-    <ModOp Type="add" GUID="2001228060" Path="/Values/ProductList/List" Condition="#natoncy_return_to_the_orient">
+    <ModOp Type="add" GUID="2001229843" Path="/Values/ProductList/List" Condition="#natoncy_return_to_the_orient">
         <Item>
             <!-- Palm Planks (1400201040) -->
             <Product>1400201040</Product>
@@ -366,19 +365,19 @@
             <Product>1404000207</Product>
         </Item>
     </ModOp>
-    <ModOp Type="add" GUID="2001228061" Path="/Values/ProductList/List" Condition="#natoncy_return_to_the_orient">
+    <ModOp Type="add" GUID="2001229844" Path="/Values/ProductList/List" Condition="#natoncy_return_to_the_orient">
         <Item>
             <!-- RawMaterials_Orient (1404000041) -->
             <Product>1404000041</Product>
         </Item>
     </ModOp>
-    <ModOp Type="add" GUID="2001228062" Path="/Values/ProductList/List" Condition="#natoncy_return_to_the_orient">
+    <ModOp Type="add" GUID="2001229845" Path="/Values/ProductList/List" Condition="#natoncy_return_to_the_orient">
         <Item>
             <!-- AgriculturalGoods_Orient (1404000028) -->
             <Product>1404000028</Product>
         </Item>
     </ModOp>
-    <ModOp Type="add" GUID="2001228063" Path="/Values/ProductList/List" Condition="#natoncy_return_to_the_orient">
+    <ModOp Type="add" GUID="2001229846" Path="/Values/ProductList/List" Condition="#natoncy_return_to_the_orient">
         <Item>
             <!-- IntermediateGoods_Orient (1404000043) -->
             <Product>1404000043</Product>

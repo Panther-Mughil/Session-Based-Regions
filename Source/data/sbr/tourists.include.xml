@@ -1,6 +1,6 @@
 <ModOps>
     <!-- SBR 1.0.3 on region slot Mod1: SBR's own tourist specialist pools.
-         Sub-band: 2001228134-2001228154 (21 assets), proven free with guid_free.
+         Sub-band: 2001229870-2001229890 (21 assets), proven free with guid_free.
 
          Five reward lists, copies of the vanilla Visiting Specialists Common
          (193230), Uncommon (193231), Rare (193232), Epic (193233) and Specialists
@@ -10,14 +10,14 @@
          An Enclave adds specialists to the five SBR lists without changing the
          Old and New World pools. -->
 
-    <!-- SBR Visiting Specialists Common (2001228134), copy of 193230 -->
+    <!-- Enclave Visiting Specialists (Common) (2001229870), copy of 193230 -->
     <ModOp Type="addNextSibling" GUID="193230">
         <Asset>
             <Template>RewardPool</Template>
             <Values>
                 <Standard>
-                    <GUID>2001228134</GUID>
-                    <Name>SBR Visiting Specialists Common</Name>
+                    <GUID>2001229870</GUID>
+                    <Name>Enclave Visiting Specialists (Common)</Name>
                 </Standard>
                 <RewardPool>
                     <ItemsPool>
@@ -56,14 +56,14 @@
         </Asset>
     </ModOp>
 
-    <!-- SBR Visiting Specialists Uncommon (2001228135), copy of 193231 -->
+    <!-- Enclave Visiting Specialists (Uncommon) (2001229871), copy of 193231 -->
     <ModOp Type="addNextSibling" GUID="193231">
         <Asset>
             <Template>RewardPool</Template>
             <Values>
                 <Standard>
-                    <GUID>2001228135</GUID>
-                    <Name>SBR Visiting Specialists Uncommon</Name>
+                    <GUID>2001229871</GUID>
+                    <Name>Enclave Visiting Specialists (Uncommon)</Name>
                 </Standard>
                 <RewardPool>
                     <ItemsPool>
@@ -105,14 +105,14 @@
         </Asset>
     </ModOp>
 
-    <!-- SBR Visiting Specialists Rare (2001228136), copy of 193232 -->
+    <!-- Enclave Visiting Specialists (Rare) (2001229872), copy of 193232 -->
     <ModOp Type="addNextSibling" GUID="193232">
         <Asset>
             <Template>RewardPool</Template>
             <Values>
                 <Standard>
-                    <GUID>2001228136</GUID>
-                    <Name>SBR Visiting Specialists Rare</Name>
+                    <GUID>2001229872</GUID>
+                    <Name>Enclave Visiting Specialists (Rare)</Name>
                 </Standard>
                 <RewardPool>
                     <ItemsPool>
@@ -166,14 +166,14 @@
         </Asset>
     </ModOp>
 
-    <!-- SBR Visiting Specialists Epic (2001228137), copy of 193233 -->
+    <!-- Enclave Visiting Specialists (Epic) (2001229873), copy of 193233 -->
     <ModOp Type="addNextSibling" GUID="193233">
         <Asset>
             <Template>RewardPool</Template>
             <Values>
                 <Standard>
-                    <GUID>2001228137</GUID>
-                    <Name>SBR Visiting Specialists Epic</Name>
+                    <GUID>2001229873</GUID>
+                    <Name>Enclave Visiting Specialists (Epic)</Name>
                 </Standard>
                 <RewardPool>
                     <ItemsPool>
@@ -227,14 +227,14 @@
         </Asset>
     </ModOp>
 
-    <!-- SBR Visiting Specialists Legendary (2001228138), copy of 192975 -->
+    <!-- Enclave Visiting Specialists (Legendary) (2001229874), copy of 192975 -->
     <ModOp Type="addNextSibling" GUID="192975">
         <Asset>
             <Template>RewardPool</Template>
             <Values>
                 <Standard>
-                    <GUID>2001228138</GUID>
-                    <Name>SBR Visiting Specialists Legendary</Name>
+                    <GUID>2001229874</GUID>
+                    <Name>Enclave Visiting Specialists (Legendary)</Name>
                 </Standard>
                 <RewardPool>
                     <ItemsPool>
@@ -279,24 +279,24 @@
         </Asset>
     </ModOp>
 
-    <!-- SBR Specialists Visits 6 (2001228139), copy of 190130 -->
+    <!-- Enclave Tourist Level 01 (Fair) (2001229875), copy of 190130 -->
     <ModOp Type="addNextSibling" GUID="190130">
         <Asset>
             <Template>RewardPool</Template>
             <Values>
                 <Standard>
-                    <GUID>2001228139</GUID>
-                    <Name>SBR Specialists Visits 6</Name>
+                    <GUID>2001229875</GUID>
+                    <Name>Enclave Tourist Level 01 (Fair)</Name>
                     <IconFilename>data/ui/2kimages/main/3dicons/specialists/systemic/icon_worker_417.png</IconFilename>
                 </Standard>
                 <RewardPool>
                     <ItemsPool>
                         <Item>
-                            <ItemLink>2001228134</ItemLink>
+                            <ItemLink>2001229870</ItemLink>
                             <Weight>70</Weight>
                         </Item>
                         <Item>
-                            <ItemLink>2001228135</ItemLink>
+                            <ItemLink>2001229871</ItemLink>
                             <Weight>30</Weight>
                         </Item>
                     </ItemsPool>
@@ -307,24 +307,24 @@
         </Asset>
     </ModOp>
 
-    <!-- SBR Specialists Visits 7 (2001228140), copy of 193374 -->
+    <!-- Enclave Tourist Level 02 (Quaint) (2001229876), copy of 193374 -->
     <ModOp Type="addNextSibling" GUID="193374">
         <Asset>
             <Template>RewardPool</Template>
             <Values>
                 <Standard>
-                    <GUID>2001228140</GUID>
-                    <Name>SBR Specialists Visits 7</Name>
+                    <GUID>2001229876</GUID>
+                    <Name>Enclave Tourist Level 02 (Quaint)</Name>
                     <IconFilename>data/ui/2kimages/main/3dicons/specialists/systemic/icon_worker_417.png</IconFilename>
                 </Standard>
                 <RewardPool>
                     <ItemsPool>
                         <Item>
-                            <ItemLink>2001228134</ItemLink>
+                            <ItemLink>2001229870</ItemLink>
                             <Weight>55</Weight>
                         </Item>
                         <Item>
-                            <ItemLink>2001228135</ItemLink>
+                            <ItemLink>2001229871</ItemLink>
                             <Weight>45</Weight>
                         </Item>
                     </ItemsPool>
@@ -335,24 +335,24 @@
         </Asset>
     </ModOp>
 
-    <!-- SBR Specialists Visits 8 (2001228141), copy of 193375 -->
+    <!-- Enclave Tourist Level 03 (Curious) (2001229877), copy of 193375 -->
     <ModOp Type="addNextSibling" GUID="193375">
         <Asset>
             <Template>RewardPool</Template>
             <Values>
                 <Standard>
-                    <GUID>2001228141</GUID>
-                    <Name>SBR Specialists Visits 8</Name>
+                    <GUID>2001229877</GUID>
+                    <Name>Enclave Tourist Level 03 (Curious)</Name>
                     <IconFilename>data/ui/2kimages/main/3dicons/specialists/systemic/icon_worker_417.png</IconFilename>
                 </Standard>
                 <RewardPool>
                     <ItemsPool>
                         <Item>
-                            <ItemLink>2001228134</ItemLink>
+                            <ItemLink>2001229870</ItemLink>
                             <Weight>40</Weight>
                         </Item>
                         <Item>
-                            <ItemLink>2001228135</ItemLink>
+                            <ItemLink>2001229871</ItemLink>
                             <Weight>60</Weight>
                         </Item>
                     </ItemsPool>
@@ -363,28 +363,28 @@
         </Asset>
     </ModOp>
 
-    <!-- SBR Specialists Visits 9 RARE (2001228142), copy of 190131 -->
+    <!-- Enclave Tourist Level 04 (Pleasant) (2001229878), copy of 190131 -->
     <ModOp Type="addNextSibling" GUID="190131">
         <Asset>
             <Template>RewardPool</Template>
             <Values>
                 <Standard>
-                    <GUID>2001228142</GUID>
-                    <Name>SBR Specialists Visits 9 RARE</Name>
+                    <GUID>2001229878</GUID>
+                    <Name>Enclave Tourist Level 04 (Pleasant)</Name>
                     <IconFilename>data/ui/2kimages/main/3dicons/specialists/systemic/icon_sommelier_201.png</IconFilename>
                 </Standard>
                 <RewardPool>
                     <ItemsPool>
                         <Item>
-                            <ItemLink>2001228134</ItemLink>
+                            <ItemLink>2001229870</ItemLink>
                             <Weight>35</Weight>
                         </Item>
                         <Item>
-                            <ItemLink>2001228135</ItemLink>
+                            <ItemLink>2001229871</ItemLink>
                             <Weight>55</Weight>
                         </Item>
                         <Item>
-                            <ItemLink>2001228136</ItemLink>
+                            <ItemLink>2001229872</ItemLink>
                             <Weight>10</Weight>
                         </Item>
                     </ItemsPool>
@@ -395,28 +395,28 @@
         </Asset>
     </ModOp>
 
-    <!-- SBR Specialists Visits 10 (2001228143), copy of 193376 -->
+    <!-- Enclave Tourist Level 05 (Appealing) (2001229879), copy of 193376 -->
     <ModOp Type="addNextSibling" GUID="193376">
         <Asset>
             <Template>RewardPool</Template>
             <Values>
                 <Standard>
-                    <GUID>2001228143</GUID>
-                    <Name>SBR Specialists Visits 10</Name>
+                    <GUID>2001229879</GUID>
+                    <Name>Enclave Tourist Level 05 (Appealing)</Name>
                     <IconFilename>data/ui/2kimages/main/3dicons/specialists/systemic/icon_sommelier_201.png</IconFilename>
                 </Standard>
                 <RewardPool>
                     <ItemsPool>
                         <Item>
-                            <ItemLink>2001228134</ItemLink>
+                            <ItemLink>2001229870</ItemLink>
                             <Weight>30</Weight>
                         </Item>
                         <Item>
-                            <ItemLink>2001228135</ItemLink>
+                            <ItemLink>2001229871</ItemLink>
                             <Weight>50</Weight>
                         </Item>
                         <Item>
-                            <ItemLink>2001228136</ItemLink>
+                            <ItemLink>2001229872</ItemLink>
                             <Weight>20</Weight>
                         </Item>
                     </ItemsPool>
@@ -427,32 +427,32 @@
         </Asset>
     </ModOp>
 
-    <!-- SBR Specialists Visits 11 EPIC (2001228144), copy of 190132 -->
+    <!-- Enclave Tourist Level 06 (Picturesque) (2001229880), copy of 190132 -->
     <ModOp Type="addNextSibling" GUID="190132">
         <Asset>
             <Template>RewardPool</Template>
             <Values>
                 <Standard>
-                    <GUID>2001228144</GUID>
-                    <Name>SBR Specialists Visits 11 EPIC</Name>
+                    <GUID>2001229880</GUID>
+                    <Name>Enclave Tourist Level 06 (Picturesque)</Name>
                     <IconFilename>data/ui/2kimages/main/3dicons/specialists/systemic/icon_welldress_806.png</IconFilename>
                 </Standard>
                 <RewardPool>
                     <ItemsPool>
                         <Item>
-                            <ItemLink>2001228134</ItemLink>
+                            <ItemLink>2001229870</ItemLink>
                             <Weight>20</Weight>
                         </Item>
                         <Item>
-                            <ItemLink>2001228135</ItemLink>
+                            <ItemLink>2001229871</ItemLink>
                             <Weight>40</Weight>
                         </Item>
                         <Item>
-                            <ItemLink>2001228136</ItemLink>
+                            <ItemLink>2001229872</ItemLink>
                             <Weight>30</Weight>
                         </Item>
                         <Item>
-                            <ItemLink>2001228137</ItemLink>
+                            <ItemLink>2001229873</ItemLink>
                             <Weight>10</Weight>
                         </Item>
                     </ItemsPool>
@@ -463,32 +463,32 @@
         </Asset>
     </ModOp>
 
-    <!-- SBR Specialists Visits 12 (2001228145), copy of 193377 -->
+    <!-- Enclave Tourist Level 07 (Attractive) (2001229881), copy of 193377 -->
     <ModOp Type="addNextSibling" GUID="193377">
         <Asset>
             <Template>RewardPool</Template>
             <Values>
                 <Standard>
-                    <GUID>2001228145</GUID>
-                    <Name>SBR Specialists Visits 12</Name>
+                    <GUID>2001229881</GUID>
+                    <Name>Enclave Tourist Level 07 (Attractive)</Name>
                     <IconFilename>data/ui/2kimages/main/3dicons/specialists/systemic/icon_welldress_806.png</IconFilename>
                 </Standard>
                 <RewardPool>
                     <ItemsPool>
                         <Item>
-                            <ItemLink>2001228134</ItemLink>
+                            <ItemLink>2001229870</ItemLink>
                             <Weight>10</Weight>
                         </Item>
                         <Item>
-                            <ItemLink>2001228135</ItemLink>
+                            <ItemLink>2001229871</ItemLink>
                             <Weight>30</Weight>
                         </Item>
                         <Item>
-                            <ItemLink>2001228136</ItemLink>
+                            <ItemLink>2001229872</ItemLink>
                             <Weight>40</Weight>
                         </Item>
                         <Item>
-                            <ItemLink>2001228137</ItemLink>
+                            <ItemLink>2001229873</ItemLink>
                             <Weight>20</Weight>
                         </Item>
                     </ItemsPool>
@@ -499,36 +499,36 @@
         </Asset>
     </ModOp>
 
-    <!-- SBR Specialists Visits 13 LEG (2001228146), copy of 190133 -->
+    <!-- Enclave Tourist Level 08 (Beguiling) (2001229882), copy of 190133 -->
     <ModOp Type="addNextSibling" GUID="190133">
         <Asset>
             <Template>RewardPool</Template>
             <Values>
                 <Standard>
-                    <GUID>2001228146</GUID>
-                    <Name>SBR Specialists Visits 13 LEG</Name>
+                    <GUID>2001229882</GUID>
+                    <Name>Enclave Tourist Level 08 (Beguiling)</Name>
                     <IconFilename>data/ui/2kimages/main/3dicons/specialists/systemic/icon_normaldress_810.png</IconFilename>
                 </Standard>
                 <RewardPool>
                     <ItemsPool>
                         <Item>
-                            <ItemLink>2001228134</ItemLink>
+                            <ItemLink>2001229870</ItemLink>
                             <Weight>0</Weight>
                         </Item>
                         <Item>
-                            <ItemLink>2001228135</ItemLink>
+                            <ItemLink>2001229871</ItemLink>
                             <Weight>15</Weight>
                         </Item>
                         <Item>
-                            <ItemLink>2001228136</ItemLink>
+                            <ItemLink>2001229872</ItemLink>
                             <Weight>45</Weight>
                         </Item>
                         <Item>
-                            <ItemLink>2001228137</ItemLink>
+                            <ItemLink>2001229873</ItemLink>
                             <Weight>30</Weight>
                         </Item>
                         <Item>
-                            <ItemLink>2001228138</ItemLink>
+                            <ItemLink>2001229874</ItemLink>
                             <Weight>10</Weight>
                         </Item>
                     </ItemsPool>
@@ -539,36 +539,36 @@
         </Asset>
     </ModOp>
 
-    <!-- SBR Specialists Visits 14 (2001228147), copy of 190409 -->
+    <!-- Enclave Tourist Level 09 (Enticing) (2001229883), copy of 190409 -->
     <ModOp Type="addNextSibling" GUID="190409">
         <Asset>
             <Template>RewardPool</Template>
             <Values>
                 <Standard>
-                    <GUID>2001228147</GUID>
-                    <Name>SBR Specialists Visits 14</Name>
+                    <GUID>2001229883</GUID>
+                    <Name>Enclave Tourist Level 09 (Enticing)</Name>
                     <IconFilename>data/ui/2kimages/main/3dicons/specialists/systemic/icon_well_dressed_109.png</IconFilename>
                 </Standard>
                 <RewardPool>
                     <ItemsPool>
                         <Item>
-                            <ItemLink>2001228134</ItemLink>
+                            <ItemLink>2001229870</ItemLink>
                             <Weight>0</Weight>
                         </Item>
                         <Item>
-                            <ItemLink>2001228135</ItemLink>
+                            <ItemLink>2001229871</ItemLink>
                             <Weight>0</Weight>
                         </Item>
                         <Item>
-                            <ItemLink>2001228136</ItemLink>
+                            <ItemLink>2001229872</ItemLink>
                             <Weight>45</Weight>
                         </Item>
                         <Item>
-                            <ItemLink>2001228137</ItemLink>
+                            <ItemLink>2001229873</ItemLink>
                             <Weight>35</Weight>
                         </Item>
                         <Item>
-                            <ItemLink>2001228138</ItemLink>
+                            <ItemLink>2001229874</ItemLink>
                             <Weight>20</Weight>
                         </Item>
                     </ItemsPool>
@@ -579,36 +579,36 @@
         </Asset>
     </ModOp>
 
-    <!-- SBR Specialists Visits 15 (2001228148), copy of 193373 -->
+    <!-- Enclave Tourist Level 10 (Delightful) (2001229884), copy of 193373 -->
     <ModOp Type="addNextSibling" GUID="193373">
         <Asset>
             <Template>RewardPool</Template>
             <Values>
                 <Standard>
-                    <GUID>2001228148</GUID>
-                    <Name>SBR Specialists Visits 15</Name>
+                    <GUID>2001229884</GUID>
+                    <Name>Enclave Tourist Level 10 (Delightful)</Name>
                     <IconFilename>data/ui/2kimages/main/3dicons/specialists/systemic/icon_well_dressed_109.png</IconFilename>
                 </Standard>
                 <RewardPool>
                     <ItemsPool>
                         <Item>
-                            <ItemLink>2001228134</ItemLink>
+                            <ItemLink>2001229870</ItemLink>
                             <Weight>0</Weight>
                         </Item>
                         <Item>
-                            <ItemLink>2001228135</ItemLink>
+                            <ItemLink>2001229871</ItemLink>
                             <Weight>0</Weight>
                         </Item>
                         <Item>
-                            <ItemLink>2001228136</ItemLink>
+                            <ItemLink>2001229872</ItemLink>
                             <Weight>35</Weight>
                         </Item>
                         <Item>
-                            <ItemLink>2001228137</ItemLink>
+                            <ItemLink>2001229873</ItemLink>
                             <Weight>40</Weight>
                         </Item>
                         <Item>
-                            <ItemLink>2001228138</ItemLink>
+                            <ItemLink>2001229874</ItemLink>
                             <Weight>25</Weight>
                         </Item>
                     </ItemsPool>
@@ -619,36 +619,36 @@
         </Asset>
     </ModOp>
 
-    <!-- SBR Specialists Visits 16 (2001228149), copy of 193379 -->
+    <!-- Enclave Tourist Level 11 (Beautiful) (2001229885), copy of 193379 -->
     <ModOp Type="addNextSibling" GUID="193379">
         <Asset>
             <Template>RewardPool</Template>
             <Values>
                 <Standard>
-                    <GUID>2001228149</GUID>
-                    <Name>SBR Specialists Visits 16</Name>
+                    <GUID>2001229885</GUID>
+                    <Name>Enclave Tourist Level 11 (Beautiful)</Name>
                     <IconFilename>data/ui/2kimages/main/3dicons/specialists/systemic/icon_well_dressed_109.png</IconFilename>
                 </Standard>
                 <RewardPool>
                     <ItemsPool>
                         <Item>
-                            <ItemLink>2001228134</ItemLink>
+                            <ItemLink>2001229870</ItemLink>
                             <Weight>0</Weight>
                         </Item>
                         <Item>
-                            <ItemLink>2001228135</ItemLink>
+                            <ItemLink>2001229871</ItemLink>
                             <Weight>0</Weight>
                         </Item>
                         <Item>
-                            <ItemLink>2001228136</ItemLink>
+                            <ItemLink>2001229872</ItemLink>
                             <Weight>25</Weight>
                         </Item>
                         <Item>
-                            <ItemLink>2001228137</ItemLink>
+                            <ItemLink>2001229873</ItemLink>
                             <Weight>45</Weight>
                         </Item>
                         <Item>
-                            <ItemLink>2001228138</ItemLink>
+                            <ItemLink>2001229874</ItemLink>
                             <Weight>30</Weight>
                         </Item>
                     </ItemsPool>
@@ -659,36 +659,36 @@
         </Asset>
     </ModOp>
 
-    <!-- SBR Specialists Visits 17 (2001228150), copy of 193380 -->
+    <!-- Enclave Tourist Level 12 (Glamorous) (2001229886), copy of 193380 -->
     <ModOp Type="addNextSibling" GUID="193380">
         <Asset>
             <Template>RewardPool</Template>
             <Values>
                 <Standard>
-                    <GUID>2001228150</GUID>
-                    <Name>SBR Specialists Visits 17</Name>
+                    <GUID>2001229886</GUID>
+                    <Name>Enclave Tourist Level 12 (Glamorous)</Name>
                     <IconFilename>data/ui/2kimages/main/3dicons/specialists/systemic/icon_well_dressed_109.png</IconFilename>
                 </Standard>
                 <RewardPool>
                     <ItemsPool>
                         <Item>
-                            <ItemLink>2001228134</ItemLink>
+                            <ItemLink>2001229870</ItemLink>
                             <Weight>0</Weight>
                         </Item>
                         <Item>
-                            <ItemLink>2001228135</ItemLink>
+                            <ItemLink>2001229871</ItemLink>
                             <Weight>0</Weight>
                         </Item>
                         <Item>
-                            <ItemLink>2001228136</ItemLink>
+                            <ItemLink>2001229872</ItemLink>
                             <Weight>15</Weight>
                         </Item>
                         <Item>
-                            <ItemLink>2001228137</ItemLink>
+                            <ItemLink>2001229873</ItemLink>
                             <Weight>50</Weight>
                         </Item>
                         <Item>
-                            <ItemLink>2001228138</ItemLink>
+                            <ItemLink>2001229874</ItemLink>
                             <Weight>35</Weight>
                         </Item>
                     </ItemsPool>
@@ -699,36 +699,36 @@
         </Asset>
     </ModOp>
 
-    <!-- SBR Specialists Visits 18 (2001228151), copy of 193381 -->
+    <!-- Enclave Tourist Level 13 (Impeccable) (2001229887), copy of 193381 -->
     <ModOp Type="addNextSibling" GUID="193381">
         <Asset>
             <Template>RewardPool</Template>
             <Values>
                 <Standard>
-                    <GUID>2001228151</GUID>
-                    <Name>SBR Specialists Visits 18</Name>
+                    <GUID>2001229887</GUID>
+                    <Name>Enclave Tourist Level 13 (Impeccable)</Name>
                     <IconFilename>data/ui/2kimages/main/3dicons/specialists/systemic/icon_well_dressed_109.png</IconFilename>
                 </Standard>
                 <RewardPool>
                     <ItemsPool>
                         <Item>
-                            <ItemLink>2001228134</ItemLink>
+                            <ItemLink>2001229870</ItemLink>
                             <Weight>0</Weight>
                         </Item>
                         <Item>
-                            <ItemLink>2001228135</ItemLink>
+                            <ItemLink>2001229871</ItemLink>
                             <Weight>0</Weight>
                         </Item>
                         <Item>
-                            <ItemLink>2001228136</ItemLink>
+                            <ItemLink>2001229872</ItemLink>
                             <Weight>5</Weight>
                         </Item>
                         <Item>
-                            <ItemLink>2001228137</ItemLink>
+                            <ItemLink>2001229873</ItemLink>
                             <Weight>55</Weight>
                         </Item>
                         <Item>
-                            <ItemLink>2001228138</ItemLink>
+                            <ItemLink>2001229874</ItemLink>
                             <Weight>40</Weight>
                         </Item>
                     </ItemsPool>
@@ -739,36 +739,36 @@
         </Asset>
     </ModOp>
 
-    <!-- SBR Specialists Visits 19 (2001228152), copy of 193382 -->
+    <!-- Enclave Tourist Level 14 (Grand) (2001229888), copy of 193382 -->
     <ModOp Type="addNextSibling" GUID="193382">
         <Asset>
             <Template>RewardPool</Template>
             <Values>
                 <Standard>
-                    <GUID>2001228152</GUID>
-                    <Name>SBR Specialists Visits 19</Name>
+                    <GUID>2001229888</GUID>
+                    <Name>Enclave Tourist Level 14 (Grand)</Name>
                     <IconFilename>data/ui/2kimages/main/3dicons/specialists/systemic/icon_well_dressed_109.png</IconFilename>
                 </Standard>
                 <RewardPool>
                     <ItemsPool>
                         <Item>
-                            <ItemLink>2001228134</ItemLink>
+                            <ItemLink>2001229870</ItemLink>
                             <Weight>0</Weight>
                         </Item>
                         <Item>
-                            <ItemLink>2001228135</ItemLink>
+                            <ItemLink>2001229871</ItemLink>
                             <Weight>0</Weight>
                         </Item>
                         <Item>
-                            <ItemLink>2001228136</ItemLink>
+                            <ItemLink>2001229872</ItemLink>
                             <Weight>0</Weight>
                         </Item>
                         <Item>
-                            <ItemLink>2001228137</ItemLink>
+                            <ItemLink>2001229873</ItemLink>
                             <Weight>55</Weight>
                         </Item>
                         <Item>
-                            <ItemLink>2001228138</ItemLink>
+                            <ItemLink>2001229874</ItemLink>
                             <Weight>45</Weight>
                         </Item>
                     </ItemsPool>
@@ -779,36 +779,36 @@
         </Asset>
     </ModOp>
 
-    <!-- SBR Specialists Visits 20 (2001228153), copy of 193383 -->
+    <!-- Enclave Tourist Level 15 (Superior) (2001229889), copy of 193383 -->
     <ModOp Type="addNextSibling" GUID="193383">
         <Asset>
             <Template>RewardPool</Template>
             <Values>
                 <Standard>
-                    <GUID>2001228153</GUID>
-                    <Name>SBR Specialists Visits 20</Name>
+                    <GUID>2001229889</GUID>
+                    <Name>Enclave Tourist Level 15 (Superior)</Name>
                     <IconFilename>data/ui/2kimages/main/3dicons/specialists/systemic/icon_well_dressed_109.png</IconFilename>
                 </Standard>
                 <RewardPool>
                     <ItemsPool>
                         <Item>
-                            <ItemLink>2001228134</ItemLink>
+                            <ItemLink>2001229870</ItemLink>
                             <Weight>0</Weight>
                         </Item>
                         <Item>
-                            <ItemLink>2001228135</ItemLink>
+                            <ItemLink>2001229871</ItemLink>
                             <Weight>0</Weight>
                         </Item>
                         <Item>
-                            <ItemLink>2001228136</ItemLink>
+                            <ItemLink>2001229872</ItemLink>
                             <Weight>0</Weight>
                         </Item>
                         <Item>
-                            <ItemLink>2001228137</ItemLink>
+                            <ItemLink>2001229873</ItemLink>
                             <Weight>50</Weight>
                         </Item>
                         <Item>
-                            <ItemLink>2001228138</ItemLink>
+                            <ItemLink>2001229874</ItemLink>
                             <Weight>50</Weight>
                         </Item>
                     </ItemsPool>
@@ -819,36 +819,36 @@
         </Asset>
     </ModOp>
 
-    <!-- SBR Specialists Visits 21 (2001228154), copy of 193384 -->
+    <!-- Enclave Tourist Level 16 (Exquisite) (2001229890), copy of 193384 -->
     <ModOp Type="addNextSibling" GUID="193384">
         <Asset>
             <Template>RewardPool</Template>
             <Values>
                 <Standard>
-                    <GUID>2001228154</GUID>
-                    <Name>SBR Specialists Visits 21</Name>
+                    <GUID>2001229890</GUID>
+                    <Name>Enclave Tourist Level 16 (Exquisite)</Name>
                     <IconFilename>data/ui/2kimages/main/3dicons/specialists/systemic/icon_well_dressed_109.png</IconFilename>
                 </Standard>
                 <RewardPool>
                     <ItemsPool>
                         <Item>
-                            <ItemLink>2001228134</ItemLink>
+                            <ItemLink>2001229870</ItemLink>
                             <Weight>0</Weight>
                         </Item>
                         <Item>
-                            <ItemLink>2001228135</ItemLink>
+                            <ItemLink>2001229871</ItemLink>
                             <Weight>0</Weight>
                         </Item>
                         <Item>
-                            <ItemLink>2001228136</ItemLink>
+                            <ItemLink>2001229872</ItemLink>
                             <Weight>0</Weight>
                         </Item>
                         <Item>
-                            <ItemLink>2001228137</ItemLink>
+                            <ItemLink>2001229873</ItemLink>
                             <Weight>45</Weight>
                         </Item>
                         <Item>
-                            <ItemLink>2001228138</ItemLink>
+                            <ItemLink>2001229874</ItemLink>
                             <Weight>55</Weight>
                         </Item>
                     </ItemsPool>

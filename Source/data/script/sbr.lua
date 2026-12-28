@@ -1,5 +1,5 @@
--- Session Based Regions 1.0.3 (Mod1) core. Runs on trigger "Run Session Based
--- Regions" (Session Based Regions 2001229992) every 500 ms, beside scanner.lua.
+-- Session Based Regions 1.0.3 (Mod1) core. Runs on trigger "Run Enclaves"
+-- (2001229997) every 500 ms, beside scanner.lua.
 --
 -- One job: when the active session is a registered Enclave, show that
 -- Enclave's earned items and lock the items of the OTHER Enclaves. Earned

@@ -1,112 +1,112 @@
 <ModOps>
     <ModOp Type="add" Path="/TextExport/Texts">
         <Text>
-            <GUID>2001229998</GUID>
-            <Text>Session Based Regions</Text>
-        </Text>
-        <Text>
-            <GUID>2001229999</GUID>
-            <Text>Shared session-based region menu gate. Locks each registered session's construction menu while the player is inside another session, and restores progression everywhere else.</Text>
-        </Text>
-        <Text>
-            <GUID>2001229950</GUID>
+            <GUID>2001229800</GUID>
             <Text>ネットワーク</Text>
         </Text>
         <Text>
-            <GUID>2001229951</GUID>
-            <Text>ネットワーク</Text>
+            <GUID>2001229801</GUID>
+            <Text>砂利道</Text>
         </Text>
         <Text>
-            <GUID>2001229952</GUID>
-            <Text>ネットワーク</Text>
+            <GUID>2001229802</GUID>
+            <Text>舗装道</Text>
         </Text>
         <Text>
-            <GUID>2001229953</GUID>
-            <Text>ネットワーク</Text>
+            <GUID>2001229803</GUID>
+            <Text>波止場</Text>
         </Text>
         <Text>
-            <GUID>2001228000</GUID>
-            <Text>ネットワーク</Text>
+            <GUID>2001229804</GUID>
+            <Text>波止場の道</Text>
         </Text>
         <Text>
-            <GUID>2001228001</GUID>
-            <Text>Ornaments</Text>
+            <GUID>2001229805</GUID>
+            <Text>線路</Text>
         </Text>
         <Text>
-            <GUID>2001228002</GUID>
-            <Text>SBR Dirt Road</Text>
+            <GUID>2001229806</GUID>
+            <Text>水路</Text>
         </Text>
         <Text>
-            <GUID>2001228003</GUID>
-            <Text>SBR Brick Road</Text>
+            <GUID>2001229807</GUID>
+            <Text>雪の道</Text>
         </Text>
         <Text>
-            <GUID>2001228004</GUID>
-            <Text>SBR Quay</Text>
+            <GUID>2001229808</GUID>
+            <Text>雪の波止場の道</Text>
         </Text>
         <Text>
-            <GUID>2001228007</GUID>
-            <Text>SBR Rails</Text>
+            <GUID>2001229809</GUID>
+            <Text>砂漠の道</Text>
         </Text>
         <Text>
-            <GUID>2001228011</GUID>
-            <Text>SBR Canal</Text>
+            <GUID>2001229810</GUID>
+            <Text>砂漠の舗装道</Text>
         </Text>
         <Text>
-            <GUID>2001228066</GUID>
-            <Text>Old World Parks</Text>
+            <GUID>2001229811</GUID>
+            <Text>砂漠の波止場</Text>
         </Text>
         <Text>
-            <GUID>2001228067</GUID>
-            <Text>New World and Enbesa Parks</Text>
+            <GUID>2001229812</GUID>
+            <Text>砂漠の波止場の道</Text>
         </Text>
         <Text>
-            <GUID>2001228068</GUID>
-            <Text>City Themes</Text>
+            <GUID>2001229821</GUID>
+            <Text>旧世界の公園</Text>
         </Text>
         <Text>
-            <GUID>2001228069</GUID>
-            <Text>Trees and Plants</Text>
+            <GUID>2001229822</GUID>
+            <Text>新世界とエンベサの公園</Text>
         </Text>
         <Text>
-            <GUID>2001228070</GUID>
-            <Text>Paths and Promenades</Text>
+            <GUID>2001229823</GUID>
+            <Text>街のテーマ</Text>
         </Text>
         <Text>
-            <GUID>2001228071</GUID>
-            <Text>Fences and Archways</Text>
+            <GUID>2001229824</GUID>
+            <Text>木と植物</Text>
         </Text>
         <Text>
-            <GUID>2001228072</GUID>
-            <Text>Statues and Fountains</Text>
+            <GUID>2001229825</GUID>
+            <Text>小道と遊歩道</Text>
         </Text>
         <Text>
-            <GUID>2001228074</GUID>
-            <Text>City Decorations</Text>
+            <GUID>2001229826</GUID>
+            <Text>フェンスとアーチ道</Text>
         </Text>
         <Text>
-            <GUID>2001228075</GUID>
-            <Text>Benches and Lamps</Text>
+            <GUID>2001229827</GUID>
+            <Text>彫像と噴水</Text>
         </Text>
         <Text>
-            <GUID>2001228076</GUID>
-            <Text>Banners and Billboards</Text>
+            <GUID>2001229829</GUID>
+            <Text>街の装飾</Text>
         </Text>
         <Text>
-            <GUID>2001228078</GUID>
-            <Text>Entertainment and Beach</Text>
+            <GUID>2001229830</GUID>
+            <Text>ベンチと街灯</Text>
         </Text>
         <Text>
-            <GUID>2001228079</GUID>
-            <Text>Industry and Railway</Text>
+            <GUID>2001229831</GUID>
+            <Text>旗と掲示板</Text>
         </Text>
         <Text>
-            <GUID>2001228080</GUID>
-            <Text>Harbour and Docklands</Text>
+            <GUID>2001229833</GUID>
+            <Text>娯楽とビーチ</Text>
         </Text>
         <Text>
-            <GUID>2001228081</GUID>
-            <Text>Rewards and Special</Text>
+            <GUID>2001229834</GUID>
+            <Text>工業と鉄道</Text>
+        </Text>
+        <Text>
+            <GUID>2001229835</GUID>
+            <Text>港と港湾地区</Text>
+        </Text>
+        <Text>
+            <GUID>2001229836</GUID>
+            <Text>報酬と特殊</Text>
         </Text>
     </ModOp>
 </ModOps>

@@ -1,24 +1,16 @@
 <ModOps>
-    <!-- SBR 1.0.3 shared Network assets for region slot Mod1 (Mod1 trial).
-         Brief 18 (2026-12-24): only the six shared streets remain, Old World look,
-         one internal ID each (103-108): Dirt Road 2001228002 (103), Paved Road
-         2001228003 (104), Quay 2001228004 (105), Rails 2001228007 (106), Canal
-         2001228011 (107), Snow Street 2001228115 (108). All other street copies
-         (own quay bases, own crossings, New World / Enbesa / Arctic sets) were
-         removed; their XML is archived in _archive/2026-12-24-six-streets/ and
-         their GUIDs are never reused.
-         Brief 19 (2026-12-24): added the quay street SBR Quay Street (2001228119,
-         internal ID 109), a full copy of Quay Street Moderate (601443), the water
-         version of the roads. It is never in a tab, the quick bar or an Enclave
-         file; it is reached only by a road laid on water (Region CoastGUIDReplacements).
-         Brief 20 (2026-12-25): added the last five shared streets, IDs 110-114:
-         SBR Enbesa Dirt Road (2001228120, 110), SBR Enbesa Brick Road
-         (2001228121, 111), SBR Enbesa Quay (2001228122, 112), SBR Enbesa Quay
-         Street (2001228123, 113) and SBR Arctic Quay Street (2001228124, 114).
-         The three Enbesa buildables are in the Network tab; the two Enbesa/Arctic
-         quay streets are never in a tab, the quick bar or an Enclave file. They
-         are reached only by a road laid on water of their own set. Twelve SBR
-         streets in total, IDs 103-114.
+    <!-- SBR 1.0.3 shared Network assets for region slot Mod1.
+         Twelve SBR streets in total, IDs 103-114, one internal ID each:
+         Enclave Dirt Road 2001229801 (103), Enclave Paved Street 2001229802 (104),
+         Enclave Quay 2001229803 (105), Enclave Quay Street 2001229804 (109),
+         Enclave Railway 2001229805 (106), Enclave Canal 2001229806 (107),
+         Enclave Snow Road 2001229807 (108), Enclave Snow Quay Street 2001229808 (114),
+         Enclave Desert Road 2001229809 (110), Enclave Desert Paved Street
+         2001229810 (111), Enclave Desert Quay 2001229811 (112) and Enclave Desert
+         Quay Street 2001229812 (113).
+         The three Enclave buildable streets are in the Enclave Networks tab; the
+         other quay streets are never in a tab, the quick bar or an Enclave file. They
+         are reached only by a road laid on water of their own set.
          Source vanilla asset is the addNextSibling anchor and the block copied
          verbatim: 1000178, 1010035, 1010567, 1010136, 112842, 112113, 601443,
          114523, 119029, 117729.
@@ -32,14 +24,14 @@
          rail street may be valid in a region. Forbidden crossing assets 451, 452,
          510, 511 and 273697-273699 are NOT tagged. -->
 
-    <!-- 103: SBR Dirt Road (2001228002), clone of Dirt Road (1000178) -->
+    <!-- 103: Enclave Dirt Road (2001229801), clone of Dirt Road (1000178) -->
     <ModOp Type="addNextSibling" GUID="1000178">
         <Asset>
             <Template>Street</Template>
             <Values>
                 <Standard>
-                    <GUID>2001228002</GUID>
-                    <Name>SBR Dirt Road</Name>
+                    <GUID>2001229801</GUID>
+                    <Name>Enclave Dirt Road</Name>
                     <IconFilename>data/ui/2kimages/main/3dicons/icon_street01.png</IconFilename>
                     <ID>SBR_DirtRoad</ID>
                     <InfoDescription>12750</InfoDescription>
@@ -85,7 +77,7 @@
                         <AdaptGroups>Street;StreetLowQuality</AdaptGroups>
                         <NeighborsThatMakeUsAdapt>StreetHighQuality;Crossing_Rail_Street;Crossing_Rail_StreetLowQuality;Quay_And_QuayBase_And_HiddenFences;Bridge_StreetLowQuality;QuayStreet;StreetLowQuality</NeighborsThatMakeUsAdapt>
                     </AdaptToNeighbors>
-                    <UpgradeModeTarget>2001228003</UpgradeModeTarget>
+                    <UpgradeModeTarget>2001229802</UpgradeModeTarget>
                 </Street>
                 <Constructable>
                     <DestructionCategory>StreetsAndBridges</DestructionCategory>
@@ -116,7 +108,7 @@
                 <Text>
                     <LocaText>
                         <English>
-                            <Text>SBR Dirt Road</Text>
+                            <Text>Dirt Road</Text>
                             <Status>Exported</Status>
                         </English>
                     </LocaText>
@@ -131,14 +123,14 @@
         </Asset>
     </ModOp>
 
-    <!-- 104: SBR Brick Road (2001228003), clone of Paved Street (1010035) -->
+    <!-- 104: Enclave Paved Street (2001229802), clone of Paved Street (1010035) -->
     <ModOp Type="addNextSibling" GUID="1010035">
         <Asset>
             <Template>Street</Template>
             <Values>
                 <Standard>
-                    <GUID>2001228003</GUID>
-                    <Name>SBR Brick Road</Name>
+                    <GUID>2001229802</GUID>
+                    <Name>Enclave Paved Street</Name>
                     <IconFilename>data/ui/2kimages/main/3dicons/icon_brick_road.png</IconFilename>
                     <ID>SBR_BrickRoad</ID>
                     <InfoDescription>12751</InfoDescription>
@@ -185,7 +177,7 @@
                         <AdaptGroups>Street;StreetHighQuality</AdaptGroups>
                         <NeighborsThatMakeUsAdapt>Crossing_Rail_Street;Crossing_Rail_StreetHighQuality;Quay_And_QuayBase_And_HiddenFences;Bridge_StreetHighQuality;QuayStreet;StreetHighQuality</NeighborsThatMakeUsAdapt>
                     </AdaptToNeighbors>
-                    <DowngradeModeTarget>2001228002</DowngradeModeTarget>
+                    <DowngradeModeTarget>2001229801</DowngradeModeTarget>
                 </Street>
                 <Constructable>
                     <DestructionCategory>StreetsAndBridges</DestructionCategory>
@@ -216,7 +208,7 @@
                 <Text>
                     <LocaText>
                         <English>
-                            <Text>SBR Brick Road</Text>
+                            <Text>Paved Street</Text>
                             <Status>Exported</Status>
                         </English>
                     </LocaText>
@@ -230,14 +222,14 @@
         </Asset>
     </ModOp>
 
-    <!-- 105: SBR Quay (2001228004), clone of Quay (1010567) -->
+    <!-- 105: Enclave Quay (2001229803), clone of Quay (1010567) -->
     <ModOp Type="addNextSibling" GUID="1010567">
         <Asset>
             <Template>Street</Template>
             <Values>
                 <Standard>
-                    <GUID>2001228004</GUID>
-                    <Name>SBR Quay</Name>
+                    <GUID>2001229803</GUID>
+                    <Name>Enclave Quay</Name>
                     <IconFilename>data/ui/2kimages/main/3dicons/icon_quay.png</IconFilename>
                     <ID>SBR_Quay</ID>
                     <InfoDescription>12752</InfoDescription>
@@ -364,7 +356,7 @@
                 <Text>
                     <LocaText>
                         <English>
-                            <Text>SBR Quay</Text>
+                            <Text>Quay</Text>
                             <Status>Exported</Status>
                         </English>
                     </LocaText>
@@ -373,7 +365,7 @@
                 <Building>
                     <BuildingCategoryName>11150</BuildingCategoryName>
                     <Movable>0</Movable>
-                    <PickingAsset>2001228004</PickingAsset>
+                    <PickingAsset>2001229803</PickingAsset>
                     <TerrainType>Water_Including_Coast</TerrainType>
                     <AssociatedRegions>Mod1</AssociatedRegions>
                 </Building>
@@ -382,14 +374,14 @@
         </Asset>
     </ModOp>
 
-    <!-- 109: SBR Quay Street (2001228119), clone of Quay Street Moderate (601443) -->
+    <!-- 109: Enclave Quay Street (2001229804), clone of Quay Street Moderate (601443) -->
     <ModOp Type="addNextSibling" GUID="601443">
         <Asset>
             <Template>Street</Template>
             <Values>
                 <Standard>
-                    <GUID>2001228119</GUID>
-                    <Name>SBR Quay Street</Name>
+                    <GUID>2001229804</GUID>
+                    <Name>Enclave Quay Street</Name>
                     <IconFilename>data/ui/2kimages/main/3dicons/icon_quay.png</IconFilename>
                     <ID>SBR_QuayStreet</ID>
                     <InfoDescription>132480</InfoDescription>
@@ -519,7 +511,7 @@
                 <Text>
                     <LocaText>
                         <English>
-                            <Text>SBR Quay Street</Text>
+                            <Text>Quay Street</Text>
                             <Status>Exported</Status>
                         </English>
                     </LocaText>
@@ -527,7 +519,7 @@
                 </Text>
                 <Building>
                     <BuildingCategoryName>11150</BuildingCategoryName>
-                    <PickingAsset>2001228002</PickingAsset>
+                    <PickingAsset>2001229801</PickingAsset>
                     <TerrainType>Water_Including_Coast</TerrainType>
                     <AssociatedRegions>Mod1</AssociatedRegions>
                 </Building>
@@ -536,14 +528,14 @@
         </Asset>
     </ModOp>
 
-    <!-- 110: SBR Enbesa Dirt Road (2001228120), clone of AF | Dirt Street (114523), base Dirt Road (1000178) -->
+    <!-- 110: Enclave Desert Road (2001229809), clone of AF | Dirt Street (114523), base Dirt Road (1000178) -->
     <ModOp Type="addNextSibling" GUID="114523">
         <Asset>
             <Template>Street</Template>
             <Values>
                 <Standard>
-                    <GUID>2001228120</GUID>
-                    <Name>SBR Enbesa Dirt Road</Name>
+                    <GUID>2001229809</GUID>
+                    <Name>Enclave Desert Road</Name>
                     <IconFilename>data/ui/2kimages/main/3dicons/icon_street_africa.png</IconFilename>
                     <ID>SBR_EnbesaDirtRoad</ID>
                     <InfoDescription>12750</InfoDescription>
@@ -589,7 +581,7 @@
                         <AdaptGroups>Street;StreetLowQuality</AdaptGroups>
                         <NeighborsThatMakeUsAdapt>StreetLowQuality;StreetHighQuality;Crossing_Rail_Street;Crossing_Rail_StreetLowQuality;Quay_And_QuayBase_And_HiddenFences;Bridge_StreetLowQuality;QuayStreet</NeighborsThatMakeUsAdapt>
                     </AdaptToNeighbors>
-                    <UpgradeModeTarget>2001228121</UpgradeModeTarget>
+                    <UpgradeModeTarget>2001229810</UpgradeModeTarget>
                 </Street>
                 <Constructable>
                     <DestructionCategory>StreetsAndBridges</DestructionCategory>
@@ -620,7 +612,7 @@
                 <Text>
                     <LocaText>
                         <English>
-                            <Text>SBR Enbesa Dirt Road</Text>
+                            <Text>Desert Road</Text>
                             <Status>Exported</Status>
                         </English>
                     </LocaText>
@@ -635,14 +627,14 @@
         </Asset>
     </ModOp>
 
-    <!-- 111: SBR Enbesa Brick Road (2001228121), clone of AF | Fast Street (119029), base Paved Street (1010035) -->
+    <!-- 111: Enclave Desert Paved Street (2001229810), clone of AF | Fast Street (119029), base Paved Street (1010035) -->
     <ModOp Type="addNextSibling" GUID="119029">
         <Asset>
             <Template>Street</Template>
             <Values>
                 <Standard>
-                    <GUID>2001228121</GUID>
-                    <Name>SBR Enbesa Brick Road</Name>
+                    <GUID>2001229810</GUID>
+                    <Name>Enclave Desert Paved Street</Name>
                     <IconFilename>data/ui/2kimages/main/3dicons/icon_brick_street_africa.png</IconFilename>
                     <ID>SBR_EnbesaBrickRoad</ID>
                     <InfoDescription>12751</InfoDescription>
@@ -690,7 +682,7 @@
                         <AdaptGroups>Street;StreetHighQuality</AdaptGroups>
                         <NeighborsThatMakeUsAdapt>StreetHighQuality;Crossing_Rail_Street;Crossing_Rail_StreetHighQuality;Quay_And_QuayBase_And_HiddenFences;Bridge_StreetHighQuality;QuayStreet</NeighborsThatMakeUsAdapt>
                     </AdaptToNeighbors>
-                    <DowngradeModeTarget>2001228120</DowngradeModeTarget>
+                    <DowngradeModeTarget>2001229809</DowngradeModeTarget>
                 </Street>
                 <Constructable>
                     <DestructionCategory>StreetsAndBridges</DestructionCategory>
@@ -728,7 +720,7 @@
                 <Text>
                     <LocaText>
                         <English>
-                            <Text>SBR Enbesa Brick Road</Text>
+                            <Text>Desert Paved Street</Text>
                             <Status>Exported</Status>
                         </English>
                     </LocaText>
@@ -743,14 +735,14 @@
         </Asset>
     </ModOp>
 
-    <!-- 112: SBR Enbesa Quay (2001228122), clone of Quay System Africa (117729), base Quay System (1010567) -->
+    <!-- 112: Enclave Desert Quay (2001229811), clone of Quay System Africa (117729), base Quay System (1010567) -->
     <ModOp Type="addNextSibling" GUID="117729">
         <Asset>
             <Template>Street</Template>
             <Values>
                 <Standard>
-                    <GUID>2001228122</GUID>
-                    <Name>SBR Enbesa Quay</Name>
+                    <GUID>2001229811</GUID>
+                    <Name>Enclave Desert Quay</Name>
                     <IconFilename>data/ui/2kimages/main/3dicons/icon_quay.png</IconFilename>
                     <ID>SBR_EnbesaQuay</ID>
                     <InfoDescription>12752</InfoDescription>
@@ -877,7 +869,7 @@
                 <Text>
                     <LocaText>
                         <English>
-                            <Text>SBR Enbesa Quay</Text>
+                            <Text>Desert Quay</Text>
                             <Status>Exported</Status>
                         </English>
                     </LocaText>
@@ -886,7 +878,7 @@
                 <Building>
                     <BuildingCategoryName>11150</BuildingCategoryName>
                     <Movable>0</Movable>
-                    <PickingAsset>2001228122</PickingAsset>
+                    <PickingAsset>2001229811</PickingAsset>
                     <TerrainType>Water_Including_Coast</TerrainType>
                     <AssociatedRegions>Mod1</AssociatedRegions>
                 </Building>
@@ -895,14 +887,14 @@
         </Asset>
     </ModOp>
 
-    <!-- 113: SBR Enbesa Quay Street (2001228123), clone of SBR Quay Street (2001228119), base Quay Street Moderate (601443) -->
+    <!-- 113: Enclave Desert Quay Street (2001229812), clone of Enclave Quay Street (2001229804), base Quay Street Moderate (601443) -->
     <ModOp Type="addNextSibling" GUID="601443">
         <Asset>
             <Template>Street</Template>
             <Values>
                 <Standard>
-                    <GUID>2001228123</GUID>
-                    <Name>SBR Enbesa Quay Street</Name>
+                    <GUID>2001229812</GUID>
+                    <Name>Enclave Desert Quay Street</Name>
                     <IconFilename>data/ui/2kimages/main/3dicons/icon_quay.png</IconFilename>
                     <ID>SBR_EnbesaQuayStreet</ID>
                     <InfoDescription>132480</InfoDescription>
@@ -1032,7 +1024,7 @@
                 <Text>
                     <LocaText>
                         <English>
-                            <Text>SBR Enbesa Quay Street</Text>
+                            <Text>Desert Quay Street</Text>
                             <Status>Exported</Status>
                         </English>
                     </LocaText>
@@ -1040,7 +1032,7 @@
                 </Text>
                 <Building>
                     <BuildingCategoryName>11150</BuildingCategoryName>
-                    <PickingAsset>2001228120</PickingAsset>
+                    <PickingAsset>2001229809</PickingAsset>
                     <TerrainType>Water_Including_Coast</TerrainType>
                     <AssociatedRegions>Mod1</AssociatedRegions>
                 </Building>
@@ -1049,14 +1041,14 @@
         </Asset>
     </ModOp>
 
-    <!-- 114: SBR Arctic Quay Street (2001228124), clone of SBR Quay Street (2001228119), base Quay Street Moderate (601443) -->
+    <!-- 114: Enclave Snow Quay Street (2001229808), clone of Enclave Quay Street (2001229804), base Quay Street Moderate (601443) -->
     <ModOp Type="addNextSibling" GUID="601443">
         <Asset>
             <Template>Street</Template>
             <Values>
                 <Standard>
-                    <GUID>2001228124</GUID>
-                    <Name>SBR Arctic Quay Street</Name>
+                    <GUID>2001229808</GUID>
+                    <Name>Enclave Snow Quay Street</Name>
                     <IconFilename>data/ui/2kimages/main/3dicons/icon_quay.png</IconFilename>
                     <ID>SBR_ArcticQuayStreet</ID>
                     <InfoDescription>132480</InfoDescription>
@@ -1186,7 +1178,7 @@
                 <Text>
                     <LocaText>
                         <English>
-                            <Text>SBR Arctic Quay Street</Text>
+                            <Text>Snow Quay Street</Text>
                             <Status>Exported</Status>
                         </English>
                     </LocaText>
@@ -1194,7 +1186,7 @@
                 </Text>
                 <Building>
                     <BuildingCategoryName>11150</BuildingCategoryName>
-                    <PickingAsset>2001228115</PickingAsset>
+                    <PickingAsset>2001229807</PickingAsset>
                     <TerrainType>Water_Including_Coast</TerrainType>
                     <AssociatedRegions>Mod1</AssociatedRegions>
                 </Building>
@@ -1203,14 +1195,14 @@
         </Asset>
     </ModOp>
 
-    <!-- 106: SBR Rails (2001228007), clone of Railway (1010136) -->
+    <!-- 106: Enclave Railway (2001229805), clone of Railway (1010136) -->
     <ModOp Type="addNextSibling" GUID="1010136">
         <Asset>
             <Template>Street</Template>
             <Values>
                 <Standard>
-                    <GUID>2001228007</GUID>
-                    <Name>SBR Rails</Name>
+                    <GUID>2001229805</GUID>
+                    <Name>Enclave Railway</Name>
                     <IconFilename>data/ui/2kimages/main/3dicons/icon_railway.png</IconFilename>
                     <ID>SBR_Rails</ID>
                     <InfoDescription>10947</InfoDescription>
@@ -1290,7 +1282,7 @@
                 <Text>
                     <LocaText>
                         <English>
-                            <Text>SBR Rails</Text>
+                            <Text>Railway</Text>
                             <Status>Exported</Status>
                         </English>
                     </LocaText>
@@ -1298,7 +1290,7 @@
                 </Text>
                 <Building>
                     <BuildingCategoryName>11154</BuildingCategoryName>
-                    <PickingAsset>2001228007</PickingAsset>
+                    <PickingAsset>2001229805</PickingAsset>
                     <AssociatedRegions>Mod1</AssociatedRegions>
                 </Building>
                 <Ornament />
@@ -1307,14 +1299,14 @@
     </ModOp>
 
 
-    <!-- 107: SBR Canal (2001228011), clone of Canal (112842) -->
+    <!-- 107: Enclave Canal (2001229806), clone of Canal (112842) -->
     <ModOp Type="addNextSibling" GUID="112842">
         <Asset>
             <Template>Street</Template>
             <Values>
                 <Standard>
-                    <GUID>2001228011</GUID>
-                    <Name>SBR Canal</Name>
+                    <GUID>2001229806</GUID>
+                    <Name>Enclave Canal</Name>
                     <IconFilename>data/ui/2kimages/main/3dicons/icon_canal.png</IconFilename>
                     <InfoDescription>124829</InfoDescription>
                 </Standard>
@@ -1502,7 +1494,7 @@
                 <Text>
                     <LocaText>
                         <English>
-                            <Text>SBR Canal</Text>
+                            <Text>Canal</Text>
                             <Status>Exported</Status>
                         </English>
                     </LocaText>
@@ -1518,14 +1510,14 @@
     </ModOp>
 
 
-    <!-- 108: SBR Snow Street (2001228115), clone of Snow Street (112113) -->
+    <!-- 108: Enclave Snow Road (2001229807), clone of Snow Street (112113) -->
     <ModOp Type="addNextSibling" GUID="112113">
         <Asset>
             <Template>Street</Template>
             <Values>
                 <Standard>
-                    <GUID>2001228115</GUID>
-                    <Name>SBR Snow Street</Name>
+                    <GUID>2001229807</GUID>
+                    <Name>Enclave Snow Road</Name>
                     <IconFilename>data/ui/2kimages/main/3dicons/icon_snow_street.png</IconFilename>
                     <InfoDescription>12750</InfoDescription>
                 </Standard>
@@ -1600,7 +1592,7 @@
                 <Text>
                     <LocaText>
                         <English>
-                            <Text>SBR Snow Street</Text>
+                            <Text>Snow Road</Text>
                             <Status>Exported</Status>
                         </English>
                     </LocaText>
@@ -1615,7 +1607,7 @@
         </Asset>
     </ModOp>
 
-    <!-- ===== Brief 18: the game's own hidden street parts tagged ;Mod1 =====
+    <!-- ===== The game's own hidden street parts tagged ;Mod1 =====
          Append ;Mod1 to the existing AssociatedRegions value, never replace it,
          so another mod's region tag survives. The condition skips an asset that
          already carries Mod1 (idempotent on reload).
