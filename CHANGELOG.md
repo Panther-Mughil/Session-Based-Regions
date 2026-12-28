@@ -4,7 +4,7 @@ All notable changes to this project are listed here. The format follows [Keep a 
 
 ## [Unreleased]
 
-- The six SBR main goods lists (2001228058 to 2001228063) each hold one entry, its matching vanilla New World list (502067, 502034, 501957, 502053, 502041 and 502047), so goods any mod adds to the vanilla lists also show in every Enclave.
+- The six SBR main goods lists (2001228058 to 2001228063) are SBR's own lists, built region by region: New World, Old World, Arctic and Enbesa entries sit directly in each list, and SBR Construction Materials uses ConstructionMaterials (501957) and Enbesa's ConstructionMaterials_AfricaSort (502168). Other region mods' lists are added only when that region mod is installed. Vanilla and other mods' lists are never edited, and one goods entry is no longer borrowed from a vanilla New World list.
 - Removed and retired: SBR's ten Mod1 specialist target pools 2001228014 to 2001228023 and their joins to the base game's lists; Enclave mods now add their buildings directly to the base game's own specialist lists (`ItemEffectTargetPool`). The numbers are never reused. The old `specialist_lists.include.xml` is archived under `archive/2026-12-28-specialist_groups/`.
 - The seven Mod1 goods menu assets get plain names: SBR Goods Filter, SBR All Goods, SBR Consumer Goods, SBR Construction Materials, SBR Raw Materials, SBR Agricultural Products and SBR Intermediate Products (2001228057 to 2001228063). GUIDs, contents and order unchanged.
 - Layout tidy only: `data/sbr/slot.include.xml` is renamed to `data/sbr/region_settings.include.xml`; `assets.xml` keeps it in the same Include position and every mention is updated. No behaviour change.
@@ -31,7 +31,7 @@ All notable changes to this project are listed here. The format follows [Keep a 
 - The Mod1 build menu, empty for both menu views, with the shared Network tab.
 - The Mod1 ornament menu behind the tree button, with Old World, New World, Enbesa, Arctic, Special, Creative, Park, City and Industry tabs, and every vanilla ornament of every region allowed in Mod1.
 - Twelve shared Mod1 streets owned by SBR: nine buildable (SBR Dirt Road, SBR Brick Road, SBR Quay, SBR Rails, SBR Canal, SBR Snow Street, SBR Enbesa Dirt Road, SBR Enbesa Brick Road, SBR Enbesa Quay) and three quay streets laid by a road on water.
-- A Mod1 goods menu of seven assets: the goods filter 2001228057 and six main lists 2001228058 to 2001228063, each a verbatim copy of its New World original pointing at the vanilla small lists (48 assets become 7; the 41 copied list assets 2001228064 to 2001228104 are removed).
+- A Mod1 goods menu of seven assets: the goods filter 2001228057 and six main lists 2001228058 to 2001228063, SBR's own lists built region by region (48 assets become 7; the 41 copied list assets 2001228064 to 2001228104 are removed).
 - Ten Mod1 specialist target pools joined to the game's own target lists.
 - Four Mod1-only animal sets copied verbatim from the base game: BirdFlock Seagull 2001228125 (from 1000071), FishFlock Small 2001228126 (from 1003272), FishShoal BlueWhale 2001228127 (from 1001789) and FishShoal Orca 2001228128 (from 1003234), tagged `AutoSpawn_Regions` `Mod1`.
 - `AttractivenessConfig` on HappinessBalancing (141576) for Mod1 with `FeatureEnabled` 1 and an empty `CitySizes` list; each Enclave adds its own population rows.

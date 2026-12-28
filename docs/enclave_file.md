@@ -319,7 +319,7 @@ SBR sets `AttractivenessConfig` on HappinessBalancing (141576) for `Mod1` with `
 
 ## Goods lists
 
-SBR's goods menu is seven assets: the filter 2001228057 and six main lists 2001228058 to 2001228063. Each main list holds one entry, its matching vanilla New World list (502067, 502034, 501957, 502053, 502041 and 502047), so every good any mod adds to the vanilla list also shows in every Enclave. An Enclave makes the product lists for its own people and its own goods, then adds its goods to SBR's six main lists.
+SBR's goods menu is seven assets: the filter 2001228057 and six main lists 2001228058 to 2001228063. SBR's lists are its own, built region by region: New World, Old World, Arctic and Enbesa entries sit directly in each list, and other region mods' lists are added only when that region mod is installed. SBR Construction Materials uses the shared Construction Materials list (501957) for the Old World, New World and Arctic, and Enbesa's own (502168). Vanilla and other mods' lists are never edited. An Enclave makes the product lists for its own people and its own goods, then puts its goods at the **top** of SBR's six main lists, as each base-game region shows its own goods first: use `Type="addPrevSibling"` before the first New World entry.
 
 ## A full example
 
@@ -507,7 +507,7 @@ SBR writes one log file, `SBR2_log.txt`, in the game's `logs` folder, or in `Doc
 - [ ] Every `population` item has a trigger with exactly the same count as the file.
 - [ ] Every `flags` row names your own FeatureUnlock flag and its items; no `own_trigger` item is left without a `flags` row unless you accept the warning.
 - [ ] No base-game goods, fertilities or population levels are listed; goods, goods lists, fertilities and population assets stay out of `start`, `population` and `keep_visible`.
-- [ ] Your mod makes the lists for its own people and its own goods, then adds its goods to SBR's six main goods lists (2001228058 to 2001228063).
+- [ ] Your mod makes the lists for its own people and its own goods, then adds its goods to SBR's six main goods lists (2001228058 to 2001228063) at the top, using `Type="addPrevSibling"` before the first New World entry.
 - [ ] If your people need attractiveness, your mod adds `CitySizes` rows to HappinessBalancing (141576) for its own population levels.
 - [ ] If your buildings need fire, riot or illness chance, `IncidentInfectable/IncidentInfectionChanceFactors` is set on your own building assets.
 - [ ] `network` uses only `dirt_road`, `brick_road`, `snow_road`, `quay`, `railway`, `canal`, `enbesa_dirt_road`, `enbesa_brick_road` and `enbesa_quay`.

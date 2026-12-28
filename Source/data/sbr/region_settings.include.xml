@@ -206,7 +206,7 @@
 
     <!-- Row 21: Regions on ObjectmenuKontorScene (25000231).
          SBR Goods Filter (2001228057), SBR's copy of Filter by Good Type -
-         KontorSouthAmerica (502029); its lists include the New World goods. -->
+         KontorSouthAmerica (502029); its lists are built region by region. -->
     <ModOp Type="merge" GUID="25000231" Path="/Values/ObjectmenuKontorScene/Regions">
         <Mod1>
             <ProductFilter>2001228057</ProductFilter>

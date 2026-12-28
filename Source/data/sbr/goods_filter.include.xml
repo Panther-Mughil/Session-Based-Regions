@@ -4,17 +4,16 @@
          2001228064-2001228104 (48 assets) is retired and never reused.
 
          ProductFilter 2001228057 (SBR Goods Filter) is a copy of the vanilla
-         Filter by Good Type - KontorSouthAmerica (502029); its six category lists keep
-         their GUIDs and each holds one entry, its matching vanilla New World list
-         (the vanilla list-inside-a-list form, precedent AllGoodsUnlock_SouthAmericaSort
-         502027), so every good any mod adds to the vanilla list also shows in every
-         Enclave:
-           SBR All Goods            17624 -> 2001228058 -> AllGoodsUnlock_SouthAmericaSort_WithoutOil (502067)
-           SBR Consumer Goods       11511 -> 2001228059 -> AllConsumerGoods_SouthAmericaSort (502034)
-           SBR Construction Materials 11510 -> 2001228060 -> ConstructionMaterials (501957)
-           SBR Raw Materials        11512 -> 2001228061 -> AllRawMaterials_SouthAmericaSort (502053)
-           SBR Agricultural Products 11513 -> 2001228062 -> AllAgricultureGoods_SouthAmericaSort (502041)
-           SBR Intermediate Products 11514 -> 2001228063 -> AllIntermediateGoods_SouthAmericaSort (502047)
+         Filter by Good Type - KontorSouthAmerica (502029); its six category lists are
+         SBR's own lists, built region by region: New World, Old World, Arctic and Enbesa
+         entries sit directly in each list in that order, and other region mods' lists are
+         added only when that region mod is installed. Each SBR list keeps its own GUID:
+           SBR All Goods            17624 -> 2001228058
+           SBR Consumer Goods       11511 -> 2001228059
+           SBR Construction Materials 11510 -> 2001228060
+           SBR Raw Materials        11512 -> 2001228061
+           SBR Agricultural Products 11513 -> 2001228062
+           SBR Intermediate Products 11514 -> 2001228063
          An Enclave makes the lists for its own people and its own goods, then adds the
          goods to these six main lists. Vanilla lists are only read, never edited. -->
 
@@ -60,7 +59,7 @@
         </Asset>
     </ModOp>
 
-    <!-- All goods category: SBR All Goods (2001228058), holds AllGoodsUnlock_SouthAmericaSort_WithoutOil (502067) -->
+    <!-- All goods category: SBR All Goods (2001228058), SBR's own list built region by region -->
     <ModOp Type="addNextSibling" GUID="502067">
         <Asset>
             <Template>ProductList</Template>
@@ -72,14 +71,47 @@
                 </Standard>
                 <ProductList>
                     <List>
-                        <Item><Product>502067</Product></Item>
+                        <!-- New World -->
+                        <!-- JornaleroUnlockGoods (502022) -->
+                        <Item><Product>502022</Product></Item>
+                        <!-- ObreroUnlockGoods (502023) -->
+                        <Item><Product>502023</Product></Item>
+                        <!-- ArtistaUnlockGoods (7397) -->
+                        <Item><Product>7397</Product></Item>
+                        <!-- Old World -->
+                        <!-- FarmerUnlockGoods (502017) -->
+                        <Item><Product>502017</Product></Item>
+                        <!-- WorkerUnlockGoods (502018) -->
+                        <Item><Product>502018</Product></Item>
+                        <!-- ArtisanUnlockGoods (502019) -->
+                        <Item><Product>502019</Product></Item>
+                        <!-- EngineerUnlockGoods_WithoutOil (502066) -->
+                        <Item><Product>502066</Product></Item>
+                        <!-- TouristUnlockGoods (502308) -->
+                        <Item><Product>502308</Product></Item>
+                        <!-- InvestorUnlockGoods (502021) -->
+                        <Item><Product>502021</Product></Item>
+                        <!-- ScholarUnlockGoods (502134) -->
+                        <Item><Product>502134</Product></Item>
+                        <!-- ScrapForInKontorFilter (502175), scrap -->
+                        <Item><Product>502175</Product></Item>
+                        <!-- Arctic -->
+                        <!-- ExplorerUnlockGoods (502024) -->
+                        <Item><Product>502024</Product></Item>
+                        <!-- TechnicianUnlockGoods (502025) -->
+                        <Item><Product>502025</Product></Item>
+                        <!-- Enbesa -->
+                        <!-- ShepherdUnlockGoods (502071) -->
+                        <Item><Product>502071</Product></Item>
+                        <!-- ElderUnlockGoods (502072) -->
+                        <Item><Product>502072</Product></Item>
                     </List>
                 </ProductList>
             </Values>
         </Asset>
     </ModOp>
 
-    <!-- Consumer goods category: SBR Consumer Goods (2001228059), holds AllConsumerGoods_SouthAmericaSort (502034) -->
+    <!-- Consumer goods category: SBR Consumer Goods (2001228059), SBR's own list built region by region -->
     <ModOp Type="addNextSibling" GUID="502034">
         <Asset>
             <Template>ProductList</Template>
@@ -91,14 +123,45 @@
                 </Standard>
                 <ProductList>
                     <List>
-                        <Item><Product>502034</Product></Item>
+                        <!-- New World -->
+                        <!-- JornaleroConsumerGoods (502000) -->
+                        <Item><Product>502000</Product></Item>
+                        <!-- ObreroConsumerGoods (502001) -->
+                        <Item><Product>502001</Product></Item>
+                        <!-- ArtistaConsumerGoods (7398) -->
+                        <Item><Product>7398</Product></Item>
+                        <!-- Old World -->
+                        <!-- FarmerConsumerGoods (501995) -->
+                        <Item><Product>501995</Product></Item>
+                        <!-- WorkerConsumerGoods (501996) -->
+                        <Item><Product>501996</Product></Item>
+                        <!-- ArtisansConsumerGoods (501997) -->
+                        <Item><Product>501997</Product></Item>
+                        <!-- EngineerConsumerGoods (501998) -->
+                        <Item><Product>501998</Product></Item>
+                        <!-- TouristConsumerGoods (502309) -->
+                        <Item><Product>502309</Product></Item>
+                        <!-- InvestorConsumerGoods (501999) -->
+                        <Item><Product>501999</Product></Item>
+                        <!-- ScholarConsumerGoods (502133) -->
+                        <Item><Product>502133</Product></Item>
+                        <!-- Arctic -->
+                        <!-- ExplorerConsumerGoods (502002) -->
+                        <Item><Product>502002</Product></Item>
+                        <!-- TechnicianConsumerGoods (502003) -->
+                        <Item><Product>502003</Product></Item>
+                        <!-- Enbesa -->
+                        <!-- ShepherdConsumerGoods (502073) -->
+                        <Item><Product>502073</Product></Item>
+                        <!-- ElderConsumerGoods (502074) -->
+                        <Item><Product>502074</Product></Item>
                     </List>
                 </ProductList>
             </Values>
         </Asset>
     </ModOp>
 
-    <!-- Construction materials category: SBR Construction Materials (2001228060), holds ConstructionMaterials (501957) -->
+    <!-- Construction materials category: SBR Construction Materials (2001228060), SBR's own list built region by region -->
     <ModOp Type="addNextSibling" GUID="501957">
         <Asset>
             <Template>ProductList</Template>
@@ -109,14 +172,19 @@
                 </Standard>
                 <ProductList>
                     <List>
+                        <!-- Old World, New World and Arctic -->
+                        <!-- ConstructionMaterials (501957) -->
                         <Item><Product>501957</Product></Item>
+                        <!-- Enbesa -->
+                        <!-- ConstructionMaterials_AfricaSort (502168) -->
+                        <Item><Product>502168</Product></Item>
                     </List>
                 </ProductList>
             </Values>
         </Asset>
     </ModOp>
 
-    <!-- Raw materials category: SBR Raw Materials (2001228061), holds AllRawMaterials_SouthAmericaSort (502053) -->
+    <!-- Raw materials category: SBR Raw Materials (2001228061), SBR's own list built region by region -->
     <ModOp Type="addNextSibling" GUID="502053">
         <Asset>
             <Template>ProductList</Template>
@@ -128,14 +196,25 @@
                 </Standard>
                 <ProductList>
                     <List>
-                        <Item><Product>502053</Product></Item>
+                        <!-- New World -->
+                        <!-- RawMaterials_SouthAmerica (502050) -->
+                        <Item><Product>502050</Product></Item>
+                        <!-- Old World -->
+                        <!-- RawMaterials_Europe (502049) -->
+                        <Item><Product>502049</Product></Item>
+                        <!-- Arctic -->
+                        <!-- RawMaterials_Arctic (502051) -->
+                        <Item><Product>502051</Product></Item>
+                        <!-- Enbesa -->
+                        <!-- RawMaterials_Africa (502075) -->
+                        <Item><Product>502075</Product></Item>
                     </List>
                 </ProductList>
             </Values>
         </Asset>
     </ModOp>
 
-    <!-- Agriculture category: SBR Agricultural Products (2001228062), holds AllAgricultureGoods_SouthAmericaSort (502041) -->
+    <!-- Agriculture category: SBR Agricultural Products (2001228062), SBR's own list built region by region -->
     <ModOp Type="addNextSibling" GUID="502041">
         <Asset>
             <Template>ProductList</Template>
@@ -147,14 +226,25 @@
                 </Standard>
                 <ProductList>
                     <List>
-                        <Item><Product>502041</Product></Item>
+                        <!-- New World -->
+                        <!-- AgriculturalGoods_SouthAmerica (502038) -->
+                        <Item><Product>502038</Product></Item>
+                        <!-- Old World -->
+                        <!-- AgriculturalGoods_Europe (502037) -->
+                        <Item><Product>502037</Product></Item>
+                        <!-- Arctic -->
+                        <!-- AgriculturalGoods_Arctic (502039) -->
+                        <Item><Product>502039</Product></Item>
+                        <!-- Enbesa -->
+                        <!-- AgriculturalGoods_Africa (502076) -->
+                        <Item><Product>502076</Product></Item>
                     </List>
                 </ProductList>
             </Values>
         </Asset>
     </ModOp>
 
-    <!-- Intermediate goods category: SBR Intermediate Products (2001228063), holds AllIntermediateGoods_SouthAmericaSort (502047) -->
+    <!-- Intermediate goods category: SBR Intermediate Products (2001228063), SBR's own list built region by region -->
     <ModOp Type="addNextSibling" GUID="502047">
         <Asset>
             <Template>ProductList</Template>
@@ -166,10 +256,132 @@
                 </Standard>
                 <ProductList>
                     <List>
-                        <Item><Product>502047</Product></Item>
+                        <!-- New World -->
+                        <!-- IntermediateGoods_SouthAmerica (502044) -->
+                        <Item><Product>502044</Product></Item>
+                        <!-- Old World -->
+                        <!-- IntermediateGoods_Europe (502043) -->
+                        <Item><Product>502043</Product></Item>
+                        <!-- Arctic -->
+                        <!-- IntermediateGoods_Arctic (502045) -->
+                        <Item><Product>502045</Product></Item>
+                        <!-- Enbesa -->
+                        <!-- IntermediateGoods_Africa (502077) -->
+                        <Item><Product>502077</Product></Item>
                     </List>
                 </ProductList>
             </Values>
         </Asset>
+    </ModOp>
+
+    <!-- Other region mods: only added when that mod is installed. -->
+    <!-- New Horizons -->
+    <ModOp Type="add" GUID="2001228058" Path="/Values/ProductList/List" Condition="#new_horizons_products">
+        <Item>
+            <!-- NongminUnlockGoods (15504011) -->
+            <Product>15504011</Product>
+        </Item>
+        <Item>
+            <!-- GongrenUnlockGoods (15504014) -->
+            <Product>15504014</Product>
+        </Item>
+        <Item>
+            <!-- MagnatUnlockGoods (15504001) -->
+            <Product>15504001</Product>
+        </Item>
+        <Item>
+            <!-- Trader_Goods (15504019) -->
+            <Product>15504019</Product>
+        </Item>
+    </ModOp>
+    <ModOp Type="add" GUID="2001228059" Path="/Values/ProductList/List" Condition="#new_horizons_products">
+        <Item>
+            <!-- NongminConsumerGoods (15504012) -->
+            <Product>15504012</Product>
+        </Item>
+        <Item>
+            <!-- GongrenConsumerGoods (15504015) -->
+            <Product>15504015</Product>
+        </Item>
+        <Item>
+            <!-- MagnatConsumerGoods (15504003) -->
+            <Product>15504003</Product>
+        </Item>
+    </ModOp>
+    <ModOp Type="add" GUID="2001228061" Path="/Values/ProductList/List" Condition="#new_horizons_products">
+        <Item>
+            <!-- RawMaterials_Asia (15504016) -->
+            <Product>15504016</Product>
+        </Item>
+    </ModOp>
+    <ModOp Type="add" GUID="2001228062" Path="/Values/ProductList/List" Condition="#new_horizons_products">
+        <Item>
+            <!-- AgricultureGoods_Asia (15504013) -->
+            <Product>15504013</Product>
+        </Item>
+    </ModOp>
+    <ModOp Type="add" GUID="2001228063" Path="/Values/ProductList/List" Condition="#new_horizons_products">
+        <Item>
+            <!-- IntermediateGoods_Asia (15504018) -->
+            <Product>15504018</Product>
+        </Item>
+    </ModOp>
+
+    <!-- Return to the Orient -->
+    <ModOp Type="add" GUID="2001228058" Path="/Values/ProductList/List" Condition="#natoncy_return_to_the_orient">
+        <Item>
+            <!-- NomadUnlockGoods (1404000029) -->
+            <Product>1404000029</Product>
+        </Item>
+        <Item>
+            <!-- EnvoyUnlockGoods (1404000035) -->
+            <Product>1404000035</Product>
+        </Item>
+    </ModOp>
+    <ModOp Type="add" GUID="2001228059" Path="/Values/ProductList/List" Condition="#natoncy_return_to_the_orient">
+        <Item>
+            <!-- NomadConsumerGoods (1404000032) -->
+            <Product>1404000032</Product>
+        </Item>
+        <Item>
+            <!-- EnvoyConsumerGoods (1404000039) -->
+            <Product>1404000039</Product>
+        </Item>
+    </ModOp>
+    <ModOp Type="add" GUID="2001228060" Path="/Values/ProductList/List" Condition="#natoncy_return_to_the_orient">
+        <Item>
+            <!-- Palm Planks (1400201040) -->
+            <Product>1400201040</Product>
+        </Item>
+        <Item>
+            <!-- Rammed Earth (1404009000) -->
+            <Product>1404009000</Product>
+        </Item>
+        <Item>
+            <!-- Mosaic (1404000256) -->
+            <Product>1404000256</Product>
+        </Item>
+        <Item>
+            <!-- sultans seals (1404000207) -->
+            <Product>1404000207</Product>
+        </Item>
+    </ModOp>
+    <ModOp Type="add" GUID="2001228061" Path="/Values/ProductList/List" Condition="#natoncy_return_to_the_orient">
+        <Item>
+            <!-- RawMaterials_Orient (1404000041) -->
+            <Product>1404000041</Product>
+        </Item>
+    </ModOp>
+    <ModOp Type="add" GUID="2001228062" Path="/Values/ProductList/List" Condition="#natoncy_return_to_the_orient">
+        <Item>
+            <!-- AgriculturalGoods_Orient (1404000028) -->
+            <Product>1404000028</Product>
+        </Item>
+    </ModOp>
+    <ModOp Type="add" GUID="2001228063" Path="/Values/ProductList/List" Condition="#natoncy_return_to_the_orient">
+        <Item>
+            <!-- IntermediateGoods_Orient (1404000043) -->
+            <Product>1404000043</Product>
+        </Item>
     </ModOp>
 </ModOps>

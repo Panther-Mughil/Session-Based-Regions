@@ -58,9 +58,9 @@ Inside an Enclave, its file sets when each of the nine buildable items opens: fr
 
 ## Goods filter
 
-SBR's goods menu is seven assets: the **SBR Goods Filter** (2001228057) and six main lists (2001228058 to 2001228063): SBR All Goods, SBR Consumer Goods, SBR Construction Materials, SBR Raw Materials, SBR Agricultural Products and SBR Intermediate Products. Each main list holds one entry, its matching vanilla New World list (502067, 502034, 501957, 502053, 502041 and 502047), so every good any mod adds to the vanilla list also shows in every Enclave.
+SBR's goods menu is seven assets: the **SBR Goods Filter** (2001228057) and six main lists (2001228058 to 2001228063): SBR All Goods, SBR Consumer Goods, SBR Construction Materials, SBR Raw Materials, SBR Agricultural Products and SBR Intermediate Products. SBR's lists are its own, built region by region: New World, Old World, Arctic and Enbesa entries sit directly in each list. SBR Construction Materials uses the shared Construction Materials list (501957) for the Old World, New World and Arctic, and Enbesa's own (502168). Other region mods' lists are added only when that region mod is installed. Vanilla and other mods' lists are never edited.
 
-An Enclave makes the product lists for its own people and its own goods, then adds the goods to SBR's six main lists.
+An Enclave makes the product lists for its own people and its own goods, then puts its goods at the **top** of SBR's six main lists, as each base-game region shows its own goods first: use `Type="addPrevSibling"` before the first New World entry.
 
 ## Specialist lists
 
