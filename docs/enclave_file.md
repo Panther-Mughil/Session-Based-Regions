@@ -1,6 +1,6 @@
 # The Enclave file
 
-This guide is for mod makers who have never used Session Based Regions (SBR). It describes SBR 1.0.3, which has been tested in creative mode only.
+This guide is for mod makers who have never used Session Based Regions (SBR). It describes SBR 1.0.3, which has been tested in creative mode only. The full list of SBR's numbers and names is in [SBR GUIDs](guids.md).
 
 ## What an Enclave is
 
@@ -69,7 +69,7 @@ SBR scans once per game start and reads only mods that have an Enclave or add-on
 
 The file is plain JSON, read as data and never run. It cannot contain comments. It may be up to 262,144 bytes.
 
-A **GUID** may be written as a number or as a string of digits. It must be **1,000,000,000 or higher** (the base-game GUIDs are all smaller). A GUID below 1,000,000,000 is refused with `base_game_guid`. In `tier_good` only, a shared submod good may keep an older number, such as shared Rice (1440200); list it only when your mod or a shared submod defines it. GUIDs from 2001228000 to 2001228499 (SBR's shared Mod1 band) and from 2001229950 to 2001229999 (SBR's own block) are reserved and refused.
+A **GUID** may be written as a number or as a string of digits. It must be **1,000,000,000 or higher** (the base-game GUIDs are all smaller). A GUID below 1,000,000,000 is refused with `base_game_guid`. In `tier_good` only, a shared submod good may keep an older number, such as shared Rice (1440200); list it only when your mod or a shared submod defines it. GUIDs from 2001229800 to 2001229999 (SBR's own block) are reserved and refused.
 
 ## Fields
 
@@ -247,7 +247,7 @@ Each item may be in only **one** of these lists, or in `keep_visible`.
 
 ### `network`
 
-The nine shared Mod1 Network items owned by SBR. See [The network part](#the-network-part). The three quay streets (SBR Quay Street 2001228119, SBR Enbesa Quay Street 2001228123 and SBR Arctic Quay Street 2001228124, for a road on water) are not Network items and cannot be listed here.
+The nine shared Mod1 Network items owned by SBR. See [The network part](#the-network-part). The three quay streets (Enclave Quay Street 2001229804, Enclave Desert Quay Street 2001229812 and Enclave Snow Quay Street 2001229808, for a road on water) are not Network items and cannot be listed here.
 
 ```json
 "network": { "dirt_road": "start", "brick_road": "start", "quay": { "tier": "settler", "count": 100 }, "snow_road": "never" }
@@ -255,7 +255,7 @@ The nine shared Mod1 Network items owned by SBR. See [The network part](#the-net
 
 ### `keep_visible`
 
-A field kept from 1.0.2 for existing files; SBR 1.0.3 accepts it and does not use it. You cannot list base-game menu items or tabs. A GUID here cannot also be in an unlock list. You also cannot keep another Enclave's item this way, because two Enclaves cannot claim the same GUID.
+A field kept from 1.0.2 for existing files; SBR 1.0.3 accepts it and does not use it. You cannot list base-game menu items or tabs. A GUID here is claimed like any other entry, so it cannot also be in another list in the file. You also cannot keep another Enclave's item this way, because two Enclaves cannot claim the same GUID.
 
 ```json
 "keep_visible": [1999000060]
@@ -271,21 +271,21 @@ SBR's scripts do not change the ornament menu or ornament mode.
 
 ## The network part
 
-SBR owns nine shared Network items on Mod1, copied from the vanilla streets. Your file sets when each one opens inside your Enclave. SBR also owns the three quay streets, SBR Quay Street (2001228119), SBR Enbesa Quay Street (2001228123) and SBR Arctic Quay Street (2001228124), which a road becomes when it is laid on water; they are never in a tab, the quick bar or your Enclave file.
+SBR owns nine shared Network items on Mod1, copied from the vanilla streets. Your file sets when each one opens inside your Enclave. SBR also owns the three quay streets, Enclave Quay Street (2001229804), Enclave Desert Quay Street (2001229812) and Enclave Snow Quay Street (2001229808), which a road becomes when it is laid on water; they are never in a tab, the quick bar or your Enclave file.
 
 It has nine names, each `"start"`, `"never"` or `{ "tier": "...", "count": N }` with a tier from your `tiers`.
 
 | Name | Shared item | Default if left out |
 |---|---|---|
-| `dirt_road` | SBR Dirt Road (2001228002), ID 103 | `"start"` |
-| `brick_road` | SBR Brick Road (2001228003), ID 104 | `"start"` |
-| `snow_road` | SBR Snow Street (2001228115), ID 108 | `"never"` |
-| `quay` | SBR Quay (2001228004), ID 105 | `"never"` |
-| `railway` | SBR Rails (2001228007), ID 106 | `"never"` |
-| `canal` | SBR Canal (2001228011), ID 107 | `"never"` |
-| `enbesa_dirt_road` | SBR Enbesa Dirt Road (2001228120), ID 110 | `"never"` |
-| `enbesa_brick_road` | SBR Enbesa Brick Road (2001228121), ID 111 | `"never"` |
-| `enbesa_quay` | SBR Enbesa Quay (2001228122), ID 112 | `"never"` |
+| `dirt_road` | Enclave Dirt Road (2001229801), ID 103 | `"start"` |
+| `brick_road` | Enclave Paved Street (2001229802), ID 104 | `"start"` |
+| `snow_road` | Enclave Snow Road (2001229807), ID 108 | `"never"` |
+| `quay` | Enclave Quay (2001229803), ID 105 | `"never"` |
+| `railway` | Enclave Railway (2001229805), ID 106 | `"never"` |
+| `canal` | Enclave Canal (2001229806), ID 107 | `"never"` |
+| `enbesa_dirt_road` | Enclave Desert Road (2001229809), ID 110 | `"never"` |
+| `enbesa_brick_road` | Enclave Desert Paved Street (2001229810), ID 111 | `"never"` |
+| `enbesa_quay` | Enclave Desert Quay (2001229811), ID 112 | `"never"` |
 
 1.0.2's `paved_road` is replaced by `brick_road`. A `paved_road` entry in a format-2 file gives the warning `unknown_network_item:paved_road` and is ignored. Any other name outside the nine gives the same warning. The three Enbesa names default to `"never"`, also when missing. `network_style` is not a field; any value gives `unknown_field:network_style` and is ignored.
 
@@ -293,7 +293,7 @@ It has nine names, each `"start"`, `"never"` or `{ "tier": "...", "count": N }` 
 - `"never"` keeps it closed inside your Enclave (normal and creative mode).
 - Creative mode opens every Network item that is not `"never"`.
 - The linked parts (the game's own quay bases, crossings and bridges, tagged `;Mod1`) are not menu items and have no level of their own.
-- Only one crossing per road type may be valid in a region and only one rail street may be valid on Mod1: SBR Rails (2001228007) is that rail street. The Enclave's Region asset must name `<Street>2001228002</Street>`, `<QuayGroundDecal>100446</QuayGroundDecal>` and `<QuayInvisibleGroundDecal>101008</QuayInvisibleGroundDecal>`. Its `CoastGUIDReplacements` sends each road to the quay street of its own set (SBR Dirt Road 2001228002 and SBR Brick Road 2001228003 to SBR Quay Street 2001228119; SBR Snow Street 2001228115 to SBR Arctic Quay Street 2001228124; SBR Enbesa Dirt Road 2001228120 and SBR Enbesa Brick Road 2001228121 to SBR Enbesa Quay Street 2001228123) and keeps the rail rows (1010165/1010183 to 80138); a road must never point at the plain SBR Quay (2001228004). Ground decals must use the Old World pieces, not a removed copy.
+- Only one crossing per road type may be valid in a region and only one rail street may be valid on Mod1: Enclave Railway (2001229805) is that rail street. The Enclave's Region asset must name `<Street>2001229801</Street>`, `<QuayGroundDecal>100446</QuayGroundDecal>` and `<QuayInvisibleGroundDecal>101008</QuayInvisibleGroundDecal>`. Its `CoastGUIDReplacements` sends each road to the quay street of its own set (Enclave Dirt Road 2001229801 and Enclave Paved Street 2001229802 to Enclave Quay Street 2001229804; Enclave Snow Road 2001229807 to Enclave Snow Quay Street 2001229808; Enclave Desert Road 2001229809 and Enclave Desert Paved Street 2001229810 to Enclave Desert Quay Street 2001229812) and keeps the rail rows (1010165/1010183 to 80138); a road must never point at the plain Enclave Quay (2001229803). Ground decals must use the Old World pieces, not a removed copy.
 
 ## What SBR never locks
 
@@ -313,7 +313,7 @@ SBR owns four Mod1-only animal sets copied from the base game: seagull, small fi
 
 ## Fire, riot and illness chance
 
-SBR keeps the shared base for fire, riot, illness, explosion and arctic illness, with its own Mod1 incident flags (SBR Fire Incidents 2001228005, SBR Riot Incidents 2001228006, SBR Illness Incidents 2001228008 and SBR Explosion Incidents 2001228009) and an empty incident start row on GeneralIncidentConfiguration (2001023) for Fire, Riot, Illness and Explosion. SBR also owns the Mod1 workforce value row on GoodValueBalancing (142977) and the Mod1 commuter pier row on ObjectmenuCommuterHarbourScene (501065), both with empty lists. **Each Enclave adds its own workers, workforce values and an incident population and count for each incident it wants. Without an incident entry for your people, the behaviour is not tested.**
+SBR keeps the shared base for fire, riot, illness, explosion and arctic illness, with its own Mod1 incident flags (Enclave Fire Incidents 2001229850, Enclave Riot Incidents 2001229851, Enclave Illness Incidents 2001229852 and Enclave Explosion Incidents 2001229853) and an empty incident start row on GeneralIncidentConfiguration (2001023) for Fire, Riot, Illness and Explosion. SBR also owns the Mod1 workforce value row on GoodValueBalancing (142977) and the Mod1 commuter pier row on ObjectmenuCommuterHarbourScene (501065), both with empty lists. **Each Enclave adds its own workers, workforce values and an incident population and count for each incident it wants. Without an incident entry for your people, the behaviour is not tested.**
 
 Per-building risk is set on your own buildings, not in the Enclave file: `IncidentInfectable/IncidentInfectionChanceFactors` on the building asset (for example `BaseChance`, `DensityFactor` and `DensityDistance`, plus the other factors the template accepts).
 
@@ -363,7 +363,7 @@ SBR sets `AttractivenessConfig` on HappinessBalancing (141576) for `Mod1` with `
 
 ## Goods lists
 
-SBR's goods menu is seven assets: the filter 2001228057 and six main lists 2001228058 to 2001228063. SBR's lists are its own, built region by region: New World, Old World, Arctic and Enbesa entries sit directly in each list, and other region mods' lists are added only when that region mod is installed. SBR Construction Materials uses the shared Construction Materials list (501957) for the Old World, New World and Arctic, and Enbesa's own (502168). Vanilla and other mods' lists are never edited. An Enclave makes the product lists for its own people and its own goods, then puts its goods at the **top** of SBR's six main lists, as each base-game region shows its own goods first: use `Type="addPrevSibling"` before the first New World entry.
+SBR's goods menu is seven assets: the filter Enclave Product Filter (2001229840) and six main lists 2001229841 to 2001229846. SBR's lists are its own, built region by region: New World, Old World, Arctic and Enbesa entries sit directly in each list, and other region mods' lists are added only when that region mod is installed. Enclave Product List (Construction Materials) uses the shared Construction Materials list (501957) for the Old World, New World and Arctic, and Enbesa's own (502168). Vanilla and other mods' lists are never edited. An Enclave makes the product lists for its own people and its own goods, then puts its goods at the **top** of SBR's six main lists, as each base-game region shows its own goods first: use `Type="addPrevSibling"` before the first New World entry.
 
 ## Shared Mod1 settings
 
@@ -371,10 +371,10 @@ SBR's own Mod1 rows use the game's shapes. These notes show how an Enclave adds 
 
 ### Garden bonuses
 
-The five botanical garden sets point at SBR's own GuildhouseBuff copies (2001228129 to 2001228133): Amazonas, Near East, Subalpine, Andean and Enchanted. Each keeps the game's name and +25% productivity, with an empty `EffectTargets` list and no `AddedFertility`. The Enclave needs its own botanical garden building. Add your farms to the bonus's `EffectTargets`:
+The five botanical garden sets point at SBR's own GuildhouseBuff copies (2001229860 to 2001229864): Enclave Amazonas Garden Bonus, Enclave Near East Garden Bonus, Enclave Subalpine Garden Bonus, Enclave Andean Garden Bonus and Enclave Enchanted Garden Bonus. Each keeps the game's name and +25% productivity, with an empty `EffectTargets` list and no `AddedFertility`. The Enclave needs its own botanical garden building. Add your farms to the bonus's `EffectTargets`:
 
 ```xml
-<ModOp Type="add" GUID="2001228129"
+<ModOp Type="add" GUID="2001229860"
     Condition="!~/Values/ItemEffect/EffectTargets/Item[GUID='1999000100']"
     Path="/Values/ItemEffect/EffectTargets">
     <Item>
@@ -385,10 +385,10 @@ The five botanical garden sets point at SBR's own GuildhouseBuff copies (2001228
 
 ### Tourist specialists
 
-The Mod1 tourist city levels use sixteen SBR pools (2001228139 to 2001228154), which point at five SBR reward lists: SBR Visiting Specialists Common (2001228134), Uncommon (2001228135), Rare (2001228136), Epic (2001228137) and Legendary (2001228138). Add your own specialist to the lists it can appear in:
+The Mod1 tourist city levels use sixteen SBR pools (2001229875 to 2001229890), which point at five SBR reward lists: Enclave Visiting Specialists Common (2001229870), Uncommon (2001229871), Rare (2001229872), Epic (2001229873) and Legendary (2001229874). Add your own specialist to the lists it can appear in:
 
 ```xml
-<ModOp Type="add" GUID="2001228134"
+<ModOp Type="add" GUID="2001229870"
     Condition="!~/Values/RewardPool/ItemsPool/Item[ItemLink='1999000200']"
     Path="/Values/RewardPool/ItemsPool">
     <Item>
@@ -397,7 +397,7 @@ The Mod1 tourist city levels use sixteen SBR pools (2001228139 to 2001228154), w
 </ModOp>
 ```
 
-Use the same shape on lists 2001228135 to 2001228138. The vanilla Old and New World pools are not changed.
+Use the same shape on lists 2001229871 to 2001229874. The vanilla Old and New World pools are not changed.
 
 ### Festivals
 
@@ -446,7 +446,7 @@ Mod1 allows four festivals: `ArtsFestival;Commemoration;Carnival;AnarchyFest`. B
 - Building 1999000030 opens at 100 settlers.
 - SBR leaves 1999000040 to the game and your triggers. Item 1999000050 opens while your FeatureUnlock flag 1999000002 is open in the savegame.
 - `protected` keeps the population level 1999000001 and start item 1999000020 from being removed by an add-on.
-- SBR Dirt Road and SBR Brick Road open from the start. SBR Quay opens at 100 settlers. `railway` stays closed; `canal` and `snow_road` are left out, so they stay closed too.
+- Enclave Dirt Road opens from the start. Enclave Paved Street opens with the first trader. Enclave Quay opens at 100 settlers. `railway` stays closed; `canal` and `snow_road` are left out, so they stay closed too.
 
 ## Add-on files
 
@@ -509,7 +509,7 @@ The old form uses the same section at `data/sbr/addons/your_mod_id.json`, either
 ## Rules and limits
 
 - **GUID range:** 1,000,000,000 or higher (7 to 10 digits). A GUID below 1,000,000,000 is refused with `base_game_guid`; the one exception is a shared submod good in `tier_good`. Any other badly formed GUID is `bad_guid`.
-- **Reserved ranges:** 2001228000 to 2001228499 and 2001229950 to 2001229999 are refused.
+- **Reserved ranges:** 2001229800 to 2001229999 are refused.
 - **Base game and typos:** the runtime only checks the number. SBR does not read asset XML, so check yourself that every GUID is defined in your mod, has the right template, and is not a good in a menu list. See [What SBR never locks](#what-sbr-never-locks).
 - **Duplicates in one file:** a GUID can be in one unlock list, `flags` row or `keep_visible`, once; within `tiers` each GUID can appear once; `protected` does not count as a claim. `tabs` is counted separately. A repeated GUID refuses the whole file with `duplicate_guid:G`. Across files, `tier_good` entries may share a GUID with each other; a `tier_good` entry is refused when another Enclave claims that GUID outside `tier_good`.
 - **Two mods on one session:** the mod whose `ModID` sorts first keeps the session; the other file is refused and logged (`duplicate_session session=... with=<winner>`).
@@ -589,11 +589,11 @@ SBR writes one log file, `SBR2_log.txt`, in the game's `logs` folder, or in `Doc
 - [ ] Every `population` item has a trigger with exactly the same count as the file.
 - [ ] Every `flags` row names your own FeatureUnlock flag and its items; no `own_trigger` item is left without a `flags` row unless you accept the warning.
 - [ ] No base-game goods, fertilities or population levels are listed; goods, goods lists, fertilities and population assets stay out of `start`, `population` and `keep_visible`.
-- [ ] Your mod makes the lists for its own people and its own goods, then adds its goods to SBR's six main goods lists (2001228058 to 2001228063) at the top, using `Type="addPrevSibling"` before the first New World entry.
+- [ ] Your mod makes the lists for its own people and its own goods, then adds its goods to SBR's six main goods lists (2001229841 to 2001229846) at the top, using `Type="addPrevSibling"` before the first New World entry.
 - [ ] If your people need attractiveness, your mod adds `CitySizes` rows to HappinessBalancing (141576) for its own population levels.
 - [ ] Your mod adds its own workers, workforce values and incident population rows; without an incident entry the behaviour is not tested.
 - [ ] If your buildings need fire, riot or illness chance, `IncidentInfectable/IncidentInfectionChanceFactors` is set on your own building assets.
 - [ ] `network` uses only `dirt_road`, `brick_road`, `snow_road`, `quay`, `railway`, `canal`, `enbesa_dirt_road`, `enbesa_brick_road` and `enbesa_quay`.
-- [ ] `network_style` is removed; the Region asset names `Street` 2001228002, `QuayGroundDecal` 100446 and `QuayInvisibleGroundDecal` 101008.
+- [ ] `network_style` is removed; the Region asset names `Street` 2001229801, `QuayGroundDecal` 100446 and `QuayInvisibleGroundDecal` 101008.
 - [ ] SBR is bundled in your mod, and your `modinfo.json` depends on it.
 - [ ] You tested in game: enter, leave, come back, save and reload.

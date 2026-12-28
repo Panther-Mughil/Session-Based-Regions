@@ -2,7 +2,7 @@
 
 Session Based Regions (SBR) is one shared Anno 1800 mod. Other mods build **Enclaves** on top of it. An Enclave is a session (a separate map you travel to) that a mod adds. Since SBR 1.0.3 every Enclave uses the game's free region slot **Mod1**, with its own buildings and its own build menu.
 
-Mod ID `session_based_regions`, version `1.0.3`. SBR creates an empty Mod1 build menu with one shared Network tab, a Mod1 ornament menu, a Mod1 goods filter (seven assets) and an empty Mod1 `AttractivenessConfig` (`CitySizes`). It owns twelve shared streets: nine buildable in the Network tab and three quay streets, and four Mod1-only animal copies. It tags no base-game building, module, slot or animal. Inside an Enclave, SBR shows that Enclave's earned items and locks the items of the other Enclaves. Outside every Enclave it changes nothing.
+Mod ID `session_based_regions`, version `1.0.3`. SBR creates an empty Mod1 build menu with one shared Networks tab, a Mod1 ornament menu, a Mod1 product filter (seven assets) and an empty Mod1 `AttractivenessConfig` (`CitySizes`). It owns twelve shared streets: nine buildable in the Network tab and three quay streets, and four Mod1-only animal copies. It tags no base-game building, module, slot or animal. Inside an Enclave, SBR shows that Enclave's earned items and locks the items of the other Enclaves. Outside every Enclave it changes nothing.
 
 ## Install
 
@@ -15,7 +15,7 @@ Enclave makers: download `Session_Based_Regions_<version>.zip` from the [Release
 Three scripts in `Source/data/script/`:
 - `scanner.lua` scans once per game start and reads only each active mod's Enclave file and add-on files. It retries a failed scan up to 5 tries, then writes one clear line. It reads no asset XML and no base-game data.
 - `sbr.lua` shows the current Enclave's earned items and locks the other Enclaves' items for each save. It uses a light tick and a full pass at least every 30 s.
-- `quick_menus.lua` (trigger Run SBR quick menus 2001229995, 500 ms) is the quick bar and wheel module. It turns the right-click wheel off inside an Enclave, restores the player's own setting outside, and remembers it once in a short-lived `SBR2_rightclick.txt`. It reads Enclave sessions only from the scanner's published result and is independent of `sbr.lua`.
+- `quick_menus.lua` (trigger Run Enclave Quick Menus 2001229999, 500 ms) is the quick bar and wheel module. It turns the right-click wheel off inside an Enclave, restores the player's own setting outside, and remembers it once in a short-lived `SBR2_rightclick.txt`. It reads Enclave sessions only from the scanner's published result and is independent of `sbr.lua`.
 
 ## For Enclave mod makers
 
@@ -42,7 +42,7 @@ The optional `network` part sets when the shared Mod1 streets open inside your E
 }
 ```
 
-Full guides: [The Enclave file](docs/enclave_file.md) and [SBR 1.0.3 features](docs/features.md).
+Full guides: [The Enclave file](docs/enclave_file.md), [SBR 1.0.3 features](docs/features.md) and [SBR GUIDs](docs/guids.md).
 
 ## Community GuidRanges claims
 
@@ -50,18 +50,18 @@ SBR's claims in the community GuidRanges list (pull request 184, merged 2026-12-
 
 | InternalID | Street | GUID |
 |---|---|---|
-| 103 | SBR Dirt Road | 2001228002 |
-| 104 | SBR Brick Road | 2001228003 |
-| 105 | SBR Quay | 2001228004 |
-| 106 | SBR Rails | 2001228007 |
-| 107 | SBR Canal | 2001228011 |
-| 108 | SBR Snow Street | 2001228115 |
-| 109 | SBR Quay Street | 2001228119 |
-| 110 | SBR Enbesa Dirt Road | 2001228120 |
-| 111 | SBR Enbesa Brick Road | 2001228121 |
-| 112 | SBR Enbesa Quay | 2001228122 |
-| 113 | SBR Enbesa Quay Street | 2001228123 |
-| 114 | SBR Arctic Quay Street | 2001228124 |
+| 103 | Enclave Dirt Road | 2001229801 |
+| 104 | Enclave Paved Street | 2001229802 |
+| 105 | Enclave Quay | 2001229803 |
+| 106 | Enclave Railway | 2001229805 |
+| 107 | Enclave Canal | 2001229806 |
+| 108 | Enclave Snow Road | 2001229807 |
+| 109 | Enclave Quay Street | 2001229804 |
+| 110 | Enclave Desert Road | 2001229809 |
+| 111 | Enclave Desert Paved Street | 2001229810 |
+| 112 | Enclave Desert Quay | 2001229811 |
+| 113 | Enclave Desert Quay Street | 2001229812 |
+| 114 | Enclave Snow Quay Street | 2001229808 |
 
 ## What breaks from 1.0.2
 

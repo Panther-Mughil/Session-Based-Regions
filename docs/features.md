@@ -19,19 +19,19 @@ SBR runs three scripts: `scanner.lua` (scan), `sbr.lua` (unlock and lock items) 
 - In creative mode every item the Enclave lists is open.
 - Items listed in `tier_good` are never locked. Goods, goods lists, fertilities and population assets belong there. Enclaves and add-ons may share a `tier_good` GUID, but a `tier_good` entry is refused when another Enclave lists that GUID as a lockable item.
 
-Mod makers: see [The Enclave file](enclave_file.md).
+Mod makers: see [The Enclave file](enclave_file.md) and [SBR GUIDs](guids.md).
 
 ## Mod1 build menu
 
-SBR creates an empty Mod1 build menu for both menu views. It holds one shared **Network** tab. SBR also owns the Mod1 pin buttons and the Mod1 right-click menu. The right-click menu is one neutral wheel for every Enclave (SBR Quay, the vanilla tool buttons, SBR Dirt Road and SBR Paved Road); Enclave mods do not add their own buildings to it. An Enclave mod adds its own tabs and buildings to the Mod1 build menu.
+SBR creates an empty Mod1 build menu for both menu views. It holds one shared **Networks** tab. SBR also owns the Mod1 pin buttons and the Mod1 right-click menu. The right-click menu is one neutral wheel for every Enclave (Enclave Quay, the vanilla tool buttons, Enclave Dirt Road and Enclave Paved Street); Enclave mods do not add their own buildings to it. An Enclave mod adds its own tabs and buildings to the Mod1 build menu.
 
 The Old World quick-build bar second pin is Paved Street (1010035) instead of Farmer Residence (1010343). Colony01, Arctic and Africa keep their vanilla pins, and Mod1 keeps its own two-road pin row.
 
-The quick bar change and the right-click wheel switch live in the separate `quick_menus` module (`data/sbr/quick_menus.include.xml`, `quick_menus.lua`; trigger Run SBR quick menus 2001229995, 500 ms). It reads which sessions are Enclaves only from the scanner's published result. If the scan is not ready it does nothing and retries. The module and `sbr.lua` do not depend on each other's order, and either failing leaves the other working.
+The quick bar change and the right-click wheel switch live in the separate `quick_menus` module (`data/sbr/quick_menus.include.xml`, `quick_menus.lua`; trigger Run Enclave Quick Menus 2001229999, 500 ms). It reads which sessions are Enclaves only from the scanner's published result. If the scan is not ready it does nothing and retries. The module and `sbr.lua` do not depend on each other's order, and either failing leaves the other working.
 
 ## Ornament menu
 
-SBR adds a Mod1 ornament menu behind the tree button with one **Ornaments** tab (2001228065), holding 16 groups (2001228066 to 2001228081) with the ornaments directly inside, so every ornament is two clicks from the bar like vanilla. The vanilla creative Culture tab (17914) stays beside it unchanged. Every vanilla ornament of every region is allowed in Mod1, and SBR never hides ornaments.
+SBR adds a Mod1 ornament menu behind the tree button with one **Ornaments** tab (2001229820), holding 16 groups (2001229821 to 2001229836) with the ornaments directly inside, so every ornament is two clicks from the bar like vanilla. The vanilla creative Culture tab (17914) stays beside it unchanged. Every vanilla ornament of every region is allowed in Mod1, and SBR never hides ornaments.
 
 An Enclave mod adds its own tab beside Ornaments with two `add` ModOps on ConstructionMenu (25000035): `Path="/Values/ConstructionMenu/RegionMenu/Mod1/OrnamentsMode/OrnamentsSource/Categories"` and `Path="/Values/ConstructionMenu/RegionMenu/Mod1/OrnamentsMode/OrnamentsCategory/Categories"`.
 Each adds one `<Item><Category>YOUR_TAB</Category></Item>`; load after `session_based_regions` so the Mod1 row exists first.
@@ -42,33 +42,33 @@ SBR owns twelve shared streets. Nine are buildable and sit in the Network tab:
 
 | Name | What it is |
 |---|---|
-| SBR Dirt Road | dirt road, built from the start |
-| SBR Brick Road | brick road, built from the start |
-| SBR Quay | quay |
-| SBR Rails | railway |
-| SBR Canal | canal |
-| SBR Snow Street | Arctic street |
-| SBR Enbesa Dirt Road | Enbesa dirt street |
-| SBR Enbesa Brick Road | Enbesa brick street |
-| SBR Enbesa Quay | Enbesa quay |
+| Enclave Dirt Road | dirt road, built from the start |
+| Enclave Paved Street | paved street, built from the start |
+| Enclave Quay | quay |
+| Enclave Railway | railway |
+| Enclave Canal | canal |
+| Enclave Snow Road | Arctic snow road |
+| Enclave Desert Road | Enbesa desert road |
+| Enclave Desert Paved Street | Enbesa desert paved street |
+| Enclave Desert Quay | Enbesa desert quay |
 
 The other three are quay streets: a road dragged on water becomes the quay street of its own set. They are never in a tab, the quick bar or an Enclave file.
 
-Inside an Enclave, its file sets when each of the nine buildable items opens: from the start, never, or at a population tier and count. Dirt road and brick road are open from the start by default; the rest are closed. `"never"` keeps an item closed in normal and creative mode. Details are in [the network part](enclave_file.md#the-network-part).
+Inside an Enclave, its file sets when each of the nine buildable items opens: from the start, never, or at a population tier and count. `dirt_road` and `brick_road` are open from the start by default; the rest are closed. `"never"` keeps an item closed in normal and creative mode. Details are in [the network part](enclave_file.md#the-network-part).
 
 ## Goods filter
 
-SBR's goods menu is seven assets: the **SBR Goods Filter** (2001228057) and six main lists (2001228058 to 2001228063): SBR All Goods, SBR Consumer Goods, SBR Construction Materials, SBR Raw Materials, SBR Agricultural Products and SBR Intermediate Products. SBR's lists are its own, built region by region: New World, Old World, Arctic and Enbesa entries sit directly in each list. SBR Construction Materials uses the shared Construction Materials list (501957) for the Old World, New World and Arctic, and Enbesa's own (502168). Other region mods' lists are added only when that region mod is installed. Vanilla and other mods' lists are never edited.
+SBR's goods menu is seven assets: the **Enclave Product Filter** (2001229840) and six main lists (2001229841 to 2001229846): Enclave Product List (All Goods), Enclave Product List (Consumer Goods), Enclave Product List (Construction Materials), Enclave Product List (Raw Materials), Enclave Product List (Agricultural Products) and Enclave Product List (Intermediate Products). SBR's lists are its own, built region by region: New World, Old World, Arctic and Enbesa entries sit directly in each list. Enclave Product List (Construction Materials) uses the shared Construction Materials list (501957) for the Old World, New World and Arctic, and Enbesa's own (502168). Other region mods' lists are added only when that region mod is installed. Vanilla and other mods' lists are never edited.
 
 An Enclave makes the product lists for its own people and its own goods, then puts its goods at the **top** of SBR's six main lists, as each base-game region shows its own goods first: use `Type="addPrevSibling"` before the first New World entry.
 
 ## Specialist lists
 
-SBR owns five tourist reward lists of its own: SBR Visiting Specialists Common (2001228134), Uncommon (2001228135), Rare (2001228136), Epic (2001228137) and Legendary (2001228138). Sixteen own Mod1 city-level pools (2001228139 to 2001228154) point at them, with the game's weights. An Enclave adds its specialists to those five lists without changing the Old and New World pools. The former ten Mod1 specialist target groups 2001228014 to 2001228023 are retired and never reused; Enclave buildings still join the base game's own specialist target lists (`ItemEffectTargetPool`).
+SBR owns five tourist reward lists of its own: Enclave Visiting Specialists Common (2001229870), Uncommon (2001229871), Rare (2001229872), Epic (2001229873) and Legendary (2001229874). Sixteen own Mod1 city-level pools (2001229875 to 2001229890) point at them, with the game's weights. An Enclave adds its specialists to those five lists without changing the Old and New World pools. Enclave buildings join the base game's own specialist target lists (`ItemEffectTargetPool`).
 
 ## Shared Mod1 region settings
 
-- **Garden bonuses:** the five botanical garden sets point at SBR's own GuildhouseBuff copies (2001228129 to 2001228133), each with +25% productivity, an empty `EffectTargets` list and no `AddedFertility`. An Enclave adds its farms to `EffectTargets` and brings its own botanical garden building.
+- **Garden bonuses:** the five botanical garden sets point at SBR's own GuildhouseBuff copies (2001229860 to 2001229864), each with +25% productivity, an empty `EffectTargets` list and no `AddedFertility`. An Enclave adds its farms to `EffectTargets` and brings its own botanical garden building.
 - **Festivals:** Mod1 allows `ArtsFestival;Commemoration;Carnival;AnarchyFest`.
 - **Newspaper and music:** Mod1 has no first-island settled article row; the newspaper is on. Region music state is Default (205079).
 - **Map spots:** the map holds a marker (mining 1000029, clay 100417, oil 100849, Arctic gas 113750, Arctic mining 116037); the map's own mapping or the game swaps it for a deposit, and the Enclave brings its own deposits. Mod1 slot counts per island sit halfway between the Old World and New World values, and MaxDecorationIslands is 10.
@@ -85,7 +85,7 @@ SBR owns four Mod1-only animal sets copied from the base game: seagull, small fi
 
 SBR enables `AttractivenessConfig` on HappinessBalancing (141576) for Mod1 with an empty `CitySizes` list. Each Enclave adds `CitySizes` rows for its own population levels.
 
-SBR keeps the shared base for fire, riot, illness, explosion and arctic illness, with its own Mod1 incident flags: SBR Fire Incidents (2001228005), SBR Riot Incidents (2001228006), SBR Illness Incidents (2001228008) and SBR Explosion Incidents (2001228009). The Mod1 incident start row on GeneralIncidentConfiguration (2001023), the Mod1 workforce value row on GoodValueBalancing (142977) and the Mod1 commuter pier row on ObjectmenuCommuterHarbourScene (501065) are empty. Each Enclave adds its own workers, workforce values and a population and count for each incident it wants; see [Fire, riot and illness chance](enclave_file.md#fire-riot-and-illness-chance) for short examples. Without an incident entry for your people, the behaviour is not tested.
+SBR keeps the shared base for fire, riot, illness, explosion and arctic illness, with its own Mod1 incident flags: Enclave Fire Incidents (2001229850), Enclave Riot Incidents (2001229851), Enclave Illness Incidents (2001229852) and Enclave Explosion Incidents (2001229853). The Mod1 incident start row on GeneralIncidentConfiguration (2001023), the Mod1 workforce value row on GoodValueBalancing (142977) and the Mod1 commuter pier row on ObjectmenuCommuterHarbourScene (501065) are empty. Each Enclave adds its own workers, workforce values and a population and count for each incident it wants; see [Fire, riot and illness chance](enclave_file.md#fire-riot-and-illness-chance) for short examples. Without an incident entry for your people, the behaviour is not tested.
 
 Per-building chance is the author's own: `IncidentInfectable/IncidentInfectionChanceFactors` (such as `BaseChance`, `DensityFactor` and `DensityDistance`) on each building asset.
 
