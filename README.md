@@ -46,7 +46,7 @@ Full guides: [The Enclave file](docs/enclave_file.md) and [SBR 1.0.3 features](d
 
 ## Community GuidRanges claims
 
-SBR's claims in the community GuidRanges list (pull request 184, merged 2026-12-24): region **Mod1**, and the street InternalIDs 103 to 114. Each ID matches the `InternalID` in `Source/data/sbr/network_mod1.include.xml`.
+SBR's claims in the community GuidRanges list (pull request 184, merged 2026-12-24): region **Mod1**, and the street InternalIDs 103 to 114. Each ID matches the `InternalID` in `Source/data/sbr/network.include.xml`.
 
 | InternalID | Street | GUID |
 |---|---|---|

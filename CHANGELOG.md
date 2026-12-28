@@ -4,6 +4,7 @@ All notable changes to this project are listed here. The format follows [Keep a 
 
 ## [Unreleased]
 
+- Layout tidy only: the six `data/sbr/` files whose names carried a `mod1` module prefix are renamed to plain names (`animals`, `goods_filter`, `menu`, `ornaments`, `slot`, `network`); the nine `assets.xml` Includes keep the same order and every mention is updated. No behaviour change.
 - Layout tidy only: the nine asset XML parts moved from `Source/data/config/export/main/asset/` into `Source/data/sbr/` with `.include.xml` names, and `dependency-guids.json` moved to `archive/2026-12-28-dependency_guids/`. No behaviour change; `assets.xml` Includes the same nine files in the same order.
 
 ## [1.0.3] - unreleased

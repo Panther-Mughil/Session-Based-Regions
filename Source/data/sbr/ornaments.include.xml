@@ -1213,7 +1213,7 @@
          assets with no Building block of their own, so the game falls back to the
          building default AssociatedRegions (Meta;Moderate;Colony01;Arctic). Add that
          full default plus Mod1, the same form used for the twelve player trees in
-         mod1_menu.include.xml, so their Enbesa/Arctic ornament entries are allowed in Mod1. -->
+         menu.include.xml, so their Enbesa/Arctic ornament entries are allowed in Mod1. -->
     <ModOp Type="add" GUID="133887" Path="/Values" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">
         <Building>
             <AssociatedRegions>Meta;Moderate;Colony01;Arctic;Mod1</AssociatedRegions>

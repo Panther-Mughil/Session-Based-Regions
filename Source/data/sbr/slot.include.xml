@@ -4,7 +4,7 @@
          holder. Each value starts from vanilla Colony01 for that holder.
          Row 5 RegionPathColors already holds Mod1 in vanilla (assets.xml:736393) and is left.
          Rival-only rows 32, 34, 35 and 47 are skipped (rivals are off).
-         Menu rows 23, 24 and 25 are in mod1_menu.include.xml. -->
+         Menu rows 23, 24 and 25 are in menu.include.xml. -->
 
     <!-- Row 4: AutoSpawnProps on HarborPropFeature (142306) -->
     <ModOp Type="merge" GUID="142306" Path="/Values/HarborPropFeature/AutoSpawnProps">
