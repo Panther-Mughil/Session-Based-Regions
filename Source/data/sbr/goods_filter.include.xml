@@ -5,15 +5,16 @@
 
          ProductFilter 2001228057 (SBR Goods Filter) is a copy of the vanilla
          Filter by Good Type - KontorSouthAmerica (502029); its six category lists keep
-         their GUIDs and each is now a verbatim copy of its New World original, with the
-         original entries unchanged and pointing at the vanilla small lists, New World
-         goods included:
-           SBR All Goods            17624 -> 2001228058 (copy of 502067)
-           SBR Consumer Goods       11511 -> 2001228059 (copy of 502034)
-           SBR Construction Materials 11510 -> 2001228060 (copy of 501957)
-           SBR Raw Materials        11512 -> 2001228061 (copy of 502053)
-           SBR Agricultural Products 11513 -> 2001228062 (copy of 502041)
-           SBR Intermediate Products 11514 -> 2001228063 (copy of 502047)
+         their GUIDs and each holds one entry, its matching vanilla New World list
+         (the vanilla list-inside-a-list form, precedent AllGoodsUnlock_SouthAmericaSort
+         502027), so every good any mod adds to the vanilla list also shows in every
+         Enclave:
+           SBR All Goods            17624 -> 2001228058 -> AllGoodsUnlock_SouthAmericaSort_WithoutOil (502067)
+           SBR Consumer Goods       11511 -> 2001228059 -> AllConsumerGoods_SouthAmericaSort (502034)
+           SBR Construction Materials 11510 -> 2001228060 -> ConstructionMaterials (501957)
+           SBR Raw Materials        11512 -> 2001228061 -> AllRawMaterials_SouthAmericaSort (502053)
+           SBR Agricultural Products 11513 -> 2001228062 -> AllAgricultureGoods_SouthAmericaSort (502041)
+           SBR Intermediate Products 11514 -> 2001228063 -> AllIntermediateGoods_SouthAmericaSort (502047)
          An Enclave makes the lists for its own people and its own goods, then adds the
          goods to these six main lists. Vanilla lists are only read, never edited. -->
 
@@ -59,7 +60,7 @@
         </Asset>
     </ModOp>
 
-    <!-- All goods category: SBR All Goods (2001228058), copy of AllGoodsUnlock_SouthAmericaSort_WithoutOil (502067) -->
+    <!-- All goods category: SBR All Goods (2001228058), holds AllGoodsUnlock_SouthAmericaSort_WithoutOil (502067) -->
     <ModOp Type="addNextSibling" GUID="502067">
         <Asset>
             <Template>ProductList</Template>
@@ -71,29 +72,14 @@
                 </Standard>
                 <ProductList>
                     <List>
-                        <Item><Product>502022</Product></Item>
-                        <Item><Product>502023</Product></Item>
-                        <Item><Product>7397</Product></Item>
-                        <Item><Product>502017</Product></Item>
-                        <Item><Product>502018</Product></Item>
-                        <Item><Product>502019</Product></Item>
-                        <Item><Product>502066</Product></Item>
-                        <Item><Product>502308</Product></Item>
-                        <Item><Product>502021</Product></Item>
-                        <Item><Product>502134</Product></Item>
-                        <Item><Product>502175</Product></Item>
-                        <Item><Product>502024</Product></Item>
-                        <Item><Product>502025</Product></Item>
-                        <Item><Product>502071</Product></Item>
-                        <Item><Product>502072</Product></Item>
-                        <!-- 25588 is omitted: vanilla 502067 names it but the game defines no asset 25588, so no real good is lost. -->
+                        <Item><Product>502067</Product></Item>
                     </List>
                 </ProductList>
             </Values>
         </Asset>
     </ModOp>
 
-    <!-- Consumer goods category: SBR Consumer Goods (2001228059), copy of AllConsumerGoods_SouthAmericaSort (502034) -->
+    <!-- Consumer goods category: SBR Consumer Goods (2001228059), holds AllConsumerGoods_SouthAmericaSort (502034) -->
     <ModOp Type="addNextSibling" GUID="502034">
         <Asset>
             <Template>ProductList</Template>
@@ -105,27 +91,14 @@
                 </Standard>
                 <ProductList>
                     <List>
-                        <Item><Product>502000</Product></Item>
-                        <Item><Product>502001</Product></Item>
-                        <Item><Product>7398</Product></Item>
-                        <Item><Product>501995</Product></Item>
-                        <Item><Product>501996</Product></Item>
-                        <Item><Product>501997</Product></Item>
-                        <Item><Product>501998</Product></Item>
-                        <Item><Product>502309</Product></Item>
-                        <Item><Product>501999</Product></Item>
-                        <Item><Product>502133</Product></Item>
-                        <Item><Product>502002</Product></Item>
-                        <Item><Product>502003</Product></Item>
-                        <Item><Product>502073</Product></Item>
-                        <Item><Product>502074</Product></Item>
+                        <Item><Product>502034</Product></Item>
                     </List>
                 </ProductList>
             </Values>
         </Asset>
     </ModOp>
 
-    <!-- Construction materials category: SBR Construction Materials (2001228060), copy of ConstructionMaterials (501957) -->
+    <!-- Construction materials category: SBR Construction Materials (2001228060), holds ConstructionMaterials (501957) -->
     <ModOp Type="addNextSibling" GUID="501957">
         <Asset>
             <Template>ProductList</Template>
@@ -136,37 +109,14 @@
                 </Standard>
                 <ProductList>
                     <List>
-                        <Item><Product>1010196</Product></Item>
-                        <Item><Product>1010205</Product></Item>
-                        <Item><Product>1010210</Product></Item>
-                        <Item><Product>1010218</Product></Item>
-                        <Item><Product>1010221</Product></Item>
-                        <Item><Product>1010207</Product></Item>
-                        <Item><Product>1010202</Product></Item>
-                        <Item><Product>1010224</Product></Item>
-                        <Item><Product>1010223</Product></Item>
-                        <Item><Product>112706</Product></Item>
-                        <Item><Product>112518</Product></Item>
-                        <Item><Product>112520</Product></Item>
-                        <Item><Product>112523</Product></Item>
-                        <Item><Product>115980</Product></Item>
-                        <Item><Product>114356</Product></Item>
-                        <Item><Product>114402</Product></Item>
-                        <Item><Product>134623</Product></Item>
-                        <Item><Product>846</Product></Item>
-                        <Item><Product>847</Product></Item>
-                        <Item><Product>848</Product></Item>
-                        <Item><Product>849</Product></Item>
-                        <Item><Product>850</Product></Item>
-                        <Item><Product>838</Product></Item>
-                        <Item><Product>840</Product></Item>
+                        <Item><Product>501957</Product></Item>
                     </List>
                 </ProductList>
             </Values>
         </Asset>
     </ModOp>
 
-    <!-- Raw materials category: SBR Raw Materials (2001228061), copy of AllRawMaterials_SouthAmericaSort (502053) -->
+    <!-- Raw materials category: SBR Raw Materials (2001228061), holds AllRawMaterials_SouthAmericaSort (502053) -->
     <ModOp Type="addNextSibling" GUID="502053">
         <Asset>
             <Template>ProductList</Template>
@@ -178,17 +128,14 @@
                 </Standard>
                 <ProductList>
                     <List>
-                        <Item><Product>502050</Product></Item>
-                        <Item><Product>502049</Product></Item>
-                        <Item><Product>502051</Product></Item>
-                        <Item><Product>502075</Product></Item>
+                        <Item><Product>502053</Product></Item>
                     </List>
                 </ProductList>
             </Values>
         </Asset>
     </ModOp>
 
-    <!-- Agriculture category: SBR Agricultural Products (2001228062), copy of AllAgricultureGoods_SouthAmericaSort (502041) -->
+    <!-- Agriculture category: SBR Agricultural Products (2001228062), holds AllAgricultureGoods_SouthAmericaSort (502041) -->
     <ModOp Type="addNextSibling" GUID="502041">
         <Asset>
             <Template>ProductList</Template>
@@ -200,17 +147,14 @@
                 </Standard>
                 <ProductList>
                     <List>
-                        <Item><Product>502038</Product></Item>
-                        <Item><Product>502037</Product></Item>
-                        <Item><Product>502039</Product></Item>
-                        <Item><Product>502076</Product></Item>
+                        <Item><Product>502041</Product></Item>
                     </List>
                 </ProductList>
             </Values>
         </Asset>
     </ModOp>
 
-    <!-- Intermediate goods category: SBR Intermediate Products (2001228063), copy of AllIntermediateGoods_SouthAmericaSort (502047) -->
+    <!-- Intermediate goods category: SBR Intermediate Products (2001228063), holds AllIntermediateGoods_SouthAmericaSort (502047) -->
     <ModOp Type="addNextSibling" GUID="502047">
         <Asset>
             <Template>ProductList</Template>
@@ -222,10 +166,7 @@
                 </Standard>
                 <ProductList>
                     <List>
-                        <Item><Product>502044</Product></Item>
-                        <Item><Product>502043</Product></Item>
-                        <Item><Product>502045</Product></Item>
-                        <Item><Product>502077</Product></Item>
+                        <Item><Product>502047</Product></Item>
                     </List>
                 </ProductList>
             </Values>

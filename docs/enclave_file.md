@@ -319,7 +319,7 @@ SBR sets `AttractivenessConfig` on HappinessBalancing (141576) for `Mod1` with `
 
 ## Goods lists
 
-SBR's goods menu is seven assets: the filter 2001228057 and six main lists 2001228058 to 2001228063, copied from the New World originals and pointing at the vanilla small lists. An Enclave makes the product lists for its own people and its own goods, then adds its goods to SBR's six main lists.
+SBR's goods menu is seven assets: the filter 2001228057 and six main lists 2001228058 to 2001228063. Each main list holds one entry, its matching vanilla New World list (502067, 502034, 501957, 502053, 502041 and 502047), so every good any mod adds to the vanilla list also shows in every Enclave. An Enclave makes the product lists for its own people and its own goods, then adds its goods to SBR's six main lists.
 
 ## A full example
 
