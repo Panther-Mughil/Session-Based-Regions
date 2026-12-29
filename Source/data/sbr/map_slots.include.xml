@@ -1,0 +1,227 @@
+<ModOps>
+    <!-- MapGenerator and RandomMapObject slot counts per island size for Mod1. -->
+    <!-- Row 48: slot counts. MapGenerator (2002538) mine slots, halfway between
+         the Old World (Moderate) and New World (Colony01) values, halves rounded up. -->
+    <ModOp Type="add" GUID="2002538" Path="/Values/MapGenerator/MineSlotCountPerResourceAmount/Low/Region">
+        <Mod1>
+            <IslandSize>
+                <Small>
+                    <Min>2</Min>
+                    <Max>4</Max>
+                </Small>
+                <Medium>
+                    <Min>3</Min>
+                    <Max>4</Max>
+                </Medium>
+                <Large>
+                    <Min>4</Min>
+                    <Max>5</Max>
+                </Large>
+            </IslandSize>
+        </Mod1>
+    </ModOp>
+    <ModOp Type="add" GUID="2002538" Path="/Values/MapGenerator/MineSlotCountPerResourceAmount/Medium/Region">
+        <Mod1>
+            <IslandSize>
+                <Small>
+                    <Min>3</Min>
+                    <Max>5</Max>
+                </Small>
+                <Medium>
+                    <Min>4</Min>
+                    <Max>6</Max>
+                </Medium>
+                <Large>
+                    <Min>5</Min>
+                    <Max>7</Max>
+                </Large>
+            </IslandSize>
+        </Mod1>
+    </ModOp>
+    <ModOp Type="add" GUID="2002538" Path="/Values/MapGenerator/MineSlotCountPerResourceAmount/High/Region">
+        <Mod1>
+            <IslandSize>
+                <Small>
+                    <Min>4</Min>
+                    <Max>6</Max>
+                </Small>
+                <Medium>
+                    <Min>5</Min>
+                    <Max>7</Max>
+                </Medium>
+                <Large>
+                    <Min>6</Min>
+                    <Max>8</Max>
+                </Large>
+            </IslandSize>
+        </Mod1>
+    </ModOp>
+
+    <!-- Row 48: random slot clay (100417), halfway between the Old and New World
+         values, never lower than New World except High Small at most 2. -->
+    <ModOp Type="add" GUID="100417" Path="/Values/RandomMapObject/MapGeneratorSlotCountOverride/Low/Region">
+        <Mod1>
+            <IslandSize>
+                <Small>
+                    <Max>1</Max>
+                </Small>
+                <Medium>
+                    <Min>1</Min>
+                    <Max>2</Max>
+                </Medium>
+                <Large>
+                    <Min>2</Min>
+                    <Max>3</Max>
+                </Large>
+            </IslandSize>
+        </Mod1>
+    </ModOp>
+    <ModOp Type="add" GUID="100417" Path="/Values/RandomMapObject/MapGeneratorSlotCountOverride/Medium/Region">
+        <Mod1>
+            <IslandSize>
+                <Small>
+                    <Max>1</Max>
+                </Small>
+                <Medium>
+                    <Min>1</Min>
+                    <Max>2</Max>
+                </Medium>
+                <Large>
+                    <Min>2</Min>
+                    <Max>3</Max>
+                </Large>
+            </IslandSize>
+        </Mod1>
+    </ModOp>
+    <ModOp Type="add" GUID="100417" Path="/Values/RandomMapObject/MapGeneratorSlotCountOverride/High/Region">
+        <Mod1>
+            <IslandSize>
+                <Small>
+                    <Max>2</Max>
+                </Small>
+                <Medium>
+                    <Min>2</Min>
+                    <Max>3</Max>
+                </Medium>
+                <Large>
+                    <Min>3</Min>
+                    <Max>4</Max>
+                </Large>
+            </IslandSize>
+        </Mod1>
+    </ModOp>
+
+    <!-- Row 48: random slot gas arctic (113750), copy of its Arctic row (unchanged) -->
+    <ModOp Type="add" GUID="113750" Path="/Values/RandomMapObject/MapGeneratorSlotCountOverride/Low/Region">
+        <Mod1>
+            <IslandSize>
+                <Small>
+                    <Min>13</Min>
+                    <Max>13</Max>
+                </Small>
+                <Medium>
+                    <Min>13</Min>
+                    <Max>13</Max>
+                </Medium>
+                <Large>
+                    <Min>13</Min>
+                    <Max>13</Max>
+                </Large>
+            </IslandSize>
+        </Mod1>
+    </ModOp>
+    <ModOp Type="add" GUID="113750" Path="/Values/RandomMapObject/MapGeneratorSlotCountOverride/Medium/Region">
+        <Mod1>
+            <IslandSize>
+                <Small>
+                    <Min>13</Min>
+                    <Max>13</Max>
+                </Small>
+                <Medium>
+                    <Min>13</Min>
+                    <Max>13</Max>
+                </Medium>
+                <Large>
+                    <Min>13</Min>
+                    <Max>13</Max>
+                </Large>
+            </IslandSize>
+        </Mod1>
+    </ModOp>
+    <ModOp Type="add" GUID="113750" Path="/Values/RandomMapObject/MapGeneratorSlotCountOverride/High/Region">
+        <Mod1>
+            <IslandSize>
+                <Small>
+                    <Min>13</Min>
+                    <Max>13</Max>
+                </Small>
+                <Medium>
+                    <Min>13</Min>
+                    <Max>13</Max>
+                </Medium>
+                <Large>
+                    <Min>13</Min>
+                    <Max>13</Max>
+                </Large>
+            </IslandSize>
+        </Mod1>
+    </ModOp>
+
+    <!-- Row 48: random slot oil pump (100849), halfway between the Old World
+         (Moderate) and New World (Colony01) values, halves rounded up; a missing
+         Old World small-island row is half the New World value, rounded up. -->
+    <ModOp Type="add" GUID="100849" Path="/Values/RandomMapObject/MapGeneratorSlotCountOverride/Low/Region">
+        <Mod1>
+            <IslandSize>
+                <Small>
+                    <Min>2</Min>
+                    <Max>3</Max>
+                </Small>
+                <Medium>
+                    <Min>3</Min>
+                    <Max>7</Max>
+                </Medium>
+                <Large>
+                    <Min>6</Min>
+                    <Max>11</Max>
+                </Large>
+            </IslandSize>
+        </Mod1>
+    </ModOp>
+    <ModOp Type="add" GUID="100849" Path="/Values/RandomMapObject/MapGeneratorSlotCountOverride/Medium/Region">
+        <Mod1>
+            <IslandSize>
+                <Small>
+                    <Min>2</Min>
+                    <Max>5</Max>
+                </Small>
+                <Medium>
+                    <Min>4</Min>
+                    <Max>9</Max>
+                </Medium>
+                <Large>
+                    <Min>7</Min>
+                    <Max>13</Max>
+                </Large>
+            </IslandSize>
+        </Mod1>
+    </ModOp>
+    <ModOp Type="add" GUID="100849" Path="/Values/RandomMapObject/MapGeneratorSlotCountOverride/High/Region">
+        <Mod1>
+            <IslandSize>
+                <Small>
+                    <Min>3</Min>
+                    <Max>6</Max>
+                </Small>
+                <Medium>
+                    <Min>6</Min>
+                    <Max>10</Max>
+                </Medium>
+                <Large>
+                    <Min>8</Min>
+                    <Max>15</Max>
+                </Large>
+            </IslandSize>
+        </Mod1>
+    </ModOp>
+</ModOps>

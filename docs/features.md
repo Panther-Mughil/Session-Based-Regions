@@ -27,7 +27,7 @@ SBR creates an empty Mod1 build menu for both menu views. It holds one shared **
 
 The quick bar starts empty in every base region (Old World, New World, Arctic and Enbesa), so the second Enclave starts empty too; the player pins the buttons they like, and the game keeps pins already saved. SBR empties the ready-made buttons in all base regions, so a player with SBR knows why; other mods' rows (Mod2, Mod3) are not touched.
 
-The right-click wheel switch lives in the separate `quick_menus` module (`data/sbr/quick_menus.include.xml`, `quick_menus.lua`; trigger Run Enclave Quick Menus 2001229999, 500 ms). The quick bar itself is emptied by plain ModOps in `data/sbr/menu.include.xml`; no script touches pins. It reads which sessions are Enclaves only from the scanner's published result. If the scan is not ready it does nothing and retries. The module and `sbr.lua` do not depend on each other's order, and either failing leaves the other working.
+The right-click wheel switch lives in the separate `quick_menus` module (`data/sbr/quick_menus.include.xml`, `quick_menus.lua`; trigger Run Enclave Quick Menus 2001229999, 500 ms). The quick bar itself is emptied by plain ModOps in `data/sbr/menu.include.xml`; the ornament AssociatedRegions edits are in `data/sbr/ornament_regions.include.xml`; no script touches pins. It reads which sessions are Enclaves only from the scanner's published result. If the scan is not ready it does nothing and retries. The module and `sbr.lua` do not depend on each other's order, and either failing leaves the other working.
 
 ## Ornament menu
 

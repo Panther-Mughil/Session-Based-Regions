@@ -45,10 +45,10 @@ An **Enclave author** (a mod maker who builds an Enclave on top of SBR) uses a G
 | 2001229844 | Enclave Product List (Raw Materials) | — | ProductList | Main goods list holding raw materials | data/sbr/goods_filter.include.xml | | Yes, adds its own goods at the top of this list |
 | 2001229845 | Enclave Product List (Agricultural Products) | — | ProductList | Main goods list holding agricultural products | data/sbr/goods_filter.include.xml | | Yes, adds its own goods at the top of this list |
 | 2001229846 | Enclave Product List (Intermediate Products) | — | ProductList | Main goods list holding intermediate products | data/sbr/goods_filter.include.xml | | Yes, adds its own goods at the top of this list |
-| 2001229850 | Enclave Fire Incidents | — | FeatureUnlock | Mod1 fire incident flag used by the Mod1 incident start row | data/sbr/region_settings.include.xml | | No |
-| 2001229851 | Enclave Riot Incidents | — | FeatureUnlock | Mod1 riot incident flag used by the Mod1 incident start row | data/sbr/region_settings.include.xml | | No |
-| 2001229852 | Enclave Illness Incidents | — | FeatureUnlock | Mod1 illness incident flag used by the Mod1 incident start row | data/sbr/region_settings.include.xml | | No |
-| 2001229853 | Enclave Explosion Incidents | — | FeatureUnlock | Mod1 explosion incident flag used by the Mod1 incident start row | data/sbr/region_settings.include.xml | | No |
+| 2001229850 | Enclave Fire Incidents | — | FeatureUnlock | Mod1 fire incident flag used by the Mod1 incident start row | data/sbr/incidents.include.xml | | No |
+| 2001229851 | Enclave Riot Incidents | — | FeatureUnlock | Mod1 riot incident flag used by the Mod1 incident start row | data/sbr/incidents.include.xml | | No |
+| 2001229852 | Enclave Illness Incidents | — | FeatureUnlock | Mod1 illness incident flag used by the Mod1 incident start row | data/sbr/incidents.include.xml | | No |
+| 2001229853 | Enclave Explosion Incidents | — | FeatureUnlock | Mod1 explosion incident flag used by the Mod1 incident start row | data/sbr/incidents.include.xml | | No |
 | 2001229854 | Enclave Constructable Only Text | Constructable only in Enclaves | Text | Build-menu tooltip row naming Mod1 as the Enclave region | data/sbr/region_settings.include.xml | | No |
 | 2001229860 | Enclave Amazonas Garden Bonus | Amazon Garden | GuildhouseBuff | Mod1 botanical garden bonus (+25% productivity) for Amazonas farms | data/sbr/garden_buffs.include.xml | | Yes, adds its farms to `EffectTargets` |
 | 2001229861 | Enclave Near East Garden Bonus | Near East Garden | GuildhouseBuff | Mod1 botanical garden bonus (+25% productivity) for Near East farms | data/sbr/garden_buffs.include.xml | | Yes, adds its farms to `EffectTargets` |

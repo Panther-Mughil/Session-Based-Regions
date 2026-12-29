@@ -1,0 +1,327 @@
+<ModOps>
+    <!-- Mod1 incident flags and incident rows: fires, riots, illness, explosions and Arctic illness. -->
+    <!-- SBR's own Mod1 incident flags. Copies of the four vanilla Old World incident
+         flags: FireIncidents (140595), RiotIncidents (140596), IllnessIncidents (140597)
+         and ExplosionIncidents (141671). Each has SBR's own GUID. The vanilla flags carry
+         an inline Trigger (not a separate Trigger asset); here the condition is
+         ConditionAlwaysTrue so the flag unlocks itself and Mod1 incidents depend on no
+         vanilla building. Each Enclave's AreaPopulationUnlocks rows set when incidents
+         start. -->
+
+    <!-- Mod1 copy of FireIncidents (140595) -->
+    <ModOp Type="addNextSibling" GUID="140595">
+        <Asset>
+            <Template>FeatureUnlock</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001229850</GUID>
+                    <Name>Enclave Fire Incidents</Name>
+                    <IconFilename>data/ui/2kimages/main/3dicons/icon_fire_house.png</IconFilename>
+                </Standard>
+                <Locked />
+                <Trigger>
+                    <TriggerCondition>
+                        <Template>ConditionAlwaysTrue</Template>
+                        <Values>
+                            <Condition />
+                            <ConditionAlwaysTrue />
+                        </Values>
+                    </TriggerCondition>
+                    <ResetTrigger>
+                        <IsBaseAutoCreateAsset>1</IsBaseAutoCreateAsset>
+                        <Values>
+                            <EmptyAutoCreateValue />
+                        </Values>
+                    </ResetTrigger>
+                </Trigger>
+                <TriggerSetup />
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- Mod1 copy of RiotIncidents (140596) -->
+    <ModOp Type="addNextSibling" GUID="140596">
+        <Asset>
+            <Template>FeatureUnlock</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001229851</GUID>
+                    <Name>Enclave Riot Incidents</Name>
+                    <IconFilename>data/ui/2kimages/main/3dicons/icon_police.png</IconFilename>
+                </Standard>
+                <Locked />
+                <Trigger>
+                    <TriggerCondition>
+                        <Template>ConditionAlwaysTrue</Template>
+                        <Values>
+                            <Condition />
+                            <ConditionAlwaysTrue />
+                        </Values>
+                    </TriggerCondition>
+                    <ResetTrigger>
+                        <IsBaseAutoCreateAsset>1</IsBaseAutoCreateAsset>
+                        <Values>
+                            <EmptyAutoCreateValue />
+                        </Values>
+                    </ResetTrigger>
+                </Trigger>
+                <TriggerSetup />
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- Mod1 copy of IllnessIncidents (140597) -->
+    <ModOp Type="addNextSibling" GUID="140597">
+        <Asset>
+            <Template>FeatureUnlock</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001229852</GUID>
+                    <Name>Enclave Illness Incidents</Name>
+                    <IconFilename>data/ui/2kimages/main/3dicons/icon_hospital.png</IconFilename>
+                </Standard>
+                <Locked />
+                <Trigger>
+                    <TriggerCondition>
+                        <Template>ConditionAlwaysTrue</Template>
+                        <Values>
+                            <Condition />
+                            <ConditionAlwaysTrue />
+                        </Values>
+                    </TriggerCondition>
+                    <ResetTrigger>
+                        <IsBaseAutoCreateAsset>1</IsBaseAutoCreateAsset>
+                        <Values>
+                            <EmptyAutoCreateValue />
+                        </Values>
+                    </ResetTrigger>
+                </Trigger>
+                <TriggerSetup />
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- Mod1 copy of ExplosionIncidents (141671) -->
+    <ModOp Type="addNextSibling" GUID="141671">
+        <Asset>
+            <Template>FeatureUnlock</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001229853</GUID>
+                    <Name>Enclave Explosion Incidents</Name>
+                    <IconFilename>data/ui/2kimages/main/icons/icon_bomb.png</IconFilename>
+                </Standard>
+                <Locked />
+                <Trigger>
+                    <TriggerCondition>
+                        <Template>ConditionAlwaysTrue</Template>
+                        <Values>
+                            <Condition />
+                            <ConditionAlwaysTrue />
+                        </Values>
+                    </TriggerCondition>
+                    <ResetTrigger>
+                        <IsBaseAutoCreateAsset>1</IsBaseAutoCreateAsset>
+                        <Values>
+                            <EmptyAutoCreateValue />
+                        </Values>
+                    </ResetTrigger>
+                </Trigger>
+                <TriggerSetup />
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- Row 42: PerRegionUnlocks on GeneralIncidentConfiguration (2001023).
+         Mod1 has its own incident flags (Enclave Fire Incidents 2001229850,
+         Enclave Riot Incidents 2001229851, Enclave Illness Incidents 2001229852,
+         Enclave Explosion Incidents 2001229853) and empty
+         AreaPopulationUnlocks; each Enclave adds its own population rows and counts
+         per incident. ArcticIllness stays as vanilla: its area unlock needs Explorers
+         (112642), who cannot live in Mod1, so vanilla switches Arctic Illness off
+         outside the Arctic. -->
+    <ModOp Type="merge" GUID="2001023" Path="/Values/GeneralIncidentConfiguration/PerRegionUnlocks">
+        <Mod1>
+            <IncidentUnlocks>
+                <Fire>
+                    <RegionIncidentUnlock>2001229850</RegionIncidentUnlock>
+                    <AreaPopulationUnlocks />
+                </Fire>
+                <Riot>
+                    <RegionIncidentUnlock>2001229851</RegionIncidentUnlock>
+                    <AreaPopulationUnlocks />
+                </Riot>
+                <Illness>
+                    <RegionIncidentUnlock>2001229852</RegionIncidentUnlock>
+                    <AreaPopulationUnlocks />
+                </Illness>
+                <Explosion>
+                    <RegionIncidentUnlock>2001229853</RegionIncidentUnlock>
+                    <AreaPopulationUnlocks />
+                </Explosion>
+                <ArcticIllness>
+                    <RegionIncidentUnlock>116039</RegionIncidentUnlock>
+                    <AreaPopulationUnlocks>
+                        <Item>
+                            <Population>112642</Population>
+                            <Amount>1</Amount>
+                        </Item>
+                    </AreaPopulationUnlocks>
+                </ArcticIllness>
+            </IncidentUnlocks>
+        </Mod1>
+    </ModOp>
+
+    <!-- Row 43: IncidentCommunication on GeneralIncidentConfiguration (2001023).
+         Kept: the Old World and New World use the same fire crews, voices and notices,
+         and the game needs a crew. Mod1 uses the same shared definitions, shared by
+         several regions. -->
+    <ModOp Type="merge" GUID="2001023" Path="/Values/GeneralIncidentConfiguration/IncidentCommunication">
+        <Mod1>
+            <Communication>
+                <FireDefault>
+                    <CommunicationDefinition>141666</CommunicationDefinition>
+                </FireDefault>
+                <FireIndustry>
+                    <CommunicationDefinition>141713</CommunicationDefinition>
+                </FireIndustry>
+                <FireBombardment>
+                    <CommunicationDefinition>141718</CommunicationDefinition>
+                </FireBombardment>
+                <FireExplosion>
+                    <CommunicationDefinition>141717</CommunicationDefinition>
+                </FireExplosion>
+                <FireShipped>
+                    <CommunicationDefinition>141719</CommunicationDefinition>
+                </FireShipped>
+                <FireFromMob>
+                    <CommunicationDefinition>141716</CommunicationDefinition>
+                </FireFromMob>
+                <FireCheat>
+                    <CommunicationDefinition>141666</CommunicationDefinition>
+                </FireCheat>
+                <RiotDefault>
+                    <CommunicationDefinition>141667</CommunicationDefinition>
+                </RiotDefault>
+                <RiotIndustry>
+                    <CommunicationDefinition>141672</CommunicationDefinition>
+                </RiotIndustry>
+                <RiotCheat>
+                    <CommunicationDefinition>141667</CommunicationDefinition>
+                </RiotCheat>
+                <IllnessDefault>
+                    <CommunicationDefinition>141668</CommunicationDefinition>
+                </IllnessDefault>
+                <IllnessIndustry>
+                    <CommunicationDefinition>141720</CommunicationDefinition>
+                </IllnessIndustry>
+                <IllnessCheat>
+                    <CommunicationDefinition>141668</CommunicationDefinition>
+                </IllnessCheat>
+                <IllnessShipped>
+                    <CommunicationDefinition>142369</CommunicationDefinition>
+                </IllnessShipped>
+                <ExplosionDefault>
+                    <CommunicationDefinition>141669</CommunicationDefinition>
+                </ExplosionDefault>
+                <ExplosionIndustry>
+                    <CommunicationDefinition>141721</CommunicationDefinition>
+                </ExplosionIndustry>
+                <ExplosionFromMob>
+                    <CommunicationDefinition>141722</CommunicationDefinition>
+                </ExplosionFromMob>
+                <ExplosionCheat>
+                    <CommunicationDefinition>141669</CommunicationDefinition>
+                </ExplosionCheat>
+                <ExplosionFromDamage>
+                    <CommunicationDefinition>141669</CommunicationDefinition>
+                </ExplosionFromDamage>
+                <AnarchyFire>
+                    <CommunicationDefinition>142651</CommunicationDefinition>
+                </AnarchyFire>
+                <AnarchyRiot>
+                    <CommunicationDefinition>142652</CommunicationDefinition>
+                </AnarchyRiot>
+                <AnarchyExplosion>
+                    <CommunicationDefinition>142653</CommunicationDefinition>
+                </AnarchyExplosion>
+            </Communication>
+        </Mod1>
+    </ModOp>
+
+    <!-- Row 44: ResolverConfigurationPerRegion on the three incidents.
+         Kept: the Old World and New World use the same fire crews, and the game needs
+         a crew. Mod1 uses the same shared resolver stories, shared by several regions. -->
+    <ModOp Type="merge" GUID="2001025" Path="/Values/Incident/ResolverConfigurationPerRegion">
+        <Mod1>
+            <ResolverConfigs>
+                <Item>
+                    <FileName>data/graphics/effects/city_incidents/fire/stories/ci_fire_story_02.cfg</FileName>
+                </Item>
+            </ResolverConfigs>
+            <ResolverNextToCarSpawnRight>data/graphics/effects/city_incidents/fire/stories/ci_fire_story_01.cfg</ResolverNextToCarSpawnRight>
+            <ResolverNextToCarSpawnLeft>data/graphics/effects/city_incidents/fire/stories/ci_fire_story_03.cfg</ResolverNextToCarSpawnLeft>
+        </Mod1>
+    </ModOp>
+    <ModOp Type="merge" GUID="2001040" Path="/Values/Incident/ResolverConfigurationPerRegion">
+        <Mod1>
+            <ResolverConfigs>
+                <Item>
+                    <FileName>data/graphics/effects/city_incidents/riot/stories/ci_riot_story_01.cfg</FileName>
+                    <SpawnPlace>DEMAGOGUE</SpawnPlace>
+                </Item>
+            </ResolverConfigs>
+            <ResolverNextToCarSpawnRight>data/graphics/effects/city_incidents/riot/stories/ci_riot_story_03.cfg</ResolverNextToCarSpawnRight>
+            <ResolverNextToCarSpawnLeft>data/graphics/effects/city_incidents/riot/stories/ci_riot_story_02.cfg</ResolverNextToCarSpawnLeft>
+        </Mod1>
+    </ModOp>
+    <ModOp Type="merge" GUID="140585" Path="/Values/Incident/ResolverConfigurationPerRegion">
+        <Mod1>
+            <ResolverConfigs>
+                <Item>
+                    <FileName>data/graphics/effects/city_incidents/illness/stories/ci_illness_story_01.cfg</FileName>
+                </Item>
+            </ResolverConfigs>
+            <ResolverNextToCarSpawnRight>data/graphics/effects/city_incidents/illness/stories/ci_illness_story_04.cfg</ResolverNextToCarSpawnRight>
+            <ResolverNextToCarSpawnLeft>data/graphics/effects/city_incidents/illness/stories/ci_illness_story_03.cfg</ResolverNextToCarSpawnLeft>
+        </Mod1>
+    </ModOp>
+
+    <!-- Row 45: IncidentMurmur on the three incidents.
+         Kept: the Old World and New World use the same voices, and the game needs a
+         crew. Mod1 uses the same shared murmurs, shared by several regions. -->
+    <ModOp Type="merge" GUID="2001025" Path="/Values/Incident/IncidentMurmur">
+        <Mod1>
+            <Murmur>IncidentFire</Murmur>
+        </Mod1>
+    </ModOp>
+    <ModOp Type="merge" GUID="2001040" Path="/Values/Incident/IncidentMurmur">
+        <Mod1>
+            <Murmur>IncidentRiot</Murmur>
+        </Mod1>
+    </ModOp>
+    <ModOp Type="merge" GUID="140585" Path="/Values/Incident/IncidentMurmur">
+        <Mod1>
+            <Murmur>IncidentIllness</Murmur>
+        </Mod1>
+    </ModOp>
+
+    <!-- Row 44: ResolverConfigurationPerRegion on ArcticIllnessIncident (142753),
+         copy of its Arctic row, shared by several regions -->
+    <ModOp Type="merge" GUID="142753" Path="/Values/Incident/ResolverConfigurationPerRegion">
+        <Mod1>
+            <ResolverConfigs>
+                <Item>
+                    <FileName>data/graphics/effects/city_incidents/illness/stories/ci_arctic_illness_story_01.cfg</FileName>
+                </Item>
+            </ResolverConfigs>
+        </Mod1>
+    </ModOp>
+
+    <!-- Row 45: IncidentMurmur on ArcticIllnessIncident (142753), copy of its Arctic row, shared by several regions -->
+    <ModOp Type="merge" GUID="142753" Path="/Values/Incident/IncidentMurmur">
+        <Mod1>
+            <Murmur>Arctic_IncidentIllness</Murmur>
+        </Mod1>
+    </ModOp>
+</ModOps>
