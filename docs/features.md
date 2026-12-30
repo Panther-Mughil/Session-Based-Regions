@@ -54,6 +54,8 @@ SBR owns twelve shared streets. Nine are buildable and sit in the Network tab:
 
 The other three are quay streets: a road dragged on water becomes the quay street of its own set. They are never in a tab, the quick bar or an Enclave file.
 
+Enclave Dirt Road (2001229801) and Enclave Paved Street (2001229802) are also allowed in the Old World (`AssociatedRegions` `Moderate;Mod1`), so a pinned road builds there without a red region list; the other streets stay Mod1 only.
+
 Inside an Enclave, its file sets when each of the nine buildable items opens: from the start, never, or at a population tier and count. `dirt_road` and `brick_road` are open from the start by default; the rest are closed. `"never"` keeps an item closed in normal and creative mode. Details are in [the network part](enclave_file.md#the-network-part).
 
 ## Goods filter

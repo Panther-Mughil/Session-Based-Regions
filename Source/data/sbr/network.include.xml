@@ -116,7 +116,7 @@
                 </Text>
                 <Building>
                     <SkipUnlockMessage>1</SkipUnlockMessage>
-                    <AssociatedRegions>Mod1</AssociatedRegions>
+                    <AssociatedRegions>Moderate;Mod1</AssociatedRegions>
                 </Building>
                 <Ornament />
             </Values>
@@ -215,7 +215,7 @@
                     <TextOverride>1010035</TextOverride>
                 </Text>
                 <Building>
-                    <AssociatedRegions>Mod1</AssociatedRegions>
+                    <AssociatedRegions>Moderate;Mod1</AssociatedRegions>
                 </Building>
                 <Ornament />
             </Values>
