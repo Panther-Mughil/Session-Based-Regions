@@ -12,8 +12,12 @@
          other quay streets are never in a tab, the quick bar or an Enclave file. They
          are reached only by a road laid on water of their own set.
          Source vanilla asset is the addNextSibling anchor and the block copied
-         verbatim: 1000178, 1010035, 1010567, 1010136, 112842, 112113, 601443,
-         114523, 119029, 117729.
+         verbatim: 1010567, 1010136, 112842, 112113, 601443, 114523, 119029,
+         117729. Enclave Dirt Road (2001229801) and Enclave Paved Street
+         (2001229802) keep the structure of Dirt Road (1000178) and Paved Street
+         (1010035) but use SBR's own street pictures under
+         data/panther/sbr/streets/; the paved street uses streetdecal_var_ext.txt
+         (following AF Fast Street 119029).
          Inherited vanilla links kept: bridges 101328, 101587, 101384;
          AdaptToNeighbors group names unchanged so clones adapt to vanilla and to
          each other. Names come from TextOverride to each vanilla original
@@ -61,7 +65,7 @@
                     <ItemsPerCost>4</ItemsPerCost>
                 </Cost>
                 <Street>
-                    <CfgFileName>data/graphics/effects/street/earth/earth_street_01/earth_street_01.cfg</CfgFileName>
+                    <CfgFileName>data/panther/sbr/streets/dirt_road_01/dirt_road_01.cfg</CfgFileName>
                     <InvalidColor>-50116</InvalidColor>
                     <BridgeAsset>101328</BridgeAsset>
                     <InternalID>103</InternalID>
@@ -161,11 +165,11 @@
                     <ItemsPerCost>4</ItemsPerCost>
                 </Cost>
                 <Street>
-                    <CfgFileName>data/graphics/effects/street/earth/earth_street_02/earth_street_02.cfg</CfgFileName>
+                    <CfgFileName>data/panther/sbr/streets/paved_street_01/paved_street_01.cfg</CfgFileName>
                     <BridgeAsset>101587</BridgeAsset>
                     <InternalID>104</InternalID>
                     <DecalMapping>data/config/street/streetdecal.txt.bin</DecalMapping>
-                    <DecalVariation>data/config/street/streetdecal_var.txt</DecalVariation>
+                    <DecalVariation>data/config/street/streetdecal_var_ext.txt</DecalVariation>
                     <HidePropsAfterBuilding>1</HidePropsAfterBuilding>
                     <HidePropsWhileBuilding>1</HidePropsWhileBuilding>
                     <StyleRows>12</StyleRows>
