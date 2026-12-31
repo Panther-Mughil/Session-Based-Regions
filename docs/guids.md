@@ -1,6 +1,6 @@
 # SBR GUIDs
 
-This is the complete list of SBR's own numbers (GUIDs, the game's ID numbers) and names for version 1.0.3. SBR's block is **2001229800 to 2001229999**. Nothing outside this block belongs to SBR.
+This is the complete list of SBR's own numbers (GUIDs, the game's ID numbers) and names for version 1.0.4. SBR's block is **2001229800 to 2001229999**. Nothing outside this block belongs to SBR.
 
 An **Enclave author** (a mod maker who builds an Enclave on top of SBR) uses a GUID when their own files name it, for example in a ModOp or an Enclave file. A "no" means SBR owns that asset and the author does not need to name it.
 

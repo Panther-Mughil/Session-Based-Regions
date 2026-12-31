@@ -1,8 +1,8 @@
-# SBR 1.0.3 features
+# SBR 1.0.4 features
 
-This is a short guide for players and mod makers. **Version 1.0.3 has been tested in creative mode only.**
+This is a short guide for players and mod makers. **Version 1.0.4 has been tested in creative mode only.**
 
-SBR comes inside mods that add Enclaves. An Enclave is a session (a separate map you travel to) with its own build menu. Since SBR 1.0.3 every Enclave uses the game's free region slot **Mod1**.
+SBR comes inside mods that add Enclaves. An Enclave is a session (a separate map you travel to) with its own build menu. Since SBR 1.0.4 every Enclave uses the game's free region slot **Mod1**.
 
 ## Runtime scan
 
@@ -96,12 +96,12 @@ Per-building chance is the author's own: `IncidentInfectable/IncidentInfectionCh
 
 ## Logs and state files
 
-SBR writes one log file, `SBR2_log.txt`, in the game's `logs` folder, or in `Documents/Anno 1800/logs` if that cannot be written. The `apply` line carries `relocked_grey=<n>` on a session change. Its one state file is `SBR2_rightclick.txt`, which holds the player's own right-click setting while the wheel is off inside an Enclave; it is removed after the setting is restored and has held for 5 s outside Enclaves. There is no earned-item file in SBR 1.0.3. Flag progress lives in the savegame through the author's own FeatureUnlock flags.
+SBR writes one log file, `SBR2_log.txt`, in the game's `logs` folder, or in `Documents/Anno 1800/logs` if that cannot be written. The `apply` line carries `relocked_grey=<n>` on a session change. Its one state file is `SBR2_rightclick.txt`, which holds the player's own right-click setting while the wheel is off inside an Enclave; it is removed after the setting is restored and has held for 5 s outside Enclaves. There is no earned-item file in SBR 1.0.4. Flag progress lives in the savegame through the author's own FeatureUnlock flags.
 
 ## Known limits
 
-- **Tested in creative mode only** in version 1.0.3. SBR ran in a creative save on 25 December 2026: its log shows four Enclave files accepted, none skipped, and items applied. On 24 December 2026 the shared streets with internal IDs 103 to 109 were tested in game.
-- **Not tested** in version 1.0.3: a normal game, saving and reloading inside an Enclave, two saves loaded in one game process, co-op, Enclave Snow Quay Street (internal ID 114, never in a tab), the goods filter, add-on files, FeatureUnlock flag rows, `protected` removal rules, attractiveness `CitySizes` rows from two Enclaves, and placing other animals on an Enclave's own map.
+- **Tested in creative mode only** in version 1.0.4. SBR ran in a creative save on 25 December 2026: its log shows four Enclave files accepted, none skipped, and items applied. On 24 December 2026 the shared streets with internal IDs 103 to 109 were tested in game.
+- **Not tested** in version 1.0.4: a normal game, saving and reloading inside an Enclave, two saves loaded in one game process, co-op, Enclave Snow Quay Street (internal ID 114, never in a tab), the goods filter, add-on files, FeatureUnlock flag rows, `protected` removal rules, attractiveness `CitySizes` rows from two Enclaves, and placing other animals on an Enclave's own map.
 - **Co-op:** locks count for the whole company, while the script runs on each player's computer. Two players in different sessions can change each other's build menu.
 - **Shared Mod1 lists:** all Enclaves on Mod1 share one four-festival list, one goods filter, one right-click menu, one island pool, one set of garden bonuses and one set of animals.
 - **One region slot shows one wheel and one quick bar row:** the game keys the right-click wheel and the quick bar by region, so one region slot (Mod1) shows one right-click wheel for every Enclave. Every Enclave keeps its own region card in the map and region menus. The Old World row is the fallback for a second Enclave, and SBR empties the ready-made buttons there too, so it starts empty like every other row.

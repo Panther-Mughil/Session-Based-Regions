@@ -1,8 +1,8 @@
 # Session Based Regions
 
-Session Based Regions (SBR) is one shared Anno 1800 mod. Other mods build **Enclaves** on top of it. An Enclave is a session (a separate map you travel to) that a mod adds. Since SBR 1.0.3 every Enclave uses the game's free region slot **Mod1**, with its own buildings and its own build menu.
+Session Based Regions (SBR) is one shared Anno 1800 mod. Other mods build **Enclaves** on top of it. An Enclave is a session (a separate map you travel to) that a mod adds. Since SBR 1.0.4 every Enclave uses the game's free region slot **Mod1**, with its own buildings and its own build menu.
 
-Mod ID `session_based_regions`, version `1.0.3`. SBR creates an empty Mod1 build menu with one shared Networks tab, a Mod1 ornament menu, a Mod1 product filter (seven assets) and an empty Mod1 `AttractivenessConfig` (`CitySizes`). It owns eight shared streets: six buildable in the Network tab and two quay streets, and four Mod1-only animal copies. It tags no base-game building, module, slot or animal. Inside an Enclave, SBR shows that Enclave's earned items and locks the items of the other Enclaves. Outside every Enclave it changes nothing.
+Mod ID `session_based_regions`, version `1.0.4`. SBR creates an empty Mod1 build menu with one shared Networks tab, a Mod1 ornament menu, a Mod1 product filter (seven assets) and an empty Mod1 `AttractivenessConfig` (`CitySizes`). It owns eight shared streets: six buildable in the Network tab and two quay streets, and four Mod1-only animal copies. It tags no base-game building, module, slot or animal. Inside an Enclave, SBR shows that Enclave's earned items and locks the items of the other Enclaves. Outside every Enclave it changes nothing.
 
 ## Install
 
@@ -43,7 +43,7 @@ The optional `network` part sets when the shared Mod1 streets open inside your E
 }
 ```
 
-Full guides: [The Enclave file](docs/enclave_file.md), [SBR 1.0.3 features](docs/features.md) and [SBR GUIDs](docs/guids.md).
+Full guides: [The Enclave file](docs/enclave_file.md), [SBR 1.0.4 features](docs/features.md) and [SBR GUIDs](docs/guids.md).
 
 ## Community GuidRanges claims
 
@@ -71,7 +71,7 @@ SBR's claims in the community GuidRanges list (pull request 184, merged 2026-12-
 
 ## Test status
 
-Version 1.0.3 has been tested in creative mode only.
+Version 1.0.4 has been tested in creative mode only.
 
 SBR ran in a creative save on 2026-12-25: its log shows four Enclave files accepted, none skipped, and items applied. On 2026-12-24 the owner tested the shared streets with internal IDs 103 to 109 in game, and four Enclave files were accepted and three Enclaves opened in one save.
 

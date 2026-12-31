@@ -1,5 +1,5 @@
 <ModOps>
-    <!-- SBR 1.0.3 on region slot Mod1: the ornament menu behind the tree button.
+    <!-- SBR 1.0.4 on region slot Mod1: the ornament menu behind the tree button.
          One tab "Ornaments" (2001229820) holds 16 groups (2001229821-2001229836)
          with the ornaments directly inside, so every ornament sits at depth 2
          like vanilla (tab > group > ornament). The vanilla creative Culture tab

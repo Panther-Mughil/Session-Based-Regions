@@ -1,10 +1,10 @@
 # The Enclave file
 
-This guide is for mod makers who have never used Session Based Regions (SBR). It describes SBR 1.0.3, which has been tested in creative mode only. The full list of SBR's numbers and names is in [SBR GUIDs](guids.md).
+This guide is for mod makers who have never used Session Based Regions (SBR). It describes SBR 1.0.4, which has been tested in creative mode only. The full list of SBR's numbers and names is in [SBR GUIDs](guids.md).
 
 ## What an Enclave is
 
-An **Enclave** is a session (a separate map you travel to) that your mod adds. Since SBR 1.0.3 every Enclave lives on the game's unused region slot **Mod1**. It has its own buildings and its own build menu.
+An **Enclave** is a session (a separate map you travel to) that your mod adds. Since SBR 1.0.4 every Enclave lives on the game's unused region slot **Mod1**. It has its own buildings and its own build menu.
 
 The game gives every session in a region the same build menu. SBR changes that:
 
@@ -121,7 +121,7 @@ A non-empty name. It is used in the log. It does not change any text in the game
 
 ### `host`
 
-Optional, kept only for files that already have it. Since SBR 1.0.3 every Enclave lives on Mod1, and SBR does not read a host from the session asset or its `RegionID`.
+Optional, kept only for files that already have it. Since SBR 1.0.4 every Enclave lives on Mod1, and SBR does not read a host from the session asset or its `RegionID`.
 
 | Value | Result |
 |---|---|
@@ -255,7 +255,7 @@ The six shared Mod1 Network items owned by SBR. See [The network part](#the-netw
 
 ### `keep_visible`
 
-A field kept from 1.0.2 for existing files; SBR 1.0.3 accepts it and does not use it. You cannot list base-game menu items or tabs. A GUID here is claimed like any other entry, so it cannot also be in another list in the file. You also cannot keep another Enclave's item this way, because two Enclaves cannot claim the same GUID.
+A field kept from 1.0.2 for existing files; SBR 1.0.4 accepts it and does not use it. You cannot list base-game menu items or tabs. A GUID here is claimed like any other entry, so it cannot also be in another list in the file. You also cannot keep another Enclave's item this way, because two Enclaves cannot claim the same GUID.
 
 ```json
 "keep_visible": [1999000060]
@@ -720,7 +720,7 @@ If there is no `enclave_ok`, `enclave_skip`, `enclave_addon_ok` or `section_refu
 
 ## Logs and state files
 
-SBR writes one log file, `SBR2_log.txt`, in the game's `logs` folder, or in `Documents/Anno 1800/logs` if that cannot be written. Its only state file is the short-lived `SBR2_rightclick.txt` (the player's own right-click setting while the wheel is off inside an Enclave, removed after the restore holds for 5 s). There is no earned-item file in SBR 1.0.3. The only other file SBR creates is a short-lived `SBR2_probe.tmp` to test whether the log folder can be written, and it removes it at once. Flag progress lives in the savegame through the author's own FeatureUnlock flags.
+SBR writes one log file, `SBR2_log.txt`, in the game's `logs` folder, or in `Documents/Anno 1800/logs` if that cannot be written. Its only state file is the short-lived `SBR2_rightclick.txt` (the player's own right-click setting while the wheel is off inside an Enclave, removed after the restore holds for 5 s). There is no earned-item file in SBR 1.0.4. The only other file SBR creates is a short-lived `SBR2_probe.tmp` to test whether the log folder can be written, and it removes it at once. Flag progress lives in the savegame through the author's own FeatureUnlock flags.
 
 ## Checklist before release
 

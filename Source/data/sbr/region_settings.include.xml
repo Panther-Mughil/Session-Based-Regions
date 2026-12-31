@@ -1,5 +1,5 @@
 <ModOps>
-    <!-- SBR 1.0.3 on region slot Mod1: the slot-level rows of
+    <!-- SBR 1.0.4 on region slot Mod1: the slot-level rows of
          Scratch/mod1_region_research_2026_12_24/01_slot_settings.md that sit on a vanilla
          holder. Each Mod1 value is SBR's own: it follows the vanilla shape named on its row
          and copies no base-game region's people, buildings or flags.

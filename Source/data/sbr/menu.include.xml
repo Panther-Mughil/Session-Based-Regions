@@ -1,5 +1,5 @@
 <ModOps>
-    <!-- SBR 1.0.3 on region slot Mod1: the Enclave Networks shared tab, the empty Mod1 build menu
+    <!-- SBR 1.0.4 on region slot Mod1: the Enclave Networks shared tab, the empty Mod1 build menu
          for both sort orders, the Mod1 ornament menu (RegionMenu/Mod1/OrnamentsMode, one
          Ornaments tab holding 16 groups in ornaments.include.xml, plus vanilla Culture 17914),
          the Mod1 pin and right-click containers. The bulk AssociatedRegions ornament edit is
