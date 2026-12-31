@@ -1,4 +1,9 @@
 <ModOps>
+    <!-- SBR core module: Run Enclaves (2001229997) runs every 500 ms and
+         executes all three SBR scripts in order: scanner.lua, sbr.lua,
+         quick_menus.lua. Run Enclave Quick Menus (2001229999) runs at
+         700 ms and Run Enclave Scanner (2001229998) at 1900 ms with the
+         same script list, so any one living timer keeps SBR working. -->
     <ModOp Type="addNextSibling" GUID="130248">
         <Asset>
             <Template>Trigger</Template>
@@ -24,7 +29,29 @@
                                 <Values>
                                     <Action />
                                     <ActionExecuteScript>
+                                        <ScriptFileName>data/script/scanner.lua</ScriptFileName>
+                                    </ActionExecuteScript>
+                                </Values>
+                            </TriggerAction>
+                        </Item>
+                        <Item>
+                            <TriggerAction>
+                                <Template>ActionExecuteScript</Template>
+                                <Values>
+                                    <Action />
+                                    <ActionExecuteScript>
                                         <ScriptFileName>data/script/sbr.lua</ScriptFileName>
+                                    </ActionExecuteScript>
+                                </Values>
+                            </TriggerAction>
+                        </Item>
+                        <Item>
+                            <TriggerAction>
+                                <Template>ActionExecuteScript</Template>
+                                <Values>
+                                    <Action />
+                                    <ActionExecuteScript>
+                                        <ScriptFileName>data/script/quick_menus.lua</ScriptFileName>
                                     </ActionExecuteScript>
                                 </Values>
                             </TriggerAction>
@@ -55,9 +82,9 @@
         </Asset>
     </ModOp>
     <!-- SBR scanner module: same Trigger shape as Run Enclaves
-         (2001229997), 2 s ConditionTimer (the sbr.lua trigger is 500 ms),
-         auto-registered, running the
-         scanner module data/script/scanner.lua. -->
+         (2001229997), 1900 ms ConditionTimer (Run Enclaves is 500 ms,
+         Run Enclave Quick Menus is 700 ms), auto-registered, running all
+         three scripts (scanner.lua, sbr.lua, quick_menus.lua) in order. -->
     <ModOp Type="addNextSibling" GUID="130248">
         <Asset>
             <Template>Trigger</Template>
@@ -72,7 +99,7 @@
                         <Values>
                             <Condition />
                             <ConditionTimer>
-                                <TimeLimit>2000</TimeLimit>
+                                <TimeLimit>1900</TimeLimit>
                             </ConditionTimer>
                         </Values>
                     </TriggerCondition>
@@ -88,6 +115,28 @@
                                 </Values>
                             </TriggerAction>
                         </Item>
+                        <Item>
+                            <TriggerAction>
+                                <Template>ActionExecuteScript</Template>
+                                <Values>
+                                    <Action />
+                                    <ActionExecuteScript>
+                                        <ScriptFileName>data/script/sbr.lua</ScriptFileName>
+                                    </ActionExecuteScript>
+                                </Values>
+                            </TriggerAction>
+                        </Item>
+                        <Item>
+                            <TriggerAction>
+                                <Template>ActionExecuteScript</Template>
+                                <Values>
+                                    <Action />
+                                    <ActionExecuteScript>
+                                        <ScriptFileName>data/script/quick_menus.lua</ScriptFileName>
+                                    </ActionExecuteScript>
+                                </Values>
+                            </TriggerAction>
+                        </Item>
                     </TriggerActions>
                     <ResetTrigger>
                         <Template>AutoCreateTrigger</Template>
@@ -98,7 +147,7 @@
                                     <Values>
                                         <Condition />
                                         <ConditionTimer>
-                                            <TimeLimit>2000</TimeLimit>
+                                            <TimeLimit>1900</TimeLimit>
                                         </ConditionTimer>
                                     </Values>
                                 </TriggerCondition>

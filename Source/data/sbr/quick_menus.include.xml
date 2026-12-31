@@ -1,8 +1,9 @@
 <ModOps>
-    <!-- SBR quick_menus module: same Trigger shape as Run Enclave Scanner
-         (2001229998), 500 ms ConditionTimer like sbr.lua, auto-registered,
-         running the quick_menus module data/script/quick_menus.lua. Remove
-         this Include and SBR still works. -->
+    <!-- SBR quick_menus module: same Trigger shape as Run Enclaves
+         (2001229997), 700 ms ConditionTimer (Run Enclaves is 500 ms,
+         Run Enclave Scanner is 1900 ms), auto-registered, running all
+         three scripts (scanner.lua, sbr.lua, quick_menus.lua) in order.
+         Remove this Include and SBR still works. -->
     <ModOp Type="addNextSibling" GUID="130248">
         <Asset>
             <Template>Trigger</Template>
@@ -17,11 +18,33 @@
                         <Values>
                             <Condition />
                             <ConditionTimer>
-                                <TimeLimit>500</TimeLimit>
+                                <TimeLimit>700</TimeLimit>
                             </ConditionTimer>
                         </Values>
                     </TriggerCondition>
                     <TriggerActions>
+                        <Item>
+                            <TriggerAction>
+                                <Template>ActionExecuteScript</Template>
+                                <Values>
+                                    <Action />
+                                    <ActionExecuteScript>
+                                        <ScriptFileName>data/script/scanner.lua</ScriptFileName>
+                                    </ActionExecuteScript>
+                                </Values>
+                            </TriggerAction>
+                        </Item>
+                        <Item>
+                            <TriggerAction>
+                                <Template>ActionExecuteScript</Template>
+                                <Values>
+                                    <Action />
+                                    <ActionExecuteScript>
+                                        <ScriptFileName>data/script/sbr.lua</ScriptFileName>
+                                    </ActionExecuteScript>
+                                </Values>
+                            </TriggerAction>
+                        </Item>
                         <Item>
                             <TriggerAction>
                                 <Template>ActionExecuteScript</Template>
@@ -43,7 +66,7 @@
                                     <Values>
                                         <Condition />
                                         <ConditionTimer>
-                                            <TimeLimit>500</TimeLimit>
+                                            <TimeLimit>700</TimeLimit>
                                         </ConditionTimer>
                                     </Values>
                                 </TriggerCondition>
