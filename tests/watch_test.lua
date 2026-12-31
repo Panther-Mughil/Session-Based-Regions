@@ -293,6 +293,61 @@ local ok_watch = pcall(function()
 end)
 check(ok_watch, "watch load and error inside revive pcall do not escape")
 
+-- 9. event is not a table: a function value with __index gives the slots.
+print("-- scenario 9: event is a function value, not a table")
+setup()
+local ev_fn = function() end
+local enter_slot, leave_slot = {}, {}
+debug.setmetatable(ev_fn, {
+    __index = { OnSessionEnter = enter_slot, OnLeaveUIState = leave_slot },
+})
+_G.event = ev_fn
+local ok_fn = pcall(watch)
+debug.setmetatable(ev_fn, nil)
+check(ok_fn, "non-table event does not escape")
+check(enter_slot["SBR2"] ~= nil, "OnSessionEnter registered on non-table event")
+check(leave_slot["SBR2"] ~= nil, "OnLeaveUIState registered on non-table event")
+check(log_count("events | session_enter=ok | ui_state=ok") == 1,
+    "one events ok log line")
+state.core_ticks, state.quick_ticks = 0, 0
+enter_slot["SBR2"]()
+check(state.core_ticks == 1 and state.quick_ticks == 1,
+    "non-table event callback runs ticks")
+watch()
+check(log_count("events | session_enter=ok | ui_state=ok") == 1,
+    "events log is once per process")
+
+-- 10. event is nil: nothing escapes; one failed log after at most 5 tries.
+print("-- scenario 10: event is nil")
+setup()
+_G.event = nil
+local ok_nil = pcall(watch)
+check(ok_nil, "nil event does not escape")
+for _ = 1, 4 do pcall(watch) end
+check(log_count("events | session_enter=failed") == 1,
+    "nil event logs one failed line")
+check(log_count("ui_state=failed") == 1, "nil event logs ui_state failed")
+for _ = 1, 3 do pcall(watch) end
+check(log_count("events | ") == 1, "nil event log stays once per process")
+
+-- 11. Setting a callback raises an error: nothing escapes, one failed log.
+print("-- scenario 11: setting an event callback raises an error")
+setup()
+local boom = setmetatable({}, {
+    __newindex = function() error("stub event set failure", 0) end,
+})
+_G.event = {
+    OnSessionEnter = boom,
+    OnLeaveUIState = {},
+}
+local ok_set = pcall(watch)
+check(ok_set, "event set error does not escape")
+check(boom["SBR2"] == nil, "failed slot stays empty")
+check(event.OnLeaveUIState["SBR2"] ~= nil, "other slot still registered")
+for _ = 1, 4 do pcall(watch) end
+check(log_count("events | session_enter=failed:stub event set failure | ui_state=ok") == 1,
+    "failed set logged once with error text")
+
 os.remove(LOGFILE)
 if failures == 0 then
     print("ALL PASS")

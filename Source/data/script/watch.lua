@@ -21,6 +21,11 @@
 --   SBR2_LAST_FULL_AT, then after system.waitForGameTimeDelta(700) inside
 --   system.start run both ticks. Every callback is fully inside pcall: an
 --   escaping error would crash the game.
+-- The game's event may be a C++ object, not a Lua table, so no type() test
+-- is made on event or its slots. Each callback is read and set inside its own
+-- pcall, read back to confirm it stuck, and retried on later ticks up to 5
+-- times; one log line per process reports events | session_enter=... |
+-- ui_state=... with the error text when a slot failed.
 
 local IDENT = "sbr"
 local BUILD = "1.0.3"
@@ -238,21 +243,94 @@ local function on_leave_ui_state_impl(state_id)
     end)
 end
 
+local EVENT_MAX_TRIES = 5
+
+local function event_state()
+    local E = _G.SBR2_WATCH_EVENTS
+    if type(E) ~= "table" then
+        E = {
+            tries = 0,
+            logged = false,
+            session_enter = false,
+            ui_state = false,
+            session_enter_err = "",
+            ui_state_err = "",
+        }
+        _G.SBR2_WATCH_EVENTS = E
+    end
+    return E
+end
+
+local function event_error_text(err)
+    return tostring(err or "error"):gsub("[\r\n]+", "\\n"):sub(1, 300)
+end
+
+local function make_session_enter_handler()
+    return function()
+        local ok, err = pcall(on_session_enter_impl)
+        if not ok then pcall(log_error, err) end
+    end
+end
+
+local function make_leave_ui_state_handler()
+    return function(state_id)
+        local ok, err = pcall(on_leave_ui_state_impl, state_id)
+        if not ok then pcall(log_error, err) end
+    end
+end
+
+local function ensure_event_slot(E, key, field, handler)
+    local ok, err = pcall(function()
+        local container = event[field]
+        if container["SBR2"] == nil then
+            container["SBR2"] = handler
+        end
+        if container["SBR2"] == nil then
+            error("SBR2 entry did not stick")
+        end
+    end)
+    if ok then
+        E[key] = true
+        E[key .. "_err"] = ""
+        return true
+    end
+    E[key] = false
+    E[key .. "_err"] = event_error_text(err)
+    return false
+end
+
+local function log_event_result(E)
+    local se = "ok"
+    if not E.session_enter then
+        se = "failed:" .. tostring(E.session_enter_err or "error")
+    end
+    local ui = "ok"
+    if not E.ui_state then
+        ui = "failed:" .. tostring(E.ui_state_err or "error")
+    end
+    log_write(log_stamp() .. " | " .. IDENT .. " | events | session_enter="
+        .. se .. " | ui_state=" .. ui)
+end
+
 local function register_events()
-    if type(event) ~= "table" then return end
-    if type(event.OnSessionEnter) == "table"
-            and event.OnSessionEnter["SBR2"] == nil then
-        event.OnSessionEnter["SBR2"] = function()
-            local ok, err = pcall(on_session_enter_impl)
-            if not ok then pcall(log_error, err) end
+    local E = event_state()
+    if E.logged then return end
+    if not (E.session_enter and E.ui_state) and E.tries < EVENT_MAX_TRIES then
+        E.tries = E.tries + 1
+        if not E.session_enter then
+            ensure_event_slot(E, "session_enter", "OnSessionEnter",
+                make_session_enter_handler())
+        end
+        if not E.ui_state then
+            ensure_event_slot(E, "ui_state", "OnLeaveUIState",
+                make_leave_ui_state_handler())
         end
     end
-    if type(event.OnLeaveUIState) == "table"
-            and event.OnLeaveUIState["SBR2"] == nil then
-        event.OnLeaveUIState["SBR2"] = function(state_id)
-            local ok, err = pcall(on_leave_ui_state_impl, state_id)
-            if not ok then pcall(log_error, err) end
-        end
+    if not E.logged
+            and ((E.session_enter and E.ui_state)
+                or E.tries >= EVENT_MAX_TRIES) then
+        E.logged = true
+        log_event_result(E)
     end
 end
 
