@@ -18,8 +18,10 @@
 --   event.OnLeaveUIState["SBR2"]: on UI state 60 left (save loaded) clear
 --   beats, tries, SBR2_LAST, SBR2_SEEN_SESSION, SBR2_LAST_TIER_AT and
 --   SBR2_LAST_FULL_AT, then after system.waitForGameTimeDelta(700) inside
---   system.start run both ticks. Every callback is fully inside pcall: an
---   escaping error would crash the game.
+--   system.start run both ticks. If neither timer has beaten 20 s after the
+--   load, both timers are registered once each with reason=both_silent; a
+--   waiting load does nothing after a newer load or in the main menu. Every
+--   callback is fully inside pcall: an escaping error would crash the game.
 -- The game's event may be a C++ object, not a Lua table, so no type() test
 -- is made on event or its slots. Each callback is read and set inside its own
 -- pcall, read back to confirm it stuck, and retried on later ticks up to 5
@@ -229,13 +231,54 @@ local function on_session_enter_impl()
     run_ticks()
 end
 
+local function session_guid()
+    local ok, active = pcall(function() return session.getSessionGUID() end)
+    if ok and type(active) == "number" then return active end
+    return nil
+end
+
+local function beat_count(key)
+    local beats = _G.SBR2_BEATS
+    if type(beats) ~= "table" then return 0 end
+    return tonumber(beats[key]) or 0
+end
+
+local function revive_both_silent()
+    local W, _, tries = watch_state()
+    for _, t in ipairs(TIMERS) do
+        local try_no = (tonumber(tries[t.key]) or 0) + 1
+        tries[t.key] = try_no
+        pcall(function()
+            ts.Conditions.RegisterTriggerForCurrentParticipant(t.guid)
+        end)
+        log_write(log_stamp() .. " | " .. IDENT
+            .. " | timer_revive name=" .. t.name
+            .. " try=" .. tostring(try_no)
+            .. " reason=both_silent")
+        W.pending[t.key] = true
+    end
+end
+
+local function load_wait_check(load_seq)
+    if _G.SBR2_LOAD_SEQ ~= load_seq then return end
+    local sid = session_guid()
+    if sid == nil or sid == 0 then return end
+    if beat_count("main") > 0 or beat_count("backup") > 0 then return end
+    revive_both_silent()
+end
+
 local function on_leave_ui_state_impl(state_id)
     if state_id ~= 60 then return end
     reset_on_load()
+    local load_seq = (tonumber(_G.SBR2_LOAD_SEQ) or 0) + 1
+    _G.SBR2_LOAD_SEQ = load_seq
     system.start(function()
         local ok, err = pcall(function()
             system.waitForGameTimeDelta(700)
+            if _G.SBR2_LOAD_SEQ ~= load_seq then return end
             run_ticks()
+            system.waitForGameTimeDelta(20000)
+            load_wait_check(load_seq)
         end)
         if not ok then log_error(err) end
     end)

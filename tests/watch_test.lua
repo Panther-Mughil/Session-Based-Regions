@@ -87,6 +87,7 @@ local function setup(opts)
         quick_error = opts.quick_error == true,
         start_calls = 0,
         wait_calls = {},
+        wait_hook = nil,
         fail_start = opts.fail_start == true,
     }
     _G.event = {
@@ -101,6 +102,7 @@ local function setup(opts)
         end,
         waitForGameTimeDelta = function(ms)
             state.wait_calls[#state.wait_calls + 1] = ms
+            if state.wait_hook then state.wait_hook(ms) end
         end,
     }
     _G.ts = {
@@ -253,18 +255,28 @@ local before_had_tries = next(_G.SBR2_TRIES) ~= nil
 check(before_had_tries, "tries state existed before load")
 event.OnLeaveUIState["SBR2"](59)
 check(_G.SBR2_LAST ~= nil, "UI state other than 60 changes nothing")
+_G.SBR2_TRIES.sentinel = 99
+local main_before = count_value(state.revive_calls, GUID_MAIN)
+local backup_before = count_value(state.revive_calls, GUID_BACKUP)
 event.OnLeaveUIState["SBR2"](60)
 check(next(_G.SBR2_BEATS) == nil, "beats cleared on load")
-check(next(_G.SBR2_TRIES) == nil, "tries cleared on load")
+check(_G.SBR2_TRIES.sentinel == nil, "old tries cleared on load")
+check(_G.SBR2_TRIES.main == 1 and _G.SBR2_TRIES.backup == 1,
+    "one silent-repair try counted for each timer")
 check(_G.SBR2_LAST == nil, "SBR2_LAST cleared on load")
 check(_G.SBR2_SEEN_SESSION == nil, "SBR2_SEEN_SESSION cleared on load")
 check(_G.SBR2_LAST_TIER_AT == nil, "SBR2_LAST_TIER_AT cleared on load")
 check(_G.SBR2_LAST_FULL_AT == nil, "SBR2_LAST_FULL_AT cleared on load")
-check(#state.wait_calls == 1 and state.wait_calls[1] == 700,
-    "waitForGameTimeDelta(700) called once")
+check(#state.wait_calls == 2 and state.wait_calls[1] == 700
+    and state.wait_calls[2] == 20000,
+    "waitForGameTimeDelta(700) then (20000) called once each")
 check(state.start_calls == 1, "ticks ran inside system.start")
 check(state.core_ticks == 1 and state.quick_ticks == 1,
     "core tick and quick menu tick ran after load")
+check(count_value(state.revive_calls, GUID_MAIN) == main_before + 1,
+    "both silent after load: main registered once")
+check(count_value(state.revive_calls, GUID_BACKUP) == backup_before + 1,
+    "both silent after load: backup registered once")
 -- Events added once per process by key.
 local sess_fn = event.OnSessionEnter["SBR2"]
 local leave_fn = event.OnLeaveUIState["SBR2"]
@@ -356,6 +368,112 @@ check(event.OnLeaveUIState["SBR2"] ~= nil, "other slot still registered")
 for _ = 1, 4 do pcall(watch) end
 check(log_count("events | session_enter=failed:stub event set failure | ui_state=ok") == 1,
     "failed set logged once with error text")
+
+-- 12. Both timers silent after a load: both registered once, timer_back follows.
+print("-- scenario 12: both timers silent after a load")
+setup()
+watch()
+event.OnLeaveUIState["SBR2"](60)
+check(#state.wait_calls == 2 and state.wait_calls[2] == 20000,
+    "load waits 20 s after the ticks")
+check(count_value(state.revive_calls, GUID_MAIN) == 1, "main registered once")
+check(count_value(state.revive_calls, GUID_BACKUP) == 1, "backup registered once")
+check(log_count("timer_revive name=main try=1 reason=both_silent") == 1,
+    "timer_revive main try=1 reason=both_silent logged")
+check(log_count("timer_revive name=backup try=1 reason=both_silent") == 1,
+    "timer_revive backup try=1 reason=both_silent logged")
+check(_G.SBR2_TRIES.main == 1 and _G.SBR2_TRIES.backup == 1,
+    "one try counted for each timer")
+trigger("main")
+check(log_count("timer_back name=main") == 1, "timer_back main follows main beat")
+trigger("backup")
+check(log_count("timer_back name=backup") == 1, "timer_back backup follows backup beat")
+
+-- 13. One timer beats within 20 s: nothing registered by this path.
+print("-- scenario 13: one timer beats within 20 s after a load")
+setup()
+watch()
+state.wait_hook = function(ms)
+    if ms == 20000 then
+        _G.SBR2_BEATS = _G.SBR2_BEATS or {}
+        _G.SBR2_BEATS.main = 1
+    end
+end
+event.OnLeaveUIState["SBR2"](60)
+check(#state.revive_calls == 0, "main beat means nothing registered")
+check(log_count("reason=both_silent") == 0, "no both_silent revive logged")
+check(next(_G.SBR2_TRIES) == nil, "no try counted")
+setup()
+watch()
+state.wait_hook = function(ms)
+    if ms == 20000 then
+        _G.SBR2_BEATS = _G.SBR2_BEATS or {}
+        _G.SBR2_BEATS.backup = 1
+    end
+end
+event.OnLeaveUIState["SBR2"](60)
+check(#state.revive_calls == 0, "backup beat means nothing registered")
+
+-- 14. Two loads in a row: only the last one acts.
+print("-- scenario 14: two loads in a row, only the last acts")
+setup()
+watch()
+local second_fired = false
+state.wait_hook = function(ms)
+    if ms == 20000 and not second_fired then
+        second_fired = true
+        event.OnLeaveUIState["SBR2"](60)
+    end
+end
+event.OnLeaveUIState["SBR2"](60)
+check(count_value(state.revive_calls, GUID_MAIN) == 1,
+    "main registered once by the last load only")
+check(count_value(state.revive_calls, GUID_BACKUP) == 1,
+    "backup registered once by the last load only")
+check(log_count("timer_revive name=main try=1 reason=both_silent") == 1,
+    "main both_silent logged once")
+check(log_count("timer_revive name=backup try=1 reason=both_silent") == 1,
+    "backup both_silent logged once")
+check(state.core_ticks == 2, "each load ran its ticks")
+
+-- 15. Player in the main menu after the load: nothing registered.
+print("-- scenario 15: main menu after the load does nothing")
+setup()
+watch()
+state.wait_hook = function(ms)
+    if ms == 20000 then
+        _G.session.getSessionGUID = function() return nil end
+    end
+end
+event.OnLeaveUIState["SBR2"](60)
+check(#state.revive_calls == 0, "nil session in main menu registers nothing")
+setup()
+watch()
+state.wait_hook = function(ms)
+    if ms == 20000 then
+        _G.session.getSessionGUID = function() return 0 end
+    end
+end
+event.OnLeaveUIState["SBR2"](60)
+check(#state.revive_calls == 0, "session 0 in main menu registers nothing")
+
+-- 16. An error in registering does not escape; each timer still tried once.
+print("-- scenario 16: error in registering does not escape")
+setup({ revive_fail = true })
+watch()
+local ok_silent = pcall(function() event.OnLeaveUIState["SBR2"](60) end)
+check(ok_silent, "revive error does not escape")
+check(count_value(state.revive_calls, GUID_MAIN) == 1, "main registration tried once")
+check(count_value(state.revive_calls, GUID_BACKUP) == 1, "backup registration tried once")
+check(log_count("timer_revive name=main try=1 reason=both_silent") == 1,
+    "main both_silent still logged")
+check(log_count("timer_revive name=backup try=1 reason=both_silent") == 1,
+    "backup both_silent still logged")
+setup()
+watch()
+_G.ts = nil
+local ok_no_ts = pcall(function() event.OnLeaveUIState["SBR2"](60) end)
+check(ok_no_ts, "nil ts does not escape the load handler")
 
 os.remove(LOGFILE)
 if failures == 0 then
