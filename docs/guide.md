@@ -58,7 +58,7 @@ Most files also open things as the town grows:
 }
 ```
 
-`tiers` gives your population levels short names. Each `population` row then says how many of those people you need before certain things open. Goods, goods lists, fertilities and population levels go in `tier_good`, which SBR never locks.
+`tiers` gives your population levels short names. Each `population` row then says how many of those people you need before certain things open. Goods, goods lists, fertilities (what can grow on an island) and population levels go in `tier_good`, which SBR never locks.
 
 SBR opens the `population` items by itself. That hasn't been tested in a normal game yet, so add your own unlock trigger with the same count as well.
 
@@ -74,7 +74,7 @@ SBR doesn't make a map for you, so you bring your own map and session. Every Enc
 
 ### A Region card
 
-Your session points to a Region of your own. Copy a complete vanilla one, such as Region South America (5000001), give it your GUID and change the lines below. They connect SBR's roads and quays.
+A Region card is the entry that describes your map's region to the game, and your session points to one of your own. Copy a complete one of the base game's, such as Region South America (5000001), give it your GUID and change the lines below. They connect SBR's roads and quays.
 
 ```xml
 <Region>
@@ -148,7 +148,7 @@ A line with `enclave_skip` means SBR rejected your whole file. With `enclave_war
 2. `bad_json`: the file isn't valid JSON. Look for comments and trailing commas.
 3. `unsupported_format:1`: change the line to `"sbr_enclave_format": 2`.
 4. `base_game_guid:...`: that number is below 1,000,000,000, so use one of your own.
-5. `duplicate_guid:...`: something is listed twice. Only a tab may appear in `tabs` and in one other list.
+5. `duplicate_guid:...`: something is listed twice. Each GUID goes in one list. Tabs are the exception: a tab goes in `tabs` and in the list that opens it.
 6. `unknown_tier:...`: a row uses a name that you haven't put in `tiers`.
 7. `mod_id_mismatch:expected=...`: correct your `mod_id` or delete the line.
 8. **The log looks fine, but your tab is missing.** You've probably only listed it in `tabs`. Add it to `start` or `population` too.

@@ -21,7 +21,7 @@ Players never install SBR on its own, because it comes with your mod. You can ge
 
 ## Known limits
 
-- SBR has only been tested in creative mode. Normal games, saving and reloading, and add-ons are still untested.
+- SBR has only been tested in creative mode. Normal games and add-ons are still untested.
 - In co-op, two players on different maps can change each other's build menu.
 - All Enclaves share one goods filter, one festival list, one island pool and one set of animals.
 - The right-click wheel is turned off while you're inside an Enclave.

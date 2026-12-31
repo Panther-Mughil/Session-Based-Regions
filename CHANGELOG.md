@@ -4,7 +4,7 @@ All notable changes to this project are listed here. The format follows [Keep a 
 
 ## [1.0.4] - 2027-01-01
 
-1.0.3 was never released. SBR has only been tested in creative mode.
+1.0.3 was never released. SBR has only been tested in creative mode, including saving and reloading. Normal games and add-ons are still untested.
 
 ### What's new
 

@@ -123,7 +123,7 @@ Things that add-ons aren't allowed to remove. If you leave this out, your `tabs`
 ```
 
 ### keep_visible
-A leftover from older versions. SBR accepts it, but it does nothing.
+Old field. It has no effect on the menu anymore, so leave it out. GUIDs listed here still count as used.
 
 ```json
 "keep_visible": [1999000060]
@@ -139,7 +139,7 @@ SBR ignores these, so you can use them for notes.
 ## Rules
 
 - In creative mode, everything in your lists is open.
-- Each GUID belongs in only one list. Tabs are the exception, since they go in `tabs` and in one other list.
+- Each GUID goes in one list. Tabs are the exception: a tab goes in `tabs` and in the list that opens it.
 - If two mods use the same session or GUID, the mod whose `ModID` comes first alphabetically wins.
 - SBR ignores fields it doesn't know and notes them in the log.
 

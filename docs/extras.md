@@ -14,7 +14,7 @@ Put this in `data/infotips/export.bin.xml`:
 </ModOps>
 ```
 
-Put this in `data/infotips/infotips_region.include.xml`. Replace 1999000000 with your session's GUID, and 1999000100 and 1999000101 with your goods. Then set the inner `ChildCount` to the number of goods you listed.
+Put this in `data/infotips/infotips_region.include.xml`. Replace 1999000000 with your session's GUID, and 1999000100 and 1999000101 with your goods. Then set one `ChildCount` to the number of goods you listed: the one directly above the first `ExpectedValueInt` group, marked with a comment.
 
 ```xml
 <ModOps>
@@ -31,6 +31,7 @@ Put this in `data/infotips/infotips_region.include.xml`. Replace 1999000000 with
           <ElementType>
             <ElementType>2</ElementType>
           </ElementType>
+          <!-- Set this to the number of goods. -->
           <ChildCount>2</ChildCount>
           <VisibilityElement>
             <ElementType>
