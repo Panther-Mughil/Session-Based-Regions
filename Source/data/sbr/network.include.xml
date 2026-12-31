@@ -302,7 +302,7 @@
                     </Costs>
                 </Cost>
                 <Street>
-                    <CfgFileName>data/graphics/buildings/special/quay_system_01/props/quay_system_01.cfg</CfgFileName>
+                    <CfgFileName>data/panther/sbr/quays/quay_01/quay_system_01.cfg</CfgFileName>
                     <InternalID>105</InternalID>
                     <DecalMapping>data/config/street/quay_new.txt.bin</DecalMapping>
                     <DecalVariation>data/config/street/quay_new_var.txt</DecalVariation>
@@ -454,7 +454,7 @@
                     </Costs>
                 </Cost>
                 <Street>
-                    <CfgFileName>data/dlc07/graphics/buildings/special/quay_system_01/props/quay_system_01.cfg</CfgFileName>
+                    <CfgFileName>data/panther/sbr/quays/quay_street_01/quay_system_01.cfg</CfgFileName>
                     <InternalID>109</InternalID>
                     <DecalMapping>data/config/street/quay_street.txt.bin</DecalMapping>
                     <DecalVariation>data/config/street/no_var.txt</DecalVariation>

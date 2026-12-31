@@ -4,6 +4,7 @@ All notable changes to this project are listed here. The format follows [Keep a 
 
 ## [Unreleased]
 
+- Enclave Quay (2001229803) and Enclave Quay Street (2001229804) now use SBR's own quay pictures in `data/panther/sbr/quays/quay_01` and `data/panther/sbr/quays/quay_street_01`; models unchanged, and the desert and snow quay versions are unchanged for now.
 - Enclave Dirt Road (2001229801) and Enclave Paved Street (2001229802) now use SBR's own road pictures in `data/panther/sbr/streets/dirt_road_01` and `data/panther/sbr/streets/paved_street_01`, made to suit green, dry, sandy and red ground; darker and worn after the first game test; the paved street uses `streetdecal_var_ext.txt` like AF Fast Street (119029), the paved street is rougher and reaches the tile border, so it joins the dirt road without a gap, and the tile patterns are unchanged.
 - Enclave Dirt Road (2001229801) and Enclave Paved Street (2001229802) now carry `AssociatedRegions` `Moderate;Mod1`, so a pinned Enclave road is allowed in the Old World instead of showing a red region list; no other street changes.
 - Layout tidy only: `data/sbr/menu.include.xml` moves its bulk AssociatedRegions ornament edit (including the ornament fix and the twelve player trees) to `data/sbr/ornament_regions.include.xml`; `data/sbr/region_settings.include.xml` moves its incident rows to `data/sbr/incidents.include.xml` and its Row 48 slot counts to `data/sbr/map_slots.include.xml`; `assets.xml` includes them right after `menu` and `region_settings`. No behaviour change.
