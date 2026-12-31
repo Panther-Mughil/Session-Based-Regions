@@ -1,11 +1,11 @@
--- Offline test for the SBR 1.0.4 quick_menus module right-click logic
--- (Source/data/script/quick_menus.lua).
+-- Offline test for the SBR 1.0.5 quick_menus module right-click logic
+-- (Source/data/sbr/scripts/quick_menus.lua).
 -- Run from the repository root: lua5.4 tests/rightclick_test.lua
 -- Uses a stubbed ts (no game), the existing tests/ folder for SBR2_ log
 -- files (removed at the end) and a controlled clock.
 
-local SRC = "Source/data/script/quick_menus.lua"
-local SBR_SRC = "Source/data/script/sbr.lua"
+local SRC = "Source/data/sbr/scripts/quick_menus.lua"
+local SBR_SRC = "Source/data/sbr/scripts/sbr.lua"
 local LOGDIR = "tests"
 
 local failures = 0
@@ -151,7 +151,7 @@ local function setup(player_value, with_unlock, fail_set_before, scan_ready)
         _G.SBR_RUNTIME_SCAN = { ready = true, token = 1, enclaves = encl }
     end
     dofile(SRC)
-    return _G["SBR2_QUICK_MENUS_1.0.4"].tick
+    return _G["SBR2_QUICK_MENUS_1.0.5"].tick
 end
 
 local function fresh_everything() clean_dir() end
@@ -249,7 +249,7 @@ local function setup_sbr(encl_table, unlocked_map, sid)
     reset_globals()
     _G.SBR_RUNTIME_SCAN = { ready = true, token = 1, enclaves = encl }
     dofile(SBR_SRC)
-    return _G["SBR2_CORE_1.0.4"].tick
+    return _G["SBR2_CORE_1.0.5"].tick
 end
 
 -- 1. Enter an Enclave: remembered once, turned off, then unchanged ticks do

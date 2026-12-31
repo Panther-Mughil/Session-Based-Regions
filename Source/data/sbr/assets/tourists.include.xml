@@ -1,0 +1,861 @@
+<ModOps>
+    <!-- SBR 1.0.5 on region slot Mod1: SBR's own tourist specialist pools.
+         Sub-band: 2001229870-2001229890 (21 assets), proven free with guid_free.
+
+         Five reward lists, copies of the vanilla Visiting Specialists Common
+         (193230), Uncommon (193231), Rare (193232), Epic (193233) and Specialists
+         Legendary (192975) with the same entries.
+         Sixteen city-level pools, copies of the sixteen vanilla pools the Mod1
+         row names, with the same weights and pointing at the five SBR lists.
+         An Enclave adds specialists to the five SBR lists without changing the
+         Old and New World pools. -->
+
+    <!-- Enclave Visiting Specialists (Common) (2001229870), copy of 193230 -->
+    <ModOp Type="addNextSibling" GUID="193230">
+        <Asset>
+            <Template>RewardPool</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001229870</GUID>
+                    <Name>Enclave Visiting Specialists (Common)</Name>
+                </Standard>
+                <RewardPool>
+                    <ItemsPool>
+                        <Item>
+                            <ItemLink>192728</ItemLink>
+                        </Item>
+                        <Item>
+                            <ItemLink>192836</ItemLink>
+                        </Item>
+                        <Item>
+                            <ItemLink>192738</ItemLink>
+                        </Item>
+                        <Item>
+                            <ItemLink>192842</ItemLink>
+                        </Item>
+                        <Item>
+                            <ItemLink>192743</ItemLink>
+                        </Item>
+                        <Item>
+                            <ItemLink>192748</ItemLink>
+                        </Item>
+                        <Item>
+                            <ItemLink>192753</ItemLink>
+                        </Item>
+                        <Item>
+                            <ItemLink>192758</ItemLink>
+                        </Item>
+                        <Item>
+                            <ItemLink>192763</ItemLink>
+                        </Item>
+                    </ItemsPool>
+                </RewardPool>
+                <Locked />
+                <Text />
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- Enclave Visiting Specialists (Uncommon) (2001229871), copy of 193231 -->
+    <ModOp Type="addNextSibling" GUID="193231">
+        <Asset>
+            <Template>RewardPool</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001229871</GUID>
+                    <Name>Enclave Visiting Specialists (Uncommon)</Name>
+                </Standard>
+                <RewardPool>
+                    <ItemsPool>
+                        <Item>
+                            <ItemLink>192729</ItemLink>
+                        </Item>
+                        <Item>
+                            <ItemLink>192837</ItemLink>
+                        </Item>
+                        <Item>
+                            <ItemLink>192739</ItemLink>
+                        </Item>
+                        <Item>
+                            <ItemLink>192844</ItemLink>
+                        </Item>
+                        <Item>
+                            <ItemLink>192744</ItemLink>
+                        </Item>
+                        <Item>
+                            <ItemLink>192749</ItemLink>
+                        </Item>
+                        <Item>
+                            <ItemLink>192754</ItemLink>
+                        </Item>
+                        <Item>
+                            <ItemLink>192759</ItemLink>
+                        </Item>
+                        <Item>
+                            <ItemLink>192764</ItemLink>
+                        </Item>
+                        <Item>
+                            <ItemLink>137152</ItemLink>
+                        </Item>
+                    </ItemsPool>
+                </RewardPool>
+                <Locked />
+                <Text />
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- Enclave Visiting Specialists (Rare) (2001229872), copy of 193232 -->
+    <ModOp Type="addNextSibling" GUID="193232">
+        <Asset>
+            <Template>RewardPool</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001229872</GUID>
+                    <Name>Enclave Visiting Specialists (Rare)</Name>
+                </Standard>
+                <RewardPool>
+                    <ItemsPool>
+                        <Item>
+                            <ItemLink>192730</ItemLink>
+                        </Item>
+                        <Item>
+                            <ItemLink>192838</ItemLink>
+                        </Item>
+                        <Item>
+                            <ItemLink>192740</ItemLink>
+                        </Item>
+                        <Item>
+                            <ItemLink>192846</ItemLink>
+                        </Item>
+                        <Item>
+                            <ItemLink>192745</ItemLink>
+                        </Item>
+                        <Item>
+                            <ItemLink>192750</ItemLink>
+                        </Item>
+                        <Item>
+                            <ItemLink>192755</ItemLink>
+                        </Item>
+                        <Item>
+                            <ItemLink>192760</ItemLink>
+                        </Item>
+                        <Item>
+                            <ItemLink>192765</ItemLink>
+                        </Item>
+                        <Item>
+                            <ItemLink>137154</ItemLink>
+                        </Item>
+                        <Item>
+                            <ItemLink>137140</ItemLink>
+                        </Item>
+                        <Item>
+                            <ItemLink>2277</ItemLink>
+                        </Item>
+                        <Item>
+                            <ItemLink>8906</ItemLink>
+                        </Item>
+                        <Item>
+                            <ItemLink>8393</ItemLink>
+                        </Item>
+                    </ItemsPool>
+                </RewardPool>
+                <Locked />
+                <Text />
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- Enclave Visiting Specialists (Epic) (2001229873), copy of 193233 -->
+    <ModOp Type="addNextSibling" GUID="193233">
+        <Asset>
+            <Template>RewardPool</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001229873</GUID>
+                    <Name>Enclave Visiting Specialists (Epic)</Name>
+                </Standard>
+                <RewardPool>
+                    <ItemsPool>
+                        <Item>
+                            <ItemLink>192731</ItemLink>
+                        </Item>
+                        <Item>
+                            <ItemLink>192839</ItemLink>
+                        </Item>
+                        <Item>
+                            <ItemLink>192741</ItemLink>
+                        </Item>
+                        <Item>
+                            <ItemLink>192848</ItemLink>
+                        </Item>
+                        <Item>
+                            <ItemLink>192746</ItemLink>
+                        </Item>
+                        <Item>
+                            <ItemLink>192751</ItemLink>
+                        </Item>
+                        <Item>
+                            <ItemLink>192756</ItemLink>
+                        </Item>
+                        <Item>
+                            <ItemLink>192761</ItemLink>
+                        </Item>
+                        <Item>
+                            <ItemLink>192766</ItemLink>
+                        </Item>
+                        <Item>
+                            <ItemLink>137156</ItemLink>
+                        </Item>
+                        <Item>
+                            <ItemLink>137150</ItemLink>
+                        </Item>
+                        <Item>
+                            <ItemLink>2277</ItemLink>
+                        </Item>
+                        <Item>
+                            <ItemLink>8393</ItemLink>
+                        </Item>
+                        <Item>
+                            <ItemLink>8906</ItemLink>
+                        </Item>
+                    </ItemsPool>
+                </RewardPool>
+                <Locked />
+                <Text />
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- Enclave Visiting Specialists (Legendary) (2001229874), copy of 192975 -->
+    <ModOp Type="addNextSibling" GUID="192975">
+        <Asset>
+            <Template>RewardPool</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001229874</GUID>
+                    <Name>Enclave Visiting Specialists (Legendary)</Name>
+                </Standard>
+                <RewardPool>
+                    <ItemsPool>
+                        <Item>
+                            <ItemLink>192732</ItemLink>
+                        </Item>
+                        <Item>
+                            <ItemLink>192737</ItemLink>
+                        </Item>
+                        <Item>
+                            <ItemLink>192840</ItemLink>
+                        </Item>
+                        <Item>
+                            <ItemLink>192742</ItemLink>
+                        </Item>
+                        <Item>
+                            <ItemLink>192850</ItemLink>
+                        </Item>
+                        <Item>
+                            <ItemLink>192747</ItemLink>
+                        </Item>
+                        <Item>
+                            <ItemLink>192752</ItemLink>
+                        </Item>
+                        <Item>
+                            <ItemLink>192757</ItemLink>
+                        </Item>
+                        <Item>
+                            <ItemLink>192762</ItemLink>
+                        </Item>
+                        <Item>
+                            <ItemLink>192767</ItemLink>
+                        </Item>
+                        <Item>
+                            <ItemLink>8393</ItemLink>
+                        </Item>
+                    </ItemsPool>
+                </RewardPool>
+                <Locked />
+                <Text />
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- Enclave Tourist Level 01 (Fair) (2001229875), copy of 190130 -->
+    <ModOp Type="addNextSibling" GUID="190130">
+        <Asset>
+            <Template>RewardPool</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001229875</GUID>
+                    <Name>Enclave Tourist Level 01 (Fair)</Name>
+                    <IconFilename>data/ui/2kimages/main/3dicons/specialists/systemic/icon_worker_417.png</IconFilename>
+                </Standard>
+                <RewardPool>
+                    <ItemsPool>
+                        <Item>
+                            <ItemLink>2001229870</ItemLink>
+                            <Weight>70</Weight>
+                        </Item>
+                        <Item>
+                            <ItemLink>2001229871</ItemLink>
+                            <Weight>30</Weight>
+                        </Item>
+                    </ItemsPool>
+                </RewardPool>
+                <Locked />
+                <Text />
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- Enclave Tourist Level 02 (Quaint) (2001229876), copy of 193374 -->
+    <ModOp Type="addNextSibling" GUID="193374">
+        <Asset>
+            <Template>RewardPool</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001229876</GUID>
+                    <Name>Enclave Tourist Level 02 (Quaint)</Name>
+                    <IconFilename>data/ui/2kimages/main/3dicons/specialists/systemic/icon_worker_417.png</IconFilename>
+                </Standard>
+                <RewardPool>
+                    <ItemsPool>
+                        <Item>
+                            <ItemLink>2001229870</ItemLink>
+                            <Weight>55</Weight>
+                        </Item>
+                        <Item>
+                            <ItemLink>2001229871</ItemLink>
+                            <Weight>45</Weight>
+                        </Item>
+                    </ItemsPool>
+                </RewardPool>
+                <Locked />
+                <Text />
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- Enclave Tourist Level 03 (Curious) (2001229877), copy of 193375 -->
+    <ModOp Type="addNextSibling" GUID="193375">
+        <Asset>
+            <Template>RewardPool</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001229877</GUID>
+                    <Name>Enclave Tourist Level 03 (Curious)</Name>
+                    <IconFilename>data/ui/2kimages/main/3dicons/specialists/systemic/icon_worker_417.png</IconFilename>
+                </Standard>
+                <RewardPool>
+                    <ItemsPool>
+                        <Item>
+                            <ItemLink>2001229870</ItemLink>
+                            <Weight>40</Weight>
+                        </Item>
+                        <Item>
+                            <ItemLink>2001229871</ItemLink>
+                            <Weight>60</Weight>
+                        </Item>
+                    </ItemsPool>
+                </RewardPool>
+                <Locked />
+                <Text />
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- Enclave Tourist Level 04 (Pleasant) (2001229878), copy of 190131 -->
+    <ModOp Type="addNextSibling" GUID="190131">
+        <Asset>
+            <Template>RewardPool</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001229878</GUID>
+                    <Name>Enclave Tourist Level 04 (Pleasant)</Name>
+                    <IconFilename>data/ui/2kimages/main/3dicons/specialists/systemic/icon_sommelier_201.png</IconFilename>
+                </Standard>
+                <RewardPool>
+                    <ItemsPool>
+                        <Item>
+                            <ItemLink>2001229870</ItemLink>
+                            <Weight>35</Weight>
+                        </Item>
+                        <Item>
+                            <ItemLink>2001229871</ItemLink>
+                            <Weight>55</Weight>
+                        </Item>
+                        <Item>
+                            <ItemLink>2001229872</ItemLink>
+                            <Weight>10</Weight>
+                        </Item>
+                    </ItemsPool>
+                </RewardPool>
+                <Locked />
+                <Text />
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- Enclave Tourist Level 05 (Appealing) (2001229879), copy of 193376 -->
+    <ModOp Type="addNextSibling" GUID="193376">
+        <Asset>
+            <Template>RewardPool</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001229879</GUID>
+                    <Name>Enclave Tourist Level 05 (Appealing)</Name>
+                    <IconFilename>data/ui/2kimages/main/3dicons/specialists/systemic/icon_sommelier_201.png</IconFilename>
+                </Standard>
+                <RewardPool>
+                    <ItemsPool>
+                        <Item>
+                            <ItemLink>2001229870</ItemLink>
+                            <Weight>30</Weight>
+                        </Item>
+                        <Item>
+                            <ItemLink>2001229871</ItemLink>
+                            <Weight>50</Weight>
+                        </Item>
+                        <Item>
+                            <ItemLink>2001229872</ItemLink>
+                            <Weight>20</Weight>
+                        </Item>
+                    </ItemsPool>
+                </RewardPool>
+                <Locked />
+                <Text />
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- Enclave Tourist Level 06 (Picturesque) (2001229880), copy of 190132 -->
+    <ModOp Type="addNextSibling" GUID="190132">
+        <Asset>
+            <Template>RewardPool</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001229880</GUID>
+                    <Name>Enclave Tourist Level 06 (Picturesque)</Name>
+                    <IconFilename>data/ui/2kimages/main/3dicons/specialists/systemic/icon_welldress_806.png</IconFilename>
+                </Standard>
+                <RewardPool>
+                    <ItemsPool>
+                        <Item>
+                            <ItemLink>2001229870</ItemLink>
+                            <Weight>20</Weight>
+                        </Item>
+                        <Item>
+                            <ItemLink>2001229871</ItemLink>
+                            <Weight>40</Weight>
+                        </Item>
+                        <Item>
+                            <ItemLink>2001229872</ItemLink>
+                            <Weight>30</Weight>
+                        </Item>
+                        <Item>
+                            <ItemLink>2001229873</ItemLink>
+                            <Weight>10</Weight>
+                        </Item>
+                    </ItemsPool>
+                </RewardPool>
+                <Locked />
+                <Text />
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- Enclave Tourist Level 07 (Attractive) (2001229881), copy of 193377 -->
+    <ModOp Type="addNextSibling" GUID="193377">
+        <Asset>
+            <Template>RewardPool</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001229881</GUID>
+                    <Name>Enclave Tourist Level 07 (Attractive)</Name>
+                    <IconFilename>data/ui/2kimages/main/3dicons/specialists/systemic/icon_welldress_806.png</IconFilename>
+                </Standard>
+                <RewardPool>
+                    <ItemsPool>
+                        <Item>
+                            <ItemLink>2001229870</ItemLink>
+                            <Weight>10</Weight>
+                        </Item>
+                        <Item>
+                            <ItemLink>2001229871</ItemLink>
+                            <Weight>30</Weight>
+                        </Item>
+                        <Item>
+                            <ItemLink>2001229872</ItemLink>
+                            <Weight>40</Weight>
+                        </Item>
+                        <Item>
+                            <ItemLink>2001229873</ItemLink>
+                            <Weight>20</Weight>
+                        </Item>
+                    </ItemsPool>
+                </RewardPool>
+                <Locked />
+                <Text />
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- Enclave Tourist Level 08 (Beguiling) (2001229882), copy of 190133 -->
+    <ModOp Type="addNextSibling" GUID="190133">
+        <Asset>
+            <Template>RewardPool</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001229882</GUID>
+                    <Name>Enclave Tourist Level 08 (Beguiling)</Name>
+                    <IconFilename>data/ui/2kimages/main/3dicons/specialists/systemic/icon_normaldress_810.png</IconFilename>
+                </Standard>
+                <RewardPool>
+                    <ItemsPool>
+                        <Item>
+                            <ItemLink>2001229870</ItemLink>
+                            <Weight>0</Weight>
+                        </Item>
+                        <Item>
+                            <ItemLink>2001229871</ItemLink>
+                            <Weight>15</Weight>
+                        </Item>
+                        <Item>
+                            <ItemLink>2001229872</ItemLink>
+                            <Weight>45</Weight>
+                        </Item>
+                        <Item>
+                            <ItemLink>2001229873</ItemLink>
+                            <Weight>30</Weight>
+                        </Item>
+                        <Item>
+                            <ItemLink>2001229874</ItemLink>
+                            <Weight>10</Weight>
+                        </Item>
+                    </ItemsPool>
+                </RewardPool>
+                <Locked />
+                <Text />
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- Enclave Tourist Level 09 (Enticing) (2001229883), copy of 190409 -->
+    <ModOp Type="addNextSibling" GUID="190409">
+        <Asset>
+            <Template>RewardPool</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001229883</GUID>
+                    <Name>Enclave Tourist Level 09 (Enticing)</Name>
+                    <IconFilename>data/ui/2kimages/main/3dicons/specialists/systemic/icon_well_dressed_109.png</IconFilename>
+                </Standard>
+                <RewardPool>
+                    <ItemsPool>
+                        <Item>
+                            <ItemLink>2001229870</ItemLink>
+                            <Weight>0</Weight>
+                        </Item>
+                        <Item>
+                            <ItemLink>2001229871</ItemLink>
+                            <Weight>0</Weight>
+                        </Item>
+                        <Item>
+                            <ItemLink>2001229872</ItemLink>
+                            <Weight>45</Weight>
+                        </Item>
+                        <Item>
+                            <ItemLink>2001229873</ItemLink>
+                            <Weight>35</Weight>
+                        </Item>
+                        <Item>
+                            <ItemLink>2001229874</ItemLink>
+                            <Weight>20</Weight>
+                        </Item>
+                    </ItemsPool>
+                </RewardPool>
+                <Locked />
+                <Text />
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- Enclave Tourist Level 10 (Delightful) (2001229884), copy of 193373 -->
+    <ModOp Type="addNextSibling" GUID="193373">
+        <Asset>
+            <Template>RewardPool</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001229884</GUID>
+                    <Name>Enclave Tourist Level 10 (Delightful)</Name>
+                    <IconFilename>data/ui/2kimages/main/3dicons/specialists/systemic/icon_well_dressed_109.png</IconFilename>
+                </Standard>
+                <RewardPool>
+                    <ItemsPool>
+                        <Item>
+                            <ItemLink>2001229870</ItemLink>
+                            <Weight>0</Weight>
+                        </Item>
+                        <Item>
+                            <ItemLink>2001229871</ItemLink>
+                            <Weight>0</Weight>
+                        </Item>
+                        <Item>
+                            <ItemLink>2001229872</ItemLink>
+                            <Weight>35</Weight>
+                        </Item>
+                        <Item>
+                            <ItemLink>2001229873</ItemLink>
+                            <Weight>40</Weight>
+                        </Item>
+                        <Item>
+                            <ItemLink>2001229874</ItemLink>
+                            <Weight>25</Weight>
+                        </Item>
+                    </ItemsPool>
+                </RewardPool>
+                <Locked />
+                <Text />
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- Enclave Tourist Level 11 (Beautiful) (2001229885), copy of 193379 -->
+    <ModOp Type="addNextSibling" GUID="193379">
+        <Asset>
+            <Template>RewardPool</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001229885</GUID>
+                    <Name>Enclave Tourist Level 11 (Beautiful)</Name>
+                    <IconFilename>data/ui/2kimages/main/3dicons/specialists/systemic/icon_well_dressed_109.png</IconFilename>
+                </Standard>
+                <RewardPool>
+                    <ItemsPool>
+                        <Item>
+                            <ItemLink>2001229870</ItemLink>
+                            <Weight>0</Weight>
+                        </Item>
+                        <Item>
+                            <ItemLink>2001229871</ItemLink>
+                            <Weight>0</Weight>
+                        </Item>
+                        <Item>
+                            <ItemLink>2001229872</ItemLink>
+                            <Weight>25</Weight>
+                        </Item>
+                        <Item>
+                            <ItemLink>2001229873</ItemLink>
+                            <Weight>45</Weight>
+                        </Item>
+                        <Item>
+                            <ItemLink>2001229874</ItemLink>
+                            <Weight>30</Weight>
+                        </Item>
+                    </ItemsPool>
+                </RewardPool>
+                <Locked />
+                <Text />
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- Enclave Tourist Level 12 (Glamorous) (2001229886), copy of 193380 -->
+    <ModOp Type="addNextSibling" GUID="193380">
+        <Asset>
+            <Template>RewardPool</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001229886</GUID>
+                    <Name>Enclave Tourist Level 12 (Glamorous)</Name>
+                    <IconFilename>data/ui/2kimages/main/3dicons/specialists/systemic/icon_well_dressed_109.png</IconFilename>
+                </Standard>
+                <RewardPool>
+                    <ItemsPool>
+                        <Item>
+                            <ItemLink>2001229870</ItemLink>
+                            <Weight>0</Weight>
+                        </Item>
+                        <Item>
+                            <ItemLink>2001229871</ItemLink>
+                            <Weight>0</Weight>
+                        </Item>
+                        <Item>
+                            <ItemLink>2001229872</ItemLink>
+                            <Weight>15</Weight>
+                        </Item>
+                        <Item>
+                            <ItemLink>2001229873</ItemLink>
+                            <Weight>50</Weight>
+                        </Item>
+                        <Item>
+                            <ItemLink>2001229874</ItemLink>
+                            <Weight>35</Weight>
+                        </Item>
+                    </ItemsPool>
+                </RewardPool>
+                <Locked />
+                <Text />
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- Enclave Tourist Level 13 (Impeccable) (2001229887), copy of 193381 -->
+    <ModOp Type="addNextSibling" GUID="193381">
+        <Asset>
+            <Template>RewardPool</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001229887</GUID>
+                    <Name>Enclave Tourist Level 13 (Impeccable)</Name>
+                    <IconFilename>data/ui/2kimages/main/3dicons/specialists/systemic/icon_well_dressed_109.png</IconFilename>
+                </Standard>
+                <RewardPool>
+                    <ItemsPool>
+                        <Item>
+                            <ItemLink>2001229870</ItemLink>
+                            <Weight>0</Weight>
+                        </Item>
+                        <Item>
+                            <ItemLink>2001229871</ItemLink>
+                            <Weight>0</Weight>
+                        </Item>
+                        <Item>
+                            <ItemLink>2001229872</ItemLink>
+                            <Weight>5</Weight>
+                        </Item>
+                        <Item>
+                            <ItemLink>2001229873</ItemLink>
+                            <Weight>55</Weight>
+                        </Item>
+                        <Item>
+                            <ItemLink>2001229874</ItemLink>
+                            <Weight>40</Weight>
+                        </Item>
+                    </ItemsPool>
+                </RewardPool>
+                <Locked />
+                <Text />
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- Enclave Tourist Level 14 (Grand) (2001229888), copy of 193382 -->
+    <ModOp Type="addNextSibling" GUID="193382">
+        <Asset>
+            <Template>RewardPool</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001229888</GUID>
+                    <Name>Enclave Tourist Level 14 (Grand)</Name>
+                    <IconFilename>data/ui/2kimages/main/3dicons/specialists/systemic/icon_well_dressed_109.png</IconFilename>
+                </Standard>
+                <RewardPool>
+                    <ItemsPool>
+                        <Item>
+                            <ItemLink>2001229870</ItemLink>
+                            <Weight>0</Weight>
+                        </Item>
+                        <Item>
+                            <ItemLink>2001229871</ItemLink>
+                            <Weight>0</Weight>
+                        </Item>
+                        <Item>
+                            <ItemLink>2001229872</ItemLink>
+                            <Weight>0</Weight>
+                        </Item>
+                        <Item>
+                            <ItemLink>2001229873</ItemLink>
+                            <Weight>55</Weight>
+                        </Item>
+                        <Item>
+                            <ItemLink>2001229874</ItemLink>
+                            <Weight>45</Weight>
+                        </Item>
+                    </ItemsPool>
+                </RewardPool>
+                <Locked />
+                <Text />
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- Enclave Tourist Level 15 (Superior) (2001229889), copy of 193383 -->
+    <ModOp Type="addNextSibling" GUID="193383">
+        <Asset>
+            <Template>RewardPool</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001229889</GUID>
+                    <Name>Enclave Tourist Level 15 (Superior)</Name>
+                    <IconFilename>data/ui/2kimages/main/3dicons/specialists/systemic/icon_well_dressed_109.png</IconFilename>
+                </Standard>
+                <RewardPool>
+                    <ItemsPool>
+                        <Item>
+                            <ItemLink>2001229870</ItemLink>
+                            <Weight>0</Weight>
+                        </Item>
+                        <Item>
+                            <ItemLink>2001229871</ItemLink>
+                            <Weight>0</Weight>
+                        </Item>
+                        <Item>
+                            <ItemLink>2001229872</ItemLink>
+                            <Weight>0</Weight>
+                        </Item>
+                        <Item>
+                            <ItemLink>2001229873</ItemLink>
+                            <Weight>50</Weight>
+                        </Item>
+                        <Item>
+                            <ItemLink>2001229874</ItemLink>
+                            <Weight>50</Weight>
+                        </Item>
+                    </ItemsPool>
+                </RewardPool>
+                <Locked />
+                <Text />
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- Enclave Tourist Level 16 (Exquisite) (2001229890), copy of 193384 -->
+    <ModOp Type="addNextSibling" GUID="193384">
+        <Asset>
+            <Template>RewardPool</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001229890</GUID>
+                    <Name>Enclave Tourist Level 16 (Exquisite)</Name>
+                    <IconFilename>data/ui/2kimages/main/3dicons/specialists/systemic/icon_well_dressed_109.png</IconFilename>
+                </Standard>
+                <RewardPool>
+                    <ItemsPool>
+                        <Item>
+                            <ItemLink>2001229870</ItemLink>
+                            <Weight>0</Weight>
+                        </Item>
+                        <Item>
+                            <ItemLink>2001229871</ItemLink>
+                            <Weight>0</Weight>
+                        </Item>
+                        <Item>
+                            <ItemLink>2001229872</ItemLink>
+                            <Weight>0</Weight>
+                        </Item>
+                        <Item>
+                            <ItemLink>2001229873</ItemLink>
+                            <Weight>45</Weight>
+                        </Item>
+                        <Item>
+                            <ItemLink>2001229874</ItemLink>
+                            <Weight>55</Weight>
+                        </Item>
+                    </ItemsPool>
+                </RewardPool>
+                <Locked />
+                <Text />
+            </Values>
+        </Asset>
+    </ModOp>
+</ModOps>

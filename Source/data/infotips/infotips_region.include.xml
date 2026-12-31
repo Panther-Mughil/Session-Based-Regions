@@ -1,5 +1,5 @@
 <ModOps>
-    <!-- SBR 1.0.4 tooltip row: "Constructable only in Enclaves" for Mod1.
+    <!-- SBR 1.0.5 tooltip row: "Constructable only in Enclaves" for Mod1.
          The game names the four base-game regions in the four build-menu
          tooltips (1 Old World, 2 New World, 3 Arctic, 4 Enbesa) with the
          condition [StaticData Building AllowedInRegion(N, [RefGuid])].

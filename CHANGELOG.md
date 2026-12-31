@@ -2,6 +2,13 @@
 
 All notable changes to this project are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.0.5] - 2027-01-01
+
+### Changed
+
+- SBR's own files now live under `data/sbr/`. The old folders are gone.
+- Enclave files and add-ons need no change.
+
 ## [1.0.4] - 2027-01-01
 
 1.0.3 was never released. SBR has only been tested in creative mode, including saving and reloading. Normal games and add-ons are still untested.

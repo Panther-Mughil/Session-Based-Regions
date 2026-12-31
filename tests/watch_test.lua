@@ -1,12 +1,12 @@
--- Offline test for the SBR 1.0.4 self-repairing timers
--- (Source/data/script/watch.lua and beat_main/backup.lua).
+-- Offline test for the SBR 1.0.5 self-repairing timers
+-- (Source/data/sbr/scripts/watch.lua and beat_main/backup.lua).
 -- Run from the repository root: lua5.4 tests/watch_test.lua
 -- Uses stubbed ts, event, system and session; no game.
 
-local WATCH = "Source/data/script/watch.lua"
+local WATCH = "Source/data/sbr/scripts/watch.lua"
 local BEAT = {
-    main = "Source/data/script/beat_main.lua",
-    backup = "Source/data/script/beat_backup.lua",
+    main = "Source/data/sbr/scripts/beat_main.lua",
+    backup = "Source/data/sbr/scripts/beat_backup.lua",
 }
 local LOGDIR = "tests"
 local LOGFILE = LOGDIR .. "/SBR2_log.txt"
@@ -116,13 +116,13 @@ local function setup(opts)
     _G.session = {
         getSessionGUID = function() return 111 end,
     }
-    _G["SBR2_CORE_1.0.4"] = {
+    _G["SBR2_CORE_1.0.5"] = {
         tick = function()
             state.core_ticks = state.core_ticks + 1
             if state.core_error then error("stub core tick failure") end
         end,
     }
-    _G["SBR2_QUICK_MENUS_1.0.4"] = {
+    _G["SBR2_QUICK_MENUS_1.0.5"] = {
         tick = function()
             state.quick_ticks = state.quick_ticks + 1
             if state.quick_error then error("stub quick tick failure") end
@@ -196,7 +196,7 @@ check(log_count("timer_back name=backup") == 1, "timer_back backup logged only o
 -- 5. Trigger XML shape: two timer triggers, 2000 ms and 7000 ms, the same
 --    script list in order, and none of the removed trigger or script names.
 print("-- scenario 5: trigger XML shape")
-local xml = read_file("Source/data/sbr/sbr.include.xml") or ""
+local xml = read_file("Source/data/sbr/assets/sbr.include.xml") or ""
 check(xml:find("<GUID>2001229997</GUID>", 1, true) ~= nil
     and xml:find("<GUID>2001229998</GUID>", 1, true) ~= nil,
     "both timer trigger GUIDs exist in XML")
@@ -206,8 +206,8 @@ check(xml:find("<Name>Run Enclaves</Name>", 1, true) ~= nil
 check(xml:find("<TimeLimit>2000</TimeLimit>", 1, true) ~= nil
     and xml:find("<TimeLimit>7000</TimeLimit>", 1, true) ~= nil,
     "2000 ms and 7000 ms timers exist in XML")
-check(xml:find("<ScriptFileName>data/script/beat_main.lua</ScriptFileName>", 1, true) ~= nil
-    and xml:find("<ScriptFileName>data/script/beat_backup.lua</ScriptFileName>", 1, true) ~= nil,
+check(xml:find("<ScriptFileName>data/sbr/scripts/beat_main.lua</ScriptFileName>", 1, true) ~= nil
+    and xml:find("<ScriptFileName>data/sbr/scripts/beat_backup.lua</ScriptFileName>", 1, true) ~= nil,
     "main beat and backup beat scripts exist in XML")
 local ok_order = true
 for _, t in ipairs({

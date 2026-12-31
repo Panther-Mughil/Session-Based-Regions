@@ -6,7 +6,7 @@
 -- Run from the repository root: lua5.4 tests/scanner_tier_good_test.lua
 -- Uses stubbed os.getenv and temporary fixture mods under tests/tmp_scanner_tg.
 
-local SRC = "Source/data/script/scanner.lua"
+local SRC = "Source/data/sbr/scripts/scanner.lua"
 local TMP = "tests/tmp_scanner_tg"
 local LOGDIR = "tests"
 local LOGFILE = LOGDIR .. "/SBR2_log.txt"
@@ -49,9 +49,15 @@ local B_START = 2001229130    -- Enclave B's start item, in A's tier_good
 local A_DIR = TMP .. "/enclave_a"
 local B_DIR = TMP .. "/enclave_b"
 local ADDON_DIR = TMP .. "/addon_x"
+local SBR_DIR = TMP .. "/session_based_regions"
 mkdirs(A_DIR .. "/data/sbr")
 mkdirs(B_DIR .. "/data/sbr")
 mkdirs(ADDON_DIR .. "/data/sbr")
+mkdirs(SBR_DIR .. "/data/sbr/assets")
+mkdirs(SBR_DIR .. "/data/sbr/scripts")
+mkdirs(SBR_DIR .. "/data/sbr/streets/dirt_road_01")
+mkdirs(SBR_DIR .. "/data/sbr/quays/quay_01")
+mkdirs(SBR_DIR .. "/data/sbr/icons")
 
 write_file(A_DIR .. "/modinfo.json",
     '{"ModID": "enclave_a", "Version": "1.0.0"}\n')
@@ -59,6 +65,14 @@ write_file(B_DIR .. "/modinfo.json",
     '{"ModID": "enclave_b", "Version": "1.0.0"}\n')
 write_file(ADDON_DIR .. "/modinfo.json",
     '{"ModID": "addon_x", "Version": "1.0.0"}\n')
+-- SBR's own new folder layout must never be read as an add-on.
+write_file(SBR_DIR .. "/modinfo.json",
+    '{"ModID": "session_based_regions", "Version": "1.0.5"}\n')
+write_file(SBR_DIR .. "/data/sbr/assets/sbr.include.xml", "<ModOps />\n")
+write_file(SBR_DIR .. "/data/sbr/scripts/scanner.lua", "-- test\n")
+write_file(SBR_DIR .. "/data/sbr/streets/dirt_road_01/dirt_road_01.cfg", "<Config />\n")
+write_file(SBR_DIR .. "/data/sbr/quays/quay_01/quay_system_01.cfg", "<Config />\n")
+write_file(SBR_DIR .. "/data/sbr/icons/icon_street_menu.png", "")
 write_file(A_DIR .. "/data/sbr/enclave.json", [[
 {
   "sbr_enclave_format": 2,
@@ -108,6 +122,7 @@ write_file(LOADER, table.concat({
     "[info] Load [Enclave] Alpha (x) (1.0, enclave_a) from " .. A_DIR,
     "[info] Load [Enclave] Beta (x) (1.0, enclave_b) from " .. B_DIR,
     "[info] Load [Addon] Addon (x) (1.0, addon_x) from " .. ADDON_DIR,
+    "[info] Load [Shared] Session Based Regions (x) (1.0, session_based_regions) from " .. SBR_DIR,
 }, "\n") .. "\n")
 
 os.remove(LOGFILE)
@@ -139,6 +154,8 @@ local function contains(list, value)
 end
 
 local log = read_file(LOGFILE) or ""
+check(not log:find("session_based_regions", 1, true),
+    "SBR's own data/sbr folders are not read as add-ons")
 local warn_lines = {}
 for line in log:gmatch("[^\n]+") do
     if line:find("enclave_warn", 1, true) then
@@ -214,6 +231,7 @@ for _, d in ipairs({ A_DIR, B_DIR, ADDON_DIR }) do
     os.remove(d .. "/data")
     os.remove(d)
 end
+os.execute('rm -rf "' .. SBR_DIR .. '"')
 os.remove(TMP)
 
 if failures == 0 then

@@ -1,0 +1,1154 @@
+<ModOps>
+    <!-- SBR 1.0.5 shared Network assets for region slot Mod1.
+         Eight SBR streets in total, IDs 103-109 and 114, one internal ID each:
+         Enclave Dirt Road 2001229801 (103), Enclave Paved Street 2001229802 (104),
+         Enclave Quay 2001229803 (105), Enclave Quay Street 2001229804 (109),
+         Enclave Railway 2001229805 (106), Enclave Canal 2001229806 (107),
+         Enclave Snow Road 2001229807 (108) and Enclave Snow Quay Street 2001229808 (114).
+         The six buildable streets are in the Enclave Networks tab; the two quay
+         streets are never in a tab, the quick bar or an Enclave file. They are
+         reached only by a road laid on water of their own set.
+         Source vanilla asset is the addNextSibling anchor and the block copied
+         verbatim: 1010567, 1010136, 112842, 112113, 601443. Enclave Dirt Road
+         (2001229801) and Enclave Paved Street (2001229802) keep the structure of
+         Dirt Road (1000178) and Paved Street (1010035) but use SBR's own street
+         pictures under data/sbr/streets/; the paved street uses
+         streetdecal_var_ext.txt (following AF Fast Street 119029).
+         Inherited vanilla links kept: bridges 101328, 101587, 101384;
+         AdaptToNeighbors group names unchanged so clones adapt to vanilla and to
+         each other. Names come from TextOverride to each vanilla original
+         (1000178, 1010035, 1010567, 601443, 1010136, 112842, 112113).
+         The game's own hidden parts (rail crossings, canal crossings, quay bases,
+         bridges and bridge groundplates) are tagged ;Mod1 at the end of this file,
+         never replaced. Vanilla Rails 1010136 and 119035 are NOT tagged: only one
+         rail street may be valid in a region. Forbidden crossing assets 451, 452,
+         510, 511 and 273697-273699 are NOT tagged. -->
+
+    <!-- 103: Enclave Dirt Road (2001229801), clone of Dirt Road (1000178) -->
+    <ModOp Type="addNextSibling" GUID="1000178">
+        <Asset>
+            <Template>Street</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001229801</GUID>
+                    <Name>Enclave Dirt Road</Name>
+                    <IconFilename>data/ui/2kimages/main/3dicons/icon_street01.png</IconFilename>
+                    <ID>SBR_DirtRoad</ID>
+                    <InfoDescription>12750</InfoDescription>
+                </Standard>
+                <Cost>
+                    <Costs>
+                        <Item>
+                            <Ingredient>1010017</Ingredient>
+                            <Amount>10</Amount>
+                        </Item>
+                        <Item>
+                            <Ingredient>1010196</Ingredient>
+                        </Item>
+                        <Item>
+                            <Ingredient>1010205</Ingredient>
+                        </Item>
+                        <Item>
+                            <Ingredient>1010218</Ingredient>
+                        </Item>
+                        <Item>
+                            <Ingredient>1010207</Ingredient>
+                        </Item>
+                        <Item>
+                            <Ingredient>1010202</Ingredient>
+                        </Item>
+                    </Costs>
+                    <ItemsPerCost>4</ItemsPerCost>
+                </Cost>
+                <Street>
+                    <CfgFileName>data/sbr/streets/dirt_road_01/dirt_road_01.cfg</CfgFileName>
+                    <InvalidColor>-50116</InvalidColor>
+                    <BridgeAsset>101328</BridgeAsset>
+                    <InternalID>103</InternalID>
+                    <DecalMapping>data/config/street/streetdecal.txt.bin</DecalMapping>
+                    <DecalVariation>data/config/street/streetdecal_var.txt</DecalVariation>
+                    <HidePropsAfterBuilding>1</HidePropsAfterBuilding>
+                    <HidePropsWhileBuilding>1</HidePropsWhileBuilding>
+                    <Quality>1</Quality>
+                    <OverbuildRule>BadStreet</OverbuildRule>
+                    <CanBuildOnShore>1</CanBuildOnShore>
+                    <HasFeedbackPathPlanningPenalty>0</HasFeedbackPathPlanningPenalty>
+                    <AdaptToNeighbors>
+                        <AdaptGroups>Street;StreetLowQuality</AdaptGroups>
+                        <NeighborsThatMakeUsAdapt>StreetHighQuality;Crossing_Rail_Street;Crossing_Rail_StreetLowQuality;Quay_And_QuayBase_And_HiddenFences;Bridge_StreetLowQuality;QuayStreet;StreetLowQuality</NeighborsThatMakeUsAdapt>
+                    </AdaptToNeighbors>
+                    <UpgradeModeTarget>2001229802</UpgradeModeTarget>
+                </Street>
+                <Constructable>
+                    <DestructionCategory>StreetsAndBridges</DestructionCategory>
+                </Constructable>
+                <Locked />
+                <SoundEmitter>
+                    <DestroySounds>
+                        <Item>
+                            <Sound>200777</Sound>
+                        </Item>
+                    </DestroySounds>
+                    <ConstructionSounds>
+                        <BuildSuccessful>
+                            <Item>
+                                <Sound>200140</Sound>
+                            </Item>
+                        </BuildSuccessful>
+                    </ConstructionSounds>
+                    <ConstructionStreetSounds>
+                        <BuildAddWaypoint>
+                            <Item>
+                                <Sound>215919</Sound>
+                            </Item>
+                        </BuildAddWaypoint>
+                    </ConstructionStreetSounds>
+                    <MaterialType>Street_Dirt</MaterialType>
+                </SoundEmitter>
+                <Text>
+                    <LocaText>
+                        <English>
+                            <Text>Dirt Road</Text>
+                            <Status>Exported</Status>
+                        </English>
+                    </LocaText>
+                    <TextOverride>1000178</TextOverride>
+                </Text>
+                <Building>
+                    <SkipUnlockMessage>1</SkipUnlockMessage>
+                    <AssociatedRegions>Moderate;Mod1</AssociatedRegions>
+                </Building>
+                <Ornament />
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- 104: Enclave Paved Street (2001229802), clone of Paved Street (1010035) -->
+    <ModOp Type="addNextSibling" GUID="1010035">
+        <Asset>
+            <Template>Street</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001229802</GUID>
+                    <Name>Enclave Paved Street</Name>
+                    <IconFilename>data/ui/2kimages/main/3dicons/icon_brick_road.png</IconFilename>
+                    <ID>SBR_BrickRoad</ID>
+                    <InfoDescription>12751</InfoDescription>
+                </Standard>
+                <Cost>
+                    <Costs>
+                        <Item>
+                            <Ingredient>1010017</Ingredient>
+                            <Amount>50</Amount>
+                        </Item>
+                        <Item>
+                            <Ingredient>1010196</Ingredient>
+                        </Item>
+                        <Item>
+                            <Ingredient>1010205</Ingredient>
+                            <Amount>1</Amount>
+                        </Item>
+                        <Item>
+                            <Ingredient>1010218</Ingredient>
+                        </Item>
+                        <Item>
+                            <Ingredient>1010207</Ingredient>
+                        </Item>
+                        <Item>
+                            <Ingredient>1010202</Ingredient>
+                        </Item>
+                    </Costs>
+                    <ItemsPerCost>4</ItemsPerCost>
+                </Cost>
+                <Street>
+                    <CfgFileName>data/sbr/streets/paved_street_01/paved_street_01.cfg</CfgFileName>
+                    <BridgeAsset>101587</BridgeAsset>
+                    <InternalID>104</InternalID>
+                    <DecalMapping>data/config/street/streetdecal.txt.bin</DecalMapping>
+                    <DecalVariation>data/config/street/streetdecal_var_ext.txt</DecalVariation>
+                    <HidePropsAfterBuilding>1</HidePropsAfterBuilding>
+                    <HidePropsWhileBuilding>1</HidePropsWhileBuilding>
+                    <StyleRows>12</StyleRows>
+                    <Quality>2</Quality>
+                    <OverbuildRule>GoodStreet</OverbuildRule>
+                    <SpeedFactor>1.5</SpeedFactor>
+                    <CanBuildOnShore>1</CanBuildOnShore>
+                    <AdaptToNeighbors>
+                        <AdaptGroups>Street;StreetHighQuality</AdaptGroups>
+                        <NeighborsThatMakeUsAdapt>Crossing_Rail_Street;Crossing_Rail_StreetHighQuality;Quay_And_QuayBase_And_HiddenFences;Bridge_StreetHighQuality;QuayStreet;StreetHighQuality</NeighborsThatMakeUsAdapt>
+                    </AdaptToNeighbors>
+                    <DowngradeModeTarget>2001229801</DowngradeModeTarget>
+                </Street>
+                <Constructable>
+                    <DestructionCategory>StreetsAndBridges</DestructionCategory>
+                </Constructable>
+                <Locked />
+                <SoundEmitter>
+                    <DestroySounds>
+                        <Item>
+                            <Sound>200777</Sound>
+                        </Item>
+                    </DestroySounds>
+                    <ConstructionSounds>
+                        <BuildSuccessful>
+                            <Item>
+                                <Sound>215917</Sound>
+                            </Item>
+                        </BuildSuccessful>
+                    </ConstructionSounds>
+                    <ConstructionStreetSounds>
+                        <BuildAddWaypoint>
+                            <Item>
+                                <Sound>215920</Sound>
+                            </Item>
+                        </BuildAddWaypoint>
+                    </ConstructionStreetSounds>
+                    <MaterialType>Street_Brick</MaterialType>
+                </SoundEmitter>
+                <Text>
+                    <LocaText>
+                        <English>
+                            <Text>Paved Street</Text>
+                            <Status>Exported</Status>
+                        </English>
+                    </LocaText>
+                    <TextOverride>1010035</TextOverride>
+                </Text>
+                <Building>
+                    <AssociatedRegions>Moderate;Mod1</AssociatedRegions>
+                </Building>
+                <Ornament />
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- 105: Enclave Quay (2001229803), clone of Quay (1010567) -->
+    <ModOp Type="addNextSibling" GUID="1010567">
+        <Asset>
+            <Template>Street</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001229803</GUID>
+                    <Name>Enclave Quay</Name>
+                    <IconFilename>data/ui/2kimages/main/3dicons/icon_quay.png</IconFilename>
+                    <ID>SBR_Quay</ID>
+                    <InfoDescription>12752</InfoDescription>
+                </Standard>
+                <Cost>
+                    <Costs>
+                        <Item>
+                            <Ingredient>1010017</Ingredient>
+                            <Amount>5</Amount>
+                        </Item>
+                        <Item>
+                            <VectorElement>
+                                <InheritedIndex>1</InheritedIndex>
+                                <InheritanceMapV2>
+                                    <Entry>
+                                        <TemplateName>Street</TemplateName>
+                                        <Index>1</Index>
+                                    </Entry>
+                                </InheritanceMapV2>
+                            </VectorElement>
+                        </Item>
+                        <Item>
+                            <VectorElement>
+                                <InheritedIndex>2</InheritedIndex>
+                                <InheritanceMapV2>
+                                    <Entry>
+                                        <TemplateName>Street</TemplateName>
+                                        <Index>2</Index>
+                                    </Entry>
+                                </InheritanceMapV2>
+                            </VectorElement>
+                        </Item>
+                        <Item>
+                            <VectorElement>
+                                <InheritedIndex>3</InheritedIndex>
+                                <InheritanceMapV2>
+                                    <Entry>
+                                        <TemplateName>Street</TemplateName>
+                                        <Index>3</Index>
+                                    </Entry>
+                                </InheritanceMapV2>
+                            </VectorElement>
+                        </Item>
+                        <Item>
+                            <VectorElement>
+                                <InheritedIndex>4</InheritedIndex>
+                                <InheritanceMapV2>
+                                    <Entry>
+                                        <TemplateName>Street</TemplateName>
+                                        <Index>4</Index>
+                                    </Entry>
+                                </InheritanceMapV2>
+                            </VectorElement>
+                        </Item>
+                        <Item>
+                            <VectorElement>
+                                <InheritedIndex>5</InheritedIndex>
+                                <InheritanceMapV2>
+                                    <Entry>
+                                        <TemplateName>Street</TemplateName>
+                                        <Index>5</Index>
+                                    </Entry>
+                                </InheritanceMapV2>
+                            </VectorElement>
+                        </Item>
+                    </Costs>
+                </Cost>
+                <Street>
+                    <CfgFileName>data/sbr/quays/quay_01/quay_system_01.cfg</CfgFileName>
+                    <InternalID>105</InternalID>
+                    <DecalMapping>data/config/street/quay_new.txt.bin</DecalMapping>
+                    <DecalVariation>data/config/street/quay_new_var.txt</DecalVariation>
+                    <StyleRows>8</StyleRows>
+                    <StyleCols>8</StyleCols>
+                    <OverbuildRule>Harbour</OverbuildRule>
+                    <IsLogicRoad>0</IsLogicRoad>
+                    <IsHarbour>1</IsHarbour>
+                    <IsPlazza>1</IsPlazza>
+                    <HasFeedbackPathPlanningPenalty>0</HasFeedbackPathPlanningPenalty>
+                    <AdaptToNeighbors>
+                        <AdaptGroups>Quay_And_QuaySpecial;Quay_And_QuayBase_And_HiddenFences</AdaptGroups>
+                        <NeighborsThatMakeUsAdapt>Quay_And_QuaySpecial;QuayStreet</NeighborsThatMakeUsAdapt>
+                    </AdaptToNeighbors>
+                    <NeighbourToTransitionRule>44</NeighbourToTransitionRule>
+                </Street>
+                <Constructable />
+                <Locked />
+                <SoundEmitter>
+                    <DestroySounds>
+                        <Item>
+                            <Sound>9818756</Sound>
+                        </Item>
+                    </DestroySounds>
+                    <ConstructionSounds>
+                        <BuildSuccessful>
+                            <Item>
+                                <Sound>215916</Sound>
+                            </Item>
+                        </BuildSuccessful>
+                        <BuildMoveStart>
+                            <Item>
+                                <Sound>9818755</Sound>
+                            </Item>
+                        </BuildMoveStart>
+                        <BuildMoveSuccess>
+                            <Item>
+                                <Sound>203995</Sound>
+                            </Item>
+                        </BuildMoveSuccess>
+                        <BuildMoveEnd>
+                            <Item>
+                                <Sound>200141</Sound>
+                            </Item>
+                        </BuildMoveEnd>
+                    </ConstructionSounds>
+                    <ConstructionStreetSounds>
+                        <BuildAddWaypoint>
+                            <Item>
+                                <Sound>215918</Sound>
+                            </Item>
+                        </BuildAddWaypoint>
+                    </ConstructionStreetSounds>
+                </SoundEmitter>
+                <Text>
+                    <LocaText>
+                        <English>
+                            <Text>Quay</Text>
+                            <Status>Exported</Status>
+                        </English>
+                    </LocaText>
+                    <TextOverride>1010567</TextOverride>
+                </Text>
+                <Building>
+                    <BuildingCategoryName>11150</BuildingCategoryName>
+                    <Movable>0</Movable>
+                    <PickingAsset>2001229803</PickingAsset>
+                    <TerrainType>Water_Including_Coast</TerrainType>
+                    <AssociatedRegions>Mod1</AssociatedRegions>
+                </Building>
+                <Ornament />
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- 109: Enclave Quay Street (2001229804), clone of Quay Street Moderate (601443) -->
+    <ModOp Type="addNextSibling" GUID="601443">
+        <Asset>
+            <Template>Street</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001229804</GUID>
+                    <Name>Enclave Quay Street</Name>
+                    <IconFilename>data/ui/2kimages/main/3dicons/icon_quay.png</IconFilename>
+                    <ID>SBR_QuayStreet</ID>
+                    <InfoDescription>132480</InfoDescription>
+                </Standard>
+                <Cost>
+                    <Costs>
+                        <Item>
+                            <Ingredient>1010017</Ingredient>
+                            <Amount>20</Amount>
+                        </Item>
+                        <Item>
+                            <VectorElement>
+                                <InheritedIndex>1</InheritedIndex>
+                                <InheritanceMapV2>
+                                    <Entry>
+                                        <TemplateName>Street</TemplateName>
+                                        <Index>1</Index>
+                                    </Entry>
+                                </InheritanceMapV2>
+                            </VectorElement>
+                        </Item>
+                        <Item>
+                            <VectorElement>
+                                <InheritedIndex>2</InheritedIndex>
+                                <InheritanceMapV2>
+                                    <Entry>
+                                        <TemplateName>Street</TemplateName>
+                                        <Index>2</Index>
+                                    </Entry>
+                                </InheritanceMapV2>
+                            </VectorElement>
+                        </Item>
+                        <Item>
+                            <VectorElement>
+                                <InheritedIndex>3</InheritedIndex>
+                                <InheritanceMapV2>
+                                    <Entry>
+                                        <TemplateName>Street</TemplateName>
+                                        <Index>3</Index>
+                                    </Entry>
+                                </InheritanceMapV2>
+                            </VectorElement>
+                        </Item>
+                        <Item>
+                            <VectorElement>
+                                <InheritedIndex>4</InheritedIndex>
+                                <InheritanceMapV2>
+                                    <Entry>
+                                        <TemplateName>Street</TemplateName>
+                                        <Index>4</Index>
+                                    </Entry>
+                                </InheritanceMapV2>
+                            </VectorElement>
+                        </Item>
+                        <Item>
+                            <VectorElement>
+                                <InheritedIndex>5</InheritedIndex>
+                                <InheritanceMapV2>
+                                    <Entry>
+                                        <TemplateName>Street</TemplateName>
+                                        <Index>5</Index>
+                                    </Entry>
+                                </InheritanceMapV2>
+                            </VectorElement>
+                        </Item>
+                    </Costs>
+                </Cost>
+                <Street>
+                    <CfgFileName>data/sbr/quays/quay_street_01/quay_system_01.cfg</CfgFileName>
+                    <InternalID>109</InternalID>
+                    <DecalMapping>data/config/street/quay_street.txt.bin</DecalMapping>
+                    <DecalVariation>data/config/street/no_var.txt</DecalVariation>
+                    <StyleRows>8</StyleRows>
+                    <StyleCols>8</StyleCols>
+                    <Quality>3</Quality>
+                    <OverbuildRule>QuayStreet</OverbuildRule>
+                    <IsHarbour>1</IsHarbour>
+                    <HasFeedbackPathPlanningPenalty>0</HasFeedbackPathPlanningPenalty>
+                    <AdaptToNeighbors>
+                        <AdaptGroups>QuayStreet</AdaptGroups>
+                        <NeighborsThatMakeUsAdapt>Street;QuayStreet</NeighborsThatMakeUsAdapt>
+                    </AdaptToNeighbors>
+                    <ExecuteTransitionRule>64</ExecuteTransitionRule>
+                </Street>
+                <Constructable>
+                    <DestructionCategory>StreetsAndBridges</DestructionCategory>
+                </Constructable>
+                <Locked>
+                    <DefaultLockedState>0</DefaultLockedState>
+                </Locked>
+                <SoundEmitter>
+                    <DestroySounds>
+                        <Item>
+                            <Sound>200777</Sound>
+                        </Item>
+                    </DestroySounds>
+                    <ConstructionSounds>
+                        <BuildSuccessful>
+                            <Item>
+                                <Sound>215916</Sound>
+                            </Item>
+                        </BuildSuccessful>
+                        <BuildMoveStart>
+                            <Item>
+                                <Sound>9818755</Sound>
+                            </Item>
+                        </BuildMoveStart>
+                        <BuildMoveSuccess>
+                            <Item>
+                                <Sound>203995</Sound>
+                            </Item>
+                        </BuildMoveSuccess>
+                        <BuildMoveEnd>
+                            <Item>
+                                <Sound>200141</Sound>
+                            </Item>
+                        </BuildMoveEnd>
+                    </ConstructionSounds>
+                    <ConstructionStreetSounds>
+                        <BuildAddWaypoint>
+                            <Item>
+                                <Sound>215918</Sound>
+                            </Item>
+                        </BuildAddWaypoint>
+                    </ConstructionStreetSounds>
+                </SoundEmitter>
+                <Text>
+                    <LocaText>
+                        <English>
+                            <Text>Quay Street</Text>
+                            <Status>Exported</Status>
+                        </English>
+                    </LocaText>
+                    <TextOverride>601443</TextOverride>
+                </Text>
+                <Building>
+                    <BuildingCategoryName>11150</BuildingCategoryName>
+                    <PickingAsset>2001229801</PickingAsset>
+                    <TerrainType>Water_Including_Coast</TerrainType>
+                    <AssociatedRegions>Mod1</AssociatedRegions>
+                </Building>
+                <Ornament />
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- 114: Enclave Snow Quay Street (2001229808), clone of Enclave Quay Street (2001229804), base Quay Street Moderate (601443) -->
+    <ModOp Type="addNextSibling" GUID="601443">
+        <Asset>
+            <Template>Street</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001229808</GUID>
+                    <Name>Enclave Snow Quay Street</Name>
+                    <IconFilename>data/ui/2kimages/main/3dicons/icon_quay.png</IconFilename>
+                    <ID>SBR_ArcticQuayStreet</ID>
+                    <InfoDescription>132480</InfoDescription>
+                </Standard>
+                <Cost>
+                    <Costs>
+                        <Item>
+                            <Ingredient>1010017</Ingredient>
+                            <Amount>20</Amount>
+                        </Item>
+                        <Item>
+                            <VectorElement>
+                                <InheritedIndex>1</InheritedIndex>
+                                <InheritanceMapV2>
+                                    <Entry>
+                                        <TemplateName>Street</TemplateName>
+                                        <Index>1</Index>
+                                    </Entry>
+                                </InheritanceMapV2>
+                            </VectorElement>
+                        </Item>
+                        <Item>
+                            <VectorElement>
+                                <InheritedIndex>2</InheritedIndex>
+                                <InheritanceMapV2>
+                                    <Entry>
+                                        <TemplateName>Street</TemplateName>
+                                        <Index>2</Index>
+                                    </Entry>
+                                </InheritanceMapV2>
+                            </VectorElement>
+                        </Item>
+                        <Item>
+                            <VectorElement>
+                                <InheritedIndex>3</InheritedIndex>
+                                <InheritanceMapV2>
+                                    <Entry>
+                                        <TemplateName>Street</TemplateName>
+                                        <Index>3</Index>
+                                    </Entry>
+                                </InheritanceMapV2>
+                            </VectorElement>
+                        </Item>
+                        <Item>
+                            <VectorElement>
+                                <InheritedIndex>4</InheritedIndex>
+                                <InheritanceMapV2>
+                                    <Entry>
+                                        <TemplateName>Street</TemplateName>
+                                        <Index>4</Index>
+                                    </Entry>
+                                </InheritanceMapV2>
+                            </VectorElement>
+                        </Item>
+                        <Item>
+                            <VectorElement>
+                                <InheritedIndex>5</InheritedIndex>
+                                <InheritanceMapV2>
+                                    <Entry>
+                                        <TemplateName>Street</TemplateName>
+                                        <Index>5</Index>
+                                    </Entry>
+                                </InheritanceMapV2>
+                            </VectorElement>
+                        </Item>
+                    </Costs>
+                </Cost>
+                <Street>
+                    <CfgFileName>data/dlc03/graphics/buildings/special/quay_system_colony03_01/props/quay_system_colony03_01.cfg</CfgFileName>
+                    <InternalID>114</InternalID>
+                    <DecalMapping>data/config/street/quay_street.txt.bin</DecalMapping>
+                    <DecalVariation>data/config/street/no_var.txt</DecalVariation>
+                    <StyleRows>8</StyleRows>
+                    <StyleCols>8</StyleCols>
+                    <Quality>3</Quality>
+                    <OverbuildRule>QuayStreet</OverbuildRule>
+                    <IsHarbour>1</IsHarbour>
+                    <HasFeedbackPathPlanningPenalty>0</HasFeedbackPathPlanningPenalty>
+                    <AdaptToNeighbors>
+                        <AdaptGroups>QuayStreet</AdaptGroups>
+                        <NeighborsThatMakeUsAdapt>Street;QuayStreet</NeighborsThatMakeUsAdapt>
+                    </AdaptToNeighbors>
+                    <ExecuteTransitionRule>64</ExecuteTransitionRule>
+                </Street>
+                <Constructable>
+                    <DestructionCategory>StreetsAndBridges</DestructionCategory>
+                </Constructable>
+                <Locked>
+                    <DefaultLockedState>0</DefaultLockedState>
+                </Locked>
+                <SoundEmitter>
+                    <DestroySounds>
+                        <Item>
+                            <Sound>200777</Sound>
+                        </Item>
+                    </DestroySounds>
+                    <ConstructionSounds>
+                        <BuildSuccessful>
+                            <Item>
+                                <Sound>215916</Sound>
+                            </Item>
+                        </BuildSuccessful>
+                        <BuildMoveStart>
+                            <Item>
+                                <Sound>9818755</Sound>
+                            </Item>
+                        </BuildMoveStart>
+                        <BuildMoveSuccess>
+                            <Item>
+                                <Sound>203995</Sound>
+                            </Item>
+                        </BuildMoveSuccess>
+                        <BuildMoveEnd>
+                            <Item>
+                                <Sound>200141</Sound>
+                            </Item>
+                        </BuildMoveEnd>
+                    </ConstructionSounds>
+                    <ConstructionStreetSounds>
+                        <BuildAddWaypoint>
+                            <Item>
+                                <Sound>215918</Sound>
+                            </Item>
+                        </BuildAddWaypoint>
+                    </ConstructionStreetSounds>
+                </SoundEmitter>
+                <Text>
+                    <LocaText>
+                        <English>
+                            <Text>Snow Quay Street</Text>
+                            <Status>Exported</Status>
+                        </English>
+                    </LocaText>
+                    <TextOverride>601443</TextOverride>
+                </Text>
+                <Building>
+                    <BuildingCategoryName>11150</BuildingCategoryName>
+                    <PickingAsset>2001229807</PickingAsset>
+                    <TerrainType>Water_Including_Coast</TerrainType>
+                    <AssociatedRegions>Mod1</AssociatedRegions>
+                </Building>
+                <Ornament />
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- 106: Enclave Railway (2001229805), clone of Railway (1010136) -->
+    <ModOp Type="addNextSibling" GUID="1010136">
+        <Asset>
+            <Template>Street</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001229805</GUID>
+                    <Name>Enclave Railway</Name>
+                    <IconFilename>data/ui/2kimages/main/3dicons/icon_railway.png</IconFilename>
+                    <ID>SBR_Rails</ID>
+                    <InfoDescription>10947</InfoDescription>
+                </Standard>
+                <Cost>
+                    <Costs>
+                        <Item>
+                            <Ingredient>1010017</Ingredient>
+                            <Amount>200</Amount>
+                        </Item>
+                        <Item>
+                            <Ingredient>1010196</Ingredient>
+                            <Amount>1</Amount>
+                        </Item>
+                        <Item>
+                            <Ingredient>1010205</Ingredient>
+                        </Item>
+                        <Item>
+                            <Ingredient>1010218</Ingredient>
+                            <Amount>1</Amount>
+                        </Item>
+                        <Item>
+                            <Ingredient>1010207</Ingredient>
+                        </Item>
+                        <Item>
+                            <Ingredient>1010202</Ingredient>
+                        </Item>
+                    </Costs>
+                    <ItemsPerCost>4</ItemsPerCost>
+                </Cost>
+                <Street>
+                    <AutoCreateStyle>0</AutoCreateStyle>
+                    <CfgFileName>data/graphics/effects/street/earth/earth_street_03/earth_street_03.cfg</CfgFileName>
+                    <BridgeAsset>101384</BridgeAsset>
+                    <InternalID>106</InternalID>
+                    <DecalMapping>data/config/street/railwaydecal.txt.bin</DecalMapping>
+                    <DecalVariation>data/config/street/railwaydecal_var.txt</DecalVariation>
+                    <HidePropsAfterBuilding>1</HidePropsAfterBuilding>
+                    <HidePropsWhileBuilding>1</HidePropsWhileBuilding>
+                    <StyleRows>11</StyleRows>
+                    <StyleCols>3</StyleCols>
+                    <OverbuildRule>Rail</OverbuildRule>
+                    <IsLogicRoad>0</IsLogicRoad>
+                    <IsRailway>1</IsRailway>
+                    <CanBuildOnShore>1</CanBuildOnShore>
+                    <IsRenderedExternally>1</IsRenderedExternally>
+                    <AdaptToNeighbors>
+                        <AdaptGroups>Rail_And_RailUnderBuilding</AdaptGroups>
+                        <NeighborsThatMakeUsAdapt>Crossing_Rail_Street;Rail_And_RailUnderBuilding;Bridge_Rail</NeighborsThatMakeUsAdapt>
+                    </AdaptToNeighbors>
+                </Street>
+                <Constructable>
+                    <ConstructionMode>Railway</ConstructionMode>
+                </Constructable>
+                <Locked />
+                <SoundEmitter>
+                    <DestroySounds>
+                        <Item>
+                            <Sound>200777</Sound>
+                        </Item>
+                    </DestroySounds>
+                    <ConstructionSounds>
+                        <BuildSuccessful>
+                            <Item>
+                                <Sound>214787</Sound>
+                            </Item>
+                        </BuildSuccessful>
+                    </ConstructionSounds>
+                    <ConstructionStreetSounds>
+                        <BuildAddWaypoint>
+                            <Item>
+                                <Sound>216000</Sound>
+                            </Item>
+                        </BuildAddWaypoint>
+                    </ConstructionStreetSounds>
+                </SoundEmitter>
+                <Text>
+                    <LocaText>
+                        <English>
+                            <Text>Railway</Text>
+                            <Status>Exported</Status>
+                        </English>
+                    </LocaText>
+                    <TextOverride>1010136</TextOverride>
+                </Text>
+                <Building>
+                    <BuildingCategoryName>11154</BuildingCategoryName>
+                    <PickingAsset>2001229805</PickingAsset>
+                    <AssociatedRegions>Mod1</AssociatedRegions>
+                </Building>
+                <Ornament />
+            </Values>
+        </Asset>
+    </ModOp>
+
+
+    <!-- 107: Enclave Canal (2001229806), clone of Canal (112842) -->
+    <ModOp Type="addNextSibling" GUID="112842">
+        <Asset>
+            <Template>Street</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001229806</GUID>
+                    <Name>Enclave Canal</Name>
+                    <IconFilename>data/ui/2kimages/main/3dicons/icon_canal.png</IconFilename>
+                    <InfoDescription>124829</InfoDescription>
+                </Standard>
+                <Cost>
+                    <Costs>
+                        <Item>
+                            <Ingredient>1010017</Ingredient>
+                            <Amount>20</Amount>
+                        </Item>
+                        <Item>
+                            <Ingredient>1010196</Ingredient>
+                        </Item>
+                        <Item>
+                            <Ingredient>1010205</Ingredient>
+                        </Item>
+                        <Item>
+                            <Ingredient>1010218</Ingredient>
+                        </Item>
+                        <Item>
+                            <Ingredient>1010207</Ingredient>
+                        </Item>
+                        <Item>
+                            <Ingredient>1010202</Ingredient>
+                        </Item>
+                    </Costs>
+                    <ItemsPerCost>4</ItemsPerCost>
+                </Cost>
+                <Street>
+                    <InvalidColor>-50116</InvalidColor>
+                    <InternalID>107</InternalID>
+                    <DecalMapping>data/config/street/streetdecal.txt.bin</DecalMapping>
+                    <DecalVariation>data/config/street/canaldecal_var.txt</DecalVariation>
+                    <HidePropsAfterBuilding>1</HidePropsAfterBuilding>
+                    <HidePropsWhileBuilding>1</HidePropsWhileBuilding>
+                    <OverbuildRule>IrrigationPipe</OverbuildRule>
+                    <IsLogicRoad>0</IsLogicRoad>
+                    <HasFeedbackPathPlanningPenalty>0</HasFeedbackPathPlanningPenalty>
+                    <IsIrrigationPipe>1</IsIrrigationPipe>
+                    <RenderCfgAdditionInsteadOfDecal>1</RenderCfgAdditionInsteadOfDecal>
+                    <CfgAdditionAtlas>
+                        <Item>
+                            <Cfg>data/dlc06/graphics/effects/street/irrigation_system_01/irrigation_channel_single_01.cfg</Cfg>
+                        </Item>
+                        <Item>
+                            <Cfg>data/dlc06/graphics/effects/street/irrigation_system_01/irrigation_channel_end_01.cfg</Cfg>
+                        </Item>
+                        <Item>
+                            <Cfg>data/dlc06/graphics/effects/street/irrigation_system_01/irrigation_channel_short_01.cfg</Cfg>
+                        </Item>
+                        <Item>
+                            <Cfg>data/dlc06/graphics/effects/street/irrigation_system_01/irrigation_channel_curv_01.cfg</Cfg>
+                        </Item>
+                        <Item>
+                            <Cfg>data/dlc06/graphics/effects/street/irrigation_system_01/irrigation_channel_3way_01.cfg</Cfg>
+                        </Item>
+                        <Item>
+                            <Cfg>data/dlc06/graphics/effects/street/irrigation_system_01/irrigation_channel_cross_01.cfg</Cfg>
+                        </Item>
+                        <Item>
+                            <Cfg>data/dlc06/graphics/effects/street/irrigation_system_01/irrigation_channel_curv_bassin_01.cfg</Cfg>
+                        </Item>
+                        <Item>
+                            <Cfg>data/dlc06/graphics/effects/street/irrigation_system_01/irrigation_channel_3way_bassin_03.cfg</Cfg>
+                        </Item>
+                        <Item>
+                            <Cfg>data/dlc06/graphics/effects/street/irrigation_system_01/irrigation_channel_3way_bassin_02.cfg</Cfg>
+                        </Item>
+                        <Item>
+                            <Cfg>data/dlc06/graphics/effects/street/irrigation_system_01/irrigation_channel_tripple_corner_bassin_01.cfg</Cfg>
+                        </Item>
+                        <Item>
+                            <Cfg>data/dlc06/graphics/effects/street/irrigation_system_01/irrigation_channel_short_bassin_01.cfg</Cfg>
+                        </Item>
+                        <Item>
+                            <Cfg>data/dlc06/graphics/effects/street/irrigation_system_01/irrigation_channel_3way_bassin_01.cfg</Cfg>
+                        </Item>
+                        <Item>
+                            <Cfg>data/dlc06/graphics/effects/street/irrigation_system_01/irrigation_channel_double_corner_bassin_01.cfg</Cfg>
+                        </Item>
+                        <Item>
+                            <Cfg>data/dlc06/graphics/effects/street/irrigation_system_01/irrigation_channel_curv_bassin_02.cfg</Cfg>
+                        </Item>
+                        <Item>
+                            <Cfg>data/dlc06/graphics/effects/street/irrigation_system_01/irrigation_channel_place_bassin_01.cfg</Cfg>
+                        </Item>
+                        <Item>
+                            <Cfg>data/dlc06/graphics/effects/street/irrigation_system_01/irrigation_channel_unsupported_01.cfg</Cfg>
+                        </Item>
+                        <Item>
+                            <Cfg>data/dlc06/graphics/effects/street/irrigation_system_01/irrigation_channel_unsupported_01.cfg</Cfg>
+                        </Item>
+                        <Item>
+                            <Cfg>data/dlc06/graphics/effects/street/irrigation_system_01/irrigation_channel_unsupported_01.cfg</Cfg>
+                        </Item>
+                        <Item>
+                            <Cfg>data/dlc06/graphics/effects/street/irrigation_system_01/irrigation_channel_unsupported_01.cfg</Cfg>
+                        </Item>
+                        <Item>
+                            <Cfg>data/dlc06/graphics/effects/street/irrigation_system_01/irrigation_channel_unsupported_01.cfg</Cfg>
+                        </Item>
+                        <Item>
+                            <Cfg>data/dlc06/graphics/effects/street/irrigation_system_01/irrigation_channel_unsupported_01.cfg</Cfg>
+                        </Item>
+                        <Item>
+                            <Cfg>data/dlc06/graphics/effects/street/irrigation_system_01/irrigation_channel_unsupported_01.cfg</Cfg>
+                        </Item>
+                        <Item>
+                            <Cfg>data/dlc06/graphics/effects/street/irrigation_system_01/irrigation_channel_unsupported_01.cfg</Cfg>
+                        </Item>
+                        <Item>
+                            <Cfg>data/dlc06/graphics/effects/street/irrigation_system_01/irrigation_channel_unsupported_01.cfg</Cfg>
+                        </Item>
+                        <Item>
+                            <Cfg>data/dlc06/graphics/effects/street/irrigation_system_01/irrigation_channel_long_01_01.cfg</Cfg>
+                        </Item>
+                        <Item>
+                            <Cfg>data/dlc06/graphics/effects/street/irrigation_system_01/irrigation_channel_long_01_02.cfg</Cfg>
+                        </Item>
+                        <Item>
+                            <Cfg>data/dlc06/graphics/effects/street/irrigation_system_01/irrigation_channel_long_01_03.cfg</Cfg>
+                        </Item>
+                        <Item>
+                            <Cfg>data/dlc06/graphics/effects/street/irrigation_system_01/irrigation_channel_long_01_04.cfg</Cfg>
+                        </Item>
+                        <Item>
+                            <Cfg>data/dlc06/graphics/effects/street/irrigation_system_01/irrigation_channel_long_02_01.cfg</Cfg>
+                        </Item>
+                        <Item>
+                            <Cfg>data/dlc06/graphics/effects/street/irrigation_system_01/irrigation_channel_long_02_02.cfg</Cfg>
+                        </Item>
+                        <Item>
+                            <Cfg>data/dlc06/graphics/effects/street/irrigation_system_01/irrigation_channel_long_02_03.cfg</Cfg>
+                        </Item>
+                        <Item>
+                            <Cfg>data/dlc06/graphics/effects/street/irrigation_system_01/irrigation_channel_long_02_04.cfg</Cfg>
+                        </Item>
+                        <Item>
+                            <Cfg>data/dlc06/graphics/effects/street/irrigation_system_01/irrigation_channel_short_02.cfg</Cfg>
+                        </Item>
+                        <Item>
+                            <Cfg>data/dlc06/graphics/effects/street/irrigation_system_01/irrigation_channel_short_03.cfg</Cfg>
+                        </Item>
+                        <Item>
+                            <Cfg>data/dlc06/graphics/effects/street/irrigation_system_01/irrigation_channel_short_04.cfg</Cfg>
+                        </Item>
+                        <Item>
+                            <Cfg>data/dlc06/graphics/effects/street/irrigation_system_01/irrigation_channel_short_05.cfg</Cfg>
+                        </Item>
+                        <Item>
+                            <Cfg>data/dlc06/graphics/effects/street/irrigation_system_01/irrigation_channel_short_05_duck.cfg</Cfg>
+                        </Item>
+                    </CfgAdditionAtlas>
+                    <AdaptToNeighbors>
+                        <AdaptGroups>Canal</AdaptGroups>
+                        <NeighborsThatMakeUsAdapt>Canal</NeighborsThatMakeUsAdapt>
+                    </AdaptToNeighbors>
+                    <WalkingBlocked>1</WalkingBlocked>
+                </Street>
+                <Constructable>
+                    <DestructionCategory>StreetsAndBridges</DestructionCategory>
+                </Constructable>
+                <Locked />
+                <SoundEmitter>
+                    <DestroySounds>
+                        <Item>
+                            <Sound>200777</Sound>
+                        </Item>
+                    </DestroySounds>
+                    <ConstructionSounds>
+                        <BuildSuccessful>
+                            <Item>
+                                <Sound>200140</Sound>
+                            </Item>
+                        </BuildSuccessful>
+                    </ConstructionSounds>
+                    <ConstructionStreetSounds>
+                        <BuildAddWaypoint>
+                            <Item>
+                                <Sound>215919</Sound>
+                            </Item>
+                        </BuildAddWaypoint>
+                    </ConstructionStreetSounds>
+                    <MaterialType>Street_Dirt</MaterialType>
+                </SoundEmitter>
+                <Text>
+                    <LocaText>
+                        <English>
+                            <Text>Canal</Text>
+                            <Status>Exported</Status>
+                        </English>
+                    </LocaText>
+                    <TextOverride>112842</TextOverride>
+                </Text>
+                <Building>
+                    <SkipUnlockMessage>1</SkipUnlockMessage>
+                    <AssociatedRegions>Mod1</AssociatedRegions>
+                </Building>
+                <Ornament />
+            </Values>
+        </Asset>
+    </ModOp>
+
+
+    <!-- 108: Enclave Snow Road (2001229807), clone of Snow Street (112113) -->
+    <ModOp Type="addNextSibling" GUID="112113">
+        <Asset>
+            <Template>Street</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001229807</GUID>
+                    <Name>Enclave Snow Road</Name>
+                    <IconFilename>data/ui/2kimages/main/3dicons/icon_snow_street.png</IconFilename>
+                    <InfoDescription>12750</InfoDescription>
+                </Standard>
+                <Cost>
+                    <Costs>
+                        <Item>
+                            <Ingredient>1010017</Ingredient>
+                            <Amount>10</Amount>
+                        </Item>
+                        <Item>
+                            <Ingredient>1010196</Ingredient>
+                        </Item>
+                        <Item>
+                            <Ingredient>1010205</Ingredient>
+                        </Item>
+                        <Item>
+                            <Ingredient>1010218</Ingredient>
+                        </Item>
+                        <Item>
+                            <Ingredient>1010207</Ingredient>
+                        </Item>
+                        <Item>
+                            <Ingredient>1010202</Ingredient>
+                        </Item>
+                    </Costs>
+                    <ItemsPerCost>4</ItemsPerCost>
+                </Cost>
+                <Street>
+                    <CfgFileName>data/dlc03/graphics/effects/street/arctic/arctic_street_01/arctic_street_01.cfg</CfgFileName>
+                    <InvalidColor>-50116</InvalidColor>
+                    <BridgeAsset>101328</BridgeAsset>
+                    <InternalID>108</InternalID>
+                    <DecalMapping>data/config/street/streetdecal.txt.bin</DecalMapping>
+                    <DecalVariation>data/config/street/streetdecal_var.txt</DecalVariation>
+                    <HidePropsAfterBuilding>1</HidePropsAfterBuilding>
+                    <HidePropsWhileBuilding>1</HidePropsWhileBuilding>
+                    <Quality>1</Quality>
+                    <OverbuildRule>BadStreet</OverbuildRule>
+                    <CanBuildOnShore>1</CanBuildOnShore>
+                    <HasFeedbackPathPlanningPenalty>0</HasFeedbackPathPlanningPenalty>
+                    <AdaptToNeighbors>
+                        <AdaptGroups>Street;StreetLowQuality</AdaptGroups>
+                        <NeighborsThatMakeUsAdapt>StreetHighQuality;Crossing_Rail_Street;Crossing_Rail_StreetLowQuality;Quay_And_QuayBase_And_HiddenFences;Bridge_StreetLowQuality;QuayStreet</NeighborsThatMakeUsAdapt>
+                    </AdaptToNeighbors>
+                </Street>
+                <Constructable>
+                    <DestructionCategory>StreetsAndBridges</DestructionCategory>
+                </Constructable>
+                <Locked />
+                <SoundEmitter>
+                    <DestroySounds>
+                        <Item>
+                            <Sound>200777</Sound>
+                        </Item>
+                    </DestroySounds>
+                    <ConstructionSounds>
+                        <BuildSuccessful>
+                            <Item>
+                                <Sound>200140</Sound>
+                            </Item>
+                        </BuildSuccessful>
+                    </ConstructionSounds>
+                    <ConstructionStreetSounds>
+                        <BuildAddWaypoint>
+                            <Item>
+                                <Sound>215919</Sound>
+                            </Item>
+                        </BuildAddWaypoint>
+                    </ConstructionStreetSounds>
+                    <MaterialType>Street_Snow</MaterialType>
+                </SoundEmitter>
+                <Text>
+                    <LocaText>
+                        <English>
+                            <Text>Snow Road</Text>
+                            <Status>Exported</Status>
+                        </English>
+                    </LocaText>
+                    <TextOverride>112113</TextOverride>
+                </Text>
+                <Building>
+                    <SkipUnlockMessage>1</SkipUnlockMessage>
+                    <AssociatedRegions>Mod1</AssociatedRegions>
+                </Building>
+                <Ornament />
+            </Values>
+        </Asset>
+    </ModOp>
+
+    <!-- ===== The game's own hidden street parts tagged ;Mod1 =====
+         Append ;Mod1 to the existing AssociatedRegions value, never replace it,
+         so another mod's region tag survives. The condition skips an asset that
+         already carries Mod1 (idempotent on reload).
+         Rail crossings: Railway Crossing (1010165), Railway Crossing (1010183),
+         Railway Crossing (80138).
+         Canal crossings: Canal Crossing (117786), Canal Crossing (127913).
+         Bridges and their groundplates that the six streets name: Wooden Bridge
+         (101328) and Dirt Bridge Groundplate (101383), Stone Bridge (101587) and
+         Stone Bridge Groundplate (101588), Rails Bridge (101384) and Rails Bridge
+         Groundplate (101385).
+         Not tagged on purpose: vanilla Rails (1010136) and AF | Rails (119035)
+         (only one rail street may be valid in a region), and the forbidden
+         crossings 451, 452, 510, 511 and 273697-273699. -->
+    <ModOp Type="add" GUID="1010165" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="1010183" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="80138" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="117786" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="127913" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="101383" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="101588" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="101385" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+
+    <!-- Quay bases have no AssociatedRegions element of their own: keep the
+         global Building default (properties.xml: Meta;Moderate;Colony01;Arctic)
+         and append Mod1, never replace it. -->
+    <ModOp Type="add" GUID="100446" Path="/Values/Building" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">
+        <AssociatedRegions>Meta;Moderate;Colony01;Arctic;Mod1</AssociatedRegions>
+    </ModOp>
+    <ModOp Type="add" GUID="101008" Path="/Values/Building" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">
+        <AssociatedRegions>Meta;Moderate;Colony01;Arctic;Mod1</AssociatedRegions>
+    </ModOp>
+
+    <!-- Region card ghost slots. Harbour Slot (Ghost) Colony01 (101629) has
+         no AssociatedRegions of its own: keep the global Building default
+         (properties.xml: Meta;Moderate;Colony01;Arctic) and append Mod1, the
+         same shape as the vanilla Harbour Slot (Ghost) Africa (114758) which
+         carries Meta;Moderate;Colony01;Arctic;Africa.
+         Airship Platform Slot (Ghost) (2632) carries Colony01 only: append
+         ;Mod1 and keep the existing region. -->
+    <ModOp Type="add" GUID="101629" Path="/Values/Building" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">
+        <AssociatedRegions>Meta;Moderate;Colony01;Arctic;Mod1</AssociatedRegions>
+    </ModOp>
+    <ModOp Type="add" GUID="2632" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+
+    <!-- Bridges (BridgeBuilding) have no AssociatedRegions element of their own:
+         keep the global Building default and append Mod1. -->
+    <ModOp Type="add" GUID="101328" Path="/Values/Building" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">
+        <AssociatedRegions>Meta;Moderate;Colony01;Arctic;Mod1</AssociatedRegions>
+    </ModOp>
+    <ModOp Type="add" GUID="101587" Path="/Values/Building" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">
+        <AssociatedRegions>Meta;Moderate;Colony01;Arctic;Mod1</AssociatedRegions>
+    </ModOp>
+    <ModOp Type="add" GUID="101384" Path="/Values/Building" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">
+        <AssociatedRegions>Meta;Moderate;Colony01;Arctic;Mod1</AssociatedRegions>
+    </ModOp>
+</ModOps>
+

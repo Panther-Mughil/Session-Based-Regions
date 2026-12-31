@@ -5,7 +5,7 @@
 -- base Enclave file.
 -- Run from the repository root: lua5.4 tests/guide_examples_test.lua
 
-local SRC = "Source/data/script/scanner.lua"
+local SRC = "Source/data/sbr/scripts/scanner.lua"
 local TMP = "tests/tmp_guide_examples"
 local LOGFILE = "tests/SBR2_log.txt"
 local DOCS = { "README.md", "docs/guide.md", "docs/settings.md", "docs/extras.md", "docs/guids.md" }
