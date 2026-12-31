@@ -1,6 +1,6 @@
 # GUIDs
 
-SBR's own numbers are 2001229800 to 2001229999. Your Enclave file can't use any of them.
+SBR reserves the numbers 2001229800 to 2001229999, so your Enclave file can't use any of them.
 
 ## In use
 
@@ -90,7 +90,7 @@ SBR's own numbers are 2001229800 to 2001229999. Your Enclave file can't use any 
 
 ## Internal IDs
 
-Streets also need an internal ID. SBR holds region Mod1 and these, claimed in the community GuidRanges list (pull request 184).
+Each street also needs an internal ID. SBR has claimed region Mod1 and the IDs below in the community GuidRanges list (pull request 184).
 
 | Internal ID | Street | GUID |
 |---|---|---|

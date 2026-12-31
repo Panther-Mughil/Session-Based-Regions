@@ -41,8 +41,8 @@ _G.SBR_SCAN3_ATTEMPTED = true
 --
 -- There is no base-game scan, no construction-menu scan, no host hide set and
 -- no asset-XML reading in 1.0.4. A GUID below 1,000,000,000 is in the base-game
--- range and is refused (the offline tools/check_enclave_file.py checks that
--- every GUID exists in the Enclave mod). Files use the SBR2_ prefix.
+-- range and is refused. SBR does not check that a GUID exists in the Enclave
+-- mod, so the mod's author checks that. Files use the SBR2_ prefix.
 
 local function log_stamp()
     local ok, s = pcall(function() return os.date("%Y-%m-%d %H:%M:%S") end)
@@ -2168,8 +2168,8 @@ local ok_scan, err_scan = xpcall(function()
         end
         -- Lockable items: content minus this Enclave's tier_good. Goods,
         -- lists, fertilities and populations belong in tier_good; the
-        -- offline tools/check_enclave_file.py checks the kinds. SBR reads no
-        -- asset XML at runtime. tier_good and keep_visible count only for
+        -- author checks the kinds, because SBR reads no asset XML at
+        -- runtime. tier_good and keep_visible count only for
         -- the Enclave that lists them.
         local nl = {}
         for _, g in ipairs(rec.tier_good) do nl[g] = true end

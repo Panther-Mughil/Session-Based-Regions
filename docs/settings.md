@@ -1,104 +1,104 @@
 # Settings
 
-Every field of `data/sbr/enclave.json`. The [guide](guide.md) shows whole files. GUIDs starting with `1999` are made up.
+This page lists every field of `data/sbr/enclave.json`. For complete files, see the [guide](guide.md). GUIDs starting with `1999` are made up.
 
-A GUID must be 1,000,000,000 or higher, because the base game's numbers are all smaller. `tier_good` is the one exception. SBR's own numbers, 2001229800 to 2001229999, can't be used. The file may be up to 262,144 bytes.
+Your GUIDs must be 1,000,000,000 or higher, because all of the base game's numbers are smaller. The only exception is `tier_good`. You also can't use SBR's own numbers, 2001229800 to 2001229999. The file can be up to 262,144 bytes.
 
 ## Fields
 
 ### sbr_enclave_format
-Needed. The file version, always 2.
+Required. The version of the file format, which is always 2.
 
 ```json
 "sbr_enclave_format": 2
 ```
 
 ### session
-Needed. The GUID of your session.
+Required. The GUID of your session.
 
 ```json
 "session": 1999000000
 ```
 
 ### name
-Needed. Only used in the log.
+Required. It only shows up in the log.
 
 ```json
 "name": "Example Isle"
 ```
 
 ### mod_id
-If you write it, it must match the `ModID` in the `modinfo.json` next to your `data` folder. Letters, digits and underscores only.
+Optional. If you include it, it must match the `ModID` in the `modinfo.json` next to your `data` folder. Use only letters, digits and underscores.
 
 ```json
 "mod_id": "your_mod_id"
 ```
 
 ### host
-Old field. Leave it out, or write mod1.
+A leftover from older versions. Leave it out, or set it to mod1.
 
 ```json
 "host": "mod1"
 ```
 
 ### tiers
-Your short names for population levels, each with the level's GUID. `population` and `network` use these names.
+Short names for your population levels, each paired with the level's GUID. The `population` and `network` fields use these names.
 
 ```json
 "tiers": { "settler": 1999000001 }
 ```
 
 ### tabs
-Your menu tabs. Listing a tab here doesn't open it, so put it in `start` or `population` too.
+Your menu tabs. Listing a tab here doesn't open it, so add it to `start` or `population` as well.
 
 ```json
 "tabs": [1999000010]
 ```
 
 ### start
-Open as soon as you visit.
+Things that are open as soon as you visit.
 
 ```json
 "start": [1999000020]
 ```
 
 ### entry
-Works just like `start`. Use it if you like to sort your list.
+Works exactly like `start`, in case you'd like to keep your lists sorted.
 
 ```json
 "entry": [1999000022]
 ```
 
 ### population
-Open once you've had this many people of a tier.
+Things that open once you've had a certain number of people in a tier.
 
 ```json
 "population": [{ "tier": "settler", "count": 100, "guids": [1999000030] }]
 ```
 
 ### tier_good
-Things SBR never locks. The game unlocks them as usual, though creative mode opens them too. Use it for goods, goods lists, fertilities, population levels and groups. Several Enclaves can list the same one, and a shared good with a small number like Rice (1440200) is fine here.
+Things SBR never locks, such as goods, goods lists, fertilities, population levels and population groups. The game unlocks them as usual, and creative mode opens them too. Several Enclaves can list the same entry, and a shared good with a low number, like Rice (1440200), is fine here.
 
 ```json
 "tier_good": [1999000040, 1440200]
 ```
 
 ### own_trigger
-Things your own trigger unlocks. SBR leaves them alone inside your Enclave but locks them in other Enclaves, and can't bring them back. Each one puts an `own_trigger_unremembered` warning in the log, so use `flags` if you can.
+Things that your own trigger unlocks. SBR leaves them alone inside your Enclave, but it locks them in other Enclaves and can't bring them back afterward. Each one adds an `own_trigger_unremembered` warning to the log, so use `flags` if you can.
 
 ```json
 "own_trigger": []
 ```
 
 ### flags
-Things opened by your own FeatureUnlock (a yes or no switch kept in the save). While the switch is on, they're open. Don't list them under `own_trigger` as well.
+Things opened by a FeatureUnlock of your own, which is an on/off switch stored in the save. They stay open while the switch is on. Don't list them under `own_trigger` as well.
 
 ```json
 "flags": [{ "flag": 1999000003, "guids": [1999000050] }]
 ```
 
 ### network
-When SBR's roads open. Each one is "start", "never", or a tier and a count.
+Controls when SBR's roads open. Set each one to "start", "never", or a tier and a count.
 
 ```json
 "network": { "dirt_road": "start", "quay": { "tier": "settler", "count": 100 }, "canal": "never" }
@@ -113,24 +113,24 @@ When SBR's roads open. Each one is "start", "never", or a tier and a count.
 | `railway` | Enclave Railway (2001229805) | never |
 | `canal` | Enclave Canal (2001229806) | never |
 
-The two quay streets, Enclave Quay Street (2001229804) and Enclave Snow Quay Street (2001229808), appear when a road goes over water. They don't go in this file.
+You don't list the two quay streets here. Enclave Quay Street (2001229804) and Enclave Snow Quay Street (2001229808) appear by themselves when a road goes over water.
 
 ### protected
-Things an add-on may not remove. Without it, your `tabs` and `start` are protected. If you write it, only what you list is.
+Things that add-ons aren't allowed to remove. If you leave this out, your `tabs` and `start` entries are protected. If you include it, only the entries you list are protected.
 
 ```json
 "protected": [1999000001, 1999000020]
 ```
 
 ### keep_visible
-Old field. It's accepted and does nothing.
+A leftover from older versions. SBR accepts it, but it does nothing.
 
 ```json
 "keep_visible": [1999000060]
 ```
 
 ### about, mod_name, region
-Ignored. Use them as notes.
+SBR ignores these, so you can use them for notes.
 
 ```json
 "about": "My first map"
@@ -139,13 +139,13 @@ Ignored. Use them as notes.
 ## Rules
 
 - In creative mode, everything in your lists is open.
-- A GUID goes in one list only. The exception is a tab, which is in `tabs` and one more.
-- If two mods use the same session or GUID, the `ModID` that sorts first wins.
-- Unknown fields are ignored and logged.
+- Each GUID belongs in only one list. Tabs are the exception, since they go in `tabs` and in one other list.
+- If two mods use the same session or GUID, the mod whose `ModID` comes first alphabetically wins.
+- SBR ignores fields it doesn't know and notes them in the log.
 
 ## Add-on files
 
-Another mod can change your Enclave without asking you. It ships `data/sbr/addons.json`:
+Other modders can change your Enclave with an add-on, and they don't need anything from you to do it. Their mod includes a `data/sbr/addons.json` file:
 
 ```json
 {
@@ -160,10 +160,10 @@ Another mod can change your Enclave without asking you. It ships `data/sbr/addon
 }
 ```
 
-The name under `enclaves` is the Enclave mod's `ModID`.
+The key under `enclaves` is the `ModID` of the Enclave mod.
 
-- `add` takes `tiers`, `tabs`, `start`, `entry`, `population`, `tier_good`, `own_trigger`, `keep_visible` and `flags`.
-- `change` gives an item a new rule: `"start"`, a tier and count, or a `flag`.
-- `remove` hides items while the add-on is installed.
+- `add` accepts `tiers`, `tabs`, `start`, `entry`, `population`, `tier_good`, `own_trigger`, `keep_visible` and `flags`.
+- `change` gives an existing entry a new rule: `"start"`, a tier and count, or a `flag`.
+- `remove` hides entries for as long as the add-on is installed.
 
-One file per Enclave also works, at `data/sbr/addons/your_mod_id.json`. Add-ons are not tested in game yet.
+Instead, you can use one file per Enclave, named `data/sbr/addons/your_mod_id.json`. Add-ons haven't been tested in game yet.

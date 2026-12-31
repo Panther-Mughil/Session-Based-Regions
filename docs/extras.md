@@ -1,10 +1,10 @@
 # Extras
 
-Optional blocks you can copy. GUIDs starting with `1999` are made up. Put the XML inside `<ModOps>` if it isn't already, and load your mod after `session_based_regions`.
+Here are some optional blocks you can copy into your mod. GUIDs starting with `1999` are made up. If a block isn't already inside `<ModOps>`, wrap it yourself, and make sure your mod loads after `session_based_regions`.
 
 ## Tooltip row with your Enclave's name
 
-This adds your name and icon to the "can be Produced in" tooltip of the goods you make. SBR already adds "Constructable only in Enclaves" to buildings for you.
+This adds your Enclave's name and icon to the "can be Produced in" tooltip of your goods. SBR already adds "Constructable only in Enclaves" to your buildings.
 
 Put this in `data/infotips/export.bin.xml`:
 
@@ -14,7 +14,7 @@ Put this in `data/infotips/export.bin.xml`:
 </ModOps>
 ```
 
-Put this in `data/infotips/infotips_region.include.xml`. Swap 1999000000 for your session's GUID and 1999000100 and 1999000101 for your goods, and set the inner `ChildCount` to the number of goods.
+Put this in `data/infotips/infotips_region.include.xml`. Replace 1999000000 with your session's GUID, and 1999000100 and 1999000101 with your goods. Then set the inner `ChildCount` to the number of goods you listed.
 
 ```xml
 <ModOps>
@@ -138,7 +138,7 @@ Put this in `data/infotips/infotips_region.include.xml`. Swap 1999000000 for you
 
 ## Fire, riot and illness
 
-SBR has no people of yours in its incident lists, so add them. In these three blocks, swap 1999000001 for your workforce GUID in the first two and your population level GUID in the last. This one lets your workers ride the commuter pier.
+SBR's incident lists don't include your people, so you need to add them. In the first two blocks, replace 1999000001 with your workforce GUID, and in the third with your population level GUID. The first block lets your workers use the commuter pier.
 
 ```xml
 <ModOp Type="add" GUID="501065"
@@ -150,7 +150,7 @@ SBR has no people of yours in its incident lists, so add them. In these three bl
 </ModOp>
 ```
 
-This gives their workforce a value.
+The second gives their workforce a value.
 
 ```xml
 <ModOp Type="add" GUID="142977"
@@ -163,7 +163,7 @@ This gives their workforce a value.
 </ModOp>
 ```
 
-This lets fires start once you have enough of them. Do the same under `Riot`, `Illness` and `Explosion`.
+The third lets fires break out once enough of these people live there. Do the same under `Riot`, `Illness` and `Explosion`.
 
 ```xml
 <ModOp Type="add" GUID="2001023"
@@ -178,7 +178,7 @@ This lets fires start once you have enough of them. Do the same under `Riot`, `I
 
 ## Attractiveness (CitySizes)
 
-This adds a city level for your people, and you add one row per level you want.
+This adds a city level for your people. Add one entry for each level you want.
 
 ```xml
 <ModOp Type="add" GUID="141576" Path="/Values/HappinessFeature/AttractivenessConfig/Region/Mod1/CitySizes">
@@ -192,11 +192,11 @@ This adds a city level for your people, and you add one row per level you want.
 
 ## Animals
 
-SBR puts seagulls, small fish, blue whales and orcas in every Enclave, so place any other animals on your own map (not tested yet).
+Every Enclave already has SBR's seagulls, small fish, blue whales and orcas. Place any other animals on your own map, although this hasn't been tested yet.
 
 ## Tourists
 
-This puts your specialist in the common reward list; the other lists are 2001229871 to 2001229874.
+This adds your specialist to the common reward list. The other reward lists are 2001229871 to 2001229874.
 
 ```xml
 <ModOp Type="add" GUID="2001229870"
@@ -210,7 +210,7 @@ This puts your specialist in the common reward list; the other lists are 2001229
 
 ## Garden bonuses
 
-This makes your farm get the botanical garden bonus; you bring your own garden building, and the other bonuses are 2001229861 to 2001229864.
+This gives your farm a botanical garden bonus, but you need to bring your own garden building. The other bonuses are 2001229861 to 2001229864.
 
 ```xml
 <ModOp Type="add" GUID="2001229860"
@@ -224,7 +224,7 @@ This makes your farm get the botanical garden bonus; you bring your own garden b
 
 ## Goods lists
 
-This puts your own goods list (1999000300 here) at the top of SBR's All Goods list (2001229841).
+This puts your own goods list, 1999000300 in the example, at the top of SBR's All Goods list (2001229841).
 
 ```xml
 <ModOp Type="addPrevSibling" GUID="2001229841" Path="/Values/ProductList/List/Item[Product='502022']">
@@ -232,11 +232,11 @@ This puts your own goods list (1999000300 here) at the top of SBR's All Goods li
 </ModOp>
 ```
 
-The other lists work the same way, each before its own first entry: Consumer Goods (2001229842) before 502000, Construction Materials (2001229843) before 501957, Raw Materials (2001229844) before 502050, Agricultural Products (2001229845) before 502038, Intermediate Products (2001229846) before 502044.
+The other lists work the same way. Insert yours before the first entry of each: Consumer Goods (2001229842) before 502000, Construction Materials (2001229843) before 501957, Raw Materials (2001229844) before 502050, Agricultural Products (2001229845) before 502038, Intermediate Products (2001229846) before 502044.
 
 ## Your own ornament tab
 
-This puts your tab next to Ornaments, behind the tree button; make the tab the same way as a build menu tab.
+This places a tab of your own next to Ornaments, behind the tree button. You create it just like a build menu tab.
 
 ```xml
 <ModOp Type="add" GUID="25000035" Path="/Values/ConstructionMenu/RegionMenu/Mod1/OrnamentsMode/OrnamentsSource/Categories">
@@ -249,7 +249,7 @@ This puts your tab next to Ornaments, behind the tree button; make the tab the s
 
 ## Mines, clay and oil
 
-Each Enclave brings its own slot buildings and names them under `SlotBuildings` in its Region, for example your clay pit under `Clay`.
+Each Enclave needs its own slot buildings, listed under `SlotBuildings` in its Region. A clay pit, for example, goes under `Clay`.
 
 ```xml
 <SlotBuildings>

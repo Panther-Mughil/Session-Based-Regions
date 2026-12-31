@@ -1,34 +1,34 @@
 # Session Based Regions
 
-Session Based Regions (SBR) is a helper mod for Anno 1800 modders. You put it inside your own mod and add one small file. Your new map then gets its own build menu, so it doesn't mix with the buildings from other mods' maps. We call such a map an Enclave.
+Session Based Regions (SBR) is a helper mod for people who make Anno 1800 mods. Put it inside your mod, add one small file, and your new map gets a build menu of its own, separate from the buildings on other mods' maps. We call a map like that an Enclave.
 
 ## What you get
 
-- Your own build menu on your map
-- A ready-made dirt road, paved street, quay and quay street, so you don't have to make them
-- A snow road and snow quay street for cold maps
+- A build menu for your map alone
+- A dirt road, paved street, quay and quay street that are ready to use, so you don't have to make your own
+- A snow road and a snow quay street for cold maps
 - A railway and a canal
 
 ## Three steps
 
-1. Put the SBR folder in your mod and name it `[Shared] session_based_regions`.
-2. Add your file at `data/sbr/enclave.json`.
+1. Unpack the SBR zip into your mod folder. It holds one folder, `[Shared] session_based_regions`.
+2. Add your own file at `data/sbr/enclave.json`.
 3. Start the game.
 
-The [guide](docs/guide.md) walks you through it. It also lists what your mod needs to have, like its own map. Every field of the file is in [settings](docs/settings.md), optional blocks are in [extras](docs/extras.md), and SBR's own numbers are in [guids](docs/guids.md).
+The [guide](docs/guide.md) takes you through these steps and shows what else your mod needs, such as its own map. You'll find every field of the file in [settings](docs/settings.md), optional blocks to copy in [extras](docs/extras.md), and SBR's own numbers in [guids](docs/guids.md).
 
-Players never install SBR by itself. It comes with your mod. Get the zip from the [Releases](../../releases) page.
+Players never install SBR on its own, because it comes with your mod. You can get the zip from the [Releases](../../releases) page.
 
 ## Known limits
 
-- Tested in creative mode only. Normal games, save and reload, and add-ons are not tested yet.
-- Co-op: two players on different maps can change each other's build menu.
-- All Enclaves share one goods filter, festival list, island pool and set of animals.
-- The right-click wheel is off while you're inside an Enclave.
-- The ready-made quick bar buttons are removed in the base game's regions. You pin your own.
-- Computer rivals are not kept away from other Enclaves' buildings.
-- Buildings from other mods can't be built in an Enclave unless they allow it.
+- SBR has only been tested in creative mode. Normal games, saving and reloading, and add-ons are still untested.
+- In co-op, two players on different maps can change each other's build menu.
+- All Enclaves share one goods filter, one festival list, one island pool and one set of animals.
+- The right-click wheel is turned off while you're inside an Enclave.
+- The base game's regions lose their ready-made quick bar buttons, so you pin your own.
+- Nothing stops computer rivals from using another Enclave's buildings.
+- Buildings from other mods only work in an Enclave if those mods allow it.
 
-## Licence and credits
+## License and credits
 
-MIT, see [LICENSE](LICENSE). If you use or build on SBR, a credit to Panther is appreciated. Anno 1800 is a trademark of Ubisoft. This project is not affiliated with Ubisoft.
+SBR is released under the MIT license, see [LICENSE](LICENSE). If you use it or build on it, a credit to Panther is appreciated. Anno 1800 is a trademark of Ubisoft, and this project is not affiliated with Ubisoft.
