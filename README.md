@@ -2,7 +2,7 @@
 
 Session Based Regions (SBR) is one shared Anno 1800 mod. Other mods build **Enclaves** on top of it. An Enclave is a session (a separate map you travel to) that a mod adds. Since SBR 1.0.3 every Enclave uses the game's free region slot **Mod1**, with its own buildings and its own build menu.
 
-Mod ID `session_based_regions`, version `1.0.3`. SBR creates an empty Mod1 build menu with one shared Networks tab, a Mod1 ornament menu, a Mod1 product filter (seven assets) and an empty Mod1 `AttractivenessConfig` (`CitySizes`). It owns twelve shared streets: nine buildable in the Network tab and three quay streets, and four Mod1-only animal copies. It tags no base-game building, module, slot or animal. Inside an Enclave, SBR shows that Enclave's earned items and locks the items of the other Enclaves. Outside every Enclave it changes nothing.
+Mod ID `session_based_regions`, version `1.0.3`. SBR creates an empty Mod1 build menu with one shared Networks tab, a Mod1 ornament menu, a Mod1 product filter (seven assets) and an empty Mod1 `AttractivenessConfig` (`CitySizes`). It owns eight shared streets: six buildable in the Network tab and two quay streets, and four Mod1-only animal copies. It tags no base-game building, module, slot or animal. Inside an Enclave, SBR shows that Enclave's earned items and locks the items of the other Enclaves. Outside every Enclave it changes nothing.
 
 ## Install
 
@@ -24,7 +24,7 @@ Ship `data/sbr/enclave.json` in your own mod. It is format 2: plain JSON data, r
 
 Your mod must also provide its own Region asset with `<RegionID>Mod1</RegionID>` and its own map and session. It makes its own Mod1 copies of the slots, buildings and animals it uses, and names its slot buildings in the Region's `SlotBuildings`. SBR tags no base-game content. See [The Enclave file](docs/enclave_file.md).
 
-- A format-1 Enclave file is refused: change `sbr_enclave_format` to `2`, use the nine `network` names below, and set `host` to `"mod1"` or leave it out.
+- A format-1 Enclave file is refused: change `sbr_enclave_format` to `2`, use the six `network` names below, and set `host` to `"mod1"` or leave it out.
 - Two mods claiming one session: the first by `ModID` stays, the other file is refused and named.
 - List each tab in `tabs` and also in `start`, `entry` or `population`.
 - Use `flags` rows for items your own FeatureUnlock flag unlocks; an `own_trigger` item with no flags row gets a warning because SBR cannot remember it.
@@ -32,7 +32,7 @@ Your mod must also provide its own Region asset with `<RegionID>Mod1</RegionID>`
 
 ### Network items
 
-The optional `network` part sets when the shared Mod1 streets open inside your Enclave. It has nine names: `dirt_road`, `brick_road`, `snow_road`, `quay`, `railway`, `canal`, `enbesa_dirt_road`, `enbesa_brick_road` and `enbesa_quay`. Each is `"start"`, `"never"`, or a tier from your file's `tiers` and a population count. Dirt road and brick road are open from the start; the rest stay closed if left out.
+The optional `network` part sets when the shared Mod1 streets open inside your Enclave. It has six names: `dirt_road`, `brick_road`, `snow_road`, `quay`, `railway` and `canal`. Each is `"start"`, `"never"`, or a tier from your file's `tiers` and a population count. Dirt road and brick road are open from the start; the rest stay closed if left out. The retired names `enbesa_dirt_road`, `enbesa_brick_road` and `enbesa_quay` are ignored silently with any value.
 
 ```json
 "network": {
@@ -47,7 +47,7 @@ Full guides: [The Enclave file](docs/enclave_file.md), [SBR 1.0.3 features](docs
 
 ## Community GuidRanges claims
 
-SBR's claims in the community GuidRanges list (pull request 184, merged 2026-12-24): region **Mod1**, and the street InternalIDs 103 to 114. Each ID matches the `InternalID` in `Source/data/sbr/network.include.xml`.
+SBR's claims in the community GuidRanges list (pull request 184, merged 2026-12-24): region **Mod1**, and the street InternalIDs 103 to 109 and 114. Each ID matches the `InternalID` in `Source/data/sbr/network.include.xml`. Internal IDs 110 to 113 are free.
 
 | InternalID | Street | GUID |
 |---|---|---|
@@ -58,17 +58,13 @@ SBR's claims in the community GuidRanges list (pull request 184, merged 2026-12-
 | 107 | Enclave Canal | 2001229806 |
 | 108 | Enclave Snow Road | 2001229807 |
 | 109 | Enclave Quay Street | 2001229804 |
-| 110 | Enclave Desert Road | 2001229809 |
-| 111 | Enclave Desert Paved Street | 2001229810 |
-| 112 | Enclave Desert Quay | 2001229811 |
-| 113 | Enclave Desert Quay Street | 2001229812 |
 | 114 | Enclave Snow Quay Street | 2001229808 |
 
 ## What breaks from 1.0.2
 
 - Every Enclave file must be format 2 (`sbr_enclave_format: 2`) and every Enclave must live on Region Mod1.
 - `host` no longer picks a region; only Mod1 is accepted.
-- `network` uses the nine shared Mod1 street names; `paved_road` is now `brick_road`, and `network_style` is removed.
+- `network` uses the six shared Mod1 street names; `paved_road` is now `brick_road`, and `network_style` is removed.
 - SBR no longer hides a host region's menu or restores it. The right-click menu switch returns as the separate `quick_menus` module (wheel off inside Enclaves, player's setting restored outside), and the Old World quick bar's second pin is Paved Street (1010035).
 - SBR writes `SBR2_log.txt` and the temporary right-click state file `SBR2_rightclick.txt`; the earned-item state file and ledger are removed, and progress uses the author's own FeatureUnlock flags in `flags` rows.
 - SBR adds no Mod1 tag to base-game content: authors make their own copies of buildings, slots and animals (except SBR's four shared animal sets). 
@@ -79,7 +75,7 @@ Version 1.0.3 has been tested in creative mode only.
 
 SBR ran in a creative save on 2026-12-25: its log shows four Enclave files accepted, none skipped, and items applied. On 2026-12-24 the owner tested the shared streets with internal IDs 103 to 109 in game, and four Enclave files were accepted and three Enclaves opened in one save.
 
-Not tested: a normal game, saving and reloading inside an Enclave, two saves loaded in one game process, co-op, the three Enbesa streets (internal IDs 110 to 112; the quay streets 113 and 114 are never in a tab), the goods filter, add-on files, FeatureUnlock flag rows, `protected` removal rules, attractiveness `CitySizes` rows from two Enclaves, and placing other animals on an Enclave's own map.
+Not tested: a normal game, saving and reloading inside an Enclave, two saves loaded in one game process, co-op, Enclave Snow Quay Street (internal ID 114, never in a tab), the goods filter, add-on files, FeatureUnlock flag rows, `protected` removal rules, attractiveness `CitySizes` rows from two Enclaves, and placing other animals on an Enclave's own map.
 
 ## Known limits
 

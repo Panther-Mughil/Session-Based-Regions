@@ -7,14 +7,12 @@
          each Enclave brings its own copies. -->
 
     <!-- Enclave Networks (2001229800): shared network tab. It lists the six
-         shared streets (Enclave Dirt Road 2001229801, Enclave Paved Street
+         shared buildable streets (Enclave Dirt Road 2001229801, Enclave Paved Street
          2001229802, Enclave Quay 2001229803, Enclave Railway 2001229805,
-         Enclave Canal 2001229806, Enclave Snow Road 2001229807) and then the
-         three Enclave buildable streets: Enclave Desert Road (2001229809),
-         Enclave Desert Paved Street (2001229810) and Enclave Desert Quay
-         (2001229811). The two quay streets (2001229812, 2001229808) are never
-         in the tab. sbr.lua locks whichever listed street an Enclave sets to
-         never; the rest follow the Enclave's network levels. -->
+         Enclave Canal 2001229806, Enclave Snow Road 2001229807). The two quay
+         streets (2001229804, 2001229808) are never in the tab. sbr.lua locks
+         whichever listed street an Enclave sets to never; the rest follow the
+         Enclave's network levels. -->
     <ModOp Type="addNextSibling" GUID="25000189">
         <Asset>
             <Template>ConstructionCategory</Template>
@@ -43,15 +41,6 @@
                         </Item>
                         <Item>
                             <Building>2001229807</Building>
-                        </Item>
-                        <Item>
-                            <Building>2001229809</Building>
-                        </Item>
-                        <Item>
-                            <Building>2001229810</Building>
-                        </Item>
-                        <Item>
-                            <Building>2001229811</Building>
                         </Item>
                     </BuildingList>
                 </ConstructionCategory>

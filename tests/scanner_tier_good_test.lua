@@ -1,6 +1,8 @@
--- Offline test for scanner.lua's final tier_good cross-check: an Enclave may
--- list its own population tier in tier_good and is dropped without a warning;
--- its own start item and another Enclave's item keep their warnings.
+-- Offline test for scanner.lua's final tier_good cross-check and its network
+-- names: an Enclave may list its own population tier in tier_good and is
+-- dropped without a warning; its own start item and another Enclave's item
+-- keep their warnings. The retired Enbesa network names are ignored silently
+-- with any value; any other unknown network name still warns.
 -- Run from the repository root: lua5.4 tests/scanner_tier_good_test.lua
 -- Uses stubbed os.getenv and temporary fixture mods under tests/tmp_scanner_tg.
 
@@ -66,7 +68,15 @@ write_file(A_DIR .. "/data/sbr/enclave.json", [[
   "tiers": { "worker": 2001229101, "worker2": 2001229104 },
   "tabs": [2001229104],
   "start": [2001229102],
-  "tier_good": [2001229101, 2001229104, 2001229120, 2001229130]
+  "tier_good": [2001229101, 2001229104, 2001229120, 2001229130],
+  "network": {
+    "dirt_road": "start",
+    "quay": "start",
+    "enbesa_dirt_road": "start",
+    "enbesa_brick_road": { "tier": "worker", "count": 5 },
+    "enbesa_quay": { "tier": "nope", "count": 0 },
+    "mystery_road": "start"
+  }
 }
 ]])
 write_file(B_DIR .. "/data/sbr/enclave.json", [[
@@ -135,7 +145,11 @@ for line in log:gmatch("[^\n]+") do
         warn_lines[#warn_lines + 1] = line
     end
 end
-check(#warn_lines == 3, "three warnings: own tab-tier, own start item, other Enclave's item")
+check(#warn_lines == 4, "four warnings: own tab-tier, own start item, other Enclave's item, unknown network name")
+check(log:find("unknown_network_item:mystery_road", 1, true) ~= nil,
+    "unknown network name still warns")
+check(not log:find("unknown_network_item:enbesa_", 1, true),
+    "retired Enbesa network names produce no warning")
 check(not log:find("tier_good:" .. TIER .. ":", 1, true),
     "own tier listed in tier_good wrote no warning")
 check(log:find("entry_refused:duplicate_guid:tier_good:" .. TIER_TAB .. ":with:enclave_a", 1, true) ~= nil,
@@ -164,6 +178,27 @@ if encl then
         "free tier_good item is never locked")
     check(encl.never_lock[A_SID][TIER] == nil,
         "own tier is not in never_lock")
+    local net_rows = (encl.network and encl.network[A_SID]) or {}
+    local function net_row(item)
+        for _, row in ipairs(net_rows) do
+            if row.item == item then return row end
+        end
+        return nil
+    end
+    check(#net_rows == 6, "only the six shared network items published")
+    check(net_row(2001229803) and net_row(2001229803).count == 0,
+        "quay start kept")
+    check(net_row(2001229807) and net_row(2001229807).count == -1,
+        "snow road keeps its never default")
+    local allowed_items = {
+        [2001229801] = true, [2001229802] = true, [2001229803] = true,
+        [2001229805] = true, [2001229806] = true, [2001229807] = true,
+    }
+    local all_allowed = true
+    for _, row in ipairs(net_rows) do
+        if not allowed_items[row.item] then all_allowed = false end
+    end
+    check(all_allowed, "only the six shared network items are published")
 else
     check(false, "enclave tables published")
 end

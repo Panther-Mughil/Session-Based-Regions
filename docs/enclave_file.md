@@ -247,7 +247,7 @@ Each item may be in only **one** of these lists, or in `keep_visible`.
 
 ### `network`
 
-The nine shared Mod1 Network items owned by SBR. See [The network part](#the-network-part). The three quay streets (Enclave Quay Street 2001229804, Enclave Desert Quay Street 2001229812 and Enclave Snow Quay Street 2001229808, for a road on water) are not Network items and cannot be listed here.
+The six shared Mod1 Network items owned by SBR. See [The network part](#the-network-part). The two quay streets (Enclave Quay Street 2001229804 and Enclave Snow Quay Street 2001229808, for a road on water) are not Network items and cannot be listed here.
 
 ```json
 "network": { "dirt_road": "start", "brick_road": "start", "quay": { "tier": "settler", "count": 100 }, "snow_road": "never" }
@@ -418,9 +418,9 @@ The example is the vanilla row for Enbesa (114327) copied for your Enclave, with
 
 ## The network part
 
-SBR owns nine shared Network items on Mod1, copied from the vanilla streets. Your file sets when each one opens inside your Enclave. SBR also owns the three quay streets, Enclave Quay Street (2001229804), Enclave Desert Quay Street (2001229812) and Enclave Snow Quay Street (2001229808), which a road becomes when it is laid on water; they are never in a tab, the quick bar or your Enclave file.
+SBR owns six shared Network items on Mod1, copied from the vanilla streets. Your file sets when each one opens inside your Enclave. SBR also owns the two quay streets, Enclave Quay Street (2001229804) and Enclave Snow Quay Street (2001229808), which a road becomes when it is laid on water; they are never in a tab, the quick bar or your Enclave file.
 
-It has nine names, each `"start"`, `"never"` or `{ "tier": "...", "count": N }` with a tier from your `tiers`.
+It has six names, each `"start"`, `"never"` or `{ "tier": "...", "count": N }` with a tier from your `tiers`.
 
 | Name | Shared item | Default if left out |
 |---|---|---|
@@ -430,17 +430,14 @@ It has nine names, each `"start"`, `"never"` or `{ "tier": "...", "count": N }` 
 | `quay` | Enclave Quay (2001229803), ID 105 | `"never"` |
 | `railway` | Enclave Railway (2001229805), ID 106 | `"never"` |
 | `canal` | Enclave Canal (2001229806), ID 107 | `"never"` |
-| `enbesa_dirt_road` | Enclave Desert Road (2001229809), ID 110 | `"never"` |
-| `enbesa_brick_road` | Enclave Desert Paved Street (2001229810), ID 111 | `"never"` |
-| `enbesa_quay` | Enclave Desert Quay (2001229811), ID 112 | `"never"` |
 
-1.0.2's `paved_road` is replaced by `brick_road`. A `paved_road` entry in a format-2 file gives the warning `unknown_network_item:paved_road` and is ignored. Any other name outside the nine gives the same warning. The three Enbesa names default to `"never"`, also when missing. `network_style` is not a field; any value gives `unknown_field:network_style` and is ignored.
+1.0.2's `paved_road` is replaced by `brick_road`. A `paved_road` entry in a format-2 file gives the warning `unknown_network_item:paved_road` and is ignored. Any other name outside the six gives the same warning, except the retired Enbesa names `enbesa_dirt_road`, `enbesa_brick_road` and `enbesa_quay`, which are ignored silently with any value (old Enclave files still contain them). `network_style` is not a field; any value gives `unknown_field:network_style` and is ignored.
 
 - With a tier and count, the item opens when the most residents of that tier you have ever had reaches the count.
 - `"never"` keeps it closed inside your Enclave (normal and creative mode).
 - Creative mode opens every Network item that is not `"never"`.
 - The linked parts (the game's own quay bases, crossings and bridges, tagged `;Mod1`) are not menu items and have no level of their own.
-- Only one crossing per road type may be valid in a region and only one rail street may be valid on Mod1: Enclave Railway (2001229805) is that rail street. The Enclave's Region asset must name `<Street>2001229801</Street>`, `<QuayGroundDecal>100446</QuayGroundDecal>` and `<QuayInvisibleGroundDecal>101008</QuayInvisibleGroundDecal>`. Its `CoastGUIDReplacements` sends each road to the quay street of its own set (Enclave Dirt Road 2001229801 and Enclave Paved Street 2001229802 to Enclave Quay Street 2001229804; Enclave Snow Road 2001229807 to Enclave Snow Quay Street 2001229808; Enclave Desert Road 2001229809 and Enclave Desert Paved Street 2001229810 to Enclave Desert Quay Street 2001229812) and keeps the rail rows (1010165/1010183 to 80138); a road must never point at the plain Enclave Quay (2001229803). Ground decals must use the Old World pieces, not a removed copy.
+- Only one crossing per road type may be valid in a region and only one rail street may be valid on Mod1: Enclave Railway (2001229805) is that rail street. The Enclave's Region asset must name `<Street>2001229801</Street>`, `<QuayGroundDecal>100446</QuayGroundDecal>` and `<QuayInvisibleGroundDecal>101008</QuayInvisibleGroundDecal>`. Its `CoastGUIDReplacements` sends each road to the quay street of its own set (Enclave Dirt Road 2001229801 and Enclave Paved Street 2001229802 to Enclave Quay Street 2001229804; Enclave Snow Road 2001229807 to Enclave Snow Quay Street 2001229808) and keeps the rail rows (1010165/1010183 to 80138); a road must never point at the plain Enclave Quay (2001229803). Ground decals must use the Old World pieces, not a removed copy.
 
 ## What SBR never locks
 
@@ -716,7 +713,7 @@ Warnings read `enclave_warn mod=<id> <token>` for an Enclave file or `enclave_wa
 | `unknown_field:flags.X` | unknown field in a flags row | remove it |
 | `unknown_field:add.X` | unknown field inside an add-on `add` object | remove it |
 | `own_trigger_unremembered:G` | own_trigger item G is not covered by a flags row, so SBR cannot remember it | list it under `flags` with your FeatureUnlock flag, or accept the warning |
-| `unknown_network_item:X` | X is not one of the nine network names (`paved_road` is a 1.0.2 name) | use `dirt_road`, `brick_road`, `snow_road`, `quay`, `railway`, `canal`, `enbesa_dirt_road`, `enbesa_brick_road` or `enbesa_quay` |
+| `unknown_network_item:X` | X is not one of the six network names (`paved_road` is a 1.0.2 name; the three retired Enbesa names are ignored silently) | use `dirt_road`, `brick_road`, `snow_road`, `quay`, `railway` or `canal` |
 | `unknown_field:network_style` | `network_style` was dropped (one street set on Mod1) | remove `network_style` |
 
 If there is no `enclave_ok`, `enclave_skip`, `enclave_addon_ok` or `section_refused` for your file, SBR did not see it. Check the folder and file name, that the mod is loaded, and that SBR is loaded. A line saying `enclave_scan_skip reason=no_mod_loader_log` means SBR could not list your mods after 5 tries.
@@ -740,7 +737,7 @@ SBR writes one log file, `SBR2_log.txt`, in the game's `logs` folder, or in `Doc
 - [ ] If your people need attractiveness, your mod adds `CitySizes` rows to HappinessBalancing (141576) for its own population levels.
 - [ ] Your mod adds its own workers, workforce values and incident population rows; without an incident entry the behaviour is not tested.
 - [ ] If your buildings need fire, riot or illness chance, `IncidentInfectable/IncidentInfectionChanceFactors` is set on your own building assets.
-- [ ] `network` uses only `dirt_road`, `brick_road`, `snow_road`, `quay`, `railway`, `canal`, `enbesa_dirt_road`, `enbesa_brick_road` and `enbesa_quay`.
+- [ ] `network` uses only `dirt_road`, `brick_road`, `snow_road`, `quay`, `railway` and `canal` (the retired Enbesa names are ignored silently).
 - [ ] `network_style` is removed; the Region asset names `Street` 2001229801, `QuayGroundDecal` 100446 and `QuayInvisibleGroundDecal` 101008.
 - [ ] SBR is bundled in your mod, and your `modinfo.json` depends on it.
 - [ ] You tested in game: enter, leave, come back, save and reload.

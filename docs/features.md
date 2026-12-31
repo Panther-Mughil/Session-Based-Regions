@@ -44,7 +44,7 @@ Each adds one `<Item><Category>YOUR_TAB</Category></Item>`; load after `session_
 
 ## Network items
 
-SBR owns twelve shared streets. Nine are buildable and sit in the Network tab:
+SBR owns eight shared streets. Six are buildable and sit in the Network tab:
 
 | Name | What it is |
 |---|---|
@@ -54,15 +54,12 @@ SBR owns twelve shared streets. Nine are buildable and sit in the Network tab:
 | Enclave Railway | railway |
 | Enclave Canal | canal |
 | Enclave Snow Road | Arctic snow road |
-| Enclave Desert Road | Enbesa desert road |
-| Enclave Desert Paved Street | Enbesa desert paved street |
-| Enclave Desert Quay | Enbesa desert quay |
 
-The other three are quay streets: a road dragged on water becomes the quay street of its own set. They are never in a tab, the quick bar or an Enclave file.
+The other two are quay streets: a road dragged on water becomes the quay street of its own set. They are never in a tab, the quick bar or an Enclave file.
 
 Enclave Dirt Road (2001229801) and Enclave Paved Street (2001229802) are also allowed in the Old World (`AssociatedRegions` `Moderate;Mod1`), so a pinned road builds there without a red region list; the other streets stay Mod1 only.
 
-Inside an Enclave, its file sets when each of the nine buildable items opens: from the start, never, or at a population tier and count. `dirt_road` and `brick_road` are open from the start by default; the rest are closed. `"never"` keeps an item closed in normal and creative mode. Details are in [the network part](enclave_file.md#the-network-part).
+Inside an Enclave, its file sets when each of the six buildable items opens: from the start, never, or at a population tier and count. `dirt_road` and `brick_road` are open from the start by default; the rest are closed. `"never"` keeps an item closed in normal and creative mode. Details are in [the network part](enclave_file.md#the-network-part).
 
 ## Goods filter
 
@@ -104,7 +101,7 @@ SBR writes one log file, `SBR2_log.txt`, in the game's `logs` folder, or in `Doc
 ## Known limits
 
 - **Tested in creative mode only** in version 1.0.3. SBR ran in a creative save on 25 December 2026: its log shows four Enclave files accepted, none skipped, and items applied. On 24 December 2026 the shared streets with internal IDs 103 to 109 were tested in game.
-- **Not tested** in version 1.0.3: a normal game, saving and reloading inside an Enclave, two saves loaded in one game process, co-op, the three Enbesa streets (internal IDs 110 to 112; the quay streets 113 and 114 are never in a tab), the goods filter, add-on files, FeatureUnlock flag rows, `protected` removal rules, attractiveness `CitySizes` rows from two Enclaves, and placing other animals on an Enclave's own map.
+- **Not tested** in version 1.0.3: a normal game, saving and reloading inside an Enclave, two saves loaded in one game process, co-op, Enclave Snow Quay Street (internal ID 114, never in a tab), the goods filter, add-on files, FeatureUnlock flag rows, `protected` removal rules, attractiveness `CitySizes` rows from two Enclaves, and placing other animals on an Enclave's own map.
 - **Co-op:** locks count for the whole company, while the script runs on each player's computer. Two players in different sessions can change each other's build menu.
 - **Shared Mod1 lists:** all Enclaves on Mod1 share one four-festival list, one goods filter, one right-click menu, one island pool, one set of garden bonuses and one set of animals.
 - **One region slot shows one wheel and one quick bar row:** the game keys the right-click wheel and the quick bar by region, so one region slot (Mod1) shows one right-click wheel for every Enclave. Every Enclave keeps its own region card in the map and region menus. The Old World row is the fallback for a second Enclave, and SBR empties the ready-made buttons there too, so it starts empty like every other row.

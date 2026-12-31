@@ -8,19 +8,15 @@ An **Enclave author** (a mod maker who builds an Enclave on top of SBR) uses a G
 
 | GUID | Name | Player text | Template | What it is for | File | InternalID | Enclave author uses it |
 |---|---|---|---|---|---|---|---|
-| 2001229800 | Enclave Networks | Networks | ConstructionCategory | Shared Mod1 build menu tab that holds the nine buildable Network streets | data/sbr/menu.include.xml | | No |
+| 2001229800 | Enclave Networks | Networks | ConstructionCategory | Shared Mod1 build menu tab that holds the six buildable Network streets | data/sbr/menu.include.xml | | No |
 | 2001229801 | Enclave Dirt Road | Dirt Road | Street | Dirt road for Mod1, buildable in the Networks tab | data/sbr/network.include.xml | 103 | Yes, names it as the Region `Street` and in `CoastGUIDReplacements`; sets when it opens in `network` |
 | 2001229802 | Enclave Paved Street | Paved Street | Street | Paved street for Mod1, buildable in the Networks tab | data/sbr/network.include.xml | 104 | Yes, names it as the Region `Street` and in `CoastGUIDReplacements`; sets when it opens in `network` |
 | 2001229803 | Enclave Quay | Quay | Street | Quay for Mod1, buildable in the Networks tab | data/sbr/network.include.xml | 105 | Yes, names it in `CoastGUIDReplacements`; sets when it opens in `network` |
-| 2001229804 | Enclave Quay Street | Quay Street | Street | Quay street for the Old World road set (a road laid on water), never in a tab | data/sbr/network.include.xml | 109 | Yes, names it in `CoastGUIDReplacements` |
+| 2001229804 | Enclave Quay Street | Quay Street | Street | Quay street for the shared road set (a road laid on water), never in a tab | data/sbr/network.include.xml | 109 | Yes, names it in `CoastGUIDReplacements` |
 | 2001229805 | Enclave Railway | Railway | Street | Railway for Mod1, the one rail street allowed on Mod1 | data/sbr/network.include.xml | 106 | Yes, sets when it opens in `network` |
 | 2001229806 | Enclave Canal | Canal | Street | Canal for Mod1 | data/sbr/network.include.xml | 107 | Yes, sets when it opens in `network` |
 | 2001229807 | Enclave Snow Road | Snow Road | Street | Arctic snow road for Mod1 | data/sbr/network.include.xml | 108 | Yes, names it in `CoastGUIDReplacements`; sets when it opens in `network` |
 | 2001229808 | Enclave Snow Quay Street | Snow Quay Street | Street | Quay street for Enclave Snow Road (a road laid on water) | data/sbr/network.include.xml | 114 | Yes, names it in `CoastGUIDReplacements` |
-| 2001229809 | Enclave Desert Road | Desert Road | Street | Desert dirt road for Mod1 | data/sbr/network.include.xml | 110 | Yes, names it in `CoastGUIDReplacements`; sets when it opens in `network` |
-| 2001229810 | Enclave Desert Paved Street | Desert Paved Street | Street | Desert paved street for Mod1 | data/sbr/network.include.xml | 111 | Yes, names it in `CoastGUIDReplacements`; sets when it opens in `network` |
-| 2001229811 | Enclave Desert Quay | Desert Quay | Street | Desert quay for Mod1 | data/sbr/network.include.xml | 112 | Yes, sets when it opens in `network` |
-| 2001229812 | Enclave Desert Quay Street | Desert Quay Street | Street | Quay street for the desert road set (a road laid on water) | data/sbr/network.include.xml | 113 | Yes, names it in `CoastGUIDReplacements` |
 | 2001229820 | Enclave Ornaments | Ornaments | ConstructionCategory | Mod1 ornament menu tab behind the tree button, holding all 16 groups | data/sbr/ornaments.include.xml | | No |
 | 2001229821 | Enclave Ornaments (Old World Parks) | Old World Parks | ConstructionCategory | Ornament group for Old World park ornaments | data/sbr/ornaments.include.xml | | No |
 | 2001229822 | Enclave Ornaments (New World and Enbesa Parks) | New World and Enbesa Parks | ConstructionCategory | Ornament group for New World and Enbesa park ornaments | data/sbr/ornaments.include.xml | | No |
@@ -87,7 +83,7 @@ An **Enclave author** (a mod maker who builds an Enclave on top of SBR) uses a G
 
 These numbers in SBR's block are free and not used by any asset:
 
-- 2001229813 to 2001229819
+- 2001229809 to 2001229819
 - 2001229837 to 2001229839
 - 2001229847 to 2001229849
 - 2001229855 to 2001229859
@@ -96,6 +92,8 @@ These numbers in SBR's block are free and not used by any asset:
 - 2001229904 to 2001229995
 - 2001229996
 - 2001229999
+
+Internal IDs 110 to 113 are free as well.
 
 ## Old numbers to new numbers
 

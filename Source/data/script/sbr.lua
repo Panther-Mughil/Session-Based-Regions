@@ -6,7 +6,7 @@
 -- items are its start and entry lists, every population row whose population
 -- level has ever reached the row's count (the save's max-ever count), and
 -- every item of a flags row whose author FeatureUnlock flag is open in the
--- savegame; in creative mode everything the Enclave lists. The nine shared
+-- savegame; in creative mode everything the Enclave lists. The six shared
 -- Network items follow the Enclave's network rows: start opens on entry, a
 -- tier and count opens at that max-ever population, never stays closed
 -- (creative opens all but never).

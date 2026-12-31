@@ -478,7 +478,7 @@ local ok_scan, err_scan = xpcall(function()
     -- -----------------------------------------------------------------------
     local ENCLAVE_MAX_BYTES = 262144
     local SUPPORTED_ENCLAVE_FORMAT = 2
-    -- The nine shared Mod1 Network items and their default level.
+    -- The six shared Mod1 Network items and their default level.
     local NETWORK_ITEMS = {
         dirt_road = 2001229801,
         brick_road = 2001229802,
@@ -486,9 +486,6 @@ local ok_scan, err_scan = xpcall(function()
         quay = 2001229803,
         railway = 2001229805,
         canal = 2001229806,
-        enbesa_dirt_road = 2001229809,
-        enbesa_brick_road = 2001229810,
-        enbesa_quay = 2001229811,
     }
     local NETWORK_DEFAULT = {
         dirt_road = "start",
@@ -497,13 +494,16 @@ local ok_scan, err_scan = xpcall(function()
         quay = "never",
         railway = "never",
         canal = "never",
-        enbesa_dirt_road = "never",
-        enbesa_brick_road = "never",
-        enbesa_quay = "never",
     }
     local NETWORK_NAMES = {
         "dirt_road", "brick_road", "snow_road", "quay", "railway", "canal",
-        "enbesa_dirt_road", "enbesa_brick_road", "enbesa_quay",
+    }
+    -- Retired Enbesa names still present in old Enclave files are ignored
+    -- silently, with any value; every other unknown name still warns.
+    local IGNORED_NETWORK_ITEMS = {
+        enbesa_dirt_road = true,
+        enbesa_brick_road = true,
+        enbesa_quay = true,
     }
 
     local function enclave_log(token, detail)
@@ -792,14 +792,15 @@ local ok_scan, err_scan = xpcall(function()
             end
         end
 
-        -- Network levels: the nine shared Mod1 Network items. Names not in
-        -- the table are ignored with a warning.
+        -- Network levels: the six shared Mod1 Network items. Names not in
+        -- the table are ignored with a warning, except the retired Enbesa
+        -- names, which are ignored silently with any value.
         if not opts.is_addon then
             local net = doc.network
             if net ~= nil and not is_json_object(net) then return nil, "bad_network" end
             net = net or {}
             for nname in pairs(net) do
-                if not NETWORK_ITEMS[nname] then
+                if not NETWORK_ITEMS[nname] and not IGNORED_NETWORK_ITEMS[nname] then
                     warn("unknown_network_item:" .. tostring(nname))
                 end
             end
