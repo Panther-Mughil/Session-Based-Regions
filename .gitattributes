@@ -1,3 +1,10 @@
 * text=auto eol=lf
 *.png binary
 *.jpg binary
+
+# Game files keep their bytes exactly as tested
+*.cfg -text
+*.ifo -text
+*.prp -text
+*.bfg binary
+*.dds binary
