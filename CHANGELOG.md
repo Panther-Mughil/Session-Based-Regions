@@ -4,6 +4,7 @@ All notable changes to this project are listed here. The format follows [Keep a 
 
 ## [Unreleased]
 
+- An Enclave may list its own population tier in `tier_good`: SBR drops the repeat without the `entry_refused:duplicate_guid:tier_good:<GUID>:with:<itself>` warning; its own other items and another Enclave's item still warn.
 - All three SBR timer triggers now run `scanner.lua`, `sbr.lua` and `quick_menus.lua` in that order, with timers out of step (Run Enclaves 2001229997 at 500 ms, Run Enclave Quick Menus 2001229999 at 700 ms, Run Enclave Scanner 2001229998 at 1900 ms), so a timer trigger stuck in a save between condition and action no longer stops SBR.
 - Enclave Quay (2001229803) and Enclave Quay Street (2001229804) now use SBR's own quay pictures in `data/panther/sbr/quays/quay_01` and `data/panther/sbr/quays/quay_street_01`; models unchanged, and the desert and snow quay versions are unchanged for now; a little brighter after the first game test.
 - Enclave Dirt Road (2001229801) and Enclave Paved Street (2001229802) now use SBR's own road pictures in `data/panther/sbr/streets/dirt_road_01` and `data/panther/sbr/streets/paved_street_01`, made to suit green, dry, sandy and red ground; darker and worn after the first game test; the paved street uses `streetdecal_var_ext.txt` like AF Fast Street (119029), the paved street is rougher and reaches the tile border, so it joins the dirt road without a gap, and the tile patterns are unchanged; the dirt road reaches the tile border, so it closes against buildings.

@@ -198,7 +198,7 @@ In game:
 
 ### `tier_good`
 
-Items that SBR never unlocks in a normal game. The game or your mod opens them, for example goods that follow a population tier. SBR never locks an item listed in `tier_good`, so it stays as the game leaves it while you are inside any Enclave. Several Enclaves and add-ons may share the same `tier_good` GUID. A `tier_good` entry is refused if another Enclave lists that GUID as a lockable item (`tabs`, `start`, `entry`, `population`, `flags` or `own_trigger`); `keep_visible` and a tier GUID also count as claims. Only tier_good-to-tier_good sharing is free.
+Items that SBR never unlocks in a normal game. The game or your mod opens them, for example goods that follow a population tier. SBR never locks an item listed in `tier_good`, so it stays as the game leaves it while you are inside any Enclave. Several Enclaves and add-ons may share the same `tier_good` GUID. A `tier_good` entry is refused if another Enclave lists that GUID as a lockable item (`tabs`, `start`, `entry`, `population`, `flags` or `own_trigger`); `keep_visible` and a tier GUID also count as claims. Only tier_good-to-tier_good sharing is free. A mod's own population tier may be listed in `tier_good` too; SBR ignores the repeat without a warning.
 
 ```json
 "tier_good": [1999000040]

@@ -2006,6 +2006,24 @@ local ok_scan, err_scan = xpcall(function()
         if base_rec then
             for _, g in ipairs(base_rec.tier_good) do base_tg[g] = true end
         end
+        -- This Enclave's own population tiers, and every other GUID it claims.
+        -- A tier is not in content: listing it in tier_good is a harmless
+        -- repeat, dropped silently; any other claim keeps its warning.
+        local own_tiers = {}
+        for _, tg in pairs(rec.tiers or {}) do own_tiers[tonumber(tg)] = true end
+        local own_other = {}
+        for _, g in ipairs(rec.tabs or {}) do own_other[g] = true end
+        for _, g in ipairs(rec.start or {}) do own_other[g] = true end
+        for _, g in ipairs(rec.entry or {}) do own_other[g] = true end
+        for _, g in ipairs(rec.own_trigger or {}) do own_other[g] = true end
+        for _, g in ipairs(rec.keep_visible or {}) do own_other[g] = true end
+        for _, row in ipairs(rec.population or {}) do
+            for _, g in ipairs(row.guids) do own_other[g] = true end
+        end
+        for _, row in ipairs(rec.flags or {}) do
+            if row.flag then own_other[row.flag] = true end
+            for _, g in ipairs(row.guids) do own_other[g] = true end
+        end
         local kept = {}
         local refused_g = {}
         for _, g in ipairs(rec.tier_good) do
@@ -2013,31 +2031,35 @@ local ok_scan, err_scan = xpcall(function()
             if owner then
                 if not refused_g[g] then
                     refused_g[g] = true
-                    if base_tg[g] then
-                        refused_entries = refused_entries + 1
-                        enclave_log("enclave_warn", "mod=" .. rec.mod_id
-                            .. " entry_refused:duplicate_guid:tier_good:"
-                            .. tostring(g) .. ":with:" .. tostring(owner))
-                    end
-                    local by_target = tier_good_addon_src[rec.mod_id]
-                    local srcs = by_target and by_target[g]
-                    if srcs then
-                        local why = (owner ~= rec.mod_id)
-                            and ("other_enclave_item:" .. tostring(owner))
-                            or "duplicate_guid"
-                        for src_addon in pairs(srcs) do
+                    local own_tier_repeat = (owner == rec.mod_id)
+                        and own_tiers[g] == true and not own_other[g]
+                    if not own_tier_repeat then
+                        if base_tg[g] then
                             refused_entries = refused_entries + 1
-                            enclave_log("enclave_warn", "addon=" .. tostring(src_addon)
-                                .. " adds_to=" .. tostring(rec.mod_id)
-                                .. " entry_refused:" .. why .. ":tier_good:"
-                                .. tostring(g))
+                            enclave_log("enclave_warn", "mod=" .. rec.mod_id
+                                .. " entry_refused:duplicate_guid:tier_good:"
+                                .. tostring(g) .. ":with:" .. tostring(owner))
                         end
-                    end
-                    if not base_tg[g] and not srcs then
-                        refused_entries = refused_entries + 1
-                        enclave_log("enclave_warn", "mod=" .. rec.mod_id
-                            .. " entry_refused:duplicate_guid:tier_good:"
-                            .. tostring(g) .. ":with:" .. tostring(owner))
+                        local by_target = tier_good_addon_src[rec.mod_id]
+                        local srcs = by_target and by_target[g]
+                        if srcs then
+                            local why = (owner ~= rec.mod_id)
+                                and ("other_enclave_item:" .. tostring(owner))
+                                or "duplicate_guid"
+                            for src_addon in pairs(srcs) do
+                                refused_entries = refused_entries + 1
+                                enclave_log("enclave_warn", "addon=" .. tostring(src_addon)
+                                    .. " adds_to=" .. tostring(rec.mod_id)
+                                    .. " entry_refused:" .. why .. ":tier_good:"
+                                    .. tostring(g))
+                            end
+                        end
+                        if not base_tg[g] and not srcs then
+                            refused_entries = refused_entries + 1
+                            enclave_log("enclave_warn", "mod=" .. rec.mod_id
+                                .. " entry_refused:duplicate_guid:tier_good:"
+                                .. tostring(g) .. ":with:" .. tostring(owner))
+                        end
                     end
                 end
             else
