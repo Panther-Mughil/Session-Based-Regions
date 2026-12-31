@@ -1,21 +1,18 @@
 -- Offline test for the SBR 1.0.3 self-repairing timers
--- (Source/data/script/watch.lua and beat_main/quick/scan/travel.lua).
+-- (Source/data/script/watch.lua and beat_main/backup.lua).
 -- Run from the repository root: lua5.4 tests/watch_test.lua
 -- Uses stubbed ts, event, system and session; no game.
 
 local WATCH = "Source/data/script/watch.lua"
 local BEAT = {
     main = "Source/data/script/beat_main.lua",
-    quick = "Source/data/script/beat_quick.lua",
-    scan = "Source/data/script/beat_scan.lua",
-    travel = "Source/data/script/beat_travel.lua",
+    backup = "Source/data/script/beat_backup.lua",
 }
 local LOGDIR = "tests"
 local LOGFILE = LOGDIR .. "/SBR2_log.txt"
 
 local GUID_MAIN = 2001229997
-local GUID_QUICK = 2001229999
-local GUID_SCAN = 2001229998
+local GUID_BACKUP = 2001229998
 
 local failures = 0
 local function check(cond, msg)
@@ -50,13 +47,6 @@ local function log_count(pattern)
         if line:find(pattern, 1, true) then n = n + 1 end
     end
     return n
-end
-
-local function contains(list, value)
-    for _, v in ipairs(list) do
-        if v == value then return true end
-    end
-    return false
 end
 
 local function count_value(list, value)
@@ -152,19 +142,18 @@ local function trigger(kind)
     watch()
 end
 
--- 1. Healthy run: all three timers beat at 500, 5000 and 7000 ms. No revive.
-print("-- scenario 1: healthy run, no revive")
+-- 1. Healthy run: main beats every 2000 ms and backup every 7000 ms for
+--    10 simulated minutes. No revive.
+print("-- scenario 1: healthy 10 minute run, no revive")
 setup()
-for t = 500, 120000, 500 do
-    if t % 500 == 0 then trigger("main") end
-    if t % 5000 == 0 then trigger("quick") end
-    if t % 7000 == 0 then trigger("scan") end
+for t = 1000, 600000, 1000 do
+    if t % 2000 == 0 then trigger("main") end
+    if t % 7000 == 0 then trigger("backup") end
 end
 check(#state.revive_calls == 0, "healthy run makes no revive call")
 check(log_count("timer_revive") == 0, "healthy run logs no timer_revive")
-check(_G.SBR2_BEATS.main ~= nil and _G.SBR2_BEATS.main > 200, "main beat counted")
-check(_G.SBR2_BEATS.quick ~= nil and _G.SBR2_BEATS.quick == 24, "quick beat counted")
-check(_G.SBR2_BEATS.scan ~= nil and _G.SBR2_BEATS.scan >= 17, "scan beat counted")
+check(_G.SBR2_BEATS.main == 300, "main beat counted 300 times in 10 min")
+check(_G.SBR2_BEATS.backup == 85, "backup beat counted 85 times in 10 min")
 
 -- 2. No repair before the first beat of a healthy timer.
 print("-- scenario 2: no repair before any healthy timer beat")
@@ -174,56 +163,77 @@ watch()
 check(#state.revive_calls == 0, "no revive with no beats")
 check(log_count("timer_revive") == 0, "no timer_revive with no beats")
 
--- 3. Main frozen: quick and scan beat; main is revived and logs timer_back
+-- 3. Main frozen: backup beats; main is revived and logs timer_back
 --    when it beats again.
 print("-- scenario 3: main frozen")
 setup()
-trigger("quick")  -- 5000 ms
-trigger("scan")   -- 7000 ms, summed 12000 > 4*500+5000
+trigger("main")
+for _ = 1, 4 do trigger("backup") end
 check(count_value(state.revive_calls, GUID_MAIN) == 1, "main revived once")
+check(count_value(state.revive_calls, GUID_BACKUP) == 0, "backup never revived")
 check(log_count("timer_revive name=main try=1") == 1, "timer_revive main try=1 logged")
 trigger("main")
 check(log_count("timer_back name=main") == 1, "timer_back main logged when main beats")
 trigger("main")
 check(log_count("timer_back name=main") == 1, "timer_back logged only once")
 
--- 4. Main and quick frozen: only scan beats. Both are revived, scan is not.
-print("-- scenario 4: main and quick frozen")
+-- 4. Backup frozen: main beats; backup is revived and logs timer_back
+--    when it beats again.
+print("-- scenario 4: backup frozen")
 setup()
-for _ = 1, 5 do trigger("scan") end
-check(count_value(state.revive_calls, GUID_MAIN) >= 1, "main revived with only scan beating")
-check(count_value(state.revive_calls, GUID_QUICK) >= 1, "quick revived with only scan beating")
-check(count_value(state.revive_calls, GUID_SCAN) == 0, "scan itself never revived")
-check(log_count("timer_revive name=main") >= 1, "main timer_revive logged")
-check(log_count("timer_revive name=quick") >= 1, "quick timer_revive logged")
+trigger("backup")
+for _ = 1, 19 do trigger("main") end
+check(count_value(state.revive_calls, GUID_BACKUP) == 1, "backup revived once")
+check(count_value(state.revive_calls, GUID_MAIN) == 0, "main never revived")
+check(log_count("timer_revive name=backup try=1") == 1, "timer_revive backup try=1 logged")
+trigger("backup")
+check(log_count("timer_back name=backup") == 1, "timer_back backup logged when backup beats")
+trigger("backup")
+check(log_count("timer_back name=backup") == 1, "timer_back backup logged only once")
 
--- 5. All timers frozen but travel works: travel beat is recorded and is not
---    a timer, never revived, and the travel trigger XML runs the full list.
-print("-- scenario 5: all timers frozen, travel works")
-setup()
-for _ = 1, 10 do trigger("travel") end
-check(_G.SBR2_BEATS.travel == 10, "travel beat counted")
-check(#state.revive_calls == 0, "travel is never treated as a frozen timer")
-check(log_count("timer_revive") == 0, "no timer_revive from travel alone")
+-- 5. Trigger XML shape: two timer triggers, 2000 ms and 7000 ms, the same
+--    script list in order, and none of the removed trigger or script names.
+print("-- scenario 5: trigger XML shape")
 local xml = read_file("Source/data/sbr/sbr.include.xml") or ""
-check(xml:find("<GUID>2001229996</GUID>", 1, true) ~= nil
-    and xml:find("<Name>Run Enclaves On Travel</Name>", 1, true) ~= nil,
-    "Run Enclaves On Travel trigger exists in XML")
-check(xml:find("<ConditionEvent>SessionEnter</ConditionEvent>", 1, true) ~= nil,
-    "travel trigger uses ConditionEvent SessionEnter")
-check(xml:find("<ConditionAlwaysTrue />", 1, true) ~= nil,
-    "travel trigger reset uses ConditionAlwaysTrue")
-check(xml:find("<ScriptFileName>data/script/beat_travel.lua</ScriptFileName>", 1, true) ~= nil
-    and xml:find("<ScriptFileName>data/script/watch.lua</ScriptFileName>", 1, true) ~= nil,
-    "travel trigger runs beat_travel.lua and watch.lua")
+check(xml:find("<GUID>2001229997</GUID>", 1, true) ~= nil
+    and xml:find("<GUID>2001229998</GUID>", 1, true) ~= nil,
+    "both timer trigger GUIDs exist in XML")
+check(xml:find("<Name>Run Enclaves</Name>", 1, true) ~= nil
+    and xml:find("<Name>Run Enclaves Backup</Name>", 1, true) ~= nil,
+    "both timer trigger names exist in XML")
+check(xml:find("<TimeLimit>2000</TimeLimit>", 1, true) ~= nil
+    and xml:find("<TimeLimit>7000</TimeLimit>", 1, true) ~= nil,
+    "2000 ms and 7000 ms timers exist in XML")
+check(xml:find("<ScriptFileName>data/script/beat_main.lua</ScriptFileName>", 1, true) ~= nil
+    and xml:find("<ScriptFileName>data/script/beat_backup.lua</ScriptFileName>", 1, true) ~= nil,
+    "main beat and backup beat scripts exist in XML")
+local ok_order = true
+for _, t in ipairs({
+    "<GUID>2001229997</GUID>",
+    "<GUID>2001229998</GUID>",
+}) do
+    local p = xml:find(t, 1, true)
+    local prev = p
+    for _, s in ipairs({
+        "scanner.lua", "sbr.lua", "quick_menus.lua", "watch.lua",
+    }) do
+        local q = xml:find(s, prev + 1, true)
+        if not q then ok_order = false else prev = q end
+    end
+end
+check(ok_order, "both triggers run scanner, sbr, quick_menus and watch in order")
+check(select(2, xml:gsub("<Template>Trigger</Template>", "")) == 2,
+    "exactly two Trigger assets in sbr.include.xml")
+check(select(2, xml:gsub("<ScriptFileName>", "")) == 10,
+    "both triggers carry five scripts")
+local assets = read_file("Source/data/config/export/main/asset/assets.xml") or ""
+check(select(2, assets:gsub("<Include ", "")) == 12,
+    "assets.xml keeps the twelve Includes")
 
 -- 6. Revive fails three times, then stops.
 print("-- scenario 6: revive fails three times then stops")
 setup({ revive_fail = true })
-for _ = 1, 25 do
-    trigger("quick")
-    trigger("scan")
-end
+for _ = 1, 25 do trigger("backup") end
 check(count_value(state.revive_calls, GUID_MAIN) == 3, "main revive tried exactly 3 times")
 check(log_count("timer_revive name=main try=1") == 1, "try=1 logged once")
 check(log_count("timer_revive name=main try=2") == 1, "try=2 logged once")
@@ -234,8 +244,7 @@ check(log_count("timer_revive name=main try=4") == 0, "no try=4")
 --    runs both ticks after 700 ms inside system.start.
 print("-- scenario 7: save loaded in the same process")
 setup()
-trigger("quick")
-trigger("scan")            -- revives main, sets tries
+for _ = 1, 4 do trigger("backup") end
 _G.SBR2_LAST = { stale = true }
 _G.SBR2_SEEN_SESSION = 111
 _G.SBR2_LAST_TIER_AT = 1234
@@ -289,9 +298,9 @@ check(ok_leave, "OnLeaveUIState callback system.start error does not escape")
 setup()
 _G.ts = nil
 local ok_watch = pcall(function()
-    trigger("travel")
+    trigger("backup")
 end)
-check(ok_watch, "watch load and error inside revive pcall do not escape")
+check(ok_watch, "watch load with nil ts does not escape")
 
 -- 9. event is not a table: a function value with __index gives the slots.
 print("-- scenario 9: event is a function value, not a table")

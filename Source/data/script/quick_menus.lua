@@ -1,14 +1,14 @@
--- Session Based Regions 1.0.3 quick_menus module. Runs on its own trigger
--- "Run Enclave Quick Menus" (2001229999) every 5000 ms (backup timer),
--- beside sbr.lua, scanner.lua and watch.lua.
+-- Session Based Regions 1.0.3 quick_menus module. Runs from both SBR
+-- timers (Run Enclaves 2001229997 and Run Enclaves Backup 2001229998),
+-- beside scanner.lua, sbr.lua and watch.lua.
 --
 -- One job: turn the right-click wheel off inside every registered Enclave
 -- and put the player's own setting back outside every Enclave (vanilla
 -- regions and the world map included). It only reads which sessions are
 -- Enclaves from the scanner's published result (_G.SBR_RUNTIME_SCAN); if the
 -- scan is not ready it does nothing and tries again on the next tick. It
--- never depends on which script runs first, and removing its Include line
--- leaves SBR working.
+-- never depends on which script runs first, and removing it from the script
+-- list leaves SBR working.
 --
 -- The option belongs to the player's profile, not the save, so the original
 -- setting is kept in SBR2_rightclick.txt until the restore is verified. It

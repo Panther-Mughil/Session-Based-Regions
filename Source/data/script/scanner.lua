@@ -1,10 +1,10 @@
--- SBR 1.0.3 runtime scanner. Runs as its own chunk from every SBR timer
--- trigger and the travel starter, beside sbr.lua, quick_menus.lua and
+-- SBR 1.0.3 runtime scanner. Runs as its own chunk from both SBR timer
+-- triggers, beside sbr.lua, quick_menus.lua and
 -- watch.lua. Scripts run through ActionExecuteScript share one _G, but not
 -- locals, so the helpers this chunk calls live here. It scans once per game
 -- start; after an error or a missing mod-loader.log it retries on later
--- ticks, at most 5 tries, at least 2 s apart so several triggers in the
--- first second cannot use them up, then stops with one clear line. A
+-- ticks, at most 5 tries, at least 2 s apart so close triggers cannot use
+-- them up, then stops with one clear line. A
 -- successful scan stops every later tick here.
 
 local MAX_SCAN_TRIES = 5

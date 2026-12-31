@@ -12,11 +12,11 @@ Enclave makers: download `Session_Based_Regions_<version>.zip` from the [Release
 
 ## How it works
 
-Four scripts in `Source/data/script/` (plus four beat scripts):
+Four scripts in `Source/data/script/` (plus two beat scripts):
 - `scanner.lua` scans once per game start and reads only each active mod's Enclave file and add-on files. It retries a failed scan up to 5 tries, then writes one clear line. It reads no asset XML and no base-game data.
 - `sbr.lua` shows the current Enclave's earned items and locks the other Enclaves' items for each save. It uses a light tick and a full pass at least every 30 s.
-- `quick_menus.lua` (trigger Run Enclave Quick Menus 2001229999, 5000 ms backup timer) is the quick bar and wheel module. It turns the right-click wheel off inside an Enclave, restores the player's own setting outside, and remembers it once in a short-lived `SBR2_rightclick.txt`. It reads Enclave sessions only from the scanner's published result and is independent of `sbr.lua`.
-- `watch.lua` watches SBR's three timers (Run Enclaves 2001229997 at 500 ms, Run Enclave Quick Menus 2001229999 at 5000 ms, Run Enclave Scanner 2001229998 at 7000 ms), revives a frozen SBR timer, and runs the core and quick menu ticks on session enter and after a save load; Run Enclaves On Travel (2001229996) starts the script chain on SessionEnter.
+- `quick_menus.lua` (run by both SBR timers) is the quick bar and wheel module. It turns the right-click wheel off inside an Enclave, restores the player's own setting outside, and remembers it once in a short-lived `SBR2_rightclick.txt`. It reads Enclave sessions only from the scanner's published result and is independent of `sbr.lua`.
+- `watch.lua` watches SBR's two timers (Run Enclaves 2001229997 at 2000 ms and Run Enclaves Backup 2001229998 at 7000 ms), revives a frozen SBR timer, and runs the core and quick menu ticks on session enter and after a save load. The two native Lua game events are callbacks, not triggers.
 
 ## For Enclave mod makers
 

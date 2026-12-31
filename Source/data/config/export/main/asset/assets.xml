@@ -8,7 +8,6 @@
     <Include File="../../../../sbr/animals.include.xml" />
     <Include File="../../../../sbr/menu.include.xml" />
     <Include File="../../../../sbr/ornament_regions.include.xml" />
-    <Include File="../../../../sbr/quick_menus.include.xml" />
     <Include File="../../../../sbr/ornaments.include.xml" />
     <Include File="../../../../sbr/goods_filter.include.xml" />
     <Include File="../../../../sbr/sbr.include.xml" />

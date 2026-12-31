@@ -1,18 +1,17 @@
--- Session Based Regions 1.0.3 timer watch. Runs last on every SBR trigger:
--- Run Enclaves (2001229997, 500 ms), Run Enclave Quick Menus (2001229999,
--- 5000 ms), Run Enclave Scanner (2001229998, 7000 ms) and Run Enclaves On
--- Travel (2001229996, SessionEnter). The beat script ran first and noted
--- its trigger in _G.SBR2_BEATS.
+-- Session Based Regions 1.0.3 timer watch. Runs last on both SBR triggers:
+-- Run Enclaves (2001229997, 2000 ms) and Run Enclaves Backup
+-- (2001229998, 7000 ms). The beat script ran first and noted its trigger
+-- in _G.SBR2_BEATS.
 --
 -- One job: revive SBR's own frozen timer triggers. A timer is frozen when
--- the other two timers have beaten at least twice since its own last beat
--- and their summed cycles exceed four of its own cycles plus 5 s. Then
+-- the other timer has beaten at least twice since its own last beat and
+-- their summed cycles exceed four of its own cycles plus 5 s. Then
 -- ts.Conditions.RegisterTriggerForCurrentParticipant(<its GUID>) is called
 -- once in pcall, its count is reset, and timer_revive is logged. When the
 -- timer beats again timer_back is logged. At most 3 tries per timer per
--- load. Only SBR's three timers are watched; no other mod's trigger is
--- touched. Nothing is repaired before the first beat of a healthy timer.
--- Travel is not a timer and is never treated as frozen.
+-- load. Only SBR's two timers, main and backup, are watched, each
+-- reviving the other; no other mod's trigger is touched. Nothing is
+-- repaired before the first beat of a healthy timer.
 --
 -- Native Lua game events (registered once per process under key "SBR2"):
 --   event.OnSessionEnter["SBR2"]: run the core tick and quick menu tick.
@@ -31,9 +30,8 @@ local IDENT = "sbr"
 local BUILD = "1.0.3"
 
 local TIMERS = {
-    { key = "main", name = "main", guid = 2001229997, cycle = 500 },
-    { key = "quick", name = "quick", guid = 2001229999, cycle = 5000 },
-    { key = "scan", name = "scan", guid = 2001229998, cycle = 7000 },
+    { key = "main", name = "main", guid = 2001229997, cycle = 2000 },
+    { key = "backup", name = "backup", guid = 2001229998, cycle = 7000 },
 }
 local MAX_TRIES = 3
 local EXTRA_MS = 5000

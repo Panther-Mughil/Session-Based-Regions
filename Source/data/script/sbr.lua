@@ -1,5 +1,5 @@
 -- Session Based Regions 1.0.3 (Mod1) core. Runs on trigger "Run Enclaves"
--- (2001229997) every 500 ms, beside scanner.lua, quick_menus.lua and watch.lua.
+-- (2001229997) every 2000 ms, beside scanner.lua, quick_menus.lua and watch.lua.
 --
 -- One job: when the active session is a registered Enclave, show that
 -- Enclave's earned items and lock the items of the OTHER Enclaves. Earned
@@ -515,7 +515,7 @@ local function tick()
 
     -- Mods' own triggers register themselves (AutoRegisterTrigger); SBR does
     -- not register another mod's trigger. watch.lua calls
-    -- RegisterTriggerForCurrentParticipant only for SBR's own three timers.
+    -- RegisterTriggerForCurrentParticipant only for SBR's own two timers.
 
     -- ---- read before write -----------------------------------------
     local unlocked_count, locked_count, relocked_grey = 0, 0, 0
