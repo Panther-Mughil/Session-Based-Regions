@@ -4,6 +4,7 @@ All notable changes to this project are listed here. The format follows [Keep a 
 
 ## [Unreleased]
 
+- SBR's three timer triggers now report beats and repair a frozen SBR timer themselves (at most 3 tries per timer per load, logging `timer_revive name=… try=…` and `timer_back name=…`), with Run Enclaves at 500 ms and slower backups Run Enclave Quick Menus at 5000 ms and Run Enclave Scanner at 7000 ms; a new Run Enclaves On Travel trigger (2001229996) starts the script chain on SessionEnter, and native Lua events run the core and quick menu ticks on session enter and after a save load.
 - An Enclave may list its own population tier in `tier_good`: SBR drops the repeat without the `entry_refused:duplicate_guid:tier_good:<GUID>:with:<itself>` warning; its own other items and another Enclave's item still warn.
 - All three SBR timer triggers now run `scanner.lua`, `sbr.lua` and `quick_menus.lua` in that order, with timers out of step (Run Enclaves 2001229997 at 500 ms, Run Enclave Quick Menus 2001229999 at 700 ms, Run Enclave Scanner 2001229998 at 1900 ms), so a timer trigger stuck in a save between condition and action no longer stops SBR.
 - Enclave Quay (2001229803) and Enclave Quay Street (2001229804) now use SBR's own quay pictures in `data/panther/sbr/quays/quay_01` and `data/panther/sbr/quays/quay_street_01`; models unchanged, and the desert and snow quay versions are unchanged for now; a little brighter after the first game test.

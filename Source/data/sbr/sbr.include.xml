@@ -1,9 +1,13 @@
 <ModOps>
-    <!-- SBR core module: Run Enclaves (2001229997) runs every 500 ms and
-         executes all three SBR scripts in order: scanner.lua, sbr.lua,
-         quick_menus.lua. Run Enclave Quick Menus (2001229999) runs at
-         700 ms and Run Enclave Scanner (2001229998) at 1900 ms with the
-         same script list, so any one living timer keeps SBR working. -->
+    <!-- SBR core module: Run Enclaves (2001229997) is the 500 ms timer and
+         runs beat_main.lua, then scanner.lua, sbr.lua and quick_menus.lua,
+         then watch.lua. Run Enclave Quick Menus (2001229999) runs at
+         5000 ms and Run Enclave Scanner (2001229998) at 7000 ms with the
+         same script list led by their own beat script, so any one living
+         timer keeps SBR working. -->
+    <!-- Run Enclaves On Travel (2001229996) fires on SessionEnter, running
+         beat_travel.lua with the same script list so travelling once starts
+         SBR even if all three timers froze. It is not a timer. -->
     <ModOp Type="addNextSibling" GUID="130248">
         <Asset>
             <Template>Trigger</Template>
@@ -23,6 +27,17 @@
                         </Values>
                     </TriggerCondition>
                     <TriggerActions>
+                        <Item>
+                            <TriggerAction>
+                                <Template>ActionExecuteScript</Template>
+                                <Values>
+                                    <Action />
+                                    <ActionExecuteScript>
+                                        <ScriptFileName>data/script/beat_main.lua</ScriptFileName>
+                                    </ActionExecuteScript>
+                                </Values>
+                            </TriggerAction>
+                        </Item>
                         <Item>
                             <TriggerAction>
                                 <Template>ActionExecuteScript</Template>
@@ -52,6 +67,17 @@
                                     <Action />
                                     <ActionExecuteScript>
                                         <ScriptFileName>data/script/quick_menus.lua</ScriptFileName>
+                                    </ActionExecuteScript>
+                                </Values>
+                            </TriggerAction>
+                        </Item>
+                        <Item>
+                            <TriggerAction>
+                                <Template>ActionExecuteScript</Template>
+                                <Values>
+                                    <Action />
+                                    <ActionExecuteScript>
+                                        <ScriptFileName>data/script/watch.lua</ScriptFileName>
                                     </ActionExecuteScript>
                                 </Values>
                             </TriggerAction>
@@ -82,9 +108,10 @@
         </Asset>
     </ModOp>
     <!-- SBR scanner module: same Trigger shape as Run Enclaves
-         (2001229997), 1900 ms ConditionTimer (Run Enclaves is 500 ms,
-         Run Enclave Quick Menus is 700 ms), auto-registered, running all
-         three scripts (scanner.lua, sbr.lua, quick_menus.lua) in order. -->
+         (2001229997), 7000 ms ConditionTimer (Run Enclaves is 500 ms,
+         Run Enclave Quick Menus is 5000 ms), auto-registered, running
+         beat_scan.lua, then scanner.lua, sbr.lua and quick_menus.lua,
+         then watch.lua. -->
     <ModOp Type="addNextSibling" GUID="130248">
         <Asset>
             <Template>Trigger</Template>
@@ -99,11 +126,22 @@
                         <Values>
                             <Condition />
                             <ConditionTimer>
-                                <TimeLimit>1900</TimeLimit>
+                                <TimeLimit>7000</TimeLimit>
                             </ConditionTimer>
                         </Values>
                     </TriggerCondition>
                     <TriggerActions>
+                        <Item>
+                            <TriggerAction>
+                                <Template>ActionExecuteScript</Template>
+                                <Values>
+                                    <Action />
+                                    <ActionExecuteScript>
+                                        <ScriptFileName>data/script/beat_scan.lua</ScriptFileName>
+                                    </ActionExecuteScript>
+                                </Values>
+                            </TriggerAction>
+                        </Item>
                         <Item>
                             <TriggerAction>
                                 <Template>ActionExecuteScript</Template>
@@ -137,6 +175,17 @@
                                 </Values>
                             </TriggerAction>
                         </Item>
+                        <Item>
+                            <TriggerAction>
+                                <Template>ActionExecuteScript</Template>
+                                <Values>
+                                    <Action />
+                                    <ActionExecuteScript>
+                                        <ScriptFileName>data/script/watch.lua</ScriptFileName>
+                                    </ActionExecuteScript>
+                                </Values>
+                            </TriggerAction>
+                        </Item>
                     </TriggerActions>
                     <ResetTrigger>
                         <Template>AutoCreateTrigger</Template>
@@ -147,8 +196,111 @@
                                     <Values>
                                         <Condition />
                                         <ConditionTimer>
-                                            <TimeLimit>1900</TimeLimit>
+                                            <TimeLimit>7000</TimeLimit>
                                         </ConditionTimer>
+                                    </Values>
+                                </TriggerCondition>
+                            </Trigger>
+                        </Values>
+                    </ResetTrigger>
+                </Trigger>
+                <TriggerSetup>
+                    <AutoRegisterTrigger>1</AutoRegisterTrigger>
+                    <UsedBySecondParties>0</UsedBySecondParties>
+                </TriggerSetup>
+            </Values>
+        </Asset>
+    </ModOp>
+    <!-- Run Enclaves On Travel (2001229996): fires on SessionEnter with a
+         ConditionAlwaysTrue reset, copied from Serp's shared EventOnGameLoaded
+         trigger shape. It is not a timer and is never treated as frozen;
+         travelling once starts SBR even if all three timers froze. -->
+    <ModOp Type="addNextSibling" GUID="130248">
+        <Asset>
+            <Template>Trigger</Template>
+            <Values>
+                <Standard>
+                    <GUID>2001229996</GUID>
+                    <Name>Run Enclaves On Travel</Name>
+                </Standard>
+                <Trigger>
+                    <TriggerCondition>
+                        <Template>ConditionEvent</Template>
+                        <Values>
+                            <Condition />
+                            <ConditionEvent>
+                                <ConditionEvent>SessionEnter</ConditionEvent>
+                                <ContextAssetInfolayer>0</ContextAssetInfolayer>
+                            </ConditionEvent>
+                            <ConditionPropsNegatable />
+                        </Values>
+                    </TriggerCondition>
+                    <TriggerActions>
+                        <Item>
+                            <TriggerAction>
+                                <Template>ActionExecuteScript</Template>
+                                <Values>
+                                    <Action />
+                                    <ActionExecuteScript>
+                                        <ScriptFileName>data/script/beat_travel.lua</ScriptFileName>
+                                    </ActionExecuteScript>
+                                </Values>
+                            </TriggerAction>
+                        </Item>
+                        <Item>
+                            <TriggerAction>
+                                <Template>ActionExecuteScript</Template>
+                                <Values>
+                                    <Action />
+                                    <ActionExecuteScript>
+                                        <ScriptFileName>data/script/scanner.lua</ScriptFileName>
+                                    </ActionExecuteScript>
+                                </Values>
+                            </TriggerAction>
+                        </Item>
+                        <Item>
+                            <TriggerAction>
+                                <Template>ActionExecuteScript</Template>
+                                <Values>
+                                    <Action />
+                                    <ActionExecuteScript>
+                                        <ScriptFileName>data/script/sbr.lua</ScriptFileName>
+                                    </ActionExecuteScript>
+                                </Values>
+                            </TriggerAction>
+                        </Item>
+                        <Item>
+                            <TriggerAction>
+                                <Template>ActionExecuteScript</Template>
+                                <Values>
+                                    <Action />
+                                    <ActionExecuteScript>
+                                        <ScriptFileName>data/script/quick_menus.lua</ScriptFileName>
+                                    </ActionExecuteScript>
+                                </Values>
+                            </TriggerAction>
+                        </Item>
+                        <Item>
+                            <TriggerAction>
+                                <Template>ActionExecuteScript</Template>
+                                <Values>
+                                    <Action />
+                                    <ActionExecuteScript>
+                                        <ScriptFileName>data/script/watch.lua</ScriptFileName>
+                                    </ActionExecuteScript>
+                                </Values>
+                            </TriggerAction>
+                        </Item>
+                    </TriggerActions>
+                    <ResetTrigger>
+                        <Template>AutoCreateTrigger</Template>
+                        <Values>
+                            <Trigger>
+                                <TriggerCondition>
+                                    <Template>ConditionAlwaysTrue</Template>
+                                    <Values>
+                                        <Condition />
+                                        <ConditionAlwaysTrue />
                                     </Values>
                                 </TriggerCondition>
                             </Trigger>

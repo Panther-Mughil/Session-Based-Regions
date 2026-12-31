@@ -1,17 +1,34 @@
--- SBR 1.0.3 runtime scanner. Runs as its own chunk (trigger "Run Enclave Scanner",
--- 2001229998) beside sbr.lua. Scripts run through
--- ActionExecuteScript share one _G, but not locals, so the helpers this
--- chunk calls live here. It scans once per game start; after an error or a
--- missing mod-loader.log it retries on later ticks, at most 5 tries, then
--- stops with one clear line. A successful scan stops every later tick here.
+-- SBR 1.0.3 runtime scanner. Runs as its own chunk from every SBR timer
+-- trigger and the travel starter, beside sbr.lua, quick_menus.lua and
+-- watch.lua. Scripts run through ActionExecuteScript share one _G, but not
+-- locals, so the helpers this chunk calls live here. It scans once per game
+-- start; after an error or a missing mod-loader.log it retries on later
+-- ticks, at most 5 tries, at least 2 s apart so several triggers in the
+-- first second cannot use them up, then stops with one clear line. A
+-- successful scan stops every later tick here.
 
 local MAX_SCAN_TRIES = 5
+local MIN_TRY_INTERVAL_S = 2
 if _G.SBR_SCAN3_DONE then
     return
 end
 local prev_tries = tonumber(_G.SBR_SCAN3_TRIES) or 0
 if prev_tries >= MAX_SCAN_TRIES then
     return
+end
+if prev_tries > 0 then
+    local now_t = nil
+    local ok_now, t_now = pcall(function() return os.time() end)
+    if ok_now and type(t_now) == "number" then now_t = t_now end
+    local last_try = tonumber(_G.SBR2_SCAN_LAST_TRY)
+    if now_t ~= nil and last_try ~= nil
+            and (now_t - last_try) < MIN_TRY_INTERVAL_S then
+        return
+    end
+end
+local ok_now, t_now = pcall(function() return os.time() end)
+if ok_now and type(t_now) == "number" then
+    _G.SBR2_SCAN_LAST_TRY = t_now
 end
 local scan_attempt = prev_tries + 1
 _G.SBR_SCAN3_TRIES = scan_attempt

@@ -1,0 +1,303 @@
+-- Offline test for the SBR 1.0.3 self-repairing timers
+-- (Source/data/script/watch.lua and beat_main/quick/scan/travel.lua).
+-- Run from the repository root: lua5.4 tests/watch_test.lua
+-- Uses stubbed ts, event, system and session; no game.
+
+local WATCH = "Source/data/script/watch.lua"
+local BEAT = {
+    main = "Source/data/script/beat_main.lua",
+    quick = "Source/data/script/beat_quick.lua",
+    scan = "Source/data/script/beat_scan.lua",
+    travel = "Source/data/script/beat_travel.lua",
+}
+local LOGDIR = "tests"
+local LOGFILE = LOGDIR .. "/SBR2_log.txt"
+
+local GUID_MAIN = 2001229997
+local GUID_QUICK = 2001229999
+local GUID_SCAN = 2001229998
+
+local failures = 0
+local function check(cond, msg)
+    if cond then
+        print("ok   " .. msg)
+    else
+        failures = failures + 1
+        print("FAIL " .. msg)
+    end
+end
+
+local function read_file(path)
+    local f = io.open(path, "r")
+    if not f then return nil end
+    local s = f:read("*a")
+    f:close()
+    return s
+end
+
+local function log_lines()
+    local out = {}
+    local f = io.open(LOGFILE, "r")
+    if not f then return out end
+    for line in f:lines() do out[#out + 1] = line end
+    f:close()
+    return out
+end
+
+local function log_count(pattern)
+    local n = 0
+    for _, line in ipairs(log_lines()) do
+        if line:find(pattern, 1, true) then n = n + 1 end
+    end
+    return n
+end
+
+local function contains(list, value)
+    for _, v in ipairs(list) do
+        if v == value then return true end
+    end
+    return false
+end
+
+local function count_value(list, value)
+    local n = 0
+    for _, v in ipairs(list) do
+        if v == value then n = n + 1 end
+    end
+    return n
+end
+
+local state
+
+local function reset_globals()
+    local names = {}
+    for k in pairs(_G) do
+        if type(k) == "string" and (k:find("^SBR2_")
+                or k == "SBR_RUNTIME_SCAN"
+                or k == "SBR_SCAN3_DONE"
+                or k == "SBR_SCAN3_TRIES"
+                or k == "SBR_SCAN3_ATTEMPTED") then
+            names[#names + 1] = k
+        end
+    end
+    for _, k in ipairs(names) do _G[k] = nil end
+    _G.SBR2_LOG_STATE = { dir = LOGDIR, alt = nil, no_write = false }
+end
+
+local function setup(opts)
+    opts = opts or {}
+    reset_globals()
+    os.remove(LOGFILE)
+    state = {
+        revive_calls = {},
+        revive_fail = opts.revive_fail == true,
+        core_ticks = 0,
+        quick_ticks = 0,
+        core_error = opts.core_error == true,
+        quick_error = opts.quick_error == true,
+        start_calls = 0,
+        wait_calls = {},
+        fail_start = opts.fail_start == true,
+    }
+    _G.event = {
+        OnSessionEnter = {},
+        OnLeaveUIState = {},
+    }
+    _G.system = {
+        start = function(fn)
+            state.start_calls = state.start_calls + 1
+            if state.fail_start then error("stub system.start failure") end
+            fn()
+        end,
+        waitForGameTimeDelta = function(ms)
+            state.wait_calls[#state.wait_calls + 1] = ms
+        end,
+    }
+    _G.ts = {
+        Conditions = {
+            RegisterTriggerForCurrentParticipant = function(guid)
+                state.revive_calls[#state.revive_calls + 1] = guid
+                if state.revive_fail then error("stub revive failure") end
+            end,
+        },
+    }
+    _G.session = {
+        getSessionGUID = function() return 111 end,
+    }
+    _G["SBR2_CORE_1.0.3"] = {
+        tick = function()
+            state.core_ticks = state.core_ticks + 1
+            if state.core_error then error("stub core tick failure") end
+        end,
+    }
+    _G["SBR2_QUICK_MENUS_1.0.3"] = {
+        tick = function()
+            state.quick_ticks = state.quick_ticks + 1
+            if state.quick_error then error("stub quick tick failure") end
+        end,
+    }
+end
+
+local function load_script(path)
+    local chunk = assert(loadfile(path))
+    chunk()
+end
+
+local function watch()
+    load_script(WATCH)
+end
+
+local function trigger(kind)
+    load_script(BEAT[kind])
+    watch()
+end
+
+-- 1. Healthy run: all three timers beat at 500, 5000 and 7000 ms. No revive.
+print("-- scenario 1: healthy run, no revive")
+setup()
+for t = 500, 120000, 500 do
+    if t % 500 == 0 then trigger("main") end
+    if t % 5000 == 0 then trigger("quick") end
+    if t % 7000 == 0 then trigger("scan") end
+end
+check(#state.revive_calls == 0, "healthy run makes no revive call")
+check(log_count("timer_revive") == 0, "healthy run logs no timer_revive")
+check(_G.SBR2_BEATS.main ~= nil and _G.SBR2_BEATS.main > 200, "main beat counted")
+check(_G.SBR2_BEATS.quick ~= nil and _G.SBR2_BEATS.quick == 24, "quick beat counted")
+check(_G.SBR2_BEATS.scan ~= nil and _G.SBR2_BEATS.scan >= 17, "scan beat counted")
+
+-- 2. No repair before the first beat of a healthy timer.
+print("-- scenario 2: no repair before any healthy timer beat")
+setup()
+watch()
+watch()
+check(#state.revive_calls == 0, "no revive with no beats")
+check(log_count("timer_revive") == 0, "no timer_revive with no beats")
+
+-- 3. Main frozen: quick and scan beat; main is revived and logs timer_back
+--    when it beats again.
+print("-- scenario 3: main frozen")
+setup()
+trigger("quick")  -- 5000 ms
+trigger("scan")   -- 7000 ms, summed 12000 > 4*500+5000
+check(count_value(state.revive_calls, GUID_MAIN) == 1, "main revived once")
+check(log_count("timer_revive name=main try=1") == 1, "timer_revive main try=1 logged")
+trigger("main")
+check(log_count("timer_back name=main") == 1, "timer_back main logged when main beats")
+trigger("main")
+check(log_count("timer_back name=main") == 1, "timer_back logged only once")
+
+-- 4. Main and quick frozen: only scan beats. Both are revived, scan is not.
+print("-- scenario 4: main and quick frozen")
+setup()
+for _ = 1, 5 do trigger("scan") end
+check(count_value(state.revive_calls, GUID_MAIN) >= 1, "main revived with only scan beating")
+check(count_value(state.revive_calls, GUID_QUICK) >= 1, "quick revived with only scan beating")
+check(count_value(state.revive_calls, GUID_SCAN) == 0, "scan itself never revived")
+check(log_count("timer_revive name=main") >= 1, "main timer_revive logged")
+check(log_count("timer_revive name=quick") >= 1, "quick timer_revive logged")
+
+-- 5. All timers frozen but travel works: travel beat is recorded and is not
+--    a timer, never revived, and the travel trigger XML runs the full list.
+print("-- scenario 5: all timers frozen, travel works")
+setup()
+for _ = 1, 10 do trigger("travel") end
+check(_G.SBR2_BEATS.travel == 10, "travel beat counted")
+check(#state.revive_calls == 0, "travel is never treated as a frozen timer")
+check(log_count("timer_revive") == 0, "no timer_revive from travel alone")
+local xml = read_file("Source/data/sbr/sbr.include.xml") or ""
+check(xml:find("<GUID>2001229996</GUID>", 1, true) ~= nil
+    and xml:find("<Name>Run Enclaves On Travel</Name>", 1, true) ~= nil,
+    "Run Enclaves On Travel trigger exists in XML")
+check(xml:find("<ConditionEvent>SessionEnter</ConditionEvent>", 1, true) ~= nil,
+    "travel trigger uses ConditionEvent SessionEnter")
+check(xml:find("<ConditionAlwaysTrue />", 1, true) ~= nil,
+    "travel trigger reset uses ConditionAlwaysTrue")
+check(xml:find("<ScriptFileName>data/script/beat_travel.lua</ScriptFileName>", 1, true) ~= nil
+    and xml:find("<ScriptFileName>data/script/watch.lua</ScriptFileName>", 1, true) ~= nil,
+    "travel trigger runs beat_travel.lua and watch.lua")
+
+-- 6. Revive fails three times, then stops.
+print("-- scenario 6: revive fails three times then stops")
+setup({ revive_fail = true })
+for _ = 1, 25 do
+    trigger("quick")
+    trigger("scan")
+end
+check(count_value(state.revive_calls, GUID_MAIN) == 3, "main revive tried exactly 3 times")
+check(log_count("timer_revive name=main try=1") == 1, "try=1 logged once")
+check(log_count("timer_revive name=main try=2") == 1, "try=2 logged once")
+check(log_count("timer_revive name=main try=3") == 1, "try=3 logged once")
+check(log_count("timer_revive name=main try=4") == 0, "no try=4")
+
+-- 7. Save loaded in the same process: UI state 60 left clears all state and
+--    runs both ticks after 700 ms inside system.start.
+print("-- scenario 7: save loaded in the same process")
+setup()
+trigger("quick")
+trigger("scan")            -- revives main, sets tries
+_G.SBR2_LAST = { stale = true }
+_G.SBR2_SEEN_SESSION = 111
+_G.SBR2_LAST_TIER_AT = 1234
+_G.SBR2_LAST_FULL_AT = 1234
+local before_had_tries = next(_G.SBR2_TRIES) ~= nil
+check(before_had_tries, "tries state existed before load")
+event.OnLeaveUIState["SBR2"](59)
+check(_G.SBR2_LAST ~= nil, "UI state other than 60 changes nothing")
+event.OnLeaveUIState["SBR2"](60)
+check(next(_G.SBR2_BEATS) == nil, "beats cleared on load")
+check(next(_G.SBR2_TRIES) == nil, "tries cleared on load")
+check(_G.SBR2_LAST == nil, "SBR2_LAST cleared on load")
+check(_G.SBR2_SEEN_SESSION == nil, "SBR2_SEEN_SESSION cleared on load")
+check(_G.SBR2_LAST_TIER_AT == nil, "SBR2_LAST_TIER_AT cleared on load")
+check(_G.SBR2_LAST_FULL_AT == nil, "SBR2_LAST_FULL_AT cleared on load")
+check(#state.wait_calls == 1 and state.wait_calls[1] == 700,
+    "waitForGameTimeDelta(700) called once")
+check(state.start_calls == 1, "ticks ran inside system.start")
+check(state.core_ticks == 1 and state.quick_ticks == 1,
+    "core tick and quick menu tick ran after load")
+-- Events added once per process by key.
+local sess_fn = event.OnSessionEnter["SBR2"]
+local leave_fn = event.OnLeaveUIState["SBR2"]
+watch()
+watch()
+check(event.OnSessionEnter["SBR2"] == sess_fn, "OnSessionEnter SBR2 registered once")
+check(event.OnLeaveUIState["SBR2"] == leave_fn, "OnLeaveUIState SBR2 registered once")
+local sess_keys, leave_keys = 0, 0
+for _ in pairs(event.OnSessionEnter) do sess_keys = sess_keys + 1 end
+for _ in pairs(event.OnLeaveUIState) do leave_keys = leave_keys + 1 end
+check(sess_keys == 1 and leave_keys == 1, "one event key per map")
+state.core_ticks, state.quick_ticks = 0, 0
+event.OnSessionEnter["SBR2"]()
+check(state.core_ticks == 1 and state.quick_ticks == 1,
+    "OnSessionEnter runs core tick and quick menu tick")
+-- After the load no revive before a healthy timer beats.
+local revs = #state.revive_calls
+watch()
+check(#state.revive_calls == revs, "no revive after load before a beat")
+
+-- 8. Error inside a callback does not escape.
+print("-- scenario 8: error inside a callback does not escape")
+setup({ core_error = true, quick_error = true })
+watch()
+local ok_sess = pcall(function() event.OnSessionEnter["SBR2"]() end)
+check(ok_sess, "OnSessionEnter callback error does not escape")
+setup({ fail_start = true })
+watch()
+local ok_leave = pcall(function() event.OnLeaveUIState["SBR2"](60) end)
+check(ok_leave, "OnLeaveUIState callback system.start error does not escape")
+setup()
+_G.ts = nil
+local ok_watch = pcall(function()
+    trigger("travel")
+end)
+check(ok_watch, "watch load and error inside revive pcall do not escape")
+
+os.remove(LOGFILE)
+if failures == 0 then
+    print("ALL PASS")
+    os.exit(0)
+else
+    print(failures .. " FAILURE(S)")
+    os.exit(1)
+end

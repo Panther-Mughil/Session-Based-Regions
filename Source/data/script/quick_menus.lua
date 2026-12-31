@@ -1,6 +1,6 @@
 -- Session Based Regions 1.0.3 quick_menus module. Runs on its own trigger
--- "Run Enclave Quick Menus" (2001229999) every 500 ms,
--- beside sbr.lua and scanner.lua.
+-- "Run Enclave Quick Menus" (2001229999) every 5000 ms (backup timer),
+-- beside sbr.lua, scanner.lua and watch.lua.
 --
 -- One job: turn the right-click wheel off inside every registered Enclave
 -- and put the player's own setting back outside every Enclave (vanilla

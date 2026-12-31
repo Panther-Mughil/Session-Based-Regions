@@ -80,9 +80,10 @@ An **Enclave author** (a mod maker who builds an Enclave on top of SBR) uses a G
 | 2001229901 | Enclave Small Fish | — | Flock | Mod1-only small fish flock shared by every Enclave | data/sbr/animals.include.xml | | No, authors place their own animals |
 | 2001229902 | Enclave Blue Whales | — | FishShoal | Mod1-only blue whale shoal shared by every Enclave | data/sbr/animals.include.xml | | No, authors place their own animals |
 | 2001229903 | Enclave Orcas | — | FishShoal | Mod1-only orca shoal shared by every Enclave | data/sbr/animals.include.xml | | No, authors place their own animals |
-| 2001229997 | Run Enclaves | — | Trigger | Starts `sbr.lua`, which unlocks and locks items inside Enclaves | data/sbr/sbr.include.xml | | No |
-| 2001229998 | Run Enclave Scanner | — | Trigger | Starts `scanner.lua`, which reads the Enclave and add-on files once per game start | data/sbr/sbr.include.xml | | No |
-| 2001229999 | Run Enclave Quick Menus | — | Trigger | Starts `quick_menus.lua`, which switches the right-click wheel | data/sbr/quick_menus.include.xml | | No |
+| 2001229996 | Run Enclaves On Travel | — | Trigger | SessionEnter starter (not a timer): runs `beat_travel.lua` then `scanner.lua`, `sbr.lua`, `quick_menus.lua` and `watch.lua`, so travelling starts SBR even if all timers froze | data/sbr/sbr.include.xml | | No |
+| 2001229997 | Run Enclaves | — | Trigger | 500 ms main timer: runs `beat_main.lua` then `scanner.lua`, `sbr.lua`, `quick_menus.lua` and `watch.lua` | data/sbr/sbr.include.xml | | No |
+| 2001229998 | Run Enclave Scanner | — | Trigger | 7000 ms backup timer: runs `beat_scan.lua` then `scanner.lua`, `sbr.lua`, `quick_menus.lua` and `watch.lua` | data/sbr/sbr.include.xml | | No |
+| 2001229999 | Run Enclave Quick Menus | — | Trigger | 5000 ms backup timer: runs `beat_quick.lua` then `scanner.lua`, `sbr.lua`, `quick_menus.lua` and `watch.lua` | data/sbr/quick_menus.include.xml | | No |
 
 ## Spare numbers
 
@@ -94,7 +95,7 @@ These numbers in SBR's block are free and not used by any asset:
 - 2001229855 to 2001229859
 - 2001229865 to 2001229869
 - 2001229891 to 2001229899
-- 2001229904 to 2001229996
+- 2001229904 to 2001229995
 
 ## Old numbers to new numbers
 

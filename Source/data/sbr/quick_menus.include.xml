@@ -1,9 +1,9 @@
 <ModOps>
     <!-- SBR quick_menus module: same Trigger shape as Run Enclaves
-         (2001229997), 700 ms ConditionTimer (Run Enclaves is 500 ms,
-         Run Enclave Scanner is 1900 ms), auto-registered, running all
-         three scripts (scanner.lua, sbr.lua, quick_menus.lua) in order.
-         Remove this Include and SBR still works. -->
+         (2001229997), 5000 ms ConditionTimer (Run Enclaves is 500 ms,
+         Run Enclave Scanner is 7000 ms), auto-registered, running
+         beat_quick.lua, then scanner.lua, sbr.lua and quick_menus.lua,
+         then watch.lua. Remove this Include and SBR still works. -->
     <ModOp Type="addNextSibling" GUID="130248">
         <Asset>
             <Template>Trigger</Template>
@@ -18,11 +18,22 @@
                         <Values>
                             <Condition />
                             <ConditionTimer>
-                                <TimeLimit>700</TimeLimit>
+                                <TimeLimit>5000</TimeLimit>
                             </ConditionTimer>
                         </Values>
                     </TriggerCondition>
                     <TriggerActions>
+                        <Item>
+                            <TriggerAction>
+                                <Template>ActionExecuteScript</Template>
+                                <Values>
+                                    <Action />
+                                    <ActionExecuteScript>
+                                        <ScriptFileName>data/script/beat_quick.lua</ScriptFileName>
+                                    </ActionExecuteScript>
+                                </Values>
+                            </TriggerAction>
+                        </Item>
                         <Item>
                             <TriggerAction>
                                 <Template>ActionExecuteScript</Template>
@@ -56,6 +67,17 @@
                                 </Values>
                             </TriggerAction>
                         </Item>
+                        <Item>
+                            <TriggerAction>
+                                <Template>ActionExecuteScript</Template>
+                                <Values>
+                                    <Action />
+                                    <ActionExecuteScript>
+                                        <ScriptFileName>data/script/watch.lua</ScriptFileName>
+                                    </ActionExecuteScript>
+                                </Values>
+                            </TriggerAction>
+                        </Item>
                     </TriggerActions>
                     <ResetTrigger>
                         <Template>AutoCreateTrigger</Template>
@@ -66,7 +88,7 @@
                                     <Values>
                                         <Condition />
                                         <ConditionTimer>
-                                            <TimeLimit>700</TimeLimit>
+                                            <TimeLimit>5000</TimeLimit>
                                         </ConditionTimer>
                                     </Values>
                                 </TriggerCondition>
