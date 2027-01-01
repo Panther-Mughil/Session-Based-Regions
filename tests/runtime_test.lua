@@ -170,7 +170,11 @@ check(not contains(RELOCK, NEVER_ITEM), "never_lock item of another Enclave is n
 fresh(2001229406, false, {}, {})
 check(contains(UNLOCK, NEVER_ITEM), "owner Enclave still opens its never_lock item in normal mode")
 fresh(2001229406, true, {}, {})
-check(not contains(UNLOCK, NEVER_ITEM), "creative mode does not open a never_lock item")
+local a_opens_never = contains(UNLOCK, NEVER_ITEM)
+fresh(2001229407, true, {}, {})
+local b_opens_never = contains(UNLOCK, NEVER_ITEM)
+check(a_opens_never and not b_opens_never,
+    "never_lock on B: owner A still opens its item in creative, B does not")
 
 -- S6b: open_by_trigger is left alone inside its Enclave, locked elsewhere.
 fresh(2001229408, false, {}, {})

@@ -338,7 +338,7 @@ local function build_scan_cache(rt, encl)
 
         local cseen, clist = {}, {}
         for _, g in ipairs((encl.content or {})[sid] or {}) do
-            if not nl[g] and not cseen[g] then
+            if not cseen[g] then
                 cseen[g] = true
                 clist[#clist + 1] = g
             end
