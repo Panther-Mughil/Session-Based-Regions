@@ -58,7 +58,7 @@ Most files also open things as the town grows:
 }
 ```
 
-`tiers` gives your population levels short names. Each `population` row then says how many of those people you need before certain things open. Goods, goods lists, fertilities (what can grow on an island) and population levels go in `tier_good`, which SBR never locks.
+`tiers` gives your population levels short names. Each `population` row then says how many of those people you need before certain things open. Goods, goods lists and fertilities (what can grow on an island) go in `tier_good`, which SBR never locks. Don't repeat your population levels there: each GUID goes in one list.
 
 SBR opens the `population` items by itself. That hasn't been tested in a normal game yet, so add your own unlock trigger with the same count as well.
 

@@ -77,7 +77,7 @@ Things that open once you've had a certain number of people in a tier.
 ```
 
 ### tier_good
-Things SBR never locks, such as goods, goods lists, fertilities, population levels and population groups. The game unlocks them as usual, and creative mode opens them too. Several Enclaves can list the same entry, and a shared good with a low number, like Rice (1440200), is fine here.
+Things SBR never locks, such as goods, goods lists, fertilities and population groups. Leave out the population levels you already named in `tiers`, or the log shows a `duplicate_guid` warning. The game unlocks them as usual, and creative mode opens them too. Several Enclaves can list the same entry, and a shared good with a low number, like Rice (1440200), is fine here.
 
 ```json
 "tier_good": [1999000040, 1440200]
