@@ -18,6 +18,10 @@ All notable changes to this project are listed here. The format follows [Keep a 
 - A repeating script error is now logged once per load.
 - The population-level clash check was removed; two Enclaves may share a level.
 
+### Guide
+
+- Rewritten, with new pages on your map, people and buildings, the base-game lists and a checklist.
+
 ## [1.0.5] - 2027-01-01
 
 ### Changed

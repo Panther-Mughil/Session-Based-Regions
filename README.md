@@ -1,6 +1,6 @@
 # Session Based Regions
 
-Session Based Regions (SBR) is a helper mod for people who make Anno 1800 mods. Put it inside your mod, add one small file, and your new map gets a build menu of its own, separate from the buildings on other mods' maps. We call a map like that an Enclave.
+Session Based Regions (SBR) is a helper mod for people who make Anno 1800 mods. Put it inside your mod, add one small file, and your new map gets a build menu of its own, separate from the buildings on other mods' maps. We call a map like that an Enclave. This guide describes SBR 1.0.6.
 
 ## What you get
 
@@ -15,13 +15,14 @@ Session Based Regions (SBR) is a helper mod for people who make Anno 1800 mods. 
 2. Add your own file at `data/sbr/enclave.json`, in Enclave file format 3. SBR refuses the whole file if it has a mistake, and the log says why.
 3. Start the game.
 
-The [guide](docs/guide.md) takes you through these steps and shows what else your mod needs, such as its own map. You'll find every field of the file in [settings](docs/settings.md), optional blocks to copy in [extras](docs/extras.md), and SBR's own numbers in [guids](docs/guids.md).
+SBR does not make the map itself. The [guide](docs/guide.md) takes you through these steps and links every page you need for a complete Enclave: [your map](docs/map.md), [people and buildings](docs/population.md), [the base-game lists](docs/lists.md) and a [checklist](docs/checklist.md). You'll find every field of the file in [settings](docs/settings.md), optional blocks to copy in [extras](docs/extras.md), and SBR's own numbers in [guids](docs/guids.md).
 
 Players never install SBR on its own, because it comes with your mod. You can get the zip from the [Releases](../../releases) page.
 
 ## Known limits
 
-- SBR has only been tested in creative mode. Normal games and add-ons are still untested.
+- SBR has only been tested in creative mode. Normal games, add-ons, switches, `open_when_all` and base-game population levels are still untested.
+- Only one Enclave has its own quick bar row; the others share the Old World's.
 - In co-op, two players on different maps can change each other's build menu.
 - All Enclaves share one goods filter, one festival list, one island pool and one set of animals.
 - The right-click wheel is turned off while you're inside an Enclave.
