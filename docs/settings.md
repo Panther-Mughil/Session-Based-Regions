@@ -70,7 +70,7 @@ Things that are open as soon as you visit.
 ```
 
 ### open_at_population
-Things that open once you've had a certain number of people in a level. The count is the highest number ever reached in that level.
+Things that open once you've had a certain number of people in a level. The count is the highest number ever reached in that level. If your own trigger also opens the item, [keep the level and count the same](population.md#keep-the-numbers-the-same).
 
 ```json
 "open_at_population": [{ "level": "settler", "count": 100, "items": [1999000030] }]

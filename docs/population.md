@@ -224,6 +224,32 @@ To only show items grey, leave `UnlockAssets` out and use just `UnhideAssets`, w
 
 Creative mode opens your buildings and tabs, but SBR never opens anything in `never_lock`. If one of those things stays locked, give your mod a creative trigger: the same shape as above, with `ConditionIsCreativeMode` as the condition in the `SubTrigger`, and the locked things in `UnlockAssets`. Land of Harvests has one (2001202290), which also opens its Therukoothu Theatre (2001202086), a `never_lock` entry.
 
+### Keep the numbers the same
+
+One unlock is written in two places:
+
+- your trigger opens the item, and can show its grey preview first,
+- your Enclave file tells SBR when to open it, so SBR can close it on other maps and open it again when the player comes back.
+
+The level and the count must be the same in both. If they differ, the item opens at whichever comes first, which is usually too early.
+
+Use the count of the trigger that lists the item under `UnlockAssets`. A trigger that lists it under `UnhideAssets` only shows the grey preview.
+
+For example, item 1999000030 shows grey at 20 settlers and opens at 40. Your triggers have:
+
+| Trigger | `CounterAmount` | The item is listed under |
+|---|---|---|
+| Preview | 20 | `UnhideAssets` |
+| Unlock | 40 | `UnlockAssets` |
+
+So your Enclave file says 40:
+
+```json
+"open_at_population": [{ "level": "settler", "count": 40, "items": [1999000030] }]
+```
+
+Here `settler` is the name you gave, in `population_levels`, to the level your trigger names in `Context`. When you change a count, change it in both places.
+
 ## Fertilities
 
 A **fertility** is what can grow on an island. Add a `Fertility` asset, list it under `<AllowedFertilities>` on your region card, and add it to the minimap list (see [Base-game lists](lists.md#fertility-order)). Put it in `never_lock`.

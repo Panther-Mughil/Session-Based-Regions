@@ -182,7 +182,7 @@ The count is the highest number of people ever reached in that level. SBR can't 
 
 ### Your own triggers
 
-SBR opens your `open_at_start` and `open_at_population` items by itself, and switch items too. That hasn't been tested in a normal game, so both example mods also have their own unlock triggers with the same counts. See [People and buildings](population.md#triggers).
+SBR opens your `open_at_start` and `open_at_population` items by itself, and switch items too. That hasn't been tested in a normal game, so both example mods also have their own unlock triggers with the same counts. See [People and buildings](population.md#triggers). The trigger and the Enclave file must [carry the same level and count](population.md#keep-the-numbers-the-same).
 
 `open_by_trigger` is different. SBR leaves those items alone inside your Enclave, but it locks them in other Enclaves and can't open them again. So your trigger must repeat on your map, with a session condition and a reset. If it can't, use `open_by_switch`.
 

@@ -25,6 +25,7 @@
 10. **Your things show on another map:** a trigger of yours has no session condition.
 11. **Something in `never_lock` stays locked in creative:** add it to your creative trigger.
 12. **The greyed-out farm with no icon:** if you use a good that already has its own main factory, set `<IsMainFactory>0</IsMainFactory>` on your building.
+13. **Something opens too early:** your Enclave file has the preview count, or a number that differs from your trigger. [Keep them the same](population.md#keep-the-numbers-the-same).
 
 All reasons are listed under [Settings](settings.md#why-a-file-is-refused).
 
@@ -47,6 +48,7 @@ People ([People and buildings](population.md))
 - [ ] Your own buildings and services, each tagged `Mod1`.
 - [ ] Menu tabs, added to the Mod1 menu and listed in your Enclave file.
 - [ ] Unlock and preview triggers, and a creative one if you need it.
+- [ ] Every count in `open_at_population` equals the count of the trigger that opens the item.
 
 Lists ([Base-game lists](lists.md))
 
