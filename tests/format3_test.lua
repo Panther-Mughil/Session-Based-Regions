@@ -380,6 +380,28 @@ do
     end
 end
 
+-- never_lock accepts every base-game number length (Bananas 120041).
+do
+    local ok, err, log, e = scan({ { id = "enclave_a", enclave = E("enclave_a",
+        '"open_at_start":[2001229101],"never_lock":[120041]') } })
+    check(ok and accepted(log), "Enclave never_lock accepts a 6-digit base-game number")
+    check(e and e.never_lock[1999000000][120041] == true, "Bananas (120041) is in never_lock")
+    ok, err, log = scan({ { id = "enclave_a", enclave = E("enclave_a",
+        '"open_at_start":[120041]') } })
+    check(refused(log, "base_game_guid", "open_at_start[1]"),
+        "same base-game number still refused in an item list")
+    local base = E("enclave_a", '"open_at_start":[2001229101]')
+    local addon = '{"sbr_enclave_format":3,"enclaves":{"enclave_a":{"add":{"never_lock":[120041]}}}}'
+    ok, err, log, e = scan({
+        { id = "enclave_a", enclave = base },
+        { id = "addon_x", addons = addon },
+    })
+    check(ok and accepted(log) and has(log, "enclave_addon_ok"),
+        "add-on never_lock accepts a 6-digit base-game number")
+    check(e and e.never_lock[1999000000][120041] == true,
+        "add-on Bananas (120041) is in never_lock")
+end
+
 -- A7: the guide's base-game population level table lists all 14 levels.
 do
     local guide = read_file("docs/guide.md")
@@ -398,8 +420,9 @@ do
         end
     end
     check(all_ok, "guide lists all 14 base-game PopulationLevel7 names and numbers")
-    check(has(guide, "PopulationLevel7"), "guide names PopulationLevel7")
-    check(has(guide, "highest") and has(guide, "cannot tell a wrong base-game number"),
+    check(has(guide, "base game's own population levels"), "guide names the base-game population levels")
+    check(has(guide, "highest number of people ever reached")
+        and has(guide, "can't tell a wrong number"),
         "guide says highest ever reached and SBR cannot validate the number")
 end
 

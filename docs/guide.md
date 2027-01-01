@@ -99,7 +99,7 @@ Most files also open things as the town grows or as your own switches are set:
 
 ### Goods and `never_lock`
 
-Put goods, goods lists and fertilities (what can grow on an island) in `never_lock`, which SBR never locks and never opens, even in creative mode. Use `never_lock` only for goods and similar things, never for buildings or tabs. All Enclaves share one menu, and a tab shows on every Enclave as long as one building in it is open. Any number of Enclaves can list the same thing in `never_lock`, and a shared good such as Rice (1440200) is fine there. The number must have at least seven digits, so most base-game goods can't be listed, and they don't need to be.
+Put goods, goods lists and fertilities (what can grow on an island) in `never_lock`, which SBR never locks and never opens, even in creative mode. Use `never_lock` only for goods and similar things, never for buildings or tabs. All Enclaves share one menu, and a tab shows on every Enclave as long as one building in it is open. Any number of Enclaves can list the same thing in `never_lock`, and base-game goods of any number, such as Bananas (120041) or Rice (1440200), are fine there.
 
 ### Which condition should I use?
 
@@ -220,6 +220,7 @@ One mistake refuses the whole file. This broken file has five:
   "open_at_start": [1999000010, 1999000020, 1999000020],
   "open_at_population": [{ "level": "trader", "count": 100, "items": [1999000030] }],
   "never_lock": [120041],
+  "roads": { "mystery_road": "start" },
   "tier_good": [1999000040]
 }
 ```
@@ -229,9 +230,9 @@ SBR wrote this (times and folders shortened):
 ```
 sbr | enclave_refused path=.../YourMod/data/sbr/enclave.json mod=your_mod_id mistakes=5
 sbr | enclave_refused_reason mod=your_mod_id key=tier_good value=[1999000040] reason=old_key use never_lock
+sbr | enclave_refused_reason mod=your_mod_id key=roads.mystery_road value="start" reason=unknown_road the road names are dirt_road, brick_road, snow_road, quay, railway, canal
 sbr | enclave_refused_reason mod=your_mod_id key=open_at_start[3] value=1999000020 reason=duplicate_guid already open_at_start
 sbr | enclave_refused_reason mod=your_mod_id key=open_at_population[1].level value="trader" reason=unknown_level name it in population_levels
-sbr | enclave_refused_reason mod=your_mod_id key=never_lock[1] value=120041 reason=bad_guid
 sbr | enclave_refused_reason mod=your_mod_id key=tabs[2] value=1999000011 reason=tab_not_opened add it to open_at_start, open_at_population, open_by_switch, open_when_all or open_by_trigger
 sbr | enclave_scan loaded=1 accepted=0 skipped=1 addons=0
 ```
@@ -239,9 +240,9 @@ sbr | enclave_scan loaded=1 accepted=0 skipped=1 addons=0
 Read each `reason` line like this: `key` is the place in your file (`[3]` means the third entry), `value` is what is there, and `reason` says what is wrong. Here:
 
 1. `tier_good` is an old field name.
-2. The same number is listed twice.
-3. No level called `trader` is named in `population_levels`.
-4. Bananas (120041) has only six digits, so it can't be listed.
+2. `mystery_road` is not a road name; the six names are in [Settings](settings.md#roads).
+3. The same number is listed twice.
+4. No level called `trader` is named in `population_levels`.
 5. A tab is listed but nothing opens it.
 
 Fix all lines, then start the game again. [Settings](settings.md#why-a-file-is-refused) lists every reason.

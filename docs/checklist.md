@@ -17,7 +17,7 @@
 2. `bad_json`: look for comments and trailing commas.
 3. `old_format` or `old_key`: the file is written for an older SBR. Set `"sbr_enclave_format": 3` and use the new names.
 4. `mod_id_mismatch`: `mod_id` must be exactly your `ModID`. It can't be left out.
-5. `bad_guid` in `never_lock`: the number has fewer than seven digits. Remove it; base-game goods don't need listing.
+5. `bad_guid` outside `never_lock`: a mod GUID needs at least seven digits; `never_lock` takes base-game numbers of any length.
 6. `tab_not_opened`: add the tab to an opening list.
 7. **A building shows up too early:** give it `<Locked />`.
 8. **A building can't be placed:** it lacks `<AssociatedRegions>Mod1</AssociatedRegions>`.

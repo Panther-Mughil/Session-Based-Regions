@@ -4,7 +4,7 @@ This page lists every field of `data/sbr/enclave.json`, the file that tells SBR 
 
 Your GUIDs must be 1,000,000,000 or higher, because all of the base game's numbers are smaller. The only exceptions are these:
 
-- `never_lock` also takes lower numbers of seven digits or more.
+- `never_lock` also takes base-game numbers of any length.
 - `population_levels` and switches also take base-game numbers.
 
 You can't use SBR's own numbers, 2001229800 to 2001229999. The file can be up to 262,144 bytes.
@@ -102,7 +102,7 @@ Things that your own trigger unlocks. SBR leaves them alone inside your Enclave,
 ### never_lock
 Things SBR never locks and never opens, such as goods, goods lists and fertilities (what can grow on an island). Use it only for goods and similar things, never for buildings or tabs: all Enclaves share one menu, and a tab shows on every Enclave as long as one building in it is open. An entry listed here by any mod is never locked anywhere.
 
-Any number of Enclaves can list the same entry, and a shared good such as Rice (1440200) is fine here. The number needs at least seven digits. An entry can't also be in an opening list. Creative mode does not open these entries either. If one needs unlocking, your own trigger does it: see [People and buildings](population.md#creative-mode).
+Any number of Enclaves can list the same entry, and base-game goods of any length, such as Bananas (120041) or Rice (1440200), are fine here. An entry can't also be in an opening list. Creative mode does not open these entries either. If one needs unlocking, your own trigger does it: see [People and buildings](population.md#creative-mode).
 
 ```json
 "never_lock": [1999000040, 1440200]
@@ -160,7 +160,7 @@ The log names the key, the value and one of these reasons. A [sample log is in t
 | `mod_id_mismatch` | `mod_id` is not the `ModID` in your `modinfo.json`. |
 | `bad_name`, `bad_about` | The text is empty or not text. |
 | `base_game_guid` | A number below 1,000,000,000 where only your own are allowed. |
-| `bad_guid` | Not a usable GUID: fewer than seven digits, or one of SBR's own numbers. |
+| `bad_guid` | Not a usable GUID: fewer than seven digits outside `never_lock`, or one of SBR's own numbers. |
 | `null_value`, `null_in_list` | `null` is written where a value belongs. |
 | `bad_list`, `bad_row`, `bad_roads`, `bad_population_levels` | Wrong shape, such as a number where a list belongs. |
 | `bad_level_name` | A level name may use letters, digits and underscores, and can't start with a digit. |

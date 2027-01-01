@@ -1004,9 +1004,24 @@ local ok_scan, err_scan = xpcall(function()
                 return nil
             end
             local raw = raw_guid_digits(v)
-            if raw and not allow_old and tonumber(raw) < MIN_MOD_GUID then
-                add("base_game_guid", path, v)
-                return nil
+            if raw and tonumber(raw) < MIN_MOD_GUID then
+                if not allow_old then
+                    add("base_game_guid", path, v)
+                    return nil
+                end
+                -- never_lock accepts every base-game number, any length.
+                local g = base_game_guid_text(v)
+                if not g then
+                    add("bad_guid", path, v)
+                    return nil
+                end
+                if seen[g] then
+                    add("duplicate_guid", path, v,
+                        "already " .. tostring(seen[g]))
+                    return nil
+                end
+                seen[g] = label or section
+                return tonumber(g)
             end
             local g = guid_text(v)
             if not g then
@@ -1505,9 +1520,23 @@ local ok_scan, err_scan = xpcall(function()
                 return nil
             end
             local raw = raw_guid_digits(v)
-            if raw and not allow_old and tonumber(raw) < MIN_MOD_GUID then
-                add("base_game_guid", path2, v)
-                return nil
+            if raw and tonumber(raw) < MIN_MOD_GUID then
+                if not allow_old then
+                    add("base_game_guid", path2, v)
+                    return nil
+                end
+                -- never_lock accepts every base-game number, any length.
+                local g = base_game_guid_text(v)
+                if not g then
+                    add("bad_guid", path2, v)
+                    return nil
+                end
+                if seen[g] then
+                    add("duplicate_guid", path2, v, "already " .. tostring(seen[g]))
+                    return nil
+                end
+                seen[g] = label or path2
+                return tonumber(g)
             end
             local g = guid_text(v)
             if not g then
