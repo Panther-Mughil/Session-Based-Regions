@@ -1,4 +1,4 @@
--- Session Based Regions 1.0.5 (Mod1) core. Runs on trigger "Run Enclaves"
+-- Session Based Regions 1.0.6 (Mod1) core. Runs on trigger "Run Enclaves"
 -- (2001229997) every 2000 ms, beside scanner.lua, quick_menus.lua and watch.lua.
 --
 -- One job: when the active session is a registered Enclave, show that
@@ -37,16 +37,17 @@
 -- pass those always receive SetRelockNet, also when they already read
 -- locked, so a grey preview (visible, still locked) left by another Enclave's
 -- trigger is hidden again. The current Enclave's own items, base-game items,
--- tier_good items and shared Network items are never in that list. The count
+--   trigger is hidden again. The current Enclave's own items, base-game items,
+-- never_lock items and shared Network items are never in that list. The count
 -- of relocks sent while the item already read locked is logged as
 -- relocked_grey=<n> on a session change only. Lock calls stay in Lua. There
 -- is no host hide set, no host restore, no ledger and no base-game scan in
--- 1.0.5. Files use the SBR2_ prefix. There is no earned file and no save ID:
+-- 1.0.6. Files use the SBR2_ prefix. There is no earned file and no save ID:
 -- an Enclave's own FeatureUnlock flags in the savegame say which of its
 -- flag-listed items are open.
 
 local IDENT = "sbr"
-local BUILD = "1.0.5"
+local BUILD = "1.0.6"
 local CORE_KEY = "SBR2_CORE_" .. BUILD
 
 local core = _G[CORE_KEY]
@@ -103,7 +104,7 @@ end
 -- The log folder is probed once per game start; the result is kept in _G.
 local LOG_STATE = _G.SBR2_LOG_STATE
 if not LOG_STATE then
-    LOG_STATE = { dir = "logs", alt = nil, no_write = false }
+    LOG_STATE = { dir = "logs", no_write = false }
     do
         local function try_dir(dir)
             local ok, f = pcall(function() return io.open(dir .. "/SBR2_probe.tmp", "a") end)
@@ -125,13 +126,10 @@ if not LOG_STATE then
         if home then alt_root = home .. "/Documents/Anno 1800/logs" end
         if try_dir("logs") then
             LOG_STATE.dir = "logs"
-            LOG_STATE.alt = alt_root
         elseif alt_root and try_dir(alt_root) then
             LOG_STATE.dir = alt_root
-            LOG_STATE.alt = "logs"
         else
             LOG_STATE.no_write = true
-            LOG_STATE.alt = alt_root
         end
     end
     _G.SBR2_LOG_STATE = LOG_STATE
@@ -162,8 +160,10 @@ local function log_clean(value)
 end
 
 local function log_error(err)
-    log_write(log_stamp() .. " | " .. IDENT .. " | error | "
-        .. tostring(err):gsub("[\r\n]+", "\\n"):sub(1, 300))
+    local text = tostring(err):gsub("[\r\n]+", "\\n"):sub(1, 300)
+    if _G.SBR2_SBR_ERR_LAST == text then return end
+    _G.SBR2_SBR_ERR_LAST = text
+    log_write(log_stamp() .. " | " .. IDENT .. " | error | " .. text)
 end
 
 local function startup_log()
@@ -240,11 +240,9 @@ local function build_signature(encl, sid, is_creative)
     local sig = { sid = sid, creative = is_creative, levels = {}, flags = {} }
     local by_session = encl.by_session or {}
     local sids = encl.session_ids or {}
-    if #sids == 0 then
-        for other_sid in pairs(by_session) do sids[#sids + 1] = other_sid end
-    end
-    -- Every Enclave's tiers and flags are in the comparison, not only the
-    -- current one: an item another Enclave just earned is locked at once here.
+    -- Every Enclave's tiers, flags and open_when_all switches are in the
+    -- comparison, not only the current one: an item another Enclave just
+    -- earned is locked at once here.
     for _, other_sid in ipairs(sids) do
         local other = by_session[other_sid] or {}
         for _, g in pairs(other.tiers or {}) do
@@ -259,6 +257,23 @@ local function build_signature(encl, sid, is_creative)
         for _, row in ipairs(flag_rows) do
             if sig.flags[row.flag] == nil then
                 sig.flags[row.flag] = (read_unlocked(row.flag) == true)
+            end
+        end
+        local when_rows = (encl.when_all and encl.when_all[other_sid]) or {}
+        for _, row in ipairs(when_rows) do
+            for _, need in ipairs(row.needs or {}) do
+                if need.kind == "switch" then
+                    if sig.flags[need.flag] == nil then
+                        sig.flags[need.flag] = (read_unlocked(need.flag) == true)
+                    end
+                elseif need.kind == "population" then
+                    local level = tonumber(need.level)
+                    if level and sig.levels[level] == nil then
+                        local value = max_ever_count(level)
+                        if value == nil then value = false end
+                        sig.levels[level] = value
+                    end
+                end
             end
         end
     end
@@ -289,34 +304,15 @@ end
 -- scan result, not from the savegame.
 local function build_scan_cache(rt, encl)
     local session_ids = encl.session_ids or {}
-    local by_session = encl.by_session or {}
-    if #session_ids == 0 then
-        for sid in pairs(by_session) do session_ids[#session_ids + 1] = sid end
-    end
     local multi = #session_ids > 1
-    local lockable_cache = {}
-    local function lockable_of(other)
-        local cached = lockable_cache[other]
-        if cached then return cached end
-        local list = encl.lockable and encl.lockable[other]
-        if not list then
-            list = {}
-            local nl = encl.never_lock and encl.never_lock[other]
-            for _, g in ipairs((encl.content or {})[other] or {}) do
-                if not (nl and nl[g]) then
-                    list[#list + 1] = g
-                end
-            end
-        end
-        lockable_cache[other] = list
-        return list
-    end
     local lock_lists = {}
     local other_owners = {}
     local creative_lists = {}
     for _, sid in ipairs(session_ids) do
+        local nl = (encl.never_lock and encl.never_lock[sid]) or {}
         local seen, list = {}, {}
         local function add(g)
+            if nl[g] then return end
             if not seen[g] then
                 seen[g] = true
                 list[#list + 1] = g
@@ -328,7 +324,8 @@ local function build_scan_cache(rt, encl)
         if multi then
             for _, other in ipairs(session_ids) do
                 if other ~= sid then
-                    for _, g in ipairs(lockable_of(other)) do
+                    local other_list = (encl.lockable and encl.lockable[other]) or {}
+                    for _, g in ipairs(other_list) do
                         add(g)
                         other_owner[g] = true
                     end
@@ -341,7 +338,7 @@ local function build_scan_cache(rt, encl)
 
         local cseen, clist = {}, {}
         for _, g in ipairs((encl.content or {})[sid] or {}) do
-            if not cseen[g] then
+            if not nl[g] and not cseen[g] then
                 cseen[g] = true
                 clist[#clist + 1] = g
             end
@@ -465,6 +462,31 @@ local function tick()
         for i = 1, #flag_rows do
             local row = flag_rows[i]
             if sig.flags[row.flag] == true then
+                for _, g in ipairs(row.guids or {}) do add_unlock(g) end
+            end
+        end
+        local when_rows = (encl.when_all and encl.when_all[sid]) or {}
+        for i = 1, #when_rows do
+            local row = when_rows[i]
+            local met = true
+            for _, need in ipairs(row.needs or {}) do
+                if need.kind == "population" then
+                    local value = cached_level(need.level)
+                    if not (value and value ~= false and value >= need.count) then
+                        met = false
+                        break
+                    end
+                elseif need.kind == "switch" then
+                    if sig.flags[need.flag] ~= true then
+                        met = false
+                        break
+                    end
+                else
+                    met = false
+                    break
+                end
+            end
+            if met then
                 for _, g in ipairs(row.guids or {}) do add_unlock(g) end
             end
         end

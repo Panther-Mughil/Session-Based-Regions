@@ -2,6 +2,22 @@
 
 All notable changes to this project are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.0.6] - 2027-01-02
+
+### Changed
+
+- Enclave files now use format 3 and are checked strictly. Any mistake refuses the whole file, and the log lists every mistake together with its key and value.
+- New field names: `population_levels`, `tabs`, `start` and `entry` merged into `open_at_start`, `population` became `open_at_population`, `flags` became `open_by_switch`, `network` became `roads`, `tier_good` became `never_lock`, and the trigger list is now `open_by_trigger`. `open_when_all` rows are new.
+- `never_lock` items are never locked or opened on any map, including creative, and may be shared by any mod.
+- `population_levels` accepts base-game population levels; switches accept base-game numbers. Both are shared and never claimed, locked or opened by SBR.
+- Add-ons are strict too: one mistake refuses that section for that Enclave, while the Enclave still loads. Add-on folder files are no longer read; use one `data/sbr/addons.json` file per mod.
+- Public field names use `open_by_trigger`; a removed field or an old name is refused with the new name in the log.
+
+### Fixed
+
+- A repeating script error is now logged once per load.
+- The population-level clash check was removed; two Enclaves may share a level.
+
 ## [1.0.5] - 2027-01-01
 
 ### Changed

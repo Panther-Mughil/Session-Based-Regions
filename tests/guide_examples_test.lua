@@ -61,10 +61,12 @@ local function wrap(fragment)
     local function base(name, line)
         if key ~= name then parts[#parts + 1] = line end
     end
-    base("sbr_enclave_format", '"sbr_enclave_format": 2')
+    base("sbr_enclave_format", '"sbr_enclave_format": 3')
+    base("mod_id", '"mod_id": "your_mod_id"')
     base("session", '"session": 1999000000')
     base("name", '"name": "Example Isle"')
-    base("tiers", '"tiers": { "settler": 1999000001, "trader": 1999000002 }')
+    base("population_levels", '"population_levels": { "settler": 1999000001, "trader": 1999000002 }')
+    base("open_at_start", '"open_at_start": [1999000010, 1999000020]')
     parts[#parts + 1] = fragment
     return "{" .. table.concat(parts, ",\n") .. "}"
 end
@@ -74,7 +76,7 @@ local all = examples()
 -- The add-on example changes items of the guide's normal Enclave file.
 local normal = nil
 for _, ex in ipairs(all) do
-    if ex.doc == "docs/guide.md" and ex.text:find('"population"', 1, true) then
+    if ex.doc == "docs/guide.md" and ex.text:find('"open_at_population"', 1, true) then
         normal = ex.text
     end
 end
@@ -125,8 +127,11 @@ for _, ex in ipairs(all) do
     end
     local ok, err, log = scan()
     local good = ok and log:find("enclave_ok", 1, true) ~= nil
+        and not log:find("enclave_refused", 1, true)
         and not log:find("enclave_skip", 1, true)
         and not log:find("enclave_warn", 1, true)
+        and not log:find("addon_file_refused", 1, true)
+        and not log:find("addon_section_refused", 1, true)
         and (not addon or log:find("enclave_addon_ok", 1, true) ~= nil)
     check(good, where .. " accepted without a warning")
     if not good then print(tostring(err) .. "\n" .. log) end

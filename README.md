@@ -12,7 +12,7 @@ Session Based Regions (SBR) is a helper mod for people who make Anno 1800 mods. 
 ## Three steps
 
 1. Unpack the SBR zip into your mod folder. It holds one folder, `[Shared] session_based_regions`.
-2. Add your own file at `data/sbr/enclave.json`.
+2. Add your own file at `data/sbr/enclave.json`, in Enclave file format 3. SBR refuses the whole file if it has a mistake, and the log says why.
 3. Start the game.
 
 The [guide](docs/guide.md) takes you through these steps and shows what else your mod needs, such as its own map. You'll find every field of the file in [settings](docs/settings.md), optional blocks to copy in [extras](docs/extras.md), and SBR's own numbers in [guids](docs/guids.md).

@@ -1,4 +1,4 @@
--- Session Based Regions 1.0.5 quick_menus module. Runs from both SBR
+-- Session Based Regions 1.0.6 quick_menus module. Runs from both SBR
 -- timers (Run Enclaves 2001229997 and Run Enclaves Backup 2001229998),
 -- beside scanner.lua, sbr.lua and watch.lua.
 --
@@ -20,7 +20,7 @@
 -- option call never stops this module or the unlock code in sbr.lua.
 
 local IDENT = "sbr"
-local BUILD = "1.0.5"
+local BUILD = "1.0.6"
 local CORE_KEY = "SBR2_QUICK_MENUS_" .. BUILD
 
 local core = _G[CORE_KEY]
@@ -94,13 +94,10 @@ if not LOG_STATE then
         if home then alt_root = home .. "/Documents/Anno 1800/logs" end
         if try_dir("logs") then
             LOG_STATE.dir = "logs"
-            LOG_STATE.alt = alt_root
         elseif alt_root and try_dir(alt_root) then
             LOG_STATE.dir = alt_root
-            LOG_STATE.alt = "logs"
         else
             LOG_STATE.no_write = true
-            LOG_STATE.alt = alt_root
         end
     end
     _G.SBR2_LOG_STATE = LOG_STATE

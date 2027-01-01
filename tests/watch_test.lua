@@ -1,4 +1,4 @@
--- Offline test for the SBR 1.0.5 self-repairing timers
+-- Offline test for the SBR 1.0.6 self-repairing timers
 -- (Source/data/sbr/scripts/watch.lua and beat_main/backup.lua).
 -- Run from the repository root: lua5.4 tests/watch_test.lua
 -- Uses stubbed ts, event, system and session; no game.
@@ -116,13 +116,13 @@ local function setup(opts)
     _G.session = {
         getSessionGUID = function() return 111 end,
     }
-    _G["SBR2_CORE_1.0.5"] = {
+    _G["SBR2_CORE_1.0.6"] = {
         tick = function()
             state.core_ticks = state.core_ticks + 1
             if state.core_error then error("stub core tick failure") end
         end,
     }
-    _G["SBR2_QUICK_MENUS_1.0.5"] = {
+    _G["SBR2_QUICK_MENUS_1.0.6"] = {
         tick = function()
             state.quick_ticks = state.quick_ticks + 1
             if state.quick_error then error("stub quick tick failure") end

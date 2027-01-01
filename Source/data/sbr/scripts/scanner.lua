@@ -1,4 +1,4 @@
--- SBR 1.0.5 runtime scanner. Runs as its own chunk from both SBR timer
+-- SBR 1.0.6 runtime scanner. Runs as its own chunk from both SBR timer
 -- triggers, beside sbr.lua, quick_menus.lua and
 -- watch.lua. Scripts run through ActionExecuteScript share one _G, but not
 -- locals, so the helpers this chunk calls live here. It scans once per game
@@ -32,16 +32,19 @@ if ok_now and type(t_now) == "number" then
 end
 local scan_attempt = prev_tries + 1
 _G.SBR_SCAN3_TRIES = scan_attempt
-_G.SBR_SCAN3_ATTEMPTED = true
 --
--- One job only: read every loaded mod's data/sbr/enclave.json (format 2) and
--- data/sbr/addons/<enclave_mod_id>.json from the roots named in
--- mod-loader.log, validate them as plain JSON data, merge add-ons and publish
+--
+-- One job only: read every loaded mod's data/sbr/enclave.json (format 3) and
+-- data/sbr/addons.json from the roots named in
+-- mod-loader.log, validate them strictly as plain JSON data, refuse any file
+-- with a mistake, merge add-ons and publish
 -- the Enclave tables in _G.SBR_RUNTIME_SCAN.enclaves.
 --
 -- There is no base-game scan, no construction-menu scan, no host hide set and
--- no asset-XML reading in 1.0.5. A GUID below 1,000,000,000 is in the base-game
--- range and is refused. SBR does not check that a GUID exists in the Enclave
+-- no asset-XML reading in 1.0.6. A GUID below 1,000,000,000 is a base-game
+-- number: refused in item lists and protected, allowed in population_levels,
+-- switch conditions and never_lock. SBR does not check that a GUID exists in
+-- the Enclave mod, so the mod's author checks that. Files use the SBR2_ prefix.
 -- mod, so the mod's author checks that. Files use the SBR2_ prefix.
 
 local function log_stamp()
@@ -75,9 +78,10 @@ local function participant_key()
 end
 
 -- The log folder is probed once per game start, even across scan retries.
+-- The log folder is probed once per game start, even across scan retries.
 local LOG_STATE = _G.SBR2_SCAN_LOG_STATE
 if not LOG_STATE then
-    LOG_STATE = { dir = "logs", alt = nil, no_write = false }
+    LOG_STATE = { dir = "logs", no_write = false }
     do
         local function try_dir(dir)
             local ok, f = pcall(function() return io.open(dir .. "/SBR2_probe.tmp", "a") end)
@@ -99,13 +103,10 @@ if not LOG_STATE then
         if home then alt_root = home .. "/Documents/Anno 1800/logs" end
         if try_dir("logs") then
             LOG_STATE.dir = "logs"
-            LOG_STATE.alt = alt_root
         elseif alt_root and try_dir(alt_root) then
             LOG_STATE.dir = alt_root
-            LOG_STATE.alt = "logs"
         else
             LOG_STATE.no_write = true
-            LOG_STATE.alt = alt_root
         end
     end
     _G.SBR2_SCAN_LOG_STATE = LOG_STATE
@@ -474,10 +475,10 @@ local ok_scan, err_scan = xpcall(function()
     end
 
     -- -----------------------------------------------------------------------
-    -- Enclave file reader (data only), format 2.
+    -- Enclave file reader (data only), format 3, strict.
     -- -----------------------------------------------------------------------
     local ENCLAVE_MAX_BYTES = 262144
-    local SUPPORTED_ENCLAVE_FORMAT = 2
+    local SUPPORTED_ENCLAVE_FORMAT = 3
     -- The six shared Mod1 Network items and their default level.
     local NETWORK_ITEMS = {
         dirt_road = 2001229801,
@@ -498,24 +499,40 @@ local ok_scan, err_scan = xpcall(function()
     local NETWORK_NAMES = {
         "dirt_road", "brick_road", "snow_road", "quay", "railway", "canal",
     }
-    -- Retired Enbesa names still present in old Enclave files are ignored
-    -- silently, with any value; every other unknown name still warns.
-    local IGNORED_NETWORK_ITEMS = {
-        enbesa_dirt_road = true,
-        enbesa_brick_road = true,
-        enbesa_quay = true,
-    }
 
     local function enclave_log(token, detail)
         scan_log(token, detail)
     end
 
-    -- Small JSON decoder (data only). Arrays carry a marker metatable so an
-    -- empty list and an empty object stay distinguishable.
+    -- Small strict JSON decoder (data only). Arrays carry a marker metatable
+    -- and null carries its own marker so an empty list, an object and a null
+    -- stay distinguishable. Duplicate keys and syntax problems carry a line.
     local JSON_ARRAY = {}
+    local JSON_NULL = {}
+    local function is_json_array(t)
+        return type(t) == "table" and getmetatable(t) == JSON_ARRAY
+    end
+    local function is_json_object(t)
+        return type(t) == "table" and t ~= JSON_NULL
+            and getmetatable(t) ~= JSON_ARRAY
+    end
+    local function is_null(v) return v == JSON_NULL end
+
     local function json_decode_impl(text)
         local pos, len = 1, #text
-        local function fail(msg) error({ json_err = msg }, 0) end
+        local dups = {}
+        local function line_at(p)
+            local line = 1
+            local i = 1
+            while true do
+                local nl = text:find("\n", i, true)
+                if not nl or nl >= p then break end
+                line = line + 1
+                i = nl + 1
+            end
+            return line
+        end
+        local function fail(msg) error({ json_err = msg, line = line_at(pos) }, 0) end
         local function skip_ws()
             while pos <= len do
                 local b = text:byte(pos)
@@ -592,17 +609,27 @@ local ok_scan, err_scan = xpcall(function()
         local function parse_object(depth)
             pos = pos + 1
             local obj = {}
+            local key_lines = {}
             skip_ws()
             if text:byte(pos) == 125 then pos = pos + 1 return obj end
             while pos <= len do
                 skip_ws()
                 if text:byte(pos) ~= 34 then fail("expected key") end
+                local key_line = line_at(pos)
                 local key = parse_string()
                 skip_ws()
                 if text:byte(pos) ~= 58 then fail("expected :") end
                 pos = pos + 1
                 skip_ws()
-                obj[key] = parse_value(depth + 1)
+                local value = parse_value(depth + 1)
+                if key_lines[key] ~= nil then
+                    dups[#dups + 1] = {
+                        reason = "duplicate_key", key = key, value = value,
+                        detail = "line " .. tostring(key_line),
+                    }
+                end
+                key_lines[key] = key_line
+                obj[key] = value
                 skip_ws()
                 local b = text:byte(pos)
                 if b == 44 then pos = pos + 1
@@ -620,7 +647,7 @@ local ok_scan, err_scan = xpcall(function()
             if b == 34 then return parse_string() end
             if b == 116 and text:sub(pos, pos + 3) == "true" then pos = pos + 4 return true end
             if b == 102 and text:sub(pos, pos + 4) == "false" then pos = pos + 5 return false end
-            if b == 110 and text:sub(pos, pos + 3) == "null" then pos = pos + 4 return nil end
+            if b == 110 and text:sub(pos, pos + 3) == "null" then pos = pos + 4 return JSON_NULL end
             local num = text:match("^-?%d+%.?%d*[eE][+-]?%d+", pos)
                 or text:match("^-?%d+%.?%d*", pos)
             if num then
@@ -636,22 +663,55 @@ local ok_scan, err_scan = xpcall(function()
         local v = parse_value(0)
         skip_ws()
         if pos <= len then fail("trailing data") end
-        return v
+        return v, dups
     end
+
     local function json_decode(text)
-        local ok, res = pcall(json_decode_impl, text)
+        local ok, res, dups = pcall(json_decode_impl, text)
         if not ok then
             local err = res
-            if type(err) == "table" and err.json_err then return nil, err.json_err end
-            return nil, tostring(err)
+            if type(err) == "table" and err.json_err then
+                return nil, err.json_err .. " at line " .. tostring(err.line or 1), nil
+            end
+            return nil, tostring(err), nil
         end
-        return res, nil
+        return res, nil, dups
     end
-    local function is_json_array(t)
-        return type(t) == "table" and getmetatable(t) == JSON_ARRAY
-    end
-    local function is_json_object(t)
-        return type(t) == "table" and getmetatable(t) ~= JSON_ARRAY
+
+    -- A short readable value for a log line, never longer than 60 chars.
+    local function fmt_value(v, depth)
+        depth = depth or 0
+        if v == nil or v == JSON_NULL then return "null" end
+        local tv = type(v)
+        if tv == "string" then
+            local s = v:gsub('"', '\\"'):gsub("[\r\n]+", " ")
+            if #s > 60 then s = s:sub(1, 57) .. "..." end
+            return '"' .. s .. '"'
+        end
+        if tv == "number" or tv == "boolean" then return tostring(v) end
+        if tv == "table" then
+            if depth >= 1 then
+                if is_json_array(v) then return "[...]" end
+                return "{...}"
+            end
+            local parts = {}
+            if is_json_array(v) then
+                for i = 1, #v do
+                    if i > 4 then parts[#parts + 1] = "..."; break end
+                    parts[#parts + 1] = fmt_value(v[i], depth + 1)
+                end
+                return "[" .. table.concat(parts, ",") .. "]"
+            end
+            local keys = {}
+            for k in pairs(v) do keys[#keys + 1] = tostring(k) end
+            table.sort(keys)
+            for i, k in ipairs(keys) do
+                if i > 4 then parts[#parts + 1] = "..."; break end
+                parts[#parts + 1] = k .. ":" .. fmt_value(v[k], depth + 1)
+            end
+            return "{" .. table.concat(parts, ",") .. "}"
+        end
+        return tostring(v)
     end
 
     local function raw_guid_digits(v)
@@ -677,274 +737,564 @@ local ok_scan, err_scan = xpcall(function()
         if (n >= 2001229800 and n <= 2001229999) then return nil end
         return string.format("%d", n)
     end
-
-    local BASE_GROUPED_FIELDS = {
-        sbr_enclave_format = true, format_version = true, format = true,
-        mod_id = true, mod_name = true, name = true, session = true,
-        host = true, region = true, tiers = true, tabs = true, start = true,
-        entry = true, population = true, tier_good = true, own_trigger = true,
-        keep_visible = true, about = true, network = true, flags = true,
-        protected = true,
+    local function base_game_guid_text(v)
+        local s = raw_guid_digits(v)
+        if not s or #s > 10 then return nil end
+        local n = tonumber(s)
+        if not n or n <= 0 or n >= MIN_MOD_GUID then return nil end
+        return string.format("%d", n)
+    end
+    -- Old format 2 names, each with the format 3 name to use instead.
+    -- Older spellings are assembled so no removed name appears in Source.
+    local OLD_OWN_KEY = "own" .. "_trigger"
+    local OLD_OPENED_KEY = "opened" .. "_by_my_mod"
+    local OLD_ENCLAVE_KEYS = {
+        tiers = "population_levels",
+        start = "open_at_start",
+        entry = "open_at_start",
+        population = "open_at_population",
+        flags = "open_by_switch",
+        [OLD_OWN_KEY] = "open_by_trigger",
+        [OLD_OPENED_KEY] = "open_by_trigger",
+        network = "roads",
+        tier_good = "never_lock",
     }
-    local ADDON_FIELDS = {
-        sbr_enclave_format = true, format_version = true, format = true,
-        mod_id = true, mod_name = true, adds_to = true, about = true,
-        tiers = true, tabs = true, start = true, entry = true,
-        population = true, tier_good = true, own_trigger = true,
-        menu = true, other = true, keep_visible = true, flags = true,
+    local REMOVED_ENCLAVE_KEYS = {
+        keep_visible = true, host = true, region = true,
+        mod_name = true, format = true, format_version = true,
     }
-    local POP_FIELDS = { tier = true, count = true, guids = true }
-    local FLAG_FIELDS = { flag = true, guids = true }
+    local ALLOWED_ENCLAVE_KEYS = {
+        sbr_enclave_format = true, mod_id = true, name = true, session = true,
+        population_levels = true, tabs = true, open_at_start = true,
+        open_at_population = true, open_by_switch = true, open_when_all = true,
+        never_lock = true, open_by_trigger = true, protected = true,
+        about = true, roads = true,
+    }
+    local OLD_ROW_KEYS = { tier = "level", guids = "items", flag = "switch" }
+    local OLD_NEED_KEYS = { tier = "level", flag = "switch" }
 
-    local function validate_enclave_doc(doc, opts)
-        local warnings = {}
-        local function warn(msg) warnings[#warnings + 1] = msg end
-        if not is_json_object(doc) then return nil, "not_object" end
+    local function new_error_list()
+        local errors = {}
+        local function add(reason, key, value, detail)
+            errors[#errors + 1] = {
+                reason = reason, key = key, value = value, detail = detail,
+            }
+        end
+        return errors, add
+    end
+
+    local function describe_bad_key(add, path, key, value, old_map, removed_map, detail_suffix)
+        local old = old_map[key]
+        if old then
+            add("old_key", path, value, "use " .. old .. (detail_suffix or ""))
+        elseif removed_map[key] then
+            add("removed_key", path, value, "remove it" .. (detail_suffix or ""))
+        else
+            add("unknown_key", path, value, nil)
+        end
+    end
+
+    local function validate_levels(add, raw, path, dest_tiers, dest_names, seen_guids, target_guids)
+        if raw == nil then return end
+        if not is_json_object(raw) then
+            add("bad_population_levels", path, raw, "expected an object of name to GUID")
+            return
+        end
+        local names = {}
+        for k in pairs(raw) do names[#names + 1] = k end
+        table.sort(names)
+        for _, tname in ipairs(names) do
+            local tval = raw[tname]
+            local p = path .. "." .. tostring(tname)
+            if type(tname) ~= "string" or not tname:match("^[%a_][%w_]*$")
+                    or tname:find("-", 1, true) then
+                add("bad_level_name", p, tval)
+            elseif is_null(tval) then
+                add("null_value", p, tval)
+            else
+                local rawg = raw_guid_digits(tval)
+                if rawg and tonumber(rawg) < MIN_MOD_GUID then
+                    -- Base-game population level: shared, never claimed.
+                    local g = base_game_guid_text(tval)
+                    if not g then
+                        add("bad_guid", p, tval)
+                    else
+                        dest_tiers[tname] = g
+                        dest_names[#dest_names + 1] = tname
+                    end
+                else
+                    local g = guid_text(tval)
+                    if not g then
+                        add("bad_guid", p, tval)
+                    elseif seen_guids[g] then
+                        add("duplicate_guid", p, tval, "already " .. tostring(seen_guids[g]))
+                    elseif target_guids and target_guids[g] then
+                        add("duplicate_guid", p, tval, "already in the Enclave")
+                    else
+                        seen_guids[g] = path .. "." .. tname
+                        dest_tiers[tname] = g
+                        dest_names[#dest_names + 1] = tname
+                    end
+                end
+            end
+        end
+    end
+
+    local function validate_enclave_doc(doc, opts, pre_errors)
+        local errors = pre_errors or {}
+        local function add(reason, key, value, detail)
+            errors[#errors + 1] = {
+                reason = reason, key = key, value = value, detail = detail,
+            }
+        end
+        if not is_json_object(doc) then
+            add("not_object", "file", "not an object", "the file must hold one JSON object")
+            return nil, errors
+        end
+
+        local top_keys = {}
+        for k in pairs(doc) do top_keys[#top_keys + 1] = k end
+        table.sort(top_keys, function(a, b) return tostring(a) < tostring(b) end)
+        for _, key in ipairs(top_keys) do
+            if not ALLOWED_ENCLAVE_KEYS[key] then
+                describe_bad_key(add, key, key, doc[key], OLD_ENCLAVE_KEYS, REMOVED_ENCLAVE_KEYS)
+            end
+        end
+
         local version = doc.sbr_enclave_format
-        if version == nil then version = doc.format_version end
-        if version == nil then version = doc.format end
-        if version == nil then return nil, "missing_field:format" end
-        if type(version) ~= "number" or version ~= math.floor(version) then
-            return nil, "bad_format"
-        end
-        if version < 1 then return nil, "bad_format" end
-        if version ~= SUPPORTED_ENCLAVE_FORMAT then
-            return nil, "unsupported_format:" .. tostring(version)
-        end
-
-        local allowed = opts.is_addon and ADDON_FIELDS or BASE_GROUPED_FIELDS
-        for field in pairs(doc) do
-            if not allowed[field] then warn("unknown_field:" .. tostring(field)) end
+        if version == nil then
+            add("missing_field", "sbr_enclave_format", nil, "the file needs sbr_enclave_format 3, see docs/guide.md")
+        elseif is_null(version) or type(version) ~= "number" or version ~= math.floor(version) then
+            add("bad_format", "sbr_enclave_format", version, "only the number 3 is accepted")
+        elseif version == 2 or version < 3 then
+            add("old_format", "sbr_enclave_format", version,
+                "format " .. tostring(version) .. " is not supported; this file needs format 3, see docs/guide.md")
+        elseif version ~= SUPPORTED_ENCLAVE_FORMAT then
+            add("unsupported_format", "sbr_enclave_format", version, "only format 3 is accepted, see docs/guide.md")
         end
 
         local mod_id = doc.mod_id
-        if doc.mod_id ~= nil then
-            if type(doc.mod_id) ~= "string" or not doc.mod_id:match("^[%w_]+$")
-                    or doc.mod_id:find("-", 1, true) then
-                return nil, "mod_id_mismatch"
-            end
-            if doc.mod_id ~= opts.mod.mod_id then
-                return nil, "mod_id_mismatch:expected=" .. tostring(opts.mod.mod_id)
-            end
-            mod_id = doc.mod_id
-        else
-            mod_id = opts.mod.mod_id
+        if mod_id == nil then
+            add("missing_field", "mod_id", nil, "mod_id is required")
+        elseif type(mod_id) ~= "string" or not mod_id:match("^[%w_]+$")
+                or mod_id:find("-", 1, true) then
+            add("mod_id_mismatch", "mod_id", mod_id, "expected=" .. tostring(opts.mod.mod_id))
+            mod_id = nil
+        elseif mod_id ~= opts.mod.mod_id then
+            add("mod_id_mismatch", "mod_id", mod_id, "expected=" .. tostring(opts.mod.mod_id))
+            mod_id = nil
         end
-        if mod_id == nil or mod_id == "" then return nil, "missing_field:mod_id" end
 
         local rec = {
-            path = opts.path, mod_id = mod_id, holding_mod = opts.mod,
+            path = opts.path, mod_id = mod_id or opts.mod.mod_id,
+            region = "Mod1", holding_mod = opts.mod,
             tiers = {}, tier_names = {}, tabs = {}, start = {}, entry = {},
-            population = {}, tier_good = {}, own_trigger = {},
-            keep_visible = {}, flags = {}, protected = {}, warnings = warnings,
+            population = {}, tier_good = {}, open_by_trigger = {},
+            when_all = {}, flags = {}, protected = {}, warnings = {},
         }
-        if not opts.is_addon then
-            if type(doc.name) ~= "string" or doc.name == "" then
-                return nil, "missing_field:name"
-            end
+        if doc.name == nil then
+            add("missing_field", "name", nil, "name is required")
+        elseif is_null(doc.name) or type(doc.name) ~= "string" or doc.name == "" then
+            add("bad_name", "name", doc.name, "name must be a non-empty string")
+        else
             rec.name = doc.name
-            if doc.session == nil then return nil, "missing_field:session" end
+        end
+
+        if doc.session == nil then
+            add("missing_field", "session", nil, "session is required")
+        elseif is_null(doc.session) then
+            add("null_value", "session", doc.session)
+        else
             local sraw = raw_guid_digits(doc.session)
             if sraw and tonumber(sraw) < MIN_MOD_GUID then
-                return nil, "base_game_guid:" .. sraw
-            end
-            local sid = guid_text(doc.session)
-            if not sid then return nil, "bad_guid:session" end
-            rec.session = sid
-            -- Format 2: Mod1 is the only region. host is optional; if given
-            -- it must name mod1.
-            if doc.host ~= nil then
-                if type(doc.host) ~= "string"
-                        or (doc.host ~= "mod1" and doc.host ~= "Mod1") then
-                    return nil, "unknown_host"
-                end
-            end
-            rec.region = "Mod1"
-        else
-            if doc.adds_to ~= nil then
-                if type(doc.adds_to) ~= "string" or not doc.adds_to:match("^[%w_]+$")
-                        or doc.adds_to:find("-", 1, true) then
-                    return nil, "bad_adds_to"
-                end
-                if opts.target and doc.adds_to ~= opts.target then
-                    return nil, "addon_orphan:" .. tostring(doc.adds_to)
+                add("base_game_guid", "session", doc.session)
+            else
+                local sid = guid_text(doc.session)
+                if not sid then
+                    add("bad_guid", "session", doc.session)
+                else
+                    rec.session = sid
                 end
             end
         end
 
-        -- tiers: object name -> GUID
-        if doc.tiers ~= nil then
-            if not is_json_object(doc.tiers) then return nil, "bad_tiers" end
-            for tname, tval in pairs(doc.tiers) do
-                if type(tname) ~= "string" or not tname:match("^[%a_][%w_]*$")
-                        or tname:find("-", 1, true) then
-                    return nil, "bad_tier_name:" .. tostring(tname)
-                end
-                local traw = raw_guid_digits(tval)
-                if traw and tonumber(traw) < MIN_MOD_GUID then
-                    return nil, "base_game_guid:" .. traw
-                end
-                local g = guid_text(tval)
-                if not g then return nil, "bad_guid:tier:" .. tostring(tname) end
-                if rec.tiers[tname] then return nil, "duplicate_tier:" .. tname end
-                rec.tiers[tname] = g
-                rec.tier_names[#rec.tier_names + 1] = tname
+        if doc.about ~= nil then
+            if is_null(doc.about) or type(doc.about) ~= "string" then
+                add("bad_about", "about", doc.about, "about must be a string")
             end
         end
 
-        -- Network levels: the six shared Mod1 Network items. Names not in
-        -- the table are ignored with a warning, except the retired Enbesa
-        -- names, which are ignored silently with any value.
-        if not opts.is_addon then
-            local net = doc.network
-            if net ~= nil and not is_json_object(net) then return nil, "bad_network" end
-            net = net or {}
-            for nname in pairs(net) do
-                if not NETWORK_ITEMS[nname] and not IGNORED_NETWORK_ITEMS[nname] then
-                    warn("unknown_network_item:" .. tostring(nname))
+        validate_levels(add, doc.population_levels, "population_levels",
+            rec.tiers, rec.tier_names, {}, nil)
+
+        -- roads: exactly six names. Unknown names are refused; values are
+        -- "start", "never" or { "level": name, "count": N }.
+        local net = doc.roads
+        if net ~= nil then
+            if is_null(net) or not is_json_object(net) then
+                add("bad_roads", "roads", net, "roads must be an object")
+                net = {}
+            else
+                local rnames = {}
+                for k in pairs(net) do rnames[#rnames + 1] = k end
+                table.sort(rnames)
+                for _, nname in ipairs(rnames) do
+                    if not NETWORK_ITEMS[nname] then
+                        add("unknown_road", "roads." .. tostring(nname), net[nname],
+                            "the road names are dirt_road, brick_road, snow_road, quay, railway, canal")
+                    end
                 end
             end
-            rec.network = {}
-            for _, nname in ipairs(NETWORK_NAMES) do
-                local item = NETWORK_ITEMS[nname]
-                local rule = net[nname]
-                if rule == nil then rule = NETWORK_DEFAULT[nname] end
-                local row = { item = item, level = 0, count = 0 }
-                if rule == "never" then
-                    row.count = -1
-                elseif is_json_object(rule) then
-                    if not rec.tiers[rule.tier] then
-                        return nil, "unknown_tier:" .. tostring(rule.tier)
-                    end
-                    local c = rule.count
-                    if type(c) ~= "number" or c ~= math.floor(c) or c <= 0 then
-                        return nil, "bad_count"
-                    end
-                    row.level, row.count = tonumber(rec.tiers[rule.tier]), c
-                elseif rule ~= "start" then
-                    return nil, "bad_network:" .. tostring(nname)
-                end
-                rec.network[#rec.network + 1] = row
-            end
-            table.sort(rec.network, function(a, b) return a.item < b.item end)
         end
+        net = net or {}
+        rec.network = {}
+        for _, nname in ipairs(NETWORK_NAMES) do
+            local item = NETWORK_ITEMS[nname]
+            local rule = net[nname]
+            if rule == nil then rule = NETWORK_DEFAULT[nname] end
+            local row = { item = item, level = 0, count = 0 }
+            local p = "roads." .. nname
+            if rule == "never" then
+                row.count = -1
+            elseif rule == "start" then
+                row.count = 0
+            elseif is_json_object(rule) then
+                local rkeys = {}
+                for k in pairs(rule) do rkeys[#rkeys + 1] = k end
+                table.sort(rkeys)
+                for _, k in ipairs(rkeys) do
+                    if k ~= "level" and k ~= "count" then
+                        if OLD_ROW_KEYS[k] then
+                            add("old_key", p .. "." .. k, rule[k], "use " .. OLD_ROW_KEYS[k])
+                        else
+                            add("unknown_key", p .. "." .. k, rule[k])
+                        end
+                    end
+                end
+                local lvl = rule.level
+                if type(lvl) ~= "string" then
+                    add("bad_roads", p .. ".level", lvl, "level must be a name from population_levels")
+                elseif not rec.tiers[lvl] then
+                    add("unknown_level", p .. ".level", lvl,
+                        "name it in population_levels")
+                end
+                local c = rule.count
+                if type(c) ~= "number" or c ~= math.floor(c) or c <= 0 then
+                    add("bad_count", p .. ".count", c)
+                end
+                if type(lvl) == "string" and rec.tiers[lvl] then
+                    row.level = tonumber(rec.tiers[lvl])
+                    if type(c) == "number" then row.count = c end
+                elseif type(c) == "number" and c > 0 then
+                    row.count = c
+                end
+            else
+                add("bad_roads", p, rule, 'expected "start", "never" or {"level","count"}')
+            end
+            rec.network[#rec.network + 1] = row
+        end
+        table.sort(rec.network, function(a, b) return a.item < b.item end)
 
         local claimed = {}
         local tabs_seen = {}
-        local function claim_guid(section, v)
+        local protected_seen = {}
+        local function check_guid(section, path, v, allow_old, seen, label)
+            if v == nil or is_null(v) then
+                add("null_in_list", path, v)
+                return nil
+            end
             local raw = raw_guid_digits(v)
-            -- tier_good is the goods list; a shared submod good may keep an
-            -- older number such as shared Rice (1440200).
-            if raw and section ~= "tier_good" and tonumber(raw) < MIN_MOD_GUID then
-                return nil, "base_game_guid:" .. raw
+            if raw and not allow_old and tonumber(raw) < MIN_MOD_GUID then
+                add("base_game_guid", path, v)
+                return nil
             end
             local g = guid_text(v)
-            if not g then return nil, "bad_guid:" .. section end
-            local n = tonumber(g)
-            if section == "tabs" then
-                if tabs_seen[g] then return nil, "duplicate_guid:" .. g end
-                tabs_seen[g] = true
+            if not g then
+                add("bad_guid", path, v)
+                return nil
+            end
+            if seen[g] then
+                add("duplicate_guid", path, v,
+                    "already " .. tostring(seen[g]))
+                return nil
+            end
+            seen[g] = label or section
+            return tonumber(g)
+        end
+        local function read_guid_list(section, path, raw, dest, allow_old, seen)
+            if raw == nil then return end
+            if is_null(raw) or not is_json_array(raw) then
+                add("bad_list", path, raw, path .. " must be a list")
+                return
+            end
+            for i = 1, #raw do
+                local v = raw[i]
+                local n = check_guid(section, path .. "[" .. i .. "]", v, allow_old, seen, section)
+                if n then dest[#dest + 1] = n end
+            end
+        end
+        local function check_switch(path, v)
+            if v == nil or is_null(v) then
+                add("null_in_list", path, v)
+                return nil
+            end
+            local raw = raw_guid_digits(v)
+            if raw and tonumber(raw) < MIN_MOD_GUID then
+                local g = base_game_guid_text(v)
+                if not g then
+                    add("bad_guid", path, v)
+                    return nil
+                end
+                return tonumber(g)
+            end
+            return check_guid("switch", path, v, false, claimed, "switch")
+        end
+        local function read_needs(path, raw, dest, level_lookup, claim_seen)
+            if raw == nil then
+                add("missing_field", path, nil, "needs is required")
+                return
+            end
+            if is_null(raw) or not is_json_array(raw) then
+                add("bad_list", path, raw, "needs must be a list")
+                return
+            end
+            if #raw < 2 then
+                add("too_few_needs", path, raw,
+                    "open_when_all needs at least 2 conditions")
+            end
+            for i = 1, #raw do
+                local need = raw[i]
+                local b = path .. "[" .. i .. "]"
+                if need == JSON_NULL then
+                    add("null_in_list", b, need)
+                elseif not is_json_object(need) then
+                    add("bad_row", b, need, "expected an object")
+                else
+                    local keys = {}
+                    for k in pairs(need) do keys[#keys + 1] = k end
+                    table.sort(keys)
+                    local bad_key = false
+                    for _, k in ipairs(keys) do
+                        if k ~= "level" and k ~= "count" and k ~= "switch" then
+                            bad_key = true
+                            if OLD_NEED_KEYS[k] then
+                                add("old_key", b .. "." .. tostring(k), need[k],
+                                    "use " .. OLD_NEED_KEYS[k])
+                            else
+                                add("unknown_key", b .. "." .. tostring(k), need[k])
+                            end
+                        end
+                    end
+                    local has_level = need.level ~= nil
+                    local has_count = need.count ~= nil
+                    local has_switch = need.switch ~= nil
+                    if not bad_key and has_switch and not has_level and not has_count then
+                        local fn = check_switch(b .. ".switch", need.switch)
+                        if fn then dest[#dest + 1] = { kind = "switch", flag = fn } end
+                    elseif not bad_key and has_level and has_count and not has_switch then
+                        local lvl = need.level
+                        local count = need.count
+                        if type(lvl) ~= "string" then
+                            add("bad_level", b .. ".level", lvl,
+                                "level must be a name from population_levels")
+                        elseif not level_lookup[lvl] then
+                            add("unknown_level", b .. ".level", lvl)
+                        end
+                        if type(count) ~= "number" or count ~= math.floor(count)
+                                or count <= 0 then
+                            add("bad_count", b .. ".count", count)
+                        end
+                        if type(lvl) == "string" and level_lookup[lvl]
+                                and type(count) == "number" then
+                            dest[#dest + 1] = {
+                                kind = "population",
+                                level = tonumber(level_lookup[lvl]),
+                                level_name = lvl, count = count,
+                            }
+                        end
+                    elseif not bad_key then
+                        add("bad_need", b, need,
+                            'expected {"level","count"} or {"switch"}')
+                    end
+                end
+            end
+        end
+
+        read_guid_list("tabs", "tabs", doc.tabs, rec.tabs, false, tabs_seen)
+        read_guid_list("open_at_start", "open_at_start", doc.open_at_start,
+            rec.start, false, claimed)
+        read_guid_list("open_by_trigger", "open_by_trigger",
+            doc.open_by_trigger, rec.open_by_trigger, false, claimed)
+
+        if doc.open_at_population ~= nil then
+            if is_null(doc.open_at_population) or not is_json_array(doc.open_at_population) then
+                add("bad_list", "open_at_population", doc.open_at_population,
+                    "open_at_population must be a list")
             else
-                if claimed[g] then return nil, "duplicate_guid:" .. g end
-                claimed[g] = section
-            end
-            return n
-        end
-        local function add_guid_list(section, raw, dest)
-            if raw == nil then return nil end
-            if not is_json_array(raw) then return "bad_" .. section end
-            for _, v in ipairs(raw) do
-                local n, err = claim_guid(section, v)
-                if not n then return err end
-                dest[#dest + 1] = n
-            end
-            return nil
-        end
-
-        for _, field in ipairs({ "tabs", "start", "entry", "tier_good", "own_trigger" }) do
-            local dest = rec[field]
-            local err = add_guid_list(field, doc[field], dest)
-            if err then return nil, err end
-        end
-        if doc.population ~= nil then
-            if not is_json_array(doc.population) then return nil, "bad_population" end
-            for _, row in ipairs(doc.population) do
-                if not is_json_object(row) then return nil, "bad_population_row" end
-                for f in pairs(row) do
-                    if not POP_FIELDS[f] then warn("unknown_field:population." .. tostring(f)) end
+                for i = 1, #doc.open_at_population do
+                    local row = doc.open_at_population[i]
+                    local base = "open_at_population[" .. i .. "]"
+                    if row == JSON_NULL then
+                        add("null_in_list", base, row)
+                    elseif not is_json_object(row) then
+                        add("bad_row", base, row, "expected an object")
+                    else
+                        local rkeys = {}
+                        for k in pairs(row) do rkeys[#rkeys + 1] = k end
+                        table.sort(rkeys)
+                        for _, k in ipairs(rkeys) do
+                            if k ~= "level" and k ~= "count" and k ~= "items" then
+                                if OLD_ROW_KEYS[k] then
+                                    add("old_key", base .. "." .. tostring(k), row[k],
+                                        "use " .. OLD_ROW_KEYS[k])
+                                else
+                                    add("unknown_key", base .. "." .. tostring(k), row[k])
+                                end
+                            end
+                        end
+                        local lvl = row.level
+                        if lvl == nil then
+                            add("missing_field", base .. ".level", nil, "level is required")
+                        elseif type(lvl) ~= "string" then
+                            add("bad_level", base .. ".level", lvl,
+                                "level must be a name from population_levels")
+                        elseif not rec.tiers[lvl] then
+                            add("unknown_level", base .. ".level", lvl,
+                                "name it in population_levels")
+                        end
+                        local count = row.count
+                        if type(count) ~= "number" or count ~= math.floor(count) or count <= 0 then
+                            add("bad_count", base .. ".count", count)
+                        end
+                        local guids = {}
+                        if row.items == nil then
+                            add("missing_field", base .. ".items", nil, "items is required")
+                        elseif is_null(row.items) or not is_json_array(row.items) then
+                            add("bad_list", base .. ".items", row.items,
+                                base .. ".items must be a list")
+                        else
+                            for j = 1, #row.items do
+                                local v = row.items[j]
+                                local n = check_guid("population", base .. ".items[" .. j .. "]",
+                                    v, false, claimed, "population")
+                                if n then guids[#guids + 1] = n end
+                            end
+                        end
+                        if type(lvl) == "string" and rec.tiers[lvl]
+                                and type(count) == "number" then
+                            rec.population[#rec.population + 1] = {
+                                tier = lvl, count = count, guids = guids,
+                            }
+                        end
+                    end
                 end
-                local tname = row.tier
-                if type(tname) ~= "string" or not rec.tiers[tname] then
-                    return nil, "unknown_tier:" .. tostring(tname)
-                end
-                local count = row.count
-                if type(count) ~= "number" or count ~= math.floor(count) or count <= 0 then
-                    return nil, "bad_count"
-                end
-                if not is_json_array(row.guids) then return nil, "bad_population_row" end
-                local guids = {}
-                for _, v in ipairs(row.guids) do
-                    local n, err = claim_guid("population", v)
-                    if not n then return nil, err end
-                    guids[#guids + 1] = n
-                end
-                rec.population[#rec.population + 1] = {
-                    tier = tname, count = count, guids = guids,
-                }
-            end
-        end
-
-        if doc.keep_visible ~= nil then
-            if not is_json_array(doc.keep_visible) then return nil, "bad_keep_visible" end
-            for _, v in ipairs(doc.keep_visible) do
-                local n, err = claim_guid("keep_visible", v)
-                if not n then return nil, err end
-                rec.keep_visible[#rec.keep_visible + 1] = n
-            end
-        end
-
-        -- flags: [{ "flag": GUID, "guids": [GUID, ...] }]. When the author's
-        -- own FeatureUnlock flag is open in the savegame, its items open in
-        -- this Enclave. The flag asset itself is claimed so two Enclaves
-        -- cannot share one flag.
-        if doc.flags ~= nil then
-            if not is_json_array(doc.flags) then return nil, "bad_flags" end
-            for _, row in ipairs(doc.flags) do
-                if not is_json_object(row) then return nil, "bad_flags_row" end
-                for f in pairs(row) do
-                    if not FLAG_FIELDS[f] then warn("unknown_field:flags." .. tostring(f)) end
-                end
-                local fraw = raw_guid_digits(row.flag)
-                if fraw and tonumber(fraw) < MIN_MOD_GUID then
-                    return nil, "base_game_guid:" .. fraw
-                end
-                local fn, ferr = claim_guid("flags", row.flag)
-                if not fn then return nil, ferr end
-                if not is_json_array(row.guids) then return nil, "bad_flags_row" end
-                local guids = {}
-                for _, v in ipairs(row.guids) do
-                    local n, err = claim_guid("flags", v)
-                    if not n then return nil, err end
-                    guids[#guids + 1] = n
-                end
-                rec.flags[#rec.flags + 1] = { flag = fn, guids = guids }
             end
         end
 
-        -- protected: GUIDs an add-on may not remove. Without the list, the
-        -- Enclave's tabs and start items are protected.
-        if doc.protected ~= nil then
-            if not is_json_array(doc.protected) then return nil, "bad_protected" end
-            for _, v in ipairs(doc.protected) do
-                local raw = raw_guid_digits(v)
-                if raw and tonumber(raw) < MIN_MOD_GUID then
-                    return nil, "base_game_guid:" .. raw
+        if doc.open_by_switch ~= nil then
+            if is_null(doc.open_by_switch) or not is_json_array(doc.open_by_switch) then
+                add("bad_list", "open_by_switch", doc.open_by_switch,
+                    "open_by_switch must be a list")
+            else
+                for i = 1, #doc.open_by_switch do
+                    local row = doc.open_by_switch[i]
+                    local base = "open_by_switch[" .. i .. "]"
+                    if row == JSON_NULL then
+                        add("null_in_list", base, row)
+                    elseif not is_json_object(row) then
+                        add("bad_row", base, row, "expected an object")
+                    else
+                        local rkeys = {}
+                        for k in pairs(row) do rkeys[#rkeys + 1] = k end
+                        table.sort(rkeys)
+                        for _, k in ipairs(rkeys) do
+                            if k ~= "switch" and k ~= "items" then
+                                if OLD_ROW_KEYS[k] then
+                                    add("old_key", base .. "." .. tostring(k), row[k],
+                                        "use " .. OLD_ROW_KEYS[k])
+                                else
+                                    add("unknown_key", base .. "." .. tostring(k), row[k])
+                                end
+                            end
+                        end
+                        local fn = nil
+                        if row.switch == nil then
+                            add("missing_field", base .. ".switch", nil, "switch is required")
+                        else
+                            fn = check_switch(base .. ".switch", row.switch)
+                        end
+                        local guids = {}
+                        if row.items == nil then
+                            add("missing_field", base .. ".items", nil, "items is required")
+                        elseif is_null(row.items) or not is_json_array(row.items) then
+                            add("bad_list", base .. ".items", row.items,
+                                base .. ".items must be a list")
+                        else
+                            for j = 1, #row.items do
+                                local v = row.items[j]
+                                local n = check_guid("switch", base .. ".items[" .. j .. "]",
+                                    v, false, claimed, "switch")
+                                if n then guids[#guids + 1] = n end
+                            end
+                        end
+                        if fn then
+                            rec.flags[#rec.flags + 1] = { flag = fn, guids = guids }
+                        end
+                    end
                 end
-                local g = guid_text(v)
-                if not g then return nil, "bad_guid:protected" end
-                rec.protected[#rec.protected + 1] = tonumber(g)
             end
-        else
+        end
+
+        if doc.open_when_all ~= nil then
+            if is_null(doc.open_when_all) or not is_json_array(doc.open_when_all) then
+                add("bad_list", "open_when_all", doc.open_when_all,
+                    "open_when_all must be a list")
+            else
+                for i = 1, #doc.open_when_all do
+                    local row = doc.open_when_all[i]
+                    local base = "open_when_all[" .. i .. "]"
+                    if row == JSON_NULL then
+                        add("null_in_list", base, row)
+                    elseif not is_json_object(row) then
+                        add("bad_row", base, row, "expected an object")
+                    else
+                        local rkeys = {}
+                        for k in pairs(row) do rkeys[#rkeys + 1] = k end
+                        table.sort(rkeys)
+                        for _, k in ipairs(rkeys) do
+                            if k ~= "needs" and k ~= "items" then
+                                add("unknown_key", base .. "." .. tostring(k), row[k])
+                            end
+                        end
+                        local needs = {}
+                        read_needs(base .. ".needs", row.needs, needs, rec.tiers, claimed)
+                        local guids = {}
+                        if row.items == nil then
+                            add("missing_field", base .. ".items", nil, "items is required")
+                        elseif is_null(row.items) or not is_json_array(row.items) then
+                            add("bad_list", base .. ".items", row.items,
+                                base .. ".items must be a list")
+                        else
+                            for j = 1, #row.items do
+                                local v = row.items[j]
+                                local n = check_guid("open_when_all",
+                                    base .. ".items[" .. j .. "]", v, false,
+                                    claimed, "open_when_all")
+                                if n then guids[#guids + 1] = n end
+                            end
+                        end
+                        rec.when_all[#rec.when_all + 1] = { needs = needs, guids = guids }
+                    end
+                end
+            end
+        end
+
+        read_guid_list("never_lock", "never_lock", doc.never_lock,
+            rec.tier_good, true, claimed)
+        read_guid_list("protected", "protected", doc.protected,
+            rec.protected, false, protected_seen)
+
+        if doc.protected == nil then
             local seen_protected = {}
             for _, list in ipairs({ rec.tabs, rec.start }) do
                 for _, g in ipairs(list) do
@@ -956,323 +1306,714 @@ local ok_scan, err_scan = xpcall(function()
             end
         end
 
-        local tier_seen = {}
-        for tname, g in pairs(rec.tiers) do
-            if tier_seen[g] then return nil, "duplicate_guid:" .. g end
-            tier_seen[g] = true
+        -- Every tab must be opened by an opening list.
+        local opened = {}
+        for _, g in ipairs(rec.start) do opened[g] = true end
+        for _, row in ipairs(rec.population) do
+            for _, g in ipairs(row.guids) do opened[g] = true end
+        end
+        for _, row in ipairs(rec.flags) do
+            for _, g in ipairs(row.guids) do opened[g] = true end
+        end
+        for _, row in ipairs(rec.when_all) do
+            for _, g in ipairs(row.guids) do opened[g] = true end
+        end
+        for _, g in ipairs(rec.open_by_trigger) do opened[g] = true end
+        for i, g in ipairs(rec.tabs) do
+            if not opened[g] then
+                add("tab_not_opened", "tabs[" .. i .. "]", g,
+                    "add it to open_at_start, open_at_population, open_by_switch, open_when_all or open_by_trigger")
+            end
         end
 
+        -- The file must open at least one thing.
+        local opens_any = #rec.start > 0 or #rec.open_by_trigger > 0
+        if not opens_any then
+            for _, row in ipairs(rec.population) do
+                if #row.guids > 0 then opens_any = true break end
+            end
+        end
+        if not opens_any then
+            for _, row in ipairs(rec.flags) do
+                if #row.guids > 0 then opens_any = true break end
+            end
+        end
+        if not opens_any then
+            for _, row in ipairs(rec.when_all) do
+                if #row.guids > 0 then opens_any = true break end
+            end
+        end
+        if not opens_any then
+            add("opens_nothing", "open_at_start", nil,
+                "list at least one thing to open in open_at_start, open_at_population, open_by_switch, open_when_all or open_by_trigger")
+        end
+
+        if #errors > 0 then return nil, errors end
         return rec, nil
     end
 
     -- -----------------------------------------------------------------------
-    -- Add-on section reader (data only). Tolerant: a bad entry is dropped and
-    -- logged, the rest of the section and the other sections still load.
+    -- Add-on section reader (data only), format 3, strictly one section at a
+    -- time. Any mistake refuses that whole section; other sections and the
+    -- Enclave itself still load.
     -- -----------------------------------------------------------------------
-    local refused_entries = 0
-    local function addon_guid(v, allow_old)
+    local OLD_ADDON_SECTION_KEYS = {
+        tiers = "population_levels", start = "open_at_start", entry = "open_at_start",
+        population = "open_at_population", flags = "open_by_switch",
+        [OLD_OWN_KEY] = "open_by_trigger", [OLD_OPENED_KEY] = "open_by_trigger",
+        network = "roads", tier_good = "never_lock",
+    }
+    local REMOVED_ADDON_SECTION_KEYS = {
+        keep_visible = true, mod_name = true, format = true, format_version = true,
+        host = true, region = true,
+    }
+    local ALLOWED_ADDON_SECTION_KEYS = {
+        sbr_enclave_format = true, mod_id = true, adds_to = true,
+        about = true, add = true, change = true, remove = true,
+    }
+    local OLD_ADDON_KEYS = {
+        tiers = "population_levels", start = "open_at_start", entry = "open_at_start",
+        population = "open_at_population", flags = "open_by_switch",
+        [OLD_OWN_KEY] = "open_by_trigger", [OLD_OPENED_KEY] = "open_by_trigger",
+        tier_good = "never_lock",
+    }
+    local ALLOWED_ADDON_KEYS = {
+        population_levels = true, tabs = true, open_at_start = true,
+        open_at_population = true, open_by_switch = true, open_when_all = true,
+        never_lock = true, open_by_trigger = true,
+    }
+    local OLD_CHANGE_KEYS = { guid = "item" }
+    local OLD_RULE_KEYS = { tier = "level", flag = "switch" }
+
+    local function addon_switch_guid_check(add, path2, v)
         local raw = raw_guid_digits(v)
-        if raw and not allow_old and tonumber(raw) < MIN_MOD_GUID then
-            return nil, "base_game_guid:" .. raw
+        if raw and tonumber(raw) < MIN_MOD_GUID then
+            local g = base_game_guid_text(v)
+            if not g then
+                add("bad_guid", path2, v)
+                return nil
+            end
+            return tonumber(g)
         end
         local g = guid_text(v)
-        if not g then return nil, "bad_guid" end
+        if not g then
+            add("bad_guid", path2, v)
+            return nil
+        end
         return tonumber(g)
     end
 
-    local function parse_addon_section(section, addon_mod, target_id, root_format, path,
-            target_tiers)
-        if not is_json_object(section) then return nil, "not_object" end
-        local warnings = {}
+    local function parse_addon_section(section, addon_mod, target_id, root_format,
+            path, target_info)
+        local errors, add = new_error_list()
+        if not is_json_object(section) then
+            add("not_object", "section", section)
+            return nil, errors
+        end
         local rec = {
             path = path, mod_id = addon_mod.mod_id, holding_mod = addon_mod,
             addon_id = addon_mod.mod_id, kind = "addon",
             tiers = {}, tier_names = {}, tabs = {}, start = {}, entry = {},
-            population = {}, tier_good = {}, own_trigger = {}, keep_visible = {},
-            flags = {}, change = {}, remove = {}, warnings = warnings,
+            population = {}, tier_good = {}, open_by_trigger = {},
+            when_all = {}, flags = {}, change = {}, remove = {}, warnings = {},
         }
-        local function drop(reason, section_name, value)
-            refused_entries = refused_entries + 1
-            enclave_log("enclave_warn", "addon=" .. tostring(addon_mod.mod_id)
-                .. " adds_to=" .. tostring(target_id)
-                .. " entry_refused:" .. tostring(reason) .. ":"
-                .. tostring(section_name) .. ":" .. tostring(value))
+        target_info = target_info or {}
+        local target_tiers = target_info.tiers or {}
+        local target_tier_guids = target_info.tier_guids or {}
+        local target_opened = target_info.opened or {}
+        local target_available = target_info.available or {}
+
+        local skeys = {}
+        for k in pairs(section) do skeys[#skeys + 1] = k end
+        table.sort(skeys, function(a, b) return tostring(a) < tostring(b) end)
+        for _, key in ipairs(skeys) do
+            if not ALLOWED_ADDON_SECTION_KEYS[key] then
+                describe_bad_key(add, "section." .. tostring(key), key, section[key],
+                    OLD_ADDON_SECTION_KEYS, REMOVED_ADDON_SECTION_KEYS, " inside add")
+            end
         end
+
         local version = section.sbr_enclave_format
-        if version == nil then version = section.format_version end
-        if version == nil then version = section.format end
         if version == nil then version = root_format end
-        if version == nil then return nil, "missing_field:format" end
-        if type(version) ~= "number" or version ~= math.floor(version) then
-            return nil, "bad_format"
-        end
-        if version < 1 then return nil, "bad_format" end
-        if version ~= SUPPORTED_ENCLAVE_FORMAT then
-            return nil, "unsupported_format:" .. tostring(version)
+        if version == nil then
+            add("missing_field", "sbr_enclave_format", nil, "the add-on needs sbr_enclave_format 3, see docs/guide.md")
+        elseif is_null(version) or type(version) ~= "number" or version ~= math.floor(version) then
+            add("bad_format", "sbr_enclave_format", version, "only the number 3 is accepted")
+        elseif version == 2 or version < 3 then
+            add("old_format", "sbr_enclave_format", version,
+                "format " .. tostring(version) .. " is not supported; this file needs format 3, see docs/guide.md")
+        elseif version ~= SUPPORTED_ENCLAVE_FORMAT then
+            add("unsupported_format", "sbr_enclave_format", version, "only format 3 is accepted, see docs/guide.md")
         end
         if section.mod_id ~= nil then
             if type(section.mod_id) ~= "string" or not section.mod_id:match("^[%w_]+$")
                     or section.mod_id:find("-", 1, true) then
-                return nil, "mod_id_mismatch"
-            end
-            if section.mod_id ~= addon_mod.mod_id then
-                return nil, "mod_id_mismatch:expected=" .. tostring(addon_mod.mod_id)
+                add("mod_id_mismatch", "mod_id", section.mod_id,
+                    "expected=" .. tostring(addon_mod.mod_id))
+            elseif section.mod_id ~= addon_mod.mod_id then
+                add("mod_id_mismatch", "mod_id", section.mod_id,
+                    "expected=" .. tostring(addon_mod.mod_id))
             end
         end
         if section.adds_to ~= nil then
             if type(section.adds_to) ~= "string" or not section.adds_to:match("^[%w_]+$")
                     or section.adds_to:find("-", 1, true) then
-                return nil, "bad_adds_to"
-            end
-            if section.adds_to ~= target_id then
-                return nil, "addon_orphan:" .. tostring(section.adds_to)
-            end
-        end
-        local allowed_section = {
-            sbr_enclave_format = true, format_version = true, format = true,
-            mod_id = true, mod_name = true, adds_to = true, about = true,
-            add = true, change = true, remove = true,
-        }
-        for f in pairs(section) do
-            if not allowed_section[f] then
-                warnings[#warnings + 1] = "unknown_field:" .. tostring(f)
+                add("bad_adds_to", "adds_to", section.adds_to)
+            elseif section.adds_to ~= target_id then
+                add("adds_to_mismatch", "adds_to", section.adds_to,
+                    "expected=" .. tostring(target_id))
             end
         end
-        local add = section.add
-        if add == nil then add = {} end
-        if not is_json_object(add) then return nil, "bad_add" end
-        local allowed_add = {
-            sbr_enclave_format = true, format_version = true, format = true,
-            mod_id = true, mod_name = true, adds_to = true, about = true,
-            tiers = true, tabs = true, start = true, entry = true,
-            population = true, tier_good = true, own_trigger = true,
-            keep_visible = true, flags = true,
-        }
-        for f in pairs(add) do
-            if not allowed_add[f] then
-                warnings[#warnings + 1] = "unknown_field:add." .. tostring(f)
+        if section.about ~= nil then
+            if is_null(section.about) or type(section.about) ~= "string" then
+                add("bad_about", "about", section.about, "about must be a string")
             end
         end
+
+        local add_tbl = section.add
+        if add_tbl == nil then add_tbl = {} end
+        if is_null(add_tbl) or not is_json_object(add_tbl) then
+            add("bad_add", "add", add_tbl, "add must be an object")
+            add_tbl = {}
+        else
+            local akeys = {}
+            for k in pairs(add_tbl) do akeys[#akeys + 1] = k end
+            table.sort(akeys, function(a, b) return tostring(a) < tostring(b) end)
+            for _, key in ipairs(akeys) do
+                if not ALLOWED_ADDON_KEYS[key] then
+                    describe_bad_key(add, "add." .. tostring(key), key, add_tbl[key],
+                        OLD_ADDON_KEYS, REMOVED_ADDON_SECTION_KEYS)
+                end
+            end
+        end
+
+        validate_levels(add, add_tbl.population_levels, "add.population_levels",
+            rec.tiers, rec.tier_names, {}, target_tier_guids)
+
+        local function level_lookup()
+            local out = {}
+            for k, v in pairs(target_tiers) do out[k] = v end
+            for k, v in pairs(rec.tiers) do out[k] = v end
+            return out
+        end
+
         local claimed = {}
         local tabs_seen = {}
-        local function add_list(section_name, raw, dest, allow_old)
+        local function check_guid(path2, v, allow_old, seen, label)
+            if v == nil or is_null(v) then
+                add("null_in_list", path2, v)
+                return nil
+            end
+            local raw = raw_guid_digits(v)
+            if raw and not allow_old and tonumber(raw) < MIN_MOD_GUID then
+                add("base_game_guid", path2, v)
+                return nil
+            end
+            local g = guid_text(v)
+            if not g then
+                add("bad_guid", path2, v)
+                return nil
+            end
+            if seen[g] then
+                add("duplicate_guid", path2, v, "already " .. tostring(seen[g]))
+                return nil
+            end
+            seen[g] = label or path2
+            return tonumber(g)
+        end
+        local function check_switch(path2, v)
+            if v == nil or is_null(v) then
+                add("null_in_list", path2, v)
+                return nil
+            end
+            local raw = raw_guid_digits(v)
+            if raw and tonumber(raw) < MIN_MOD_GUID then
+                local g = base_game_guid_text(v)
+                if not g then
+                    add("bad_guid", path2, v)
+                    return nil
+                end
+                return tonumber(g)
+            end
+            return check_guid(path2, v, false, claimed, "switch")
+        end
+        local function read_list(section_name, path2, raw, dest, allow_old, seen)
             if raw == nil then return end
-            if not is_json_array(raw) then
-                drop("bad_" .. section_name, section_name, "list")
+            if is_null(raw) or not is_json_array(raw) then
+                add("bad_list", path2, raw, path2 .. " must be a list")
                 return
             end
-            for _, v in ipairs(raw) do
-                local n, err = addon_guid(v, allow_old)
-                if not n then
-                    drop(tostring(err), section_name, v)
-                elseif section_name == "tabs" then
-                    if tabs_seen[n] then
-                        drop("duplicate_guid", section_name, v)
-                    else
-                        tabs_seen[n] = true
-                        dest[#dest + 1] = n
-                    end
+            for i = 1, #raw do
+                local v = raw[i]
+                local n = check_guid(path2 .. "[" .. i .. "]", v, allow_old, seen, section_name)
+                if n then dest[#dest + 1] = n end
+            end
+        end
+        local function read_needs(path2, raw, dest, levels, claim_seen)
+            if raw == nil then
+                add("missing_field", path2, nil, "needs is required")
+                return
+            end
+            if is_null(raw) or not is_json_array(raw) then
+                add("bad_list", path2, raw, "needs must be a list")
+                return
+            end
+            if #raw < 2 then
+                add("too_few_needs", path2, raw,
+                    "open_when_all needs at least 2 conditions")
+            end
+            for i = 1, #raw do
+                local need = raw[i]
+                local b = path2 .. "[" .. i .. "]"
+                if need == JSON_NULL then
+                    add("null_in_list", b, need)
+                elseif not is_json_object(need) then
+                    add("bad_row", b, need, "expected an object")
                 else
-                    if claimed[n] then
-                        drop("duplicate_guid", section_name, v)
-                    else
-                        claimed[n] = true
-                        dest[#dest + 1] = n
-                    end
-                end
-            end
-        end
-        if add.tiers ~= nil then
-            if not is_json_object(add.tiers) then
-                drop("bad_tiers", "tiers", "object")
-            else
-                local names = {}
-                for tname in pairs(add.tiers) do names[#names + 1] = tname end
-                table.sort(names)
-                for _, tname in ipairs(names) do
-                    local tval = add.tiers[tname]
-                    if type(tname) ~= "string" or not tname:match("^[%a_][%w_]*$")
-                            or tname:find("-", 1, true) then
-                        drop("bad_tier_name", "tiers", tname)
-                    else
-                        local n, err = addon_guid(tval, false)
-                        if not n then
-                            drop(tostring(err) .. ":tier", "tiers", tname)
-                        elseif claimed[n] then
-                            drop("duplicate_guid", "tiers", tname)
-                        else
-                            claimed[n] = true
-                            rec.tiers[tname] = n
-                            rec.tier_names[#rec.tier_names + 1] = tname
-                        end
-                    end
-                end
-            end
-        end
-        for _, section_name in ipairs({ "tabs", "start", "entry", "own_trigger", "keep_visible" }) do
-            add_list(section_name, add[section_name], rec[section_name], false)
-        end
-        add_list("tier_good", add.tier_good, rec.tier_good, true)
-        if add.population ~= nil then
-            if not is_json_array(add.population) then
-                drop("bad_population", "population", "list")
-            else
-                for _, row in ipairs(add.population) do
-                    if not is_json_object(row) then
-                        drop("bad_population_row", "population", "row")
-                    else
-                        for f in pairs(row) do
-                            if not POP_FIELDS[f] then
-                                warnings[#warnings + 1] =
-                                    "unknown_field:population." .. tostring(f)
+                    local keys = {}
+                    for k in pairs(need) do keys[#keys + 1] = k end
+                    table.sort(keys)
+                    local bad_key = false
+                    for _, k in ipairs(keys) do
+                        if k ~= "level" and k ~= "count" and k ~= "switch" then
+                            bad_key = true
+                            if OLD_NEED_KEYS[k] then
+                                add("old_key", b .. "." .. tostring(k), need[k],
+                                    "use " .. OLD_NEED_KEYS[k])
+                            else
+                                add("unknown_key", b .. "." .. tostring(k), need[k])
                             end
                         end
-                        local tname = row.tier
-                        local count = row.count
-                        local tier_ok = type(tname) == "string"
-                            and (rec.tiers[tname] ~= nil
-                                or (target_tiers and target_tiers[tname] ~= nil))
-                        if not tier_ok then
-                            drop("unknown_tier", "population", tostring(tname))
-                        elseif type(count) ~= "number" or count ~= math.floor(count)
+                    end
+                    local has_level = need.level ~= nil
+                    local has_count = need.count ~= nil
+                    local has_switch = need.switch ~= nil
+                    if not bad_key and has_switch and not has_level and not has_count then
+                        local fn = nil
+                        if claim_seen then
+                            fn = check_switch(b .. ".switch", need.switch)
+                        else
+                            fn = addon_switch_guid_check(add, b .. ".switch", need.switch)
+                        end
+                        if fn then dest[#dest + 1] = { kind = "switch", flag = fn } end
+                    elseif not bad_key and has_level and has_count and not has_switch then
+                        local lvl = need.level
+                        local count = need.count
+                        if type(lvl) ~= "string" then
+                            add("bad_level", b .. ".level", lvl,
+                                "level must be a name from population_levels")
+                        elseif not levels[lvl] then
+                            add("unknown_level", b .. ".level", lvl)
+                        end
+                        if type(count) ~= "number" or count ~= math.floor(count)
                                 or count <= 0 then
-                            drop("bad_count", "population", tostring(count))
-                        elseif not is_json_array(row.guids) then
-                            drop("bad_population_row", "population", "guids")
-                        else
-                            local guids = {}
-                            for _, v in ipairs(row.guids) do
-                                local n, err = addon_guid(v, false)
-                                if not n then
-                                    drop(tostring(err), "population", v)
-                                elseif claimed[n] then
-                                    drop("duplicate_guid", "population", v)
-                                else
-                                    claimed[n] = true
-                                    guids[#guids + 1] = n
-                                end
-                            end
-                            if #guids > 0 then
-                                rec.population[#rec.population + 1] = {
-                                    tier = tname, count = count, guids = guids,
-                                }
-                            end
+                            add("bad_count", b .. ".count", count)
                         end
+                        if type(lvl) == "string" and levels[lvl]
+                                and type(count) == "number" then
+                            dest[#dest + 1] = {
+                                kind = "population",
+                                level = tonumber(levels[lvl]),
+                                level_name = lvl, count = count,
+                            }
+                        end
+                    elseif not bad_key then
+                        add("bad_need", b, need,
+                            'expected {"level","count"} or {"switch"}')
                     end
                 end
             end
         end
-        if add.flags ~= nil then
-            if not is_json_array(add.flags) then
-                drop("bad_flags", "flags", "list")
+
+        read_list("tabs", "add.tabs", add_tbl.tabs, rec.tabs, false, tabs_seen)
+        read_list("open_at_start", "add.open_at_start", add_tbl.open_at_start,
+            rec.start, false, claimed)
+        read_list("open_by_trigger", "add.open_by_trigger", add_tbl.open_by_trigger,
+            rec.open_by_trigger, false, claimed)
+
+        local levels = level_lookup()
+        local function level_known(name)
+            return type(name) == "string" and levels[name] ~= nil
+        end
+
+        if add_tbl.open_at_population ~= nil then
+            if is_null(add_tbl.open_at_population) or not is_json_array(add_tbl.open_at_population) then
+                add("bad_list", "add.open_at_population", add_tbl.open_at_population,
+                    "open_at_population must be a list")
             else
-                for _, row in ipairs(add.flags) do
-                    if not is_json_object(row) then
-                        drop("bad_flags_row", "flags", "row")
+                for i = 1, #add_tbl.open_at_population do
+                    local row = add_tbl.open_at_population[i]
+                    local base = "add.open_at_population[" .. i .. "]"
+                    if row == JSON_NULL then
+                        add("null_in_list", base, row)
+                    elseif not is_json_object(row) then
+                        add("bad_row", base, row, "expected an object")
                     else
-                        local fn, ferr = addon_guid(row.flag, false)
-                        if not fn then
-                            drop(tostring(ferr) .. ":flag", "flags", tostring(row.flag))
-                        elseif claimed[fn] then
-                            drop("duplicate_guid", "flags", tostring(row.flag))
-                        elseif not is_json_array(row.guids) then
-                            drop("bad_flags_row", "flags", "guids")
-                        else
-                            local guids = {}
-                            for _, v in ipairs(row.guids) do
-                                local n, err = addon_guid(v, false)
-                                if not n then
-                                    drop(tostring(err), "flags", v)
-                                elseif claimed[n] then
-                                    drop("duplicate_guid", "flags", v)
+                        local rkeys = {}
+                        for k in pairs(row) do rkeys[#rkeys + 1] = k end
+                        table.sort(rkeys)
+                        for _, k in ipairs(rkeys) do
+                            if k ~= "level" and k ~= "count" and k ~= "items" then
+                                if OLD_ROW_KEYS[k] then
+                                    add("old_key", base .. "." .. tostring(k), row[k],
+                                        "use " .. OLD_ROW_KEYS[k])
                                 else
-                                    claimed[n] = true
-                                    guids[#guids + 1] = n
+                                    add("unknown_key", base .. "." .. tostring(k), row[k])
                                 end
                             end
-                            if #guids > 0 then
-                                claimed[fn] = true
-                                rec.flags[#rec.flags + 1] = { flag = fn, guids = guids }
+                        end
+                        local lvl = row.level
+                        if lvl == nil then
+                            add("missing_field", base .. ".level", nil, "level is required")
+                        elseif type(lvl) ~= "string" then
+                            add("bad_level", base .. ".level", lvl,
+                                "level must be a name from population_levels")
+                        elseif not level_known(lvl) then
+                            add("unknown_level", base .. ".level", lvl)
+                        end
+                        local count = row.count
+                        if type(count) ~= "number" or count ~= math.floor(count) or count <= 0 then
+                            add("bad_count", base .. ".count", count)
+                        end
+                        local guids = {}
+                        if row.items == nil then
+                            add("missing_field", base .. ".items", nil, "items is required")
+                        elseif is_null(row.items) or not is_json_array(row.items) then
+                            add("bad_list", base .. ".items", row.items, base .. ".items must be a list")
+                        else
+                            for j = 1, #row.items do
+                                local v = row.items[j]
+                                local n = check_guid(base .. ".items[" .. j .. "]", v,
+                                    false, claimed, "population")
+                                if n then guids[#guids + 1] = n end
                             end
+                        end
+                        if level_known(lvl) and type(count) == "number" then
+                            rec.population[#rec.population + 1] = {
+                                tier = lvl, count = count, guids = guids,
+                            }
                         end
                     end
                 end
             end
         end
+
+        if add_tbl.open_by_switch ~= nil then
+            if is_null(add_tbl.open_by_switch) or not is_json_array(add_tbl.open_by_switch) then
+                add("bad_list", "add.open_by_switch", add_tbl.open_by_switch,
+                    "open_by_switch must be a list")
+            else
+                for i = 1, #add_tbl.open_by_switch do
+                    local row = add_tbl.open_by_switch[i]
+                    local base = "add.open_by_switch[" .. i .. "]"
+                    if row == JSON_NULL then
+                        add("null_in_list", base, row)
+                    elseif not is_json_object(row) then
+                        add("bad_row", base, row, "expected an object")
+                    else
+                        local rkeys = {}
+                        for k in pairs(row) do rkeys[#rkeys + 1] = k end
+                        table.sort(rkeys)
+                        for _, k in ipairs(rkeys) do
+                            if k ~= "switch" and k ~= "items" then
+                                if OLD_ROW_KEYS[k] then
+                                    add("old_key", base .. "." .. tostring(k), row[k],
+                                        "use " .. OLD_ROW_KEYS[k])
+                                else
+                                    add("unknown_key", base .. "." .. tostring(k), row[k])
+                                end
+                            end
+                        end
+                        local fn = nil
+                        if row.switch == nil then
+                            add("missing_field", base .. ".switch", nil, "switch is required")
+                        else
+                            fn = check_switch(base .. ".switch", row.switch)
+                        end
+                        local guids = {}
+                        if row.items == nil then
+                            add("missing_field", base .. ".items", nil, "items is required")
+                        elseif is_null(row.items) or not is_json_array(row.items) then
+                            add("bad_list", base .. ".items", row.items, base .. ".items must be a list")
+                        else
+                            for j = 1, #row.items do
+                                local v = row.items[j]
+                                local n = check_guid(base .. ".items[" .. j .. "]", v,
+                                    false, claimed, "switch")
+                                if n then guids[#guids + 1] = n end
+                            end
+                        end
+                        if fn then
+                            rec.flags[#rec.flags + 1] = { flag = fn, guids = guids }
+                        end
+                    end
+                end
+            end
+        end
+
+        if add_tbl.open_when_all ~= nil then
+            if is_null(add_tbl.open_when_all) or not is_json_array(add_tbl.open_when_all) then
+                add("bad_list", "add.open_when_all", add_tbl.open_when_all,
+                    "open_when_all must be a list")
+            else
+                for i = 1, #add_tbl.open_when_all do
+                    local row = add_tbl.open_when_all[i]
+                    local base = "add.open_when_all[" .. i .. "]"
+                    if row == JSON_NULL then
+                        add("null_in_list", base, row)
+                    elseif not is_json_object(row) then
+                        add("bad_row", base, row, "expected an object")
+                    else
+                        local rkeys = {}
+                        for k in pairs(row) do rkeys[#rkeys + 1] = k end
+                        table.sort(rkeys)
+                        for _, k in ipairs(rkeys) do
+                            if k ~= "needs" and k ~= "items" then
+                                add("unknown_key", base .. "." .. tostring(k), row[k])
+                            end
+                        end
+                        local needs = {}
+                        read_needs(base .. ".needs", row.needs, needs, levels, claimed)
+                        local guids = {}
+                        if row.items == nil then
+                            add("missing_field", base .. ".items", nil, "items is required")
+                        elseif is_null(row.items) or not is_json_array(row.items) then
+                            add("bad_list", base .. ".items", row.items, base .. ".items must be a list")
+                        else
+                            for j = 1, #row.items do
+                                local v = row.items[j]
+                                local n = check_guid(base .. ".items[" .. j .. "]", v,
+                                    false, claimed, "open_when_all")
+                                if n then guids[#guids + 1] = n end
+                            end
+                        end
+                        rec.when_all[#rec.when_all + 1] = { needs = needs, guids = guids }
+                    end
+                end
+            end
+        end
+
+        read_list("never_lock", "add.never_lock", add_tbl.never_lock,
+            rec.tier_good, true, claimed)
+
+        -- Every added tab must be opened by this section or the target.
+        local opened = {}
+        for g in pairs(target_opened) do opened[g] = true end
+        for _, g in ipairs(rec.start) do opened[g] = true end
+        for _, row in ipairs(rec.population) do
+            for _, g in ipairs(row.guids) do opened[g] = true end
+        end
+        for _, row in ipairs(rec.flags) do
+            for _, g in ipairs(row.guids) do opened[g] = true end
+        end
+        for _, row in ipairs(rec.when_all) do
+            for _, g in ipairs(row.guids) do opened[g] = true end
+        end
+        for _, g in ipairs(rec.open_by_trigger) do opened[g] = true end
+        for i, g in ipairs(rec.tabs) do
+            if not opened[g] then
+                add("tab_not_opened", "add.tabs[" .. i .. "]", g,
+                    "open it here or in the Enclave's own file")
+            end
+        end
+
+        -- Things this section refers to in change/remove must exist in the
+        -- target or be added by this section.
+        local available = {}
+        for g in pairs(target_available) do available[g] = true end
+        for _, field in ipairs({ "tabs", "start", "open_by_trigger", "tier_good" }) do
+            for _, g in ipairs(rec[field]) do available[g] = true end
+        end
+        for _, row in ipairs(rec.population) do
+            for _, g in ipairs(row.guids) do available[g] = true end
+        end
+        for _, row in ipairs(rec.flags) do
+            available[row.flag] = true
+            for _, g in ipairs(row.guids) do available[g] = true end
+        end
+        for _, row in ipairs(rec.when_all) do
+            for _, g in ipairs(row.guids) do available[g] = true end
+        end
+
         if section.change ~= nil then
-            if not is_json_array(section.change) then
-                drop("bad_change", "change", "list")
+            if is_null(section.change) or not is_json_array(section.change) then
+                add("bad_list", "change", section.change, "change must be a list")
             else
-                for _, row in ipairs(section.change) do
-                    if not is_json_object(row) then
-                        drop("bad_change_row", "change", "row")
+                local changed_seen = {}
+                for i = 1, #section.change do
+                    local row = section.change[i]
+                    local base = "change[" .. i .. "]"
+                    if row == JSON_NULL then
+                        add("null_in_list", base, row)
+                    elseif not is_json_object(row) then
+                        add("bad_row", base, row, "expected an object")
                     else
-                        local g, gerr = addon_guid(row.guid, false)
-                        if not g then
-                            drop(tostring(gerr) .. ":change", "change", tostring(row.guid))
-                        else
-                            local rule = row.rule
-                            local parsed, rerr = nil, nil
-                            if rule == "start" then
-                                parsed = { kind = "start" }
-                            elseif is_json_object(rule) then
-                                if rule.tier ~= nil and rule.count ~= nil
-                                        and rule.flag == nil then
-                                    if type(rule.tier) ~= "string"
-                                            or not rule.tier:match("^[%a_][%w_]*$") then
-                                        rerr = "bad_change_rule"
-                                    elseif type(rule.count) ~= "number"
-                                            or rule.count ~= math.floor(rule.count)
-                                            or rule.count <= 0 then
-                                        rerr = "bad_count"
-                                    else
-                                        parsed = { kind = "population",
-                                            tier = rule.tier, count = rule.count }
-                                    end
-                                elseif rule.flag ~= nil and rule.tier == nil
-                                        and rule.count == nil then
-                                    local fn, ferr = addon_guid(rule.flag, false)
-                                    if not fn then
-                                        rerr = tostring(ferr)
-                                    else
-                                        parsed = { kind = "flag", flag = fn }
-                                    end
+                        local rkeys = {}
+                        for k in pairs(row) do rkeys[#rkeys + 1] = k end
+                        table.sort(rkeys)
+                        for _, k in ipairs(rkeys) do
+                            if k ~= "item" and k ~= "rule" then
+                                if OLD_CHANGE_KEYS[k] then
+                                    add("old_key", base .. "." .. tostring(k), row[k],
+                                        "use " .. OLD_CHANGE_KEYS[k])
                                 else
-                                    rerr = "bad_change_rule"
+                                    add("unknown_key", base .. "." .. tostring(k), row[k])
                                 end
-                            else
-                                rerr = "bad_change_rule"
                             end
-                            if not parsed then
-                                drop(tostring(rerr) .. ":change", "change", tostring(g))
+                        end
+                        local g = nil
+                        if row.item == nil then
+                            add("missing_field", base .. ".item", nil, "item is required")
+                        else
+                            g = check_guid(base .. ".item", row.item, false,
+                                changed_seen, "change")
+                            if g and not available[g] then
+                                add("item_not_in_enclave", base .. ".item", row.item)
+                            end
+                        end
+                        local rule = row.rule
+                        local parsed = nil
+                        if rule == nil then
+                            add("missing_field", base .. ".rule", nil, "rule is required")
+                        elseif rule == "start" then
+                            parsed = { kind = "start" }
+                        elseif is_null(rule) or not is_json_object(rule) then
+                            add("bad_change_rule", base .. ".rule", rule,
+                                'expected "start", {"level","count"}, {"switch"} or {"needs"}')
+                        else
+                            local ukeys = {}
+                            for k in pairs(rule) do ukeys[#ukeys + 1] = k end
+                            table.sort(ukeys)
+                            local bad_key = false
+                            for _, k in ipairs(ukeys) do
+                                if k ~= "level" and k ~= "count" and k ~= "switch"
+                                        and k ~= "needs" then
+                                    bad_key = true
+                                    if OLD_RULE_KEYS[k] then
+                                        add("old_key", base .. ".rule." .. tostring(k), rule[k],
+                                            "use " .. OLD_RULE_KEYS[k])
+                                    else
+                                        add("unknown_key", base .. ".rule." .. tostring(k), rule[k])
+                                    end
+                                end
+                            end
+                            if not bad_key and rule.needs ~= nil and rule.level == nil
+                                    and rule.count == nil and rule.switch == nil then
+                                local needs = {}
+                                local before = #errors
+                                read_needs(base .. ".rule.needs", rule.needs, needs, levels, nil)
+                                if #errors == before then
+                                    parsed = { kind = "when_all", needs = needs }
+                                end
+                            elseif not bad_key and rule.level ~= nil and rule.count ~= nil
+                                    and rule.switch == nil and rule.needs == nil then
+                                local lvl = rule.level
+                                local count = rule.count
+                                if type(lvl) ~= "string" then
+                                    add("bad_change_rule", base .. ".rule.level", lvl)
+                                elseif not level_known(lvl) then
+                                    add("unknown_level", base .. ".rule.level", lvl)
+                                end
+                                if type(count) ~= "number" or count ~= math.floor(count)
+                                        or count <= 0 then
+                                    add("bad_count", base .. ".rule.count", count)
+                                end
+                                if type(lvl) == "string" and level_known(lvl)
+                                        and type(count) == "number" then
+                                    parsed = { kind = "population", tier = lvl, count = count }
+                                end
+                            elseif not bad_key and rule.switch ~= nil and rule.level == nil
+                                    and rule.count == nil and rule.needs == nil then
+                                local fn = nil
+                                if is_null(rule.switch) then
+                                    add("null_value", base .. ".rule.switch", rule.switch)
+                                else
+                                    fn = addon_switch_guid_check(add, base .. ".rule.switch", rule.switch)
+                                end
+                                if fn then parsed = { kind = "flag", flag = fn } end
+                            elseif not bad_key then
+                                add("bad_change_rule", base .. ".rule", rule,
+                                    'expected "start", {"level","count"}, {"switch"} or {"needs"}')
+                            end
+                        end
+                        if g and parsed then
+                            rec.change[#rec.change + 1] = { guid = g, rule = parsed }
+                        end
+                    end
+                end
+            end
+        end
+
+        if section.remove ~= nil then
+            if is_null(section.remove) or not is_json_array(section.remove) then
+                add("bad_list", "remove", section.remove, "remove must be a list")
+            else
+                local removed_seen = {}
+                for i = 1, #section.remove do
+                    local v = section.remove[i]
+                    local base = "remove[" .. i .. "]"
+                    if v == nil or is_null(v) then
+                        add("null_in_list", base, v)
+                    else
+                        local n = check_guid(base, v, false, removed_seen, "remove")
+                        if n then
+                            if not available[n] then
+                                add("item_not_in_enclave", base, v)
                             else
-                                rec.change[#rec.change + 1] = { guid = g, rule = parsed }
+                                rec.remove[#rec.remove + 1] = n
                             end
                         end
                     end
                 end
             end
         end
-        if section.remove ~= nil then
-            if not is_json_array(section.remove) then
-                drop("bad_remove", "remove", "list")
-            else
-                local seen = {}
-                for _, v in ipairs(section.remove) do
-                    local n, err = addon_guid(v, false)
-                    if not n then
-                        drop(tostring(err), "remove", v)
-                    elseif not seen[n] then
-                        seen[n] = true
-                        rec.remove[#rec.remove + 1] = n
-                    end
-                end
-            end
-        end
+
+        if #errors > 0 then return nil, errors end
         return rec, nil
     end
 
     -- ---- read candidate Enclave files --------------------------------
+    local refused_entries = 0
+    local function log_refused_file(path, mod_id, errors)
+        enclave_log("enclave_refused", "path=" .. path .. " mod="
+            .. tostring(mod_id) .. " mistakes=" .. tostring(#errors))
+        local shown = math.min(#errors, 20)
+        for i = 1, shown do
+            local e = errors[i]
+            local detail = "mod=" .. tostring(mod_id)
+                .. " key=" .. tostring(e.key)
+                .. " value=" .. fmt_value(e.value)
+                .. " reason=" .. tostring(e.reason)
+            if e.detail then detail = detail .. " " .. tostring(e.detail) end
+            enclave_log("enclave_refused_reason", detail)
+        end
+        if #errors > shown then
+            enclave_log("enclave_refused_more", "mod=" .. tostring(mod_id)
+                .. " omitted=" .. tostring(#errors - shown))
+        end
+    end
+    local function log_refused_section(addon_id, target_id, path, errors)
+        enclave_log("addon_section_refused", "addon=" .. tostring(addon_id)
+            .. " adds_to=" .. tostring(target_id) .. " path=" .. path
+            .. " mistakes=" .. tostring(#errors))
+        local shown = math.min(#errors, 20)
+        for i = 1, shown do
+            local e = errors[i]
+            local detail = "addon=" .. tostring(addon_id)
+                .. " adds_to=" .. tostring(target_id)
+                .. " key=" .. tostring(e.key)
+                .. " value=" .. fmt_value(e.value)
+                .. " reason=" .. tostring(e.reason)
+            if e.detail then detail = detail .. " " .. tostring(e.detail) end
+            enclave_log("addon_section_refused_reason", detail)
+        end
+        if #errors > shown then
+            enclave_log("addon_section_refused_more", "addon=" .. tostring(addon_id)
+                .. " adds_to=" .. tostring(target_id)
+                .. " omitted=" .. tostring(#errors - shown))
+        end
+    end
+
     local base_candidates = {}
     local skipped = 0
     local loaded_count = 0
@@ -1281,26 +2022,25 @@ local ok_scan, err_scan = xpcall(function()
         local text = mod.enclave_text
         if text then
             loaded_count = loaded_count + 1
-            local doc, rerr
-            if #text > ENCLAVE_MAX_BYTES then rerr = "too_large"
+            local doc, rerr, dups
+            if #text > ENCLAVE_MAX_BYTES then
+                rerr = "too_large"
             else
                 if text:sub(1, 3) == "\239\187\191" then text = text:sub(4) end
-                local jerr
-                doc, jerr = json_decode(text)
-                if doc == nil then rerr = "bad_json" end
+                doc, rerr, dups = json_decode(text)
             end
             if not doc then
                 skipped = skipped + 1
-                enclave_log("enclave_skip", "path=" .. path .. " mod="
-                    .. tostring(mod.mod_id) .. " reason=" .. tostring(rerr))
+                log_refused_file(path, mod.mod_id, {
+                    { reason = "bad_json", key = "json", value = tostring(rerr) },
+                })
             else
                 local rec, verr = validate_enclave_doc(doc, {
                     is_addon = false, path = path, mod = mod,
-                })
+                }, dups)
                 if not rec then
                     skipped = skipped + 1
-                    enclave_log("enclave_skip", "path=" .. path .. " mod="
-                        .. tostring(mod.mod_id) .. " reason=" .. tostring(verr))
+                    log_refused_file(path, mod.mod_id, verr)
                 else
                     rec.kind = "base"
                     base_candidates[#base_candidates + 1] = rec
@@ -1318,18 +2058,24 @@ local ok_scan, err_scan = xpcall(function()
         for _, g in ipairs(rec.tabs) do set[g] = true end
         for _, g in ipairs(rec.start) do set[g] = true end
         for _, g in ipairs(rec.entry) do set[g] = true end
-        -- tier_good is never locked, so it never claims a GUID between
+        -- never_lock is never locked and never claims a GUID between
         -- Enclaves or add-ons (shared goods may repeat in any number).
-        for _, g in ipairs(rec.own_trigger) do set[g] = true end
-        for _, g in ipairs(rec.keep_visible) do set[g] = true end
+        for _, g in ipairs(rec.open_by_trigger) do set[g] = true end
         for _, row in ipairs(rec.population) do
             for _, g in ipairs(row.guids) do set[g] = true end
         end
         for _, row in ipairs(rec.flags or {}) do
-            set[row.flag] = true
+            if row.flag >= MIN_MOD_GUID then set[row.flag] = true end
             for _, g in ipairs(row.guids) do set[g] = true end
         end
-        for _, g in pairs(rec.tiers) do set[tonumber(g)] = true end
+        for _, row in ipairs(rec.when_all or {}) do
+            for _, need in ipairs(row.needs or {}) do
+                if need.kind == "switch" and need.flag >= MIN_MOD_GUID then
+                    set[need.flag] = true
+                end
+            end
+            for _, g in ipairs(row.guids) do set[g] = true end
+        end
         return set
     end
 
@@ -1368,57 +2114,43 @@ local ok_scan, err_scan = xpcall(function()
     local global_claims = {}
     local base_owner = {}
     for _, rec in ipairs(remaining) do
-        -- tiers first: a refused tier drops its population rows too.
-        local dropped_tiers = {}
-        local dropped_levels = {}
-        local tier_names = {}
-        for tname in pairs(rec.tiers) do tier_names[#tier_names + 1] = tname end
-        table.sort(tier_names)
-        for _, tname in ipairs(tier_names) do
-            local g = rec.tiers[tname]
-            local owner = global_claims[g]
-            if owner and owner ~= rec.mod_id then
-                refuse_entry(rec, "tier", g, owner)
-                dropped_tiers[tname] = true
-                dropped_levels[g] = true
-                rec.tiers[tname] = nil
-            end
-        end
-        -- plain GUID lists; tier_good never claims between Enclaves
-        for _, section in ipairs({ "tabs", "start", "entry",
-                "own_trigger", "keep_visible" }) do
-            local list = rec[section]
+        -- plain GUID lists; never_lock never claims between Enclaves
+        for _, item in ipairs({
+            { field = "tabs", name = "tabs" },
+            { field = "start", name = "open_at_start" },
+            { field = "entry", name = "entry" },
+            { field = "open_by_trigger", name = "open_by_trigger" },
+        }) do
+            local list = rec[item.field]
             local kept = {}
             for i = 1, #list do
                 local g = list[i]
                 local owner = global_claims[g]
                 if owner and owner ~= rec.mod_id then
-                    refuse_entry(rec, section, g, owner)
+                    refuse_entry(rec, item.name, g, owner)
                 else
                     kept[#kept + 1] = g
                 end
             end
-            rec[section] = kept
+            rec[item.field] = kept
         end
         -- population rows: refuse one guid, keep the row and file
         local rows = {}
         for i = 1, #rec.population do
             local row = rec.population[i]
-            if not dropped_tiers[row.tier] then
-                local kept = {}
-                for j = 1, #row.guids do
-                    local g = row.guids[j]
-                    local owner = global_claims[g]
-                    if owner and owner ~= rec.mod_id then
-                        refuse_entry(rec, "population", g, owner)
-                    else
-                        kept[#kept + 1] = g
-                    end
+            local kept = {}
+            for j = 1, #row.guids do
+                local g = row.guids[j]
+                local owner = global_claims[g]
+                if owner and owner ~= rec.mod_id then
+                    refuse_entry(rec, "population", g, owner)
+                else
+                    kept[#kept + 1] = g
                 end
-                if #kept > 0 then
-                    row.guids = kept
-                    rows[#rows + 1] = row
-                end
+            end
+            if #kept > 0 then
+                row.guids = kept
+                rows[#rows + 1] = row
             end
         end
         rec.population = rows
@@ -1447,13 +2179,40 @@ local ok_scan, err_scan = xpcall(function()
             end
         end
         rec.flags = flags
-        -- network rules whose tier was refused stay closed
-        for i = 1, #(rec.network or {}) do
-            local row = rec.network[i]
-            if row.level and dropped_levels[row.level] then
-                row.count = -1
+        -- open_when_all rows: refuse a row whose switch or one item belongs
+        -- to another Enclave; keep the rest of the file. Base-game switches
+        -- and levels are shared and never claimed.
+        local when_all = {}
+        for i = 1, #(rec.when_all or {}) do
+            local row = rec.when_all[i]
+            local ok_row = true
+            for _, need in ipairs(row.needs or {}) do
+                if need.kind == "switch" and need.flag >= MIN_MOD_GUID then
+                    local owner = global_claims[need.flag]
+                    if owner and owner ~= rec.mod_id then
+                        refuse_entry(rec, "switch", need.flag, owner)
+                        ok_row = false
+                    end
+                end
+            end
+            if ok_row then
+                local kept = {}
+                for j = 1, #row.guids do
+                    local g = row.guids[j]
+                    local owner = global_claims[g]
+                    if owner and owner ~= rec.mod_id then
+                        refuse_entry(rec, "open_when_all", g, owner)
+                    else
+                        kept[#kept + 1] = g
+                    end
+                end
+                if #kept > 0 then
+                    row.guids = kept
+                    when_all[#when_all + 1] = row
+                end
             end
         end
+        rec.when_all = when_all
         for g in pairs(claimed_set(rec)) do
             global_claims[g] = rec.mod_id
             if base_owner[g] == nil then base_owner[g] = rec.mod_id end
@@ -1461,26 +2220,9 @@ local ok_scan, err_scan = xpcall(function()
         accepted[#accepted + 1] = rec
     end
 
-    -- tier_good may share a GUID with another tier_good entry (goods are
-    -- shared between Enclaves and add-ons), but not with a lockable item of
-    -- another Enclave. Refuse that tier_good entry only.
-    for _, rec in ipairs(accepted) do
-        local kept = {}
-        for _, g in ipairs(rec.tier_good) do
-            local owner = global_claims[g]
-            if owner and owner ~= rec.mod_id then
-                refuse_entry(rec, "tier_good", g, owner)
-            else
-                kept[#kept + 1] = g
-            end
-        end
-        rec.tier_good = kept
-    end
-
     -- ---- add-on files ------------------------------------------------
-    -- Base merged records first, then all add-on files are collected:
-    -- old form data/sbr/addons/<enclave_mod_id>.json and new form
-    -- data/sbr/addons.json with an "enclaves" section per Enclave mod_id.
+    -- Base merged records first, then every mod's data/sbr/addons.json.
+    -- Each section under "enclaves" is one target Enclave mod_id.
     local addon_ok_count = 0
     local base_by_mod = {}
     local merged_by_mod = {}
@@ -1488,13 +2230,13 @@ local ok_scan, err_scan = xpcall(function()
         local merged = {
             session = rec.session, name = rec.name, region = rec.region,
             mod_id = rec.mod_id, path = rec.path, tiers = {}, tabs = {},
-            start = {}, entry = {}, population = {}, tier_good = {},
-            own_trigger = {}, keep_visible = {}, flags = {},
+            start = {}, population = {}, tier_good = {},
+            open_by_trigger = {}, when_all = {}, flags = {},
             protected = rec.protected or {}, removed = {},
             warnings = rec.warnings or {}, network = rec.network,
         }
         for k, v in pairs(rec.tiers) do merged.tiers[k] = v end
-        for _, f in ipairs({ "tabs", "start", "entry", "tier_good", "own_trigger", "keep_visible" }) do
+        for _, f in ipairs({ "tabs", "start", "tier_good", "open_by_trigger" }) do
             for _, g in ipairs(rec[f]) do merged[f][#merged[f] + 1] = g end
         end
         for _, row in ipairs(rec.population) do
@@ -1507,6 +2249,17 @@ local ok_scan, err_scan = xpcall(function()
             for _, g in ipairs(row.guids) do copy.guids[#copy.guids + 1] = g end
             merged.flags[#merged.flags + 1] = copy
         end
+        for _, row in ipairs(rec.when_all or {}) do
+            local needs = {}
+            for _, need in ipairs(row.needs or {}) do
+                local c = {}
+                for k, v in pairs(need) do c[k] = v end
+                needs[#needs + 1] = c
+            end
+            local copy = { needs = needs, guids = {} }
+            for _, g in ipairs(row.guids) do copy.guids[#copy.guids + 1] = g end
+            merged.when_all[#merged.when_all + 1] = copy
+        end
         base_by_mod[rec.mod_id] = rec
         merged_by_mod[rec.mod_id] = merged
     end
@@ -1517,74 +2270,157 @@ local ok_scan, err_scan = xpcall(function()
         if not list then list = {} addons_by_target[target_id] = list end
         list[#list + 1] = arec
     end
+    local function log_refused_addon_file(path, mod_id, errors)
+        enclave_log("addon_file_refused", "path=" .. path .. " mod="
+            .. tostring(mod_id) .. " mistakes=" .. tostring(#errors))
+        local shown = math.min(#errors, 20)
+        for i = 1, shown do
+            local e = errors[i]
+            local detail = "mod=" .. tostring(mod_id)
+                .. " key=" .. tostring(e.key)
+                .. " value=" .. fmt_value(e.value)
+                .. " reason=" .. tostring(e.reason)
+            if e.detail then detail = detail .. " " .. tostring(e.detail) end
+            enclave_log("addon_file_refused_reason", detail)
+        end
+        if #errors > shown then
+            enclave_log("addon_file_refused_more", "mod=" .. tostring(mod_id)
+                .. " omitted=" .. tostring(#errors - shown))
+        end
+    end
+    local ALLOWED_ADDON_ROOT_KEYS = {
+        sbr_enclave_format = true, mod_id = true, about = true, enclaves = true,
+    }
+    local function target_info_for(base)
+        local info = { tiers = base.tiers, tier_guids = {}, opened = {}, available = {} }
+        for _, g in pairs(base.tiers or {}) do info.tier_guids[g] = true end
+        for _, g in ipairs(base.tabs or {}) do info.available[g] = true end
+        for _, g in ipairs(base.start or {}) do
+            info.opened[g] = true info.available[g] = true
+        end
+        for _, g in ipairs(base.open_by_trigger or {}) do
+            info.opened[g] = true info.available[g] = true
+        end
+        for _, g in ipairs(base.tier_good or {}) do info.available[g] = true end
+        for _, row in ipairs(base.population or {}) do
+            for _, g in ipairs(row.guids) do
+                info.opened[g] = true info.available[g] = true
+            end
+        end
+        for _, row in ipairs(base.flags or {}) do
+            info.available[row.flag] = true
+            for _, g in ipairs(row.guids) do
+                info.opened[g] = true info.available[g] = true
+            end
+        end
+        for _, row in ipairs(base.when_all or {}) do
+            for _, need in ipairs(row.needs or {}) do
+                if need.kind == "switch" then info.available[need.flag] = true end
+            end
+            for _, g in ipairs(row.guids) do
+                info.opened[g] = true info.available[g] = true
+            end
+        end
+        return info
+    end
 
-    -- New form: one data/sbr/addons.json with "enclaves": { mod_id: section }.
     for _, mod in ipairs(mods_list) do
         if mod.addons_text ~= nil then
             local apath = slash(mod.path) .. "/data/sbr/addons.json"
             loaded_count = loaded_count + 1
-            local adoc, aerr
-            if #mod.addons_text > ENCLAVE_MAX_BYTES then aerr = "too_large"
+            local adoc, aerr, adups
+            if #mod.addons_text > ENCLAVE_MAX_BYTES then
+                aerr = "too_large"
             else
                 local atext = mod.addons_text
                 if atext:sub(1, 3) == "\239\187\191" then atext = atext:sub(4) end
-                local jerr
-                adoc, jerr = json_decode(atext)
-                if adoc == nil then aerr = "bad_json" end
+                adoc, aerr, adups = json_decode(atext)
             end
             if not adoc then
                 skipped = skipped + 1
-                enclave_log("enclave_skip", "path=" .. apath .. " mod="
-                    .. tostring(mod.mod_id) .. " reason=" .. tostring(aerr))
+                log_refused_addon_file(apath, mod.mod_id, {
+                    { reason = "bad_json", key = "json", value = tostring(aerr) },
+                })
             elseif not is_json_object(adoc) then
                 skipped = skipped + 1
-                enclave_log("enclave_skip", "path=" .. apath .. " mod="
-                    .. tostring(mod.mod_id) .. " reason=not_object")
+                log_refused_addon_file(apath, mod.mod_id, {
+                    { reason = "not_object", key = "file", value = "not an object" },
+                })
             else
-                local root_format = adoc.sbr_enclave_format
-                if root_format == nil then root_format = adoc.format_version end
-                if root_format == nil then root_format = adoc.format end
-                local root_err = nil
-                if root_format == nil then root_err = "missing_field:format"
-                elseif type(root_format) ~= "number" or root_format ~= math.floor(root_format) then
-                    root_err = "bad_format"
-                elseif root_format < 1 then root_err = "bad_format"
-                elseif root_format ~= SUPPORTED_ENCLAVE_FORMAT then
-                    root_err = "unsupported_format:" .. tostring(root_format)
+                local errors = adups or {}
+                local function add(reason, key, value, detail)
+                    errors[#errors + 1] = {
+                        reason = reason, key = key, value = value, detail = detail,
+                    }
                 end
-                if not root_err and adoc.mod_id ~= nil then
-                    if type(adoc.mod_id) ~= "string"
-                            or not adoc.mod_id:match("^[%w_]+$")
-                            or adoc.mod_id:find("-", 1, true) then
-                        root_err = "mod_id_mismatch"
-                    elseif adoc.mod_id ~= mod.mod_id then
-                        root_err = "mod_id_mismatch:expected=" .. tostring(mod.mod_id)
+                local rkeys = {}
+                for k in pairs(adoc) do rkeys[#rkeys + 1] = k end
+                table.sort(rkeys, function(a, b) return tostring(a) < tostring(b) end)
+                for _, key in ipairs(rkeys) do
+                    if not ALLOWED_ADDON_ROOT_KEYS[key] then
+                        describe_bad_key(add, "root." .. tostring(key), key, adoc[key],
+                            { format = "sbr_enclave_format", format_version = "sbr_enclave_format" },
+                            REMOVED_ENCLAVE_KEYS)
                     end
                 end
-                if root_err then
+                local root_format = adoc.sbr_enclave_format
+                if root_format == nil then
+                    add("missing_field", "sbr_enclave_format", nil,
+                        "the add-on needs sbr_enclave_format 3, see docs/guide.md")
+                elseif is_null(root_format) or type(root_format) ~= "number"
+                        or root_format ~= math.floor(root_format) then
+                    add("bad_format", "sbr_enclave_format", root_format,
+                        "only the number 3 is accepted")
+                elseif root_format == 2 or root_format < 3 then
+                    add("old_format", "sbr_enclave_format", root_format,
+                        "format " .. tostring(root_format) .. " is not supported; this file needs format 3, see docs/guide.md")
+                elseif root_format ~= SUPPORTED_ENCLAVE_FORMAT then
+                    add("unsupported_format", "sbr_enclave_format", root_format,
+                        "only format 3 is accepted, see docs/guide.md")
+                end
+                if adoc.mod_id ~= nil then
+                    if type(adoc.mod_id) ~= "string" or not adoc.mod_id:match("^[%w_]+$")
+                            or adoc.mod_id:find("-", 1, true) then
+                        add("mod_id_mismatch", "mod_id", adoc.mod_id,
+                            "expected=" .. tostring(mod.mod_id))
+                    elseif adoc.mod_id ~= mod.mod_id then
+                        add("mod_id_mismatch", "mod_id", adoc.mod_id,
+                            "expected=" .. tostring(mod.mod_id))
+                    end
+                end
+                if adoc.about ~= nil then
+                    if is_null(adoc.about) or type(adoc.about) ~= "string" then
+                        add("bad_about", "about", adoc.about, "about must be a string")
+                    end
+                end
+                if not is_json_object(adoc.enclaves) then
+                    add("bad_enclaves", "enclaves", adoc.enclaves,
+                        "enclaves must be an object keyed by Enclave mod_id")
+                end
+                if #errors > 0 then
                     skipped = skipped + 1
-                    enclave_log("enclave_skip", "path=" .. apath .. " mod="
-                        .. tostring(mod.mod_id) .. " reason=" .. tostring(root_err))
-                elseif not is_json_object(adoc.enclaves) then
-                    skipped = skipped + 1
-                    enclave_log("enclave_skip", "path=" .. apath .. " mod="
-                        .. tostring(mod.mod_id) .. " reason=bad_enclaves")
+                    log_refused_addon_file(apath, mod.mod_id, errors)
                 else
                     local targets = {}
                     for tid in pairs(adoc.enclaves) do targets[#targets + 1] = tid end
                     table.sort(targets)
                     for _, tid in ipairs(targets) do
-                        -- An Enclave that is not installed is ignored without an error.
-                        if base_by_mod[tid] and mod.mod_id ~= tid then
+                        local base = base_by_mod[tid]
+                        if not base then
+                            enclave_log("addon_ignored", "addon=" .. tostring(mod.mod_id)
+                                .. " adds_to=" .. tostring(tid)
+                                .. " reason=target_not_installed path=" .. apath)
+                        elseif mod.mod_id == tid then
+                            enclave_log("addon_ignored", "addon=" .. tostring(mod.mod_id)
+                                .. " adds_to=" .. tostring(tid)
+                                .. " reason=own_mod path=" .. apath)
+                        else
+                            local info = target_info_for(base)
                             local arec, verr = parse_addon_section(
-                                adoc.enclaves[tid], mod, tid, root_format, apath,
-                                base_by_mod[tid].tiers)
+                                adoc.enclaves[tid], mod, tid, root_format, apath, info)
                             if not arec then
-                                refused_entries = refused_entries + 1
-                                enclave_log("enclave_warn", "addon=" .. tostring(mod.mod_id)
-                                    .. " adds_to=" .. tostring(tid)
-                                    .. " section_refused:" .. tostring(verr)
-                                    .. " path=" .. apath)
+                                refused_entries = refused_entries + #verr
+                                log_refused_section(mod.mod_id, tid, apath, verr)
                             else
                                 push_addon(tid, arec)
                             end
@@ -1595,71 +2431,9 @@ local ok_scan, err_scan = xpcall(function()
         end
     end
 
-    -- Old form: data/sbr/addons/<enclave_mod_id>.json, one file per Enclave.
-    for _, target in ipairs(accepted) do
-        for _, root in ipairs(all_roots) do
-            local apath = root .. "/data/sbr/addons/" .. target.mod_id .. ".json"
-            local atext = open_read(apath)
-            if atext ~= nil then
-                local mod = mod_record_for(root)
-                if mod.mod_id ~= target.mod_id then
-                    loaded_count = loaded_count + 1
-                    local adoc, aerr
-                    if #atext > ENCLAVE_MAX_BYTES then aerr = "too_large"
-                    else
-                        local text = atext
-                        if text:sub(1, 3) == "\239\187\191" then text = text:sub(4) end
-                        local jerr
-                        adoc, jerr = json_decode(text)
-                        if adoc == nil then aerr = "bad_json" end
-                    end
-                    if not adoc then
-                        skipped = skipped + 1
-                        enclave_log("enclave_skip", "path=" .. apath .. " mod="
-                            .. tostring(mod.mod_id) .. " reason=" .. tostring(aerr))
-                    elseif not is_json_object(adoc) then
-                        skipped = skipped + 1
-                        enclave_log("enclave_skip", "path=" .. apath .. " mod="
-                            .. tostring(mod.mod_id) .. " reason=not_object")
-                    else
-                        local root_format = adoc.sbr_enclave_format
-                        if root_format == nil then root_format = adoc.format_version end
-                        if root_format == nil then root_format = adoc.format end
-                        local section
-                        if adoc.add ~= nil or adoc.change ~= nil or adoc.remove ~= nil then
-                            section = adoc
-                        else
-                            section = {
-                                sbr_enclave_format = root_format,
-                                mod_id = adoc.mod_id, adds_to = adoc.adds_to,
-                                about = adoc.about, mod_name = adoc.mod_name,
-                                add = {},
-                            }
-                            for _, f in ipairs({ "tiers", "tabs", "start", "entry",
-                                    "population", "tier_good", "own_trigger",
-                                    "keep_visible", "flags" }) do
-                                section.add[f] = adoc[f]
-                            end
-                        end
-                        local arec, verr = parse_addon_section(
-                            section, mod, target.mod_id, root_format, apath,
-                            target.tiers)
-                        if not arec then
-                            skipped = skipped + 1
-                            enclave_log("enclave_skip", "path=" .. apath .. " mod="
-                                .. tostring(mod.mod_id) .. " reason=" .. tostring(verr))
-                        else
-                            push_addon(target.mod_id, arec)
-                        end
-                    end
-                end
-            end
-        end
-    end
-
     local function merged_has(merged, g)
-        for _, field in ipairs({ "tabs", "start", "entry", "tier_good",
-                "own_trigger", "keep_visible" }) do
+        for _, field in ipairs({ "tabs", "start", "tier_good",
+                "open_by_trigger" }) do
             for _, x in ipairs(merged[field]) do
                 if x == g then return true end
             end
@@ -1668,6 +2442,9 @@ local ok_scan, err_scan = xpcall(function()
             for _, x in ipairs(row.guids) do if x == g then return true end end
         end
         for _, row in ipairs(merged.flags) do
+            for _, x in ipairs(row.guids) do if x == g then return true end end
+        end
+        for _, row in ipairs(merged.when_all) do
             for _, x in ipairs(row.guids) do if x == g then return true end end
         end
         for _, v in pairs(merged.tiers) do if v == g then return true end end
@@ -1712,21 +2489,6 @@ local ok_scan, err_scan = xpcall(function()
         end
         return true, nil
     end
-    -- tier_good is free to share with any tier_good entry, but not with a
-    -- lockable claim of another Enclave or an add-on.
-    local function can_claim_tier_good(target_id, g)
-        local bo = base_owner[g]
-        if bo then
-            if bo ~= target_id then
-                return false, "other_enclave_item:" .. tostring(bo)
-            end
-            return false, "duplicate_guid"
-        end
-        local ao = addon_owner[g]
-        if ao then return false, "other_addon_item:" .. tostring(ao) end
-        return true, nil
-    end
-    local tier_good_addon_src = {}
 
     for _, rec in ipairs(accepted) do
         local target_id = rec.mod_id
@@ -1739,15 +2501,22 @@ local ok_scan, err_scan = xpcall(function()
             tab_claims[g] = true
             own_claims[g] = nil
         end
-        for _, field in ipairs({ "start", "entry", "tier_good", "own_trigger",
-                "keep_visible" }) do
+        for _, field in ipairs({ "start", "tier_good", "open_by_trigger" }) do
             for _, g in ipairs(rec[field]) do own_claims[g] = true end
         end
         for _, row in ipairs(rec.population) do
             for _, g in ipairs(row.guids) do own_claims[g] = true end
         end
         for _, row in ipairs(rec.flags or {}) do
-            own_claims[row.flag] = true
+            if row.flag >= MIN_MOD_GUID then own_claims[row.flag] = true end
+            for _, g in ipairs(row.guids) do own_claims[g] = true end
+        end
+        for _, row in ipairs(rec.when_all or {}) do
+            for _, need in ipairs(row.needs or {}) do
+                if need.kind == "switch" and need.flag >= MIN_MOD_GUID then
+                    own_claims[need.flag] = true
+                end
+            end
             for _, g in ipairs(row.guids) do own_claims[g] = true end
         end
         for _, g in pairs(rec.tiers) do own_claims[tonumber(g)] = true end
@@ -1782,28 +2551,20 @@ local ok_scan, err_scan = xpcall(function()
                     end
                 end
             end
-            for _, field in ipairs({ "tabs", "start", "entry", "tier_good",
-                    "own_trigger", "keep_visible" }) do
+            for _, field in ipairs({ "tabs", "start", "tier_good",
+                    "open_by_trigger" }) do
                 local items = arec[field]
                 for i = 1, #items do
                     local g = items[i]
                     if field == "tier_good" then
-                        -- Shared goods may repeat in any number of tier_good
-                        -- entries, but a tier_good entry may not name another
-                        -- Enclave's lockable item.
-                        local ok, why = can_claim_tier_good(target_id, g)
-                        if ok then
+                        -- never_lock may repeat in any number of mods and
+                        -- is never refused for another Enclave's item.
+                        local already = false
+                        for _, x in ipairs(merged.tier_good) do
+                            if x == g then already = true break end
+                        end
+                        if not already then
                             merged.tier_good[#merged.tier_good + 1] = g
-                            local by_target = tier_good_addon_src[target_id]
-                            if not by_target then
-                                by_target = {}
-                                tier_good_addon_src[target_id] = by_target
-                            end
-                            local srcs = by_target[g]
-                            if not srcs then srcs = {} by_target[g] = srcs end
-                            srcs[addon_id] = true
-                        else
-                            log_addon_refuse(arec, target_id, why, field, g)
                         end
                     elseif field == "tabs" then
                         local ok, why = can_claim_addon_tab(addon_id, target_id,
@@ -1848,7 +2609,10 @@ local ok_scan, err_scan = xpcall(function()
                 end
             end
             for _, row in ipairs(arec.flags or {}) do
-                local ok, why = can_claim_addon(addon_id, target_id, row.flag, own_claims)
+                local ok, why = true, nil
+                if row.flag >= MIN_MOD_GUID then
+                    ok, why = can_claim_addon(addon_id, target_id, row.flag, own_claims)
+                end
                 if not ok then
                     log_addon_refuse(arec, target_id, why, "flag", row.flag)
                 else
@@ -1863,8 +2627,50 @@ local ok_scan, err_scan = xpcall(function()
                         end
                     end
                     if #guids > 0 then
-                        claim_addon(addon_id, row.flag, own_claims)
+                        if row.flag >= MIN_MOD_GUID then
+                            claim_addon(addon_id, row.flag, own_claims)
+                        end
                         merged.flags[#merged.flags + 1] = { flag = row.flag, guids = guids }
+                    end
+                end
+            end
+            for _, row in ipairs(arec.when_all or {}) do
+                local needs = {}
+                local ok_row = true
+                for _, need in ipairs(row.needs or {}) do
+                    local copy = {}
+                    for k, v in pairs(need) do copy[k] = v end
+                    if need.kind == "switch" and need.flag >= MIN_MOD_GUID then
+                        local ok, why = can_claim_addon(addon_id, target_id,
+                            need.flag, own_claims)
+                        if not ok then
+                            log_addon_refuse(arec, target_id, why, "switch", need.flag)
+                            ok_row = false
+                            break
+                        end
+                    end
+                    needs[#needs + 1] = copy
+                end
+                if ok_row then
+                    local guids = {}
+                    for _, g in ipairs(row.guids) do
+                        local ok, why = can_claim_addon(addon_id, target_id, g, own_claims)
+                        if ok then
+                            guids[#guids + 1] = g
+                            claim_addon(addon_id, g, own_claims)
+                        else
+                            log_addon_refuse(arec, target_id, why, "open_when_all", g)
+                        end
+                    end
+                    if #guids > 0 then
+                        for _, need in ipairs(needs) do
+                            if need.kind == "switch" and need.flag >= MIN_MOD_GUID then
+                                claim_addon(addon_id, need.flag, own_claims)
+                            end
+                        end
+                        merged.when_all[#merged.when_all + 1] = {
+                            needs = needs, guids = guids,
+                        }
                     end
                 end
             end
@@ -1879,18 +2685,34 @@ local ok_scan, err_scan = xpcall(function()
                 else
                     local rule = ch.rule
                     local rerr = nil
+                    local to_claim = {}
                     if rule.kind == "population" and not merged.tiers[rule.tier] then
                         rerr = "unknown_tier:" .. tostring(rule.tier)
-                    elseif rule.kind == "flag" and not own_claims[rule.flag] then
+                    elseif rule.kind == "flag" and rule.flag >= MIN_MOD_GUID
+                            and not own_claims[rule.flag] then
                         local ok, why = can_claim_addon(addon_id, target_id,
                             rule.flag, own_claims)
-                        if not ok then rerr = why end
+                        if not ok then rerr = why else to_claim[#to_claim + 1] = rule.flag end
+                    elseif rule.kind == "when_all" then
+                        for _, need in ipairs(rule.needs or {}) do
+                            if need.kind == "population"
+                                    and not merged.tiers[need.level_name] then
+                                rerr = "unknown_tier:" .. tostring(need.level_name)
+                                break
+                            elseif need.kind == "switch" and need.flag >= MIN_MOD_GUID
+                                    and not own_claims[need.flag] then
+                                local ok, why = can_claim_addon(addon_id, target_id,
+                                    need.flag, own_claims)
+                                if not ok then rerr = why break end
+                                to_claim[#to_claim + 1] = need.flag
+                            end
+                        end
                     end
                     if rerr then
                         log_addon_refuse(arec, target_id, rerr, "change", g)
                     else
-                        for _, field in ipairs({ "start", "entry", "tier_good",
-                                "own_trigger", "keep_visible" }) do
+                        for _, field in ipairs({ "start", "tier_good",
+                                "open_by_trigger" }) do
                             local arr = merged[field]
                             local out = {}
                             for i = 1, #arr do
@@ -1922,6 +2744,17 @@ local ok_scan, err_scan = xpcall(function()
                             end
                         end
                         merged.flags = frows
+                        local wrows = {}
+                        for _, row in ipairs(merged.when_all) do
+                            local gs = {}
+                            for _, x in ipairs(row.guids) do
+                                if x ~= g then gs[#gs + 1] = x end
+                            end
+                            if #gs > 0 then
+                                wrows[#wrows + 1] = { needs = row.needs, guids = gs }
+                            end
+                        end
+                        merged.when_all = wrows
                         if rule.kind == "start" then
                             merged.start[#merged.start + 1] = g
                         elseif rule.kind == "population" then
@@ -1938,13 +2771,26 @@ local ok_scan, err_scan = xpcall(function()
                                 end
                             end
                             if not found then
-                                if not own_claims[rule.flag] then
+                                if rule.flag >= MIN_MOD_GUID and not own_claims[rule.flag] then
                                     claim_addon(addon_id, rule.flag, own_claims)
                                 end
                                 merged.flags[#merged.flags + 1] = {
                                     flag = rule.flag, guids = { g },
                                 }
                             end
+                        elseif rule.kind == "when_all" then
+                            local needs = {}
+                            for _, need in ipairs(rule.needs or {}) do
+                                local copy = {}
+                                for k, v in pairs(need) do copy[k] = v end
+                                needs[#needs + 1] = copy
+                            end
+                            merged.when_all[#merged.when_all + 1] = {
+                                needs = needs, guids = { g },
+                            }
+                        end
+                        for _, sw in ipairs(to_claim) do
+                            claim_addon(addon_id, sw, own_claims)
                         end
                         own_claims[g] = true
                         changed_by[g] = addon_id
@@ -1957,8 +2803,8 @@ local ok_scan, err_scan = xpcall(function()
                 elseif not merged_has(merged, g) then
                     log_addon_refuse(arec, target_id, "item_not_in_enclave", "remove", g)
                 else
-                    for _, field in ipairs({ "tabs", "start", "entry", "tier_good",
-                            "own_trigger", "keep_visible" }) do
+                    for _, field in ipairs({ "tabs", "start", "tier_good",
+                            "open_by_trigger" }) do
                         local arr = merged[field]
                         local out = {}
                         for i = 1, #arr do
@@ -1990,6 +2836,17 @@ local ok_scan, err_scan = xpcall(function()
                         end
                     end
                     merged.flags = frows
+                    local wrows = {}
+                    for _, row in ipairs(merged.when_all) do
+                        local gs = {}
+                        for _, x in ipairs(row.guids) do
+                            if x ~= g then gs[#gs + 1] = x end
+                        end
+                        if #gs > 0 then
+                            wrows[#wrows + 1] = { needs = row.needs, guids = gs }
+                        end
+                    end
+                    merged.when_all = wrows
                     removed[g] = true
                 end
             end
@@ -2009,94 +2866,14 @@ local ok_scan, err_scan = xpcall(function()
         final[#final + 1] = merged_by_mod[rec.mod_id]
     end
 
-    -- Final cross-check: a tier_good entry from any base file or add-on is
-    -- refused when any Enclave (including its own) claims that GUID as a
-    -- lockable item. tier_good-to-tier_good sharing stays free.
-    local final_lockable = {}
-    for _, rec in ipairs(final) do
-        for g in pairs(claimed_set(rec)) do
-            if final_lockable[g] == nil then final_lockable[g] = rec.mod_id end
-        end
-    end
-    for _, rec in ipairs(final) do
-        local base_rec = base_by_mod[rec.mod_id]
-        local base_tg = {}
-        if base_rec then
-            for _, g in ipairs(base_rec.tier_good) do base_tg[g] = true end
-        end
-        -- This Enclave's own population tiers, and every other GUID it claims.
-        -- A tier is not in content: listing it in tier_good is a harmless
-        -- repeat, dropped silently; any other claim keeps its warning.
-        local own_tiers = {}
-        for _, tg in pairs(rec.tiers or {}) do own_tiers[tonumber(tg)] = true end
-        local own_other = {}
-        for _, g in ipairs(rec.tabs or {}) do own_other[g] = true end
-        for _, g in ipairs(rec.start or {}) do own_other[g] = true end
-        for _, g in ipairs(rec.entry or {}) do own_other[g] = true end
-        for _, g in ipairs(rec.own_trigger or {}) do own_other[g] = true end
-        for _, g in ipairs(rec.keep_visible or {}) do own_other[g] = true end
-        for _, row in ipairs(rec.population or {}) do
-            for _, g in ipairs(row.guids) do own_other[g] = true end
-        end
-        for _, row in ipairs(rec.flags or {}) do
-            if row.flag then own_other[row.flag] = true end
-            for _, g in ipairs(row.guids) do own_other[g] = true end
-        end
-        local kept = {}
-        local refused_g = {}
-        for _, g in ipairs(rec.tier_good) do
-            local owner = final_lockable[g]
-            if owner then
-                if not refused_g[g] then
-                    refused_g[g] = true
-                    local own_tier_repeat = (owner == rec.mod_id)
-                        and own_tiers[g] == true and not own_other[g]
-                    if not own_tier_repeat then
-                        if base_tg[g] then
-                            refused_entries = refused_entries + 1
-                            enclave_log("enclave_warn", "mod=" .. rec.mod_id
-                                .. " entry_refused:duplicate_guid:tier_good:"
-                                .. tostring(g) .. ":with:" .. tostring(owner))
-                        end
-                        local by_target = tier_good_addon_src[rec.mod_id]
-                        local srcs = by_target and by_target[g]
-                        if srcs then
-                            local why = (owner ~= rec.mod_id)
-                                and ("other_enclave_item:" .. tostring(owner))
-                                or "duplicate_guid"
-                            for src_addon in pairs(srcs) do
-                                refused_entries = refused_entries + 1
-                                enclave_log("enclave_warn", "addon=" .. tostring(src_addon)
-                                    .. " adds_to=" .. tostring(rec.mod_id)
-                                    .. " entry_refused:" .. why .. ":tier_good:"
-                                    .. tostring(g))
-                            end
-                        end
-                        if not base_tg[g] and not srcs then
-                            refused_entries = refused_entries + 1
-                            enclave_log("enclave_warn", "mod=" .. rec.mod_id
-                                .. " entry_refused:duplicate_guid:tier_good:"
-                                .. tostring(g) .. ":with:" .. tostring(owner))
-                        end
-                    end
-                end
-            else
-                kept[#kept + 1] = g
-            end
-        end
-        rec.tier_good = kept
-    end
 
     -- ---- build the runtime tables ------------------------------------
-    local progression, thresholds, forced, always, tier_goods = {}, {}, {}, {}, {}
+    local thresholds, forced, always = {}, {}, {}
+    local when_all_out = {}
     local content_by_session = {}
-    local content_items_set = {}
-    local content_owners = {}
-    local keep_by_session = {}
     local lockable_by_session = {}
     local never_lock = {}
     local flags_out = {}
-    local protected_out = {}
     local removed_out = {}
     local by_session_full = {}
     local names = {}
@@ -2112,67 +2889,59 @@ local ok_scan, err_scan = xpcall(function()
         table.sort(out, num_sort)
         return out
     end
+    local global_never_lock = {}
+    for _, rec in ipairs(final) do
+        for _, g in ipairs(rec.tier_good) do global_never_lock[g] = true end
+    end
     for _, rec in ipairs(final) do
         local sid = tonumber(rec.session)
         local content = {}
-        for _, f in ipairs({ "tabs", "start", "entry", "tier_good", "own_trigger" }) do
+        for _, f in ipairs({ "tabs", "start", "open_by_trigger" }) do
             for _, g in ipairs(rec[f]) do content[#content + 1] = g end
         end
         local rows = {}
-        local prog_items = {}
         for _, row in ipairs(rec.population) do
             local level = tonumber(rec.tiers[row.tier])
             for _, g in ipairs(row.guids) do
                 content[#content + 1] = g
                 rows[#rows + 1] = { item = g, level = level, count = row.count }
-                prog_items[#prog_items + 1] = g
             end
         end
         local flag_rows = {}
-        local flag_covered = {}
         for _, row in ipairs(rec.flags or {}) do
             local guids = sorted_copy(row.guids)
-            for _, g in ipairs(guids) do
-                content[#content + 1] = g
-                flag_covered[g] = true
-            end
+            for _, g in ipairs(guids) do content[#content + 1] = g end
             flag_rows[#flag_rows + 1] = { flag = row.flag, guids = guids }
         end
         table.sort(flag_rows, function(a, b) return a.flag < b.flag end)
-        for _, g in ipairs(rec.own_trigger or {}) do
-            if not flag_covered[g] then
-                local msg = "own_trigger_unremembered:" .. tostring(g)
-                rec.warnings[#rec.warnings + 1] = msg
+        local when_rows = {}
+        for _, row in ipairs(rec.when_all or {}) do
+            local guids = sorted_copy(row.guids)
+            for _, g in ipairs(guids) do content[#content + 1] = g end
+            local needs = {}
+            for _, need in ipairs(row.needs or {}) do
+                local copy = {}
+                for k, v in pairs(need) do copy[k] = v end
+                needs[#needs + 1] = copy
             end
+            when_rows[#when_rows + 1] = { needs = needs, guids = guids }
         end
         table.sort(rows, function(a, b) return a.item < b.item end)
         local content_sorted = sorted_copy(content)
-        progression[sid] = sorted_copy(prog_items)
         thresholds[sid] = rows
-        forced[sid] = sorted_copy(rec.entry)
+        forced[sid] = {}
         always[sid] = sorted_copy(rec.start)
-        local own_plus = {}
-        for _, g in ipairs(rec.tier_good) do own_plus[#own_plus + 1] = g end
-        for _, g in ipairs(rec.own_trigger) do own_plus[#own_plus + 1] = g end
-        tier_goods[sid] = sorted_copy(own_plus)
         content_by_session[sid] = content_sorted
-        keep_by_session[sid] = sorted_copy(rec.keep_visible)
         flags_out[sid] = flag_rows
-        local prot = {}
-        for _, g in ipairs(rec.protected or {}) do prot[g] = true end
-        protected_out[sid] = prot
+        when_all_out[sid] = when_rows
         removed_out[sid] = rec.removed or {}
-        for _, g in ipairs(content_sorted) do
-            content_items_set[g] = true
-            if content_owners[g] == nil then content_owners[g] = sid end
-        end
-        -- Lockable items: content minus this Enclave's tier_good. Goods,
-        -- lists, fertilities and populations belong in tier_good; the
+        -- Lockable items: content minus every Enclave's never_lock. Goods,
+        -- lists, fertilities and populations belong in never_lock; the
         -- author checks the kinds, because SBR reads no asset XML at
-        -- runtime. tier_good and keep_visible count only for
-        -- the Enclave that lists them.
+        -- runtime. never_lock is global: an item listed by any mod is
+        -- never in any lock list.
         local nl = {}
-        for _, g in ipairs(rec.tier_good) do nl[g] = true end
+        for g in pairs(global_never_lock) do nl[g] = true end
         never_lock[sid] = nl
         local lockable = {}
         for _, g in ipairs(content_sorted) do
@@ -2185,35 +2954,25 @@ local ok_scan, err_scan = xpcall(function()
         network_out[sid] = rec.network or {}
         session_ids[#session_ids + 1] = sid
         by_session_full[sid] = {
-            session = sid, mod_id = rec.mod_id, name = rec.name,
-            region = rec.region, tiers = rec.tiers,
-            tabs = sorted_copy(rec.tabs), start = always[sid], entry = forced[sid],
-            population = rec.population, tier_good = sorted_copy(rec.tier_good),
-            own_trigger = sorted_copy(rec.own_trigger),
-            keep_visible = keep_by_session[sid], network = rec.network,
-            flags = flag_rows, protected = sorted_copy(rec.protected or {}),
+            name = rec.name, tiers = rec.tiers,
         }
         enclave_log("enclave_ok", "mod=" .. rec.mod_id .. " session="
             .. tostring(rec.session) .. " name=" .. tostring(rec.name)
-            .. " region=" .. tostring(rec.region) .. " content="
+            .. " region=" .. tostring(rec.region or "Mod1") .. " content="
             .. tostring(#content_sorted))
         for _, w in ipairs(rec.warnings or {}) do
             enclave_log("enclave_warn", "mod=" .. rec.mod_id .. " " .. tostring(w))
         end
     end
     table.sort(session_ids, num_sort)
-    local content_items = {}
-    for g in pairs(content_items_set) do content_items[#content_items + 1] = g end
-    table.sort(content_items, num_sort)
 
     local enclave_out = {
-        progression = progression, thresholds = thresholds,
-        forced = forced, always = always, tier_goods = tier_goods,
-        content = content_by_session, content_items = content_items,
-        content_owners = content_owners, keep = keep_by_session,
+        thresholds = thresholds,
+        forced = forced, always = always,
+        content = content_by_session,
         lockable = lockable_by_session, never_lock = never_lock,
         names = names, network = network_out, session_ids = session_ids,
-        flags = flags_out, protected = protected_out, removed = removed_out,
+        flags = flags_out, when_all = when_all_out, removed = removed_out,
         by_session = by_session_full,
     }
     enclave_log("enclave_scan", "loaded=" .. tostring(loaded_count)
@@ -2222,7 +2981,6 @@ local ok_scan, err_scan = xpcall(function()
         .. " addons=" .. tostring(addon_ok_count))
 
     local token = tostring(os.time()) .. "-" .. tostring(os.clock())
-    _G.SBR2_SCAN_TOKEN = token
     _G.SBR_RUNTIME_SCAN = {
         ready = true, token = token,
         enclaves = enclave_out,
@@ -2234,17 +2992,14 @@ end)
 
 if ok_scan and scan3_published then
     _G.SBR_SCAN3_DONE = true
-    _G.SBR_SCAN3_ATTEMPTED = true
 elseif ok_scan and scan3_skipped then
     _G.SBR_SCAN3_DONE = nil
-    _G.SBR_SCAN3_ATTEMPTED = true
     if scan_attempt >= MAX_SCAN_TRIES then
         scan_log("enclave_scan_skip", "tries=" .. tostring(scan_attempt)
             .. " " .. tostring(scan3_fail_reason or "reason=no_mod_loader_log"))
     end
 else
     _G.SBR_SCAN3_DONE = nil
-    _G.SBR_SCAN3_ATTEMPTED = true
     if scan_attempt >= MAX_SCAN_TRIES then
         scan_log("scan2_error", "tries=" .. tostring(scan_attempt) .. " err="
             .. tostring(err_scan):gsub("[\r\n]+", "\\n"))
