@@ -1,4 +1,4 @@
--- Offline runtime tests for SBR 1.0.6: open_when_all conditions, base-game
+-- Offline runtime tests for SBR 1.0.7: open_when_all conditions, base-game
 -- levels and switches in build_signature, never_lock, open_by_trigger and
 -- one error line per load. Runs scanner then sbr.lua with stubbed game calls.
 -- Run from the repository root: lua5.4 tests/runtime_test.lua
@@ -8,7 +8,7 @@ local SBR = "Source/data/sbr/scripts/sbr.lua"
 local TMP = "tests/tmp_runtime"
 local LOGDIR = "tests"
 local LOGFILE = LOGDIR .. "/SBR2_log.txt"
-local CORE = "SBR2_CORE_1.0.6"
+local CORE = "SBR2_CORE_1.0.7"
 
 local failures = 0
 local function check(cond, msg)

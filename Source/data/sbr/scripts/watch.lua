@@ -1,4 +1,4 @@
--- Session Based Regions 1.0.6 timer watch. Runs last on both SBR triggers:
+-- Session Based Regions 1.0.7 timer watch. Runs last on both SBR triggers:
 -- Run Enclaves (2001229997, 2000 ms) and Run Enclaves Backup
 -- (2001229998, 7000 ms). The beat script ran first and noted its trigger
 -- in _G.SBR2_BEATS.
@@ -29,7 +29,7 @@
 -- ui_state=... with the error text when a slot failed.
 
 local IDENT = "sbr"
-local BUILD = "1.0.6"
+local BUILD = "1.0.7"
 
 local TIMERS = {
     { key = "main", name = "main", guid = 2001229997, cycle = 2000 },

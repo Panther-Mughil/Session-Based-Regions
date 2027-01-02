@@ -1,6 +1,6 @@
 # Session Based Regions
 
-Session Based Regions (SBR) is a helper mod for people who make Anno 1800 mods. Put it inside your mod, add one small file, and your new map gets a build menu of its own, separate from the buildings on other mods' maps. We call a map like that an Enclave. This guide describes SBR 1.0.6.
+Session Based Regions (SBR) is a helper mod for people who make Anno 1800 mods. Put it inside your mod, add one small file, and your new map gets a build menu of its own, separate from the buildings on other mods' maps. We call a map like that an Enclave. This guide describes SBR 1.0.7.
 
 ## What you get
 

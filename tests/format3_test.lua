@@ -1,4 +1,4 @@
--- Offline tests for SBR 1.0.6 strict Enclave format 3, add-ons and the
+-- Offline tests for SBR 1.0.7 strict Enclave format 3, add-ons and the
 -- amendments (open_when_all, base-game levels and switches, never_lock).
 -- Run from the repository root: lua5.4 tests/format3_test.lua
 

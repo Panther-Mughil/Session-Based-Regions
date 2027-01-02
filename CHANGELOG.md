@@ -2,6 +2,12 @@
 
 All notable changes to this project are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.0.7] - 2027-01-02
+
+### Fixed
+
+- The game's rail pieces under and beside buildings are now allowed on Enclave maps. Enclave files need no change.
+
 ## [1.0.6] - 2027-01-02
 
 ### Changed

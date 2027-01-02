@@ -1,4 +1,4 @@
--- Session Based Regions 1.0.6 (Mod1) core. Runs on trigger "Run Enclaves"
+-- Session Based Regions 1.0.7 (Mod1) core. Runs on trigger "Run Enclaves"
 -- (2001229997) every 2000 ms, beside scanner.lua, quick_menus.lua and watch.lua.
 --
 -- One job: when the active session is a registered Enclave, show that
@@ -42,12 +42,12 @@
 -- of relocks sent while the item already read locked is logged as
 -- relocked_grey=<n> on a session change only. Lock calls stay in Lua. There
 -- is no host hide set, no host restore, no ledger and no base-game scan in
--- 1.0.6. Files use the SBR2_ prefix. There is no earned file and no save ID:
+-- 1.0.7. Files use the SBR2_ prefix. There is no earned file and no save ID:
 -- an Enclave's own FeatureUnlock flags in the savegame say which of its
 -- flag-listed items are open.
 
 local IDENT = "sbr"
-local BUILD = "1.0.6"
+local BUILD = "1.0.7"
 local CORE_KEY = "SBR2_CORE_" .. BUILD
 
 local core = _G[CORE_KEY]

@@ -1105,6 +1105,8 @@
          (101328) and Dirt Bridge Groundplate (101383), Stone Bridge (101587) and
          Stone Bridge Groundplate (101588), Rails Bridge (101384) and Rails Bridge
          Groundplate (101385).
+         Rail parts under and beside buildings: RailsUnderBuilding (1010584) and
+         RailsNonblockingDeko (101409).
          Not tagged on purpose: vanilla Rails (1010136) and AF | Rails (119035)
          (only one rail street may be valid in a region), and the forbidden
          crossings 451, 452, 510, 511 and 273697-273699. -->
@@ -1116,6 +1118,8 @@
     <ModOp Type="add" GUID="101383" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
     <ModOp Type="add" GUID="101588" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
     <ModOp Type="add" GUID="101385" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="1010584" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
+    <ModOp Type="add" GUID="101409" Path="/Values/Building/AssociatedRegions" Condition="!/Values/Building/AssociatedRegions[contains(text(), 'Mod1')]">;Mod1</ModOp>
 
     <!-- Quay bases have no AssociatedRegions element of their own: keep the
          global Building default (properties.xml: Meta;Moderate;Colony01;Arctic)
